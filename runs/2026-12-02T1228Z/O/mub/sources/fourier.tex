@@ -1,0 +1,89 @@
+% Excerpt of preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026/build (openai/math 3344da5): paper.tex sha256 ee580236688b01d5 lines 11-71; paper.tex sha256 ee580236688b01d5 lines 80-91; paper.tex sha256 ee580236688b01d5 lines 142-153; verbatim.
+% --- paper.tex lines 11-71
+\begin{abstract}
+We prove the Fourier-vanishing conjecture of Matolcsi, Ruzsa, and Weiner:
+every complex Hadamard matrix of order six outside Tao's cubic equivalence
+class has a vanishing character sum at every permutation of
+$(1,1,1,-1,-1,-1)$. We also give an exact certificate excluding seven
+mutually unbiased bases in $\C^6$; by Weiner's completion theorem, this
+yields an upper bound of five. Both certificates use only integer and
+rational arithmetic, and the complete verifier is included.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A complex Hadamard matrix of order six is a matrix
+$H\in\T^{6\times6}$ with $H^*H=6I$, where
+$\T=\{z\in\C:|z|=1\}$. Its columns become an orthonormal basis after
+normalization by $1/\sqrt6$. The same columns are also points of the torus
+$\T^6$, and their character sums record constraints that orthogonality
+places on their phases. We study the normalized sums
+\begin{equation}\label{eq:g-definition}
+ g_H(a)=\frac16\sum_{k=0}^5\prod_{i=0}^5H(i,k)^{a_i},
+ \qquad a\in\Z^6,\quad\sum_{i=0}^5a_i=0.
+\end{equation}
+The balancing condition makes these sums invariant under multiplying
+individual columns by phases. Write $e_0,\ldots,e_5$ for the standard
+coordinate vectors. Orthogonality gives
+$g_H(e_i-e_j)=0$ for $i\ne j$. A more restrictive vanishing at the charge
+\[
+ \alpha=(1,1,1,-1,-1,-1)
+\]
+was conjectured by Matolcsi, Ruzsa, and Weiner
+\cite[Conjecture~2.3]{MatolcsiRuzsaWeiner2013}.
+It links a degree-six character to the structure of an individual
+Hadamard matrix, without assuming that the matrix belongs to a larger
+family of unbiased bases.
+
+The conjecture has one exceptional equivalence class. Here two Hadamard
+matrices are equivalent if they differ by row and column permutations
+and by multiplication of individual rows and columns by elements of
+$\T$. Put $\omega=\exp(2\pi\mathrm i/3)$, and define
+$T=(\omega^{t_{ij}})_{i,j=0}^5$ by
+\begin{equation}\label{eq:cubic-matrix}
+ t_{ij}=\begin{cases}
+ 0,&i=0\text{ or }j=0\text{ or }i=j,\\
+ 1,&i,j\in\{1,\ldots,5\},\quad i-j\equiv\pm1\pmod5,\\
+ -1,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+This is the cubic matrix in Tao's construction
+\cite[p.~254]{Tao2004}; the same representative already appears in
+Moorhouse's study of $2$-transitive complex Hadamard matrices
+\cite[Example~1.1]{Moorhouse2001}. Its five noninitial indices form a cycle: adjacent
+indices carry the exponent $1$ and nonadjacent distinct indices carry
+$-1$. The matrix and its entrywise square are both Hadamard.
+
+\begin{theorem}[Fourier vanishing]\label{thm:fourier}
+Let $H$ be a complex Hadamard matrix of order six. If $H$ is not equivalent
+to the cubic matrix $T$ in \eqref{eq:cubic-matrix}, then
+\[
+ g_H(\pi\alpha)=0\qquad\text{for every coordinate permutation }\pi.
+\]
+\end{theorem}
+% --- paper.tex lines 80-91
+
+\subsection{Fourier methods and mutually unbiased bases}
+
+Two orthonormal bases in $\C^d$ are mutually unbiased if every inner
+product between their vectors has modulus $d^{-1/2}$. Such bases describe
+complementary measurements and arise in quantum state determination
+\cite{Ivanovic1981,WoottersFields1989}. A family contains at most $d+1$
+bases, and complete families attaining that bound exist in prime-power
+dimensions \cite{WoottersFields1989}. The first dimension outside that
+construction is six. Write $N(6)$ for the maximum size of a mutually
+unbiased family in $\C^6$.
+
+% --- paper.tex lines 142-153
+\begin{theorem}[No complete family]\label{thm:main}
+There do not exist seven orthonormal bases
+$B_r=(b_{r,0},\ldots,b_{r,5})$ of $\C^6$, $1\le r\le7$, such that
+\[
+ \bigl|\langle b_{r,i},b_{s,j}\rangle\bigr|^2=\frac16
+ \qquad(r\ne s,\ 0\le i,j\le5).
+\]
+\end{theorem}
+
+By Weiner's completion theorem, any $d$ mutually unbiased bases in $\C^d$
+extend to a complete family \cite[Corollary~3.4]{Weiner2013}.
+Theorem~\ref{thm:main} therefore gives $N(6)\le5$.

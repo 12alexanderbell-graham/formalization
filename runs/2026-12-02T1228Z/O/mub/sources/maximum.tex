@@ -1,0 +1,28 @@
+% Excerpt of preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/build (openai/math 3344da5): paper.tex sha256 5e9df7973b7a60a1 lines 55-61; sections/introduction.tex sha256 416f298956ccc6a0 lines 1-18; verbatim.
+% --- paper.tex lines 55-61
+\begin{abstract}
+We prove that the maximum number of mutually unbiased orthonormal bases
+in $\C^6$ is three, resolving Zauner's dimension-six MUB conjecture.
+The upper bound is computer-assisted: under the stated binary64 arithmetic
+and compiler conditions, a complete execution of the documented verification
+pipeline excludes four arbitrary complex bases.
+\end{abstract}
+% --- sections/introduction.tex lines 1-18
+\section{Introduction}\label{sec:introduction}
+
+Two orthonormal bases $\mathcal B$ and $\mathcal C$ of $\C^d$ are
+\emph{mutually unbiased} if
+\[
+ |\langle b,c\rangle|^2=\frac1d
+ \qquad(b\in\mathcal B,\ c\in\mathcal C).
+\]
+Here $\langle u,v\rangle=\sum_j\overline{u_j}v_j$.
+For $d\ge2$, let $N(d)$ be the largest number of pairwise mutually unbiased
+orthonormal bases in $\C^d$. Our main result is the following.
+
+\begin{theorem}[Computer-assisted]\label{thm:main}
+Under the arithmetic and compiler conditions in
+Appendix~\ref{sec:rounding}, the fresh complete execution documented in
+Section~\ref{execute:observed} certifies that there are no four pairwise mutually unbiased orthonormal bases in
+$\C^6$. Consequently, $N(6)=3$.
+\end{theorem}

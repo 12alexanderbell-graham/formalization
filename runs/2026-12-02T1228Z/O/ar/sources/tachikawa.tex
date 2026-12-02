@@ -1,0 +1,54 @@
+% Excerpt of preprints/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026/build (openai/math 3344da5): paper.tex sha256 840057a161da4d86 lines 53-62; sections/introduction.tex sha256 c06c53c79688fccf lines 1-41; verbatim.
+% --- paper.tex lines 53-62
+\begin{abstract}
+We disprove Tachikawa's second conjecture by constructing a
+finite-dimensional symmetric algebra over $k=\mathbb F_2(q,H_1,H_2)$
+with a finite-dimensional nonprojective module whose self-extension
+groups vanish in every positive degree. The associated endomorphism
+algebra also gives
+counterexamples to the classical, generalized, and strong Nakayama
+conjectures, the Auslander--Gorenstein conjecture, and the Wakamatsu
+tilting conjecture. These conclusions persist after every extension of $k$.
+\end{abstract}
+% --- sections/introduction.tex lines 1-41
+\section{Introduction}\label{sec:introduction}
+
+Let $A$ be a finite-dimensional algebra over a field $k$.
+A finite-dimensional $A$-module $M$ is \emph{self-orthogonal} if
+$\Ext_A^i(M,M)=0$ for every integer $i>0$.
+Tachikawa's second conjecture asserts that every finite-dimensional
+self-orthogonal module over a finite-dimensional self-injective
+algebra is projective.  This question belongs to the homological
+conjectures surrounding quasi-Frobenius algebras and dominant
+dimension; see Tachikawa's 1973 monograph~\cite[pp.~VI--VII]{Tachikawa1973} and the account
+of the conjecture in~\cite[p.~7288]{ChenXi2025TAMS}.
+The Auslander--Reiten conjecture, originating in
+\cite{AuslanderReiten1975}, asks for finite-dimensional algebras
+whether the condition $\Ext_A^i(M,M\oplus A)=0$ for every $i>0$
+forces $M$ to be projective. For a self-injective algebra, the groups
+$\Ext_A^i(M,A)$ vanish automatically, so Tachikawa's second conjecture
+is its self-injective case.
+
+Write $D=\Hom_k(-,k)$. An algebra $A$ is \emph{symmetric} if
+$A\simeq DA$ as $A$-bimodules; in particular, a symmetric algebra
+is self-injective. We prove the following result in this class.
+
+\begin{theorem}\label{thm:main}
+Let
+\[
+ k=\mathbb F_2(q,H_1,H_2),
+\]
+where $q,H_1,H_2$ are algebraically independent.
+There exist a finite-dimensional associative unital symmetric
+$k$-algebra $A$ and a finite-dimensional unital left $A$-module $M$
+such that $M$ is nonprojective and
+\[
+ \Ext_A^i(M,M)=0\qquad\text{for every integer }i>0.
+\]
+In particular, Tachikawa's second conjecture is false.
+\end{theorem}
+
+Since $A$ is self-injective, the same module satisfies
+$\Ext_A^i(M,M\oplus A)=0$ for every $i>0$.
+Thus Theorem~\ref{thm:main} also gives a symmetric counterexample to
+the Auslander--Reiten conjecture.

@@ -1,0 +1,55 @@
+% Excerpt of preprints/A-Counterexample-to-Rysers-Covering-Conjecture-September-23-2026/build (openai/math 3344da5): paper.tex sha256 7a26a535b25a0189 lines 46-66; paper.tex sha256 7a26a535b25a0189 lines 115-125; paper.tex sha256 7a26a535b25a0189 lines 158-176; verbatim.
+% --- paper.tex lines 46-66
+\begin{abstract}
+For every sufficiently large prime $s\equiv2\pmod3$ and every sufficiently
+large odd integer $n$, with the threshold depending on $s$, we construct
+an intersecting $(s^n+1)$-partite $(s^n+1)$-uniform hypergraph with covering
+number $s^n+1$. This disproves Ryser's covering conjecture in its
+intersecting case.
+\end{abstract}
+
+\section{Introduction}
+
+A vertex cover of a finite hypergraph $H$ is a set of vertices meeting
+every edge. Its covering number $\tau(H)$ is the minimum size of such a
+set, and its matching number $\nu(H)$ is the maximum number of pairwise
+disjoint edges. For an integer $r\ge2$, an $r$-partite $r$-uniform
+hypergraph has disjoint vertex parts $V_1,\ldots,V_r$, with every edge
+containing exactly one vertex from each part. Ryser's covering
+conjecture asserts that every such hypergraph satisfies
+\begin{equation}\label{eq:ryser}
+ \tau(H)\le(r-1)\nu(H).
+\end{equation}
+A nonempty hypergraph is intersecting when every two distinct edges
+% --- paper.tex lines 115-125
+\begin{theorem}\label{thm:main}
+There exists $s_0$ such that, for every prime $s\ge s_0$ with
+$s\equiv2\pmod3$, there is an integer $n_0(s)\ge3$ with the following
+property. For every odd integer $n\ge n_0(s)$, put $q=s^n$.
+There is a finite intersecting $(q+1)$-partite $(q+1)$-uniform
+hypergraph $H$ satisfying
+\[
+ \tau(H)=q+1.
+\]
+In particular, the intersecting case of~\eqref{eq:ryser} is false.
+\end{theorem}
+% --- paper.tex lines 158-176
+
+An $r$-edge-coloring here assigns exactly one of $r$ colors to each edge.
+A monochromatic tree cover is a family of monochromatic trees whose vertex
+sets cover the graph; the trees may overlap, and singleton trees are allowed.
+Gy\'arf\'as's conjecture asks whether $r-1$ such trees suffice for every
+$r$-edge-colored complete graph; see \cite[Conjecture~1]{Milicevic2017}.
+This is the covering formulation recorded after Theorem~2 in
+\cite[Section~3]{ErdosGyarfasPyber1991}, not the distinct vertex-disjoint
+tree-partition conjecture numbered Conjecture~2 there.
+
+\begin{corollary}\label{cor:tree-cover}
+Let $s_0$ and $n_0(s)$ be as in Theorem~\ref{thm:main}. For every prime
+$s\ge s_0$ with $s\equiv2\pmod3$ and every odd integer $n\ge n_0(s)$,
+put $r=s^n+1$. There is a finite simple complete graph with an
+$r$-edge-coloring for which the minimum number of monochromatic trees
+needed to cover its vertices is exactly $r$. The same minimum holds with
+connected monochromatic subgraphs or maximal monochromatic components in
+place of trees.
+\end{corollary}
