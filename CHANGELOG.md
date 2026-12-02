@@ -1358,3 +1358,4 @@
 
 ## 2026-12-02T0828Z (scheduled; external-test long run under `EXTERNAL_LOCK`, taken over from run 2026-12-02T0628Z)
 - Target O, O97–O102 read blind (Opus, Sonnet, Haiku): C¹ entropy counterexample (frozen statement read, Mathlib manifold gap fixed generally), second Kahn–Kalai 3/3, ordered matrix removal 3/3, Koebe circle domains (read), Markov type ⇔ superreflexivity 3/3 (coverage finding: Naor/James–Enflo in no challenge), Lipschitz Hilbert transform Theorem 1.1 3/3 (truncations proved to converge to the frozen principal value). Annex LIV: `pin_env.sh` + `PIN=` for closures at an outside pin; `ManifoldPi.lean`. Replays queued behind run 46784484141. Run README `runs/2026-12-02T0828Z/README.md`.
+- Later in the run: O103–O105 read blind; **finding O103: OpenAI's Lean proves δ¹³ where the paper's Theorem 1.1 claims δ⁵** (`Gap.lean`); O104 Lech disclosed (Dutta corollary only); O105 read. Alexander notified.

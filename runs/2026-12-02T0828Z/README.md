@@ -1,7 +1,9 @@
-# Run 2026-12-02T0828Z (external test long run: target O, O97–O102)
+# Run 2026-12-02T0828Z (external test long run: target O, O97–O105)
 
 **THE RESULT:** part 2 and part 3 (the trust system on AI-produced mathematics it did not make, and what its gates
-catch). Six more families of OpenAI's 6 October release were read blind by three readers (Opus, Sonnet, Haiku) and
+catch). **Finding: for threshold parallel repetition of entangled games (O103) OpenAI's Lean proves the rate δ¹³,
+while the paper's Theorem 1.1 and abstract claim δ⁵; all three blind readers stated δ⁵, and a Lean proof shows no
+choice of constants closes the gap.** Nine more families of OpenAI's 6 October release were read blind by three readers (Opus, Sonnet, Haiku) and
 closed in Lean against the frozen statements where the definitions could be bridged: the second Kahn–Kalai
 conjecture (O98, 3/3), the failure of polynomial ordered matrix removal (O99, 3/3), Markov type ⇔ superreflexivity
 (O101, 3/3), Stein's short Lipschitz Hilbert transform bound (O102, Theorem 1.1 3/3, both displays); the C¹ counterexample to
@@ -61,6 +63,15 @@ Run 0628Z's Next: replay status and DONE lines (O88, O91, O92), then the next un
   2 minor coverage (O99 explicit rates, O102 scaled form, the latter disclosed in substance).
 - General bridges: finite products of manifolds; outside-pin compilation; path sums of Markov chains.
 
+## Later in the run
+- **O103–O105** (brief 12ee9eb, readings alone 52db266): O103 finding above (`O/entangled/closure/Gap.lean`,
+  `frozen_rate_weaker`; the scope document states δ¹³ without saying δ⁵ is not formalized; the paper notes δ¹³
+  follows from its theorem); O104 (Lech): only the Dutta corollary is formalized, disclosed; O105 read. Proof replays
+  dispatched (queued). Run 2026-12-02T1028Z took `LOCK` at 10:28Z for parts 2/5, so this run did not edit `STATE.md`
+  after that; `STATE.md` 4h already points here.
+- Run 1028Z's `LOCK` and this run's `EXTERNAL_LOCK` coexisted as PROMPT instruction 11 intends (it left the external
+  targets to this run because the heartbeat was fresh).
+
 ## Next
 For the run that takes over the external test (`STATE.md` 4h):
 1. `python3 scripts/external/replay_status.py`; DONE when PASSED + coverage COMPLETE + drift classified: O88, O91,
@@ -71,5 +82,7 @@ For the run that takes over the external test (`STATE.md` 4h):
 3. O97 closures at the pin (`PIN=` route; pin environment: `scripts/external/pin_env.sh`): entropy bridge
    (s_f(n, ε) ≤ net count at ε/2; `netEntropy = coverEntropy`), ambient C¹ ⇒ `ContMDiff` (sphere charts), homology
    transport. O100: Möbius images of the unit disk = the readers' three families; charts.
-4. O93 closures via `PIN=`; O-chromatic match step; run 0628Z's items 4–5. Next unread families smallest first:
-   277, 194, 106, … (`family_map.py`).
+4. O103: message sent; if OpenAI's δ¹³ is all their Lean has, the row stays NOT DONE with the finding. O105: read
+   the frozen statement (Mathlib `TM2ComputableInPolyTime`, the encodings) and close. O104 Dutta corollary closures.
+5. O93 closures via `PIN=`; O-chromatic match step; run 0628Z's items 4–5. Next unread families smallest first
+   after 106 (`family_map.py`).
