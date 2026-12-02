@@ -9076,7 +9076,7 @@ Full name `Checked.Quantum.H2Plus.h2plus_energy`.
 
 Author's paraphrase (docstring; not generated, checked only by the prose rules):
 
-> The hydrogen molecular ion with nuclei at two bohr: an energy `E` in the window and `A` with a positive
-> continuous radial solution `L` on `Ici 1` which tends to zero at infinity, with `L ξ ^ 2 * ξ ^ 2`
-> integrable, and a positive continuous angular solution `M` on `Icc (-1) 1`.
+> The hydrogen molecular ion: there is an energy `E` in the window, and there are `A`, a positive continuous
+> radial solution `L` on `Ici 1` which tends to zero at infinity, with `L ξ ^ 2 * ξ ^ 2` integrable, and a positive
+> continuous angular solution `M` on `Icc (-1) 1`.
 

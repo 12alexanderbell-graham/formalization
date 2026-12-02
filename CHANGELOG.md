@@ -1359,3 +1359,7 @@
 ## 2026-12-02T0828Z (scheduled; external-test long run under `EXTERNAL_LOCK`, taken over from run 2026-12-02T0628Z)
 - Target O, O97–O102 read blind (Opus, Sonnet, Haiku): C¹ entropy counterexample (frozen statement read, Mathlib manifold gap fixed generally), second Kahn–Kalai 3/3, ordered matrix removal 3/3, Koebe circle domains (read), Markov type ⇔ superreflexivity 3/3 (coverage finding: Naor/James–Enflo in no challenge), Lipschitz Hilbert transform Theorem 1.1 3/3 (truncations proved to converge to the frozen principal value). Annex LIV: `pin_env.sh` + `PIN=` for closures at an outside pin; `ManifoldPi.lean`. Replays queued behind run 46784484141. Run README `runs/2026-12-02T0828Z/README.md`.
 - Later in the run: O103–O105 read blind; **finding O103: OpenAI's Lean proves δ¹³ where the paper's Theorem 1.1 claims δ⁵** (`Gap.lean`); O104 Lech disclosed (Dutta corollary only); O105 read. Alexander notified.
+
+## 2026-12-02T1028Z (scheduled; parts 2/5 by rotation under `LOCK`)
+- CI repair: main's checked job had been red since 04:19Z at `check_headline_mentions.py` (the external-test runs' STATE header line used four words outside `mention_vocab.txt`); the four record nouns added (LEDGER).
+- H₂⁺ at R = 2 bohr promoted to `Checked` (`Checked/Quantum/H2Plus.lean`): second blind statement reader (Opus) closed in Lean against the freeze; blind literal reading (Sonnet) of every numeral, with its own two-route computation of the energy to about 27 digits. Run README `runs/2026-12-02T1028Z/README.md`.

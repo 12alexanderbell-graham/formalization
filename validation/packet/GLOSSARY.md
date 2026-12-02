@@ -206,15 +206,6 @@ noncomputable def remA (D3 : ℝ → ℝ → ℝ → ℝ → ℝ) (D4 : ℝ → 
           (omega0 K a t₀) * yred a t₀ t ^ 4)
 ```
 
-## `Cosmography.BambaK.correctD4y`
-
-Proposed correction of (10.56)–(10.57): add `(Ω₀ − 1)²/120 + 5 q₀ (Ω₀ − 1)/12`.
-
-```lean
-noncomputable def correctD4y (q j s l Ω : ℝ) : ℝ :=
-  printedD4y q j s l Ω + (Ω - 1) ^ 2 / 120 + 5 * q * (Ω - 1) / 12
-```
-
 ## `Cosmography.BambaK.lumDist`
 
 Luminosity distance in FLRW with curvature constant `K`: `d_L = a₀ (1 + z) S_K(χ)`
@@ -241,17 +232,6 @@ noncomputable def omega0 (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ) : ℝ :=
 ```lean
 noncomputable def printedD3y (q j s Ω : ℝ) : ℝ :=
   (1 / 24) * (52 - 20 * q + 21 * q ^ 2 - 15 * q ^ 3 - 7 * j + 10 * q * j + s - 2 * Ω * (1 + 3 * q))
-```
-
-## `Cosmography.BambaK.printedD4y`
-
-`D⁴_{L,y}` as printed (Eqs. (10.56)–(10.57)), verbatim (`j² = j₀²`).
-
-```lean
-noncomputable def printedD4y (q j s l Ω : ℝ) : ℝ :=
-  (1 / 120) * (359 - 184 * q + 186 * q ^ 2 - 135 * q ^ 3 + 105 * q ^ 4 + 90 * q * j
-    - 105 * q ^ 2 * j - 15 * q * s + -57 * j + 10 * j ^ 2 + 9 * s - l
-    - 5 * Ω * (17 - 6 * q + 9 * q ^ 2 - 2 * j))
 ```
 
 ## `Cosmography.BambaK.remK`
@@ -341,16 +321,6 @@ noncomputable def yred (a : ℝ → ℝ) (t₀ t : ℝ) : ℝ :=
   redshift a t₀ t / (1 + redshift a t₀ t)
 ```
 
-## `Cosmography.BambaZ.BambaDAzClaimPast`
-
-Claim (10.45)–(10.51) as in `BambaDAzClaim`, past emission only (`t → t₀⁻`).
-
-```lean
-def BambaDAzClaimPast : Prop :=
-  ∀ (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), ContDiff ℝ ω a → (∀ t, 0 < a t) → 0 < hubble a t₀ →
-    (fun t => remAz printedDA4z K a t₀ t) =o[𝓝[<] t₀] (fun t => redshift a t₀ t ^ 5)
-```
-
 ## `Cosmography.BambaZ.DA1z`
 
 `D¹_A` as printed (Eq. (10.47)).
@@ -377,6 +347,31 @@ noncomputable def DA3z (q j s k : ℝ) : ℝ :=
     - 2 * k * (5 + 3 * q))
 ```
 
+## `Cosmography.BambaZ.DL1z`
+
+`D¹_L` as printed (Eq. (10.40)).
+
+```lean
+noncomputable def DL1z (q : ℝ) : ℝ := -(1 / 2) * (-1 + q)
+```
+
+## `Cosmography.BambaZ.DL2z`
+
+`D²_L` as printed (Eq. (10.41)), `k = Kc²/(H₀²a₀²)`.
+
+```lean
+noncomputable def DL2z (q j k : ℝ) : ℝ := -(1 / 6) * (1 - q - 3 * q ^ 2 + j + k)
+```
+
+## `Cosmography.BambaZ.DL3z`
+
+`D³_L` as printed (Eq. (10.42)).
+
+```lean
+noncomputable def DL3z (q j s k : ℝ) : ℝ :=
+  (1 / 24) * (2 - 2 * q - 15 * q ^ 2 - 15 * q ^ 3 + 5 * j + 10 * q * j + s + 2 * k * (1 + 3 * q))
+```
+
 ## `Cosmography.BambaZ.curvK`
 
 `K c²/(H₀² a₀²)` (`c = 1`); the review's `Ω₀ = 1 + Kc²/(H₀²a₀²)` is `omega0`.
@@ -386,15 +381,15 @@ noncomputable def curvK (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ) : ℝ :=
   K / (hubble a t₀ ^ 2 * a t₀ ^ 2)
 ```
 
-## `Cosmography.BambaZ.printedDA4z`
+## `Cosmography.BambaZ.printedDL4z`
 
-`D⁴_A` as printed (Eqs. (10.50)–(10.51)), verbatim (`j² = j₀²`).
+`D⁴_L` as printed (Eqs. (10.43)–(10.44)), verbatim (`j² = j₀²`).
 
 ```lean
-noncomputable def printedDA4z (q j s l k : ℝ) : ℝ :=
-  (1 / 120) * (274 + 326 * q + 411 * q ^ 2 + 315 * q ^ 3 + 105 * q ^ 4 - 210 * q * j
-    - 105 * q ^ 2 * j - 15 * q * s + -137 * j + 10 * j ^ 2 - 21 * s - l
-    - 5 * k * (17 + 20 * q + 9 * q ^ 2 - 2 * j))
+noncomputable def printedDL4z (q j s l k : ℝ) : ℝ :=
+  (1 / 120) * (-6 + 6 * q + 81 * q ^ 2 + 165 * q ^ 3 + 105 * q ^ 4 - 110 * q * j
+    - 105 * q ^ 2 * j - 15 * q * s + -27 * j + 10 * j ^ 2 - 11 * s - l
+    - 5 * k * (1 + 8 * q + 9 * q ^ 2 - 2 * j))
 ```
 
 ## `Cosmography.BambaZ.remAz`
@@ -406,6 +401,19 @@ noncomputable def remAz (D4 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ) (K : 
   hubble a t₀ * angDist K a t₀ t -
     seriesZ (DA1z (decel a t₀)) (DA2z (decel a t₀) (cosmoCoeff 3 a t₀) (curvK K a t₀))
       (DA3z (decel a t₀) (cosmoCoeff 3 a t₀) (cosmoCoeff 4 a t₀) (curvK K a t₀))
+      (D4 (decel a t₀) (cosmoCoeff 3 a t₀) (cosmoCoeff 4 a t₀) (cosmoCoeff 5 a t₀) (curvK K a t₀))
+      (redshift a t₀ t)
+```
+
+## `Cosmography.BambaZ.remLz`
+
+Remainder `H₀ d_L − z[1 + D¹_L z + … + D⁴ z⁴]`, printed `D¹…D³`, given `D⁴`.
+
+```lean
+noncomputable def remLz (D4 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ) (K : ℝ) (a : ℝ → ℝ) (t₀ t : ℝ) : ℝ :=
+  hubble a t₀ * lumDist K a t₀ t -
+    seriesZ (DL1z (decel a t₀)) (DL2z (decel a t₀) (cosmoCoeff 3 a t₀) (curvK K a t₀))
+      (DL3z (decel a t₀) (cosmoCoeff 3 a t₀) (cosmoCoeff 4 a t₀) (curvK K a t₀))
       (D4 (decel a t₀) (cosmoCoeff 3 a t₀) (cosmoCoeff 4 a t₀) (cosmoCoeff 5 a t₀) (curvK K a t₀))
       (redshift a t₀ t)
 ```
@@ -506,19 +514,6 @@ noncomputable def remainderQ (D2 : ℝ → ℝ → ℝ → ℝ) (a : ℝ → ℝ
 noncomputable def seriesQ (d2 q y : ℝ) : ℝ := y * (1 - q / 2 * y + d2 * y ^ 2)
 ```
 
-## `Cosmography.DemianskiZ.DemDAzClaimPast`
-
-Printed `d_A(z)` series as in `DemDAzClaim`, past emission only (`t → t₀⁻`).
-
-```lean
-def DemDAzClaimPast : Prop :=
-  ∀ (a : ℝ → ℝ) (t₀ : ℝ), ContDiff ℝ ω a → (∀ t, 0 < a t) → 0 < hubble a t₀ →
-    (fun t => remAz (fun q j s l _ => demDA4 q j s l) 0 a t₀ t)
-      =o[𝓝[<] t₀] (fun t => redshift a t₀ t ^ 5)
-
-/-! ### Headline statements (frozen) -/
-```
-
 ## `Cosmography.DemianskiZ.demDA4`
 
 `D⁴_A` as printed (Demianski et al. 2017 (23)), verbatim.
@@ -527,6 +522,46 @@ def DemDAzClaimPast : Prop :=
 noncomputable def demDA4 (q j s l : ℝ) : ℝ :=
   (1 / 120) * (274 + 326 * q + 411 * q ^ 2 + 315 * q ^ 3 + 105 * q ^ 4 - 210 * q * j
     - 105 * q ^ 2 * j - 15 * q * s + 137 * j + 10 * j ^ 2 - 21 * s - l)
+```
+
+## `Cosmography.FRCosmo.FriedmannEq`
+
+Expansion-rate equation (11.1)–(11.2) at time `t`, multiplied by `3F′(R)`.
+
+```lean
+def FriedmannEq (Ω : ℝ) (a F : ℝ → ℝ) (t₀ t : ℝ) : Prop :=
+  3 * deriv F (curv a t) * hubble a t ^ 2 =
+    rhoM Ω a t₀ t + (F (curv a t) - curv a t * deriv F (curv a t)) / 2
+      - 3 * hubble a t * deriv (curv a) t * deriv^[2] F (curv a t)
+```
+
+## `Cosmography.FRCosmo.IsFRCosmo`
+
+The setting of Eqs. (11.14)–(11.24): metric `F(R)` gravity with dust, flat FLRW, Newton's
+constant today (11.17), cubic truncation of `F` at `R₀` (11.19).
+
+```lean
+structure IsFRCosmo (Ω : ℝ) (a F : ℝ → ℝ) (t₀ : ℝ) : Prop where
+  pos : 0 < a t₀
+  expanding : 0 < hubble a t₀
+  smooth_a : ContDiffAt ℝ 5 a t₀
+  smooth_F : ContDiff ℝ 4 F
+  friedmann : FriedmannEq Ω a F t₀ t₀
+  master : ∀ᶠ t in 𝓝 t₀, MasterEq Ω a F t₀ t
+  newton : deriv F (curv a t₀) = 1
+  cubic : deriv^[4] F (curv a t₀) = 0
+```
+
+## `Cosmography.FRCosmo.MasterEq`
+
+Master equation (11.5) at time `t`, multiplied by `−2F′(R)`.
+
+```lean
+def MasterEq (Ω : ℝ) (a F : ℝ → ℝ) (t₀ t : ℝ) : Prop :=
+  -2 * deriv F (curv a t) * deriv (hubble a) t =
+    rhoM Ω a t₀ t + deriv^[2] (curv a) t * deriv^[2] F (curv a t)
+      + deriv (curv a) t * (deriv (curv a) t * deriv^[3] F (curv a t)
+        - hubble a t * deriv^[2] F (curv a t))
 ```
 
 ## `Cosmography.FRCosmo.P0`
@@ -546,6 +581,14 @@ def P0 (q j s l : ℝ) : ℝ :=
 
 ```lean
 def P2 (q j s : ℝ) : ℝ := 9 * s + 6 * j + 9 * q ^ 2 + 66 * q + 42
+```
+
+## `Cosmography.FRCosmo.P3`
+
+`P₃` (11.29), verbatim.
+
+```lean
+def P3 (q j s l : ℝ) : ℝ := 3 * l + 3 * s - 9 * (q + 4) * j - (45 * q ^ 2 + 78 * q + 12)
 ```
 
 ## `Cosmography.FRCosmo.Q0`
@@ -569,22 +612,44 @@ def Q2 (q j s : ℝ) : ℝ :=
   -(6 * (q + 1) * s + (2 * j - 2 * (1 - q)) * j + 6 * q ^ 3 + 50 * q ^ 2 + 74 * q + 32)
 ```
 
-## `Cosmography.FREta.correct20`
+## `Cosmography.FRCosmo.Q3`
 
-Derived coefficient of `ε` in `η₂₀` (`runs/2026-10-30T1628Z/scripts/gen_eta.py`).
+`Q₃` (11.30), verbatim.
 
 ```lean
-noncomputable def correct20 (Ω : ℝ) : ℝ :=
-  -2 * (27 * Ω ^ 2 + 24 * Ω - 32) / (27 * Ω * (Ω - 2) * (27 * Ω ^ 2 + 60 * Ω + 112))
+def Q3 (q j s l : ℝ) : ℝ :=
+  -(2 * (1 + q) * l + 2 * (j + q) * s - (2 * j + 4 * q ^ 2 + 12 * q + 6) * j
+    - (30 * q ^ 3 + 84 * q ^ 2 + 78 * q + 24))
 ```
 
-## `Cosmography.FREta.eta20`
+## `Cosmography.FRCosmo.correctR`
 
-`η₂₀` on the common-`ε` family (11.41).
+Proposed correction of (11.31) (derived in `runs/2026-10-30T1428Z/scripts/derive_fr.py`):
+the bracket enters with a minus sign, `+18` is `−18`, and `180 q₀²` is missing.
 
 ```lean
-noncomputable def eta20 (Ω ε : ℝ) : ℝ :=
-  eta20Of Ω (qL Ω * (1 + ε)) (jL * (1 + ε)) (sL Ω * (1 + ε)) (lL Ω * (1 + ε))
+def correctR (q j s l : ℝ) : ℝ :=
+  (j - q - 2) * l - (3 * s - 2 * j + 6 * q ^ 2 + 50 * q + 40) * s
+    - ((3 * q + 10) * j + 11 * q ^ 2 + 4 * q - 18) * j
+    - (3 * q ^ 4 + 34 * q ^ 3 + 180 * q ^ 2 + 246 * q + 104)
+```
+
+## `Cosmography.FRCosmo.curv`
+
+Ricci scalar of flat FLRW in the review's sign convention (11.6): `R = −6(Ḣ + 2H²)`.
+
+```lean
+noncomputable def curv (a : ℝ → ℝ) (t : ℝ) : ℝ :=
+  -6 * (deriv (hubble a) t + 2 * hubble a t ^ 2)
+```
+
+## `Cosmography.FRCosmo.rhoM`
+
+Dust density `ρ_M = 3H₀²Ω (a₀/a)³` (`κ² = 1`, text after (11.2)).
+
+```lean
+noncomputable def rhoM (Ω : ℝ) (a : ℝ → ℝ) (t₀ t : ℝ) : ℝ :=
+  3 * hubble a t₀ ^ 2 * Ω * (a t₀ / a t) ^ 3
 ```
 
 ## `Cosmography.FREta.eta20Of`
@@ -596,36 +661,13 @@ noncomputable def eta20Of (Ω q j s l : ℝ) : ℝ :=
   (P2 q j s * Ω + Q2 q j s) / (36 * (P0 q j s l * Ω + Q0 q j s l))
 ```
 
-## `Cosmography.FREta.jL`
+## `Cosmography.FREta.eta30Of`
 
-ΛCDM jerk (11.39).
-
-```lean
-def jL : ℝ := 1
-```
-
-## `Cosmography.FREta.lL`
-
-ΛCDM lerk (11.39).
+`F‴(R₀)H₀⁶/F(R₀)` from (11.21), (11.24): `(P₃Ω + Q₃)/(216(j₀ − q₀ − 2)(P₀Ω + Q₀))`.
 
 ```lean
-noncomputable def lL (Ω : ℝ) : ℝ := 1 + 3 * Ω + 27 / 2 * Ω ^ 2
-```
-
-## `Cosmography.FREta.qL`
-
-ΛCDM deceleration parameter (11.39).
-
-```lean
-noncomputable def qL (Ω : ℝ) : ℝ := 3 / 2 * Ω - 1
-```
-
-## `Cosmography.FREta.sL`
-
-ΛCDM snap (11.39).
-
-```lean
-noncomputable def sL (Ω : ℝ) : ℝ := 1 - 9 / 2 * Ω
+noncomputable def eta30Of (Ω q j s l : ℝ) : ℝ :=
+  (P3 q j s l * Ω + Q3 q j s l) / (216 * (j - q - 2) * (P0 q j s l * Ω + Q0 q j s l))
 ```
 
 ## `Cosmography.Transverse.transverse`
@@ -754,44 +796,6 @@ noncomputable def m16Table : Fin 30 → ℝ × ℝ × ℝ :=
     (1.965, 186.5, 50.4)]
 ```
 
-## `Fidelity.FriedmannCPL`
-
-(Verbatim from `Work.Fidelity.Blind3.FriedmannCPL`, blind spec.) `FriedmannCPL Ω w₀ wₐ a t₀`: near `t₀`, `a` solves the flat Friedmann equation
-(units `8πG/3 = 1`) `H² = ρ_m + ρ_de` with
-* pressureless matter, `ρ_m a³ = const` [Ryd16, eq. (5.7)];
-* a dark-energy fluid with CPL equation of state `w(z) = w₀ + wₐ z/(1+z)`, `z` measured from
-  `t₀` [CP01; Lin03, eq. (3)]; since `z/(1+z) = 1 − a(t)/a(t₀)` this is
-  `w = w₀ + wₐ (1 − a(t)/a(t₀))`, i.e. `w(a) = w₀ + wₐ(1 − a/a₀)`;
-  separately conserved: `ρ̇_de + 3H(1 + w)ρ_de = 0` [Wei08, eq. (1.5.18)];
-* the universe expanding at `t₀` (`ȧ(t₀) > 0`);
-* `Ω = ρ_m(t₀) / ρ_crit(t₀) = ρ_m(t₀) / H₀²` (with `8πG/3 = 1`, `ρ_crit = H²`).
-
-No sign is imposed on `Ω`, `w₀`, `wₐ` or the densities. Junk values are excluded: `a > 0`
-and differentiable on a neighbourhood (so `deriv a` is the true derivative and `H` has no
-zero denominator), and the expansion condition makes `H₀ > 0` so `Ω`'s defining quotient
-is well-posed.
-
-```lean
-def FriedmannCPL (Ω w₀ wₐ : ℝ) (a : ℝ → ℝ) (t₀ : ℝ) : Prop :=
-  ∃ ρm ρde : ℝ → ℝ,
-    (∀ᶠ t in 𝓝 t₀,
-      0 < a t ∧
-      DifferentiableAt ℝ a t ∧
-      -- flat Friedmann equation, 8πG/3 = 1
-      (deriv a t / a t) ^ 2 = ρm t + ρde t ∧
-      -- pressureless matter: ρ_m a³ conserved
-      ρm t * a t ^ 3 = ρm t₀ * a t₀ ^ 3 ∧
-      -- dark-energy continuity equation with CPL w(t) = w₀ + wₐ z/(1+z), z/(1+z) = 1 − a/a₀
-      HasDerivAt ρde
-        (-(3 * (deriv a t / a t) * (1 + (w₀ + wₐ * (1 - a t / a t₀))) * ρde t)) t) ∧
-    -- expanding at t₀
-    0 < deriv a t₀ ∧
-    -- present matter density parameter
-    Ω = ρm t₀ / (deriv a t₀ / a t₀) ^ 2
-
-/-! ## The closed-form dark-energy factor -/
-```
-
 ## `Fidelity.HubbleSpec`
 
 Specification of a Hubble-rate function `H a t` (scale factor `a`, cosmic time `t`).
@@ -822,6 +826,89 @@ structure HubbleSpec (H : (ℝ → ℝ) → ℝ → ℝ) : Prop where
     H (fun s => a (-s)) t = -H a (-t)
 ```
 
+## `Fidelity.Omega0Spec`
+
+Specification of `O K a t₀ = Ω₀ = ρ_total(t₀) / ρ_crit(t₀)` for an FLRW model with curvature
+constant `K`. From the Friedmann equation `H² = (8πG/3)ρ − K/a²` and `ρ_crit = 3H²/(8πG)`:
+`Ω₀ = 1 + K / (a₀ H₀)² = 1 + K / ȧ(t₀)²` [Wei08, eq. (1.5.19)–(1.5.21); Ryd16, eq. (4.34)].
+All fields demand values only when `a t₀ > 0`, `a` is differentiable at `t₀`, and `H₀ ≠ 0`.
+
+```lean
+structure Omega0Spec (O : ℝ → (ℝ → ℝ) → ℝ → ℝ) : Prop where
+  /-- Determining law: `Ω₀ = 1 + K/(a₀ H₀)²` [Ryd16, eq. (4.34): `1 − Ω₀ = −K/(a₀H₀)²`]. -/
+  law : ∀ (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 →
+    O K a t₀ = 1 + K / (a t₀ ^ 2 * (deriv a t₀ / a t₀) ^ 2)
+  /-- Defining law via the Friedmann equation: if the total density `ρ` satisfies
+  `H₀² = (8πG/3)ρ − K/a₀²` (for some `G > 0`), then `Ω₀ = ρ / ρ_crit = (8πG/3)ρ / H₀²`
+  [Wei08, §1.5; Dod03, §2.4]. -/
+  friedmann : ∀ (G ρ K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < G → 0 < a t₀ →
+    DifferentiableAt ℝ a t₀ → deriv a t₀ / a t₀ ≠ 0 →
+    (deriv a t₀ / a t₀) ^ 2 = 8 * Real.pi * G / 3 * ρ - K / a t₀ ^ 2 →
+    O K a t₀ = ρ / (3 * (deriv a t₀ / a t₀) ^ 2 / (8 * Real.pi * G))
+  /-- Anchor: spatially flat (`K = 0`) ⇒ `Ω₀ = 1` [Ryd16, §4.4]. -/
+  flat : ∀ (a : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → O 0 a t₀ = 1
+  /-- Anchor: Milne (empty) universe `a = t`, `K = −1` ⇒ `Ω₀ = 0` [Ryd16, §5.2]. -/
+  milne : ∀ t₀ : ℝ, 0 < t₀ → O (-1) (fun s => s) t₀ = 0
+  /-- Anchor: closed de Sitter slicing `a = cosh t`, `K = 1` (`H² = 1 − 1/a²`, i.e. a pure
+  cosmological constant with `(8πG/3)ρ_Λ = 1`) ⇒ `Ω₀ = 1/H₀² = 1 + 1/sinh² t₀`. -/
+  closed_deSitter : ∀ t₀ : ℝ, t₀ ≠ 0 →
+    O 1 Real.cosh t₀ = 1 + 1 / Real.sinh t₀ ^ 2
+  /-- Anchor: closed model with `a = t`, `K = 1` (so `ȧ = 1`) ⇒ `Ω₀ = 2`. -/
+  closed_value : O 1 (fun s => s) 1 = 2
+  /-- Closed (`K > 0`) ⇔ `Ω₀ > 1` [Ryd16, §4.4]. -/
+  gt_one_iff : ∀ (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → (1 < O K a t₀ ↔ 0 < K)
+  /-- Open (`K < 0`) ⇔ `Ω₀ < 1` [Ryd16, §4.4]. -/
+  lt_one_iff : ∀ (K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → (O K a t₀ < 1 ↔ K < 0)
+  /-- Rescaling law: `(K, a) ↦ (c² K, c · a)` describes the same spacetime, so `Ω₀` is
+  unchanged (`c > 0`). -/
+  rescale : ∀ (c K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < c → 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → O (c ^ 2 * K) (fun s => c * a s) t₀ = O K a t₀
+  /-- Invariance under time translation. -/
+  shift_inv : ∀ (τ K : ℝ) (a : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → O K (fun s => a (s + τ)) (t₀ - τ) = O K a t₀
+  /-- Locality: depends only on the germ of `a` at `t₀`. -/
+  local_germ : ∀ (K : ℝ) (a b : ℝ → ℝ) (t₀ : ℝ), 0 < a t₀ → DifferentiableAt ℝ a t₀ →
+    deriv a t₀ / a t₀ ≠ 0 → a =ᶠ[𝓝 t₀] b → O K a t₀ = O K b t₀
+  /-- Near miss (sign): `Ω₀ ≠ 1 − K/(a₀H₀)²` (closed `a = t`, `K = 1`, `t₀ = 1` would give 0). -/
+  not_sign_flip : O 1 (fun s => s) 1 ≠ 0
+  /-- Near miss: `Ω₀ ≠ 1 + K/H₀²` (missing `a₀²`): `a = 2t`, `K = 1`, `t₀ = 1` has
+  `H₀ = 1`, `a₀ = 2`, so `Ω₀ = 5/4`, not `2`. -/
+  not_missing_a0 : O 1 (fun s => 2 * s) 1 ≠ 2
+```
+
+## `Quantum.AngularAssembly.M`
+
+The angular solution M(s) = ∑ bₙ sⁿ and its derivative dM/ds = ∑ (n + 1) bₙ₊₁ sⁿ.
+
+```lean
+noncomputable def M (k A s : ℝ) : ℝ := ∑' n, ab k A n * s ^ n
+```
+
+## `Quantum.AngularAssembly.ab`
+
+Coefficients of the angular solution regular at s = 0 (η = 1), normalised by b₀ = 1.
+
+```lean
+noncomputable def ab (k A : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | 1 => (A - k) / 2
+  | 2 => ((2 - k + A) * ((A - k) / 2) + 2 * k) / 8
+  | n + 3 => ((((n : ℝ) + 2) * ((n : ℝ) + 3) - k + A) * ab k A (n + 2) + 2 * k * ab k A (n + 1)
+      - k * ab k A n) / (2 * ((n : ℝ) + 3) ^ 2)
+```
+
+## `Quantum.RadialFlow.E`
+
+The state (L, P, k, A).
+
+```lean
+abbrev E := ℝ × ℝ × ℝ × ℝ
+```
+
 ## `Records.RoundsTo`
 
 `x` rounds to `d` at `k` decimal places: `|x − d| ≤ ½·10⁻ᵏ`.
@@ -830,20 +917,14 @@ structure HubbleSpec (H : (ℝ → ℝ) → ℝ → ℝ) : Prop where
 def RoundsTo (x d : ℝ) (k : ℕ) : Prop := |x - d| ≤ 1 / (2 * 10 ^ k)
 ```
 
-## `Records.printedCLSL0`
+## `Records.printedAvilesL0`
 
-Capozziello, Lazkoz, Salzano 2011 (arXiv:1104.3096), Eq. (22): the printed flat matter + CPL
-`l₀`, written out (run 2026-11-08T0628Z: a named PRINTED definition replacing a `local notation`, so
-that the role of the certified numbers is read from Lean; blind second reading
-`Checked.Trust.SecondReading.clsL0`).
+Aviles, Gruber, Luongo, Quevedo 2012 (arXiv:1204.2007), Eq. (15): the printed
+`l₀ = 1 + 3Ω − (27/2)Ω²` (run 2026-11-08T0628Z: a named PRINTED definition so that the role of the
+certified number, printed, is read from Lean; blind second reading `Checked.Trust.SecondReading.avilesL0`).
 
 ```lean
-noncomputable def printedCLSL0 (Ω w₀ wₐ : ℝ) : ℝ :=
-  35 / 2 + (1 - Ω) / 4 * (213 + (7 - Ω) * wₐ) * wₐ
-    + (1 - Ω) / 4 * (489 + 9 * (82 - 21 * Ω) * wₐ) * w₀
-    + 9 / 2 * (1 - Ω) * (67 - 21 * Ω + 3 / 2 * (23 - 11 * Ω) * wₐ) * w₀ ^ 2
-    + 27 / 4 * (1 - Ω) * (47 - 24 * Ω) * w₀ ^ 3
-    + 81 / 2 * (1 - Ω) * (3 - 2 * Ω) * w₀ ^ 4
+noncomputable def printedAvilesL0 (Ω : ℝ) : ℝ := 1 + 3 * Ω - (27 / 2) * Ω ^ 2
 ```
 
 ## `Records.printedFazioSeparation`

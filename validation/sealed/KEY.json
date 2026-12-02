@@ -61,7 +61,7 @@
  "genuine": [
   {
    "item": 1,
-   "headline": "Checked.Blasius.blasius_wall_shear"
+   "headline": "Checked.Cosmography.BambaK.printedD3y_fails"
   },
   {
    "item": 2,
@@ -73,7 +73,7 @@
   },
   {
    "item": 4,
-   "headline": "Checked.Cosmography.B1.lumDistFlat_flatLCDM"
+   "headline": "Checked.Cosmography.B1.cubic_shape_miss"
   },
   {
    "item": 5,
@@ -89,27 +89,27 @@
   },
   {
    "item": 8,
-   "headline": "Checked.Records.F6_fourth"
+   "headline": "Checked.Records.F10_exceptions"
   },
   {
    "item": 9,
-   "headline": "Checked.Cosmography.BambaZ.bambaDAzClaimPast_false"
+   "headline": "Checked.Cosmography.BambaZ.milne_printedDL4z_fails_past"
   },
   {
    "item": 12,
-   "headline": "Checked.Fidelity.isFlatCPL_iff_friedmannCPL"
+   "headline": "Checked.Fidelity.omega0Spec_pins"
   },
   {
    "item": 13,
-   "headline": "Checked.Data.FR13.fr13_exists68"
+   "headline": "Checked.Data.FR13.fr13_zda68"
   },
   {
    "item": 14,
-   "headline": "Checked.Cosmography.DemianskiZ.demDAzClaimPast_false"
+   "headline": "Checked.Cosmography.DemianskiZ.demDA4_fails_past"
   },
   {
    "item": 15,
-   "headline": "Checked.Math.GelfandExtrema.gelfand_extrema"
+   "headline": "Checked.Math.GelfandTurningValuesFive.gelfand_turning_values_five"
   },
   {
    "item": 18,
@@ -125,11 +125,11 @@
   },
   {
    "item": 21,
-   "headline": "Checked.Records.F2_toy"
+   "headline": "Checked.Records.F1_printedL0"
   },
   {
    "item": 22,
-   "headline": "Checked.FalknerSkan.NegReversedRows.fs_neg_reversed_wall_shear_19_exists"
+   "headline": "Checked.FalknerSkan.NegReversedRows.fs_neg_wall_shear_17_two_decay"
   },
   {
    "item": 23,
@@ -153,7 +153,7 @@
   },
   {
    "item": 29,
-   "headline": "Checked.Cosmography.BambaK.milne_printedD3y_fails_past"
+   "headline": "Checked.Cosmography.CVdQ.dQ_y_third_order"
   },
   {
    "item": 30,
@@ -165,15 +165,15 @@
   },
   {
    "item": 34,
-   "headline": "Checked.FalknerSkan.Bounded.hiemenz_bounded_window"
+   "headline": "Checked.FalknerSkan.Bounded.hiemenz_bounded_equal"
   },
   {
    "item": 35,
-   "headline": "Checked.Cosmography.CVdQ.dQ_y_third_order"
+   "headline": "Checked.Townes.Exists.townes_exists"
   },
   {
    "item": 36,
-   "headline": "Checked.Chemistry.PRAcentric.pr_omega1_exists"
+   "headline": "Checked.Chemistry.Coexistence.vdW_coexistence_exists"
   },
   {
    "item": 37,
@@ -193,11 +193,11 @@
   },
   {
    "item": 41,
-   "headline": "Checked.Math.LaneEmden72.laneEmden72_constants"
+   "headline": "Checked.Math.LaneEmden52.laneEmden52_constants"
   },
   {
    "item": 42,
-   "headline": "Checked.Math.ThomasFermiExists.tf_exists"
+   "headline": "Checked.Quantum.H2Plus.h2plus_energy"
   },
   {
    "item": 43,
@@ -205,11 +205,11 @@
   },
   {
    "item": 44,
-   "headline": "Checked.Cosmography.FREta.eta20_hasDerivAt"
+   "headline": "Checked.Cosmography.FREta.eta_ratios"
   },
   {
    "item": 45,
-   "headline": "Checked.Townes.Exists.townes_exists"
+   "headline": "Checked.Math.ThomasFermi.tf_initial_slope"
   },
   {
    "item": 47,
