@@ -1379,3 +1379,6 @@
 ## 2026-12-02T1828Z (scheduled; part 1 by rotation under `LOCK`)
 - Four hypotheses NEEDED, open 12 → 8: the wall stream function and wall velocity of the printed-overshoot statement (β = −0.1988; chains from moved wall values into the invariant slow region, no shooting), and the positive shear of the monotone bound and of the decay-class comparison at β = −1/10 (a solution that overshoots and returns to one from above: new invariance and limit lemmas `Checked/FSRev/RUpInv.lean`).
 - CI repair: the checked job had been red since 8bb89ec on the word "axiom" in a module doc; `records_check.py` now runs the token step it had skipped. Run README `runs/2026-12-02T1828Z/README.md`.
+
+## 2026-12-02T2028Z (scheduled; parts 2/5 by rotation under `LOCK`, then the external test)
+- H₂⁺: the second blind reader's stronger reading (twice differentiable up to the ends, even angular factor) proved for the certified witness, so the energy window holds under both blind readings (`Work/Quantum/H2PlusRegular.lean`). Run README `runs/2026-12-02T2028Z/README.md`.

@@ -665,6 +665,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Files: run README, section What we did; LEDGER.
 - `Checked/Quantum/H2Plus.lean`, `Checked/Quantum/` (twenty modules), `Checked/Trust/SecondReadingH2Plus.lean`, `Work/Quantum/H2PlusBlindBClosed.lean`.
 
+## H₂⁺ reader B's reading proved (run 2026-12-02T2028Z)
+- `Work/Quantum/H2PlusRegular.lean` (`series_contDiffOn`, `flux_contDiffOn`, `radial_C2`, `angular_C2`, `freezeRegular_of_certificate`, `freezeRegular`, `blindB`).
+
 ## Readers' disagreements checked per statement (run 2026-12-02T1428Z)
 - `Checked/Trust/Reading.lean` (documentation), `Checked/Trust/NonVacuity.lean` (`replaceConst`, `occursConst`, `projectConst`, `indirectUses`, `readingObligation`, `specNonemptyObligation`, `reading%`, `spec_nonempty%`, `reading_iff%`), `Checked/Trust/ReadingEF.lean` (`crit_iff_E/F`, `coex_iff_E/F`, `crit_E/F`, 55 readings with their `…_iff` lemmas, seven `Nonempty` theorems, controls), `scripts/trust/Claims.lean` (`blindSpecNote`).
 
