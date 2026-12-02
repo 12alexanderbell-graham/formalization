@@ -1,0 +1,2 @@
+# closure: 335 files, 48720 lines; external packages: {'Mathlib': 335}
+# hits: none

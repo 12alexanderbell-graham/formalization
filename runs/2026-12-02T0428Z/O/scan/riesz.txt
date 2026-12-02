@@ -1,0 +1,2 @@
+# closure: 824 files, 65638 lines; external packages: {'Mathlib': 822, 'FixedPointTheorems': 1}
+# hits: none
