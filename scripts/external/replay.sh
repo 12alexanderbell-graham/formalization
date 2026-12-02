@@ -294,7 +294,8 @@ for e in ${EXTRA:-}; do
   # closure printing only some of its theorems' axioms would have passed with the rest unchecked)
   case "$mod" in
     Readings.*) ;;
-    *) lake env lean --run "$HERE/module_axioms.lean" "$mod" "${THMS[@]}" > "axioms_$mod.log" 2>&1; tail -1 "axioms_$mod.log"
+    *) lake env lean --run "$HERE/module_axioms.lean" "$mod" "${THMS[@]}" > "axioms_$mod.log" 2>&1 || true  # set -e: never exit before the reason is printed
+       tail -1 "axioms_$mod.log"
        python3 "$HERE/check_axioms.py" "axioms_$mod.log" && ! grep -q "AXIOM DECLARED" "axioms_$mod.log" \
          || { grep -E "NON-STANDARD|AXIOM DECLARED" "axioms_$mod.log"; echo "FAIL: $mod axioms"; exit 1; } ;;
   esac
