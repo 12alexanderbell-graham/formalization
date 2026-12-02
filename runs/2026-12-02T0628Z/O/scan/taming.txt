@@ -1,0 +1,3 @@
+custom syntax	OAI/Geometry/TamingCompatibility/Hodge/HodgeManifoldKernelExtension.lean:17	local notation "" => 𝓘(ℝ,E)
+# closure: 582 files, 83060 lines; external packages: {'Mathlib': 582}
+# hits: custom syntax 1

@@ -1,0 +1,8 @@
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/Cut.lean:111	local notation "" => MvPolynomial (Σ i, Fin (d i + e i)) ℚ
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/Cut.lean:112	local notation "" => FractionRing (MvPolynomial (Σ i, Fin (d i + e i)) ℚ)
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/RenameFraction.lean:31	local notation "" => MvPolynomial (Σ i, Fin (n i)) ℚ
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/RenameFraction.lean:32	local notation "" => FractionRing P
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/RenameFraction.lean:114	local notation "" => MvPolynomial (Σ i, Fin (n i)) ℚ
+custom syntax	OAI/Combinatorics/Chromatic/Shuffle/RenameFraction.lean:115	local notation "" => FractionRing P
+# closure: 549 files, 74584 lines; external packages: {'Mathlib': 549}
+# hits: custom syntax 6
