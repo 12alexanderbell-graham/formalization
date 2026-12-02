@@ -636,3 +636,6 @@ import Work.Quantum.H2PlusConditional
 import Work.Quantum.RegularUnique
 import Work.Quantum.AngularCert
 import Work.Quantum.FrobCert
+import Work.Quantum.RadialCompare
+import Work.Quantum.RadialSteps
+import Work.Quantum.RadialCert

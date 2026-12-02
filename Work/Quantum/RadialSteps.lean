@@ -17,7 +17,7 @@ of order one, so outward rounding to 2⁻²⁰⁰ costs nothing.
   (data (1, 0) and (0, 1)) with weights L(t₀) and hP(t₀)/(t₀² − 1) (the series solves the system, `flux_hasDerivAt`,
   and equals f by uniqueness, `unique_from`);
 * `boxStep`, `boxStep_sound`: the same on intervals: a box holding f(t₀) is mapped to a box holding f(t₀ + h);
-* `frob_box`: an enclosure of the Frobenius state (RL(1), RL′(1)) at ξ = 2, with the derivative partial sum.
+* `frobBox`, `frobBox_sound`: an enclosure of the Frobenius state (RL(1), RL′(1)) at ξ = 2, with the derivative partial sum.
 
 No floating point; the numbers are in `RadialCert`.
 -/
