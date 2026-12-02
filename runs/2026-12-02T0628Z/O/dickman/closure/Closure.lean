@@ -9,10 +9,11 @@ Links.
   evaluated at iteration `⌈u⌉`); the readers characterise ρ by the text (continuous on `[0,∞)`, `1` on `[0,1]`,
   `u ρ'(u) = −ρ(u−1)` for `u > 1`) and quantify over every such ρ. `rho_eq` proves that every function with the
   readers' properties equals the frozen ρ on `[0, ∞)` (fundamental theorem of calculus on `[1,u]`, induction on
-  the iteration), so the frozen limit is the readers' limit. This also proves reader A's uniqueness reading. Reader
-  A's existence reading (some function has the properties) is not proved here: until it is, a reader's theorem
-  quantified over all such ρ would be vacuous if none existed — the frozen statements do not say that their ρ has
-  the text's properties (NOT checked: that the frozen construction is continuous and solves the delay equation).
+  the iteration), so the frozen limit is the readers' limit. This also proves reader A's uniqueness reading. Conversely `rho_isDick` proves that the frozen construction has
+  the text's properties (continuous on `[0,∞)` by induction on `[0, n]`, the integral equation from the iteration's
+  stabilisation, the derivative by the fundamental theorem of calculus), which closes reader A's existence reading
+  and shows the readers' theorems, quantified over all such ρ, are not vacuous: the frozen ρ is the Dickman–de
+  Bruijn function.
 * **P⁺.** Every reader's `P⁺(n)` (largest element of `n.primeFactors`, by `max'` or `sup id`) is Mathlib's
   `Nat.maxPrimeFac n` for `n ≥ 2` (both are the greatest prime divisor).
 * **Counting.** `(1/X) · #` is the frozen `#/X`; reader C's `ncard {n | 2 ≤ n ∧ n ≤ X ∧ …}` is the frozen
@@ -189,8 +190,107 @@ theorem closure_C (hJ : type_of% @joint_law) (hI : type_of% @increasing_order) (
     rw [ncard_eq _ X hX]
     exact (density_eq _ _ (fun n hn => by rw [ppC n (by omega), ppC (n + 1) (by omega)]) X).symm
 
+/-! ## The frozen ρ has the text's properties (non-vacuity of the readings, and the frozen ρ is the Dickman function) -/
+
+section Exists
+
+open DelayConstruction
+
+theorem stab : ∀ n : ℕ, ∀ u : ℝ, 0 ≤ u → u ≤ n → stepApprox (-1) (n + 1) u = stepApprox (-1) n u
+  | 0, u, h0, hn => by
+    have hu : u = 0 := le_antisymm (by simpa using hn) h0
+    subst hu
+    simp only [stepApprox, max_eq_left zero_le_one, intervalIntegral.integral_same, mul_zero, add_zero]
+  | n + 1, u, h0, hn => by
+    show 1 + (-1) * ∫ t in (1 : ℝ)..max 1 u, kernel (stepApprox (-1) (n + 1)) t =
+      1 + (-1) * ∫ t in (1 : ℝ)..max 1 u, kernel (stepApprox (-1) n) t
+    congr 2
+    refine intervalIntegral.integral_congr fun t ht => ?_
+    rw [Set.uIcc_of_le (le_max_left 1 u)] at ht
+    have hmax : max 1 u ≤ (n : ℝ) + 1 := max_le (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) (by push_cast at hn; linarith)
+    simp only [kernel]
+    rw [stab n (t - 1) (by linarith [ht.1]) (by linarith [ht.2])]
+
+theorem stab_add (n : ℕ) (u : ℝ) (h0 : 0 ≤ u) (hn : u ≤ n) :
+    ∀ k : ℕ, stepApprox (-1) (n + k) u = stepApprox (-1) n u
+  | 0 => rfl
+  | k + 1 => by
+    rw [← add_assoc, stab (n + k) u h0 (by push_cast; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]),
+      stab_add n u h0 hn k]
+
+theorem step_rho (n : ℕ) (u : ℝ) (h0 : 0 ≤ u) (hn : u ≤ n) : stepApprox (-1) n u = Dickman.rho u := by
+  have hm : ⌈u⌉₊ ≤ n := Nat.ceil_le.2 hn
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
+  exact stab_add ⌈u⌉₊ u h0 (Nat.le_ceil u) k
+
+/-- The integral equation of the frozen ρ. -/
+theorem rho_int (u : ℝ) (h0 : 0 ≤ u) :
+    Dickman.rho u = 1 - ∫ t in (1 : ℝ)..max 1 u, Dickman.rho (t - 1) / t := by
+  rw [← step_rho (⌈u⌉₊ + 1) u h0 (by push_cast; linarith [Nat.le_ceil u])]
+  show 1 + (-1) * ∫ t in (1 : ℝ)..max 1 u, kernel (stepApprox (-1) ⌈u⌉₊) t = _
+  rw [neg_one_mul, ← sub_eq_add_neg]
+  congr 1
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [Set.uIcc_of_le (le_max_left 1 u)] at ht
+  simp only [kernel]
+  rw [max_eq_right ht.1, step_rho ⌈u⌉₊ (t - 1) (by linarith [ht.1])]
+  have : max 1 u ≤ (⌈u⌉₊ : ℝ) + 1 := max_le (by linarith [(Nat.cast_nonneg ⌈u⌉₊ : (0 : ℝ) ≤ _)]) (by linarith [Nat.le_ceil u])
+  linarith [ht.2]
+
+theorem g_cont (S : Set ℝ) (hR : ContinuousOn Dickman.rho S) (T : Set ℝ) (hT : ∀ t ∈ T, t - 1 ∈ S ∧ t ≠ 0) :
+    ContinuousOn (fun t : ℝ => Dickman.rho (t - 1) / t) T :=
+  ContinuousOn.div (hR.comp (continuousOn_id.sub continuousOn_const) fun t ht => (hT t ht).1)
+    continuousOn_id fun t ht => (hT t ht).2
+
+theorem rho_cont_Icc : ∀ n : ℕ, ContinuousOn Dickman.rho (Set.Icc 0 (n : ℝ))
+  | 0 => by simp only [Nat.cast_zero, Set.Icc_self]; exact continuousOn_singleton _ _
+  | n + 1 => by
+    have hg : ContinuousOn (fun t : ℝ => Dickman.rho (t - 1) / t) (Set.uIcc 1 ((n : ℝ) + 1)) := by
+      rw [Set.uIcc_of_le (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])]
+      exact g_cont _ (rho_cont_Icc n) _ fun t ht => ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, by linarith [ht.1]⟩
+    have hF := intervalIntegral.continuousOn_primitive_interval (μ := MeasureTheory.volume)
+      (hg.integrableOn_compact isCompact_uIcc)
+    have hmax : ContinuousOn (fun u : ℝ => max 1 u) (Set.Icc 0 ((n + 1 : ℕ) : ℝ)) :=
+      (continuous_const.max continuous_id).continuousOn
+    have hcomp := (continuousOn_const (c := (1 : ℝ))).sub (hF.comp hmax fun u hu => by
+      rw [Set.uIcc_of_le (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])]
+      push_cast at hu
+      exact ⟨le_max_left _ _, max_le (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) hu.2⟩)
+    exact hcomp.congr fun u hu => rho_int u hu.1
+
+theorem rho_cont : ContinuousOn Dickman.rho (Set.Ici 0) := by
+  intro x hx
+  have hN : x < ((⌈x⌉₊ + 1 : ℕ) : ℝ) := by push_cast; linarith [Nat.le_ceil x]
+  refine ((rho_cont_Icc (⌈x⌉₊ + 1)) x ⟨hx, hN.le⟩).mono_of_mem_nhdsWithin ?_
+  exact mem_nhdsWithin.2 ⟨Set.Iio _, isOpen_Iio, hN, fun y hy => ⟨hy.2, le_of_lt hy.1⟩⟩
+
+theorem rho_isDick : IsDick Dickman.rho := by
+  refine ⟨rho_cont, fun u h0 h1 => ?_, fun u hu => ?_⟩
+  · rw [rho_int u h0, max_eq_left h1, intervalIntegral.integral_same, sub_zero]
+  · have hg : ContinuousOn (fun t : ℝ => Dickman.rho (t - 1) / t) (Set.Ioi 1) :=
+      g_cont _ rho_cont _ fun t ht => ⟨by show (0 : ℝ) ≤ t - 1; linarith [show (1 : ℝ) < t from ht],
+        by linarith [show (1 : ℝ) < t from ht]⟩
+    have hint : IntervalIntegrable (fun t : ℝ => Dickman.rho (t - 1) / t) MeasureTheory.volume 1 u := by
+      refine ContinuousOn.intervalIntegrable ?_
+      rw [Set.uIcc_of_le hu.le]
+      exact g_cont _ rho_cont _ fun t ht => ⟨by show (0 : ℝ) ≤ t - 1; linarith [ht.1], by linarith [ht.1]⟩
+    have hd := (intervalIntegral.integral_hasDerivAt_right hint
+      (hg.stronglyMeasurableAtFilter isOpen_Ioi u hu) (hg.continuousAt (Ioi_mem_nhds hu))).const_sub 1
+    rw [← neg_div] at hd
+    refine hd.congr_of_eventuallyEq ?_
+    filter_upwards [Ioi_mem_nhds hu] with v hv
+    rw [rho_int v (by linarith [show (1 : ℝ) < v from hv]), max_eq_right (le_of_lt hv)]
+
+/-- Reader A's existence reading, from the frozen construction. -/
+theorem existsA : type_of% @ReaderA.reading_dickmanRho_exists :=
+  ⟨Dickman.rho, rho_isDick.1, rho_isDick.2.1, fun u hu => ⟨_, rho_isDick.2.2 u hu, by
+    field_simp⟩⟩
+
+end Exists
+
 end TargetO.Dickman
 
 #print axioms TargetO.Dickman.closure_A
 #print axioms TargetO.Dickman.closure_B
 #print axioms TargetO.Dickman.closure_C
+#print axioms TargetO.Dickman.existsA
