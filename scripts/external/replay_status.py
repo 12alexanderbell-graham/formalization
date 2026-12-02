@@ -74,13 +74,23 @@ def main():
     for r in runs:
         jobs, p = [], 1
         while True:
-            d = api(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100&page={p}")
+            d = api(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100&page={p}&filter=all")
             if not d:
                 break
             jobs += d['jobs']
             if len(d['jobs']) < 100:
                 break
             p += 1
+        # Run 2026-12-02T1628Z (annex LIV): a lost leanchecker shard is re-run alone (`gh api -X POST
+        # .../actions/jobs/<id>/rerun`, same run, same build artifact); the default job listing then returns only
+        # the latest attempt's jobs (the re-run shard), and the line's replay job would vanish from this run.
+        # List every attempt and keep, per job name, the most recent attempt.
+        best = {}
+        for j in jobs:
+            k = j['name']
+            if k not in best or (j.get('run_attempt') or 1) > (best[k].get('run_attempt') or 1):
+                best[k] = j
+        jobs = list(best.values())
         rep, lc = {}, collections.defaultdict(dict)
         for j in jobs:
             m = re.match(r'replay \((.*)\)$', j['name'])
