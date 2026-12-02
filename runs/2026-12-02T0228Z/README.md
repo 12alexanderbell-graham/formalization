@@ -35,5 +35,5 @@ Parts 2/5 by rotation (part 1 at 1228Z, part 3 at 1028Z, parts 2/5 at 0828Z; run
 
 ## End
 - Local: `lake build Work.Quantum.RadialCert` (with `RadialCompare`, `RadialSteps`; RadialCert 434 s, the 20 kernel checks; no error); `#print axioms` of `h2plus_freeze`, `underAll_a`, `overAll_b`: `propext, Classical.choice, Quot.sound`; no `sorry`/`axiom`/`native_decide` in the new modules (referee's scan of all 20 imported Work modules too). `Work.lean` imports the three modules. No `Checked` file changed, so no relock or claims regeneration.
-- CI: the final push's Lean judge run is read by the next run (section Next).
+- CI: the final push 383a1f0 runs Lean judge **46801840503** (queued when this run ended); the next run reads it first (section Next).
 - Message to Alexander (L.2): sent (major result: the H₂⁺ freeze proved in Work).
