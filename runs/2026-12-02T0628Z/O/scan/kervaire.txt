@@ -1,0 +1,4 @@
+custom syntax	OAI/GroupTheory/Kervaire/IncidenceSpaces.lean:145	local notation "" => Matrix I I ℂ
+custom syntax	OAI/GroupTheory/Kervaire/IncidenceSpaces.lean:146	local notation "" => skewAdjoint.submodule ℝ M
+# closure: 47 files, 11273 lines; external packages: {'Mathlib': 1}
+# hits: custom syntax 2
