@@ -345,4 +345,118 @@ elab "dropped% " id:ident i:num j:num : term => do
   let c ← realizeGlobalConstNoOverloadWithInfo id
   dropPartObligation (← getConstInfo c).type i.getNat j.getNat
 
+
+/-! ### Readings of a headline through a blind reader's specification (run 2026-12-02T1428Z; documented in
+`Checked/Trust/Reading.lean`) -/
+
+/-- `stmt` with every occurrence of the constant `d` replaced by `p`. -/
+def replaceConst (stmt : Expr) (d : Name) (p : Expr) : Expr :=
+  stmt.replace fun e => if e.isConstOf d then some p else none
+
+/-- Does the constant `d` occur in `stmt`? -/
+def occursConst (stmt : Expr) (d : Name) : Bool :=
+  (stmt.find? fun e => e.isConstOf d).isSome
+
+/-- Is the constant `c` defined in this project (a `Checked` or `Work` module, or the current file)? Library
+constants (Mathlib, Lean) cannot mention a project definition, so the search below never enters them. -/
+def projectConst (env : Environment) (c : Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | none => true
+  | some i =>
+    let m := env.header.moduleNames[i.toNat]!
+    (`Checked).isPrefixOf m || (`Work).isPrefixOf m
+
+/-- The constants of `stmt` other than `d` through whose definitions (transitively, through project constants:
+values, types, constructors) `d` is reached. A reading replaces only the occurrences of `d` written in the
+statement, so it is refused when this list is not empty (adversarial review, run 2026-12-02T1428Z: a statement
+`g 1 ∧ d 0` with `g n := d n` had an accepted reading although the full reading `P 1 ∧ P 0` was false). -/
+def indirectUses (stmt : Expr) (d : Name) : MetaM (Array Name) := do
+  let env ← getEnv
+  let direct := (stmt.getUsedConstants.filter fun c => c != d && projectConst env c)
+  let mut out : Array Name := #[]
+  for c0 in direct do
+    let mut seen : NameSet := {}
+    let mut todo : Array Name := #[c0]
+    let mut hit := false
+    while !todo.isEmpty && !hit do
+      let c := todo.back!
+      todo := todo.pop
+      if seen.contains c then continue
+      seen := seen.insert c
+      let some ci := env.find? c | continue
+      let mut es : Array Expr := #[ci.type]
+      match ci with
+      | .defnInfo v => es := es.push v.value
+      | .opaqueInfo v => es := es.push v.value
+      | .inductInfo v =>
+        for k in v.ctors do
+          if let some ki := env.find? k then es := es.push ki.type
+      | _ => pure ()
+      for e in es do
+        for u in e.getUsedConstants do
+          if u == d then hit := true
+          else if projectConst env u && !seen.contains u then todo := todo.push u
+    if hit then out := out.push c0
+  return out
+
+/-- The reading obligation of a statement `stmt` (the statement of a proved headline) for the definition `d`
+and the reader's specification structure `S` (a constant taking one explicit argument of `d`'s type):
+`∀ P, S P → stmt[d := P]`. Refused when `d` does not occur in `stmt` or is also reached through another
+constant of `stmt` (`indirectUses`). -/
+def readingObligation (stmt : Expr) (d S : Name) : MetaM Expr := do
+  if !occursConst stmt d then
+    throwError "reading: `{d}` does not occur in the statement"
+  let ind ← indirectUses stmt d
+  if !ind.isEmpty then
+    throwError "reading: `{d}` is also reached through {ind}; only occurrences written in the statement are replaced"
+  let dInfo ← getConstInfo d
+  if !dInfo.levelParams.isEmpty then
+    throwError "reading: `{d}` has universe parameters (not supported)"
+  let sInfo ← getConstInfo S
+  if !sInfo.levelParams.isEmpty then
+    throwError "reading: `{S}` has universe parameters (not supported)"
+  withLocalDeclD `P dInfo.type fun p => do
+    let sp := mkApp (mkConst S) p
+    unless ← isProp sp do throwError "reading: `{S} P` is not a proposition"
+    withLocalDeclD `hP sp fun hp => do
+      mkForallFVars #[p, hp] (replaceConst stmt d p)
+
+/-- The non-emptiness obligation of a reader's specification structure `S`: `∃ P, S P`. Without it a reading
+obligation is worthless: if no predicate meets `S`, `∀ P, S P → …` holds for every statement.
+`scripts/trust/Claims.lean` shows a reading only when the theorem `Checked.Trust.Reading.Nonempty.<S without the
+prefix Checked.Trust>` states exactly this obligation. -/
+def specNonemptyObligation (S : Name) : MetaM Expr := do
+  let sInfo ← getConstInfo S
+  if !sInfo.levelParams.isEmpty then
+    throwError "reading: `{S}` has universe parameters (not supported)"
+  let ty ← whnfR sInfo.type
+  let .forallE n dom _ _ := ty | throwError "reading: `{S}` takes no argument"
+  withLocalDeclD n dom fun p => do
+    mkAppM ``Exists #[← mkLambdaFVars #[p] (mkApp (mkConst S) p)]
+
+/-- `spec_nonempty% S`: `∃ P, S P` (see `specNonemptyObligation`). -/
+elab "spec_nonempty% " s:ident : term => do
+  let sN ← realizeGlobalConstNoOverloadWithInfo s
+  specNonemptyObligation sN
+
+/-- `reading% thm, d, S`: the reading obligation of the constant `thm`'s statement for the definition `d`
+and the reader's specification `S` (see the module docstring). -/
+elab "reading% " t:ident ", " d:ident ", " s:ident : term => do
+  let tN ← realizeGlobalConstNoOverloadWithInfo t
+  let dN ← realizeGlobalConstNoOverloadWithInfo d
+  let sN ← realizeGlobalConstNoOverloadWithInfo s
+  readingObligation (← getConstInfo tN).type dN sN
+
+/-- Proof device for `Checked/Trust/ReadingEF.lean`, not an obligation: `reading_iff% thm, d, S` is
+`∀ P, S P → (stmt[d := P] ↔ stmt)`; each reading there is its right-to-left half applied to the proved headline. -/
+elab "reading_iff% " t:ident ", " d:ident ", " s:ident : term => do
+  let tN ← realizeGlobalConstNoOverloadWithInfo t
+  let dN ← realizeGlobalConstNoOverloadWithInfo d
+  let sN ← realizeGlobalConstNoOverloadWithInfo s
+  let stmt := (← getConstInfo tN).type
+  let dI ← getConstInfo dN
+  withLocalDeclD `P dI.type fun p => withLocalDeclD `hP (mkApp (mkConst sN) p) fun hp => do
+    mkForallFVars #[p, hp] (← mkAppM ``Iff #[replaceConst stmt dN p, stmt])
+
+
 end Checked.Trust

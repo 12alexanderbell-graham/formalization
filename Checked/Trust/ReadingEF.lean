@@ -36,18 +36,6 @@ readers:
 
 namespace Checked.Trust.Reading
 
-open Lean Meta Elab Term in
-/-- Proof device of this file, not an obligation: `∀ P, S P → (stmt[d := P] ↔ stmt)`. Each reading below is
-derived from it and the headline (`reading%` is its right-to-left half applied to the proved headline). -/
-elab "reading_iff% " t:ident ", " d:ident ", " s:ident : term => do
-  let tN ← realizeGlobalConstNoOverloadWithInfo t
-  let dN ← realizeGlobalConstNoOverloadWithInfo d
-  let sN ← realizeGlobalConstNoOverloadWithInfo s
-  let stmt := (← getConstInfo tN).type
-  let dI ← getConstInfo dN
-  withLocalDeclD `P dI.type fun p => withLocalDeclD `hP (mkApp (mkConst sN) p) fun hp => do
-    mkForallFVars #[p, hp] (← mkAppM ``Iff #[Checked.Trust.replaceConst stmt dN p, stmt])
-
 open Checked.Chemistry.CubicEOS Checked.Chemistry.Coexistence Checked.Trust.JunkImmaterial
   Checked.Trust.SpecAgreement Checked.Trust.SecondReadingSpecE Checked.Trust.SecondReadingSpecF
   Checked.Sim.Duffing Checked.Sim.MichaelisMenten Checked.Sim.Robertson
@@ -311,64 +299,68 @@ lemma rk_coexistence_exists.IsMaxwellCoexistence_F_iff :
 
 end Chemistry.RKAcentric
 
-/-- The `_unique` statements of the PR, PR78 and SRK families share one shape:
-`∀ R ac b Tc vc vl vg ps, 0 < ac → 0 < b → b < vc → crit → b < vl → coex → …`. -/
-macro "unique_crit " lem:ident u:term:max w:term:max : tactic => `(tactic| (
-  intro P hP
-  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
-    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
-    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
-  rw [$lem P hP R _ b $u $w Tc vc hb (by norm_num) (by norm_num) hvc]))
 
-macro "unique_coex " lem:ident u:term:max w:term:max : tactic => `(tactic| (
-  intro P hP
-  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
-    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
-    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
-    forall_congr' fun hl => ?_
-  rw [$lem P hP R _ b $u $w _ vl vg ps hb (by norm_num) (by norm_num) hl]))
-
-/-- The `_exists` statements: `∀ R ac b Tc vc, 0 < ac → 0 < b → b < vc → crit → ∃ vl vg ps, b < vl ∧ coex ∧ …`. -/
-macro "exists_crit " lem:ident u:term:max w:term:max : tactic => `(tactic| (
-  intro P hP
-  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
-    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
-  rw [$lem P hP R _ b $u $w Tc vc hb (by norm_num) (by norm_num) hvc]))
-
-macro "exists_coex " lem:ident u:term:max w:term:max : tactic => `(tactic| (
-  intro P hP
-  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
-    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
-    forall_congr' fun _ => ?_
-  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
-    and_congr_left' ($lem P hP R _ b $u $w _ vl vg ps hb (by norm_num) (by norm_num) hl)))
 
 namespace Chemistry.PRAcentric
 
 lemma pr_omega1_unique.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
-  unique_crit crit_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr_omega1_unique.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
-  unique_crit crit_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr_omega1_unique.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
-  unique_coex coex_iff_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_E P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma pr_omega1_unique.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
-  unique_coex coex_iff_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_F P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma pr_omega1_exists.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
-  exists_crit crit_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr_omega1_exists.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
-  exists_crit crit_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr_omega1_exists.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
-  exists_coex coex_iff_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_E P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl)
 lemma pr_omega1_exists.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
-  exists_coex coex_iff_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_F P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
 end Chemistry.PRAcentric
 
@@ -376,28 +368,62 @@ namespace Chemistry.PR78Acentric
 
 lemma pr78_omega1_unique.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
-  unique_crit crit_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr78_omega1_unique.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
-  unique_crit crit_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr78_omega1_unique.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
-  unique_coex coex_iff_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_E P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma pr78_omega1_unique.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
-  unique_coex coex_iff_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_F P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma pr78_omega1_exists.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
-  exists_crit crit_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr78_omega1_exists.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
-  exists_crit crit_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 2 (-1) Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma pr78_omega1_exists.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
-  exists_coex coex_iff_E 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_E P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl)
 lemma pr78_omega1_exists.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
-  exists_coex coex_iff_F 2 (-1)
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_F P hP R _ b 2 (-1) _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
 end Chemistry.PR78Acentric
 
@@ -405,28 +431,62 @@ namespace Chemistry.SRKAcentric
 
 lemma srk_omega1_unique.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
-  unique_crit crit_E 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma srk_omega1_unique.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
-  unique_crit crit_F 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma srk_omega1_unique.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
-  unique_coex coex_iff_E 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_E P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma srk_omega1_unique.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
-  unique_coex coex_iff_F 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
+    forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun hl => ?_
+  rw [coex_iff_F P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl]
 lemma srk_omega1_exists.IsCriticalIsotherm_E_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
-  exists_crit crit_E 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_E P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma srk_omega1_exists.IsCriticalIsotherm_F_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
-  exists_crit crit_F 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hvc => ?_
+  rw [crit_F P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 lemma srk_omega1_exists.IsMaxwellCoexistence_E_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
-  exists_coex coex_iff_E 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_E P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl)
 lemma srk_omega1_exists.IsMaxwellCoexistence_F_iff :
     reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
-  exists_coex coex_iff_F 1 0
+  intro P hP
+  refine forall_congr' fun R => forall_congr' fun ac => forall_congr' fun b => forall_congr' fun Tc =>
+    forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun _ =>
+    forall_congr' fun _ => ?_
+  exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
+    and_congr_left' (coex_iff_F P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
 end Chemistry.SRKAcentric
 
