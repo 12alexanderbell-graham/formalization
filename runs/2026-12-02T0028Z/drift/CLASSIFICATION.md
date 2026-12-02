@@ -21,3 +21,8 @@ differences appear here; a proof-erasing fingerprint (MetaM `isProof`) would rem
 | O70 lpdim | `MeasureTheory.Lp`, `MeasureTheory.Lp.instNorm`, `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | `eLpNorm` and `Lp` were generalized to extended seminormed monoids after the pin; for real-valued functions `Lp` is still the a.e.-classes with finite p-seminorm and `‖f‖ = (eLpNorm f p μ).toReal`; not yet verified mechanically |
 | O73 sparsecut | `InfSet.sInf` | kept (presumed) | the projection of the class `InfSet`; not yet verified that only its elaborated form differs |
 | O73 sparsecut | `instDecidableEqFin` | kept | subsingleton |
+| O74 halving | `instDecidableAnd`, `instDecidableEqProd`, `instDecidableNot` | kept | decidability instances (subsingletons) |
+| O75 burnside | `dite`, `instDecidableEqFin`, `instDecidableNot` | kept | Lean core definitions and decidability instances |
+| O75 burnside | `ZMod.instField` | kept (presumed) | as for O45 |
+| O75 burnside | `RingHomClass.toRingHom` | kept (presumed) | the coercion of a ring-hom-class map to a `RingHom`; used only in the readers' PAPER 2 statements, which have no frozen statement |
+| O71 foulkes | `instDecidableEqFin` | kept | subsingleton |
