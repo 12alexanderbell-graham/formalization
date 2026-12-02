@@ -1,0 +1,90 @@
+# Pin-drift gate (run 2026-12-02T0028Z; annex LIV experiment, see LEDGER; strengthens, weakens nothing).
+# Readers write and compile readings against this repository's Mathlib; the binding replay (external.yml) elaborates
+# the same text at the outside project's pin. For every Readings module of validation/external_replays.txt (OpenAI
+# lines), scripts/external/pin_drift.sh lists the definitions the readings use whose fingerprint differs between the
+# two Mathlib versions. A report is a list of places to read, not a verdict; classifications go to
+# runs/<run>/drift/CLASSIFICATION.md. Dispatch only (no push trigger): reports come back as the `drift-<shard>` artifacts.
+name: Pin drift
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Space-separated Readings module names (e.g. Readings.ptf); empty: every Readings module of the manifest'
+        required: false
+        default: ''
+      shards:
+        description: 'Number of parallel jobs'
+        required: false
+        default: '6'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - id: s
+        run: python3 -c "import json; print('shards=' + json.dumps(list(range(1, int('${{ inputs.shards }}') + 1))))" >> "$GITHUB_OUTPUT"
+  drift:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.list.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: This repository's Mathlib (readers' side)
+        run: lake exe cache get
+      - name: OpenAI's manifest and toolchain at the release pin (outside side)
+        run: |
+          mkdir -p "$RUNNER_TEMP/oai/lean"
+          rev=$(grep 'openai/math.git' validation/external_replays.txt | head -1 | awk -F' [|] ' '{print $3}')
+          for f in lake-manifest.json lean-toolchain; do
+            curl -sSfL "https://raw.githubusercontent.com/openai/math/$rev/lean/$f" -o "$RUNNER_TEMP/oai/lean/$f"
+          done
+      - name: Reports for this shard
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+          NSHARD: ${{ inputs.shards }}
+          PIN_ROOT: ${{ runner.temp }}/pins
+        run: |
+          mkdir -p drift-out
+          python3 - > entries.txt <<'PY'
+          import os
+          only = set(os.environ.get('ONLY', '').split())
+          seen = []
+          for l in open('validation/external_replays.txt'):
+              if l.startswith('#') or 'openai/math.git' not in l: continue
+              for tok in l.rstrip('\n').split(' | ')[-1].split():
+                  if tok.startswith('Readings.') and '=' in tok and tok not in seen:
+                      if not only or tok.split('=')[0] in only: seen.append(tok)
+          k, n = int(os.environ['SHARD']), int(os.environ['NSHARD'])
+          for i, tok in enumerate(seen):
+              if i % n == k - 1: print(tok)
+          PY
+          cat entries.txt
+          while read -r e; do
+            [ -n "$e" ] || continue
+            key=$(echo "${e#*=}" | sed 's|^runs/||; s|/closure/Readings.lean$||; s|/reading.lean$||; s|[/]|_|g')
+            timeout 1500 bash scripts/external/pin_drift.sh "$RUNNER_TEMP/oai/lean" "$e" "drift-out/$key.md" || echo "FAILED $e" | tee -a drift-out/FAILED.txt
+          done < entries.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drift-${{ matrix.shard }}
+          path: drift-out
+          retention-days: 14
