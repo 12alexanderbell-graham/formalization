@@ -1,0 +1,65 @@
+% Excerpt of preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026/build (openai/math 3344da5): paper.tex sha256 13195acd1719a8a5 lines 43-105; verbatim.
+% --- paper.tex lines 43-105
+\begin{abstract}
+We prove that seven is the critical dimension for the one-phase Bernoulli
+problem: every nonzero one-homogeneous global minimizer in dimensions at most
+six is flat, while a nonflat one-homogeneous global minimizer exists in
+dimension seven. It follows that the interior free boundary of a local
+minimizer is smooth in dimensions at most six. In dimension $n\ge7$, its
+singular set has Hausdorff dimension at most $n-7$, and this bound is sharp.
+In dimension seven, the singular set is locally finite.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+For a nonnegative function \(v\in H^1(B)\), where \(B\subset\R^d\) is a ball,
+the one-phase Bernoulli energy is
+\begin{equation}\label{eq:energy}
+  J(v;B)=\int_B\bigl(|\nabla v|^2+\mathbf 1_{\{v>0\}}\bigr)\,dx.
+\end{equation}
+A nonnegative \(u\in H^1_{\mathrm{loc}}(\R^d)\) is a \emph{global minimizer}
+if \(J(u;B)\leq J(v;B)\) for every ball \(B\) and every nonnegative
+\(v\in H^1(B)\) with \(v-u\in H^1_0(B)\).
+The competitors in these comparisons are arbitrary Sobolev functions with
+the prescribed trace.
+A function is \emph{one-homogeneous} if \(u(rx)=r u(x)\) for every \(r>0\),
+almost everywhere in \(x\).
+The nonzero flat solutions are
+\[
+  u(x)=(x\cdot e)_+,\qquad |e|=1.
+\]
+Let \(d_*\) be the least dimension containing a nonzero, nonflat,
+one-homogeneous global minimizer.
+
+\begin{theorem}\label{thm:main}
+Every nonzero one-homogeneous global minimizer of \eqref{eq:energy}
+in \(\R^d\), \(1\leq d\leq6\), is flat. There is a nonflat
+one-homogeneous global minimizer in \(\R^7\). Consequently,
+\[
+  d_*=7.
+\]
+\end{theorem}
+
+A nonnegative $u\in H^1_{\mathrm{loc}}(D)$ is a local minimizer in an open
+set $D\subset\R^n$ if it satisfies the same
+comparison on every ball compactly contained in $D$. At an interior
+free-boundary point $x_0$, a \emph{blowup} is a locally uniform limit of
+$u(x_0+rx)/r$ along radii tending to zero. A point is regular if one such
+limit is a flat solution, and singular otherwise. Write $\operatorname{Sing}(u)$
+for the set of singular points in $D$.
+
+\begin{corollary}[Sharp singular-set bound]\label{cor:singular-set}
+Let $n\ge2$, let $D\subset\R^n$ be open, and let $u\in H^1_{\mathrm{loc}}(D)$ be a nonnegative local
+minimizer of the one-phase Bernoulli energy in $D$.
+Its interior free boundary is smooth outside $\operatorname{Sing}(u)$.
+This set is empty when $n\le6$, is locally finite when $n=7$, and satisfies
+\[
+ \dim_{\mathrm H}\operatorname{Sing}(u)\le n-7\qquad(n\ge7).
+\]
+For every $n\ge7$, a global minimizer attains this dimension bound.
+\end{corollary}
+
+The upper bound is the standard dimension-reduction consequence of the
+critical dimension, and sharpness follows by taking Cartesian products of
+the De Silva--Jerison cone with Euclidean space. We verify these deductions
+in Section~\ref{sec:consequences}.
+

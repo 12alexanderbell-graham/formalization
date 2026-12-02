@@ -1,0 +1,62 @@
+% Excerpt of preprints/An-explicit-exact-Hausdorff-gauge-for-SLE-September-26-2026/build (openai/math 3344da5): sections/abstract.tex sha256 7daa97ae82fa8c88 lines 1-8; sections/introduction.tex sha256 487db27220bf9c27 lines 52-102; verbatim.
+% --- sections/abstract.tex lines 1-8
+For each fixed $0<\kappa<8$, let $d=1+\kappa/8$.
+The gauge $h(r)=r^d(\log\log(1/r))^{(2-d)/2}$ at sufficiently small
+radii almost surely gives positive finite Hausdorff measure to every
+nontrivial positive-time compact segment of chordal $\mathrm{SLE}_\kappa$.
+This gives an explicit solution to Schramm's Hausdorff-measure problem
+in this parameter range. The entire trace has finite expected measure
+in every bounded disk. The exponent-one iterated-logarithm gauge
+suggested by Schramm is not sigma-finite on any such segment.
+% --- sections/introduction.tex lines 52-102
+\subsection{The result}
+
+Fix $0<\kappa<8$ and set
+\begin{equation}\label{eq:parameters}
+ d=1+\frac\kappa8,\qquad p=2-d=1-\frac\kappa8.
+\end{equation}
+Thus $1<d<2$ and $0<p<1$. Define, at all sufficiently small radii,
+\begin{equation}\label{eq:gauge}
+ h(r)=r^d\bigl(\log\log(1/r)\bigr)^{p/2}.
+\end{equation}
+Set $h(0)=0$ and complete it continuously and nondecreasingly at
+larger radii. The expression is increasing near zero, and its
+completion does not affect \eqref{eq:hausdorff-definition}.
+
+\begin{theorem}\label{thm:main}
+Let $\gamma$ be ordinary chordal $\mathrm{SLE}_\kappa$ from $0$ to
+$\infty$ in $\mathbb H$, parametrized by half-plane capacity $2t$,
+and set $\Gamma=\gamma([0,\infty))$. For each fixed $0<\kappa<8$,
+on one event of probability one,
+\[
+ 0<\mathcal H^h(\gamma([s,t]))<\infty
+ \qquad\text{for every real }0<s<t<\infty.
+\]
+For every deterministic $0<R<\infty$,
+\[
+ \mathbb E\mathcal H^h(\Gamma\cap\overline B(0,R))
+       \le C_{\kappa,R}<\infty.
+\]
+In particular, on the same probability-one event,
+\[
+ \mathcal H^h\bigl(\Gamma\cap([-m,m]+i[0,m])\bigr)<\infty
+ \qquad(m=1,2,\ldots).
+\]
+\end{theorem}
+
+The spatial expectation concerns the whole trace at once, including
+its real-axis points. It is not obtained by adding bounds over
+successive finite time intervals. The event is for the fixed value
+of $\kappa$.
+
+\begin{corollary}\label{cor:larger-gauge}
+Let $g(r)=r^d\log\log(1/r)$ at sufficiently small radii, with any
+continuous nondecreasing completion. On the event in
+Theorem~\ref{thm:main}, the restriction of $\mathcal H^g$ to every
+$\gamma([s,t])$, $0<s<t<\infty$, is not sigma-finite; in particular
+its total measure is infinite.
+\end{corollary}
+\begin{proof}
+The ratio $h(r)/g(r)$ tends to zero. For each $\varepsilon>0$,
+all sufficiently fine covers therefore give
+$\mathcal H^h(A)\le\varepsilon\mathcal H^g(A)$.
