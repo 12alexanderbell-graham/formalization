@@ -1,0 +1,77 @@
+% Excerpt of preprints/The-maximal-triangular-Hilbert-transform-at-the-symmetric-point-September-24-2026/build (openai/math 3344da5): preamble.tex sha256 d0b1e6bceaac4f06 lines 74-76; main.tex sha256 ab95114ecc78881c lines 7-13; sections/introduction.tex sha256 5f07b4416146334a lines 1-53; sections/consequences.tex sha256 256dc8033a783d18 lines 8-8; sections/consequences.tex sha256 256dc8033a783d18 lines 16-27; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\begin{abstract}
+For arbitrary complex inputs in $L^3(\R^2)$, we prove the pointwise
+maximal $L^3\times L^3\to L^{3/2}$ estimate for the triangular Hilbert
+transform, with the supremum over both hard truncation endpoints.
+The estimate yields joint almost-everywhere and $L^{3/2}$ convergence
+as the lower endpoint tends to zero and the upper endpoint tends to infinity.
+This also proves the conjectured scalar estimate at the symmetric point.
+\section{Introduction}\label{sec:introduction}
+
+The triangular Hilbert transform couples translations in two different
+coordinate directions. For complex functions $F,G$ on $\R^2$ and
+$0<\varepsilon<R<\infty$, write
+\[
+ B_{\varepsilon,R}(F,G)(x,y)
+ =\int_{\varepsilon<|t|<R}F(x+t,y)G(x,y+t)\,\frac{\dd t}{t},
+ \qquad
+ B_*(F,G)=\sup_{0<\varepsilon<R<\infty}|B_{\varepsilon,R}(F,G)|.
+\]
+For $L^3$ inputs, the finite integrals are absolutely convergent outside
+one common null set, and the supremum is measurable; the details are
+given in Lemma~\ref{lem:finite-truncations}.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that, for every pair of complex
+functions $F,G\in L^3(\R^2)$,
+\[
+ \|B_*(F,G)\|_{L^{3/2}(\R^2)}
+ \le C\|F\|_{L^3(\R^2)}\|G\|_{L^3(\R^2)}.
+\]
+The supremum is over both finite hard truncation endpoints.
+\end{theorem}
+
+The estimate controls a truncation chosen separately at each spatial
+point. This is stronger than a uniform bound for the norm of each
+individual truncation: the same $L^{3/2}$ majorant must control every
+choice of the two endpoints. It also gives the joint principal value
+\[
+ B(F,G)=\lim_{\substack{\varepsilon\downarrow0\\R\uparrow\infty}}
+ B_{\varepsilon,R}(F,G)
+\]
+almost everywhere and in $L^{3/2}$, with the same norm bound
+(Theorem~\ref{thm:bilinear-pv}).
+
+Pairing the bilinear output with a third $L^3$ function leads to the
+scalar triangular form. In its symmetric coordinates this is
+\[
+ \Lambda_{\varepsilon,R}(G_0,G_1,G_2)
+ =\iiint_{\varepsilon<|a+b+c|<R}
+ G_0(a,b)G_1(b,c)G_2(c,a)
+ \,\frac{\dd a\,\dd b\,\dd c}{a+b+c}.
+\]
+The three factors have equal exponent $3$, which is the symmetric point
+of the scalar H\"older relation $1/p_0+1/p_1+1/p_2=1$.
+We obtain an endpoint-uniform bound by $C\prod_v\|G_v\|_3$ and a
+joint scalar principal value for every complex $L^3$ triple.
+Proposition~\ref{prop:flat-equivalence} gives the explicit
+determinant-one changes of variables and proves that the flat and
+simplex scalar estimates have the same optimal constant.
+In particular, the result resolves positively the symmetric triangular
+Hilbert transform problem stated by Thiele
+Write $p=3/2$ and
+\begin{lemma}[Finite truncations]\label{lem:finite-truncations}
+For complex $F,G\in L^3(\R^2)$, there is a set of full measure on which
+every finite truncation is absolutely convergent and depends continuously
+on $(\varepsilon,R)$ in $0<\varepsilon<R<\infty$.
+The resulting family is independent of the representatives of $F,G$ up
+to a common null set.  Moreover,
+\begin{equation}\label{eq:elementary-bilinear}
+ \left\|\int_{\varepsilon<|t|<R}
+ |F(x+t,y)G(x,y+t)|\,\frac{\dd t}{|t|}\right\|_p
+ \le 2\log(R/\varepsilon)\|F\|_3\|G\|_3.
+\end{equation}
+\end{lemma}

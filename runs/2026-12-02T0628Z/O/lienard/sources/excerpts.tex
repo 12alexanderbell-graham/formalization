@@ -1,0 +1,32 @@
+% Excerpt of preprints/two-limit-cycles-for-quintic-lienard-systems-September-24-2026/build (openai/math 3344da5): paper.tex sha256 3d11740d1c3e0ad9 lines 21-21; paper.tex sha256 3d11740d1c3e0ad9 lines 27-32; sections/introduction.tex sha256 9136346f39b057f0 lines 1-24; verbatim.
+\newcommand{\R}{\mathbb R}
+\begin{abstract}
+Every classical Li\'enard system $\dot x=y-F(x)$, $\dot y=-x$,
+with $F$ an arbitrary real polynomial of degree at most five,
+has at most two geometrically distinct isolated periodic orbits,
+and the bound is attained. This proves the degree-five case of the
+Lins Neto--de Melo--Pugh conjecture.
+\section{Introduction}\label{sec:introduction}
+
+Consider the classical Li\'enard system
+\begin{equation}\label{eq:original-system}
+ \dot x=y-F(x),\qquad \dot y=-x,
+\end{equation}
+where $F$ is a real polynomial. A limit cycle is the image of a
+nonconstant periodic solution that is isolated among periodic
+orbits. We count each such image once, irrespective of its
+multiplicity, stability, or hyperbolicity. The periodic orbits of
+a center are not limit cycles under this convention.
+
+\begin{theorem}\label{thm:main}
+If $\deg F\le5$, the system \eqref{eq:original-system} has at most
+two limit cycles in $\R^2$. Some members of this class have two
+limit cycles. Thus its exact maximum is two.
+\end{theorem}
+
+Here the degree is that of the primitive $F$. The equivalent scalar
+equation is
+\[
+ x''+F'(x)x'+x=0,
+\]
+so its damping polynomial has degree at most four and its restoring
