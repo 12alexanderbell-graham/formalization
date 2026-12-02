@@ -1,0 +1,18 @@
+# Pin drift: classification of direct differences (run 2026-12-02T0028Z)
+
+Each report in this folder lists the definitions a family's readings use directly whose fingerprint differs between
+this repository's Mathlib and OpenAI's pin (Mathlib d13f23b). Each is classified here by reading the definition:
+**kept** (same mathematical meaning; the difference is in an implementation, an instance path or a proof term inside
+the value) or **changed** (the name means something else at the pin: the family's closures must be re-checked at the
+pin before they count). The fingerprint follows proof terms that are not direct theorem applications, so proof-only
+differences appear here; a proof-erasing fingerprint (MetaM `isProof`) would remove them and is the next refinement.
+
+| family (report) | definition | classification | reason |
+|---|---|---|---|
+| O45 zerodiv (`zerodiv.md`) | `IsMulTorsionFree` | **changed** | unique roots (`∀ n ≠ 0, Injective (· ^ n)`) at the pin, commuting-roots form here; confirmed by the replay failure of job 140662988828; reader C's closures dropped from the replayed module |
+| O45 zerodiv | `CategoryTheory.Aut`, `CategoryTheory.Aut.instMul`, `CategoryTheory.End.instMul` | kept | `Aut X` re-encoded from `X ≅ X` to a structure wrapping it, with the multiplication moved to new instances; reader B's closure `cs_B` through `Aut` replays at the pin (O-zerodiv PASSED) |
+| O45 zerodiv | `ZMod.instField` | kept (presumed) | the field structure on `ZMod p`; not yet verified that only proofs differ |
+| O67 sidorenko | `instDecidableEqFin` | kept | decidable equality on `Fin n`; any two `Decidable` instances are equal (subsingleton) |
+| O68 barnette | `Set.Icc.instZero`, `Set.Icc.instOne` | kept (presumed) | the elements `0` and `1` of `[0,1]`; not yet verified that only the membership proofs differ |
+| O68 barnette | `unitInterval.symm` | kept (presumed) | `t ↦ 1 − t` on `[0,1]`; not yet verified that only the membership proof differs |
+| O69 immersion | none | — | |
