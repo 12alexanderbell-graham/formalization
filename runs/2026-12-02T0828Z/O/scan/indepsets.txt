@@ -1,0 +1,12 @@
+instance attribute change	OAI/Combinatorics/IndependentSets/Geometry/GeometryLocations.lean:12	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+instance attribute change	OAI/Combinatorics/IndependentSets/Geometry/GeometryOutput.lean:14	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+unsafe/opaque/partial	OAI/Combinatorics/IndependentSets/PCP/Gap.lean:128	opaque fixedWalkParameter : {n : Nat // n = 2 * FinalConstants.endpointLength} :=
+unsafe/opaque/partial	OAI/Combinatorics/IndependentSets/PCP/RoundGap.lean:89	private opaque lockedNat (n : Nat) : {m : Nat // m = n} := ⟨n, rfl⟩
+unsafe/opaque/partial	OAI/Combinatorics/IndependentSets/PCP/TableIteration.lean:38	opaque degreeData : {n : Nat // sizeFactor ≤ 2 ^ n} :=
+instance attribute change	OAI/Combinatorics/IndependentSets/Reduction/EnumerationSimple.lean:25	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+instance attribute change	OAI/Combinatorics/IndependentSets/Reduction/EnumerationSimple.lean:103	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+instance attribute change	OAI/Combinatorics/IndependentSets/Reduction/EnumerationSimple.lean:158	attribute [-instance] mixedTupleDecidableEq mixedTupleComputableFintype
+instance attribute change	OAI/Combinatorics/IndependentSets/Reduction/MapEquiv.lean:36	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+instance attribute change	OAI/Combinatorics/IndependentSets/Reduction/MapEquiv.lean:80	attribute [-instance] mixedTupleComputableFintype mixedTupleDecidableEq
+# closure: 454 files, 94095 lines; external packages: {'Mathlib': 454}
+# hits: instance attribute change 7, unsafe/opaque/partial 3
