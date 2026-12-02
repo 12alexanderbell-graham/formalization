@@ -22,7 +22,10 @@ interval (`T < 0`) for the ODE predicates, which reader F's specification exclud
 
 For every headline that uses one of these definitions, this file proves the obligation `reading% headline, d, S`
 (`Checked/Trust/Reading.lean`): with `d` replaced by any predicate meeting the reader's specification `S`, the
-headline's statement says exactly what it says with `d`. So the disagreements do not reach any listed headline:
+headline's statement is still proved. It is derived from a stronger lemma (`…_iff`): at the states each headline
+talks about, the reader's predicate and the program's definition are equivalent, so the statement read either way is
+the same statement up to that equivalence. So the disagreements do not make any listed headline false for these
+readers:
 * the chemistry headlines use the two conditions only for a generalized cubic isotherm `cubicP R a b u w T` at
   volumes above the co-volume, with `0 < b` and `(u, w)` one of `(0, 0)`, `(1, 0)`, `(2, −1)`; there the two
   conditions and the readers' specifications agree (`Checked/Trust/JunkImmaterial.lean`); the gas volume is above
@@ -33,9 +36,40 @@ headline's statement says exactly what it says with `d`. So the disagreements do
 
 namespace Checked.Trust.Reading
 
+open Lean Meta Elab Term in
+/-- Proof device of this file, not an obligation: `∀ P, S P → (stmt[d := P] ↔ stmt)`. Each reading below is
+derived from it and the headline (`reading%` is its right-to-left half applied to the proved headline). -/
+elab "reading_iff% " t:ident ", " d:ident ", " s:ident : term => do
+  let tN ← realizeGlobalConstNoOverloadWithInfo t
+  let dN ← realizeGlobalConstNoOverloadWithInfo d
+  let sN ← realizeGlobalConstNoOverloadWithInfo s
+  let stmt := (← getConstInfo tN).type
+  let dI ← getConstInfo dN
+  withLocalDeclD `P dI.type fun p => withLocalDeclD `hP (mkApp (mkConst sN) p) fun hp => do
+    mkForallFVars #[p, hp] (← mkAppM ``Iff #[Checked.Trust.replaceConst stmt dN p, stmt])
+
 open Checked.Chemistry.CubicEOS Checked.Chemistry.Coexistence Checked.Trust.JunkImmaterial
   Checked.Trust.SpecAgreement Checked.Trust.SecondReadingSpecE Checked.Trust.SecondReadingSpecF
   Checked.Sim.Duffing Checked.Sim.MichaelisMenten Checked.Sim.Robertson
+
+/-! ## The readers' specifications are met by some predicate (so no reading below is vacuous) -/
+
+namespace Nonempty
+
+theorem SecondReadingSpecE.CriticalSpecE : spec_nonempty% CriticalSpecE := ⟨_, ⟨fun _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecF.CriticalSpecF : spec_nonempty% CriticalSpecF := ⟨_, ⟨fun _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecE.CoexistenceSpecE : spec_nonempty% CoexistenceSpecE :=
+  ⟨_, ⟨fun _ _ _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecF.CoexistenceSpecF : spec_nonempty% CoexistenceSpecF :=
+  ⟨_, ⟨fun _ _ _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecF.DuffingSpecF : spec_nonempty% DuffingSpecF :=
+  ⟨_, ⟨fun _ _ _ _ _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecF.MMSpecF : spec_nonempty% MMSpecF :=
+  ⟨_, ⟨fun _ _ _ _ _ _ _ _ _ _ _ _ => Iff.rfl⟩⟩
+theorem SecondReadingSpecF.RobSpecF : spec_nonempty% RobSpecF :=
+  ⟨_, ⟨fun _ _ _ _ _ _ _ _ _ _ => Iff.rfl⟩⟩
+
+end Nonempty
 
 /-! ## Agreement at the states the headlines use -/
 
@@ -82,24 +116,24 @@ lemma crit_F (P : (ℝ → ℝ) → ℝ → Prop) (h : CriticalSpecF P) (R a b u
 
 namespace Chemistry.CubicEOS
 
-theorem isCritical_iff.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecE := by
+lemma isCritical_iff.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun u =>
     forall_congr' fun w => forall_congr' fun T => forall_congr' fun v => forall_congr' fun _ =>
     forall_congr' fun hv => forall_congr' fun hD => ?_
   rw [crit_iff_E P hP R a b u w T v hv hD.ne']
 
-theorem isCritical_iff.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecF := by
+lemma isCritical_iff.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun u =>
     forall_congr' fun w => forall_congr' fun T => forall_congr' fun v => forall_congr' fun _ =>
     forall_congr' fun hv => forall_congr' fun hD => ?_
   rw [crit_iff_F P hP R a b u w T v hv hD.ne']
 
-theorem exists_unique_critical.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecE := by
+lemma exists_unique_critical.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun u =>
     forall_congr' fun w => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
@@ -107,8 +141,8 @@ theorem exists_unique_critical.IsCriticalIsotherm_E :
   exact existsUnique_congr fun p => and_congr_right fun _ => and_congr_right fun hv =>
     crit_E P hP R a b u w p.1 p.2 hb hu h1 hv
 
-theorem exists_unique_critical.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecF := by
+lemma exists_unique_critical.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun u =>
     forall_congr' fun w => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
@@ -116,43 +150,43 @@ theorem exists_unique_critical.IsCriticalIsotherm_F :
   exact existsUnique_congr fun p => and_congr_right fun _ => and_congr_right fun hv =>
     crit_F P hP R a b u w p.1 p.2 hb hu h1 hv
 
-theorem vdW_constants.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecE := by
+lemma vdW_constants.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
   rw [crit_E P hP R a b 0 0 T v hb (by norm_num) (by norm_num) hv]
 
-theorem vdW_constants.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecF := by
+lemma vdW_constants.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
   rw [crit_F P hP R a b 0 0 T v hb (by norm_num) (by norm_num) hv]
 
-theorem rk_constants.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecE := by
+lemma rk_constants.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
   rw [crit_E P hP R a b 1 0 T v hb (by norm_num) (by norm_num) hv]
 
-theorem rk_constants.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecF := by
+lemma rk_constants.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
   rw [crit_F P hP R a b 1 0 T v hb (by norm_num) (by norm_num) hv]
 
-theorem pr_constants.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecE := by
+lemma pr_constants.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
   rw [crit_E P hP R a b 2 (-1) T v hb (by norm_num) (by norm_num) hv]
 
-theorem pr_constants.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecF := by
+lemma pr_constants.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun T =>
     forall_congr' fun v => forall_congr' fun _ => forall_congr' fun hb => forall_congr' fun hv => ?_
@@ -164,32 +198,32 @@ end Chemistry.CubicEOS
 
 namespace Chemistry.Coexistence
 
-theorem vdW_coexistence_exists.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma vdW_coexistence_exists.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun _ =>
     forall_congr' fun _ => forall_congr' fun hb => ?_
   exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
     and_congr_left' (coex_iff_E P hP R a b 0 0 _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
-theorem vdW_coexistence_exists.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma vdW_coexistence_exists.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun _ =>
     forall_congr' fun _ => forall_congr' fun hb => ?_
   exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
     and_congr_left' (coex_iff_F P hP R a b 0 0 _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
-theorem vdW_coexistence_unique.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma vdW_coexistence_unique.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun vl =>
     forall_congr' fun vg => forall_congr' fun ps => forall_congr' fun _ => forall_congr' fun _ =>
     forall_congr' fun hb => forall_congr' fun hl => ?_
   rw [coex_iff_E P hP R a b 0 0 _ vl vg ps hb (by norm_num) (by norm_num) hl]
 
-theorem vdW_coexistence_unique.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma vdW_coexistence_unique.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun a => forall_congr' fun b => forall_congr' fun vl =>
     forall_congr' fun vg => forall_congr' fun ps => forall_congr' fun _ => forall_congr' fun _ =>
@@ -205,8 +239,8 @@ with liquid volume above it) and an `_exists` statement (hypothesis: the critica
 
 namespace Chemistry.RKAcentric
 
-theorem rk_coexistence_unique.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecE := by
+lemma rk_coexistence_unique.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
@@ -214,8 +248,8 @@ theorem rk_coexistence_unique.IsCriticalIsotherm_E :
     forall_congr' fun _ => forall_congr' fun hvc => ?_
   rw [crit_E P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 
-theorem rk_coexistence_unique.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecF := by
+lemma rk_coexistence_unique.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun _ =>
@@ -223,8 +257,8 @@ theorem rk_coexistence_unique.IsCriticalIsotherm_F :
     forall_congr' fun _ => forall_congr' fun hvc => ?_
   rw [crit_F P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 
-theorem rk_coexistence_unique.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma rk_coexistence_unique.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
@@ -232,8 +266,8 @@ theorem rk_coexistence_unique.IsMaxwellCoexistence_E :
     forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hl => ?_
   rw [coex_iff_E P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl]
 
-theorem rk_coexistence_unique.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma rk_coexistence_unique.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun vl => forall_congr' fun vg => forall_congr' fun ps =>
@@ -241,24 +275,24 @@ theorem rk_coexistence_unique.IsMaxwellCoexistence_F :
     forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hl => ?_
   rw [coex_iff_F P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl]
 
-theorem rk_coexistence_exists.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecE := by
+lemma rk_coexistence_exists.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
     forall_congr' fun _ => forall_congr' fun hvc => ?_
   rw [crit_E P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 
-theorem rk_coexistence_exists.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecF := by
+lemma rk_coexistence_exists.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
     forall_congr' fun _ => forall_congr' fun hvc => ?_
   rw [crit_F P hP R _ b 1 0 Tc vc hb (by norm_num) (by norm_num) hvc]
 
-theorem rk_coexistence_exists.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma rk_coexistence_exists.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
@@ -266,8 +300,8 @@ theorem rk_coexistence_exists.IsMaxwellCoexistence_E :
   exact exists_congr fun vl => exists_congr fun vg => exists_congr fun ps => and_congr_right fun hl =>
     and_congr_left' (coex_iff_E P hP R _ b 1 0 _ vl vg ps hb (by norm_num) (by norm_num) hl)
 
-theorem rk_coexistence_exists.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma rk_coexistence_exists.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
   intro P hP
   refine forall_congr' fun R => forall_congr' fun A => forall_congr' fun b => forall_congr' fun Tc =>
     forall_congr' fun vc => forall_congr' fun _ => forall_congr' fun _ => forall_congr' fun hb =>
@@ -311,87 +345,87 @@ macro "exists_coex " lem:ident u:term:max w:term:max : tactic => `(tactic| (
 
 namespace Chemistry.PRAcentric
 
-theorem pr_omega1_unique.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
+lemma pr_omega1_unique.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
   unique_crit crit_E 2 (-1)
-theorem pr_omega1_unique.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
+lemma pr_omega1_unique.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
   unique_crit crit_F 2 (-1)
-theorem pr_omega1_unique.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma pr_omega1_unique.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
   unique_coex coex_iff_E 2 (-1)
-theorem pr_omega1_unique.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma pr_omega1_unique.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
   unique_coex coex_iff_F 2 (-1)
-theorem pr_omega1_exists.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
+lemma pr_omega1_exists.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
   exists_crit crit_E 2 (-1)
-theorem pr_omega1_exists.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
+lemma pr_omega1_exists.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
   exists_crit crit_F 2 (-1)
-theorem pr_omega1_exists.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma pr_omega1_exists.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
   exists_coex coex_iff_E 2 (-1)
-theorem pr_omega1_exists.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma pr_omega1_exists.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
   exists_coex coex_iff_F 2 (-1)
 
 end Chemistry.PRAcentric
 
 namespace Chemistry.PR78Acentric
 
-theorem pr78_omega1_unique.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
+lemma pr78_omega1_unique.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
   unique_crit crit_E 2 (-1)
-theorem pr78_omega1_unique.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
+lemma pr78_omega1_unique.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
   unique_crit crit_F 2 (-1)
-theorem pr78_omega1_unique.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma pr78_omega1_unique.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
   unique_coex coex_iff_E 2 (-1)
-theorem pr78_omega1_unique.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma pr78_omega1_unique.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
   unique_coex coex_iff_F 2 (-1)
-theorem pr78_omega1_exists.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
+lemma pr78_omega1_exists.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
   exists_crit crit_E 2 (-1)
-theorem pr78_omega1_exists.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
+lemma pr78_omega1_exists.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
   exists_crit crit_F 2 (-1)
-theorem pr78_omega1_exists.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma pr78_omega1_exists.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
   exists_coex coex_iff_E 2 (-1)
-theorem pr78_omega1_exists.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma pr78_omega1_exists.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
   exists_coex coex_iff_F 2 (-1)
 
 end Chemistry.PR78Acentric
 
 namespace Chemistry.SRKAcentric
 
-theorem srk_omega1_unique.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
+lemma srk_omega1_unique.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecE := by
   unique_crit crit_E 1 0
-theorem srk_omega1_unique.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
+lemma srk_omega1_unique.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecF := by
   unique_crit crit_F 1 0
-theorem srk_omega1_unique.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma srk_omega1_unique.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE := by
   unique_coex coex_iff_E 1 0
-theorem srk_omega1_unique.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma srk_omega1_unique.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF := by
   unique_coex coex_iff_F 1 0
-theorem srk_omega1_exists.IsCriticalIsotherm_E :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
+lemma srk_omega1_exists.IsCriticalIsotherm_E_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecE := by
   exists_crit crit_E 1 0
-theorem srk_omega1_exists.IsCriticalIsotherm_F :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
+lemma srk_omega1_exists.IsCriticalIsotherm_F_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecF := by
   exists_crit crit_F 1 0
-theorem srk_omega1_exists.IsMaxwellCoexistence_E :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
+lemma srk_omega1_exists.IsMaxwellCoexistence_E_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE := by
   exists_coex coex_iff_E 1 0
-theorem srk_omega1_exists.IsMaxwellCoexistence_F :
-    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
+lemma srk_omega1_exists.IsMaxwellCoexistence_F_iff :
+    reading_iff% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF := by
   exists_coex coex_iff_F 1 0
 
 end Chemistry.SRKAcentric
@@ -400,13 +434,13 @@ end Chemistry.SRKAcentric
 
 namespace Sim.Duffing
 
-theorem duffing_first_zero_sol.IsDuffingSolution_F :
-    reading% Checked.Sim.Duffing.duffing_first_zero_sol, IsDuffingSolution, DuffingSpecF := by
+lemma duffing_first_zero_sol.IsDuffingSolution_F_iff :
+    reading_iff% Checked.Sim.Duffing.duffing_first_zero_sol, IsDuffingSolution, DuffingSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsDuffingSolution_F P hP]
 
-theorem duffing_solution_exists.IsDuffingSolution_F :
-    reading% Checked.Sim.Duffing.duffing_solution_exists, IsDuffingSolution, DuffingSpecF := by
+lemma duffing_solution_exists.IsDuffingSolution_F_iff :
+    reading_iff% Checked.Sim.Duffing.duffing_solution_exists, IsDuffingSolution, DuffingSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsDuffingSolution_F P hP]
 
@@ -414,13 +448,13 @@ end Sim.Duffing
 
 namespace Sim.MichaelisMenten
 
-theorem mm_half_conversion.IsMMSolution_F :
-    reading% Checked.Sim.MichaelisMenten.mm_half_conversion, IsMMSolution, MMSpecF := by
+lemma mm_half_conversion.IsMMSolution_F_iff :
+    reading_iff% Checked.Sim.MichaelisMenten.mm_half_conversion, IsMMSolution, MMSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsMMSolution_F P hP]
 
-theorem mm_solution_exists.IsMMSolution_F :
-    reading% Checked.Sim.MichaelisMenten.mm_solution_exists, IsMMSolution, MMSpecF := by
+lemma mm_solution_exists.IsMMSolution_F_iff :
+    reading_iff% Checked.Sim.MichaelisMenten.mm_solution_exists, IsMMSolution, MMSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsMMSolution_F P hP]
 
@@ -428,13 +462,13 @@ end Sim.MichaelisMenten
 
 namespace Sim.Robertson
 
-theorem rob_state40.IsRobSolution_F :
-    reading% Checked.Sim.Robertson.rob_state40, IsRobSolution, RobSpecF := by
+lemma rob_state40.IsRobSolution_F_iff :
+    reading_iff% Checked.Sim.Robertson.rob_state40, IsRobSolution, RobSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsRobSolution_F P hP]
 
-theorem rob_exists.IsRobSolution_F :
-    reading% Checked.Sim.Robertson.rob_exists, IsRobSolution, RobSpecF := by
+lemma rob_exists.IsRobSolution_F_iff :
+    reading_iff% Checked.Sim.Robertson.rob_exists, IsRobSolution, RobSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsRobSolution_F P hP]
 
@@ -442,22 +476,190 @@ end Sim.Robertson
 
 namespace Sim.RobLong
 
-theorem rob_state1e11.IsRobSolution_F :
-    reading% Checked.Sim.RobLong.rob_state1e11, IsRobSolution, RobSpecF := by
+lemma rob_state1e11.IsRobSolution_F_iff :
+    reading_iff% Checked.Sim.RobLong.rob_state1e11, IsRobSolution, RobSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsRobSolution_F P hP]
 
-theorem rob_printed_y3_low.IsRobSolution_F :
-    reading% Checked.Sim.RobLong.rob_printed_y3_low, IsRobSolution, RobSpecF := by
+lemma rob_printed_y3_low.IsRobSolution_F_iff :
+    reading_iff% Checked.Sim.RobLong.rob_printed_y3_low, IsRobSolution, RobSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsRobSolution_F P hP]
 
-theorem rob_exists_1e11.IsRobSolution_F :
-    reading% Checked.Sim.RobLong.rob_exists_1e11, IsRobSolution, RobSpecF := by
+lemma rob_exists_1e11.IsRobSolution_F_iff :
+    reading_iff% Checked.Sim.RobLong.rob_exists_1e11, IsRobSolution, RobSpecF := by
   intro P hP
   simp (disch := norm_num) only [pins_IsRobSolution_F P hP]
 
 end Sim.RobLong
+
+/-! ## The readings (obligation `reading%`), each from its equivalence and the proved headline -/
+
+theorem Chemistry.CubicEOS.isCritical_iff.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.CubicEOS.isCritical_iff.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.CubicEOS.isCritical_iff
+theorem Chemistry.CubicEOS.isCritical_iff.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.CubicEOS.isCritical_iff, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.CubicEOS.isCritical_iff.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.CubicEOS.isCritical_iff
+theorem Chemistry.CubicEOS.exists_unique_critical.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.CubicEOS.exists_unique_critical.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.CubicEOS.exists_unique_critical
+theorem Chemistry.CubicEOS.exists_unique_critical.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.CubicEOS.exists_unique_critical, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.CubicEOS.exists_unique_critical.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.CubicEOS.exists_unique_critical
+theorem Chemistry.CubicEOS.vdW_constants.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.CubicEOS.vdW_constants.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.CubicEOS.vdW_constants
+theorem Chemistry.CubicEOS.vdW_constants.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.CubicEOS.vdW_constants, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.CubicEOS.vdW_constants.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.CubicEOS.vdW_constants
+theorem Chemistry.CubicEOS.rk_constants.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.CubicEOS.rk_constants.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.CubicEOS.rk_constants
+theorem Chemistry.CubicEOS.rk_constants.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.CubicEOS.rk_constants, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.CubicEOS.rk_constants.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.CubicEOS.rk_constants
+theorem Chemistry.CubicEOS.pr_constants.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.CubicEOS.pr_constants.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.CubicEOS.pr_constants
+theorem Chemistry.CubicEOS.pr_constants.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.CubicEOS.pr_constants, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.CubicEOS.pr_constants.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.CubicEOS.pr_constants
+theorem Chemistry.Coexistence.vdW_coexistence_exists.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.Coexistence.vdW_coexistence_exists.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.Coexistence.vdW_coexistence_exists
+theorem Chemistry.Coexistence.vdW_coexistence_exists.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.Coexistence.vdW_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.Coexistence.vdW_coexistence_exists.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.Coexistence.vdW_coexistence_exists
+theorem Chemistry.Coexistence.vdW_coexistence_unique.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.Coexistence.vdW_coexistence_unique.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.Coexistence.vdW_coexistence_unique
+theorem Chemistry.Coexistence.vdW_coexistence_unique.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.Coexistence.vdW_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.Coexistence.vdW_coexistence_unique.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.Coexistence.vdW_coexistence_unique
+theorem Chemistry.RKAcentric.rk_coexistence_unique.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_unique.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_unique
+theorem Chemistry.RKAcentric.rk_coexistence_unique.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_unique.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_unique
+theorem Chemistry.RKAcentric.rk_coexistence_unique.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_unique.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_unique
+theorem Chemistry.RKAcentric.rk_coexistence_unique.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_unique, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_unique.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_unique
+theorem Chemistry.RKAcentric.rk_coexistence_exists.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_exists.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_exists
+theorem Chemistry.RKAcentric.rk_coexistence_exists.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_exists.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_exists
+theorem Chemistry.RKAcentric.rk_coexistence_exists.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_exists.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_exists
+theorem Chemistry.RKAcentric.rk_coexistence_exists.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.RKAcentric.rk_coexistence_exists, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.RKAcentric.rk_coexistence_exists.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.RKAcentric.rk_coexistence_exists
+theorem Chemistry.PRAcentric.pr_omega1_unique.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_unique.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_unique
+theorem Chemistry.PRAcentric.pr_omega1_unique.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_unique.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_unique
+theorem Chemistry.PRAcentric.pr_omega1_unique.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_unique.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_unique
+theorem Chemistry.PRAcentric.pr_omega1_unique.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_unique.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_unique
+theorem Chemistry.PRAcentric.pr_omega1_exists.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_exists.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_exists
+theorem Chemistry.PRAcentric.pr_omega1_exists.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_exists.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_exists
+theorem Chemistry.PRAcentric.pr_omega1_exists.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_exists.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_exists
+theorem Chemistry.PRAcentric.pr_omega1_exists.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.PRAcentric.pr_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.PRAcentric.pr_omega1_exists.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.PRAcentric.pr_omega1_exists
+theorem Chemistry.PR78Acentric.pr78_omega1_unique.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_unique.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_unique
+theorem Chemistry.PR78Acentric.pr78_omega1_unique.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_unique.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_unique
+theorem Chemistry.PR78Acentric.pr78_omega1_unique.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_unique.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_unique
+theorem Chemistry.PR78Acentric.pr78_omega1_unique.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_unique.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_unique
+theorem Chemistry.PR78Acentric.pr78_omega1_exists.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_exists.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_exists
+theorem Chemistry.PR78Acentric.pr78_omega1_exists.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_exists.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_exists
+theorem Chemistry.PR78Acentric.pr78_omega1_exists.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_exists.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_exists
+theorem Chemistry.PR78Acentric.pr78_omega1_exists.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.PR78Acentric.pr78_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.PR78Acentric.pr78_omega1_exists.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.PR78Acentric.pr78_omega1_exists
+theorem Chemistry.SRKAcentric.srk_omega1_unique.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_unique.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_unique
+theorem Chemistry.SRKAcentric.srk_omega1_unique.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_unique.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_unique
+theorem Chemistry.SRKAcentric.srk_omega1_unique.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_unique.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_unique
+theorem Chemistry.SRKAcentric.srk_omega1_unique.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_unique, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_unique.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_unique
+theorem Chemistry.SRKAcentric.srk_omega1_exists.IsCriticalIsotherm_E :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecE :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_exists.IsCriticalIsotherm_E_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_exists
+theorem Chemistry.SRKAcentric.srk_omega1_exists.IsCriticalIsotherm_F :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsCriticalIsotherm, CriticalSpecF :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_exists.IsCriticalIsotherm_F_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_exists
+theorem Chemistry.SRKAcentric.srk_omega1_exists.IsMaxwellCoexistence_E :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecE :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_exists.IsMaxwellCoexistence_E_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_exists
+theorem Chemistry.SRKAcentric.srk_omega1_exists.IsMaxwellCoexistence_F :
+    reading% Checked.Chemistry.SRKAcentric.srk_omega1_exists, IsMaxwellCoexistence, CoexistenceSpecF :=
+  fun P hP => (Chemistry.SRKAcentric.srk_omega1_exists.IsMaxwellCoexistence_F_iff P hP).2 Checked.Chemistry.SRKAcentric.srk_omega1_exists
+theorem Sim.Duffing.duffing_first_zero_sol.IsDuffingSolution_F :
+    reading% Checked.Sim.Duffing.duffing_first_zero_sol, IsDuffingSolution, DuffingSpecF :=
+  fun P hP => (Sim.Duffing.duffing_first_zero_sol.IsDuffingSolution_F_iff P hP).2 Checked.Sim.Duffing.duffing_first_zero_sol
+theorem Sim.Duffing.duffing_solution_exists.IsDuffingSolution_F :
+    reading% Checked.Sim.Duffing.duffing_solution_exists, IsDuffingSolution, DuffingSpecF :=
+  fun P hP => (Sim.Duffing.duffing_solution_exists.IsDuffingSolution_F_iff P hP).2 Checked.Sim.Duffing.duffing_solution_exists
+theorem Sim.MichaelisMenten.mm_half_conversion.IsMMSolution_F :
+    reading% Checked.Sim.MichaelisMenten.mm_half_conversion, IsMMSolution, MMSpecF :=
+  fun P hP => (Sim.MichaelisMenten.mm_half_conversion.IsMMSolution_F_iff P hP).2 Checked.Sim.MichaelisMenten.mm_half_conversion
+theorem Sim.MichaelisMenten.mm_solution_exists.IsMMSolution_F :
+    reading% Checked.Sim.MichaelisMenten.mm_solution_exists, IsMMSolution, MMSpecF :=
+  fun P hP => (Sim.MichaelisMenten.mm_solution_exists.IsMMSolution_F_iff P hP).2 Checked.Sim.MichaelisMenten.mm_solution_exists
+theorem Sim.Robertson.rob_state40.IsRobSolution_F :
+    reading% Checked.Sim.Robertson.rob_state40, IsRobSolution, RobSpecF :=
+  fun P hP => (Sim.Robertson.rob_state40.IsRobSolution_F_iff P hP).2 Checked.Sim.Robertson.rob_state40
+theorem Sim.Robertson.rob_exists.IsRobSolution_F :
+    reading% Checked.Sim.Robertson.rob_exists, IsRobSolution, RobSpecF :=
+  fun P hP => (Sim.Robertson.rob_exists.IsRobSolution_F_iff P hP).2 Checked.Sim.Robertson.rob_exists
+theorem Sim.RobLong.rob_state1e11.IsRobSolution_F :
+    reading% Checked.Sim.RobLong.rob_state1e11, IsRobSolution, RobSpecF :=
+  fun P hP => (Sim.RobLong.rob_state1e11.IsRobSolution_F_iff P hP).2 Checked.Sim.RobLong.rob_state1e11
+theorem Sim.RobLong.rob_printed_y3_low.IsRobSolution_F :
+    reading% Checked.Sim.RobLong.rob_printed_y3_low, IsRobSolution, RobSpecF :=
+  fun P hP => (Sim.RobLong.rob_printed_y3_low.IsRobSolution_F_iff P hP).2 Checked.Sim.RobLong.rob_printed_y3_low
+theorem Sim.RobLong.rob_exists_1e11.IsRobSolution_F :
+    reading% Checked.Sim.RobLong.rob_exists_1e11, IsRobSolution, RobSpecF :=
+  fun P hP => (Sim.RobLong.rob_exists_1e11.IsRobSolution_F_iff P hP).2 Checked.Sim.RobLong.rob_exists_1e11
 
 /-! ## Control: the obligation bites where a disagreement does reach a statement
 
@@ -479,8 +681,21 @@ theorem duffing_at_negative_time_reached :
       (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt x (x' t) (Set.Icc 0 T) t) ∧
       (∀ t ∈ Set.Icc 0 T, HasDerivWithinAt x' (x'' t) (Set.Icc 0 T) t) ∧
       x 0 = x₀ ∧ x' 0 = v₀ ∧ ∀ t ∈ Set.Icc 0 T, x'' t = -(k * x t + β * x t ^ 3)
-  obtain ⟨x, hx⟩ := (h P ⟨fun _ _ _ _ _ _ => Iff.rfl⟩).2 duffing_at_negative_time
+  obtain ⟨x, hx⟩ := h P ⟨fun _ _ _ _ _ _ => Iff.rfl⟩
   exact absurd hx.1 (by norm_num)
+
+/-- A definition reached both directly and through another definition is refused by `reading%` (adversarial
+review of this run: only the direct occurrences would be replaced). -/
+def viaOther (n : ℕ) : Prop := Checked.Sim.Duffing.IsDuffingSolution 0 0 0 0 n (fun _ => 0)
+
+theorem mixed_use : viaOther 1 ∨ Checked.Sim.Duffing.IsDuffingSolution 0 0 0 0 (-1) (fun _ => 0) :=
+  Or.inr duffing_empty
+
+/--
+error: reading: `Checked.Sim.Duffing.IsDuffingSolution` is also reached through [Checked.Trust.Reading.Control.viaOther]; only occurrences written in the statement are replaced
+-/
+#guard_msgs in
+example : reading% Checked.Trust.Reading.Control.mixed_use, IsDuffingSolution, DuffingSpecF := trivial
 
 end Control
 

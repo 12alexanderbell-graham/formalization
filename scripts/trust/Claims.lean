@@ -704,23 +704,38 @@ def blindSpecNote (ctx : Ctx) (d : Name) (hl : Option (Name × Expr) := none) : 
     if meetsS.isSome && pinShape.isSome then
       items := items.push s!"reader {r} ({srcTxt}) AGREES: the definition meets the reader's specification ({code (tidy ctx meetsN.toString)}) and {pinTxt}"
     else if notS.isSome then
-      -- whether the disagreement reaches this headline (run 2026-12-02T1428Z, `Checked/Trust/Reading.lean`): the
-      -- theorem `Checked.Trust.Reading.<headline without Checked>.<d>_<R>` is shown only if its statement is
-      -- syntactically the obligation `readingObligation` computes from the headline, `d` and the reader's structure
+      -- whether the disagreement makes this headline false for the reader (run 2026-12-02T1428Z,
+      -- `Checked/Trust/Reading.lean`): the theorem `Checked.Trust.Reading.<headline without Checked>.<d>_<R>` is shown
+      -- only if it is a theorem with the standard axioms whose statement is syntactically the obligation
+      -- `readingObligation` computes from the headline, `d` and the reader's structure, and some predicate meets that
+      -- structure (`Checked.Trust.Reading.Nonempty.<structure>`, same conditions)
+      let stdAx := [``propext, ``Classical.choice, ``Quot.sound]
+      let okThm (n : Name) (want : Expr) : MetaM Bool := do
+        match env.find? n with
+        | some (.thmInfo ti) =>
+          let axs ← collectAxioms n
+          return (axs.all stdAx.contains) && (← instantiateMVars ti.type) == want
+        | _ => return false
       let readTxt ← match hl, notS with
         | some (hn, hty), some sN =>
           let rdN := (hn.replacePrefix `Checked `Checked.Trust.Reading).str s!"{shortN}_{r}"
           if !(Checked.Trust.occursConst hty d) then
             pure "; the definition is reached only through another definition of the statement, where the reading check (`Checked/Trust/Reading.lean`) does not apply"
           else
-            match env.find? rdN with
-            | some ri =>
-              let ob ← Checked.Trust.readingObligation hty d sN
-              if (← instantiateMVars ri.type) == ob then
-                pure s!"; for this statement the disagreement is immaterial: with the definition replaced by anything that meets the reader's specification, the statement is equivalent to itself as written ({code (tidy ctx rdN.toString)}, whose statement is the obligation `Checked.Trust.readingObligation` computes from this statement)"
+            let ind ← Checked.Trust.indirectUses hty d
+            if !ind.isEmpty then
+              pure s!"; the definition is also reached through {", ".intercalate (ind.toList.map fun n => code (tidy ctx n.toString))}, where the reading check (`Checked/Trust/Reading.lean`) does not apply"
+            else
+              let neN := sN.replacePrefix `Checked.Trust `Checked.Trust.Reading.Nonempty
+              let neOk ← okThm neN (← Checked.Trust.specNonemptyObligation sN)
+              if !(env.contains rdN) then
+                pure "; that the statement read with the reader's specification is still proved is not shown"
+              else if !neOk then
+                pure s!"; ⚠ {code (tidy ctx rdN.toString)} is not counted: no theorem {code (tidy ctx neN.toString)} (standard axioms) that some predicate meets the reader's specification"
+              else if (← okThm rdN (← Checked.Trust.readingObligation hty d sN)) then
+                pure s!"; this statement read with the reader's specification is still proved: with the definition replaced by anything that meets the specification, the statement holds ({code (tidy ctx rdN.toString)}, whose statement is the obligation `Checked.Trust.readingObligation` computes from this statement; some predicate meets the specification, {code (tidy ctx neN.toString)}); that the two readings say equally much is not checked"
               else
-                pure s!"; ⚠ {code (tidy ctx rdN.toString)} exists but does not state the obligation computed from this statement, so it is not counted"
-            | none => pure "; for this statement, that the disagreement does not change it is not proved"
+                pure s!"; ⚠ {code (tidy ctx rdN.toString)} is not counted: it is not a theorem with the standard axioms stating the obligation computed from this statement"
         | _, _ => pure ""
       items := items.push s!"reader {r} ({srcTxt}) DISAGREES: the definition does not meet the reader's specification ({code (tidy ctx notN.toString)}); {pinTxt}{readTxt}"
     else if meetsS.isSome then
