@@ -1,0 +1,81 @@
+% Excerpt of preprints/Taming-implies-compatibility-on-four-manifolds-September-23-2026/build (openai/math 3344da5): preamble.tex sha256 88ef7ddee1a8ce25 lines 21-35; main.tex sha256 a331a7dd4720ca31 lines 8-12; sections/01-introduction.tex sha256 d55cfd6e93606acb lines 1-60; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\,dV_g}
+\newcommand{\dd}{\,d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ang}{\mathcal I}
+\newcommand{\trans}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+We prove that every smooth almost complex structure on a closed four-manifold
+which is tamed by a symplectic form is compatible with a symplectic form.
+This gives a positive solution to Donaldson's tamed-to-compatible conjecture.
+\end{abstract}
+\section{Introduction}
+
+Let \(X\) be a closed smooth four-manifold and let \(J\) be a smooth
+almost complex structure on \(X\). A smooth real two-form \(\omega\)
+is symplectic if it is nondegenerate and closed, meaning
+\(d\omega=0\). A real two-form \(\omega\)
+\emph{tames} \(J\) if \(\omega(v,Jv)>0\) for every nonzero tangent
+vector \(v\). It is \emph{compatible} with \(J\) if, in addition,
+\(\omega(Ju,Jv)=\omega(u,v)\). A taming form is automatically
+nondegenerate; thus a closed taming form is symplectic.
+
+Donaldson asked whether the existence of a taming symplectic form
+on a closed four-manifold implies the existence of a compatible
+one \cite[Section~5.2, Question~2]{Donaldson2006}.
+This existence question is distinct from his a priori estimate
+conjecture for a prescribed-volume equation.
+The elementary projection
+\(\omega\mapsto \frac12(\omega+\omega(J\,\cdot,J\,\cdot))\)
+shows the obstacle: it preserves positivity on complex lines
+but generally loses closedness. Our main result answers the
+existence question affirmatively.
+
+\begin{theorem}\label{thm:main}
+Suppose that a smooth almost complex structure \(J\) on a closed
+connected smooth real four-manifold \(X\) is tamed by a symplectic
+form. Then there is a smooth symplectic form compatible with \(J\).
+\end{theorem}
+
+The almost complex structure in Theorem~\ref{thm:main} is the given
+one. The conclusion imposes no condition on the cohomology class of
+the compatible form. In particular, it does not assert that an
+arbitrary taming class contains a compatible representative.
+
+Combining Theorem~\ref{thm:main} with Li and Zhang's cone comparison
+gives the following cohomological refinement.
+
+\begin{corollary}[Taming and compatible cones]\label{cor:taming-cones}
+Let \(X,J\) satisfy the hypotheses of Theorem~\ref{thm:main}, and give
+\(X\) the orientation induced by \(J\). Let
+\(\mathcal K_J^t,\mathcal K_J^c\subset H^2(X;\R)\) be the real de Rham
+classes represented by \(J\)-taming and \(J\)-compatible symplectic
+forms, respectively. Let \(H_J^-\) be the subspace represented by
+smooth closed real two-forms \(\alpha\) satisfying
+\(\alpha(Ju,Jv)=-\alpha(u,v)\). Then
+\[
+ \mathcal K_J^t=\mathcal K_J^c+H_J^-,
+\]
+where the right side is a Minkowski sum. Write \(b_2^+(X)\) for
+the positive index of the intersection form. If \(b_2^+(X)=1\), then
+\(\mathcal K_J^t=\mathcal K_J^c\). In that case, every \(J\)-taming
+symplectic form \(\omega\) has a smooth \(J\)-compatible symplectic
+representative \(\eta\) with \([\eta]=[\omega]\) in \(H^2(X;\R)\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} makes \(\mathcal K_J^c\) nonempty. Li and Zhang's
+four-dimensional cone comparison \cite[Corollary~1.1]{LiZhang2009}
+therefore gives the cone identity and, when \(b_2^+=1\), equality of
+the two cones. This equality gives the claimed representative.
+\end{proof}

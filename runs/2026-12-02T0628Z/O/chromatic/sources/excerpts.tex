@@ -1,0 +1,97 @@
+% Excerpt of preprints/Elementary-Positivity-of-Chromatic-Quasisymmetric-Functions-September-24-2026/build (openai/math 3344da5): paper.tex sha256 05cd9f666a2087f4 lines 27-40; paper.tex sha256 05cd9f666a2087f4 lines 48-52; sections/01-introduction.tex sha256 10e0c45e1bb97515 lines 1-77; verbatim.
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cF}{\mathcal F}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\ginv}{ginv}
+\DeclareMathOperator{\inv}{inv}
+\begin{abstract}
+We prove that the chromatic quasisymmetric function of every natural unit
+interval graph is elementary-positive over $\N[q]$. This resolves the
+elementary-positivity part of the Shareshian--Wachs conjecture.
+\end{abstract}
+\section{Introduction}
+\label{main:introduction}
+
+Let $h=(h(1),\ldots,h(n))$ be a weakly increasing integer sequence with
+$i\le h(i)\le n$. The associated \emph{natural unit interval graph} has
+vertex set $[n]=\{1,\ldots,n\}$ and edges
+\[
+ E(G)=\bigl\{\{i,j\}:i<j\le h(i)\bigr\}.
+\]
+These are also called naturally labeled Dyck graphs. A proper coloring is a
+map $f:[n]\to\N_{>0}$ that has distinct values on adjacent vertices. In the
+variable alphabet $X=(x_1,x_2,\ldots)$ put
+\begin{equation}
+ \chi_G(X;q)=\sum_{f\text{ proper}}
+ q^{\operatorname{asc}_G(f)}\prod_{a=1}^n x_{f(a)},
+ \qquad
+ \operatorname{asc}_G(f)=
+ \#\{\{a,b\}\in E(G):a<b,\ f(a)<f(b)\}.
+ \label{main:csf}
+\end{equation}
+Shareshian and Wachs proved that this function is symmetric for this graph
+class and conjectured that its coefficients in the elementary basis belong
+to $\N[q]$ \cite{SW16}. Here
+$e_k(X)=\sum_{i_1<\cdots<i_k}x_{i_1}\cdots x_{i_k}$ and
+$e_\lambda=\prod_i e_{\lambda_i}$ for a partition $\lambda$.
+
+The coefficients admit a more precise interpretation in terms of
+permutations. Define
+\begin{align*}
+ D_G^0&=\{\sigma\in S_n:
+   \sigma_i>\sigma_{i+1}\Longrightarrow
+   \{\sigma_i,\sigma_{i+1}\}\in E(G)\},\\
+ \ginv_G(\sigma)&=\#\{(i,j):i<j,\ \sigma_i>\sigma_j,
+                    \{\sigma_i,\sigma_j\}\in E(G)\}.
+\end{align*}
+Thus $D_G^0$ forbids adjacent descents between nonneighbors, and
+$\ginv_G$ counts only inversions supported on edges.
+
+\begin{theorem}[Elementary positivity and a permutation witness]
+\label{main:theorem}
+There is a deterministic terminating procedure which, given a natural
+unit interval graph $G$ on $[n]$ and $\sigma\in D_G^0$, returns a partition
+$\theta_G(\sigma)\vdash n$ such that
+\begin{equation}
+ \chi_G(X;q)=\sum_{\sigma\in D_G^0}
+       q^{\ginv_G(\sigma)}e_{\theta_G(\sigma)}(X).
+ \label{main:witness}
+\end{equation}
+In particular every elementary coefficient of $\chi_G(X;q)$ belongs to
+$\N[q]$. The assertion holds as a formal symmetric-function identity,
+uniformly in $n$ and $G$.
+\end{theorem}
+
+This proves the elementary-positivity part of the Shareshian--Wachs
+conjecture. The theorem makes no assertion of elementary unimodality.
+The construction specifies a map on individual inputs: it does not take
+the elementary coefficient list as input and redistribute permutations
+according to that list. Its running time may nevertheless be large.
+
+For example, let $G$ be the path $1$--$2$--$3$. Its expansion is
+\begin{equation}
+ \chi_G(X;q)=q\,e_{(2,1)}(X)+(1+q+q^2)e_{(3)}(X).
+ \label{main:path-example}
+\end{equation}
+Write $m_\lambda$ for the sum of the distinct monomials with exponent
+multiset $\lambda$. To check this directly, the colorings with a repeated color contribute
+$q\,m_{(2,1)}(X)$, while those with three distinct colors contribute
+$(1+4q+q^2)m_{(1,1,1)}(X)$. Now use
+$e_{(2,1)}=m_{(2,1)}+3m_{(1,1,1)}$ and
+$e_{(3)}=m_{(1,1,1)}$.
+The domain $D_G^0$ consists of $123,132,213,321$, with graph-inversion
+degrees $0,1,1,2$. The theorem assigns one of the two degree-one
+permutations to $(2,1)$ and the other three permutations to $(3)$.
+Thus the map refines the degree count by an entire elementary partition.
+Equation~\eqref{main:path-example} alone does not specify which of
+$132$ and $213$ receives which partition; the procedure in
+Section~\ref{route:section} makes that individual choice.

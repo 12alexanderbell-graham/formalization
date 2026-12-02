@@ -1,0 +1,62 @@
+% Excerpt of preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026/build (openai/math 3344da5): main.tex sha256 309b0edaee94fcb3 lines 62-68; sections/01-introduction.tex sha256 d1441934fee324ec lines 1-54; verbatim.
+\begin{abstract}
+There are absolute constants $\eta,c_1>0$ such that, for every sufficiently
+large integer $n$, one can choose $n$ points in the unit square so that every
+triangle they determine has area at least $c_1n^{-2+\eta}$.
+Thus the almost $n^{-2}$ upper-bound formulation of Heilbronn's triangle
+problem is false. The exponent $\eta$ is fixed but extremely small.
+\end{abstract}
+\section{Introduction}\label{intro:section}
+
+For three points $p,q,r\in\mathbb R^2$, write
+\[
+ \operatorname{Area}(pqr)=\frac12|\det(q-p,r-p)|.
+\]
+If $P\subset[0,1]^2$ is finite and $|P|\ge3$, define
+\[
+ \Delta(P)=\min_{\{p,q,r\}\in\binom P3}\operatorname{Area}(pqr),
+ \qquad
+ \Delta(n)=\max_{\substack{P\subset[0,1]^2\\|P|=n}}\Delta(P).
+\]
+The minimum is over all unordered triples of distinct points. In particular,
+a collinear triple makes $\Delta(P)=0$.
+The maximum defining $\Delta(n)$ exists: the minimum area is continuous on
+the compact space of ordered $n$-tuples, it is positive for suitable points
+on a parabola, and a tuple with a repeated point has minimum area zero.
+
+The original Heilbronn conjecture asked whether $\Delta(n)=O(n^{-2})$;
+see Roth~\cite[p.~198]{Roth1951}. Two elementary constructions attain this
+scale. Erd\H{o}s's finite-field parabola, recorded in
+Roth~\cite[Appendix]{Roth1951}, gives a grid configuration whose triangle
+determinants are nonzero integers before scaling. Random sampling followed
+by deleting one point from each small triangle also gives
+$\Delta(n)\gg n^{-2}$. Koml\'os, Pintz and Szemer\'edi improved this to
+$\Delta(n)\gg(\log n)/n^2$, disproving the original
+conjecture~\cite{KPS1982}. Their argument represents the small-area triples
+in a random point set as edges of a hypergraph, removes short cycles,
+and uses a stronger independence bound to select a large subset containing
+none of those triples~\cite[Section~2]{KPS1982}.
+
+The almost $n^{-2}$ formulation, discussed in
+Zakharov's survey~\cite[Section~3]{Zakharov2026}, asks whether, for every
+$\varepsilon>0$, there are constants $C_\varepsilon$ and
+$n_0(\varepsilon)$ such that
+\begin{equation}\label{intro:almost}
+ \Delta(n)\le C_\varepsilon n^{-2+\varepsilon}
+ \qquad(n\ge n_0(\varepsilon)).
+\end{equation}
+We disprove this formulation by a power improvement in the lower bound.
+
+\begin{theorem}\label{intro:main}
+There are absolute constants $\eta,c_1>0$ and an integer $n_0\ge3$ such that
+\[
+ \Delta(n)\ge c_1n^{-2+\eta}
+ \qquad\text{for every integer }n\ge n_0.
+\]
+\end{theorem}
+
+In particular, $\Delta(n)\ge n^{-2+\eta/2}$ for every sufficiently large
+$n$. The ratio of the theorem's lower bound to $n^{-2+\eta/2}$ is
+$c_1n^{\eta/2}\to\infty$, which contradicts \eqref{intro:almost} at
+$\varepsilon=\eta/2$. Section~\ref{alt:section} gives an explicit, though
+extremely small, admissible exponent.
