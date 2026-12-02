@@ -1,0 +1,86 @@
+% Excerpt of preprints/Lechs-multiplicity-conjecture-September-23-2026/build (openai/math 3344da5): main.tex sha256 f882962460b162e2 lines 59-88; sections/charp.tex sha256 78b5c0e8eddef5f8 lines 147-199; verbatim.
+% --- main.tex lines 59-88
+\begin{abstract}
+We prove Lech's multiplicity conjecture: Hilbert--Samuel multiplicity
+cannot decrease under a flat local homomorphism of nonzero Noetherian
+local rings. The result holds in arbitrary dimension, with no restrictions
+on the residue fields or characteristics.
+\end{abstract}
+
+\section{Introduction}
+
+For a nonzero Noetherian local ring $(A,\mathfrak a)$ of dimension $d$,
+its Hilbert--Samuel multiplicity is
+\[
+ e(A)=\lim_{N\longrightarrow\infty}
+       \frac{d!\,\length_A(A/\mathfrak a^N)}{N^d}.
+\]
+In dimension zero this is simply the length of $A$.
+Multiplicity measures the leading-order growth of the infinitesimal
+neighborhoods of the closed point. Lech asked whether this invariant
+can decrease under a flat local homomorphism~\cite{Lech,Lech64}.
+We prove that it cannot.
+
+\begin{theorem}[Lech's conjecture]\label{thm:main}
+Let $(R,\mathfrak m)\longrightarrow(S,\mathfrak n)$ be a flat local
+homomorphism of nonzero Noetherian local rings. Then
+\[
+                         e(R)\leq e(S).
+\]
+There is no restriction on the dimensions, the residue fields, or the
+characteristics of the rings.
+\end{theorem}
+% --- sections/charp.tex lines 147-199
+
+\begin{definition}\label{def:short-complex}
+Let $(R,\mathfrak m)$ be a Noetherian local ring of characteristic
+$p>0$ and dimension $d$.  A \emph{short complex} over $R$ is a
+complex of finite free modules
+\[
+ F=(0\longrightarrow F_d\longrightarrow\cdots
+                 \longrightarrow F_0\longrightarrow0)
+\]
+whose homology modules have finite length and for which $H_0(F)\ne0$.
+For any bounded complex $G$ with finite-length homology, write
+\[
+ \chi_R(G)=\sum_i(-1)^i\length_R H_i(G).
+\]
+When $G$ is finite free, let $\Phi_R^nG$ denote scalar extension
+along the $n$th Frobenius endomorphism.  Its \emph{Dutta multiplicity}
+is
+\[
+ \chi_\infty^R(G)=
+ \lim_{n\longrightarrow\infty}
+       p^{-nd}\chi_R(\Phi_R^nG).
+\]
+\end{definition}
+
+The limit exists; see \cite[Section~4.17]{IMW2022}.  For a short
+complex over a complete characteristic-$p$ local ring, the Frobenius
+homology theorem of Roberts, as recalled in
+\cite[Theorem~2.4]{Ma}, states that
+\[
+ \lim_{n\longrightarrow\infty}
+ p^{-nd}\length_R H_i(\Phi_R^nF)=0\qquad(i>0).
+\]
+Consequently
+\begin{equation}\label{eq:dutta-h0}
+ \chi_\infty^R(F)=
+ \lim_{n\longrightarrow\infty}
+ p^{-nd}\length_R H_0(\Phi_R^nF).
+\end{equation}
+This holds for arbitrary short complexes; it does not require their
+zeroth homology to be cyclic.
+
+Iyengar, Ma, and Walker conjectured the lower bound in the next
+corollary for short complexes over all complete local rings
+\cite[Conjecture~8.1]{IMW2022}.  Here we prove the bound for complete
+domains of positive characteristic.
+
+\begin{corollary}[Dutta multiplicity over positive-characteristic domains]
+\label{cor:dutta-domain}
+Let $(R,\mathfrak m)$ be a complete Noetherian local domain of
+characteristic $p>0$, and let $F$ be a short complex over $R$.
+Then
+\[
+                    \chi_\infty^R(F)\geq e(R).

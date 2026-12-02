@@ -1,0 +1,40 @@
+% Excerpt of preprints/Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026/build/source (openai/math 3344da5): main.tex sha256 ebe703547b9483cc lines 40-46; sections/introduction.tex sha256 c9166e84cf564ee3 lines 1-30; verbatim.
+% --- main.tex lines 40-46
+\begin{abstract}
+We prove that, for every fixed $0<\delta<1/3$, it is NP-hard to distinguish
+three-colorable graphs from graphs in which every independent set has fewer
+than $\delta$ times the number of vertices. Consequently, for every fixed
+integer $c\ge3$, finding a proper $c$-coloring of a three-colorable graph is
+NP-hard.
+\end{abstract}
+% --- sections/introduction.tex lines 1-30
+\section{Introduction}
+
+A proper coloring of a graph assigns different colors to adjacent vertices.
+An independent set is a set of pairwise nonadjacent vertices.
+For a nonempty finite graph $G$, write $n=|V(G)|$ and let $\alpha(G)$
+be its maximum independent-set size.
+Every three-colorable graph contains an independent set of size at least
+$n/3$: one of its three color classes has that size.
+We prove that distinguishing this structured case from graphs with an
+arbitrarily small fixed independence ratio is NP-hard.
+
+\begin{theorem}\label{thm:main}
+For every fixed real $0<\delta<1/3$, there is a deterministic
+polynomial-time algorithm $R_\delta$ that maps each explicitly encoded
+Boolean $3$-CNF formula $\phi$ to a nonempty finite simple undirected
+unweighted graph $G_\phi$ such that
+\[
+ \begin{array}{ll}
+ \phi\text{ is satisfiable}
+   &\Longrightarrow G_\phi\text{ is three-colorable},\\[2pt]
+ \phi\text{ is unsatisfiable}
+   &\Longrightarrow \alpha(G_\phi)<\delta\,|V(G_\phi)|.
+ \end{array}
+\]
+The running time and explicit output size are polynomial in the ordinary
+binary encoding length of $\phi$. Their constants and polynomial degree
+may depend on the fixed $\delta$, but not on $\phi$.
+The coloring in the first implication covers every vertex and is not
+supplied with the graph.
+\end{theorem}

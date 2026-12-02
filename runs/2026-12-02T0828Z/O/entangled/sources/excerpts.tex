@@ -1,0 +1,76 @@
+% Excerpt of preprints/Threshold-parallel-repetition-for-finite-dimensional-entangled-games-September-25-2026/build (openai/math 3344da5): main.tex sha256 e95c624583822f41 lines 30-40; sections/00-introduction.tex sha256 57142f895a816ae0 lines 1-62; verbatim.
+% --- main.tex lines 30-40
+\begin{abstract}
+For every finite two-player game with entangled value $v<1$, we prove
+exponential decay for the probability of winning at least a $v+\delta$
+fraction of $k$ independent repetitions, uniformly over all
+finite-dimensional joint strategies. The result allows arbitrary correlated
+question distributions and holds for every $0<\delta<1-v$ and $k\ge1$.
+Its universal rate is proportional to
+$\delta^5/(1+\log(|\mathcal A||\mathcal B|))$, where
+$\mathcal A,\mathcal B$ are the answer alphabets. For each fixed question
+distribution, we also obtain an explicit cubic rate in $\delta$.
+\end{abstract}
+% --- sections/00-introduction.tex lines 1-62
+\section{Introduction}
+
+A repeated game allows two players to coordinate their answers across
+many independently sampled question pairs. Even when their success in a
+single game is bounded away from one, the wins in a joint strategy need
+not be independent. Threshold parallel repetition asks whether the
+probability that the fraction of wins exceeds the single-game value by
+any fixed positive amount is exponentially small. Such a bound permits
+error amplification even when an intended strategy sometimes loses
+individual games.
+
+\subsection{Games and the main theorem}
+
+A finite two-player one-round game consists of nonempty finite question
+sets $\mathcal X,\mathcal Y$, nonempty finite answer sets
+$\mathcal A,\mathcal B$, a probability distribution $\mu$ on
+$\mathcal X\times\mathcal Y$, and a predicate
+\[
+ V:\mathcal X\times\mathcal Y\times\mathcal A\times\mathcal B
+       \longrightarrow\{0,1\}.
+\]
+The referee samples $(x,y)$ from $\mu$, sends $x$ to Alice and $y$ to
+Bob, and accepts answers $(a,b)$ when $V(x,y,a,b)=1$. The players do
+not communicate. A finite-dimensional entangled strategy consists of
+a unit vector $\psi\in\mathcal H_A\otimes\mathcal H_B$ and, for each
+local question, a positive operator-valued measurement (POVM):
+positive operators $M_x^a,N_y^b$ satisfying
+$\sum_aM_x^a=I$ and $\sum_bN_y^b=I$. Its success probability is
+\[
+ \sum_{x,y,a,b}\mu(x,y)V(x,y,a,b)
+     \langle\psi,M_x^a\otimes N_y^b\psi\rangle.
+\]
+Using pure states causes no loss, since a finite-dimensional mixed state
+can be purified by adding a finite local register. The entangled value
+$\omega^*(G)$ is the supremum of this expression over all finite
+dimensions and all such strategies; the supremum need not be attained.
+
+In $k$ repetitions the referee samples
+$(X_1,Y_1),\ldots,(X_k,Y_k)$ independently from $\mu$ and sends each
+player the entire local question string. A strategy may use arbitrary
+joint POVMs $M_{\mathbf x}^{\mathbf a}$ and
+$N_{\mathbf y}^{\mathbf b}$, with answer strings in
+$\mathcal A^k$ and $\mathcal B^k$. Write
+\[
+ I_i=V(X_i,Y_i,A_i,B_i),\qquad W_k=\sum_{i=1}^k I_i,
+ \qquad d=|\mathcal A||\mathcal B|.
+\]
+All logarithms below are natural.
+
+\begin{theorem}[Threshold parallel repetition]\label{thm:main}
+There is a universal constant $\kappa_0>0$ such that the following holds.
+Let $G$ be any finite two-player one-round game with Boolean acceptance
+predicate and entangled value $v=\omega^*(G)<1$. For every
+$0<\delta<1-v$, every integer $k\ge1$, and every finite-dimensional
+joint strategy for $k$ repetitions,
+\begin{equation}\label{eq:main}
+ \Pr\!\left[W_k\ge\lceil(v+\delta)k\rceil\right]
+ \le \exp\!\left(-\frac{\kappa_0\delta^5}
+                         {1+\log d}\,k\right).
+\end{equation}
+The same inequality holds for the supremum over those strategies.
+\end{theorem}
