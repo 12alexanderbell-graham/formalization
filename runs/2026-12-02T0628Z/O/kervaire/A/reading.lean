@@ -1,0 +1,108 @@
+import Mathlib
+
+/-!
+# Blind reading A of O88: the Kervaire theorem for groups
+
+Reading of the introduction of "The Kervaire Theorem for Groups": the group `A`, the free
+product `H = A * ⟨t⟩` with `⟨t⟩` infinite cyclic, the homomorphism `p : H → ℤ`, unimodular
+words, normal closures, the canonical homomorphism from `A` to the quotient of `H` by `⟪w⟫`,
+the main theorem `thm:main` and the corollary `cor:kervaire` (the Kervaire conjecture).
+-/
+
+namespace ReaderA
+
+universe u
+
+/-- The infinite cyclic group `⟨t⟩ ≅ ℤ`, written multiplicatively. -/
+abbrev Cyc : Type := Multiplicative ℤ
+
+/-- The generator `t` of `⟨t⟩` (it corresponds to `1 ∈ ℤ`). -/
+def tGen : Cyc := Multiplicative.ofAdd 1
+
+/-- The free product `H = A * ⟨t⟩` (Mathlib's coproduct of monoids, which for groups is the
+free product of groups). -/
+abbrev H (A : Type u) [Group A] : Type u := Monoid.Coprod A Cyc
+
+/-- The letter `t` viewed in `H`. -/
+def tH (A : Type u) [Group A] : H A := Monoid.Coprod.inr tGen
+
+/-- `p : H → ℤ`, the homomorphism that kills `A` and sends `t` to `1`
+(here `ℤ` is written multiplicatively, so "`1 ∈ ℤ`" is `Multiplicative.ofAdd 1`). -/
+def p (A : Type u) [Group A] : H A →* Multiplicative ℤ :=
+  Monoid.Coprod.lift 1 (MonoidHom.id Cyc)
+
+/-- Sanity check: `p` kills `A`. -/
+theorem p_inl (A : Type u) [Group A] (a : A) : p A (Monoid.Coprod.inl a) = 1 := by
+  simp [p]
+
+/-- Sanity check: `p` sends `t` to `1 ∈ ℤ`. -/
+theorem p_t (A : Type u) [Group A] : p A (tH A) = Multiplicative.ofAdd 1 := by
+  simp [p, tH, tGen]
+
+/-- A word `w ∈ H` is unimodular if `p(w) = ±1`. -/
+def IsUnimodular {A : Type u} [Group A] (w : H A) : Prop :=
+  p A w = Multiplicative.ofAdd 1 ∨ p A w = Multiplicative.ofAdd (-1)
+
+/-- The normal closure `⟪w⟫_H` of `w` in `H`. -/
+abbrev normalClosureH {A : Type u} [Group A] (w : H A) : Subgroup (H A) :=
+  Subgroup.normalClosure ({w} : Set (H A))
+
+/-- The canonical homomorphism `A → (A * ⟨t⟩) / ⟪w⟫_H`: inclusion of the free factor `A`
+followed by the quotient map. -/
+def canonicalHom {A : Type u} [Group A] (w : H A) : A →* H A ⧸ normalClosureH w :=
+  (QuotientGroup.mk' (normalClosureH w)).comp Monoid.Coprod.inl
+
+/-- Theorem 1.1 (`thm:main`): for every group `A` and every unimodular word
+`w ∈ A * ⟨t⟩`, the canonical homomorphism `A → (A * ⟨t⟩)/⟪w⟫_H` is injective. -/
+theorem reading_thm_main (A : Type u) [Group A] (w : H A) (hw : IsUnimodular w) :
+    Function.Injective (canonicalHom w) := sorry
+
+/-- Corollary 1.2 (the Kervaire conjecture): if `A ≠ 1`, then
+`(A * ⟨t⟩)/⟪w⟫_H ≠ 1` for every `w ∈ A * ⟨t⟩`. "`A ≠ 1`" and "`≠ 1`" are read as
+"is not the trivial group", i.e. `Nontrivial`. -/
+theorem reading_cor_kervaire (A : Type u) [Group A] [Nontrivial A] (w : H A) :
+    Nontrivial (H A ⧸ normalClosureH w) := sorry
+
+end ReaderA
+
+/-
+Ambiguities and choices (reader A).
+
+1. Universes. `A : Type u` for an arbitrary universe variable `u`, so each theorem is stated
+   for every universe ("For every group A ... No restriction on ... cardinality"). The cyclic
+   factor `⟨t⟩` is `Multiplicative ℤ : Type`, and `Monoid.Coprod A (Multiplicative ℤ)` lives in
+   `Type (max u 0) = Type u`, so `H` and the quotient live in the same universe as `A`. No
+   universe bump is needed because nothing in the statements quantifies over other groups
+   (the "solvable over A" notion, which quantifies over overgroups `B`, is not part of the
+   two claims and is not formalized; see item 7).
+
+2. `⟨t⟩ ≅ ℤ`. Modelled as `Multiplicative ℤ` with generator `t = ofAdd 1`; the text only fixes
+   it up to isomorphism, and any infinite cyclic group gives an isomorphic `H`.
+
+3. Free product. Mathlib's `Monoid.Coprod A (Multiplicative ℤ)` (notation `∗`), the coproduct
+   in the category of monoids; for groups it is the free product of groups and carries a
+   `Group` instance. (Mathlib's `Monoid.CoprodI` / `FreeProduct` for indexed families would also
+   do; the binary version is the literal reading.)
+
+4. `p : H → ℤ`. The target `ℤ` is written multiplicatively (`Multiplicative ℤ`), so `p` is a
+   group homomorphism `H →* Multiplicative ℤ`; "kills A" is `p ∘ inl = 1` and "sends t to 1"
+   is `p t = ofAdd 1`; both are proved above as sanity checks. `p` is the coproduct lift of
+   the trivial map on `A` and the identity on `⟨t⟩`, uniquely determined by these two facts.
+
+5. "Word". A "word `w ∈ H`" is read as an element of `H` (the text writes `w ∈ H`), not as a
+   formal string; unimodularity `p(w) = ±1` only depends on the element.
+
+6. "`A ≠ 1`" and "`... ≠ 1`" in Corollary 1.2 are read as "the group is not trivial",
+   formalized as `Nontrivial`. The corollary quantifies over every `w`, with no unimodularity
+   hypothesis, as the text says. The proof sketch in the excerpt (surjection onto `ℤ/dℤ`,
+   with `ℤ/0ℤ = ℤ`) is not formalized.
+
+7. Not formalized: the abstract's phrasing ("no free product of a nontrivial group with an
+   infinite cyclic group is normally generated by one element") is a restatement of the
+   corollary (normal closure of `w` is not all of `H` iff the quotient is nontrivial). The
+   paragraph defining "solvable over A" and its claimed equivalence with injectivity of the
+   coefficient map is commentary preceding the theorem and is not one of the requested claims.
+
+8. Junk values: none arise. No subtraction on `ℕ`, no division, no cardinalities, no
+   `sSup`/`iSup`. `Multiplicative.ofAdd (-1)` is genuine `-1 ∈ ℤ`.
+-/
