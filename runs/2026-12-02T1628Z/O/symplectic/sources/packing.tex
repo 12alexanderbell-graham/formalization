@@ -1,0 +1,92 @@
+% Excerpt of preprints/Symplectic-Ball-Packings-in-Higher-Dimensions-September-23-2026/build (openai/math 3344da5): main.tex sha256 952a0fd15edf11f2 lines 25-37; sections/introduction.tex sha256 7f58906e236202bf lines 1-40; sections/introduction.tex sha256 7f58906e236202bf lines 187-221; verbatim.
+% --- main.tex lines 25-37
+\begin{abstract}
+We prove that, for all integers \(n\ge3\) and \(k\ge1\) and all
+positive real capacities \(R_1,\ldots,R_k\), the closed standard
+symplectic \(2n\)-balls of these capacities embed disjointly into the interior
+of a ball of capacity \(R>0\) if and only if
+\[
+ \sum_{i=1}^k R_i^n<R^n,
+ \qquad R_i+R_j<R\quad(i\ne j).
+\]
+Capacity is \(\pi\) times the squared Euclidean radius, and each
+embedding is defined on a neighborhood of its closed source ball.
+This proves Siegel and Yao's Conjecture~A.
+\end{abstract}
+% --- sections/introduction.tex lines 1-40
+\section{Introduction}\label{intro:section}
+
+Symplectic ball packing asks how much of a volume-preserving embedding
+problem is constrained by symplectic rigidity. For \(R>0\), write
+\[
+ B^{2n}(R)=
+ \left\{z\in\C^n:\pi\sum_{j=1}^n|z_j|^2\le R\right\},
+ \qquad
+ \omega_0=\sum_{j=1}^n\dd x_j\wedge\dd y_j.
+\]
+Thus \(R\) is the capacity, the Euclidean radius is \(\sqrt{R/\pi}\),
+and \(\vol B^{2n}(R)=R^n/n!\). We ask when finitely many such balls
+can be embedded symplectically into the interior of a target ball.
+An embedding of a closed ball is understood to be a symplectic embedding
+defined on an open neighborhood of it. For a finite disjoint union, the
+compact images of the closed balls must be pairwise disjoint.
+
+\begin{theorem}\label{intro:main}
+Let \(n\ge3\) and \(k\ge1\) be integers. For positive real numbers
+\(R,R_1,\ldots,R_k\), there exists a symplectic embedding
+\[
+ \bigsqcup_{i=1}^k B^{2n}(R_i)
+ \hookrightarrow \Int B^{2n}(R)
+\]
+if and only if
+\begin{equation}\label{intro:inequalities}
+ \sum_{i=1}^k R_i^n<R^n,
+ \qquad
+ R_i+R_j<R\quad (1\le i<j\le k).
+\end{equation}
+\end{theorem}
+
+The first inequality is the volume obstruction. The second is Gromov's
+two-ball obstruction~\cite{Gromov1985}; it expresses a restriction
+invisible to volume alone. Theorem~\ref{intro:main} proves that these
+obstructions are complete in every real dimension at least six, resolving
+Siegel and Yao's Conjecture~A positively~\cite{SiegelYao2025}. For one
+ball the pairwise condition is vacuous. The strict inequalities reflect
+the closed-source, open-target convention.
+
+% --- sections/introduction.tex lines 187-221
+\subsection{Conventions and the easy direction}
+
+We use the Hamiltonian convention
+\(\iota_{X_H}\omega=-\dd H\). On \(\C^m\), moment and angle coordinates
+are
+\[
+ p_j=\pi|z_j|^2,\qquad
+ \theta_j=\frac{\arg z_j}{2\pi},\qquad
+ \omega_0=\sum_j\dd p_j\wedge\dd\theta_j.
+\]
+Moment formulas are always interpreted in the original smooth complex
+coordinates at a coordinate axis. A function is \emph{toric} if it
+depends only on the moments. Projective spaces and line bundles use
+Chern class units: a projective line in the unit class has area one.
+Projectivizations parametrize lines, and \(U=c_1(\cO(1))\) denotes the
+dual tautological class. We normalize \(\dd^c\) by
+\(\dd^c\log|z|^2=\dd\theta\) away from zero; consequently
+\(\dd\dd^c\log|z|^2\) has a unit atom at zero.
+
+\begin{proof}[Necessity in Theorem~\ref{intro:main}]
+The union of the finitely many compact images is contained in
+\(\Int B^{2n}(\sigma)\) for some \(\sigma<R\).
+Volume preservation gives
+\(\sum_iR_i^n\le\sigma^n<R^n\). Gromov's two-ball obstruction
+\cite[Section~0.3.B]{Gromov1985}, in the capacity convention
+of~\cite[Theorem~1.1]{SiegelYao2025}, gives
+\(R_i+R_j\le\sigma<R\) for every pair.
+\end{proof}
+
+Conjugating the source and target by the same dilation reduces
+sufficiency to target capacity one; the conformal factors in the two
+pullbacks cancel. We henceforth use this normalization. A single ball
+of capacity less than one embeds by inclusion. The proof for multiple
+balls is completed after the three geometric applications, in
+Section~\ref{app:completion}.

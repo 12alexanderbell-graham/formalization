@@ -1,0 +1,176 @@
+% Excerpt of preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/build (openai/math 3344da5): source/main.tex sha256 62de8d1cb74cf149 lines 47-56; source/sections/introduction.tex sha256 a2eda7fe4b6cc97d lines 1-111; source/sections/foundations.tex sha256 37739b9ff820dd1e lines 1-37; source/sections/foundations.tex sha256 37739b9ff820dd1e lines 79-91; verbatim.
+% --- source/main.tex lines 47-56
+\begin{abstract}
+We construct an entangled state on $\C^{10}\otimes\C^{10}$ with zero
+distillable secret key for the local-instrument protocols specified here.
+They allow joint processing of all copies and unlimited two-way public
+communication, with the input as the only shared private resource and an
+eavesdropper holding a purification and the complete public record.
+The construction also disproves the unrestricted two-map PPT-composition
+conjecture. A separate trace-preserving PPT channel on $\Mat{21}$ has a
+square that is not entanglement breaking.
+\end{abstract}
+% --- source/sections/introduction.tex lines 1-111
+\section{Introduction}
+
+Secret-key distillation asks whether two distant laboratories can turn a
+shared noisy resource into identical random bits that an eavesdropper cannot
+predict.  For a bipartite quantum state $\rho_{AB}$, Alice and Bob act locally
+and exchange authenticated public classical messages.  Eve holds a
+purification of the input and receives the complete public transcript.  An
+ideal key of length $\ell$ is uniform, agrees at the two laboratories, and is
+independent of Eve: its joint state has the form
+\[
+ 2^{-\ell}\sum_{z\in\{0,1\}^{\ell}}
+ |z,z\rangle\langle z,z|\otimes\sigma_{E'}.
+\]
+We use the usual ideal-key security criterion
+\cite{keyPrivateStates,RennerKonig05}.  The input is the only shared private
+resource.  Alice and Bob may process all copies jointly in their respective
+laboratories and use local auxiliaries and private randomness.
+They may also begin with a public random variable, independent of the input
+and its reference and recorded for Eve.  Conditional on that public
+variable, the input-reference state and the two private auxiliary resources
+form a product, with fixed preparation kernels for every input.
+
+An \emph{admitted} protocol has a finite or $\mathbb N$-indexed sequence of
+measurable local-instrument steps, after any supplied local aggregation.
+Its histories and terminal readouts must satisfy the reference-compatibility
+conditions of Definition~\ref{def:protocol}.  These include ordinary finite
+protocols with finite classical records obeying the preceding resource rules,
+as well as the specified countable processes.  Eve retains the initial
+purification and the full public record, including speaker choices and
+stopping information.  A protocol is \emph{completed on the actual input}
+when both laboratories produce their prescribed outputs almost surely and
+the joint output is normalized.
+
+The distillable secret key $K_D(\rho)$ is the supremum of
+$\liminf_n\ell_n/n$ over admitted completed key-output sequences on
+$\rho^{\otimes n}$ whose error from an ideal key tends to zero
+(Definition~\ref{def:distillable-key}).  All errors use the unhalved trace
+norm $\norm{X}_1=\tr\sqrt{X^*X}$.
+
+We construct an entangled state for which even one approximately secret bit
+is uniformly out of reach.  A density operator is a positive matrix of trace
+one.  It is \emph{separable} if it is a finite sum of positive product
+matrices, and \emph{entangled} otherwise.
+
+\begin{theorem}\label{thm:main-state}
+There is an explicitly specified entangled density operator $\rho$ on
+$\C^{10}\otimes\C^{10}$ whose range contains no nonzero product vector and
+for which $K_D(\rho)=0$.  More precisely, let $n\geq1$ and let
+$\tau_{K_AK_BE'}$ be the normalized output of any admitted completed bit-output protocol of
+Definition~\ref{def:protocol} on $\rho^{\otimes n}$, where $E'$ retains an
+initial purification and the complete public transcript.  For every state
+$\sigma_{E'}$,
+\begin{equation}\label{eq:main-gap}
+ \left\lVert \tau_{K_AK_BE'}-
+ \frac12\sum_{i=0}^1|i,i\rangle\langle i,i|\otimes\sigma_{E'}
+ \right\rVert_1\geq\frac15.
+\end{equation}
+Thus the corresponding trace distance, with its conventional factor
+$1/2$, is at least $1/10$.
+\end{theorem}
+
+There is no uniform bound on the amount of communication or the number of
+steps within the admitted model.  Proposition~\ref{prop:operational-extensions}
+also gives separate consequences for public conditioning on an event of
+positive probability, vanishing abort probability, and trace-norm limits of
+completed outputs whose Eve registers retain or allow recovery of the
+purification and complete public record.
+
+The state comes from a construction for completely positive maps.  A
+complex-linear map $F:\Mat a\to\Mat b$ is \emph{completely positive} (CP)
+when $\mathrm{id}_k\otimes F$ preserves positive matrices for every
+$k\geq1$.  We call it \emph{PPT} when both $F$ and $T_b\circ F$ are CP,
+where $T_b$ is coordinate transposition.  Write $J(F)$ for the unnormalized
+input-first Choi matrix, defined in \eqref{eq:choi-definition}.  A CP map is
+\emph{entanglement breaking} when applying it to one subsystem of any
+positive bipartite input always gives a separable output.  Equivalently, its
+Choi matrix is separable \cite[Theorem 4]{HSR2003}; this cone formulation
+does not require trace preservation.
+
+\begin{theorem}\label{thm:main-pair}
+There are explicitly specified PPT maps
+$\Phi_1,\Phi_2:\Mat{10}\to\Mat{10}$ for which
+\[
+ Z=J(\Phi_2\circ\Phi_1)
+\]
+is nonzero and its range contains no nonzero product vector in
+$\C^{10}\otimes\C^{10}$.  In particular, the composition
+$\Phi_2\circ\Phi_1$ is not entanglement breaking.
+\end{theorem}
+
+The maps are given by \eqref{eq:phi-pair}, starting from the integer matrices
+in \eqref{eq:explicit-matrices}.  They may differ, and the construction does
+not impose trace preservation or unitality.  The state in
+Theorem~\ref{thm:main-state} is
+\begin{equation}\label{eq:main-state-formula}
+                    \rho=\frac{Z}{\tr Z}.
+\end{equation}
+The denominator is positive because $Z$ is a nonzero positive Choi matrix.
+A separate construction supplies a trace-preserving example.
+
+\begin{theorem}\label{thm:main-channel}
+There is an explicitly specified trace-preserving PPT channel
+$\Theta:\Mat{21}\to\Mat{21}$ whose square $\Theta\circ\Theta$ is not
+entanglement breaking.
+\end{theorem}
+
+The pair in Theorem~\ref{thm:main-pair} gives a negative answer to the
+unrestricted two-map PPT-composition conjecture of Christandl,
+M\"uller-Hermes, and Wolf \cite[Conjecture IV.1]{CMHW2019}.  The channel in
+Theorem~\ref{thm:main-channel} answers the channel question recorded in the
+2012 BIRS workshop report \cite[Problem G]{BIRS2012}, already with the same
+% --- source/sections/foundations.tex lines 1-37
+\section{PPT maps and the represented class}\label{sec:foundations}
+
+All matrix algebras in the constructions are finite-dimensional over
+$\C$, with fixed orthonormal bases and the induced product bases.  We write
+$X^*$ for conjugate transpose, $\overline X$ for entrywise conjugation, and
+$T_d(X)=X^{\T}$ for the complex-linear transpose on $\Mat d$.  For a linear
+map $F$, its Hilbert--Schmidt adjoint $F^\dagger$ is characterized by
+$\tr(Y^*F(X))=\tr((F^\dagger(Y))^*X)$.  If $V$ is a matrix, then
+$\Ad_V(X)=VXV^*$.
+
+For $F:\Mat a\to\Mat b$ our Choi convention is
+\begin{equation}\label{eq:choi-definition}
+ J(F)=\sum_{i,j=1}^a E_{ij}\otimes F(E_{ij})
+     =(\mathrm{id}_a\otimes F)(\Omega_a\Omega_a^*),
+ \qquad \Omega_a=\sum_{i=1}^a e_i\otimes e_i.
+\end{equation}
+In particular, $\norm{\Omega_a}^2=a$; the vector is not normalized.  The
+first tensor factor is the input reference.  This convention fixes every
+dimension factor in the transfer and channel formulas below.
+It is the map--operator correspondence associated with Jamiołkowski and
+Choi \cite{Jamiolkowski1972,Choi1975}.
+
+\begin{lemma}\label{lem:ppt-stability}
+Let $F:\Mat a\to\Mat b$ be CP.  Then $F^\dagger$ and
+$T_b\circ F\circ T_a$ are CP.  Moreover,
+\[
+ F\circ T_a\text{ is CP}\quad\Longleftrightarrow\quad
+ T_b\circ F\text{ is CP}.
+\]
+If $F$ is PPT, so are $T_b\circ F$, $F\circ T_a$, its adjoint, its
+simultaneous transpose $T_b\circ F\circ T_a$, and its transpose-adjoint
+$F^\sharp:=T_a\circ F^\dagger\circ T_b$.  Tensor products of PPT maps
+are PPT.  If $P$ and $Q$ are compatible CP maps, then $Q\circ F\circ P$
+is PPT whenever $F$ is PPT.
+\end{lemma}
+
+\begin{proof}
+% --- source/sections/foundations.tex lines 79-91
+A linear map $F:\Mat a\to\Mat b$ is CP if and only if $J(F)\succeq0$.
+For a CP map, the following are equivalent:
+\begin{enumerate}
+ \item $J(F)$ is separable;
+ \item for every $k\geq1$ and every $W\succeq0$ in $\Mat k\otimes\Mat a$,
+       $(\mathrm{id}_k\otimes F)(W)$ is separable.
+\end{enumerate}
+Also,
+\[
+ J(T_b\circ F)=(\mathrm{id}_a\otimes T_b)J(F),\qquad
+ J(F\circ T_a)=(T_a\otimes\mathrm{id}_b)J(F).
+\]
+\end{lemma}
