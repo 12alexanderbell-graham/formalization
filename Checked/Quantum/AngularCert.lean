@@ -4,25 +4,8 @@ import Checked.Quantum.RegularUnique
 /-!
 # H₂⁺ route step 4 (i), (ii): the angular half of the certificate (run 2026-11-27T0828Z)
 
-Hypotheses `hlo`, `hhi` of `RegularUnique.freeze_of_IVP_certificate`: g(k, a) < 0 < g(k, b) for every k in the
-energy window [k₁, k₂] (`H2PlusConditional.k₁`, `k₂`, width 2·10⁻¹³), with g(k, A) = dM/ds at s = 1 =
-∑ (n + 1) bₙ₊₁(k, A) (`AngularAssembly.g`, `ab`).
-
-Method (no floating point): closed intervals with rational ends, evaluated by the kernel (`decide +kernel`).
-* `run`: the recurrence of `ab` carried on intervals (k ∈ K, A ∈ AI, x ∈ X), with the partial sums
-  ∑_{n<N} (n + 1) bₙ₊₁ of g and ∑_{n<N} bₙ xⁿ of M; `run_sound`: for every real k, A, x in the intervals the true
-  coefficients and partial sums lie in the computed intervals (interval product, sum and positive scaling are sound: `mem_mul`, `mem_add`, `mem_smul`).
-* `tail`: the rest of the series is bounded by the uniform geometric bound `ab_geom`,
-  ∑_{n ≥ N} (n + 1) CB (2/3)ⁿ⁺¹ = CB (2/3)ᴺ⁺¹ (3N + 9) (`tail_le`).
-* `g_neg_of_check`, `g_pos_of_check`: a passing Boolean check gives the sign of g on the whole k-interval.
-* `g_lo`, `g_hi`: the two checks at a = 0.811729584623719, b = 0.811729584625801 (run 1628Z's bracket
-  [0.8117295846247197, 0.8117295846248006] of the root over the window, widened by about 10⁻¹²), N = 130.
-  Emulation: `runs/2026-11-27T0828Z/scripts/g_interval.py` (g(k, a) ≤ −3.6·10⁻¹³, g(k, b) ≥ 3.6·10⁻¹³).
-* `M_pos` (step 4 (i), hypothesis `hM`): M(k, A, s) > 0 for every k in the window, A ∈ [a, b], s ∈ [0, 1], by the
-  same run with intervals for A and for s (the whole of [0, 1] at once), partial sum ∑_{n<60} bₙ sⁿ, tail
-  3 CB (2/3)⁶⁰ (`tailM_le`). Emulation: `runs/2026-11-27T0828Z/scripts/m_interval.py` (M ≥ 0.12).
-* `freeze_of_radial_events`: the H₂⁺ freeze from the two radial shooting events alone (step 4 (iii) remains).
-Promoted from `Work/Quantum/AngularCert.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/AngularCert.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.AngularCert

@@ -4,22 +4,8 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 /-!
 # H₂⁺ route step 3: the shooting events and the bound state at the supremum (run 2026-11-26T2228Z)
 
-Route of `runs/2026-11-26T1628Z/README.md`, step 3, generic (no numerics). `Setup` collects what route steps 1–2
-give (`AngularAssembly.angular_root`, `RadialGlobal.radial_global`): for k in [k₁, k₂] a radial solution L(k, ·) with
-L(k, 1) = 1 solving ((ξ² − 1)L′)′ = −(4ξ − kξ² + A(k))L on ξ > −1/4, continuous in k at each ξ and jointly on
-[k₁, k₂] × [1, B], and the sign condition 4ξ − kξ² + A(k) ≤ −κξ² for ξ ≥ 5/2 (κ > 0).
-
-Events: `Under k` — L(k, ξ) < 0 at some ξ ≥ 1; `Over k` — L(k, ·) > 0 on [1, b] and L′(k, b) > 0 at some b ≥ 5/2.
-* `over_pos`: Over k ⇒ L(k, ξ) > 0 for every ξ ≥ 1 (`H2Tail.stays_above`), so the events are disjoint;
-* `under_open`, `over_open`: both are open in k relative to [k₁, k₂] (pointwise continuity; uniform continuity on
-  the compact [k₁, k₂] × [1, b] for the positivity on [1, b]);
-* `no_double_zero`: L(k, ·) ≥ 0 on [1, ∞) ⇒ L(k, ·) > 0 there (a zero would be a double zero, and backward
-  uniqueness for the linear system on [c, ξ₀], c > 1, with continuity at 1, contradicts L(k, 1) = 1);
-* `shoot`: Under k₁ and Over k₂ ⇒ at k* = sup {k ∈ [k₁, k₂] : Under k} neither event holds, so L(k*, ·) > 0 on
-  [1, ∞), L′(k*, ·) ≤ 0 on [5/2, ∞), and by `H2Tail.tail_of_nonincreasing` L(k*, ξ) → 0 and
-  ∫₁^∞ L² ξ² < ∞ — the bound-state conditions of the freeze.
-The two certificate facts (Under k₁, Over k₂) are route step 4.
-Promoted from `Work/Quantum/H2Events.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/H2Events.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.H2Events

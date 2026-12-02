@@ -3,19 +3,8 @@ import Checked.Quantum.GeomBound
 /-!
 # Frobenius solutions at a regular singular end, with parameters (run 2026-11-26T2228Z)
 
-H₂⁺ route (`runs/2026-11-26T1628Z/README.md`, section Route), the pieces at the singular ends: the equation
-((2s + w₂ s²) M′)′ + (v₀ + v₁ s + v₂ s²) M = 0 (`FluxSeries` with w₀ = 0, w₁ = 2) has the solution regular at s = 0
-with M(0) = 1, ∑ cₙ sⁿ with c₀ = 1, c₁ = −v₀/2, 8c₂ = −(2w₂ + v₀)c₁ − v₁ and
-2(n + 3)² cₙ₊₃ = −(w₂(n + 2)(n + 3) + v₀) cₙ₊₂ − v₁ cₙ₊₁ − v₂ cₙ (`fc`, `fc_rec`).
-* angular end (s = 1 − η): w₂ = −1, v = (k − A, −2k, k);
-* radial end (u = ξ − 1): w₂ = 1, v = (4 − k + A, 4 − 2k, −k).
-
-No numerics. Under |w₂| ≤ 1 and |vᵢ| ≤ 8 (`Small`; for 0 ≤ k, A ≤ 3 both ends qualify):
-* `fc_le_pow`: |cₙ| ≤ 8ⁿ; `fc_geom`: |cₙ| ≤ 12¹⁹ (2/3)ⁿ (`GeomBound.geom_bound` from n = 16 on), uniform;
-* `fc_ode`: the series solves the equation on (−5/4, 5/4);
-* `fc_continuous`, `sol_continuousOn`, `dsol_continuousOn`: for parameters depending continuously on a point x of
-  any topological space, cₙ, M(x, s) and M′(x, s) (|s| ≤ 5/4 fixed) are continuous in x where `Small` holds.
-Promoted from `Work/Quantum/FrobParam.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/FrobParam.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.FrobParam

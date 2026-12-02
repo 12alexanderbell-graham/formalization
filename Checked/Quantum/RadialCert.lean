@@ -3,18 +3,8 @@ import Checked.Quantum.RadialCompare
 /-!
 # H₂⁺ route step 4 (iii), the numbers: the two radial events and the H₂⁺ freeze (run 2026-12-02T0228Z)
 
-Under: at (k₁, a) every solution of the regular system from the Frobenius state at ξ = 2 has L(15) < 0.
-Over: at (k₂, b) it has L(15) > 0 and P(15) > 0. Ten scaled Taylor steps on the grid
-2, 5/2, 3, 15/4, 9/2, 11/2, 13/2, 8, 10, 12, 15 (`RadialSteps.boxStep`, 76 terms and a geometric tail per column),
-started from the Frobenius box (240 terms). Each step is one kernel check (`decide +kernel`) that the computed box
-lies in the stated box `U i` / `O i`; the stated boxes and the q of each step were proposed by
-`runs/2026-12-02T0228Z/scripts/gen_cert.py` (an exact emulation), and the kernel recomputes every one.
-Emulated end values: L(15) ∈ [−3.17941·10⁻⁸, −3.17940·10⁻⁸] (under); L(15) ≈ 4.2717·10⁻⁸, P(15) ≈ 1.1458·10⁻⁵ (over).
-
-With the comparison in A (`RadialCompare.underAll_mono`, `overAll_mono`) the events hold for every A of the angular
-bracket, and with the angular half (`AngularCert.M_pos`, `g_lo`, `g_hi`) the frozen H₂⁺ statement follows:
-`h2plus_freeze : H2PlusBlindClosed.Freeze`.
-Promoted from `Work/Quantum/RadialCert.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/RadialCert.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.RadialCert

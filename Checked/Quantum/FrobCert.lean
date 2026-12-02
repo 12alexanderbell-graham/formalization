@@ -3,15 +3,8 @@ import Checked.Quantum.RadialStart
 /-!
 # H₂⁺ route step 4 (iii), first piece: the radial Frobenius solution is positive on [1, 2] (run 2026-11-27T0828Z)
 
-The first conjunct of `RegularUnique.OverIVP k₂ A`: RL(k₂, A, ξ − 1) > 0 for ξ ∈ [1, 2], for every A in the
-angular bracket [a, b] of `AngularCert` (`aQ`, `bQ`). RL = ∑ cₙ uⁿ (u = ξ − 1) with cₙ = `FrobParam.fc` at
-w₂ = 1, v = (4 − k + A, 4 − 2k, −k) (`RadialStart.RL`).
-
-Method as `AngularCert`: the recurrence of `fc` carried on intervals (A ∈ [a, b], u in a piece of [0, 1]), with the
-partial sum ∑_{n<N} cₙ uⁿ, outward-rounded; tail 3 · 12¹⁹ (2/3)ᴺ from the uniform bound `FrobParam.fc_geom`
-(`tail_series_le`). [0, 1] in 8 pieces, N = 140 (emulation `runs/2026-11-27T0828Z/scripts/rl_interval.py`: RL ≥ 0.04).
-`freeze_of_radial_flows`: the H₂⁺ freeze from the two regular flows past ξ = 2 (the rest of step 4 (iii)).
-Promoted from `Work/Quantum/FrobCert.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/FrobCert.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.FrobCert

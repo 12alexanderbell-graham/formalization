@@ -3,15 +3,8 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 /-!
 # H₂⁺ route step 2, first piece: the radial solution regular at ξ = 1, with parameters (run 2026-11-26T2228Z)
 
-Route of `runs/2026-11-26T1628Z/README.md`, step 2. The radial equation of the frozen statement
-(`lean/H2PlusSigmaG.lean` of run 1628Z, with k = −2(E − 1/2)) is ((ξ² − 1) L′)′ + (4ξ − kξ² + A) L = 0. In u = ξ − 1
-it is ((2u + u²) L′)′ + ((4 − k + A) + (4 − 2k) u − k u²) L = 0: `FrobParam` with w₂ = 1, v = (4 − k + A, 4 − 2k, −k).
-For 0 ≤ k, A ≤ 3 the parameters are `Small`, so:
-* `radial_ode`: L(ξ) = ∑ cₙ (ξ − 1)ⁿ solves the radial equation on (−1/4, 9/4) ∋ [1, 2], L(1) = 1;
-* `start_continuousOn`: for any A(k) continuous on [k₁, k₂] with values in [0, 3] (the angular root of
-  `AngularAssembly.angular_root`), the state (L, L′) at ξ = 2 is continuous in k — the initial value of the global
-  flow (route step 2, second piece).
-Promoted from `Work/Quantum/RadialStart.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/RadialStart.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.RadialStart

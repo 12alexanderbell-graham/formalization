@@ -1,16 +1,9 @@
 import Checked.Quantum.RadialAssemble
 /-!
-# H₂⁺ route step 2, completed: the global radial solution on (−1/4, ∞), continuous in k (run 2026-11-26T2228Z)
+# H₂⁺ route: `RadialGlobal`
 
-Route of `runs/2026-11-26T1628Z/README.md`, step 2. The flows of `RadialAssemble.radial_flow` for the horizons
-n + 3 (n ∈ ℕ) agree where both are defined (`unique_on`: uniqueness for the linear system, Lipschitz with
-constant NB(T) on [2, T]); the solution past ξ = 2 is the flow of horizon ⌈ξ⌉₊ + 3 at ξ (`glob`), and it is glued at
-ξ = 2 to the Frobenius solution of `RadialStart` (equal value and equal (ξ² − 1)L′ there).
-
-`radial_global`: along a continuous A(k) ∈ [0, 3] there are L(k, ·), L′(k, ·) with L(k, 1) = 1 and, for every
-ξ > −1/4, L′ = dL/dξ and ((ξ² − 1)L′)′ = −(4ξ − kξ² + A(k))L — the radial equation of the frozen statement on all
-of ξ > 1 — and for every fixed ξ, L(k, ξ) and L′(k, ξ) are continuous in k on [k₁, k₂]. No numerics.
-Promoted from `Work/Quantum/RadialGlobal.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/RadialGlobal.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.RadialGlobal

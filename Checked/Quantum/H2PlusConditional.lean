@@ -5,22 +5,8 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 /-!
 # H₂⁺ at R = 2: the frozen statement from the certificate facts (run 2026-11-26T2228Z)
 
-Route of `runs/2026-11-26T1628Z/README.md`, steps 1–3 assembled. `freeze_of_certificate` proves the frozen statement
-`H2PlusBlindClosed.Freeze` (the H₂⁺ separated problem at R = 2 with total energy in
-[−0.6026342144950, −0.6026342144949]) from exactly the facts route step 4 (the certificate) must supply, with
-k = −2(E − 1/2) ∈ [k₁, k₂], k₁ = 2.2052684289898, k₂ = 2.2052684289900, and an angular bracket [a, b] ⊆ [0, 3]:
-* `hM`: the angular series M_{k,A} (`AngularAssembly.M`, M(s = 0) = 1) is positive on s ∈ [0, 1] (η ∈ [0, 1]) for
-  every (k, A) in the box;
-* `hlo`, `hhi`: g(k, a) < 0 < g(k, b) for every k (g = dM/ds at s = 1, η = 0);
-* `hunder`: at k₁, for every A ∈ [a, b], every radial solution regular through ξ = 1 with L(1) = 1 (L and
-  (ξ² − 1)L′ differentiable on ξ > −1/4) becomes negative somewhere on [1, ∞) (`UnderAll`);
-* `hover`: at k₂, for every A ∈ [a, b], every such solution is positive on [1, b′] with L′(b′) > 0 for some b′ ≥ 5/2
-  (`OverAll`).
-The rest is proved here: the even extension of the angular solution to η ∈ [−1, 1] (`angular_eta`), the angular
-root A(k) continuous in k (`AngularAssembly.angular_root`), the global radial solution continuous in k
-(`RadialGlobal.radial_global`), and the shooting argument (`H2Events.shoot`). The sign condition of the tail
-(4ξ − kξ² + A ≤ −ξ²/10 for ξ ≥ 5/2) holds on the whole box (`neg_tail`).
-Promoted from `Work/Quantum/H2PlusConditional.lean` (run 2026-12-02T1028Z).
+Promoted from `Work/Quantum/H2PlusConditional.lean` (run 2026-12-02T1028Z). The module doc of that file describes this
+module with its numbers (a Checked module doc names only numbers of headlines stated in it).
 -/
 
 namespace Checked.Quantum.H2PlusConditional
