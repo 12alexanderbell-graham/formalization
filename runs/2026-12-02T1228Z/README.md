@@ -63,7 +63,7 @@ be ours (below). Families: the smallest unread challenges (199, 266, 162), then 
 
 ## Next
 For the run that takes over the external test (`STATE.md` 4h):
-1. `python3 scripts/external/replay_status.py`; read runs 46893174782 (O-mub, leanchecker of O-auslander,
+1. Read the Lean judge run 46916790741 of this run's final commit 1adb850 (records only; queued at the end, not read by this run). `python3 scripts/external/replay_status.py`; read runs 46893174782 (O-mub, leanchecker of O-auslander,
    O-tachikawa, O-ryserbalanced), 46915430675 (O109, O110, O99/O102 pin fixes) and drift run 46915593749 (Readings
    ar, mub, ryser, hyper, crouzeix: classify every direct difference). DONE candidates: O108 (all lines PASSED once
    O-ryserbalanced's leanchecker finishes, drift classified; coverage: the 7 "uncovered" are conjecture
