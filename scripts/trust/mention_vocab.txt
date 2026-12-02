@@ -450,6 +450,7 @@ exponential
 ext
 extension
 extensions
+external
 extrema
 extremum
 factor
@@ -807,6 +808,7 @@ logb
 logpoly
 logpolydl
 logs
+long
 loop
 lp
 lslow
@@ -1429,6 +1431,7 @@ tail
 tangent
 tanveer
 tarball
+target
 task
 taylor
 tbl
@@ -1449,6 +1452,7 @@ tenth
 tenthbounded
 term
 terms
+test
 texassemble
 texflow
 texleft
