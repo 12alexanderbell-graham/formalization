@@ -1,0 +1,111 @@
+% Excerpts of TWO manuscripts (openai/math 3344da5). PAPER 1: preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/build/paper.tex, sha256 2230759301f5c148: macros lines 27-41, abstract and introduction lines 49-108. PAPER 2: preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026/build: main.tex sha256 f168268424638b67 abstract lines 43-53, sections/introduction.tex sha256 8965f145aec104bc lines 1-20. Verbatim.
+% ==== PAPER 1, paper.tex lines 27-41
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Id}{I}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+% ---- PAPER 1, paper.tex lines 49-108
+\begin{abstract}
+We construct an infinite group with an ordinary finite presentation in
+which every element has finite order, answering the finitely presented
+Burnside question negatively. We also construct an infinite-dimensional
+finitely presented nonunital nil associative algebra over $\F_2$ that is
+Jacobson radical but not nilpotent. Its unitization is finitely presented,
+algebraic, and infinite-dimensional. These algebras answer the finitely
+presented nil- and radical-algebra nilpotence questions and the
+finite-presentation version of Kurosh's algebraic finiteness question
+negatively.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A group is \emph{periodic} if every element has finite order. An
+\emph{ordinary finite presentation} specifies finitely many generators
+and finitely many relator words, and takes the quotient of the free
+group by their normal closure. The finitely presented Burnside question
+asks whether a periodic group with such a presentation must be finite.
+We construct a counterexample.
+
+The group arises from a unital associative algebra $R$ over $\F_2$.
+For $n\geq3$, the elementary matrix $e_{ij}(a)$ is the $n\times n$
+matrix with ones on the diagonal, entry $a\in R$ in position $(i,j)$
+with $i\ne j$, and zeros elsewhere. These matrices generate $\E_n(R)$. The Steinberg
+group $\St_n(R)$ has generators $x_{ij}(a)$, where
+$1\leq i,j\leq n$, $i\ne j$, and $a\in R$, with relations
+\begin{align}
+ x_{ij}(a+b)&=x_{ij}(a)x_{ij}(b),
+ &&a,b\in R,\label{fp:steinberg-addition}\\
+ [x_{ij}(a),x_{kl}(b)]&=1,
+ &&j\ne k,\ i\ne l,\label{fp:steinberg-commutation}\\
+ [x_{ij}(a),x_{jk}(b)]&=x_{ik}(ab),
+ &&i,j,k\text{ pairwise distinct}.\label{fp:steinberg-product}
+\end{align}
+Here $[g,h]=ghg^{-1}h^{-1}$, and every root symbol has unequal row and
+column indices. Sending $x_{ij}(a)$ to $e_{ij}(a)$ gives a surjection
+$\pi_n:\St_n(R)\to\E_n(R)$; denote its kernel by $J_n(R)$.
+
+\begin{theorem}\label{thm:main}
+There is an infinite periodic group with an ordinary finite
+presentation. More precisely, the construction below gives a unital
+associative $\F_2$-algebra $R$ for which $\St_{12}(R)$ is infinite,
+finitely presented, and periodic.
+\end{theorem}
+
+The order of an element may depend on that element. Ordinary finite
+presentation here has its group-theoretic meaning above: additional
+identities defining a variety of groups are not implicit in the relators.
+
+\paragraph{Kazhdan property and nonamenability.}
+A discrete group has Kazhdan's property~\((T)\) if every unitary
+representation with almost invariant unit vectors has a nonzero invariant
+vector.
+
+\begin{corollary}[A periodic Kazhdan group]\label{cor:kazhdan}
+The group \(\St_{12}(R)\) of Theorem~\ref{thm:main} is infinite,
+finitely presented, and periodic, and has Kazhdan's property~\((T)\).
+In particular, it is nonamenable.
+\end{corollary}
+% ==== PAPER 2, main.tex lines 43-53
+\begin{abstract}
+We prove that the infinite, ordinarily finitely presented periodic
+Steinberg group $\Gamma=\St_{12}(R)$ of a companion paper is residually
+finite. Its finite-index subgroup
+$G=\ker(\Gamma\to\St_{12}(\F_2))$ is infinite, ordinarily finitely
+presented, and residually finite, and every element of $G$ has finite
+$2$-power order. The orders of its elements are unbounded.
+Phases of long words in the companion's graded algebra allow finite
+degree truncations to detect all elements of $\Gamma$, including the
+central kernel.
+\end{abstract}
+% ---- PAPER 2, sections/introduction.tex lines 1-20
+\section{Introduction}\label{sec:introduction}
+
+A group is \emph{periodic} if each of its elements has finite order.
+It is \emph{residually finite} if, for every nonidentity element $g$,
+there is a homomorphism to a finite group whose value at $g$ is
+nonidentity. We use \emph{2-group} to mean a group in which every
+element has finite 2-power order; the group itself need not be finite.
+An \emph{ordinary finite presentation} is a quotient of a free group
+on finitely many generators by the normal closure of finitely many
+words. We prove the following.
+
+\begin{theorem}\label{thm:main}
+There exists an infinite residually finite group with an ordinary finite
+presentation in which every element has finite 2-power order.
+\end{theorem}
+
+The group is an abstract discrete group. Finite presentation is meant
+in that category, rather than in a variety of groups or in the category
+of pro-2 groups. The orders of its elements are necessarily unbounded.
+

@@ -1,0 +1,61 @@
+% Excerpt of preprints/Near-square-root-logarithmic-integrality-gaps-for-uniform-sparsest-cut-September-24-2026/build/source/main.tex (openai/math 3344da5), sha256 b74a80ea940c05a1: macros lines 85-88, abstract and introduction lines 107-161, verbatim. \OPT and \GL are the optimum and the relaxation defined in the text.
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+% ---- lines 107-161
+\begin{abstract}
+We construct uniform sparsest-cut instances whose Goemans--Linial
+semidefinite integrality gap is at least
+$c\sqrt{\log n}/(\log\log n)^3$ along a sequence $n\to\infty$.
+The demand is one between every pair of distinct vertices, and the
+capacities are nonnegative real numbers. This matches the
+Arora--Rao--Vazirani upper bound up to a power of $\log\log n$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Sparsest cut asks for a partition with small crossing capacity relative
+to the demand it separates. It is a basic graph-partitioning problem,
+and its relaxations connect approximation algorithms with the geometry
+of finite metric spaces. When every pair of vertices has the same
+demand, the denominator depends only on the two part sizes. An
+integrality-gap lower bound in this uniform case requires an obstruction
+to preserving the average distance over all pairs.
+
+Let $C=(c_{ij})$ be symmetric nonnegative capacities on the unordered
+pairs of distinct vertices in $[n]=\{1,\ldots,n\}$. The uniform
+sparsest-cut optimum is
+\begin{equation}\label{eq:opt}
+\OPT(C)=\min_{\varnothing\ne B\subsetneq[n]}
+\frac{\sum_{i\in B,\,j\notin B}c_{ij}}{|B|(n-|B|)}.
+\end{equation}
+Thus every pair has demand exactly one. We allow arbitrary capacities;
+no regularity or degree-weighted vertex measure is assumed.
+
+A \emph{negative-type semimetric} on a finite set is a function
+$d(i,j)=|x_i-x_j|^2$, for vectors in a real Hilbert space, that satisfies
+all triangle inequalities. Distinct points may have distance zero.
+The Goemans--Linial relaxation~\cite{Goe97,Lin02} is
+\begin{equation}\label{eq:gl}
+\GL(C)=\min\left\{
+\sum_{i<j}c_{ij}d(i,j):\
+\sum_{i<j}d(i,j)=1,\quad d\text{ is a negative-type semimetric}
+\right\}.
+\end{equation}
+Every finite Hilbert configuration can be realized in $\R^n$, so this
+is the usual squared-Euclidean SDP with triangle inequalities.
+There is no unit-norm constraint on the vectors. Cut distances are
+feasible after normalization, and hence $\GL(C)\le\OPT(C)$.
+
+\begin{theorem}\label{thm:main}
+There are an absolute constant $c>0$ and capacity instances $C^{(j)}$
+on $n_j\to\infty$ vertices, with $\GL(C^{(j)})>0$, such that
+\[
+\frac{\OPT(C^{(j)})}{\GL(C^{(j)})}
+\ge c\,\frac{\sqrt{\log n_j}}{(\log\log n_j)^3}
+\]
+for all sufficiently large $j$. The demand is one between every pair
+of distinct vertices.
+\end{theorem}
