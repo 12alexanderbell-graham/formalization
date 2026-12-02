@@ -1,0 +1,76 @@
+% Excerpt of preprints/The-cotype-cotype-conjecture-under-the-approximation-property-September-23-2026/build (openai/math 3344da5): main.tex sha256 4d67638c929a2479 macros lines 72-86 and abstract lines 103-108; introduction.tex sha256 79fde16645c8c54f lines 1-54; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Odd}{\mathcal O}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+\begin{abstract}
+We prove the cotype--cotype conjecture under the ordinary approximation
+property. A nonzero real Banach space with this property is \(K\)-convex
+if and only if both the space and its dual have finite Rademacher cotype,
+possibly with different exponents.
+\end{abstract}
+\section{The characterization}\label{sec:introduction}
+
+The cotype--cotype problem asks whether finite Rademacher cotype
+of a Banach space and its dual forces \(K\)-convexity. Without an
+approximation hypothesis the assertion is false. We prove the characterization under the
+ordinary approximation property.
+
+All spaces in this paper are real, and \(X^*\) denotes the continuous
+dual of \(X\). Recall that \(X\) has the \emph{approximation property}
+(AP) if, for every compact set \(M\subset X\) and every \(\delta>0\),
+there is a bounded finite-rank linear map \(S:X\to X\) such that
+\[
+\sup_{x\in M}\|Sx-x\|<\delta.
+\]
+The norms of these maps need not have a common bound. The
+\emph{bounded approximation property} (BAP) requires, in addition,
+a constant \(\lambda<\infty\) such that all the maps needed for these
+approximations can be chosen with \(\|S\|\le\lambda\).
+
+For \(2\le q<\infty\), let \(C_q(Y)\) be the least constant such that
+\[
+\left(\sum_{i=1}^s\|y_i\|^q\right)^{1/q}
+\le C_q(Y)
+\left(\E_\eps\left\|\sum_{i=1}^s\eps_i y_i\right\|^2\right)^{1/2}
+\]
+for every finite family in \(Y\), where the \(\eps_i\) are independent
+uniform signs. The space \(Y\) has \emph{finite Rademacher cotype} if
+\(C_q(Y)<\infty\) for some finite \(q\).
+
+The \emph{Rademacher projection} on \(X\)-valued functions on a sign
+cube retains their first-order coefficients:
+\[
+(\Rad_s f)(\eps)=\sum_{i=1}^s\eps_i\,\E_\eta[\eta_i f(\eta)].
+\]
+Write
+\[
+K(X)=\sup_{s\ge1}
+\|\Rad_s:L_2(\{-1,1\}^s;X)\to L_2(\{-1,1\}^s;X)\|.
+\]
+Here \(L_2\) uses uniform probability measure. By definition, \(X\) is
+\emph{\(K\)-convex} when \(K(X)<\infty\).
+
+\begin{theorem}\label{thm:main}
+Let \(X\) be a nonzero real Banach space with the ordinary approximation
+property. Then \(X\) is \(K\)-convex if and only if
+\[
+C_q(X)<\infty
+\quad\hbox{and}\quad
+C_r(X^*)<\infty
+\qquad\text{for some }q,r\in[2,\infty).
+\]
+The exponents \(q\) and \(r\) may differ. The forward implication holds
+for every real Banach space, without an approximation hypothesis.
+\end{theorem}

@@ -1,0 +1,81 @@
+% Excerpt of preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026/build (openai/math 3344da5): main.tex sha256 47296c2920eef880 macros lines 22-29, abstract and introduction lines 41-112; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\so}{\mathfrak{so}}
+\begin{abstract}
+We prove exponential decay of two-point correlations for the classical
+nearest-neighbor $O(n)$ model on the square lattice, for every $n\ge3$
+and every finite positive inverse temperature. The estimate is uniform over
+finite free-boundary subgraphs and bounded nonnegative edge strengths. This
+resolves positively the all-temperature exponential spin-decay conjecture
+for these models.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+For the two-dimensional nearest-neighbor model, continuous symmetry
+prevents spontaneous magnetization,
+but it does not determine the rate at which distant spins decorrelate.
+The central question for the classical $O(n)$ model is whether that
+rate is exponential at every positive temperature when $n\ge3$.
+We establish a finite-volume estimate that is uniform under deleting
+vertices and edges and under weakening ferromagnetic couplings.
+
+Let $G=(V,E)$ be a finite subgraph of the nearest-neighbor square lattice,
+and let $b=(b_e)_{e\in E}$ satisfy $0\le b_e\le\beta<\infty$.
+At each vertex put a spin $\sigma_x\in S^{n-1}$. Write
+\begin{equation}
+ \dd\mu_{G,b}^{(n)}(\sigma)
+ =\frac{1}{Z_{G,b}^{(n)}}
+   \exp\!\left(\sum_{\{x,y\}\in E}b_{xy}\sigma_x\cdot\sigma_y\right)
+   \prod_{x\in V}\dd\omega_{n-1}(\sigma_x),
+ \label{eq:model}
+\end{equation}
+where $\omega_{n-1}$ is uniform probability measure on the unit sphere.
+There are no fixed boundary spins in \eqref{eq:model}, and no external
+field or additional interaction. Expectations are denoted by
+$\langle\,\cdot\,\rangle_{G,b}^{(n)}$.
+
+\begin{theorem}
+\label{thm:main}
+For every integer $n\ge3$ and every finite $\beta>0$, there are constants
+$A=A(n,\beta)<\infty$ and $m=m(n,\beta)>0$ such that, for every finite
+nearest-neighbor square-lattice subgraph $G$, every strength array
+$b\in[0,\beta]^E$, and all $x,y\in V$,
+\begin{equation}
+ 0\le \langle\sigma_x\cdot\sigma_y\rangle_{G,b}^{(n)}
+ \le A\exp(-m\|x-y\|_2).
+ \label{eq:main-bound}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Free-boundary limits]\label{cor:limits}
+Let $\Lambda_L=[-L,L]^2\cap\Z^2$, with all its nearest-neighbor edges,
+free boundary conditions, and constant strength $\beta>0$. For every
+$n\ge3$ and $x\in\Z^2$,
+\begin{equation}
+ \limsup_{L\to\infty}
+ \left|\langle\sigma_0\cdot\sigma_x\rangle_{\Lambda_L,\beta}^{(n)}\right|
+ \le A e^{-m\|x\|_2},
+ \label{eq:limsup}
+\end{equation}
+with the constants of Theorem~\ref{thm:main}. Every subsequential local
+weak limit of these laws satisfies the same two-point bound.
+\end{corollary}
+
+The volume-uniform estimate also gives finite spin susceptibility in
+each limit from Corollary~\ref{cor:limits}: the sum
+$\sum_{x\in\Z^2}\langle\sigma_0\cdot\sigma_x\rangle$
+is bounded by $A\sum_{x\in\Z^2}e^{-m\|x\|_2}<\infty$.
+The result concerns the spin two-point function. A full transfer gap
+would additionally control covariances of all local observables,
+including rotation-invariant bond energies, and requires a separate
+argument. We do not identify the low-temperature correlation-length
+asymptotic or prove uniqueness of infinite-volume Gibbs states.
+The constants may deteriorate as $\beta\to\infty$.

@@ -1,0 +1,67 @@
+% Excerpt of preprints/Boundedness-and-persistence-of-weakly-reversible-mass-action-systems-September-25-2026/build (openai/math 3344da5): paper.tex sha256 0c08adc7a8171504 macros lines 14-18 and abstract lines 34-41; sections/01-introduction.tex sha256 04cd2c4b3d899174 lines 1-53; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\begin{abstract}
+We prove the boundedness and persistence conjectures for finite weakly
+reversible mass-action systems with positive constant reaction rates.
+For every positive initial condition, the solution exists for all forward
+time, and every concentration remains bounded above and bounded away from
+zero. The bounds may depend on the initial condition, and no boundedness
+assumption is imposed on its stoichiometric compatibility class.
+\end{abstract}
+\section{Introduction}
+\label{sec:introduction}
+
+Weak reversibility is a condition on the directed graph of a chemical
+reaction network: each reaction has a directed return path. Two central
+questions ask whether this condition alone prevents species extinction
+under mass-action kinetics and whether every positive trajectory remains
+bounded. We prove the joint boundedness and persistence conclusion for
+arbitrary positive constant reaction rates, any number of connected
+components in the
+reaction graph, and every species dimension.
+
+\subsection{The problem and main result}
+
+A finite reaction network with $d\ge1$ species consists of a finite set of
+\emph{complexes} $\mathcal C\subset\mathbb Z_{\ge0}^d$ and a set
+$\mathcal R\subset\{(y,y'):y,y'\in\mathcal C,\ y\ne y'\}$ of directed
+reactions. We write a reaction as $y\to y'$. The network is
+\emph{weakly reversible} if, for each $y\to y'\in\mathcal R$, there is a
+directed path from $y'$ to $y$. A connected component of the underlying
+undirected reaction graph is called a \emph{linkage class}. There is no
+restriction on their number. Empty reaction sets and isolated complexes
+are allowed.
+
+Assign a positive constant $\kappa_{y\to y'}$ to each reaction. The
+mass-action equation is
+\begin{equation}\label{eq:mass-action}
+ \dot x=f(x):=
+ \sum_{y\to y'\in\mathcal R}
+ \kappa_{y\to y'}x^y(y'-y),
+ \qquad x^y:=\prod_{i=1}^d x_i^{y_i}.
+\end{equation}
+Since the exponents are nonnegative integers, $f$ is a polynomial vector
+field. A forward trajectory in $\R_{>0}^d$ is called \emph{persistent} if
+\[
+ \liminf_{t\to\infty}x_i(t)>0\qquad(1\le i\le d).
+\]
+The bounds in this definition may depend on the trajectory.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1$, let $\mathcal C\subset\mathbb Z_{\ge0}^d$ be finite, let $\mathcal R$ be
+weakly reversible, and let all reaction rates be positive constants.
+For every $x^0\in\R_{>0}^d$, the solution of \eqref{eq:mass-action} with
+$x(0)=x^0$ exists for every $t\ge0$. There is a number
+$\varepsilon\in(0,1)$, depending on the network, the rates, and $x^0$, such
+that
+\begin{equation}\label{eq:main-bounds}
+ \varepsilon\le x_i(t)\le\varepsilon^{-1}
+ \qquad(t\ge0,\ 1\le i\le d).
+\end{equation}
+\end{theorem}
+
+In particular, every positive trajectory is bounded and persistent.
