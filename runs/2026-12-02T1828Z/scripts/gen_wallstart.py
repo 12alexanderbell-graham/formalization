@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run 2026-12-02T1828Z: copy of runs/2026-11-11T1228Z/scripts/gen_rev.py with the start (FS_G0, FS_P0, A) (env, rationals, default 0) in place of (0, 0, A); nothing else changed. Its docstring: Run 2026-11-11T1228Z: copy of runs/2026-11-09T1228Z/scripts/gen_low.py with the slow threshold THETA = env FS_THETA (default 11/30; 11/15 for K >= 5), the slowL end check 1/3 < p - r2 (as Lean endSL) and the optional fine start FS_HFINE of runs/2026-11-11T0828Z/scripts/gen_neg_wc_theta.py. Run 2026-11-09T1228Z variant (lower, reversed-flow branch): modes slowL (per cell p + r2 < 1 only; at the end 0 < p - r2, 0 < q - B, q + B < 3(1 - (p + r2)), g - r1 > 11/30) and tube (initial ball radius R0 = env FS_R0 around (0, 0, A); per cell -1/2 < p - r2; at the end 0 < g - r1, 0 < p - r2, p + r2 < 1, 0 < q - B). Base: run 2026-11-09T0828Z: ADVERSE-SIGN port of runs/2026-11-08T2028Z/scripts/gen_k_wc.py: field g''' + K g g'' - 1 + g'^2 = 0
+"""Run 2026-12-02T1828Z: copy of runs/2026-11-11T1228Z/scripts/gen_rev.py with the start (FS_G0, FS_P0, A) (env, rationals, default 0) in place of (0, 0, A); nothing else changed. Mode upS (run 2026-12-02T1828Z): no side condition beyond the strict clamps; at the end 1 < p - r2, p + r2 < 5/4, q + B < 0, -((p - r2) - 1)/2 < q - B, 1/2 < g - r1, g + r1 <= 4 (the upper slow region and the start box of the tail). Its docstring: Run 2026-11-11T1228Z: copy of runs/2026-11-09T1228Z/scripts/gen_low.py with the slow threshold THETA = env FS_THETA (default 11/30; 11/15 for K >= 5), the slowL end check 1/3 < p - r2 (as Lean endSL) and the optional fine start FS_HFINE of runs/2026-11-11T0828Z/scripts/gen_neg_wc_theta.py. Run 2026-11-09T1228Z variant (lower, reversed-flow branch): modes slowL (per cell p + r2 < 1 only; at the end 0 < p - r2, 0 < q - B, q + B < 3(1 - (p + r2)), g - r1 > 11/30) and tube (initial ball radius R0 = env FS_R0 around (0, 0, A); per cell -1/2 < p - r2; at the end 0 < g - r1, 0 < p - r2, p + r2 < 1, 0 < q - B). Base: run 2026-11-09T0828Z: ADVERSE-SIGN port of runs/2026-11-08T2028Z/scripts/gen_k_wc.py: field g''' + K g g'' - 1 + g'^2 = 0
 (F3 = -K y1 y3 + 1 - y2^2); one-sided corners with s = -(y2 + P2); modes over / slow (slow: per cell p + r2 < 1 and q - B > 0;
 at the end 0 <= p - r2, q + B < 3(1 - (p + r2)), g - r1 > 11/30). Original docstring follows.
 CLAMPED variant (CellProp also checks the ball inside the clamps |g| < t0 + 2, |p| < 2, |q| < 2,
@@ -135,7 +135,7 @@ def main():
         if mode == 'slow': mg = min(1 - (rng(pp, h)[1] + cell['r2']), rng(pq, h)[0] - B)
         elif mode == 'slowL': mg = 1 - (rng(pp, h)[1] + cell['r2'])
         elif mode == 'tube': mg = rng(pp, h)[0] - cell['r2'] + Fr(1, 2)
-        else: mg = Fr(1)
+        else: mg = Fr(1)  # modes over, upS: no side condition beyond the strict clamps of cellprop
         margin = mg if margin is None else min(margin, mg)
         cells.append(cell); amp_log += float(cell['μ'] * h)
         ea, eb, ec = qeval(pg, h), qeval(pp, h), qeval(pq, h)
@@ -150,6 +150,8 @@ def main():
     if mode == 'slow': endm = min(ep - r2, 3 * (1 - (ep + r2)) - (eq + B), eg - r1 - THETA)
     elif mode == 'slowL': endm = min(ep - r2 - Fr(1, 3), eq - B, 3 * (1 - (ep + r2)) - (eq + B), eg - r1 - THETA)
     elif mode == 'tube': endm = min(eg - r1, 1 - (eg + r1), ep - r2, 1 - (ep + r2), eq - B, Fr(6, 5) - (eq + B))
+    elif mode == 'upS': endm = min(ep - r2 - 1, Fr(5, 4) - (ep + r2), -(eq + B), (eq - B) + ((ep - r2) - 1) / 2,
+                                   eg - r1 - Fr(1, 2), 4 - (eg + r1))  # run 2026-12-02T1828Z: upper slow region
     else: endm = ep - r2 - 1
     print('end state g p q', float(eg), float(ep), float(eq), 'B', float(B))
     pass
