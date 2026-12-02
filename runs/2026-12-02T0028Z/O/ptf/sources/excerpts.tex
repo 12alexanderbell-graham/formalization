@@ -1,0 +1,70 @@
+% Excerpt of preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026/build (openai/math 3344da5): main.tex sha256 801abc393d2a7835 macros lines 38-46 and abstract lines 61-67; sections/01-introduction.tex sha256 f7155b070e24527b lines 1-34; sections/06-consequences.tex sha256 63c0dcfe187326dd lines 9-24; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+% ---- main.tex lines 61-67
+\begin{abstract}
+For every $n\ge1$ and $1\le d\le n$, we prove that a polynomial
+threshold function of degree at most $d$ on the uniform Boolean cube has
+average sensitivity at most $8d\sqrt n$. This proves the asymptotic form
+of the Gotsman--Linial conjecture. The bound is uniform in both parameters
+and uses the convention $\sgn(0)=1$.
+\end{abstract}
+% ---- sections/01-introduction.tex lines 1-34
+\section{Introduction}\label{sec:introduction}
+
+A polynomial threshold function assigns a sign to each vertex of the
+Boolean cube by evaluating a real polynomial. On the cube, the identities
+$x_i^2=1$ allow every polynomial to be replaced by a multilinear polynomial
+of no larger degree without changing its values. Average sensitivity
+measures the expected number of coordinate changes that reverse that sign.
+For $x\in\{-1,1\}^n$, let $x^{\oplus i}$ be obtained by reversing
+coordinate $i$. For $f:\{-1,1\}^n\to\{-1,1\}$, define
+\begin{equation}\label{eq:influence-definition}
+ I(f)=\sum_{i=1}^n\Prb\{f(X)\ne f(X^{\oplus i})\},
+ \qquad X\text{ uniform on }\{-1,1\}^n.
+\end{equation}
+This quantity is also called the total influence of $f$. Throughout,
+\[
+ \sgn(t)=\begin{cases}1,&t\ge0,\\-1,&t<0.\end{cases}
+\]
+We prove the following estimate.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$ and $1\le d\le n$ be integers. Let $p$ be a real multilinear
+polynomial of degree at most $d$, and define
+$f:\{-1,1\}^n\to\{-1,1\}$ by $f(x)=\sgn(p(x))$, with $\sgn(0)=1$.
+Then, for average sensitivity under the uniform law,
+\[
+ I(f)\le 8d\sqrt n.
+\]
+\end{theorem}
+
+The constant is independent of both $d$ and $n$. In particular, the degree
+may grow with the dimension. The polynomial may vanish on the cube, and
+no regularity condition is imposed on $p$.
+
+Gotsman and Linial proposed an exact extremal bound for average
+% ---- sections/06-consequences.tex lines 9-24
+\subsection{Noise sensitivity}
+
+For $0\le\eta\le1/2$, define the noise sensitivity
+$\operatorname{NS}_{\eta}(f)=\Prb\{f(X)\ne f(Y)\}$, where $X$ is uniform
+on the cube and $Y$ is obtained by flipping each coordinate of $X$
+independently with probability $\eta$.
+
+\begin{corollary}[Boolean noise sensitivity]\label{cor:noise-sensitivity}
+Let $n\ge1$ and $d\ge0$ be integers. If $f=\sgn(p)$ on
+$\{-1,1\}^n$ for a real polynomial $p$ of degree at most $d$, with
+$\sgn(0)=1$, then
+\[
+ \operatorname{NS}_{\eta}(f)\le C d\sqrt\eta
+ \qquad(0<\eta\le1/2),
+\]
+where $C$ is an absolute constant.

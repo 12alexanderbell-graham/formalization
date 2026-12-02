@@ -1,0 +1,75 @@
+% Excerpt of preprints/Subpolynomial-dimension-reduction-in-Lp-September-23-2026/build/paper.tex (openai/math 3344da5), sha256 6f5d1172e36ab41c: macros lines 19-21, abstract and introduction lines 39-108, verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+% ---- lines 39-108
+\begin{abstract}
+For every fixed $1<p<\infty$ and $D>1$, every $n$-point subset of a
+real $L_p$ space embeds into $\ell_p^d$ with distortion at most $D$
+and subpolynomial dimension $d=n^{o(1)}$. The target has the same
+exponent $p$, and the embedding need not be linear.
+\end{abstract}
+
+\section{Introduction}
+
+The Johnson--Lindenstrauss lemma places every $n$-point subset of a
+Hilbert space in $O_D(\log n)$ Euclidean dimensions with any prescribed
+distortion $D>1$~\cite[Lemma~1]{JohnsonLindenstrauss1984}.
+Johnson and Lindenstrauss also asked what analogues of their lemma hold
+in other Banach spaces~\cite[Problem~3]{JohnsonLindenstrauss1984}.
+For other $L_p$ spaces, the corresponding finite-metric question must
+be distinguished both from discretizing an entire linear subspace and
+from requiring the embedding itself to be linear. We study the
+coordinate-target version: the points may be repositioned freely, but
+their images must lie in $\ell_p^d$ with the same exponent $p$.
+For the broader dimension-reduction landscape and the distinction
+between coordinate targets and arbitrary subspaces, see
+Naor~\cite{Naor2018}.
+
+All spaces and maps in this paper are real. For $1<p<\infty$, an integer
+$n\ge2$, and $D\ge1$, let $d_p(n,D)$ be the least integer $d$ such that
+every $n$-point subset $\{x_1,\ldots,x_n\}$ of any $L_p$ space admits
+images $y_1,\ldots,y_n\in\ell_p^d$ and a number $s>0$ satisfying
+\begin{equation}\label{eq:distortion}
+ s\|x_i-x_j\|_p\le \|y_i-y_j\|_p
+ \le Ds\|x_i-x_j\|_p\qquad(i,j\in\{1,\ldots,n\}).
+\end{equation}
+The maps are unrestricted; in particular, they need not extend linearly
+to the ambient space. Lemma~\ref{lem:exact-upper} below shows that the
+same quantity results if the input sets are restricted to finite
+coordinate spaces $\ell_p^m$.
+
+\begin{theorem}\label{thm:main}
+Fix $1<p<\infty$, $p\ne2$, and put
+\[
+ \gamma(p)=
+ \begin{cases}
+  2-p,&1<p<2,\\
+  1-2/p,&2<p<\infty.
+ \end{cases}
+\]
+For every $D>1$ there is a constant $C_{p,D}<\infty$ such that, for
+every integer $n\ge2$,
+\begin{equation}\label{eq:main-bounds}
+ \frac{\log n}{\log(1+2D)}
+ \le d_p(n,D)
+ \le \exp\!\bigl(C_{p,D}(\log n)^{\gamma(p)}\bigr).
+\end{equation}
+For exact embeddings,
+\begin{equation}\label{eq:exact-bounds}
+ \left\lfloor\frac{n-1}{4}\right\rfloor^2
+ \le d_p(n,1)\le\binom n2\qquad(n\ge9).
+\end{equation}
+Consequently,
+\[
+ \lim_{n\to\infty}\frac{\log d_p(n,D)}{\log n}
+ =\begin{cases}0,&D>1,\\2,&D=1.\end{cases}
+\]
+\end{theorem}
+
+The constants in the upper bound depend on the fixed parameters $p,D$;
+no uniformity as $p$ approaches an endpoint or $D$ approaches $1$ is
+asserted. For $p=2$, the classical Hilbert result gives the stronger
+bound $d_2(n,D)=O_D(\log n)$ for every fixed $D>1$.
+The theorem is existential and does not assert an efficient embedding
+algorithm.
