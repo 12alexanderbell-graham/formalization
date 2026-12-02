@@ -1,0 +1,41 @@
+% Excerpt of preprints/A-Sharp-Threshold-Bound-for-Monotone-Graph-Properties-September-25-2026/build (openai/math 3344da5): main.tex sha256 5822bf1b7dc6a077 macros lines 9-14 and abstract lines 30-32; sections/introduction.tex sha256 cd3abc513a53ac5a lines 1-31; verbatim.
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\begin{abstract}
+We prove the Friedgut--Kalai sharp-threshold conjecture. For every integer $n\ge2$, every nontrivial increasing family of graphs on $n$ vertices invariant under all vertex permutations, and every $0<\varepsilon<1/2$, the edge probabilities at which its probability equals $\varepsilon$ and $1-\varepsilon$ differ by at most $C\log(1/(2\varepsilon))/(\log n)^2$, for a universal constant $C$.
+\end{abstract}
+\section{Introduction}
+\label{sec:introduction}
+
+For an integer $n\ge2$, write $[n]=\{1,\ldots,n\}$ and let $E_n=\binom{[n]}2$ be the edge set of the complete simple graph on $n$ vertices. We identify a graph with an element of $\{0,1\}^{E_n}$. A \emph{graph property} is a family $\mathcal P\subseteq\{0,1\}^{E_n}$ invariant under every permutation of $[n]$. It is \emph{increasing}, or \emph{monotone}, if adding edges preserves membership, and \emph{nontrivial} if it is neither empty nor the whole space.
+
+Write $\mu_p(\mathcal P)$ for the probability that a graph whose edges are present independently with probability $p$ belongs to $\mathcal P$. For $0<a<1$, define
+\[
+ p_a(\mathcal P)=\inf\{p\in[0,1]:\mu_p(\mathcal P)\ge a\}.
+\]
+All logarithms in this paper are natural. In particular, $n$ always counts vertices, not edge coordinates.
+
+\begin{theorem}[Friedgut--Kalai sharp-threshold conjecture]
+\label{thm:threshold}
+For every integer $n\ge2$, every nontrivial increasing family $\mathcal P$ of graphs on $n$ vertices invariant under all vertex permutations, and every $0<\varepsilon<1/2$,
+\begin{equation}
+\label{eq:threshold}
+ p_{1-\varepsilon}(\mathcal P)-p_\varepsilon(\mathcal P)
+ \le \frac{2^{19}}{(\log n)^2}\log\frac1{2\varepsilon}.
+\end{equation}
+\end{theorem}
+
+The influence theorem of Kahn, Kalai, and Linial~\cite{KKL88}
+connected Fourier analysis with the sensitivity of Boolean functions
+to individual coordinates. Bourgain, Kahn, Kalai, Katznelson, and
+Linial extended the influence theorem to product
+spaces~\cite{BKKKL92}. Friedgut and Kalai combined that extension
+with the Margulis--Russo probability-derivative identity to show that
+every increasing family invariant under a transitive coordinate group
+has a narrow transition~\cite[Section~2]{FK96}. For graph properties,
+vertex permutations act transitively on the edge coordinates, and their
+theorem gives the universal width bound

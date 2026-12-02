@@ -1,0 +1,79 @@
+% Excerpt of preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/build (openai/math 3344da5): paper.tex sha256 3632c0ce067e0b0f macro line 59 and abstract lines 83-89; sections/introduction.tex sha256 a9072071c213b93f lines 44-76; sections/graph.tex sha256 71550c8640aec4db lines 1-5 and 17-48; verbatim.
+\DeclareMathOperator{\Con}{Con}
+\begin{abstract}
+We give an explicit colored-graph characterization of the finite nonempty lattices
+that occur as full congruence lattices of finite algebras, and prove that
+deciding this representation property is undecidable. In particular, the
+finite lattice representation problem has a negative answer. We also prove
+that recognition of full subgroup intervals in finite groups is undecidable.
+\end{abstract}
+\subsection{Statements}
+
+A finite algebra means a nonempty finite set \(A\), together with a finite
+list of total operations of finite nonnegative arity.  The list may be
+empty.  An operation of arity zero specifies a constant and imposes no
+additional condition on an equivalence relation.
+Write \(\Con(A)\) for the lattice of all congruences of the algebra.
+For a nonempty finite lattice \(L\), let
+\[
+ \mathcal R(L)\quad\Longleftrightarrow\quad
+ L\cong\Con(A)\text{ for some finite algebra }A .
+\]
+Every representation in this paper is onto the entire congruence lattice.
+An embedding into a proper sublattice is not a representation in this sense.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{m:main}
+The following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A finite nonempty lattice is representable if and only if it satisfies
+the finite colored-graph criterion in \Cref{f:criterion}.
+For each candidate graph size the criterion is decidable by a finite test.
+\item There is no deterministic Turing machine that, given the order table
+of a finite nonempty lattice, always halts and decides \(\mathcal R(L)\).
+\item There is a nonrepresentable finite lattice \(L_0\) of minimum
+cardinality, specified by the finite formulas in \Cref{sec:minimum}.
+Every finite lattice of smaller cardinality is representable, and
+\(\lvert L_0\rvert>7\).
+\item Given the order table of a finite nonempty lattice \(L\), it is
+undecidable whether \(L\cong[H,G]\) for some finite group \(G\) and
+subgroup \(H\le G\), where \([H,G]\) is the full subgroup interval.
+\end{enumerate}
+\end{theorem}
+\section{A finite colored-graph characterization}\label{sec:graph}
+
+We first give a criterion whose individual witnesses can be checked by finite
+combinatorial calculations. Throughout this section, $L$ is a finite nonempty
+lattice, with least element $0$.
+
+\begin{definition}[Admissible placements]\label{f:def-placement}
+An $L$-colored complete graph consists of a finite nonempty vertex set $A$ and a
+symmetric function $d:A\times A\to L$, with $d(p,p)=0$. Loops are included among
+its edges. A placement into another such graph $(A',d')$ is a map $f:A\to A'$;
+it is \emph{admissible} if
+\[
+ d'(f(p),f(q))\le d(p,q)\qquad(p,q\in A).
+\]
+For a nonempty set $S$ of edges of $(A,d)$, let $\Gamma_S$ be the undirected
+graph on $A$ whose marked adjacencies are the pairs
+$\{f(p),f(q)\}$, where $\{p,q\}\in S$ and $f:A\to A$ is admissible.
+Collapsed pairs are allowed and do not affect connectivity. Write
+$a_S=\bigvee_{\{p,q\}\in S}d(p,q)$.
+\end{definition}
+
+\begin{theorem}[Graph criterion]\label{f:criterion}
+The lattice $L$ is the full congruence lattice of a finite algebra if and only
+if there is an $L$-colored complete graph $(A,d)$ satisfying all three
+conditions below.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{f:graph-triangle} If $p\ne q$, then $d(p,q)\ne0$, and
+\[
+ d(p,q)\le d(p,u)\vee d(u,q)\qquad(p,q,u\in A).
+\]
+\item\label{f:graph-reflection} Whenever $a\not\le b$ in $L$, there are vertices
+$p,q$ with $d(p,q)\le a$ and $d(p,q)\not\le b$.
+\item\label{f:graph-connectivity} For every nonempty edge set $S$, vertices
+$p,q$ satisfying $d(p,q)\le a_S$ lie in the same connected component of
+$\Gamma_S$.
+\end{enumerate}
+For each fixed $|A|$, these conditions involve only lattice inequalities,

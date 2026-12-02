@@ -1,0 +1,60 @@
+% Excerpt of preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026/build (openai/math 3344da5): main.tex sha256 ae1bd3a69ed7430a macros lines 7-11 and abstract lines 26-36; sections/00-introduction.tex sha256 c1af2a21b1c43449 lines 1-43; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\begin{abstract}
+We disprove the Gopalan--Servedio square-root conjecture, even up to an
+arbitrary constant factor. For every real \(C>0\), there is a nonconstant
+Boolean function \(f:\{-1,1\}^n\to\{-1,1\}\) on a finite sign cube such that
+\[
+\sum_{i=1}^n \widehat f(\{i\})>C\sqrt{\deg(f)}.
+\]
+Here \(\widehat f(\{i\})\) is the linear Fourier coefficient associated with
+the \(i\)th input, and \(\deg(f)\) is the degree of the real multilinear
+polynomial representing \(f\).
+\end{abstract}
+\section{Introduction}
+
+The sum of the linear Fourier coefficients of a Boolean function measures
+its correlation with the sum of its inputs. For a real-valued function
+\(f:\{-1,1\}^n\to\mathbb R\), with \(X\) uniform on the sign cube,
+write
+\[
+ \widehat f(S)=\E\!\left[f(X)\prod_{i\in S}X_i\right],
+ \qquad \deg(f)=\max\{|S|:\widehat f(S)\ne0\}.
+\]
+Constants have degree zero. This is the degree of the real multilinear
+polynomial representing \(f\), as in the work of Nisan and
+Szegedy~\cite{NisanSzegedy}. For Boolean \(f\), taking values in
+\(\{-1,1\}\), Cauchy--Schwarz gives
+\[
+ \sum_{i=1}^n\widehat f(\{i\})
+ =\E\!\left[f(X)\sum_{i=1}^nX_i\right]\le\sqrt n.
+\]
+Gopalan and Servedio conjectured that \(\sqrt{\deg(f)}\) could replace
+\(\sqrt n\); see O'Donnell's problem list~\cite[p.~9]{ODonnell}.
+We show that no constant multiple of this proposed bound holds.
+
+\begin{theorem}\label{thm:main}
+For every real \(C>0\), there are a positive integer \(n\) and a
+nonconstant Boolean function \(f:\{-1,1\}^n\to\{-1,1\}\) such that
+\[
+ \sum_{i=1}^n\widehat f(\{i\})>C\sqrt{\deg(f)}.
+\]
+Consequently,
+\[
+ \sup_{\substack{n\ge1,\ f:\{-1,1\}^n\to\{-1,1\}\\\deg(f)>0}}
+ \frac{\sum_i|\widehat f(\{i\})|}{\sqrt{\deg(f)}}=\infty.
+\]
+\end{theorem}
+
+The universal signed and absolute versions of the conjecture are
+equivalent. Indeed, the coordinate change
+\(x_i\mapsto\operatorname{sign}(\widehat f(\{i\}))x_i\), with sign
+\(+1\) at zero, preserves degree and makes every linear coefficient
+nonnegative. Our construction produces a large signed sum directly.
+The dimension and all copy counts in the
+construction are finite; we do not obtain useful bounds on their growth.
+
