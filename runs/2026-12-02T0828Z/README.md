@@ -4,14 +4,15 @@
 catch). Six more families of OpenAI's 6 October release were read blind by three readers (Opus, Sonnet, Haiku) and
 closed in Lean against the frozen statements where the definitions could be bridged: the second Kahn–Kalai
 conjecture (O98, 3/3), the failure of polynomial ordered matrix removal (O99, 3/3), Markov type ⇔ superreflexivity
-(O101, 3/3), the short Lipschitz Hilbert transform (O102, reader A's truncated display); the C¹ counterexample to
+(O101, 3/3), Stein's short Lipschitz Hilbert transform bound (O102, Theorem 1.1 3/3, both displays); the C¹ counterexample to
 Shub's entropy conjecture (O97) and Koebe's circle-domain conjecture (O100) read, frozen statements read by the
 orchestrator and found faithful, closures open. Two general tools built (finite products of manifolds; closures
 against an outside pin's Mathlib).
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's Lean
-statements of the second Kahn–Kalai theorem (both bounds), the ordered-matrix-removal disproof and the Markov-type
-characterization of superreflexivity say what the manuscripts' theorems say: every blind reading of them is proved
+statements of the second Kahn–Kalai theorem (both bounds), the ordered-matrix-removal disproof, the Markov-type
+characterization of superreflexivity and the short Lipschitz Hilbert transform bound (Stein's weak-(2,2) question at
+the short scale) say what the manuscripts' theorems say: every blind reading of them is proved
 to follow from the frozen statement (standard axioms), pending only the replays of the proofs. And, from this run's
 coverage check: OpenAI's scope document for Markov type presents Naor's answer and the James–Enflo
 characterization as formalized; they are proved in the release but stated in no challenge, so no checked guarantee
@@ -44,8 +45,9 @@ Run 0628Z's Next: replay status and DONE lines (O88, O91, O92), then the next un
    the challenge does not elaborate under our Mathlib → general fix below.
 3. **O100–O102** (brief 26635a5, readings alone 1bc6fce; reader C's breach of the listing rule recorded in
    `O/READER_NOTES_O100_O102.md`): O101 closed 3/3 (path sums = matrix powers by induction through `Fin.snocEquiv`;
-   chains relabelled to `Fin m`; norms ↔ seminorms) with the coverage finding above; O102 reader A's truncated
-   display closed (set integral = the frozen interval integrals; `MemLp` from the frozen L² extension); O100 frozen
+   chains relabelled to `Fin m`; norms ↔ seminorms) with the coverage finding above; O102 Theorem 1.1 closed 3/3
+   (set integral = the frozen interval integrals; truncations converge pointwise to the frozen principal value;
+   reader B's real Schwartz functions through the complex inclusion; compiled at the pin too); O100 frozen
    statements read (sphere charts, Möbius images of the unit disk, removability with "homotopic to the identity").
 4. **Annex LIV** (LEDGER): `scripts/external/pin_env.sh` + `PIN=` in `compile_closure.sh` (closures compiled against
    the outside pin's Lean and Mathlib; the O97 challenge elaborates there; the same route serves O93);
@@ -54,7 +56,7 @@ Run 0628Z's Next: replay status and DONE lines (O88, O91, O92), then the next un
    O-liphilbert. All queued.
 
 ## Measure
-- Target O families read this run: 6 (O97–O102); closures: O98 3/3, O99 3/3, O101 3/3, O102 1 display of reader A,
+- Target O families read this run: 6 (O97–O102); closures: O98 3/3, O99 3/3, O101 3/3, O102 3/3 (Theorem 1.1),
   O97 reader B's manifold readings. Findings: 1 coverage (O101: claims presented as formalized but in no challenge),
   2 minor coverage (O99 explicit rates, O102 scaled form, the latter disclosed in substance).
 - General bridges: finite products of manifolds; outside-pin compilation; path sums of Markov chains.
@@ -62,9 +64,9 @@ Run 0628Z's Next: replay status and DONE lines (O88, O91, O92), then the next un
 ## Next
 For the run that takes over the external test (`STATE.md` 4h):
 1. `python3 scripts/external/replay_status.py`; DONE when PASSED + coverage COMPLETE + drift classified: O88, O91,
-   O92 (run 0628Z's list), O98, O99, O101 (this run's closures).
-2. O102: principal-value display (truncations → the frozen ∫₀^a of the extended quotient, pointwise), readers B
-   (real-valued Schwartz via the complex inclusion) and C. O101: close the readers' Naor and James–Enflo readings by
+   O92 (run 0628Z's list), O98, O99, O101, O102 (this run's closures; drift of Readings.kahnkalai, matrixremoval,
+   markov dispatched 09:51Z; liphilbert not yet).
+2. O102: the scaled form (no Lean statement; a scaling argument from the frozen `main`). O101: close the readers' Naor and James–Enflo readings by
    importing `OAI.Analysis.MarkovType.ClassicalRenorming` in a closure (it compiles in the replay at the pin).
 3. O97 closures at the pin (`PIN=` route; pin environment: `scripts/external/pin_env.sh`): entropy bridge
    (s_f(n, ε) ≤ net count at ε/2; `netEntropy = coverEntropy`), ambient C¹ ⇒ `ContMDiff` (sphere charts), homology
