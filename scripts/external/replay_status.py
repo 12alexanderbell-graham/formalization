@@ -12,6 +12,7 @@ every line can be read (and re-dispatched) without reconstructing it from run lo
 
 Status per line, from the most recent run in which the line's `replay (NAME)` job completed:
   PASSED      replay job succeeded and every leanchecker shard of that run succeeded
+  RUNNING     replay job succeeded (match, axioms, nanoda); leanchecker shards still running
   PARTIAL     replay job succeeded (match, axioms, nanoda) but a leanchecker shard failed or did not run
   FAILED      replay job failed; the first FAIL/BLOCKER/NON-STANDARD line of its log is shown (if the log
               is still kept), else "log expired"
@@ -67,7 +68,8 @@ def main():
     if not runs:
         print('cannot read the CI record (gh api failed)'); sys.exit(1)
     in_progress = [r['id'] for r in runs if r['status'] != 'completed']
-    runs = sorted([r for r in runs if r['status'] == 'completed'], key=lambda r: r['created_at'])
+    # a replay job's conclusion is final even while its run is still in progress (shards may still be running)
+    runs = sorted(runs, key=lambda r: r['created_at'])
     latest = {}
     for r in runs:
         jobs, p = [], 1
@@ -92,10 +94,16 @@ def main():
                 continue
             shards = dict(sorted(lc.get(n, {}).items()))
             if j['conclusion'] == 'success':
-                st = 'PASSED' if shards and all(v == 'success' for v in shards.values()) else 'PARTIAL'
+                if shards and all(v == 'success' for v in shards.values()):
+                    st = 'PASSED'
+                elif r['status'] != 'completed' or any(v in ('in_progress', 'queued', 'waiting', 'pending')
+                                                       for v in shards.values()):
+                    st = 'RUNNING'
+                else:
+                    st = 'PARTIAL'
             else:
                 st = 'FAILED'
-            if n in latest and latest[n]['status'] == 'PASSED' and st != 'PASSED' and j['conclusion'] != 'failure':
+            if n in latest and latest[n]['status'] == 'PASSED' and st not in ('PASSED',) and j['conclusion'] != 'failure' and st != 'RUNNING':
                 continue
             latest[n] = {'run': r['id'], 'date': r['created_at'][:16].replace('T', ' '), 'sha': r['head_sha'][:7],
                          'status': st, 'job': j['id'], 'shards': shards}
@@ -123,13 +131,13 @@ def main():
                 'with the program\'s closure modules, nanoda) and every leanchecker shard of the same run '
                 'succeeded. A verdict also needs its statement closures (`validation/EXTERNAL_*.md`).\n\n')
         f.write(f"Manifest lines: {len(names)}. " + ', '.join(f'{k} {count[k]}' for k in
-                ('PASSED', 'PARTIAL', 'FAILED', 'NONE')) + '.')
+                ('PASSED', 'RUNNING', 'PARTIAL', 'FAILED', 'NONE')) + '.')
         if in_progress:
             f.write(f" Runs in progress when generated: {', '.join(map(str, in_progress))}.")
         f.write('\n\n| line | status | latest completed replay | leanchecker shards | failure |\n|---|---|---|---|---|\n')
         f.write('\n'.join(rows) + '\n\n')
         f.write('Not PASSED (dispatch with `only`): ' + (' '.join(redo) if redo else 'none') + '\n')
-    print(f"wrote {a.out}: " + ', '.join(f'{k} {count[k]}' for k in ('PASSED', 'PARTIAL', 'FAILED', 'NONE')))
+    print(f"wrote {a.out}: " + ', '.join(f'{k} {count[k]}' for k in ('PASSED', 'RUNNING', 'PARTIAL', 'FAILED', 'NONE')))
 
 
 if __name__ == '__main__':

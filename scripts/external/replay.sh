@@ -296,7 +296,9 @@ for e in ${EXTRA:-}; do
     Readings.*) ;;
     *) lake env lean --run "$HERE/module_axioms.lean" "$mod" "${THMS[@]}" > "axioms_$mod.log" 2>&1 || true  # set -e: never exit before the reason is printed
        tail -1 "axioms_$mod.log"
-       python3 "$HERE/check_axioms.py" "axioms_$mod.log" && ! grep -q "AXIOM DECLARED" "axioms_$mod.log" \
+       # the summary line is printed only after every declaration was checked: a crash midway cannot pass
+       grep -qE "^module $mod: [1-9][0-9]* declarations checked, 0 non-standard$" "axioms_$mod.log" \
+         && python3 "$HERE/check_axioms.py" "axioms_$mod.log" && ! grep -q "AXIOM DECLARED" "axioms_$mod.log" \
          || { grep -E "NON-STANDARD|AXIOM DECLARED" "axioms_$mod.log"; echo "FAIL: $mod axioms"; exit 1; } ;;
   esac
   grep "depends on axioms" "check_$mod.log" || true
