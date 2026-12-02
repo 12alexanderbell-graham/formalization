@@ -1,0 +1,76 @@
+% Excerpt of preprints/The-sharp-factor-of-IID-threshold-for-the-free-Ising-model-on-regular-trees-September-26-2026/build (openai/math 3344da5): main.tex sha256 d400456ef966863c lines 23-30; main.tex sha256 d400456ef966863c lines 39-46; sections/01-introduction.tex sha256 81dcf8ab9b4e5877 lines 1-56; verbatim.
+% --- main.tex lines 23-30
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\1}{\mathbf 1}
+% --- main.tex lines 39-46
+\begin{abstract}
+For every integer \(d\ge3\) and inverse temperature \(\beta\ge0\), the free
+zero-field ferromagnetic Ising measure on the infinite \(d\)-regular tree is
+a factor of IID exactly when \(\tanh\beta\le(d-1)^{-1/2}\). We prove the
+positive implication, including equality, resolving the conjecture of Nam,
+Sly and Zhang; the strict converse is known. The spin factor can be chosen
+to commute with every tree automorphism on every label input.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-56
+\section{Introduction}\label{sec:introduction}
+
+Can the free Ising state on a regular tree be generated from independent
+vertex labels without choosing a root? The broadcast description of the
+state begins at a vertex and propagates a random spin along the edges.
+Its law does not depend on that vertex. A factor construction must also
+remove the distinguished vertex from the rule that generates the spins.
+
+Let $T_d=(\mathcal V,\mathcal E)$ be the infinite $d$-regular tree,
+$d\ge3$, and put $b=d-1$ and $\theta=\tanh\beta$ for $\beta\ge0$.
+The free zero-field Ising law $\mu_{d,\beta}$ is obtained by choosing a
+fair spin at one vertex and, independently along edges directed away
+from it, letting a child agree with its parent with probability
+$(1+\theta)/2$. Its marginal on any finite connected subtree $D$ is
+\[
+ \mu_{d,\beta}(\sigma|_D=\eta)
+   =\frac12\prod_{\{u,v\}\in\mathcal E(D)}
+                      \frac{1+\theta\eta_u\eta_v}{2}.
+\]
+This expression also verifies that the law is invariant under all tree
+automorphisms and independent of the chosen broadcast root.
+
+We call a spin law a \emph{factor of IID} if it is the law of
+$\Phi(U)$ for independent uniform labels $(U_v)_{v\in\mathcal V}$ and
+a measurable map $\Phi:[0,1]^{\mathcal V}\to\{-1,1\}^{\mathcal V}$
+satisfying
+\begin{equation}\label{eq:equivariance}
+ \Phi(gU)=g\Phi(U)\quad\text{almost surely for each fixed }
+                 g\in\Aut(T_d),\qquad (gx)_v=x_{g^{-1}v}.
+\end{equation}
+The exceptional null set may depend on $g$. For spin laws this convention
+is equivalent to requiring a Borel factor equivariant on every input:
+Lemma~\ref{lem:pointwise-spin-factor} constructs such a version.
+The input contains no distinguished root or end. Measurability does not require a spin to be
+determined by finitely many labels; no finitary coding or coding-radius
+estimate is asserted.
+
+\begin{theorem}\label{thm:main}\label{thm:sharp}
+For every integer $d\ge3$ and every $\beta\ge0$, the free zero-field
+Ising law $\mu_{d,\beta}$ is a factor of IID in the sense of
+\eqref{eq:equivariance} if and only if
+\[
+                         \tanh\beta\le(d-1)^{-1/2}.
+\]
+In this range the factor can be chosen to commute with every
+automorphism on every label input.
+\end{theorem}
+
+The construction proves the positive implication, including equality.
+The strict converse is known: the obstruction beyond the reconstruction
+threshold is due to Sly, as recorded and proved in
+Lyons~\cite[Section~3 and Corollary~3.2]{Lyons}. We use the quantitative correlation bound
+of Backhausz, Szegedy and Vir\'ag~\cite[Theorem~3.1 in
+arXiv:1305.6784v1]{BSV} to give that implication below.
+The map is obtained for each fixed $d$ and $\beta$ in the permitted
+range; no parameter-uniform or computational bound is asserted.

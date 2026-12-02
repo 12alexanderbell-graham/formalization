@@ -1,0 +1,63 @@
+% Excerpt of preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/build (openai/math 3344da5): main.tex sha256 5d0e189a665462df lines 22-26; main.tex sha256 5d0e189a665462df lines 47-101; verbatim.
+% --- main.tex lines 22-26
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Id}{\mathrm{Id}}
+% --- main.tex lines 47-101
+\begin{abstract}
+We prove the Euclidean-complete affine Bernstein conjecture in dimensions
+three through nine: a smooth locally uniformly convex affine maximal graph
+is an elliptic paraboloid whenever its induced Euclidean metric is complete.
+The same conclusion holds, without an initial graph assumption, for connected
+smooth open (noncompact and without boundary) affine-complete locally uniformly
+convex immersed hypersurfaces that are classically affine maximal in these
+dimensions.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The affine Bernstein problem asks whether a complete locally uniformly
+convex affine maximal hypersurface must be an elliptic paraboloid.
+The meaning of completeness is essential: completeness for the metric
+induced from Euclidean space and completeness for the affine metric
+are different hypotheses. We prove the Euclidean-complete graph
+assertion in dimensions three through nine.
+
+Let \(\Omega\subset\R^n\) be a nonempty open convex domain, and let
+\(u\in C^\infty(\Omega)\) have positive-definite Hessian. Write
+\[
+ U^{ij}=\det(D^2u)(D^2u)^{-1}_{ij},
+ \qquad
+ w=(\det D^2u)^{-(n+1)/(n+2)}.
+\]
+The affine maximal equation is
+\begin{equation}\label{eq:affine-maximal}
+ U^{ij}w_{ij}=0.
+\end{equation}
+It is the Euler equation for affine area
+\(\int(\det D^2u)^{1/(n+2)}\,\dd x\).
+
+\begin{theorem}\label{thm:main}
+Let \(3\le n\le9\). Suppose \(u\in C^\infty(\Omega)\) has
+positive-definite Hessian and satisfies \eqref{eq:affine-maximal}.
+If its graph is complete for the induced Euclidean metric
+\[
+ g_{ij}=\delta_{ij}+u_i u_j,
+\]
+then \(\Omega=\R^n\) and
+\[
+ u(x)=\tfrac12 x^{\mathsf T}Ax+b\cdot x+c
+\]
+for a positive-definite symmetric matrix \(A\), a vector \(b\), and a
+constant \(c\). In particular, the graph is an invertible affine image
+of the standard elliptic paraboloid.
+\end{theorem}
+
+Theorem~\ref{thm:main} resolves the Euclidean-complete affine Bernstein
+conjecture for smooth locally uniformly convex graphs in dimensions
+three through nine. It includes the entire graph assertion and
+imposes neither a growth bound nor completeness of the affine metric.
