@@ -1,0 +1,64 @@
+% Excerpt of preprints/The-complete-Crouzeix-theorem-September-23-2026/build (openai/math 3344da5): main.tex sha256 8a5de532bd3bd4c0 lines 45-57; main.tex sha256 8a5de532bd3bd4c0 lines 1075-1086; main.tex sha256 8a5de532bd3bd4c0 lines 1175-1209; verbatim.
+% --- main.tex lines 45-57
+\begin{abstract}
+We resolve the complete Crouzeix conjecture by proving the sharp
+constant-two numerical-range inequality for every bounded operator on a
+complex Hilbert space and every matrix-valued polynomial. No separability
+assumption is needed. The closure of the numerical range is a complete
+$2$-spectral set, and the bound extends to finite matrix-valued functions
+holomorphic near that closure. For a finite matrix and a bounded convex
+domain containing its numerical range with regular real-analytic Jordan
+boundary, the optimal similarity making its conformal disk image contractive
+is attained with condition number at most two. For the similar matrix, one
+continuous positive boundary density of mass the identity represents the
+evaluation of every matrix-valued function holomorphic near the closed domain.
+\end{abstract}
+% --- main.tex lines 1075-1086
+\begin{corollary}[The sharp complete polynomial inequality for matrices]\label{cor:polynomial}
+For every pair of positive integers $n,m$, every $A\in M_n(\C)$,
+every nonnegative integer $d$, and every choice of matrices
+$B_0,\ldots,B_d\in M_m(\C)$, the polynomial
+$P(z)=\sum_{j=0}^dB_jz^j$ satisfies
+\[
+ \|P[A]\|=\left\|\sum_{j=0}^dA^j\otimes B_j\right\|
+ \le2\max_{z\in W(A)}\|P(z)\|.
+\]
+The constant is independent of both matrix sizes and the degree.
+No smaller constant holds uniformly over these choices.
+\end{corollary}
+% --- main.tex lines 1175-1209
+\begin{corollary}[The sharp complete inequality for bounded operators]\label{cor:hilbert}
+Let $\mathcal H$ be a complex Hilbert space, with no separability assumption,
+and let $A\in\mathcal B(\mathcal H)$. Suppose first that
+$\mathcal H\ne\{0\}$, and put
+\[
+ W(A)=\{\langle x,Ax\rangle:x\in\mathcal H,\ \|x\|=1\},
+ \qquad K=\overline{W(A)}.
+\]
+Then $K$ is compact and convex and contains $\spec(A)$. For every positive
+integer $m$, every nonnegative integer $d$, and every matrix polynomial
+$P(z)=\sum_{k=0}^d B_kz^k$ with $B_k\in M_m(\C)$, the operator
+$P[A]=\sum_{k=0}^d A^k\otimes B_k$ on $\mathcal H\otimes\C^m$ satisfies
+\begin{equation}\label{eq:hilbert-polynomial}
+ \|P[A]\|\le 2\sup_{z\in W(A)}\|P(z)\|
+             =2\max_{z\in K}\|P(z)\|.
+\end{equation}
+More generally, if $U$ is an open neighborhood of $K$ and
+$F=(f_{ij}):U\to M_m(\C)$ is holomorphic, its entrywise holomorphic
+evaluation, in the same base-first tensor convention, satisfies
+\begin{equation}\label{eq:hilbert-holomorphic}
+ F[A]:=\sum_{i,j=1}^m f_{ij}(A)\otimes E_{ij},
+ \qquad \|F[A]\|\le2\max_{z\in K}\|F(z)\|.
+\end{equation}
+Here $E_{ij}$ are the standard matrix units and $f_{ij}(A)$ is given by the
+holomorphic functional calculus. In particular, $K$ is a complete
+$2$-spectral set for $A$: the same estimate holds at every finite coefficient
+size for every matrix-valued rational function whose poles lie outside $K$,
+with evaluation by the rational functional calculus. The constant two is
+optimal uniformly over all these choices.
+
+If $\mathcal H=\{0\}$, every evaluation is the zero operator. With the
+supremum over the empty numerical range defined to be zero, the corresponding
+supremum-norm inequalities are $0\le0$; the compact spectral-set assertion
+above is stated for nonzero $\mathcal H$.
+\end{corollary}

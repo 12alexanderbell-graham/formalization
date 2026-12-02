@@ -1,0 +1,38 @@
+% Excerpt of preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/build (openai/math 3344da5): main.tex sha256 54a429fe7129b476 lines 31-66; verbatim.
+% --- main.tex lines 31-66
+\begin{abstract}
+We give a direct proof of the sharp constant-two numerical-range inequality
+for matrix-valued polynomials in all finite base and coefficient dimensions.
+This resolves the complete Crouzeix conjecture in its matrix formulation,
+including matrices whose numerical ranges are points or line segments.
+\end{abstract}
+\section{Introduction}\label{sec:intro}
+The numerical range of a matrix $A\in M_n(\C)$ is
+\[
+ W(A)=\{u^*Au:u\in\C^n,\ u^*u=1\}.
+\]
+It is a compact convex set containing the spectrum. For a normal matrix,
+the spectral theorem controls polynomial evaluation by values on the
+spectrum. For a nonnormal matrix, the spectrum alone cannot provide the
+same control: even a nonzero nilpotent matrix has spectrum $\{0\}$.
+The numerical range retains enough information to give a universal bound.
+
+We allow matrix coefficients. If
+$P(z)=\sum_{k=0}^d B_kz^k$ with $B_k\in M_m(\C)$, set
+\[
+ P[A]=\sum_{k=0}^d A^k\otimes B_k.
+\]
+The base space $\C^n$ is the first tensor factor. All operator norms
+come from the Euclidean inner products and their Hilbert tensor products.
+The complete Crouzeix conjecture asks whether the constant two holds
+uniformly in the coefficient dimension $m$, the base dimension, and the degree.
+
+\begin{theorem}\label{thm:main}
+For every pair of positive integers $n,m$, every $A\in M_n(\C)$,
+every nonnegative integer $d$, and every polynomial
+$P(z)=\sum_{k=0}^d B_kz^k$ with $B_k\in M_m(\C)$,
+\begin{equation}\label{eq:main}
+ \|P[A]\|\le2\max_{z\in W(A)}\|P(z)\|.
+\end{equation}
+The constant two cannot be decreased uniformly over $n,m$, and $d$.
+\end{theorem}
