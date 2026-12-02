@@ -21,6 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT_STEP = "- name: Closed audits stay closed"
+# run 2026-12-02T1828Z (annex LIV): the checked job's token step is a bash block, not a python3 command, so this
+# replica never ran it; run 2026-12-02T1428Z's final push 8bb89ec passed every local command and failed CI's checked job
+# on the word 'axiom' in a module doc (`Checked/Trust/Reading.lean`). The block now runs here verbatim.
+TOKEN_STEP = "- name: No sorry / axiom / native_decide in Checked sources"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from local_frozen_step import TRUST_STEP, step_block, step_commands  # noqa: E402
 
@@ -34,8 +38,9 @@ def commands(yml):
     work = [l.strip() for l in step_block(yml, AUDIT_STEP).splitlines() if l.strip().startswith("python3")]
     # precheck_citations (run 2026-11-13T2028Z): the citation registry rule lives in StatementDeps (Lean); run 1828Z
     # changed FINDINGS.md citations with Python checks only and every push from af2cc09 would have failed the trust step
+    token = [step_block(yml, TOKEN_STEP)]
     return (["python3 scripts/goal_guard.py", "python3 validation/make_packet.py --check",
-             "python3 scripts/trust/precheck_citations.py"] + trust + frozen + work)
+             "python3 scripts/trust/precheck_citations.py"] + token + trust + frozen + work)
 
 
 def main():

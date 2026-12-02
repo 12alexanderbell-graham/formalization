@@ -667,3 +667,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## Readers' disagreements checked per statement (run 2026-12-02T1428Z)
 - `Checked/Trust/Reading.lean` (documentation), `Checked/Trust/NonVacuity.lean` (`replaceConst`, `occursConst`, `projectConst`, `indirectUses`, `readingObligation`, `specNonemptyObligation`, `reading%`, `spec_nonempty%`, `reading_iff%`), `Checked/Trust/ReadingEF.lean` (`crit_iff_E/F`, `coex_iff_E/F`, `crit_E/F`, 55 readings with their `…_iff` lemmas, seven `Nonempty` theorems, controls), `scripts/trust/Claims.lean` (`blindSpecNote`).
+
+## Hypotheses of three boundary-layer statements by open-set witnesses (run 2026-12-02T1828Z)
+- `Checked/FSRev/RWallBase.lean` (`local_solY`, `exists_solY`, `PhiW`, `sideW_spec`), `Checked/FSRev/RWallStartF.lean`, `Checked/FSRev/RWallStartP.lean` (`chainW`), `Checked/FSRev/RWallAssemble.lean` (`wall_sol`), `Checked/Trust/NecessityCI.lean` (`alpha_ball`, `unscale`, `printed_start_f`, `printed_start_p`).
+- `Checked/FSRev/RUpBase.lean` (`endUS`, `endUS_q0`), `Checked/FSRev/RUpInv.lean` (`up_inv`, `falls`, `pos_limit`), `Checked/FSRev/RUpTen.lean` (`chainU`), `Checked/Trust/NecessityCJ.lean` (`up_scaled`, `up_ten`); scripts and cells: `runs/2026-12-02T1828Z/scripts/`, `runs/2026-12-02T1828Z/cells/`.

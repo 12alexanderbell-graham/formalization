@@ -31,7 +31,7 @@ this module only documents it.
 
 The obligation is computed from the headline's statement, so it cannot be weakened by whoever proves it:
 `scripts/trust/Claims.lean` recomputes `readingObligation` for the headline, the definition and the reader's
-structure named by `not_meets_<d>_<R>`, and shows the theorem only if it is a theorem (not an axiom), uses only
+structure named by `not_meets_<d>_<R>`, and shows the theorem only if it is a proved theorem (not an assumed constant), uses only
 the standard axioms, and its statement is syntactically that obligation. The obligation is refused when `d` does
 not occur in the statement, or is also reached through another constant of it (`indirectUses`).
 
