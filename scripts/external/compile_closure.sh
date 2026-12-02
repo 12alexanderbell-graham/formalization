@@ -10,12 +10,20 @@
 # dir on LEAN_PATH (a closure named Closure/X.lean in the scratch dir may be imported by later closures as
 # Closure.X: pass it as Closure.X=path before `--`). Prints errors and `#print axioms` lines only.
 # Advisory, not a judge: the binding check is the replay at the outside project's own pin (external.yml).
+# PIN=<lake project dir> (run 2026-12-02T0828Z, annex LIV): compile against that project's Lean and Mathlib instead
+# of this repository's, for challenges that do not elaborate under our Mathlib (O93: `PMF.uniformOfFinset`; O97:
+# a typeclass timeout in `RealSingularHomology`). Make one with scripts/external/pin_env.sh <outside lean dir> <dir>.
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"; cd "$root"
 export PATH="$HOME/.elan/bin:$PATH"
 OUT=$1; S=$2; shift 2
 mkdir -p "$S/ComparatorChallenges"
-LP=$(lake env printenv LEAN_PATH)
+if [ -n "${PIN:-}" ]; then
+  LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
+  TC=$(cat "$PIN/lean-toolchain"); export PATH="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin:$PATH"
+else
+  LP=$(lake env printenv LEAN_PATH)
+fi
 build() { # module file
   local mod=$1 file=$2 rel=${1//.//}.lean
   mkdir -p "$S/$(dirname "$rel")"; cp "$file" "$S/$rel"

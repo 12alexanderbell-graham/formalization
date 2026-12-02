@@ -1,0 +1,2 @@
+# closure: 207 files, 27054 lines; external packages: {'Mathlib': 495, 'Lean': 21, 'Init': 1}
+# hits: none

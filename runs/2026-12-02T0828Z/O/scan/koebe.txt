@@ -1,0 +1,42 @@
+custom syntax	OAI/Analysis/CircleDomains/Modulus/PersistentSavedBarriers.lean:35	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/PersistentSavedBarriers.lean:36	local notation "" => tailScalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/PersistentSavedBarriers.lean:37	local notation "" => tailWitness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/RecursiveLimitBarriers.lean:21	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/RecursiveTailBudget.lean:19	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/RecursiveTailBudget.lean:20	local notation "" => savedTolerance hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Modulus/SavedModelBarriers.lean:21	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/RecursiveTestHistory.lean:18	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/RecursiveTestHistory.lean:23	local notation "" => savedTolerance hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTailSequence.lean:18	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTailSequence.lean:25	local notation "" => tailIndex hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTailSequence.lean:34	local notation "" => tailScalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTailSequence.lean:35	local notation "" => tailWitness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestBounds.lean:19	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestBounds.lean:20	local notation "" => scalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestBounds.lean:21	local notation "" => witness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestBounds.lean:22	local notation "" => (fun n : ℕ => recursiveTestBudget ε n (AppendingConstructionState.tolerances (states n)))
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestSequence.lean:19	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestSequence.lean:25	local notation "" => index hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestSequence.lean:34	local notation "" => scalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Selection/TrackedTestSequence.lean:35	local notation "" => witness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/SobolevRepresentative.lean:12	local notation "" => EuclideanSpace ℝ (Fin d)
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedGlobalWeakLimit.lean:24	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedGlobalWeakLimit.lean:25	local notation "" => scalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedGlobalWeakLimit.lean:26	local notation "" => witness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedGlobalWeakLimit.lean:27	local notation "" => index hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedGlobalWeakLimit.lean:28	local notation "" => sphereScalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedTailGradient.lean:18	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Sobolev/TrackedTailGradient.lean:19	local notation "" => tailWitness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Topology/RecursiveCircleModels.lean:23	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/RecursiveLimitDust.lean:21	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/RecursiveLimitIdentity.lean:22	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/TrackedTestLimits.lean:22	local notation "" => appendingStates hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/TrackedTestLimits.lean:23	local notation "" => scalar hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/TrackedTestLimits.lean:24	local notation "" => witness hsupply hsard hsch hG hinf hTD ha hBa hε T
+custom syntax	OAI/Analysis/CircleDomains/Uniformization/TrackedTestLimits.lean:25	local notation "" => (fun n : ℕ => recursiveTestBudget ε n (AppendingConstructionState.tolerances (states n)))
+custom syntax	OAI/Analysis/KLS/Sobolev/SobolevApproximation.lean:14	local notation "" => EuclideanSpace ℝ (Fin d)
+custom syntax	OAI/Analysis/KLS/Sobolev/WeakDerivatives.lean:21	local notation "" => EuclideanSpace ℝ (Fin d)
+custom syntax	OAI/Analysis/KLS/Sobolev/WholeSpace.lean:14	local notation "" => EuclideanSpace ℝ (Fin d)
+custom syntax	OAI/Analysis/KLS/Sobolev/Witnesses.lean:14	local notation "" => EuclideanSpace ℝ (Fin d)
+# closure: 2790 files, 272799 lines; external packages: {'Mathlib': 1300, 'Schoenflies': 1, 'all': 1}
+# hits: custom syntax 40
