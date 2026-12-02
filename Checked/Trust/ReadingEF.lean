@@ -220,7 +220,7 @@ lemma vdW_coexistence_unique.IsMaxwellCoexistence_F_iff :
 
 end Chemistry.Coexistence
 
-/-! ## Redlich–Kwong, Peng–Robinson (1976, 1978) and Soave–Redlich–Kwong at reduced temperature 0.7
+/-! ## Redlich–Kwong, Peng–Robinson (1976, 1978) and Soave–Redlich–Kwong at seven tenths of the critical temperature
 
 Each family has a `_unique` statement (hypotheses: a critical state above the co-volume and a coexistence state
 with liquid volume above it) and an `_exists` statement (hypothesis: the critical state). -/

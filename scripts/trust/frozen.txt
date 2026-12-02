@@ -498,6 +498,9 @@ doc:Checked.Trust.«termDropped%__» -doc8296840521986468066
 doc:Checked.Trust.«termNecessity%___» -doc8158098914434570155
 doc:Checked.Trust.«termNecessity%__» -doc16534273907995628789
 doc:Checked.Trust.«termNonvacuity%_» -doc11357486495264345341
+doc:Checked.Trust.«termReading%_,_,_» -doc15362980925566911250
+doc:Checked.Trust.«termReading_iff%_,_,_» -doc2651766606371916581
+doc:Checked.Trust.«termSpec_nonempty%_» -doc665755491772105113
 doc:Checked.Blasius.BCell.blF -doc397143388293800345
 doc:Checked.Blasius.BCell.cell -doc10848265893504415518
 doc:Checked.Blasius.BCell.slab -doc14811427102068995089
@@ -4065,6 +4068,9 @@ doc:Checked.Trust.PhraseCerts.yred_eq -doc15257509304567601955
 doc:Checked.Trust.PhraseCerts.yred_lt_one -doc17821884213537755202
 doc:Checked.Trust.PhraseCerts.yred_neg -doc6593494460474635982
 doc:Checked.Trust.PhraseCerts.yred_pos -doc17414755935965178905
+doc:Checked.Trust.Reading.Control.duffing_at_negative_time -doc6254537681998864640
+doc:Checked.Trust.Reading.Control.viaOther -doc5531716373544216091
+doc:Checked.Trust.Reading.crit_E -doc3577936994905293143
 doc:Checked.Trust.SecondFormulation.Jfam -doc12252673087799888009
 doc:Checked.Trust.SecondFormulation.RoundsTo -doc13322635174137954492
 doc:Checked.Trust.SecondFormulation.acentric -doc6772620070182402630
@@ -4711,6 +4717,7 @@ doc:Checked.Trust.dropPartObligation -doc9636553144028561806
 doc:Checked.Trust.dropPart -doc14065133623884404448
 doc:Checked.Trust.flatStatement -doc761228039456330705
 doc:Checked.Trust.hypPositions -doc991606488597698270
+doc:Checked.Trust.indirectUses -doc2904839439954391377
 doc:Checked.Trust.mkAndSimp -doc12728485456688807924
 doc:Checked.Trust.mkExistsFVars -doc10161036264421921097
 doc:Checked.Trust.necObligation -doc12409514524949216634
@@ -4721,8 +4728,13 @@ doc:Checked.Trust.numHypParts -doc2731814145923818342
 doc:Checked.Trust.numHyps -doc4314649086983264992
 doc:Checked.Trust.numParts -doc167147550993111303
 doc:Checked.Trust.nvObligation -doc3379019766266238283
+doc:Checked.Trust.occursConst -doc11356129198192736920
 doc:Checked.Trust.partsWalk -doc9946572038005152846
 doc:Checked.Trust.plainType -doc14645447197378540522
+doc:Checked.Trust.projectConst -doc12049054057717741633
+doc:Checked.Trust.readingObligation -doc8505635030453234739
+doc:Checked.Trust.replaceConst -doc13483902906982605096
+doc:Checked.Trust.specNonemptyObligation -doc7904948036866076304
 doc:Checked.Trust.trivialOb -doc5427477132949267602
 doc:Checked.Trust.unfoldHead -doc11594683962886020944
 doc:Checked.Trust.withoutHyp -doc3252353263995320967
@@ -5507,8 +5519,10 @@ moduledoc:Checked.Trust.NecessityX -mdoc6115778442921724477
 moduledoc:Checked.Trust.NecessityY -mdoc5891376447689552911
 moduledoc:Checked.Trust.NecessityZ -mdoc18383527527713259113
 moduledoc:Checked.Trust.Necessity -mdoc11949519970188970298
-moduledoc:Checked.Trust.NonVacuity -mdoc14784009400565753677
+moduledoc:Checked.Trust.NonVacuity -mdoc1296717990215701149
 moduledoc:Checked.Trust.PhraseCerts -mdoc12711690909403030401
+moduledoc:Checked.Trust.ReadingEF -mdoc16279806391498024792
+moduledoc:Checked.Trust.Reading -mdoc4138753584496015143
 moduledoc:Checked.Trust.SecondFormulationCosmo -mdoc14861710477027291596
 moduledoc:Checked.Trust.SecondFormulationM16 -mdoc8057426027505603843
 moduledoc:Checked.Trust.SecondFormulation -mdoc10887534755347747998
