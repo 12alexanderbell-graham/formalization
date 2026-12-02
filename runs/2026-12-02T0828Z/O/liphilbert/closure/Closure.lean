@@ -18,7 +18,9 @@ Links.
   frozen `smoothPrincipalValue`: reader A's pointwise limit exists and is the frozen principal value. Its `L²` bound,
   weak-(2,2) bound (`level = ofReal λ`) and `MemLp` (from the frozen extension) follow.
 Reader C (the same displays; its set written in the other order, its principal value a `limUnder`, which the
-proved convergence pins) is closed the same way. Reader B and the scaled form (A, B, C) are not closed here. -/
+proved convergence pins) is closed the same way. Reader B (real-valued Schwartz functions) is closed through the complex inclusion `postcompCLM ofRealCLM`: its
+truncations are real parts, the frozen principal value of the inclusion is real, norms agree. The scaled form
+(A, B, C) is not closed here. -/
 
 open MeasureTheory Set OAI.LipschitzHilbert
 
@@ -233,8 +235,94 @@ theorem closure_C (hF : type_of% @main) : type_of% @ReaderC.reading_O102_thm1_1 
     · rw [hpv]
       exact weak_bound _ C _ lam hlam (h3 f (ENNReal.ofReal lam) (by simpa using hlam) ENNReal.ofReal_ne_top)
 
+/-! ## Reader B (real-valued Schwartz functions) -/
+
+section B
+open Filter Topology
+
+/-- A real Schwartz function as a complex one. -/
+noncomputable def toC (f : SchwartzMap Plane ℝ) : SchwartzMap Plane ℂ :=
+  SchwartzMap.postcompCLM (𝕜 := ℝ) Complex.ofRealCLM f
+
+theorem toC_apply (f : SchwartzMap Plane ℝ) (x : Plane) : toC f x = (f x : ℂ) := rfl
+
+theorem B_trunc (v : Plane → Plane) (f : SchwartzMap Plane ℝ) (a ε : ℝ) (x : Plane) :
+    ((ReaderB.truncHilbert v a ε f x : ℝ) : ℂ) = ReaderA.truncHilbert v a ε (toC f : Plane → ℂ) x := by
+  unfold ReaderB.truncHilbert ReaderA.truncHilbert
+  rw [← integral_complex_ofReal]
+  refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+  simp only [toC_apply]
+  push_cast
+  ring
+
+theorem eLpNorm_toC (g : Plane → ℝ) (hg : AEStronglyMeasurable g volume) :
+    eLpNorm (fun x => (g x : ℂ)) 2 volume = eLpNorm g 2 volume :=
+  eLpNorm_congr_norm_ae (Complex.continuous_ofReal.comp_aestronglyMeasurable hg) hg
+    (Eventually.of_forall fun x => by simp)
+
+theorem re_meas (g : Plane → ℝ) (h : AEStronglyMeasurable (fun x => (g x : ℂ)) volume) :
+    AEStronglyMeasurable g volume := by
+  have := Complex.continuous_re.comp_aestronglyMeasurable h
+  simpa using this
+
+theorem closure_B (hF : type_of% @main) : type_of% @ReaderB.reading_liphilbert_thm1_1 := by
+  obtain ⟨a, ⟨ha0, ha1⟩, C, hC, hS⟩ := hF
+  have hfm : ∀ f : SchwartzMap Plane ℝ, AEStronglyMeasurable (f : Plane → ℝ) volume :=
+    fun f => f.continuous.aestronglyMeasurable
+  have hTr : ReaderB.TruncBound a C := by
+    intro v hvU hv1 f ε hε hεa
+    obtain ⟨h1, -, -, h4, -⟩ := hS v hv1 hvU
+    have heq : (fun x => ((ReaderB.truncHilbert v a ε f x : ℝ) : ℂ)) = twoSidedTruncation v ε a (toC f) :=
+      funext fun x => by rw [B_trunc, trunc_eq v hv1.continuous (toC f) ε a hε hεa]
+    have hm : AEStronglyMeasurable (fun x => ((ReaderB.truncHilbert v a ε f x : ℝ) : ℂ)) volume := by
+      obtain ⟨T, -, hT⟩ := h4 ε hε hεa
+      rw [heq]; exact (Lp.aestronglyMeasurable (T ((toC f).toLp 2 volume))).congr (hT (toC f))
+    rw [← eLpNorm_toC _ (re_meas _ hm), heq, ENNReal.ofReal_coe_nnreal]
+    have := h1 ε hε hεa (toC f)
+    rwa [show eLpNorm (toC f : Plane → ℂ) 2 volume = eLpNorm f 2 volume from eLpNorm_toC f (hfm f)] at this
+  refine ⟨a, C, ha0, ha1, C.2, hTr, fun v hvU hv1 f => ?_⟩
+  obtain ⟨-, h2, h3, -, h5⟩ := hS v hv1 hvU
+  set P := smoothPrincipalValue v a (toC f)
+  have hPm : AEStronglyMeasurable P volume := by
+    obtain ⟨T, -, hT⟩ := h5
+    exact (Lp.aestronglyMeasurable (T ((toC f).toLp 2 volume))).congr (hT (toC f))
+  have hT : ∀ x, Tendsto (fun ε : ℝ => ((ReaderB.truncHilbert v a ε f x : ℝ) : ℂ)) (𝓝[>] 0) (𝓝 (P x)) := by
+    intro x
+    refine (trunc_tendsto v (toC f) x a ha0 hv1.continuous).congr' (Eventually.of_forall fun ε => ?_)
+    exact (B_trunc v f a ε x).symm
+  have hTre : ∀ x, Tendsto (fun ε : ℝ => ReaderB.truncHilbert v a ε f x) (𝓝[>] 0) (𝓝 (P x).re) := by
+    intro x
+    exact ((Complex.continuous_re.tendsto (P x)).comp (hT x)).congr fun ε => by simp
+  have hreal : ∀ x, P x = ((P x).re : ℂ) := by
+    intro x
+    exact tendsto_nhds_unique (hT x) ((Complex.continuous_ofReal.tendsto _).comp (hTre x))
+  have hnorm : ∀ x, ‖P x‖ = |(P x).re| := by
+    intro x; rw [hreal x, Complex.norm_real, Real.norm_eq_abs, Complex.ofReal_re]
+  refine ⟨fun x => (P x).re, hTre, ?_, fun lam hlam => ?_⟩
+  · have : eLpNorm (fun x => (P x).re) 2 volume = eLpNorm P 2 volume :=
+      eLpNorm_congr_norm_ae (Complex.continuous_re.comp_aestronglyMeasurable hPm) hPm
+        (Eventually.of_forall fun x => by rw [hnorm x, Real.norm_eq_abs])
+    rw [this, ENNReal.ofReal_coe_nnreal, ← eLpNorm_toC f (hfm f)]
+    exact h2 (toC f)
+  · have hl0 : ENNReal.ofReal lam ≠ 0 := by simpa using hlam
+    have hw := h3 (toC f) (ENNReal.ofReal lam) hl0 ENNReal.ofReal_ne_top
+    have hset : {x : Plane | lam < |(P x).re|} = {x | ENNReal.ofReal lam < ‖P x‖ₑ} := by
+      ext x
+      simp only [Set.mem_setOf_eq]
+      rw [← ofReal_norm, ENNReal.ofReal_lt_ofReal_iff_of_nonneg hlam.le, hnorm x]
+    rw [hset, ENNReal.ofReal_coe_nnreal, ← eLpNorm_toC f (hfm f)]
+    calc ENNReal.ofReal lam ^ 2 * volume {x | ENNReal.ofReal lam < ‖P x‖ₑ}
+        ≤ ENNReal.ofReal lam ^ 2 * ((ENNReal.ofReal lam)⁻¹ ^ 2 * ((C : ENNReal) *
+            eLpNorm (toC f : Plane → ℂ) 2 volume) ^ 2) := by gcongr
+      _ = (C : ENNReal) ^ 2 * eLpNorm (toC f : Plane → ℂ) 2 volume ^ 2 := by
+        rw [← mul_assoc, ← mul_pow, ENNReal.mul_inv_cancel hl0 ENNReal.ofReal_ne_top, one_pow, one_mul,
+          mul_pow]
+
+end B
+
 end TargetO.LipHilbert
 
 #print axioms TargetO.LipHilbert.closure_A_truncated
 #print axioms TargetO.LipHilbert.closure_A
 #print axioms TargetO.LipHilbert.closure_C
+#print axioms TargetO.LipHilbert.closure_B
