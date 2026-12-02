@@ -1,4 +1,4 @@
-# Run 2026-12-02T0028Z (external test long run: target O O67–O75, replay gates, pin drift)
+# Run 2026-12-02T0028Z (external test long run: target O O67–O78, replay gates, pin drift)
 
 **THE RESULT:** part 2 and part 3 (the trust system on AI-produced mathematics it did not make, and what its gates
 catch). Nine more families of OpenAI's 6 October release were read blind by three models and closed in Lean against the
@@ -7,10 +7,14 @@ frozen pattern), Barnette's conjecture (O68, 3/3, three planarity encodings brid
 isometric immersions into ℝ⁴ (O69, 3/3), dimension reduction in L_p (O70, 8 of 10 reading theorems), the Foulkes–Howe
 map (O71, 0: Mathlib gap), the Gotsman–Linial bound (O72, 3/3, replay PASSED), uniform sparsest cut (O73, 3/3, with the
 Goemans–Linial minimum proved attained), planar halving lines (O74, Theorem 1.1 3/3) and the finitely presented
-periodic group (O75, 5/5). No statement mismatch. One undisclosed overstatement in OpenAI's index, found by putting the
+periodic group (O75, 5/5, DONE); O76–O78 (Naimark, hot spots, metric-entropy duality) read, O78 reader C closed. No
+mismatch of a Lean statement with its claim, but two undisclosed gaps between what OpenAI presents and what its Lean
+states: (1) an index overstatement One undisclosed overstatement in OpenAI's index, found by putting the
 index's second manuscript in front of the readers and confirmed by a second reader: CONTENTS item 247 presents a
 residually finite group with 2-power orders under its Lean link; the Lean states only periodicity (this corrects our
-own index check, which had called 247 disclosed). Undisclosed minor coverage gaps: O67 and O72 corollaries. And the run
+own index check, which had called 247 disclosed); (2) O77's Lean (hot spots) covers only eigenfunctions assumed smooth
+up to the boundary, while its scope document says "every" eigenfunction (true by elliptic regularity, which is not
+formalized). Undisclosed minor coverage gaps: O67 and O72 corollaries. And the run
 found five defects in the trust system's own replay gates (one of them its own, the same run), fixed each generally,
 and built a gate for a failure mode no run had checked: a Mathlib name meaning different things in the readers' Mathlib
 and at the outside project's pin.
@@ -27,10 +31,10 @@ instantiation with a frozen theorem only when that theorem is verified on the sa
 `validation/EXTERNAL_REPLAY_STATUS.md`, says from the CI record which outside proofs replayed completely: before this run
 five days of results (about 40 replays) were in no file.
 
-**Weakest unchecked step:** pin drift. Every closure is compiled here against this repository's Mathlib and replayed at
-OpenAI's Mathlib d13f23b; a reading whose Mathlib names are weaker at the pin can close there for a claim its reader did
-not mean. The new gate (`scripts/external/pin_drift.sh`) lists such names; its sweep over all 68 target-O readings is
-running and its direct differences are not yet read (`runs/2026-12-02T0028Z/drift/`).
+**Weakest unchecked step:** the "kept (presumed)" pin-drift classifications. The drift gate ran on all 74 target-O
+Readings modules (CI workflow `drift.yml`, run 46798081856): one definition changes meaning at OpenAI's pin
+(`IsMulTorsionFree`, O45, handled); the rest are Lean core, decidability or class projections (kept) and about a dozen
+instances whose differences are presumed proof-only but not yet shown so (needs a proof-erasing fingerprint).
 
 ## Start
 - 00:28Z. Scheduled firing. `EXTERNAL_LOCK` (run 2026-11-27T1828Z, heartbeat 2026-11-27 20:05Z) and `LOCK` (run
@@ -78,4 +82,16 @@ running and its direct differences are not yet read (`runs/2026-12-02T0028Z/drif
 - Gate defects found and fixed in the run: 4 (axiom gate, frozen-name instantiation, library resolution, silent exit).
 
 ## Next
-See `STATE.md`, exact next step 4e.
+For the run that takes over the external test (`STATE.md` 4e has the same first steps; run 2026-12-02T0228Z held
+`LOCK` from 02:28Z, so this run did not update `STATE.md` after that):
+1. `python3 scripts/external/replay_status.py`; for every line PASSED whose family's statements are closed and whose
+   drift is classified, write DONE in its row. Lines whose leanchecker shards were still queued at the end of this run:
+   O-sidorenko, O-barnette, O-immersion, O-sparsecut, O-twoway-*, O-liveness, O-elliott-*, O-turing, O-hochschild,
+   O-kadisonkastler, O-thintree-algo, O-ostmann-complete, O-naimark, O-hotspots, O-entropy.
+2. O78 readers A and B: transport along `EuclideanSpace.equiv` (inner product = `pairing`; finset covers = `Fin M`
+   covers; body, polar, cube preserved), as in reader C's closure (`runs/2026-12-02T0028Z/O/entropy/closure/`).
+3. O76 closures (no attempt yet); O77 conditional closure with boundary regularity as an explicit hypothesis.
+4. O74 Theorem 1.2 in Lean (tested, 5,895 cases), O71 (isomorphism `Sym[ℂ]^n V ≃ₗ` degree-n part of `SymmetricAlgebra`).
+5. Drift: a proof-erasing fingerprint (MetaM `isProof`) to settle the "presumed" entries; run `drift.yml` with
+   `only` on each new family before its DONE.
+6. Next unread scope documents, smallest first (149 mass-action, 215 O(3) continuum limit, 326 cotype, 081, 334, ...).
