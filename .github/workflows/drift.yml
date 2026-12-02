@@ -70,8 +70,14 @@ jobs:
           for l in open('validation/external_replays.txt'):
               if l.startswith('#') or 'openai/math.git' not in l: continue
               for tok in l.rstrip('\n').split(' | ')[-1].split():
-                  if tok.startswith('Readings.') and '=' in tok and tok not in seen:
-                      if not only or tok.split('=')[0] in only: seen.append(tok)
+                  if tok.startswith('Readings.') and '=' in tok:
+                      # run 2026-12-02T2228Z (annex LIV): a pin copy `<x>_pin.lean` adds shims for names the pin lacks;
+                      # under this repository's Mathlib those shims re-declare existing names and the report fails
+                      # (O114). The readers' own text is the sibling without `_pin`: measure that one.
+                      mod, path = tok.split('=', 1)
+                      if path.endswith('_pin.lean') and os.path.exists(path[:-len('_pin.lean')] + '.lean'):
+                          tok = mod + '=' + path[:-len('_pin.lean')] + '.lean'
+                      if tok not in seen and (not only or mod in only): seen.append(tok)
           k, n = int(os.environ['SHARD']), int(os.environ['NSHARD'])
           for i, tok in enumerate(seen):
               if i % n == k - 1: print(tok)
