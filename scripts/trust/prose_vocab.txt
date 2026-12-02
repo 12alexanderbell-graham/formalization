@@ -91,3 +91,11 @@ distinct
 pairwise
 count
 lamstar
+hydrogen
+molecular
+ion
+nuclei
+bohr
+energy
+plus
+angular

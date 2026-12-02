@@ -376,3 +376,5 @@ Checked.Math.BonnorEbertTurningRatio.bonnor_ebert_turning_ratio
 Checked.Math.BonnorEbertTurningBounds.bonnor_ebert_turning_bounds
 Checked.Math.BonnorEbertTurningDecay.bonnor_ebert_turning_decay
 Checked.Math.GelfandTurningDecay.gelfand_turning_decay
+# Quantum chemistry: the hydrogen molecular ion at internuclear distance two bohr (freeze run 2026-11-26T1628Z, proof runs 2026-11-26T2228Z to 2026-12-02T0228Z, promoted 2026-12-02T1028Z): total energy in a window of width one unit of the thirteenth decimal
+Checked.Quantum.H2Plus.h2plus_energy

@@ -7,7 +7,7 @@ For each headline theorem: the program-written definitions its *statement* rests
 (printed formulas, source claims) rest on reading the source correctly (trust track T3).
 Pure formulas, series templates, remainders and specs are omitted from the table.
 
-Headlines: 316. Resting on no unpinned physics definition: 316.
+Headlines: 317. Resting on no unpinned physics definition: 317.
 Non-vacuity (trust track T2): 194 headlines have hypotheses; 194 of them have a
 machine-checked witness that all their hypotheses hold at once (`Checked/Trust/Witnesses.lean`,
 obligation computed from the statement by `Checked.Trust.nvObligation`); the others are
@@ -354,6 +354,7 @@ the docstring says; universally bound parameters are not listed.
 | `Math.BonnorEbertTurningBounds.bonnor_ebert_turning_bounds` | — | — | — | `bonnor_ebert_turning_bounds` | — |
 | `Math.BonnorEbertTurningDecay.bonnor_ebert_turning_decay` | — | — | — | `bonnor_ebert_turning_decay` | — |
 | `Math.GelfandTurningDecay.gelfand_turning_decay` | — | — | — | `gelfand_turning_decay` | — |
+| `Quantum.H2Plus.h2plus_energy` | — | — | — | unconditional | — |
 
 ## Hypothesis necessity, per headline
 

@@ -136,6 +136,7 @@ bigo
 blasius
 blueshift
 bmin
+bohr
 bonnor
 bonnorebert
 bonnorebertallblindclosed
@@ -622,6 +623,7 @@ html
 hubble
 hubblespec
 hvals
+hydrogen
 hypotheses
 hypothesis
 hyps
@@ -685,6 +687,7 @@ inverse
 inversion
 ioc
 ioi
+ion
 ioo
 irrational
 is
@@ -889,6 +892,7 @@ moduledoc
 modules
 modulus
 molar
+molecular
 momentum
 mono
 monotone
