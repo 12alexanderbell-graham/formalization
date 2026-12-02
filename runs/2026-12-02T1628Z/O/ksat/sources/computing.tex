@@ -1,0 +1,58 @@
+% Excerpt of preprints/Computing-the-Random-3-SAT-Threshold-September-27-2026/build (openai/math 3344da5): paper.tex sha256 6676df06e3be8bfd lines 45-55; sections/introduction.tex sha256 ce097bf027014767 lines 1-44; verbatim.
+% --- paper.tex lines 45-55
+\begin{abstract}
+The limiting satisfiability threshold of uniform random 3-SAT is a
+computable real. We credit Gaia Carenini~\cite{Carenini2026Polynomial}
+with priority for resolving the satisfiability conjecture, which
+establishes the threshold's existence. We prove that one finite
+deterministic machine can approximate it to any prescribed accuracy. A deletion estimate gives
+explicit lower certificates, while a finite hierarchical approximation
+of the soft pressure gives upper certificates at every larger rational
+density. A fair search through these certificates halts without
+requiring a computable rate of finite-size convergence.
+\end{abstract}
+% --- sections/introduction.tex lines 1-44
+\section{Introduction}\label{sec:introduction}
+
+For $n\ge3$, a proper random 3-clause chooses three distinct variables
+uniformly from $x_1,\ldots,x_n$ and gives each variable an independent
+fair sign. Let $\Phi(n,m)$ be the conjunction of $m\ge0$ independent
+clauses with this law. Thus its clauses are sampled with replacement
+from the $8\binom n3$ possibilities; the formula with no clauses is
+satisfiable. Write
+\[
+ p(n,m)=\Prob\{\Phi(n,m)\text{ is satisfiable}\}.
+\]
+The ratio $m/n$ is the clause density. We prove that the limiting density
+separating satisfiable and unsatisfiable formulas can be approximated to
+any prescribed accuracy by one finite algorithm.
+
+Carenini~\cite[Corollary~1.2]{Carenini2026Polynomial} establishes the
+existence of a limiting satisfiability threshold for every fixed
+$k\ge3$. We credit Carenini with priority for the resolution of the
+satisfiability conjecture. The contribution here is computability of
+the 3-SAT threshold, beyond its existence.
+
+\begin{theorem}\label{thm:main}
+There is a real number $\alpha_3\in(0,\infty)$ such that, for every fixed
+real $a\ge0$,
+\[
+ \lim_{n\to\infty}p(n,\lfloor an\rfloor)=
+ \begin{cases}1,&a<\alpha_3,\\0,&a>\alpha_3.\end{cases}
+\]
+There is one finite deterministic Turing machine which, on input $1^r$
+for any integer $r\ge1$, halts with a rational number $q_r$ satisfying
+$|q_r-\alpha_3|\le2^{-r}$. Its only input is the unary precision $1^r$;
+it uses no oracle, advice, or noncomputable real constant.
+\end{theorem}
+
+The strict-side limits determine $\alpha_3$ uniquely, since two different
+constants would give opposite limits at a density between them. The
+theorem leaves the behavior at $a=\alpha_3$ open. Its algorithm computes
+the limiting density; it does not search for satisfying assignments to
+an input formula. We obtain no efficiency bound, and the computability
+argument concerns clause size three.
+
+Random 3-SAT has long served as a test case for the typical behavior of
+satisfiability problems. Experiments of Mitchell, Selman, and
+Levesque~\cite{MSL1992} placed difficult instances for the Davis--Putnam
