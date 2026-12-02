@@ -218,27 +218,72 @@ lake exe cache get > cache.log 2>&1 || true
 # leanchecker process raises its own oom_score_adj to 1000, so under memory pressure the kernel kills it
 # and not the runner; a batch that fails is replayed again one module per process, one at a time, and only
 # a failure there fails the judge (a kernel error fails both ways; a memory kill only the batch).
+# Run 2026-12-02T0628Z (annex LIV, LEDGER): four shard jobs (T1 shard 4 in run 45912270532; O-naimark 4,
+# O-foulkes 4 in run 46812699078; O-classicalon 1 in run 46815193545) lost their runner 46-50 min into the
+# leanchecker step with no log (logs HTTP 404), while their sibling shards passed in 6-15 min. The swap added
+# to the shard jobs lets a process outgrow RAM without being OOM-killed, so the machine thrashes and the runner
+# agent starves instead: oom_score_adj alone never fires. Two more guards turn that silent loss into a named
+# failure with a log: every leanchecker process runs under `timeout` (LC_TIMEOUT seconds, default 1800), and a
+# watchdog kills the largest leanchecker process when MemAvailable falls below LC_MIN_AVAIL_MB (default 1200),
+# naming the batches that were running. A killed batch is retried one module at a time as before, and a
+# module that still fails (kernel error, timeout 124 or kill 137) fails the judge: nothing is passed that
+# leanchecker did not finish.
+lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$LC_TIMEOUT" lake env leanchecker "$@"' _ "$@"
+}
 run_leanchecker() {
   LC_BATCH=${LC_BATCH:-2}
   LC_JOBS=${LC_JOBS:-$(nproc)}
+  LC_TIMEOUT=${LC_TIMEOUT:-1800}
+  LC_MIN_AVAIL_MB=${LC_MIN_AVAIL_MB:-1200}
   ALL_MODS="$*"
   LC_TOTAL=$(printf '%s\n' $ALL_MODS | wc -l)
-  mkdir -p lc_logs; : > lc_failed_batches.txt; : > lc_done.txt
+  mkdir -p lc_logs lc_running; : > lc_failed_batches.txt; : > lc_done.txt; rm -f lc_running/*
   lc_batch() {
-    local log="lc_logs/$1.log"
-    if bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec lake env leanchecker "$@"' _ "$@" > "$log" 2>&1; then :
-    else echo "exit $? on batch: $*" >> "$log"; echo "$*" >> lc_failed_batches.txt; fi
+    local log="lc_logs/$1.log" t0=$SECONDS rc=0
+    echo "$*" > "lc_running/$1"
+    lc_run "$@" > "$log" 2>&1 || rc=$?
+    rm -f "lc_running/$1"
+    if [ "$rc" != 0 ]; then
+      echo "exit $rc on batch: $*" >> "$log"; echo "$*" >> lc_failed_batches.txt
+      echo "leanchecker: batch [$*] exit $rc after $((SECONDS - t0)) s$( [ "$rc" = 124 ] && echo ' (timeout)')$( [ "$rc" = 137 ] && echo ' (killed: memory watchdog or OOM)')"
+    fi
     echo "$*" >> lc_done.txt
-    echo "leanchecker: $(wc -w < lc_done.txt)/$LC_TOTAL modules; $(free -m | awk '/^Mem:/{print "mem used " $3 " MB of " $2}')"
+    echo "leanchecker: $(wc -w < lc_done.txt)/$LC_TOTAL modules; $(free -m | awk '/^Mem:/{print "mem used " $3 " MB of " $2}'); batch [$*] $((SECONDS - t0)) s"
   }
-  export -f lc_batch; export LC_TOTAL
-  printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _
+  lc_watchdog() {
+    local n=0 avail pid
+    while sleep 10; do
+      n=$((n + 1))
+      avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
+      if [ $((n % 30)) = 0 ]; then
+        echo "leanchecker heartbeat: MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
+      fi
+      if [ "$avail" -lt "$LC_MIN_AVAIL_MB" ]; then
+        pid=$(ps -C leanchecker -o pid=,rss= --sort=-rss 2>/dev/null | awk 'NR == 1 {print $1}') || pid=""
+        if [ -n "$pid" ]; then
+          echo "leanchecker watchdog: MemAvailable ${avail} MB < ${LC_MIN_AVAIL_MB} MB: killing pid $pid (rss $(ps -o rss= -p "$pid" 2>/dev/null) kB); running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
+          kill -9 "$pid" 2>/dev/null || true
+          sleep 5
+        fi
+      fi
+    done
+  }
+  export -f lc_batch lc_run; export LC_TOTAL LC_TIMEOUT
+  lc_watchdog & LC_WD=$!
+  printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _ || true
   LC_FAIL=0; LC_RETRIED=0
   for m in $(cat lc_failed_batches.txt); do
     LC_RETRIED=$((LC_RETRIED + 1))
-    bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec lake env leanchecker "$@"' _ "$m" > "lc_logs/retry_$m.log" 2>&1 || {
-      echo "FAIL module: $m (exit $?)"; tail -5 "lc_logs/retry_$m.log"; LC_FAIL=$((LC_FAIL + 1)); }
+    echo "$m" > "lc_running/$m"
+    rc=0; lc_run "$m" > "lc_logs/retry_$m.log" 2>&1 || rc=$?
+    rm -f "lc_running/$m"
+    if [ "$rc" != 0 ]; then
+      echo "FAIL module: $m (exit $rc$( [ "$rc" = 124 ] && echo ', timeout')$( [ "$rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"
+      tail -5 "lc_logs/retry_$m.log"; LC_FAIL=$((LC_FAIL + 1))
+    fi
   done
+  kill "$LC_WD" 2>/dev/null || true
   cat lc_logs/*.log > leanchecker.log
   [ "$(wc -w < lc_done.txt)" = "$LC_TOTAL" ] || { echo "FAIL: leanchecker ran $(wc -w < lc_done.txt) of $LC_TOTAL modules"; exit 1; }
   [ "$LC_FAIL" = 0 ] || { echo "FAIL: leanchecker ($LC_FAIL modules)"; exit 1; }
