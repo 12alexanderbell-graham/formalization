@@ -1,0 +1,65 @@
+% Excerpt of preprints/Counterexamples-to-the-duality-conjecture-for-metric-entropy-September-24-2026/build (openai/math 3344da5): preamble.tex sha256 702fcd1e9c815a77 macros lines 20-30; paper.tex sha256 b0241b82c6400e29 abstract lines 9-14; sections/01-introduction.tex sha256 4fec1f785bc749f8 lines 1-45; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\absconv}{absconv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\rank}{rank}
+% ---- paper.tex lines 9-14
+\begin{abstract}
+We disprove Pietsch's dimension-free duality conjecture for metric entropy.
+For every proposed pair of universal constants, we construct
+origin-symmetric convex bodies that violate the corresponding covering-entropy
+inequality, already when the covering body is a cube.
+\end{abstract}
+% ---- sections/01-introduction.tex lines 1-45
+\section{Introduction}\label{sec:introduction}
+
+For bounded sets $A,B$ in a finite-dimensional real vector space, with
+$B$ having nonempty interior, let $N(A,B)$ denote the least number of
+translates of $B$ that cover $A$. The translation vectors may lie anywhere
+in the ambient space. For an origin-symmetric convex body
+$K\subset\R^n$, its polar is
+\[
+ K^\circ=\{y\in\R^n:\langle x,y\rangle\le1
+                    \text{ for every }x\in K\}.
+\]
+Here a convex body is compact and has nonempty interior. All logarithms
+are natural.
+
+The duality conjecture for metric entropy, originating in Pietsch's
+operator-theoretic work in 1972, asks whether there are absolute constants
+$a,b\ge1$ such that
+\begin{equation}\label{eq:duality-conjecture}
+ \frac1b\log N(L^\circ,aK^\circ)
+ \le \log N(K,L)
+ \le b\log N(L^\circ,a^{-1}K^\circ)
+\end{equation}
+for every dimension and every pair of origin-symmetric convex bodies
+$K,L$; see \cite[Conjecture~1]{AMSTJ2004}.
+It asks whether passing to the polar pair preserves covering complexity
+up to universal changes of scale and multiplicative constants.
+
+We disprove the full conjecture.
+
+\begin{theorem}\label{thm:main}
+For every $a,b\ge1$, there are a positive integer $n$ and an
+origin-symmetric convex body $K\subset\R^n$ such that, with
+$L=[-1,1]^n$,
+\[
+ \log N(K,L)>b\log N(L^\circ,a^{-1}K^\circ).
+\]
+\end{theorem}
+
+Thus the upper bound in \eqref{eq:duality-conjecture} fails for every
+proposed pair of absolute constants. In particular, the two-sided
+duality conjecture has a negative answer. The bodies in
+Theorem~\ref{thm:main} have nonempty interior in the full ambient
+dimension. Their dimensions grow with the parameters; no assertion
+about a fixed dimension is intended.
+
