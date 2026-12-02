@@ -643,7 +643,7 @@ partial def peel (ctx : Ctx) (ty : Expr) (data hyps : Array String) (names : Arr
 /-- Blind specification readings of a pinned definition `d` (run 2026-11-27T0228Z): for each reader `R`, the
 agreement theorems of `Checked.Trust.SpecAgreement` checked for shape, rendered with the hypotheses under which
 the reader's specification determines `d`. Empty when no reader covered `d`. -/
-def blindSpecNote (ctx : Ctx) (d : Name) : MetaM String := do
+def blindSpecNote (ctx : Ctx) (d : Name) (hl : Option (Name × Expr) := none) : MetaM String := do
   let shortN := d.componentsRev.head!.toString
   let env ← getEnv
   let mut items : Array String := #[]
@@ -704,7 +704,25 @@ def blindSpecNote (ctx : Ctx) (d : Name) : MetaM String := do
     if meetsS.isSome && pinShape.isSome then
       items := items.push s!"reader {r} ({srcTxt}) AGREES: the definition meets the reader's specification ({code (tidy ctx meetsN.toString)}) and {pinTxt}"
     else if notS.isSome then
-      items := items.push s!"reader {r} ({srcTxt}) DISAGREES: the definition does not meet the reader's specification ({code (tidy ctx notN.toString)}); {pinTxt}"
+      -- whether the disagreement reaches this headline (run 2026-12-02T1428Z, `Checked/Trust/Reading.lean`): the
+      -- theorem `Checked.Trust.Reading.<headline without Checked>.<d>_<R>` is shown only if its statement is
+      -- syntactically the obligation `readingObligation` computes from the headline, `d` and the reader's structure
+      let readTxt ← match hl, notS with
+        | some (hn, hty), some sN =>
+          let rdN := (hn.replacePrefix `Checked `Checked.Trust.Reading).str s!"{shortN}_{r}"
+          if !(Checked.Trust.occursConst hty d) then
+            pure "; the definition is reached only through another definition of the statement, where the reading check (`Checked/Trust/Reading.lean`) does not apply"
+          else
+            match env.find? rdN with
+            | some ri =>
+              let ob ← Checked.Trust.readingObligation hty d sN
+              if (← instantiateMVars ri.type) == ob then
+                pure s!"; for this statement the disagreement is immaterial: with the definition replaced by anything that meets the reader's specification, the statement is equivalent to itself as written ({code (tidy ctx rdN.toString)}, whose statement is the obligation `Checked.Trust.readingObligation` computes from this statement)"
+              else
+                pure s!"; ⚠ {code (tidy ctx rdN.toString)} exists but does not state the obligation computed from this statement, so it is not counted"
+            | none => pure "; for this statement, that the disagreement does not change it is not proved"
+        | _, _ => pure ""
+      items := items.push s!"reader {r} ({srcTxt}) DISAGREES: the definition does not meet the reader's specification ({code (tidy ctx notN.toString)}); {pinTxt}{readTxt}"
     else if meetsS.isSome then
       items := items.push s!"reader {r} ({srcTxt}): the definition meets the reader's specification ({code (tidy ctx meetsN.toString)}); {pinTxt}"
     else
@@ -713,7 +731,7 @@ def blindSpecNote (ctx : Ctx) (d : Name) : MetaM String := do
   return s!". Blind specification readings (part B: a reader who did not see the pinning specification wrote one from the source; `Checked/Trust/SpecAgreement*.lean`): {"; ".intercalate items.toList}"
 
 /-- A definition's meaning, with its own binder names. -/
-def explain (ctx : Ctx) (d : Name) : MetaM String := do
+def explain (ctx : Ctx) (d : Name) (hl : Option (Name × Expr) := none) : MetaM String := do
   let ci ← getConstInfo d
   let shortD := tidy ctx d.toString
   match ctx.pinned.find? d with
@@ -744,7 +762,7 @@ def explain (ctx : Ctx) (d : Name) : MetaM String := do
     -- (`Checked/Trust/SecondReadingSpec<R>.lean`, route checked by check_provenance rule 4 and check_blind_route).
     -- Shown only when the theorems have the right shape: `meets_<d>_<R> : S d` with `S` declared in the reader's
     -- module, `pins_<d>_<R> : ∀ F, S F → … → F … = d …`; `not_meets_<d>_<R> : ¬ S d` records a disagreement.
-    let blindNote ← blindSpecNote ctx d
+    let blindNote ← blindSpecNote ctx d hl
     match ci with
     | .defnInfo dv =>
       lambdaTelescope dv.value fun xs body => do
@@ -1316,7 +1334,7 @@ run_cmd do
     let (data, hyps, concl) ← liftTermElabM do
       let nms ← chooseNames ctx ci.type
       peel ctx ci.type #[] #[] nms
-    let defs ← liftTermElabM <| reached.mapM fun d => (explain ctx d : MetaM String)
+    let defs ← liftTermElabM <| reached.mapM fun d => (explain ctx d (some (hn, ci.type)) : MetaM String)
     out := out.push s!"## {code (tidy ctx hn.toString)}"
     out := out.push ""
     out := out.push s!"Full name {code hn.toString}."

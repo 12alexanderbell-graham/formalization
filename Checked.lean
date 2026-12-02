@@ -834,6 +834,8 @@ import Checked.Trust.SecondReadingSpecJ
 import Checked.Trust.SecondReadingSpecK
 import Checked.Trust.SpecAgreementIJK
 import Checked.Trust.JunkImmaterial
+import Checked.Trust.Reading
+import Checked.Trust.ReadingEF
 import Checked.Quantum.PSeries
 import Checked.Quantum.FluxSeries
 import Checked.Quantum.GeomBound
