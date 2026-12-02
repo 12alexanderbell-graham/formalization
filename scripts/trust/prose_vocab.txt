@@ -94,8 +94,6 @@ lamstar
 hydrogen
 molecular
 ion
-nuclei
-bohr
 energy
 plus
 angular

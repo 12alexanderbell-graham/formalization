@@ -14,9 +14,9 @@ separation constant, and each equation is written in flux form with the derivati
 namespace Checked.Quantum.H2Plus
 open Set Filter Topology
 
-/-- The hydrogen molecular ion with nuclei at two bohr: an energy `E` in the window and `A` with a positive
-continuous radial solution `L` on `Ici 1` which tends to zero at infinity, with `L ξ ^ 2 * ξ ^ 2`
-integrable, and a positive continuous angular solution `M` on `Icc (-1) 1`. -/
+/-- The hydrogen molecular ion: there is an energy `E` in the window, and there are `A`, a positive continuous
+radial solution `L` on `Ici 1` which tends to zero at infinity, with `L ξ ^ 2 * ξ ^ 2` integrable, and a positive
+continuous angular solution `M` on `Icc (-1) 1`. -/
 theorem h2plus_energy :
     ∃ E ∈ Icc (-0.6026342144950 : ℝ) (-0.6026342144949), ∃ A : ℝ, ∃ L L' M M' : ℝ → ℝ,
       ContinuousOn L (Ici 1) ∧

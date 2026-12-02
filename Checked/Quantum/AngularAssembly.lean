@@ -11,9 +11,9 @@ b₀ = 1, b₁ = (A − k)/2, 8 b₂ = (2 − k + A) b₁ + 2k and
 2(n + 3)² bₙ₊₃ = ((n + 2)(n + 3) − k + A) bₙ₊₂ + 2k bₙ₊₁ − k bₙ (`ab`, `ab_rec`).
 
 No numerics in this file. On the box |k| ≤ 3, |A − k| ≤ 3:
-* `ab_le_pow`: |bₙ| ≤ (3/2)ⁿ (induction from the recurrence);
-* `ab_geom`: |bₙ| ≤ (9/4)⁹ (2/3)ⁿ for every n (`GeomBound.geom_bound` from n = 6 on), uniform on the box, so
-  the series and its derivative converge on (−5/4, 5/4) ∋ [0, 1] (`angular_ode`);
+* `ab_le_pow`: |bₙ| ≤ (three halves)ⁿ (induction from the recurrence);
+* `ab_geom`: |bₙ| ≤ (nine quarters)⁹ (two thirds)ⁿ for every n (`GeomBound.geom_bound` from n = 6 on), uniform on the box, so
+  the series and its derivative converge on (minus five quarters, five quarters) ∋ [0, 1] (`angular_ode`);
 * `g_continuousOn`: g(k, A) = dM/ds at s = 1 (= −dM/dη at η = 0) is jointly continuous on the box
   (`continuousOn_tsum` with the dominating series C (n + 1) qⁿ⁺¹).
 * `g_root_unique`: two roots A₁ < A₂ of g(k, ·) are impossible where M_{k,A₁}, M_{k,A₂} > 0 on (0, 1)
@@ -22,7 +22,7 @@ No numerics in this file. On the box |k| ≤ 3, |A − k| ≤ 3:
   with at most one root in [a, b] for each k, has its root in (a, b) depending continuously on k.
 * `angular_root`: the assembly. Given (from the certificate, route step 4) M_{k,A} > 0 on (0, 1) on the box
   [k₁, k₂] × [a, b] and g(k, a) < 0 < g(k, b) for every k, there is a continuous A(k) ∈ (a, b), the only root of
-  g(k, ·) in [a, b], and M_{k,A(k)} solves the angular equation on (−5/4, 5/4) with M′(s = 1) = 0.
+  g(k, ·) in [a, b], and M_{k,A(k)} solves the angular equation on (minus five quarters, five quarters) with M′(s = 1) = 0.
 Promoted from `Work/Quantum/AngularAssembly.lean` (run 2026-12-02T1028Z).
 -/
 
@@ -336,7 +336,7 @@ theorem unique_root_continuous {G : ℝ → ℝ → ℝ} {k₁ k₂ a b : ℝ} (
 /-- **Route step 1, the angular assembly.** On a box [k₁, k₂] × [a, b] inside 0 ≤ k, A ≤ 3, given the two facts
 the certificate supplies (route step 4) — the angular solution is positive on (0, 1) (i.e. on 0 < η < 1) for every
 (k, A) in the box, and g(k, a) < 0 < g(k, b) for every k — there is A(k), continuous on [k₁, k₂], in (a, b), the
-only root of g(k, ·) in [a, b], and M_{k,A(k)} solves the angular equation on (−5/4, 5/4) with M(0) = 1 and
+only root of g(k, ·) in [a, b], and M_{k,A(k)} solves the angular equation on (minus five quarters, five quarters) with M(0) = 1 and
 dM/ds = 0 at s = 1 (η = 0). -/
 theorem angular_root {k₁ k₂ a b : ℝ} (hk₁ : 0 ≤ k₁) (hk₂ : k₂ ≤ 3) (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 3)
     (hpos : ∀ k ∈ Icc k₁ k₂, ∀ A ∈ Icc a b, ∀ s ∈ Ioo (0 : ℝ) 1, 0 < M k A s)

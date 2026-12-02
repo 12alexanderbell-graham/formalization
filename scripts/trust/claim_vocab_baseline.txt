@@ -802,7 +802,6 @@ Checked.Sim.Duffing.duffing_first_zero_sol|taylor
 Checked.Sim.Duffing.duffing_first_zero_sol|cells
 Checked.Sim.Duffing.duffing_first_zero_sol|exact
 Checked.Sim.Duffing.duffing_first_zero_sol|defect
-Checked.Sim.Duffing.duffing_first_zero_sol|energy
 Checked.Sim.Duffing.duffing_first_zero_sol|box
 Checked.Sim.Duffing.duffing_first_zero_sol|grönwall
 Checked.Sim.Duffing.duffing_first_zero_sol|num:1.192005
