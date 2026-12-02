@@ -92,8 +92,37 @@ for root in bad:
         reqs.append((p['name'].strip('«»'), p['url'], p['rev'], p.get('subDir') or ''))
     else:
         unmatched.append(root)
+# A package may ship a library whose name differs from the package's (run 2026-12-02T0028Z: OpenAI's
+# `OstmannComplete` imports `BernoulliRegular`, a `[[lean_lib]]` of package AINTLIB; matching by package
+# name alone reported a BLOCKER, run 46020260308). For roots still unmatched, read each manifest package's
+# lakefile at its pinned revision (blobless clone, only the lakefile fetched) and match its declared
+# `lean_lib` names.
+if unmatched:
+    import subprocess
+    scan = os.path.join(dst, '_pkgscan'); os.makedirs(scan, exist_ok=True)
+    for p in pk:
+        if not unmatched: break
+        if not p.get('url') or norm(p['name']) == 'mathlib': continue
+        d = os.path.join(scan, p['name'].strip('«»'))
+        if not os.path.isdir(d):
+            if subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', p['url'], d],
+                              capture_output=True).returncode != 0: continue
+        libs = set()
+        for lf in ('lakefile.toml', 'lakefile.lean'):
+            sub = (p.get('subDir') or '').strip('/')
+            path = f"{sub}/{lf}" if sub else lf
+            r = subprocess.run(['git', '-C', d, 'show', f"{p['rev']}:{path}"], capture_output=True, text=True)
+            if r.returncode == 0:
+                libs |= set(re.findall(r'\[\[lean_lib\]\]\s*name\s*=\s*"([^"]+)"', r.stdout))
+                libs |= set(re.findall(r'lean_lib\s+«?([A-Za-z0-9_]+)»?', r.stdout))
+        for root in list(unmatched):
+            if root in libs:
+                print(f'outside library {root} found as a lean_lib of package {p["name"]}')
+                reqs.append((p['name'].strip('«»'), p['url'], p['rev'], p.get('subDir') or ''))
+                unmatched.remove(root)
 if unmatched:
     print('BLOCKER: closure needs packages not found in the outside manifest:', unmatched); sys.exit(3)
+reqs = list(dict.fromkeys(reqs))
 with open(os.path.join(dst, 'extra_requires.txt'), 'w') as fh:
     for r in reqs:
         fh.write('\t'.join(r) + '\n')

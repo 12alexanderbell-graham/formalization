@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Generate validation/EXTERNAL_REPLAY_STATUS.md: the latest completed replay of every manifest line of
+validation/external_replays.txt, read from GitHub Actions (workflow external.yml), with its leanchecker shards.
+
+  python3 scripts/external/replay_status.py [--out validation/EXTERNAL_REPLAY_STATUS.md] [--runs 300]
+
+Why (run 2026-12-02T0028Z, annex LIV): verdict lines in validation/EXTERNAL_*.md were updated by hand when a
+run happened to read a finished CI run. Run 2026-11-27T1828Z was cut off with about 40 replays finished
+after it last looked; five days later 17 lines had a failed leanchecker shard, 8 a failed replay and 4 no
+replay at all, and no file said so. This page is generated from the CI record itself, so the status of
+every line can be read (and re-dispatched) without reconstructing it from run logs.
+
+Status per line, from the most recent run in which the line's `replay (NAME)` job completed:
+  PASSED      replay job succeeded and every leanchecker shard of that run succeeded
+  PARTIAL     replay job succeeded (match, axioms, nanoda) but a leanchecker shard failed or did not run
+  FAILED      replay job failed; the first FAIL/BLOCKER/NON-STANDARD line of its log is shown (if the log
+              is still kept), else "log expired"
+  NONE        no completed replay of this line in the runs read
+A PASSED from an earlier run is kept when a later run of the same line was cancelled (cancelled jobs are
+not completions). The page is a record of CI, not a judge: a verdict still needs its statement closures.
+"""
+import argparse
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+
+REPO = '12alexanderbell-graham/formalization'
+
+
+def api(path):
+    out = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
+    if out.returncode != 0:
+        return None
+    return json.loads(out.stdout)
+
+
+def log_reason(job_id):
+    out = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'], capture_output=True, text=True)
+    if out.returncode != 0 or not out.stdout:
+        return 'log expired'
+    keys = ('FAIL', 'BLOCKER', 'NON-STANDARD', 'shutdown signal', 'Killed', 'exceeded the maximum execution time')
+    for line in out.stdout.splitlines():
+        if any(k in line for k in keys) and 'DEP0' not in line:
+            return line[29:].strip()[:200] if re.match(r'\d{4}-', line) else line.strip()[:200]
+    return 'no FAIL line (cancelled or infrastructure)'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='validation/EXTERNAL_REPLAY_STATUS.md')
+    ap.add_argument('--runs', type=int, default=300)
+    a = ap.parse_args()
+    root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
+    names = [l.split(' | ')[0].strip() for l in open(os.path.join(root, 'validation/external_replays.txt'))
+             if l.strip() and not l.startswith('#')]
+    runs = []
+    page = 1
+    while len(runs) < a.runs:
+        d = api(f'repos/{REPO}/actions/workflows/external.yml/runs?per_page=100&page={page}')
+        if not d or not d['workflow_runs']:
+            break
+        runs += d['workflow_runs']
+        page += 1
+    if not runs:
+        print('cannot read the CI record (gh api failed)'); sys.exit(1)
+    in_progress = [r['id'] for r in runs if r['status'] != 'completed']
+    runs = sorted([r for r in runs if r['status'] == 'completed'], key=lambda r: r['created_at'])
+    latest = {}
+    for r in runs:
+        jobs, p = [], 1
+        while True:
+            d = api(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100&page={p}")
+            if not d:
+                break
+            jobs += d['jobs']
+            if len(d['jobs']) < 100:
+                break
+            p += 1
+        rep, lc = {}, collections.defaultdict(dict)
+        for j in jobs:
+            m = re.match(r'replay \((.*)\)$', j['name'])
+            if m:
+                rep[m.group(1)] = j
+            m = re.match(r'leanchecker \((.*), (\d+)\)$', j['name'])
+            if m:
+                lc[m.group(1)][int(m.group(2))] = j['conclusion'] or j['status']
+        for n, j in rep.items():
+            if j['conclusion'] not in ('success', 'failure'):
+                continue
+            shards = dict(sorted(lc.get(n, {}).items()))
+            if j['conclusion'] == 'success':
+                st = 'PASSED' if shards and all(v == 'success' for v in shards.values()) else 'PARTIAL'
+            else:
+                st = 'FAILED'
+            if n in latest and latest[n]['status'] == 'PASSED' and st != 'PASSED' and j['conclusion'] != 'failure':
+                continue
+            latest[n] = {'run': r['id'], 'date': r['created_at'][:16].replace('T', ' '), 'sha': r['head_sha'][:7],
+                         'status': st, 'job': j['id'], 'shards': shards}
+    for n, i in latest.items():
+        if i['status'] == 'FAILED':
+            i['reason'] = log_reason(i['job'])
+    rows = []
+    count = collections.Counter()
+    for n in names:
+        i = latest.get(n)
+        if not i:
+            count['NONE'] += 1
+            rows.append(f'| {n} | NONE | | | |')
+            continue
+        count[i['status']] += 1
+        sh = ' '.join(f"{k}:{'ok' if v == 'success' else v}" for k, v in i['shards'].items()) or '-'
+        note = i.get('reason', '')
+        rows.append(f"| {n} | {i['status']} | [{i['run']}](https://github.com/{REPO}/actions/runs/{i['run']}) "
+                    f"{i['date']} ({i['sha']}) | {sh} | {note} |")
+    redo = [n for n in names if n not in latest or latest[n]['status'] != 'PASSED']
+    with open(os.path.join(root, a.out), 'w') as f:
+        f.write('# External replay status (generated)\n\n')
+        f.write('Generated by `scripts/external/replay_status.py` from the GitHub Actions record of `external.yml`; '
+                'do not edit by hand. A line is PASSED only when its replay job (build, declaration match, axioms '
+                'with the program\'s closure modules, nanoda) and every leanchecker shard of the same run '
+                'succeeded. A verdict also needs its statement closures (`validation/EXTERNAL_*.md`).\n\n')
+        f.write(f"Manifest lines: {len(names)}. " + ', '.join(f'{k} {count[k]}' for k in
+                ('PASSED', 'PARTIAL', 'FAILED', 'NONE')) + '.')
+        if in_progress:
+            f.write(f" Runs in progress when generated: {', '.join(map(str, in_progress))}.")
+        f.write('\n\n| line | status | latest completed replay | leanchecker shards | failure |\n|---|---|---|---|---|\n')
+        f.write('\n'.join(rows) + '\n\n')
+        f.write('Not PASSED (dispatch with `only`): ' + (' '.join(redo) if redo else 'none') + '\n')
+    print(f"wrote {a.out}: " + ', '.join(f'{k} {count[k]}' for k in ('PASSED', 'PARTIAL', 'FAILED', 'NONE')))
+
+
+if __name__ == '__main__':
+    main()
