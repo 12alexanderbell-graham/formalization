@@ -1382,3 +1382,4 @@
 
 ## 2026-12-02T2028Z (scheduled; parts 2/5 by rotation under `LOCK`, then the external test)
 - H₂⁺: the second blind reader's stronger reading (twice differentiable up to the ends, even angular factor) proved for the certified witness, so the energy window holds under both blind readings (`Work/Quantum/H2PlusRegular.lean`). Run README `runs/2026-12-02T2028Z/README.md`.
+- External test (target O, taken over after the parts 2/5 step): DONE verdicts for eight families whose replays passed (O88, O90, O91, O92, O98, O99, O101, O108); O117–O119 read and closed (trace reconstruction 11/11; the dimension-seven Bernoulli cone 3/3; SLE gauges blocked at the definition of SLE, with the finiteness half of the exact gauge confirmed as an undisclosed coverage gap); three replays dispatched.
