@@ -26,3 +26,20 @@ differences appear here; a proof-erasing fingerprint (MetaM `isProof`) would rem
 | O75 burnside | `ZMod.instField` | kept (presumed) | as for O45 |
 | O75 burnside | `RingHomClass.toRingHom` | kept (presumed) | the coercion of a ring-hom-class map to a `RingHom`; used only in the readers' PAPER 2 statements, which have no frozen statement |
 | O71 foulkes | `instDecidableEqFin` | kept | subsingleton |
+
+## All 74 Readings modules of the manifest (CI run 46798081856, workflow `drift.yml`, reports in `ci/`)
+
+Every direct difference of the 74 reports, by definition (number of families in brackets). None changes meaning except
+`IsMulTorsionFree` (O45, above).
+
+| definition | classification | reason |
+|---|---|---|
+| `instDecidableEqFin` (15), `instDecidableNot` (7), `instDecidableAnd` (5), `instDecidableEqProd` (3), `Nat.decEq` (2), `Fintype.decidablePiFintype` (1), `Decidable`, `Decidable.isTrue`, `Decidable.isFalse`, `Decidable.decide` (1 each) | kept | decidability (subsingletons) and Lean core |
+| `ite` (10), `dite` (6), `And.casesOn` (2), `noConfusionTypeEnum`, `noConfusionEnum` (1 each) | kept | Lean core (toolchain 4.34.1 vs 4.35.0) |
+| `SupSet.sSup` (13), `InfSet.sInf` (12) | kept (presumed) | projections of the classes `SupSet`/`InfSet`; the instances (which carry the meaning) are compared separately and do not appear as direct differences |
+| `Group.FG` (3: boonehigman, oddkaplansky, finfty) | kept | here an abbreviation for `IsMulFG G` with `Group.fg_def : Group.FG G ↔ (⊤ : Subgroup G).FG`, which is the pin's class field |
+| `Commute` (1) | kept | the same definition `SemiconjBy a b b`, moved to `Algebra/Group/Semigroup.lean` |
+| `SeminormedAddGroup.toESeminormedAddMonoid` (3), `MeasureTheory.Lp`, `MeasureTheory.Lp.instNorm` (1 each) | kept (presumed) | as for O70 |
+| `CategoryTheory.Aut`, `CategoryTheory.Aut.instMul`, `CategoryTheory.End.instMul` | kept | as for O45 |
+| `ZMod.instField` (2), `RingHomClass.toRingHom`, `SubringClass.toNormedRing`, `Prod.normedAddCommGroup`, `NormedSpace.inclusionInDoubleDual`, `Set.Icc.instZero`, `Set.Icc.instOne`, `unitInterval.symm` (1 each) | kept (presumed) | instances and maps whose values are fixed by their names; differences not yet shown to be proof-only (next refinement: proof-erasing fingerprints) |
+| `IsMulTorsionFree` (1: zerodiv) | **changed** | above |
