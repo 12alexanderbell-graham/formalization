@@ -101,7 +101,52 @@ theorem closure_C (hF : type_of% @main) :
     exact ⟨F, Polynomial.natDegree_le_iff_degree_le.2 hdeg, x, y, hxy, (lcC F x).2 hx, (lcC F y).2 hy⟩
   exact ⟨p1, p2, p1, p2⟩
 
+/-! ## Reader B: the direction that holds by topology
+
+A frozen limit cycle is a limit cycle in reader B's sense (`lc_frozen_B`): the orbit is compact (a continuous
+periodic image), so some thickening of it lies in the frozen open set, and an orbit at Hausdorff distance less
+than the thickening radius lies in that thickening, hence equals the orbit. The referee (one model, text only)
+asserted that this direction fails in general; it holds, by this proof. The converse (B ⇒ frozen) needs planar
+dynamics and is not proved; so reader B's sentences are not closed. -/
+
+theorem solB_iff (F : ℝ[X]) (γ : ℝ → ℝ × ℝ) : ReaderB.IsSolution F γ ↔ IsSolution F γ := by
+  constructor
+  · intro h t
+    exact (h t).1.prodMk (h t).2
+  · intro h t
+    have h1 := (hasFDerivAt_fst (𝕜 := ℝ) (p := γ t)).comp_hasDerivAt t (h t)
+    have h2 := (hasFDerivAt_snd (𝕜 := ℝ) (p := γ t)).comp_hasDerivAt t (h t)
+    exact ⟨by convert h1 using 1 <;> rfl, by convert h2 using 1 <;> rfl⟩
+
+theorem orbitB (F : ℝ[X]) (O : Set (ℝ × ℝ)) : O ∈ ReaderB.PeriodicOrbits F ↔ IsPeriodicOrbit F O := by
+  constructor
+  · rintro ⟨γ, ⟨hsol, ⟨T, hT, hper⟩, hnc⟩, rfl⟩
+    exact ⟨γ, T, (solB_iff F γ).1 hsol, hT, hper, hnc, rfl⟩
+  · rintro ⟨z, T, hsol, hT, hper, hnc, rfl⟩
+    exact ⟨z, ⟨(solB_iff F z).2 hsol, ⟨T, hT, hper⟩, hnc⟩, rfl⟩
+
+theorem lc_frozen_B (F : ℝ[X]) (C : Set (ℝ × ℝ)) (h : IsLimitCycle F C) : C ∈ ReaderB.LimitCycles F := by
+  obtain ⟨hC, U, hU, hCU, hiso⟩ := h
+  refine ⟨(orbitB F C).2 hC, ?_⟩
+  obtain ⟨z, T, hsol, hT, hper, -, rfl⟩ := hC
+  have hcont : Continuous z := continuous_iff_continuousAt.2 fun t => (hsol t).continuousAt
+  have hcpt : IsCompact (Set.range z) := hper.compact_of_continuous hT.ne' hcont
+  obtain ⟨δ, hδ, hsub⟩ := hcpt.exists_thickening_subset_open hU hCU
+  refine ⟨δ, hδ, fun S' hS' hne => ?_⟩
+  by_contra hlt
+  push_neg at hlt
+  apply hne
+  apply hiso S' ((orbitB F S').1 hS')
+  intro y hy
+  apply hsub
+  rw [Metric.mem_thickening_iff_infEDist_lt]
+  calc Metric.infEDist y (Set.range z) ≤ Metric.hausdorffEDist S' (Set.range z) :=
+        Metric.infEDist_le_hausdorffEDist_of_mem hy
+    _ = Metric.hausdorffEDist (Set.range z) S' := Metric.hausdorffEDist_comm
+    _ < ENNReal.ofReal δ := hlt
+
 end TargetO.Lienard
 
 #print axioms TargetO.Lienard.closure_A
 #print axioms TargetO.Lienard.closure_C
+#print axioms TargetO.Lienard.lc_frozen_B
