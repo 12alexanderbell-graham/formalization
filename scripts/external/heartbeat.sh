@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Keep a lock's heartbeat fresh while the session waits on long subagent calls (run 2026-12-02T1228Z, annex LIV).
+#
+#   scripts/external/heartbeat.sh <LOCKFILE> <minutes> <stop-file> &     e.g. EXTERNAL_LOCK 15 <scratchpad>/hb.stop
+#
+# Why: the orchestrator blocks while its readers and closure writers run (each 10-90 min). Run 2026-12-02T1228Z
+# waited 95 min on three closure agents; its EXTERNAL_LOCK heartbeat reached 39 min (the takeover threshold is 40)
+# and run 1428Z almost took the external test over from a live run. A heartbeat that depends on the orchestrator
+# being free cannot survive a long subagent call; this loop does not.
+# How: it works in its own clone (no index locks shared with the session's clone): every <minutes> it pulls, rewrites
+# the "Heartbeat HH:MMZ" field of <LOCKFILE> (only that field), commits with the skip marker and pushes. It stops
+# when <stop-file> exists or when <LOCKFILE> no longer exists on origin/main (the lock was released). While it runs
+# the session must not edit the heartbeat field itself (it may edit the rest of the lock; a rebase keeps both).
+set -uo pipefail
+LOCKF=$1; MIN=$2; STOP=$3
+root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+url="$(git -C "$root" remote get-url origin)"
+dir="$(mktemp -d)/hb"
+git clone -q --depth 20 "$url" "$dir" || exit 1
+cd "$dir"
+git config user.name "$(git -C "$root" config user.name || echo Claude)"
+git config user.email "$(git -C "$root" config user.email || echo noreply@anthropic.com)"
+while [ ! -e "$STOP" ]; do
+  sleep $((MIN * 60))
+  [ -e "$STOP" ] && break
+  git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; continue; }
+  [ -f "$LOCKF" ] || { echo "heartbeat: $LOCKF released on origin/main, stopping"; break; }
+  t=$(date -u +%H:%M)
+  sed -i "s/Heartbeat [0-9:]*Z/Heartbeat ${t}Z/" "$LOCKF"
+  git add "$LOCKF"
+  git commit -q -m "$(head -c 40 "$LOCKF" | grep -o 'Run [0-9TZ-]*'): heartbeat ${t}Z (scripts/external/heartbeat.sh) [skip ci]" || continue
+  for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+  echo "heartbeat ${t}Z pushed"
+done
