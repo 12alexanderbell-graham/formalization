@@ -86,7 +86,7 @@ def closure(root, mods):
             return
         seen[m] = p
         for line in open(p, encoding='utf-8'):
-            mm = re.match(r'\s*(?:public\s+)?(?:meta\s+)?import\s+(.*)', line)
+            mm = re.match(r'\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.*)', line)
             if mm:
                 for x in mm.group(1).split():
                     go(x)

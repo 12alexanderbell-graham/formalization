@@ -68,7 +68,9 @@ def go(m):
     p = where[m] = cands[0]
     seen.add(m)
     for line in open(p, encoding='utf-8'):
-        mm = re.match(r'\s*(?:public\s+)?(?:meta\s+)?import\s+(.*)', line)
+        # 'import all M' (Lean module system) imports M with its private names: M is the module (run 2026-12-02T1228Z,
+        # annex LIV: O-ryserodd and O-ryserfixed stopped at BLOCKER: packages ['all']).
+        mm = re.match(r'\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.*)', line)
         if mm:
             for x in mm.group(1).split(): go(x)
 for m in mods: go(m)
