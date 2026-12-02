@@ -1,0 +1,39 @@
+% Excerpt of preprints/A-smooth-three-torus-diffeomorphism-with-simple-Lebesgue-spectrum-September-23-2026/build (openai/math 3344da5): main.tex sha256 f09736afc49b9f9c lines 44-46; sections/01-introduction.tex sha256 d856deaaec961628 lines 1-33; verbatim.
+% --- main.tex lines 44-46
+\begin{abstract}
+We solve the probability-preserving form of Banach's simple Lebesgue-spectrum problem in smooth dynamics. We construct a $C^\infty$ diffeomorphism of the three-torus that preserves standard volume and whose Koopman operator has simple Lebesgue spectrum on the entire mean-zero $L^2$ space.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-33
+\section{Introduction}
+\label{sec:introduction}
+Let $\T=\R/\Z$, let $\mu$ be normalized Lebesgue measure on $\T^3$,
+and put $\ee(t)=\exp(2\pi i t)$. For an invertible measure-preserving
+transformation $T$, we use the convention $U_Tg=g\circ T$.
+The closed subspace of complex square-integrable functions of integral zero
+is denoted by $L^2_0(\T^3,\mu)$.
+
+On a probability space the constants form an invariant subspace, so the
+probability-preserving form of Banach's simple Lebesgue-spectrum problem
+asks for an invertible transformation whose Koopman operator on the
+\emph{entire} orthogonal complement of the constants is unitarily
+equivalent to multiplication by $w$ on $L^2(S^1,m)$, where $m$ is
+normalized Haar measure. Equivalently, that restriction has a bilateral
+orthonormal orbit which is complete. We realize this spectral model with
+the standard smooth volume on a compact manifold.
+
+\begin{theorem}\label{thm:main}
+There exist a $C^\infty$ volume-preserving diffeomorphism
+$T\colon\T^3\to\T^3$ and a real function $f\in L^2_0(\T^3,\mu)$ such that
+\[
+                  \{f\circ T^n:n\in\Z\}
+\]
+is an orthonormal basis of $L^2_0(\T^3,\mu)$.
+Consequently $T$ is ergodic, and $U_T$ on this space is unitarily equivalent
+to multiplication by the coordinate $w$ on $L^2(S^1,m)$.
+\end{theorem}
+
+The invariant measure in Theorem~\ref{thm:main} is the standard smooth
+volume itself. The generator $f$ is only required to belong to $L^2$.
+In particular, the assertion concerns the whole mean-zero space, including
+both its spectral type and its multiplicity.
+Section~\ref{sec:consequences} derives mixing, zero entropy, and vanishing
