@@ -1,8 +1,8 @@
 import Readings.liphilbert
 import ComparatorChallenges.LipschitzHilbert
 
-/-! # Target O, family O102 (scope document 083): reader A's truncated display of Theorem 1.1 closed against the
-frozen statement `OAI.LipschitzHilbert.main` (run 2026-12-02T0828Z).
+/-! # Target O, family O102 (scope document 083): reader A's Theorem 1.1 (both displays) closed against the frozen
+statement `OAI.LipschitzHilbert.main` (run 2026-12-02T0828Z).
 
 Links.
 * **Truncation.** Reader A's set integral over `{t | ε < |t| ∧ |t| < a}` of `f(x − t v(x))/t` is the frozen
@@ -12,7 +12,12 @@ Links.
 * **`MemLp`.** Reader A also asks the truncation to be in L²; the frozen statement's bounded L² extension `T` agrees
   a.e. with the truncation on Schwartz functions, so the truncation is a.e. equal to an L² class.
 * **Constants.** The frozen `C : ℝ≥0` with `0 < C`; reader A's `ENNReal.ofReal C` is `(C : ℝ≥0∞)`.
-The principal-value display (readers A, B, C) and the scaled form (A, B) are not closed here. -/
+* **Principal value.** For `0 < ε < a` the frozen two-sided truncation is `∫_ε^a h`, where `h` is the frozen
+  principal value's integrand (the symmetric quotient `t⁻¹(f(x − t v) − f(x + t v))`, extended at 0 by the
+  derivative); `h` is continuous (slope of a differentiable function vanishing at 0), so `∫_ε^a h → ∫_0^a h`, the
+  frozen `smoothPrincipalValue`: reader A's pointwise limit exists and is the frozen principal value. Its `L²` bound,
+  weak-(2,2) bound (`level = ofReal λ`) and `MemLp` (from the frozen extension) follow.
+Readers B and C and the scaled form (A, B) are not closed here. -/
 
 open MeasureTheory Set OAI.LipschitzHilbert
 
@@ -77,6 +82,125 @@ theorem closure_A_truncated (hF : type_of% @main) : type_of% @ReaderA.reading_li
   obtain ⟨T, -, hT⟩ := h4 ε hε hεa
   exact (Lp.memLp (T (f.toLp 2 volume))).ae_eq (hT f)
 
+/-! ## The principal value -/
+
+section PV
+open Filter Topology
+
+variable (v : Plane → Plane) (f : SchwartzMap Plane ℂ) (x : Plane)
+
+/-- The symmetric difference `g(t) = f(x − t v(x)) − f(x + t v(x))`. -/
+def gsym : ℝ → ℂ := fun t => f (sample v t x) - f (sample v (-t) x)
+
+theorem gsym_zero : gsym v f x 0 = 0 := by simp [gsym, sample]
+
+theorem gsym_diff : Differentiable ℝ (gsym v f x) := by
+  have h1 : Differentiable ℝ (fun t : ℝ => sample v t x) := by
+    unfold sample; fun_prop
+  have h2 : Differentiable ℝ (fun t : ℝ => sample v (-t) x) := by
+    unfold sample; fun_prop
+  exact (f.differentiable.comp h1).sub (f.differentiable.comp h2)
+
+/-- The frozen principal value's integrand. -/
+noncomputable def hpv : ℝ → ℂ := Function.update (fun t => t⁻¹ • gsym v f x t) 0 (deriv (gsym v f x) 0)
+
+theorem hpv_cont : Continuous (hpv v f x) := by
+  rw [continuous_iff_continuousAt]
+  intro t
+  by_cases ht : t = 0
+  · subst ht
+    unfold hpv
+    rw [continuousAt_update_same]
+    have := ((gsym_diff v f x) 0).hasDerivAt
+    rw [hasDerivAt_iff_tendsto_slope] at this
+    refine this.congr' (Eventually.of_forall fun s => ?_)
+    simp [slope_def_module, gsym_zero]
+  · have hc : ContinuousAt (fun s : ℝ => s⁻¹ • gsym v f x s) t :=
+      ((continuousAt_inv₀ ht).smul (gsym_diff v f x).continuous.continuousAt)
+    refine hc.congr ?_
+    filter_upwards [isOpen_ne.mem_nhds ht] with s hs
+    simp [hpv, Function.update_of_ne hs]
+
+theorem pv_eq : smoothPrincipalValue v a f x = ∫ t in (0 : ℝ)..a, hpv v f x t := rfl
+
+theorem two_sided_eq (ε a : ℝ) (hε : 0 < ε) (hεa : ε < a) :
+    twoSidedTruncation v ε a f x = ∫ t in ε..a, hpv v f x t := by
+  have hk : ContinuousOn (fun t : ℝ => directionalKernel v f x t) (Set.uIcc ε a) := by
+    have hpos : ∀ t ∈ Set.uIcc ε a, t ≠ 0 := by
+      intro t ht; rw [Set.uIcc_of_le hεa.le] at ht; exact ne_of_gt (lt_of_lt_of_le hε ht.1)
+    unfold directionalKernel sample
+    refine ContinuousOn.smul (continuousOn_inv₀.mono fun t ht => hpos t ht) ?_
+    exact (f.continuous.comp (by fun_prop)).continuousOn
+  have hk' : ContinuousOn (fun t : ℝ => directionalKernel v f x (-t)) (Set.uIcc ε a) := by
+    have hpos : ∀ t ∈ Set.uIcc ε a, -t ≠ 0 := by
+      intro t ht; rw [Set.uIcc_of_le hεa.le] at ht; have := lt_of_lt_of_le hε ht.1; linarith
+    unfold directionalKernel sample
+    refine ContinuousOn.smul ((continuousOn_inv₀.comp continuousOn_neg fun t ht => hpos t ht)) ?_
+    exact (f.continuous.comp (by fun_prop)).continuousOn
+  unfold twoSidedTruncation
+  have hneg : (∫ t in -a..-ε, directionalKernel v f x t) = ∫ t in ε..a, directionalKernel v f x (-t) := by
+    rw [intervalIntegral.integral_comp_neg]
+  rw [hneg, ← intervalIntegral.integral_add hk'.intervalIntegrable hk.intervalIntegrable]
+  refine intervalIntegral.integral_congr fun t ht => ?_
+  rw [Set.uIcc_of_le hεa.le] at ht
+  have ht0 : t ≠ 0 := ne_of_gt (lt_of_lt_of_le hε ht.1)
+  simp only [hpv, Function.update_of_ne ht0, gsym, directionalKernel, inv_neg, neg_smul, smul_sub]
+  abel
+
+theorem trunc_tendsto (a : ℝ) (ha : 0 < a) (hv : Continuous v) :
+    Tendsto (fun ε : ℝ => ReaderA.truncHilbert v a ε (f : Plane → ℂ) x) (𝓝[>] 0)
+      (𝓝 (smoothPrincipalValue v a f x)) := by
+  have hint : ∀ b c : ℝ, IntervalIntegrable (hpv v f x) volume b c :=
+    fun b c => (hpv_cont v f x).intervalIntegrable b c
+  have hprim : Continuous (fun ε : ℝ => ∫ t in (0 : ℝ)..ε, hpv v f x t) :=
+    intervalIntegral.continuous_primitive hint 0
+  have hlim : Tendsto (fun ε : ℝ => (∫ t in (0 : ℝ)..a, hpv v f x t) - ∫ t in (0 : ℝ)..ε, hpv v f x t)
+      (𝓝[>] 0) (𝓝 (∫ t in (0 : ℝ)..a, hpv v f x t)) := by
+    have := ((continuous_const : Continuous fun _ : ℝ => ∫ t in (0 : ℝ)..a, hpv v f x t).sub hprim).tendsto (0 : ℝ)
+    have h0 : ((fun _ : ℝ => ∫ t in (0 : ℝ)..a, hpv v f x t) - fun ε => ∫ t in (0 : ℝ)..ε, hpv v f x t) 0 =
+        ∫ t in (0 : ℝ)..a, hpv v f x t := by simp
+    rw [h0] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  rw [pv_eq]
+  refine hlim.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT ha] with ε hε
+  rw [trunc_eq v hv f ε a hε.1 hε.2 x, two_sided_eq v f x ε a hε.1 hε.2,
+    intervalIntegral.integral_interval_sub_left (hint 0 a) (hint 0 ε)]
+
+end PV
+
+theorem weak_bound (g : Plane → ℂ) (C : NNReal) (F : ENNReal) (lam : ℝ) (hlam : 0 < lam)
+    (h : volume {x | ENNReal.ofReal lam < ‖g x‖ₑ} ≤ (ENNReal.ofReal lam)⁻¹ ^ 2 * ((C : ENNReal) * F) ^ 2) :
+    volume {x : Plane | lam < ‖g x‖} ≤ ENNReal.ofReal ((C : ℝ) ^ 2 * (lam ^ 2)⁻¹) * F ^ 2 := by
+  have hset : {x : Plane | lam < ‖g x‖} = {x | ENNReal.ofReal lam < ‖g x‖ₑ} := by
+    ext x
+    simp only [Set.mem_ofPred_eq]
+    rw [← ofReal_norm, ENNReal.ofReal_lt_ofReal_iff_of_nonneg hlam.le]
+  rw [hset]
+  refine h.trans (le_of_eq ?_)
+  rw [mul_pow, ← mul_assoc, ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_inv_of_pos (by positivity),
+    ENNReal.ofReal_pow hlam.le, ENNReal.ofReal_pow (NNReal.coe_nonneg C), ENNReal.ofReal_coe_nnreal, ENNReal.inv_pow]
+  ring
+
+theorem closure_A (hF : type_of% @main) : type_of% @ReaderA.reading_liphilbert_thm_1_1_principal_value := by
+  obtain ⟨a, ⟨ha0, ha1⟩, C, hC, hS⟩ := hF
+  refine ⟨a, C, ha0, ha1, C.2, fun v hvU hv1 => ?_⟩
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hS v hv1 hvU.1
+  refine ⟨fun f ε hε hεa => ?_, fun f => ?_⟩
+  · have heq : ReaderA.truncHilbert v a ε (f : Plane → ℂ) = twoSidedTruncation v ε a f :=
+      funext (trunc_eq v hv1.continuous f ε a hε hεa)
+    rw [heq, ENNReal.ofReal_coe_nnreal]
+    refine ⟨?_, h1 ε hε hεa f⟩
+    obtain ⟨T, -, hT⟩ := h4 ε hε hεa
+    exact (Lp.memLp (T (f.toLp 2 volume))).ae_eq (hT f)
+  · refine ⟨smoothPrincipalValue v a f, fun x => trunc_tendsto v f x a ha0 hv1.continuous, ?_, ?_, ?_⟩
+    · obtain ⟨T, -, hT⟩ := h5
+      exact (Lp.memLp (T (f.toLp 2 volume))).ae_eq (hT f)
+    · rw [ENNReal.ofReal_coe_nnreal]; exact h2 f
+    · intro lam hlam
+      exact weak_bound _ C _ lam hlam (h3 f (ENNReal.ofReal lam) (by simpa using hlam) ENNReal.ofReal_ne_top)
+
 end TargetO.LipHilbert
 
 #print axioms TargetO.LipHilbert.closure_A_truncated
+#print axioms TargetO.LipHilbert.closure_A
