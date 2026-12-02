@@ -16,3 +16,8 @@ differences appear here; a proof-erasing fingerprint (MetaM `isProof`) would rem
 | O68 barnette | `Set.Icc.instZero`, `Set.Icc.instOne` | kept (presumed) | the elements `0` and `1` of `[0,1]`; not yet verified that only the membership proofs differ |
 | O68 barnette | `unitInterval.symm` | kept (presumed) | `t ↦ 1 − t` on `[0,1]`; not yet verified that only the membership proof differs |
 | O69 immersion | none | — | |
+| O72 ptf | `ite`, `Decidable.decide`, `instDecidableNot`, `instDecidableEqFin` | kept | Lean core definitions (toolchain 4.34.1 at the pin, 4.35.0 here); `if c then a else b` and `decide` mean the same; decidability instances are subsingletons |
+| O70 lpdim | `ite` | kept | as above |
+| O70 lpdim | `MeasureTheory.Lp`, `MeasureTheory.Lp.instNorm`, `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | `eLpNorm` and `Lp` were generalized to extended seminormed monoids after the pin; for real-valued functions `Lp` is still the a.e.-classes with finite p-seminorm and `‖f‖ = (eLpNorm f p μ).toReal`; not yet verified mechanically |
+| O73 sparsecut | `InfSet.sInf` | kept (presumed) | the projection of the class `InfSet`; not yet verified that only its elaborated form differs |
+| O73 sparsecut | `instDecidableEqFin` | kept | subsingleton |

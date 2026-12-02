@@ -1,20 +1,27 @@
-# Run 2026-12-02T0028Z (external test long run: target O O67–O72, replay gates, pin drift)
+# Run 2026-12-02T0028Z (external test long run: target O O67–O75, replay gates, pin drift)
 
 **THE RESULT:** part 2 and part 3 (the trust system on AI-produced mathematics it did not make, and what its gates
-catch). Six more families of OpenAI's 6 October release were read blind by three models and closed in Lean against the
+catch). Nine more families of OpenAI's 6 October release were read blind by three models and closed in Lean against the
 frozen statements: Sidorenko counterexample (O67, 3/3, with the frozen exponent 66 proved to be the edge count of the
 frozen pattern), Barnette's conjecture (O68, 3/3, three planarity encodings bridged to OpenAI's plane embedding), smooth
 isometric immersions into ℝ⁴ (O69, 3/3), dimension reduction in L_p (O70, 8 of 10 reading theorems), the Foulkes–Howe
-map (O71, 0: Mathlib gap) and the Gotsman–Linial bound (O72, 3/3). No statement mismatch. Three undisclosed minor
-coverage gaps (O67 two corollaries, O72 two corollaries). And the run found four defects in the trust system's own
-replay gates, fixed each generally, and built a new gate for a failure mode no run had checked: a Mathlib name meaning
-different things in the readers' Mathlib and at the outside project's pin.
+map (O71, 0: Mathlib gap), the Gotsman–Linial bound (O72, 3/3, replay PASSED), uniform sparsest cut (O73, 3/3, with the
+Goemans–Linial minimum proved attained), planar halving lines (O74, Theorem 1.1 3/3) and the finitely presented
+periodic group (O75, 5/5). No statement mismatch. One undisclosed overstatement in OpenAI's index, found by putting the
+index's second manuscript in front of the readers and confirmed by a second reader: CONTENTS item 247 presents a
+residually finite group with 2-power orders under its Lean link; the Lean states only periodicity (this corrects our
+own index check, which had called 247 disclosed). Undisclosed minor coverage gaps: O67 and O72 corollaries. And the run
+found five defects in the trust system's own replay gates (one of them its own, the same run), fixed each generally,
+and built a gate for a failure mode no run had checked: a Mathlib name meaning different things in the readers' Mathlib
+and at the outside project's pin.
 
 **What can a scientist now trust without checking it themselves, that they could not before?** (1) That the Lean
 statements of O67, O68, O69 and O72 say what three independent blind readings of the manuscripts say (Theorem 1.1),
 and O70's for reader B and for all but one finite-n existence claim of A and C; each link was a proof, not a glance
 (a 22-face table equal to OpenAI's by kernel evaluation; three different plane-drawing definitions each giving
-OpenAI's; `MemLp` functions with integral distances carried to `Lp`). (2) That the replay judge now checks the axioms
+OpenAI's; `MemLp` functions with integral distances carried to `Lp`; Steinberg presentations proved isomorphic; the
+Goemans–Linial minimum attained by compactness). O73's, O74's and O75's Theorem 1.1 likewise. O72 is the first family
+of the run with its replay complete (match, axioms with the closures, nanoda, leanchecker 4/4). (2) That the replay judge now checks the axioms
 of every declaration of a program-written closure module, not only the ones its author printed, and accepts an
 instantiation with a frozen theorem only when that theorem is verified on the same line. (3) A generated page,
 `validation/EXTERNAL_REPLAY_STATUS.md`, says from the CI record which outside proofs replayed completely: before this run
@@ -54,11 +61,19 @@ running and its direct differences are not yet read (`runs/2026-12-02T0028Z/drif
 5. O70–O72: brief committed alone (38948f6), readers, readings committed alone (11fa3ae), closures for O70 and O72,
    O71 blocked (Mathlib's `SymmetricPower` has no link to `SymmetricAlgebra`); replays O-lpdim, O-foulkes, O-ptf.
 6. A defect of this run's own gate: under `set -e` a failing `module_axioms.lean` stopped `replay.sh` before it printed
-   the failing declaration (O-kadison); fixed (34bd6f6), re-dispatched.
+   the failing declaration (O-kadison); fixed (34bd6f6), re-dispatched; and the gate now requires the module check's
+   summary line, so a crash midway cannot pass on a partial list (6d9419a).
+7. O73–O75: brief (32230c1) with both manuscripts of CONTENTS item 247; readers; readings committed alone (2ce94bd);
+   closures O73 3/3, O74 Theorem 1.1 3/3, O75 PAPER 1 Theorem 1.1 5/5; replays O-sparsecut, O-halving, O-burnside.
+   Index item 247 re-read by an independent Sonnet reader: residual finiteness and 2-power orders are neither stated
+   nor disclaimed (row O75; the index check's entry corrected, the old entry kept).
+8. Run 2026-12-02T0228Z took the stale `LOCK` for the normal rotation at 02:28Z; from then on this run left `STATE.md`
+   to it.
 
 ## Measure
-- Target O families with all statements closed this run: 4 of 6 (O67, O68, O69, O72); reading theorems closed 33 of
-  37 attempted (O70 8/10, O71 0/4 not attempted beyond the blocker).
+- Target O families read this run: 9 (O67–O75). Headline statements closed by every reader: 7 (O67, O68, O69, O72,
+  O73, O74 Theorem 1.1, O75 PAPER 1); reading theorems closed: 47 (O70 8 of 10; O71 none, blocker).
+- Families DONE (statements closed and replay complete): see the status page; O72 at the time of writing.
 - Replay lines PASSED: 69 of 105 at the start of the run (generated page); see the page for the current count.
 - Gate defects found and fixed in the run: 4 (axiom gate, frozen-name instantiation, library resolution, silent exit).
 
