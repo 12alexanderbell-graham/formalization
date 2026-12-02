@@ -24,10 +24,31 @@ if [ -n "${PIN:-}" ]; then
 else
   LP=$(lake env printenv LEAN_PATH)
 fi
+# The outside project's leanOptions (run 2026-12-02T1228Z, annex LIV): replay.sh writes them into the replay's
+# lakefile (OpenAI: autoImplicit false), so a closure that compiled here with Lean's default autoImplicit failed
+# in the replay (O99 `fin2_eq`, O102 `pv_eq`: "Unknown identifier", closures then on sorryAx). Pass the same
+# options as -D flags to every file elaborated here. LEANOPTS="" disables.
+if [ -z "${LEANOPTS+x}" ]; then
+  LEANOPTS=$(python3 - "$OUT" <<'PY'
+import os, re, sys
+src = sys.argv[1]; t, l = os.path.join(src, 'lakefile.toml'), os.path.join(src, 'lakefile.lean'); opts = []
+if os.path.exists(t):
+    m = re.search(r'^\[leanOptions\]\s*\n(.*?)(?=^\[|\Z)', open(t, encoding='utf-8').read(), flags=re.M | re.S)
+    for ln in (m.group(1).splitlines() if m else []):
+        if '=' in ln and not ln.strip().startswith('#'):
+            k, v = (x.strip().strip('"') for x in ln.split('=', 1)); opts.append(f'-D{k}={v}')
+elif os.path.exists(l):
+    for k, v in re.findall(r'⟨`([\w.]+)\s*,\s*([^⟩]+)⟩', open(l, encoding='utf-8').read()):
+        opts.append(f'-D{k}={v.strip()}')
+print(' '.join(opts))
+PY
+)
+fi
+echo "outside leanOptions: ${LEANOPTS:-none}"
 build() { # module file
   local mod=$1 file=$2 rel=${1//.//}.lean
   mkdir -p "$S/$(dirname "$rel")"; cp "$file" "$S/$rel"
-  LEAN_PATH="$S:$LP" lean --root="$S" -o "$S/${mod//.//}.olean" "$S/$rel" 2>&1 | grep -v "declaration uses .sorry" || true
+  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" -o "$S/${mod//.//}.olean" "$S/$rel" 2>&1 | grep -v "declaration uses .sorry" || true
 }
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
   case "$1" in
@@ -40,5 +61,5 @@ done
 for f in "$@"; do
   echo "== $f"
   cp "$f" "$S/_check.lean"
-  LEAN_PATH="$S:$LP" lean --root="$S" "$S/_check.lean" 2>&1 | grep -E "error|depends on axioms|^  |^⊢" | head -80 || true
+  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" "$S/_check.lean" 2>&1 | grep -E "error|depends on axioms|^  |^⊢" | head -80 || true
 done
