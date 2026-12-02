@@ -12,7 +12,9 @@ Loads the challenge module and the solution module into two separate environment
 every constant DECLARED IN the challenge module:
 - it exists in the solution environment with the same kind, universe parameters and type (Expr
   equality up to binder names);
-- if it is a definition (or opaque), the same value; if an inductive type, the same parameters,
+- if it is a definition (or opaque), the same value — except a definition whose challenge value is
+  `sorry`, which the solution supplies (only its type is compared; its value must be sorry-free with
+  standard axioms, and the line `SUPPLIED by the solution` names it); if an inductive type, the same parameters,
   constructors and recursor types (constructors and recursors are constants of the module and are
   compared by the same loop);
 - if it is one of the named target theorems, the challenge proof is `sorry` and is not compared:
@@ -77,6 +79,7 @@ unsafe def main (args : List String) : IO UInt32 := do
     IO.println s!"skipped {skipped.size} challenge declarations not reachable from the target statements: {skipped.toList}"
     let mut bad := 0
     let mut n := 0
+    let mut supplied : Array Name := #[]
     for ci in consts do
       let c := ci.name
       unless reach.contains c do continue
@@ -93,7 +96,18 @@ unsafe def main (args : List String) : IO UInt32 := do
         else
           match ci, si with
           | .defnInfo a, .defnInfo b =>
-            if !(a.value == b.value) then IO.println s!"VALUE differs: {c}"; bad := bad + 1
+            -- A definition the challenge leaves as `sorry` is one the solution supplies (OpenAI's
+            -- `definition_names`, e.g. `OAI.elementaryPositivityWitness`): its value cannot be compared,
+            -- only its type (checked above). The solution's value must be sorry-free; its axioms are
+            -- checked with the targets' below. Run 2026-12-02T1628Z (annex LIV): O-chromatic run
+            -- 46835883673 failed `VALUE differs` on exactly this, a defect of ours, not of the proof.
+            if a.value.hasSorry || (a.value.getUsedConstants.contains ``sorryAx) then
+              if b.value.hasSorry || (b.value.getUsedConstants.contains ``sorryAx) then
+                IO.println s!"SUPPLIED definition still sorry in the solution: {c}"; bad := bad + 1
+              else
+                IO.println s!"SUPPLIED by the solution (type identical, value the solution's, not compared): {c}"
+                supplied := supplied.push c
+            else if !(a.value == b.value) then IO.println s!"VALUE differs: {c}"; bad := bad + 1
           | .opaqueInfo a, .opaqueInfo b =>
             if !(a.value == b.value) then IO.println s!"VALUE differs: {c}"; bad := bad + 1
           | .inductInfo a, .inductInfo b =>
@@ -114,6 +128,16 @@ unsafe def main (args : List String) : IO UInt32 := do
         let extra := ax.filter fun a => !([``propext, ``Classical.choice, ``Quot.sound].contains a)
         IO.println s!"'{t}' depends on axioms: {ax}"
         if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS {t}: {extra}"; bad := bad + 1
+    -- supplied definitions: standard axioms only (a target statement that mentions one already pulls it
+    -- into the target's axioms; this also covers a supplied definition no target value uses)
+    for c in supplied do
+      let (axs, _) ← (collectAxioms c : CoreM (Array Name)).toIO
+        { fileName := "<compare_decls>", fileMap := default } { env := envS }
+      let extra := axs.toList.filter fun a => !([``propext, ``Classical.choice, ``Quot.sound].contains a)
+      IO.println s!"supplied '{c}' depends on axioms: {axs.toList}"
+      if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS {c}: {extra}"; bad := bad + 1
+    if supplied.size != 0 then
+      IO.println s!"NOTE: {supplied.size} definition(s) supplied by the solution: {supplied.toList}. The targets' meaning depends on the solution's values; a blind reading must be closed against them (or for every value of the definition's type)."
     IO.println (if bad == 0 then "COMPARE OK" else s!"COMPARE FAILED: {bad}")
     return (if bad == 0 then 0 else 1)
   | _ => IO.eprintln "usage: compare_decls <Challenge> <Solution> <thm>..."; return 2
