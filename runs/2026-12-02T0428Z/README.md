@@ -6,7 +6,7 @@ where Mathlib allowed, closed in Lean against the frozen statements: weakly reve
 **DONE**), exponential decay of the 2-D classical O(n) spin system for n ≥ 3 at every temperature (O80, 3/3; replay job
 passed, one leanchecker shard pending), the cotype–cotype conjecture under AP (O81, 3/3, **DONE**), Riesz-transform
 rectifiability in higher codimension (O82, 3/3), the smooth metric with no local isometric immersion (O83, read;
-blocked), symmetric semialgebraic domains (O84, read; blocked), sharp thresholds (O85, read), finite congruence lattices
+blocked), symmetric semialgebraic domains (O84, read; blocked), sharp thresholds (O85, 3/3), finite congruence lattices
 (O86, read), and the square-root degree bound (O87, 3/3, both displays). Earlier families finished: O78 **DONE**
 (readers A and B closed; replay PASSED), O76 closed 3/3 (replay running), O71 reader A closed through a new general
 isomorphism. No mismatch between a frozen statement and its manuscript's theorem was found in these families; the
@@ -55,23 +55,25 @@ Yes on each → its family can be DONE; no → the exact blocker.
    O83 blocked (frozen `mfderiv` on an `Opens` subtype; no Mathlib bridge to `fderiv`, and the unfolding differs from
    the release pin); O84 not attempted (holomorphic rank theorem needed to compare smoothness notions).
 6. **O85–O87** (brief cef804d, readings 512adf4): square-root degree 3/3, both displays (ℤˣ and `true ↦ +1` cubes
-   carried to the frozen cube coefficient by coefficient). O85, O86 closures not attempted this run.
+   carried to the frozen cube coefficient by coefficient); sharp thresholds 3/3 (`Sym2` edges ↔ two-element `Finset`s,
+   commuting with vertex permutations; every μ_p equal, so the quantiles agree). O86 closures not attempted this run.
 7. Pin drift of nine readings classified (`drift/CLASSIFICATION.md`): no meaning change. Annex LIV:
    `scripts/external/drift_fetch.sh` (LEDGER experiment).
 
 ## Measure
 - Target O families DONE: +3 this run (O78, O79, O81); closures: O71 0 → 1/3 readers, O76 0 → 3/3, O78 1 → 3/3
-  readers; nine new families read, five closed 3/3.
+  readers; nine new families read, six closed 3/3.
 - Mathlib gaps turned into reusable proofs: 1 (`SymPowIso`); new recorded gaps: 2 (O83, O84).
 
 ## Next
 For the run that takes over the external test (`STATE.md` 4g):
 1. `python3 scripts/external/replay_status.py`: O-naimark, O-foulkes, O-classicalon (shard 1), O-riesz, O-isometric,
-   O-symdomains, O-threshold, O-congruence, O-sqrtdeg. PASSED + closed + drift classified → DONE (O76, O80, O82, O87).
+   O-symdomains, O-threshold, O-congruence, O-sqrtdeg. PASSED + closed + drift classified → DONE (O76, O80, O82, O85, O87).
    Drift of the six newest readings: `drift.yml` dispatched at 05:45Z; fetch with
    `scripts/external/drift_fetch.sh runs/<run>/drift/ci <run id>`.
-2. O85 (Sym2 edges ↔ card-2 finsets; same weights and quantile) and O86 (algebras, congruences, Γ_S via
-   `SimpleGraph.fromRel` vs `EqvGen` of marked pairs) closures: readings in `runs/2026-12-02T0428Z/O/{threshold,congruence}/`.
+2. O86 closures (algebras on any finite carrier vs `Fin size`, congruences, Γ_S via `SimpleGraph.fromRel` or
+   `ReflTransGen` vs the frozen `EqvGen` of marked ordered pairs; both directions of an iff): readings in
+   `runs/2026-12-02T0428Z/O/congruence/`. O-threshold was re-dispatched with its closure (O85 DONE when it passes).
 3. O83's bridge lemma at the pin (`EXTERNAL_BLOCKERS.md`); O71 readers B and C (averaging Sym^a W ≅ (W^{⊗a})^{S_a}).
 4. Earlier list unchanged: O77 conditional closure, O74 Theorem 1.2, drift proof-erasing fingerprint.
 5. Next unread families smallest first by `family_map.py` (066 skipped as run 1428Z decided): 256, 143, 082 (index-checked
