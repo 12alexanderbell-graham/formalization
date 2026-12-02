@@ -1,0 +1,83 @@
+% Excerpt of preprints (openai/math 3344da5): Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/build/main.tex sha256 967be1ac13fe35f0 lines 58-138; verbatim.
+% --- Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/build/main.tex lines 58-138
+\begin{abstract}
+We prove that every real Banach space with Markov type $p>1$ is
+superreflexive. Together with the known converse, this characterizes
+superreflexivity by nontrivial Markov type. This answers Naor's question:
+every real Banach space with nontrivial Markov type admits an equivalent
+uniformly smooth norm.
+\end{abstract}
+
+\section{Introduction}
+
+A finite Markov chain $(Z_t)_{t\geq0}$ on a set $S$, with transition
+matrix $P$ and initial distribution $\pi$, is \emph{stationary and reversible}
+if
+\[
+ \pi_iP_{ij}=\pi_jP_{ji}\qquad(i,j\in S).
+\]
+A normed space $X$ has \emph{Markov type $p>0$ with constant $0<K<\infty$} if, for
+every such chain, every $f:S\to X$, and every integer $t\geq1$,
+\begin{equation}\label{eq:markov-type}
+ \E\norm{f(Z_t)-f(Z_0)}^p
+ \leq K^p t\,\E\norm{f(Z_1)-f(Z_0)}^p.
+\end{equation}
+A Banach space is \emph{superreflexive} if it admits an equivalent
+uniformly convex norm. Here a norm $|\cdot|$ is equivalent to $\|\cdot\|$
+if $a\|x\|\leq|x|\leq b\|x\|$ for some $a,b>0$; it is uniformly convex
+if, for every $\epsilon\in(0,2]$, there is $\delta>0$ such that
+\[
+ |x|,|y|\leq1,\quad |x-y|\geq\epsilon
+ \quad\Longrightarrow\quad
+ \left|\frac{x+y}{2}\right|\leq1-\delta.
+\]
+
+\begin{theorem}\label{thm:main}
+Every real Banach space with Markov type $p$ for at least one $p>1$
+is superreflexive.
+\end{theorem}
+
+\paragraph{Context and result.}
+Ball introduced Markov type to study Lipschitz extension from metric
+spaces \cite{Ball}. The inequality tests every finite reversible walk,
+so it is a metric property even when the target is a Banach space.
+Superreflexivity, by contrast, is defined through an equivalent norm;
+its metric characterizations are central examples in the Ribe program,
+which seeks metric descriptions of linear-geometric properties.
+Bourgain characterized it by the distortion of finite complete binary trees
+\cite{Bourgain}; finite diamonds provide another metric test
+\cite{JohnsonSchechtman}. Lee, Naor, and Peres introduced Markov
+convexity in their study of tree distortion \cite{LeeNaorPeres}.
+Mendel and Naor later characterized superreflexivity through
+\emph{Markov convexity}, an inequality comparing walks that share their
+past and then evolve independently \cite{MendelNaor}.
+Theorem~\ref{thm:main} identifies what ordinary
+Markov type alone detects for Banach spaces.
+Ordinary Rademacher type, which controls sums with independent random
+signs, does not suffice for this conclusion: James constructed
+nonreflexive spaces of Rademacher type $2$ \cite{JamesType2}.
+
+Naor, Peres, Schramm, and Sheffield showed that uniform smoothness of
+power type $p$ implies Markov type $p$ for $1<p\leq2$ \cite{NPSS}.
+Pisier's power-type renorming theorem \cite{Pisier} therefore gives
+nontrivial Markov type to every superreflexive space; Markov type is
+invariant under equivalent norms. Naor asked whether a Banach space
+could have nontrivial Markov type without an equivalent uniformly smooth
+norm \cite[Question~4]{Naor}. Since equivalent uniformly smooth and
+uniformly convex renormings exist for precisely the superreflexive
+spaces \cite{Pisier}, Theorem~\ref{thm:main} answers this question
+negatively and completes the characterization for real Banach spaces.
+
+The classical structural input is the James--Enflo characterization:
+\begin{equation}\label{eq:superreflexive-characterization}
+ \begin{gathered}
+ X\text{ admits an equivalent uniformly convex norm}\\
+ \Longleftrightarrow\\
+ \text{every Banach space finitely representable in }X
+ \text{ is reflexive}.
+ \end{gathered}
+\end{equation}
+Here $Y$ is \emph{finitely representable} in $X$ if, for every
+finite-dimensional $E\subseteq Y$ and every $\eta>0$, there is an
+injective linear $T:E\to X$ with
+$\norm{T}\norm{T^{-1}}<1+\eta$.

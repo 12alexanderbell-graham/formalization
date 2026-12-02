@@ -1,0 +1,69 @@
+% Excerpt of preprints (openai/math 3344da5): Koebes-Circle-Domain-Conjecture-September-23-2026/build/main.tex sha256 c941395d50c8259d lines 52-55; Koebes-Circle-Domain-Conjecture-September-23-2026/build/sections/00-introduction.tex sha256 6a7ac11107aa5907 lines 1-21; Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/build/main.tex sha256 0042b585db2c92a9 lines 53-58; Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/build/sections/introduction.tex sha256 c28042c7f5330523 lines 1-33; verbatim.
+% --- Koebes-Circle-Domain-Conjecture-September-23-2026/build/main.tex lines 52-55
+\begin{abstract}
+We prove that every domain in the Riemann sphere is conformally equivalent
+to a circle domain, resolving Koebe's circle-domain conjecture positively.
+\end{abstract}
+% --- Koebes-Circle-Domain-Conjecture-September-23-2026/build/sections/00-introduction.tex lines 1-21
+\section{Introduction}\label{sec:introduction}
+
+A \emph{domain} is a nonempty connected open set. A \emph{circle domain}
+in the Riemann sphere $\Chat$ is a domain whose complementary components
+are closed round disks or single points. Koebe's
+\emph{Kreisnormierungsproblem}, posed in 1908 \cite{Koebe1908}, asks
+whether every planar domain has such a conformal model.
+
+\begin{theorem}[Circle-domain uniformization]\label{thm:main}
+Every nonempty connected open set $G\subset\Chat$ is conformally equivalent
+to a circle domain.
+\end{theorem}
+
+This proves Koebe's conjecture in its unrestricted form.  The difficulty
+is to control all complementary components at once.
+There may be uncountably many of them, with no regularity or separation.
+Even when finitely connected approximations have round complementary
+disks, a limiting complementary component can contain more than the
+disk obtained by following one of those disks to the limit. The proof
+must rule out that excess and also control components for which no disk
+has been followed.
+% --- Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/build/main.tex lines 53-58
+\begin{abstract}
+We prove that a circle domain with conformally removable boundary is
+conformally rigid, with no restriction on the number of complementary
+components. This establishes the removability-to-rigidity direction of
+the He--Schramm Conjecture.
+\end{abstract}
+% --- Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/build/sections/introduction.tex lines 1-33
+\section{Introduction}
+
+A circle domain is a nonempty connected open subset of the Riemann
+sphere $\Chat=\C\cup\{\infty\}$ whose complementary components are
+points or closed round disks; the complement may be empty.  Circle
+boundaries give a particularly concrete conformal model of a plane
+domain.  Their usefulness depends on two separate questions: whether
+such a model exists, and whether its conformal structure determines
+its placement in the sphere up to a M\"obius transformation.  This paper
+addresses the second question under conformal removability of the
+boundary.
+
+A compact set $E\subset\Chat$ is \emph{conformally removable} if every
+orientation-preserving homeomorphism of the sphere that is conformal
+on $\Chat\setminus E$ is M\"obius.  A circle domain is
+\emph{conformally rigid} if every conformal equivalence from it onto
+another circle domain is the restriction of a M\"obius transformation.
+The definitions have different starting data: removability concerns a
+map already defined on the sphere, whereas rigidity concerns only a
+map between the domains.
+
+\begin{theorem}\label{thm:main}
+Every circle domain with conformally removable boundary is conformally
+rigid.  More explicitly, if $\Omega,\Omega'\subset\Chat$ are circle
+domains, $\partial\Omega$ is conformally removable, and
+$f\colon\Omega\to\Omega'$ is a conformal equivalence, then there is a
+M\"obius transformation $M$ such that $f=M|_\Omega$.
+\end{theorem}
+
+The theorem allows arbitrary cardinality of the complementary component
+set.  The required boundary control is a conclusion of the argument;
+no boundary extension of $f$ is part of the hypothesis.
+

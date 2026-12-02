@@ -1,0 +1,69 @@
+% Excerpt of preprints (openai/math 3344da5): A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/build/main.tex sha256 061331dc36197251 lines 7-14; A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/build/sections/01-introduction.tex sha256 0f4e559ec564a15b lines 1-58; verbatim.
+% --- A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/build/main.tex lines 7-14
+\begin{abstract}
+We prove a uniform \(L^2\) bound for the Hilbert transform along a
+Lipschitz unit vector field in the plane, with integration restricted
+to a fixed absolute multiple of the reciprocal Lipschitz seminorm.
+The bound is uniform in the inner truncation and holds for fields
+depending on both coordinates. This gives an affirmative answer to
+Stein's weak-\((2,2)\) conjecture.
+\end{abstract}
+% --- A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/build/sections/01-introduction.tex lines 1-58
+\section{Short transforms and band reduction}
+\label{intro:section}
+
+Let \(v:\R^2\to S^1\) be a Lipschitz unit vector field. For
+\(0<\epsilon<a\), define the short directional Hilbert transform by
+\[
+ H_{v,a}^{\epsilon}f(x)
+ =\int_{\epsilon<|t|<a}f(x-tv(x))\,\frac{\mathrm dt}{t}.
+\]
+The direction is held fixed at the output point \(x\): the integral
+samples the straight line through \(x\) in direction \(v(x)\).
+For \(f\in\mathcal S(\R^2)\), the symmetric principal value
+\(H_{v,a}f=\lim_{\epsilon\downarrow0}H_{v,a}^{\epsilon}f\)
+exists at every point, since
+\(f(x-tv(x))-f(x+tv(x))=O_x(|t|)\) near zero.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants \(a_*\in(0,1/2)\) and \(C_*<\infty\)
+such that every Lipschitz field \(v:\R^2\to S^1\) with
+\(\Lip(v)\le1\) satisfies
+\[
+ \sup_{0<\epsilon<a_*}
+ \norm{H_{v,a_*}^{\epsilon}f}_{L^2(\R^2)}
+ \le C_*\norm{f}_{L^2(\R^2)}
+ \qquad(f\in\mathcal S(\R^2)).
+\]
+Its symmetric principal value therefore satisfies
+\[
+ \norm{H_{v,a_*}f}_2\le C_*\norm f_2,
+ \qquad
+ \big|\{x:|H_{v,a_*}f(x)|>\lambda\}\big|
+ \le C_*^2\lambda^{-2}\norm f_2^2
+ \quad(\lambda>0).
+\]
+\end{theorem}
+
+Both coordinates may enter the field arbitrarily subject to the
+Lipschitz bound. The supremum in the theorem is outside the norm,
+so its first assertion is a uniform operator bound for each inner
+truncation. The principal-value assertion is stated on Schwartz
+functions and gives an \(L^2\)-bounded extension by density.
+
+The outer length has a natural scaling. If \(L_v=\Lip(v)>0\), put
+\(\widetilde v(X)=v(X/L_v)\) and
+\(\widetilde f(X)=f(X/L_v)\). Then \(\Lip(\widetilde v)=1\), and
+changing variables \(s=L_vt\) gives
+\[
+ H_{v,a_*/L_v}^{\epsilon}f(x)
+ =H_{\widetilde v,a_*}^{L_v\epsilon}\widetilde f(L_vx),
+ \qquad \norm{\widetilde f}_2=L_v\norm f_2.
+\]
+The theorem thus has the same constant at outer length \(a_*/L_v\).
+If \(L_v=0\), the field is constant. Rotation and Fubini reduce its
+transform, for any finite outer length, to the one-dimensional
+Hilbert transform. These conventions distinguish the short-scale
+assertion from an estimate at arbitrary outer lengths for varying
+fields.
+
