@@ -1,0 +1,48 @@
+% Excerpt of preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026/build (openai/math 3344da5): preamble.tex sha256 d617f7ccd5491bd5 lines 24-27; paper.tex sha256 03a86ec263368a5b lines 8-15; introduction.tex sha256 20c38225ddad9514 lines 1-9; introduction.tex sha256 20c38225ddad9514 lines 29-54; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\begin{abstract}
+Starting from the complete graph on $n$ vertices, repeatedly remove the three
+edges of a uniformly chosen remaining triangle. We prove that the number of
+edges left at termination, divided by $n^{3/2}$, converges in $L^2$ to
+$1/(2\sqrt2)$. This proves the triangle case of the sharp-constant conjecture
+of Joos and K\"uhn. In particular, the same limit holds in probability and
+for the normalized expectation.
+\end{abstract}
+\section{Introduction}
+\label{sec:introduction}
+
+Begin with the complete graph $K_n$. At each step, choose uniformly from
+the triangles whose three edges are still present, and delete those edges.
+Stop when no triangle remains. The removed triangles form an edge-disjoint
+packing; the edges left over form its \emph{leave}. Let $F_n$ be the number
+of edges in this terminal graph. The problem is to determine the typical
+size of this leave, including its leading constant.
+hypergraphs, including pseudorandom starting hypergraphs
+\cite[Theorems~1.2--1.3]{joosKuehn2025}. Their Conjecture~16.2 predicts
+an asymptotic constant for the terminal leave; its triangle specialization
+is $1/(2\sqrt2)$ in probability. The following theorem proves this
+triangle case with $L^2$ convergence. Numbered references to Joos and
+K\"uhn refer throughout to version~2.
+
+\begin{theorem}\label{thm:main}
+For the uniform triangle-removal process starting from $K_n$,
+\[
+ \E\left[\left(\frac{F_n}{n^{3/2}}-
+                   \frac1{2\sqrt2}\right)^2\right]\longrightarrow0.
+\]
+In particular,
+\[
+ \frac{F_n}{n^{3/2}}\xrightarrow{\Prb}\frac1{2\sqrt2},
+ \qquad
+ \frac{\E F_n}{n^{3/2}}\longrightarrow\frac1{2\sqrt2}.
+\]
+\end{theorem}
+
+The only external proof input is the early-prefix control from
+Joos and K\"uhn, specialized in Section~\ref{sec:prefix}. All subsequent
+continuation estimates are proved here. The theorem concerns removal
+from $K_n$; it does not assert a sharp constant for arbitrary starting
+graphs or for general hypergraph removal, or a fluctuation law.

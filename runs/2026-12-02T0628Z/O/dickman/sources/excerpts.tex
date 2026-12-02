@@ -1,0 +1,75 @@
+% Excerpt of preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/build (openai/math 3344da5): preamble.tex sha256 98739a13009689f9 lines 21-33; main.tex sha256 6ac6c38624865002 lines 8-14; sections/introduction.tex sha256 325f5d0b8e99aa3c lines 1-54; verbatim.
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\whZ}{\widehat{\mathbb Z}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pplus}{P^+}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\begin{abstract}
+Let $P^+(n)$ denote the largest prime factor of $n$. We prove that
+$\log P^+(n)/\log n$ and $\log P^+(n+1)/\log n$ are asymptotically
+independent in ordinary natural density, with Dickman marginals. This resolves the Erd\H{o}s--Pomerance
+joint Dickman conjecture positively and implies that the ordering
+$P^+(n)<P^+(n+1)$ has natural density $1/2$.
+\end{abstract}
+\section{Introduction}\label{sec:introduction}
+
+For an integer $n\geq2$, let $\Pplus(n)$ denote its largest prime divisor,
+and put $\Pplus(1)=1$.  The Dickman--de Bruijn function $\rho$ is the
+continuous function on $[0,\infty)$ determined by
+\[
+ \rho(u)=1\quad(0\leq u\leq1),\qquad
+ u\rho'(u)=-\rho(u-1)\quad(u>1).
+\]
+The classical theory of smooth
+numbers, beginning with Dickman and developed by Ramaswami and
+de Bruijn~\cite{Dickman1930,Ramaswami1949,deBruijn1951}, gives
+\[
+ \frac1X\#\{n\leq X:\Pplus(n)\leq X^a\}
+ \longrightarrow \rho(1/a)\qquad(0<a\leq1).
+\]
+Our result identifies the joint law at two consecutive integers.
+
+\begin{theorem}[Joint Dickman law]\label{thm:main}
+For every fixed $a,b\in(0,1)$,
+\[
+ \lim_{X\to\infty}\frac1X
+ \#\{2\leq n\leq X:\Pplus(n)\leq n^a,
+                         \ \Pplus(n+1)\leq n^b\}
+ =\rho(1/a)\rho(1/b).
+\]
+Here the limit is taken over all real $X$, with ordinary, unweighted
+counting.
+\end{theorem}
+
+Thus $\log\Pplus(n)/\log n$ and $\log\Pplus(n+1)/\log n$ have, in natural
+density, independent limiting distributions with distribution function
+$a\mapsto\rho(1/a)$, continuously extended to $[0,1]$.
+Section~\ref{sec:distribution} proves the corresponding law with fixed
+thresholds $X^a,X^b$, derives the displayed moving-threshold statement,
+and identifies this continuous limiting law.  Inclusion--exclusion using
+the fixed-threshold law and its marginals gives the upper-tail independence conjecture of
+Erd\H{o}s and Pomerance~\cite[p.~311]{ErdosPomerance1978}.
+
+The comparison conjecture usually attributed to Erd\H{o}s and Tur\'an is
+a consequence, rather than a separate main theorem.
+
+\begin{corollary}\label{cor:comparison}
+One has
+\[
+ \lim_{X\to\infty}\frac1X
+ \#\{2\leq n\leq X:\Pplus(n)<\Pplus(n+1)\}=\frac12.
+\]
+The reverse ordering has the same natural density.
+\end{corollary}
+
+The limiting marginal is continuous, so its product measure gives zero
+mass to the diagonal; symmetry then gives the corollary.  In particular,
+no quantitative separation estimate is needed for this deduction.

@@ -1,0 +1,36 @@
+% Excerpt of preprints/A-translational-tile-with-no-fully-periodic-tiling-in-dimension-three-September-23-2026/build (openai/math 3344da5): paper.tex sha256 1c709c46640250f3 lines 51-58; paper.tex sha256 1c709c46640250f3 lines 67-85; sections/01-introduction.tex sha256 2f43028b395da67a lines 1-8; verbatim.
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Zmod}[1]{\Z/#1\Z}
+\newcommand{\Fp}{\mathbb F_p}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\begin{abstract}
+We construct a finite translational tile in $\Z^3$ that admits tilings but no fully periodic tiling. Its unit-cube thickening has the same property in $\R^3$, even when arbitrary real translations are allowed. This gives a negative resolution of the periodic tiling conjecture in dimension three.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+For subsets $A,F$ of an abelian group $G$, write $A\oplus F=G$ when every element of $G$ has a unique expression $a+f$ with $a\in A$ and $f\in F$. A finite nonempty set $F$ is a \emph{translational tile} if such a set $A$ exists. A tiling is \emph{fully periodic} if $A$ is invariant under a subgroup of finite index in $G$. In $\R^3$, a bounded measurable set of positive measure tiles by translations when its translates partition space up to null sets; full periodicity means that its translation set is invariant under a lattice of full rank. Throughout this paper, ``periodic'' means fully periodic.
+
+The periodic tiling conjecture asks whether every translational tile
+admits a periodic tiling. An explicit Euclidean formulation appears in
+\citet[p.~346]{LagariasWang}. Our conclusion in dimension three is the
+following.
+
+\begin{theorem}\label{thm:main}
+There is a finite nonempty set $T\subset\Z^3$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T$ tiles $\Z^3$ by translations, but no translation set $A$ with $A\oplus T=\Z^3$ is invariant under a subgroup of finite index in $\Z^3$;
+\item the set $\Omega=T+[0,1]^3$ tiles $\R^3$ by translations up to null sets, but no such tiling has a translation set invariant under a lattice of full rank in $\R^3$.
+\end{enumerate}
+\end{theorem}
+The distinction between a tile and a particular tiling is essential: a tile
+may admit both periodic and nonperiodic translation sets.  The theorem
+excludes every periodic translation set for the constructed tile.
+For lattice tilings, dimension three is the smallest possible dimension
+for this conclusion. Newman's finite-state argument shows that the
+translation set of every tiling of $\Z$ by a finite tile is periodic
+\citep[proof of Theorem~2]{Newman}. Bhattacharya proved that every finite tile of $\Z^2$
+admits a periodic tiling \citep[Theorem~1.1]{Bhattacharya}.  Greenfeld and Tao subsequently
