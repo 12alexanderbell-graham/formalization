@@ -1,0 +1,28 @@
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Formulas/BooleanCircuits.lean:451	attribute [-simp] equal_eval all_eval any_eval and_eval or_eval neg_eval
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Formulas/BooleanCircuits.lean:616	attribute [-simp] less_eval
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Frames/ElementaryFrames.lean:10	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:167	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:284	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+custom syntax	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:641	local notation "" => E (R := R) (ι := ι ⊕ Fin 1)
+custom syntax	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:642	local notation "" => FrameStabilizer.base (ι := ι) (κ := Fin 1) ε
+custom syntax	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:645	local notation "" => MulAction.stabilizer G x₀
+custom syntax	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:646	local notation "" => FrameStabilizer.A (ι := ι) (κ := Fin 1) ε
+custom syntax	OAI/GroupTheory/PeriodicGroups/Homology/FiniteNormalHomology.lean:647	local notation "" => FrameStabilizer.b (ι := ι) (κ := Fin 1) ε
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Homology/LocallyFiniteActions.lean:63	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+unsafe/opaque/partial	OAI/GroupTheory/PeriodicGroups/Machines/TimedExecution.lean:394	opaque coding : OneTape.Coding Γ Q := OneTape.Coding.oneHot blank
+unsafe/opaque/partial	OAI/GroupTheory/PeriodicGroups/Machines/TimedExecution.lean:395	opaque localCircuit : coding.Realization δ := coding.realization δ
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/FinitePresentation.lean:312	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/FinitePresentation.lean:388	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/FinitePresentation.lean:475	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/MatrixStabilizers.lean:223	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/MatrixStabilizers.lean:357	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/MatrixStabilizers.lean:384	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/MatrixStabilizers.lean:537	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/SmallFaithful.lean:9	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/SmallFaithful.lean:101	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/SmallFaithful.lean:139	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/SmallSwapActions.lean:10	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Presentation/SmallSwapActions.lean:391	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+instance attribute change	OAI/GroupTheory/PeriodicGroups/Steinberg/DiagonalActions.lean:151	attribute [-instance] Finset.Subtype.fintype Finset.fintypeCoeSort
+# closure: 63 files, 38076 lines; external packages: {'Mathlib': 63}
+# hits: custom syntax 5, instance attribute change 19, unsafe/opaque/partial 2
