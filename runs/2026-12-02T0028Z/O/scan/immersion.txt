@@ -1,0 +1,6 @@
+custom syntax	OAI/Geometry/SurfaceImmersion/Correction/BoundedSurfaceCorrection.lean:16	local notation "" => JetVelocityCoordinates.toEuclidean
+custom syntax	OAI/Geometry/SurfaceImmersion/Geometry/SurfaceMetricExpansion.lean:15	local notation "" => JetVelocityCoordinates.toEuclidean
+custom syntax	OAI/Geometry/SurfaceImmersion/Primitive/SurfaceVelocityFamily.lean:16	local notation "" => JetVelocityCoordinates.toEuclidean
+custom syntax	OAI/Geometry/SurfaceImmersion/Primitive/SurfaceVelocityIdentities.lean:13	local notation "" => JetVelocityCoordinates.toEuclidean
+# closure: 1883 files, 167865 lines; external packages: {'Mathlib': 130, 'SphereEversion': 2}
+# hits: custom syntax 4

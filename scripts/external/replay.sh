@@ -258,11 +258,15 @@ for e in ${EXTRA:-}; do
   lake build "$mod" > "build_$mod.log" 2>&1 || { tail -30 "build_$mod.log"; echo "FAIL: build $mod"; exit 1; }
   lake env lean "${mod//.//}.lean" > "check_$mod.log" 2>&1 || true
   if grep -q "error" "check_$mod.log"; then cat "check_$mod.log"; echo "FAIL: $mod has errors"; exit 1; fi
-  # blind readings are statements with `sorry` by design: no axiom check; every other extra module
-  # (closures, pins) must print its axioms and they must be standard
+  # blind readings are statements with `sorry` by design: no axiom check; for every other extra module
+  # (closures, pins) the axioms of EVERY declaration it makes are enumerated by module_axioms.lean and
+  # must be standard (run 2026-12-02T0028Z: a helper module with no `#print axioms` line failed, and a
+  # closure printing only some of its theorems' axioms would have passed with the rest unchecked)
   case "$mod" in
     Readings.*) ;;
-    *) python3 "$HERE/check_axioms.py" "check_$mod.log" || { echo "FAIL: $mod axioms"; exit 1; } ;;
+    *) lake env lean --run "$HERE/module_axioms.lean" "$mod" > "axioms_$mod.log" 2>&1; tail -1 "axioms_$mod.log"
+       python3 "$HERE/check_axioms.py" "axioms_$mod.log" && ! grep -q "AXIOM DECLARED" "axioms_$mod.log" \
+         || { grep -E "NON-STANDARD|AXIOM DECLARED" "axioms_$mod.log"; echo "FAIL: $mod axioms"; exit 1; } ;;
   esac
   grep "depends on axioms" "check_$mod.log" || true
 done

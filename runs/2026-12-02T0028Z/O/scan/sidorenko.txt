@@ -1,0 +1,3 @@
+custom syntax	OAI/Combinatorics/Sidorenko/Orbits.lean:802	local notation "" => (canonicalSymplectic (K := K) (V := V))
+# closure: 35 files, 23761 lines; external packages: {'Mathlib': 1}
+# hits: custom syntax 1
