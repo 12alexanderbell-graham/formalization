@@ -1,0 +1,79 @@
+% Excerpt of preprints/A-C1-Counterexample-to-the-Entropy-Conjecture-September-25-2026/build/source (openai/math 3344da5): main.tex sha256 573a9c7a44c7b7ff lines 39-115; verbatim.
+% --- main.tex lines 39-115
+\begin{abstract}
+We disprove the general \(C^1\) self-map formulation of Shub's entropy
+conjecture. We construct a noninvertible \(C^1\) self-map of a compact
+smooth manifold without boundary whose topological entropy is zero,
+while its action on second real homology has eigenvalue \(2\). Thus the
+topological entropy is strictly smaller than the logarithm of the
+homological spectral radius.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Let \(M\) be a nonempty compact smooth manifold and let \(f:M\to M\) be
+continuous. For a compatible metric \(d\), write
+\[
+ d_n(x,y)=\max_{0\le j<n}d(f^j(x),f^j(y)),
+\]
+and let \(s_f(n,\varepsilon)\) be the largest cardinality of a set whose
+distinct points satisfy \(d_n(x,y)>\varepsilon\). The topological entropy is
+\[
+ \htop(f)=\lim_{\varepsilon\downarrow0}
+ \limsup_{n\to\infty}\frac1n\log s_f(n,\varepsilon).
+\]
+It is independent of \(d\). Throughout, homology means singular homology
+with real coefficients. The induced map \(f_*\) acts on the finite-dimensional
+space
+\[
+ H_*(M;\R)=\bigoplus_{k=0}^{\dim M}H_k(M;\R),
+\]
+and \(\rho(f_*)\) denotes its spectral radius.
+
+Shub's entropy conjecture relates orbit complexity to the growth visible
+in homology \cite{Shub1974}. Shub's later account explicitly includes
+endomorphisms as well as diffeomorphisms and distinguishes the earlier
+Lipschitz counterexamples discussed by Pugh from the \(C^1\) question
+\cite[Section~2]{Shub2007}.
+In the general \(C^1\) self-map formulation recorded by
+Saghin and Xia \cite[Conjecture~1]{SaghinXia2010}, it asks whether
+\begin{equation}\label{eq:conjecture}
+ \htop(f)\ge \log\rho(f_*)
+\end{equation}
+holds for every \(C^1\) map of a compact smooth manifold without boundary.
+Several positive results mark the scope of this question. Manning's
+inequality controls the action on \(H_1(M;\R)\) for every continuous
+map \cite{Manning1975,Manning1976}. Misiurewicz and Przytycki's
+\(C^1\) lower bound concerns topological degree, hence top-dimensional
+homology \cite{MisiurewiczPrzytycki1977,Manning1976}. Yomdin proved
+\eqref{eq:conjecture} for \(C^\infty\) maps by controlling homological
+growth through volume growth \cite{Yomdin1987}. Gromov explains the
+regularity estimates and their \(C^\infty\) consequence
+\cite[Sections~2.2--2.3]{Gromov1987}.
+Among restricted \(C^1\) classes, Saghin and Xia proved the bound for
+partially hyperbolic diffeomorphisms with one-dimensional center
+\cite[Theorem~1]{SaghinXia2010}; Liao, Viana, and Yang established it
+for diffeomorphisms away from homoclinic tangencies
+\cite[Theorem~A]{LiaoVianaYang2013}.
+None of these statements covers the combination of finite regularity,
+noninvertibility, and intermediate-degree homology used below.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:main}
+There are a positive integer \(q\) and a \(C^1\) self-map \(f\) of the
+compact smooth manifold
+\[
+ M=(\R/100\Z)\times(S^2)^{q+1}
+\]
+such that \(\htop(f)=0\) and \(f_*:H_2(M;\R)\to H_2(M;\R)\) has
+eigenvalue \(2\). In particular,
+\[
+ \htop(f)=0<\log 2\le \log\rho(f_*).
+\]
+\end{theorem}
+
+Thus the general \(C^1\) self-map formulation of the entropy conjecture
+has a negative answer. The map in Theorem~\ref{thm:main} is noninvertible,
+and its detected eigenvalue lies in \(H_2\) while
+\(\dim M=2q+3\ge5\). Thus it does not conflict with the first-homology or
+top-dimensional positive results.

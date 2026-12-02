@@ -1,0 +1,96 @@
+% Excerpt of preprints/Polynomial-removal-fails-for-ordered-binary-matrices-September-25-2026/build (openai/math 3344da5): paper.tex sha256 c064cb2b0696fc0e lines 34-40; sections/01-introduction.tex sha256 88d6ccc55361ba04 lines 1-47; sections/02-construction.tex sha256 19dbe8eea7abc516 lines 1-38; verbatim.
+% --- paper.tex lines 34-40
+\begin{abstract}
+We construct a fixed $66\times66$ binary matrix for which ordered matrix
+removal has no polynomial bound. This disproves the polynomial ordered
+binary matrix-removal conjecture. Ordered copies preserve the separate
+row and column orders and match both zeros and ones; removal permits
+changing entries in either direction.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-47
+\section{Introduction}
+\label{sec:introduction}
+
+A binary matrix has both a row order and a column order. For a fixed
+binary $k\times k$ matrix $H$, an \emph{ordered copy} of $H$ in a binary
+$n\times n$ matrix $A$ is a choice
+\[
+ r_1<\cdots<r_k,\qquad c_1<\cdots<c_k
+\]
+with $A(r_i,c_j)=H(i,j)$ for every $i,j\in[k]$, where
+$[k]=\{1,\ldots,k\}$. Thus a copy matches the zeros as well as the ones,
+and the row and column choices are independent. Write $N_H(A)$ for the
+number of such copies and call $A$ \emph{$H$-free} if $N_H(A)=0$.
+The normalized distance from $H$-freeness is
+\[
+ \operatorname{dist}_H(A)
+ =\frac1{n^2}\min_{B\text{ is }H\text{-free}}
+   |\{(r,c)\in[n]^2:A(r,c)\ne B(r,c)\}|,
+\]
+where the minimum is over binary $n\times n$ matrices. Every cell may be
+changed, in either direction. We say that $A$ is $\epsilon$-far from
+being $H$-free when $\operatorname{dist}_H(A)\ge\epsilon$.
+
+The polynomial ordered binary matrix-removal conjecture asserts that
+for each fixed $H$ there are constants $c_H,C_H>0$ such that, for every
+integer $n\ge1$, every $0<\epsilon<1$, and every binary $n\times n$ matrix $A$,
+\[
+ N_H(A)\ge c_H\epsilon^{C_H}n^{2k}
+ \quad\text{whenever}\quad \operatorname{dist}_H(A)\ge\epsilon.
+\]
+We disprove this conjecture with an explicit pattern of size $66$.
+
+\begin{theorem}\label{thm:main}
+There is a fixed binary $66\times66$ matrix $H$ with the following
+property. For every integer $h\ge1$, put
+\[
+ n_h=(386h+2)2^h,\qquad \epsilon_h=(386h+2)^{-2}.
+\]
+There is a binary $n_h\times n_h$ matrix $A_h$ such that
+\[
+ \operatorname{dist}_H(A_h)\ge\epsilon_h,
+ \qquad
+ \frac{N_H(A_h)}{n_h^{132}}\le\epsilon_h2^{-h}.
+\]
+Consequently, no positive constants $c,C$ give a polynomial removal
+bound for this fixed $H$.
+\end{theorem}
+% --- sections/02-construction.tex lines 1-38
+\section{A fixed pattern and its tree matrices}
+\label{sec:construction}
+
+We specify a binary pattern of size $66$ and an ordered binary matrix
+$A_h$ for each integer $h\ge1$.  The pattern consists of a $64\times64$
+block and two additional rows and columns.  The matrices $A_h$ place
+copies of that block before positions indexed by a binary tree.
+
+\subsection{The pattern}
+
+Set $s=64$.  For $0\le a<32$ and $1\le b\le5$, let
+\[
+ \eta_b(a)=\left\lfloor\frac{a}{2^{5-b}}\right\rfloor\bmod2,
+\]
+so $(\eta_1(a),\ldots,\eta_5(a))$ lists the five-bit words in
+lexicographic order.  Define $S\in\{0,1\}^{[s]\times[s]}$ by
+\[
+ S(u,v)=
+ \begin{cases}
+  \eta_{v-59}(u-33),&33\le u\le64,\quad60\le v\le64,\\
+  \mathbf1[u\ne v],&\text{otherwise}.
+ \end{cases}
+\]
+Let $e_1,e_2$ be the first two standard basis vectors of $\mathbb R^s$.
+The fixed pattern and its lower-right block are
+\begin{equation}
+ H=
+ \begin{pmatrix}
+  S&e_1&e_2\\
+  e_1^{\mathsf T}&1&0\\
+  e_2^{\mathsf T}&1&1
+ \end{pmatrix},
+ \qquad
+ P=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+ \qquad k=s+2=66.
+ \label{eq:pattern-definition}
+\end{equation}
+We call $S$ the \emph{anchor} and $P$ the \emph{body} of $H$.

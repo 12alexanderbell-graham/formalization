@@ -1,0 +1,62 @@
+% Excerpt of preprints/The-second-Kahn-Kalai-conjecture-September-24-2026/build/source (openai/math 3344da5): main.tex sha256 69617d29404e9570 lines 40-47; sections/introduction.tex sha256 eb61a63d4fac599a lines 1-51; verbatim.
+% --- main.tex lines 40-47
+\begin{abstract}
+We prove the second Kahn--Kalai conjecture. For every finite simple graph
+$H$ with $h\ge1$ edges and at most $n$ vertices, the threshold for
+$G(n,p)$ to contain an ordinary copy of $H$ is at most
+$C p_{\mathrm E}(n,H)(1+\log_2 h)$, where $C$ is universal.
+Here $p_{\mathrm E}(n,H)$ is the least density at which every subgraph
+of $H$ has expected copy count at least one half.
+\end{abstract}
+% --- sections/introduction.tex lines 1-51
+\section{Graph thresholds and the main result}\label{sec:introduction}
+
+When does a random graph contain a prescribed graph? A necessary
+condition is that each subgraph of the target have a reasonable expected
+number of copies. Kahn and Kalai~\cite{KK07} conjectured
+that this elementary obstruction determines the containment threshold
+within a logarithmic factor, uniformly over the target graph. We prove
+this conjecture, with the logarithm depending on the number of target
+edges.
+
+For finite simple graphs $G$ and $F$, write $N(G,F)$ for the number of
+subgraphs of $G$ isomorphic to $F$. These are ordinary copies: additional
+edges between the chosen vertices are allowed. Let $G(n,p)$ be the
+random graph on $[n]=\{1,\ldots,n\}$ in which each edge is present
+independently with probability $p$. For a graph $H$ with at least one
+edge and at most $n$ vertices, define
+\begin{align*}
+ \pc(n,H)
+ &=\inf\{p\in[0,1]:\PP(N(G(n,p),H)>0)\ge\tfrac12\},\\
+ \pE(n,H)
+ &=\inf\{p\in[0,1]:\EE N(G(n,p),F)\ge\tfrac12
+                 \text{ for every subgraph }F\subseteq H\}.
+\end{align*}
+The first quantity is the containment threshold; the second is the
+\emph{graph expectation threshold}. Both infima are attained, since the
+relevant probabilities and expectations are continuous, there are only
+finitely many constraints, and $p=1$ satisfies all of them. The
+single-edge constraint gives $\pE(n,H)>0$. If $H$ appears with
+probability at least one half, then so does every $F\subseteq H$, and
+its expected count is at least one half. Thus $\pE(n,H)\le\pc(n,H)$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ and every finite simple graph $H$ with $h=e(H)\ge1$
+edges and at most $n$ vertices,
+\begin{equation}\label{eq:stronger}
+ \pc(n,H)\le
+ \min\{1,\;2048\ee^{50}\pE(n,H)(1+\log_2 h)\}.
+\end{equation}
+In particular,
+\[
+ \pc(n,H)\le6144\ee^{50}\pE(n,H)\log_2 n.
+\]
+\end{theorem}
+
+Here $\ee$ is the base of the natural logarithm. The constants are
+explicit and universal; the graph $H$ may vary with $n$.
+Kahn and Kalai use expected count one in their formulation. Replacing
+one half by one changes the graph expectation threshold by a factor
+between one and two: for each subgraph with $r\ge1$ edges its expected
+count is proportional to $p^r$, so its constraint changes by
+$2^{1/r}\le2$. This normalization therefore gives the same conjecture.
