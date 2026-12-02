@@ -32,10 +32,15 @@ REPO = '12alexanderbell-graham/formalization'
 
 
 def api(path):
-    out = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
-    if out.returncode != 0:
-        return None
-    return json.loads(out.stdout)
+    # Run 2026-12-02T1628Z (annex LIV): the API answered HTTP 502 for minutes at a time on 2026-12-02; one failed
+    # page silently dropped a whole run's jobs and turned RUNNING/PARTIAL lines into NONE. Retry, then stop loudly.
+    import time
+    for attempt in range(6):
+        out = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
+        if out.returncode == 0:
+            return json.loads(out.stdout)
+        time.sleep(10 * (attempt + 1))
+    sys.exit(f'cannot read {path} from the GitHub API after 6 attempts: the page would be incomplete, not written')
 
 
 def log_reason(job_id):
@@ -74,11 +79,13 @@ def main():
     for r in runs:
         jobs, p = [], 1
         while True:
-            d = api(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100&page={p}&filter=all")
+            # per_page=30: on runs with several attempts the API answered 502 to pages of 100 every time (run
+            # 46783431424, 2026-12-02 20:20Z) and 200 to pages of 30
+            d = api(f"repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=30&page={p}&filter=all")
             if not d:
                 break
             jobs += d['jobs']
-            if len(d['jobs']) < 100:
+            if len(d['jobs']) < 30:
                 break
             p += 1
         # Run 2026-12-02T1628Z (annex LIV): a lost leanchecker shard is re-run alone (`gh api -X POST
