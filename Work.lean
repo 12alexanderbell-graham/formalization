@@ -622,6 +622,7 @@ import Work.Math.GSymFree
 import Work.Quantum.H2Tail
 import Work.Quantum.H2PlusBlindClosed
 import Work.Quantum.H2PlusBlindBClosed
+import Work.Quantum.H2PlusRegular
 import Work.Quantum.PSeries
 import Work.Quantum.FluxSeries
 import Work.Quantum.GeomBound
