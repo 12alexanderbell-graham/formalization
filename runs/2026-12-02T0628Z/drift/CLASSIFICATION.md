@@ -21,3 +21,12 @@ exists. Note for O90 (triangular Hilbert, this run): this repository's `eLpNorm`
 strongly measurable; if the pin's is not, readers A and B of O90 differ in meaning only on such functions, and their
 closure uses the frozen a.e. measurability of the maximal function, so it holds under either definition. Its drift
 report (dispatched 07:1xZ for Readings.kervaire, lienard, trihilbert) is classified by the run that fetches it.
+
+## Drift run 46830230501 (Readings.kervaire, lienard, trihilbert; this run's readings)
+
+| family (report) | definition | classification | reason |
+|---|---|---|---|
+| O88 kervaire | none | — | |
+| O89 lienard | none | — | |
+| O90 trihilbert | `ite` | kept | Lean core |
+| O90 trihilbert | `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | as O70, O82; `MeasureTheory.eLpNorm` itself is not a direct difference |

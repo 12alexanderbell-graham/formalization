@@ -40,6 +40,11 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      # Run 2026-12-02T0628Z (annex LIV, LEDGER): a full re-replay of every manifest line (run 46784484141, 116
+      # jobs) held all 20 concurrent runners for over six hours, so targeted dispatches of new verdicts and the
+      # Lean judge queued behind it. At most 6 replay and 8 leanchecker jobs of one run at a time leave runners
+      # free for other runs; nothing is skipped, a large run only takes longer.
+      max-parallel: 6
       matrix:
         name: ${{ fromJSON(needs.list.outputs.names) }}
     steps:
@@ -119,6 +124,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
         name: ${{ fromJSON(needs.list.outputs.names) }}
         shard: [1, 2, 3, 4]
