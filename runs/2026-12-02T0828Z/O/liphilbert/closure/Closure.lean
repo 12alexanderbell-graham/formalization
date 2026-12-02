@@ -17,7 +17,8 @@ Links.
   derivative); `h` is continuous (slope of a differentiable function vanishing at 0), so `∫_ε^a h → ∫_0^a h`, the
   frozen `smoothPrincipalValue`: reader A's pointwise limit exists and is the frozen principal value. Its `L²` bound,
   weak-(2,2) bound (`level = ofReal λ`) and `MemLp` (from the frozen extension) follow.
-Readers B and C and the scaled form (A, B) are not closed here. -/
+Reader C (the same displays; its set written in the other order, its principal value a `limUnder`, which the
+proved convergence pins) is closed the same way. Reader B and the scaled form (A, B, C) are not closed here. -/
 
 open MeasureTheory Set OAI.LipschitzHilbert
 
@@ -200,7 +201,40 @@ theorem closure_A (hF : type_of% @main) : type_of% @ReaderA.reading_liphilbert_t
     · intro lam hlam
       exact weak_bound _ C _ lam hlam (h3 f (ENNReal.ofReal lam) (by simpa using hlam) ENNReal.ofReal_ne_top)
 
+/-! ## Reader C -/
+
+theorem C_trunc (v : Plane → Plane) (f : SchwartzMap Plane ℂ) (a ε : ℝ) (hε : 0 < ε) (x : Plane) :
+    ReaderC.truncHilbert v a ε f x = ReaderA.truncHilbert v a ε (f : Plane → ℂ) x := by
+  unfold ReaderC.truncHilbert ReaderA.truncHilbert
+  rw [set_split ε a hε, Set.union_comm]
+
+theorem C_lip (v : Plane → Plane) (h : ∀ x y, ‖v x - v y‖ ≤ ‖x - y‖) : LipschitzWith 1 v :=
+  LipschitzWith.of_dist_le_mul fun x y => by simpa [dist_eq_norm] using h x y
+
+theorem closure_C (hF : type_of% @main) : type_of% @ReaderC.reading_O102_thm1_1 := by
+  obtain ⟨a, ⟨ha0, ha1⟩, C, hC, hS⟩ := hF
+  refine ⟨a, C, ha0, ha1, C.2, fun v hvU hv f ε hε hεa => ?_, fun v hvU hv f => ?_⟩
+  · obtain ⟨h1, -⟩ := hS v (C_lip v hv) hvU
+    have heq : ReaderC.truncHilbert v a ε f = twoSidedTruncation v ε a f := funext fun x => by
+      rw [C_trunc v f a ε hε, trunc_eq v (C_lip v hv).continuous f ε a hε hεa]
+    rw [heq, ENNReal.ofReal_coe_nnreal]
+    exact h1 ε hε hεa f
+  · obtain ⟨-, h2, h3, -, -⟩ := hS v (C_lip v hv) hvU
+    have hT : ∀ x, Filter.Tendsto (fun ε : ℝ => ReaderC.truncHilbert v a ε f x) (nhdsWithin 0 (Set.Ioi 0))
+        (nhds (smoothPrincipalValue v a f x)) := by
+      intro x
+      refine (trunc_tendsto v f x a ha0 (C_lip v hv).continuous).congr' ?_
+      filter_upwards [self_mem_nhdsWithin] with ε hε
+      exact (C_trunc v f a ε hε x).symm
+    have hpv : ReaderC.principalValue v a f = smoothPrincipalValue v a f :=
+      funext fun x => (hT x).limUnder_eq
+    refine ⟨fun x => ⟨_, hT x⟩, ?_, fun lam hlam => ?_⟩
+    · rw [hpv, ENNReal.ofReal_coe_nnreal]; exact h2 f
+    · rw [hpv]
+      exact weak_bound _ C _ lam hlam (h3 f (ENNReal.ofReal lam) (by simpa using hlam) ENNReal.ofReal_ne_top)
+
 end TargetO.LipHilbert
 
 #print axioms TargetO.LipHilbert.closure_A_truncated
 #print axioms TargetO.LipHilbert.closure_A
+#print axioms TargetO.LipHilbert.closure_C
