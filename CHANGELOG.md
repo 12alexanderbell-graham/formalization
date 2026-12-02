@@ -1383,3 +1383,8 @@
 ## 2026-12-02T2028Z (scheduled; parts 2/5 by rotation under `LOCK`, then the external test)
 - H₂⁺: the second blind reader's stronger reading (twice differentiable up to the ends, even angular factor) proved for the certified witness, so the energy window holds under both blind readings (`Work/Quantum/H2PlusRegular.lean`). Run README `runs/2026-12-02T2028Z/README.md`.
 - External test (target O, taken over after the parts 2/5 step): DONE verdicts for eight families whose replays passed (O88, O90, O91, O92, O98, O99, O101, O108); O117–O119 read and closed (trace reconstruction 11/11; the dimension-seven Bernoulli cone 3/3; SLE gauges blocked at the definition of SLE, with the finiteness half of the exact gauge confirmed as an undisclosed coverage gap); three replays dispatched.
+
+## 2026-12-02T2228Z (scheduled; part 3 by rotation under `LOCK`, then the external test under `EXTERNAL_LOCK`)
+- Claims page: reader A's reading of the cosmographic coefficient (order two as q) proved harmless for 22 headlines that write the coefficient (`Checked/Trust/ReadingA.lean`; readings shown 55 → 77) and proved to change one (the coefficient's pinning theorem, refuted at order two); the page now shows refuted readings.
+- Target O: O120–O122 read blind (Opus, Sonnet, Haiku) and closed: log-concave query complexity 16/16; affine Bernstein 2/6 plus 4 on one path-concatenation bridge; free Ising factor of IID 10/13 on the d-regular-tree uniqueness bridge, the "every label input" sentence without a Lean statement. No statement mismatch. O115, O116 DONE. Replays and drift dispatched.
+- Annex LIV: `drift.yml` measures the readers' file, not the pin copy (root cause of O114's failed drift report). Run README `runs/2026-12-02T2228Z/README.md`.

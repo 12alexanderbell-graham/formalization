@@ -4091,7 +4091,15 @@ doc:Checked.Trust.PhraseCerts.yred_neg -doc6593494460474635982
 doc:Checked.Trust.PhraseCerts.yred_pos -doc17414755935965178905
 doc:Checked.Trust.Reading.Control.duffing_at_negative_time -doc6254537681998864640
 doc:Checked.Trust.Reading.Control.viaOther -doc5531716373544216091
+doc:Checked.Trust.Reading.Fidelity.cosmoCoeffCore_pins.cosmoCoeff_A -doc18189515235435687780
+doc:Checked.Trust.Reading.coeffA_two_exp -doc2725395181479070099
+doc:Checked.Trust.Reading.coeffA -doc4641438317455953198
+doc:Checked.Trust.Reading.cosmoCoeff_two_exp -doc9272658309367106678
 doc:Checked.Trust.Reading.crit_E -doc3577936994905293143
+doc:Checked.Trust.Reading.eqA -doc5183035768663335477
+doc:Checked.Trust.Reading.exp_eq -doc3312414219939835234
+doc:Checked.Trust.Reading.five_eqs -doc1689110353874342755
+doc:Checked.Trust.Reading.lcdm_eqs -doc2524938220036905585
 doc:Checked.Trust.SecondFormulation.Jfam -doc12252673087799888009
 doc:Checked.Trust.SecondFormulation.RoundsTo -doc13322635174137954492
 doc:Checked.Trust.SecondFormulation.acentric -doc6772620070182402630
@@ -5551,8 +5559,9 @@ moduledoc:Checked.Trust.NecessityZ -mdoc18383527527713259113
 moduledoc:Checked.Trust.Necessity -mdoc11949519970188970298
 moduledoc:Checked.Trust.NonVacuity -mdoc1296717990215701149
 moduledoc:Checked.Trust.PhraseCerts -mdoc12711690909403030401
+moduledoc:Checked.Trust.ReadingA -mdoc4659882077469053393
 moduledoc:Checked.Trust.ReadingEF -mdoc16279806391498024792
-moduledoc:Checked.Trust.Reading -mdoc5847785364560291364
+moduledoc:Checked.Trust.Reading -mdoc8927371411837000840
 moduledoc:Checked.Trust.SecondFormulationCosmo -mdoc14861710477027291596
 moduledoc:Checked.Trust.SecondFormulationM16 -mdoc8057426027505603843
 moduledoc:Checked.Trust.SecondFormulation -mdoc10887534755347747998

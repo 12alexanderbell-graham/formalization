@@ -35,6 +35,13 @@ structure named by `not_meets_<d>_<R>`, and shows the theorem only if it is a pr
 the standard axioms, and its statement is syntactically that obligation. The obligation is refused when `d` does
 not occur in the statement, or is also reached through another constant of it (`indirectUses`).
 
+A reading can also be refuted (run 2026-12-02T2228Z, reader A on the cosmographic coefficient,
+`Checked/Trust/ReadingA.lean`): the theorem of the same name then states the negation of the same computed
+obligation, `¬ reading% thm, d, S`, i.e. some predicate meeting the reader's specification, put in place of `d`, makes
+the statement false. The claims page shows it, with the same checks (a theorem, the standard axioms, its statement
+syntactically the negation of the computed obligation), as a statement whose meaning the disagreement changes; the
+statement as written, with the program's definition, is still the one proved.
+
 A reading is shown only together with a proof that some predicate meets the reader's specification
 (`spec_nonempty% S`, below): otherwise a contradictory specification would make every reading obligation true.
 

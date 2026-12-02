@@ -734,6 +734,11 @@ def blindSpecNote (ctx : Ctx) (d : Name) (hl : Option (Name × Expr) := none) : 
                 pure s!"; ⚠ {code (tidy ctx rdN.toString)} is not counted: no theorem {code (tidy ctx neN.toString)} (standard axioms) that some predicate meets the reader's specification"
               else if (← okThm rdN (← Checked.Trust.readingObligation hty d sN)) then
                 pure s!"; this statement read with the reader's specification is still proved: with the definition replaced by anything that meets the specification, the statement holds ({code (tidy ctx rdN.toString)}, whose statement is the obligation `Checked.Trust.readingObligation` computes from this statement; some predicate meets the specification, {code (tidy ctx neN.toString)}); that the two readings say equally much is not checked"
+              -- run 2026-12-02T2228Z: a reading can also be refuted. The theorem of the same name then states the
+              -- negation of the same computed obligation: some predicate meeting the reader's specification, put in
+              -- place of the definition, makes the statement false, so the disagreement changes what this statement says.
+              else if (← okThm rdN (mkNot (← Checked.Trust.readingObligation hty d sN))) then
+                pure s!"; ⚠ this statement read with the reader's specification is FALSE: some predicate that meets the specification, put in place of the definition, makes the statement false ({code (tidy ctx rdN.toString)}, whose statement is the negation of the obligation `Checked.Trust.readingObligation` computes from this statement), so for this reader the disagreement changes what the statement says; the statement as written, with the program's definition, is what is proved"
               else
                 pure s!"; ⚠ {code (tidy ctx rdN.toString)} is not counted: it is not a theorem with the standard axioms stating the obligation computed from this statement"
         | _, _ => pure ""
