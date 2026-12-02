@@ -1,0 +1,54 @@
+% Excerpt of preprints/Symmetry-of-semialgebraic-bounded-domains-with-compact-quotient-September-24-2026/build (openai/math 3344da5): paper.tex sha256 8527c26b772f449b macros lines 29-43, abstract and introduction lines 52-89; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathbb D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Reop}{Re}
+\DeclareMathOperator{\Imop}{Im}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\begin{abstract}
+Every nonempty connected semialgebraic bounded open subset of a complex
+affine variety admitting a properly discontinuous cocompact group of
+biholomorphisms is smooth and biholomorphic to a bounded symmetric domain.
+This answers the bounded-domain question of Koll\'ar and Pardon affirmatively.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+A bounded symmetric domain is a bounded domain in a complex vector space
+with a holomorphic involution at every point for which that point is an
+isolated fixed point. Such domains are distinguished by their large
+automorphism groups. A compact quotient imposes a different kind of
+uniformity: every point can be moved into a fixed compact set, but the
+automorphism group need not be assumed transitive. We show that a
+semialgebraic realization converts this weaker uniformity into symmetry.
+
+We regard an affine variety as a reduced complex algebraic set, and fix a
+closed algebraic embedding into some \(\C^N\). A subset is semialgebraic
+if it is given by a finite Boolean combination of polynomial equalities
+and inequalities in the real and imaginary coordinates. Boundedness is
+in this embedding. The open set below is open in the complex-space
+topology; it need not initially be a manifold.
+
+\begin{theorem}\label{thm:main}
+Let \(U\) be a nonempty connected semialgebraic bounded open subset of a
+complex affine variety. Suppose that a group \(\Gamma\) of
+biholomorphisms acts properly discontinuously on \(U\) and that
+\(U/\Gamma\) is compact. Then \(U\) is smooth and is biholomorphic to a
+bounded symmetric domain.
+\end{theorem}
+
+Proper discontinuity is understood as properness of the action when
+\(\Gamma\) has the discrete topology. Finite stabilizers are allowed.
+No smoothness or projectivity assumption is made on the quotient. We use
+the usual nonempty-domain convention; a connected zero-dimensional
+\(U\) is a point and gives the zero-dimensional case of the theorem.

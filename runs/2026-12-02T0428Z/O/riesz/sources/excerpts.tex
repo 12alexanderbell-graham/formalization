@@ -1,0 +1,85 @@
+% Excerpt of preprints/Riesz-transforms-and-uniform-rectifiability-in-higher-codimension-September-24-2026/build (openai/math 3344da5): paper.tex sha256 12241da9b7417027 macros lines 12-18 and abstract lines 35-44; sections/00-introduction.tex sha256 7429aa3aabb014b3 lines 1-67; verbatim.
+\newcommand{\R}{\mathbb R}
+\renewcommand{\H}{\mathcal H}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\spt}{spt}
+\begin{abstract}
+We prove that an $n$-Ahlfors--David regular Radon measure on $\R^d$
+is uniformly $n$-rectifiable if its $n$-dimensional Riesz transform is
+uniformly bounded from scalar $L^2(\mu)$ to vector-valued $L^2(\mu)$
+over all positive hard truncations, for integers $d\ge4$ and
+$2\le n\le d-2$.
+This gives a positive answer to the David--Semmes Riesz-transform question
+in its remaining higher-codimension range. The conclusion gives uniform
+big pieces of Lipschitz images of Euclidean balls.
+\end{abstract}
+\section{The quantitative theorem and normalized pairings}
+\label{sec:background}
+
+Singular integral estimates can detect the geometry of a measure even
+when its support has no initial parametrization. The Riesz transform is
+a particularly natural test: its kernel records the direction between
+two points as well as their separation. We prove that, for an
+integer-dimensional Ahlfors--David regular measure in the intermediate
+codimensions, its $L^2$ boundedness forces a quantitatively rectifiable
+support.
+
+Throughout the paper, $d$ and $n$ are positive integers with $n\le d$,
+and balls are open Euclidean balls. A Radon measure is
+a Borel measure that is finite on compact sets and regular. For such a
+measure $\mu$ on $\R^d$, write $E=\supp\mu$ and $D_E=\diam E$, allowing
+$D_E=\infty$. When $E$ is empty, set $D_E=0$.
+
+\begin{definition}[Ahlfors--David regularity]\label{def:ad}
+A Radon measure $\mu$ on $\R^d$ is \emph{$n$-Ahlfors--David regular}
+with constant $C_{\rm AD}\ge1$ if
+\[
+ C_{\rm AD}^{-1}r^n\le\mu(B(x,r))\le C_{\rm AD}r^n
+ \qquad(x\in E,\quad 0<r\le D_E).
+\]
+We call these positive radii \emph{admissible}. The inequalities have
+no instances when $D_E=0$.
+\end{definition}
+
+For $z\ne0$ let $K_n(z)=z/|z|^{n+1}$. The hard truncations of the
+$n$-dimensional Riesz transform are
+\begin{equation}\label{eq:hard-truncation}
+ R_{\mu,\varepsilon}f(x)
+ =\int_{|x-y|>\varepsilon} K_n(x-y)f(y)\,d\mu(y),\qquad\varepsilon>0.
+\end{equation}
+We say that the transform is bounded on $L^2(\mu)$ with bound
+$C_{\rm R}$ if, for every real scalar $f\in L^2(\mu)$ and every
+$\varepsilon>0$, the integral in \eqref{eq:hard-truncation} defines an
+$\R^d$-valued $L^2(\mu)$ function and
+\begin{equation}\label{eq:riesz-bound}
+ \|R_{\mu,\varepsilon}f\|_{L^2(\mu;\R^d)}
+ \le C_{\rm R}\|f\|_{L^2(\mu)}.
+\end{equation}
+No pointwise principal-value hypothesis is imposed. For a nontrivial
+regular support, the integrals in \eqref{eq:hard-truncation} are
+absolutely convergent for every $x$ and every $f\in L^2(\mu)$;
+this follows from Lemma~\ref{lem:global-growth} below.
+
+\begin{definition}[Uniform rectifiability]\label{def:ur}
+An $n$-Ahlfors--David regular measure $\mu$ on $\R^d$ is
+\emph{uniformly $n$-rectifiable} if there are $\theta>0$ and $M<\infty$
+such that, for every $x\in E$ and $0<r\le D_E$, there is an
+$M$-Lipschitz map
+\[
+ g:B_{\R^n}(0,r)\longrightarrow\R^d,
+ \qquad
+ \mu\bigl(B(x,r)\cap g(B_{\R^n}(0,r))\bigr)\ge\theta r^n.
+\]
+The constants are chosen before $x$ and $r$.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $d\ge4$ and $2\le n\le d-2$ be integers. Let $\mu$ be an
+$n$-Ahlfors--David regular Radon measure on $\R^d$ satisfying
+\eqref{eq:riesz-bound}. Then $\mu$ is uniformly $n$-rectifiable in the
+sense of Definition~\ref{def:ur}. Its constants $\theta$ and $M$ can
+be chosen in terms of $d,n,C_{\rm AD}$ and $C_{\rm R}$ alone.
+\end{theorem}

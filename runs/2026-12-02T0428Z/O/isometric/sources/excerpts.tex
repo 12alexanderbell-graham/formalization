@@ -1,0 +1,53 @@
+% Excerpt of preprints/A-Smooth-Metric-with-No-Local-Isometric-Immersion-into-Three-Space-September-24-2026/build (openai/math 3344da5): main.tex sha256 372f484251b2f882 macros lines 26-34, abstract and introduction lines 44-86; verbatim.
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pd}{\partial}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\begin{abstract}
+We construct a smooth positive-definite Riemannian metric on
+\((-1,1)^2\) that agrees with the Euclidean metric to every order at
+the origin, yet no neighborhood of the origin admits a smooth
+isometric immersion into Euclidean three-space. This gives a negative
+answer to the unrestricted smooth local isometric realization problem
+for surfaces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The local isometric realization problem asks whether a Riemannian
+surface \((\Sigma,g)\) can, near each point, be realized as a smooth
+surface in Euclidean three-space. In local coordinates this means
+finding a smooth map \(F\) with
+\[
+\langle \partial_iF,\partial_jF\rangle=g_{ij},
+\qquad i,j\in\{1,2\}.
+\]
+Positive definiteness of \(g\) then forces \(\operatorname{rank}dF=2\).
+The unrestricted smooth question is part of Yau's discussion of
+isometric embedding~\cite[p.~236]{Yau2000} and is formulated explicitly
+in Ghomi's survey~\cite[Section~1.5, Problem~1.9]{Ghomi2019}.
+We give a negative answer to this local three-dimensional problem.
+
+\begin{maintheorem}
+There is a \(C^\infty\) positive definite Riemannian metric \(g\) on
+\((-1,1)^2\) such that no open neighborhood \(U\) of the origin admits a
+\(C^\infty\) isometric immersion
+\[
+F:(U,g)\longrightarrow\R^3.
+\]
+In particular, no such neighborhood admits a smooth isometric embedding.
+\end{maintheorem}
+
+A smooth isometric immersion is an embedding after restriction to a
+sufficiently small neighborhood of any point. Thus the two local
+formulations have the same existence content. No completeness or
+topological assumption is involved in Theorem~A.
+The metric can moreover be chosen to have the same full Taylor jet
+at the origin as the Euclidean metric; see \Cref{cor:flat-jet}.
+Thus smooth local realizability is not determined by that jet.
