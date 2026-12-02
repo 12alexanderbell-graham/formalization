@@ -15,4 +15,8 @@ meaning) or **changed** (closures must be re-checked).
 | O117 sle | `ite` | kept | Lean core |
 | O118 bernoulli | `InfSet.sInf`; `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | as O73, O85, O94; as O70, O82, O90 |
 | O119 trace | `Decidable.decide`, `instDecidableEqFin`, `instDecidableEqList`, `ite` | kept | Lean core and decidability instances |
-| O114 ksat | — | **no report** | `Readings_pin.lean` failed under this repository's Mathlib (its shim re-declares `Measure.uniformOfFinset`); blocker line in `EXTERNAL_BLOCKERS.md` |
+| O114 ksat (first run) | — | no report | `Readings_pin.lean` failed under this repository's Mathlib (its shim re-declares `Measure.uniformOfFinset`); `drift.yml` fixed |
+| O114 ksat (drift run 46997182140, `ci2/`) | `MeasureTheory.Measure.uniformOfFinset` (missing at the pin) | kept | the pin copy supplies it with this repository's body (sum over s of (card s)⁻¹ • dirac a), the replay elaborated that copy |
+| O114 ksat | `Fintype.decidablePiFintype`, `forall_prop_decidable`, `instDecidableAnd`, `instDecidableEqFin`, `instDecidableNot`, `ite` | kept | decidability instances and Lean core |
+| O114 ksat | `InfSet.sInf`; `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | as O73, O85, O94; as O70, O82, O90 |
+| O120 logconcave, O121 affine, O122 ising (`ci2/`) | `Nat.decLe`, `ite`, `instDecidableEqFin`; `InfSet.sInf`, `SeminormedAddGroup.toESeminormedAddMonoid`; `ZMod.instField` | kept; kept (presumed); kept (presumed) | as above; `ZMod.instField` as in O106 (unclassified there), construction path of the field instance on ZMod p |
