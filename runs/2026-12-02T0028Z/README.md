@@ -94,4 +94,5 @@ For the run that takes over the external test (`STATE.md` 4e has the same first 
 4. O74 Theorem 1.2 in Lean (tested, 5,895 cases), O71 (isomorphism `Sym[ℂ]^n V ≃ₗ` degree-n part of `SymmetricAlgebra`).
 5. Drift: a proof-erasing fingerprint (MetaM `isProof`) to settle the "presumed" entries; run `drift.yml` with
    `only` on each new family before its DONE.
+7. Read the Lean judge run 46801060603 (judged push 6e70258 of this run's records; in progress at the end of the run).
 6. Next unread scope documents, smallest first (149 mass-action, 215 O(3) continuum limit, 326 cotype, 081, 334, ...).
