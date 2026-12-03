@@ -1,0 +1,38 @@
+outside leanOptions: -DautoImplicit=false
+== runs/2026-12-03T0228Z/O/cannon/closure/Closure.lean
+  have hs : √(a ^ 2 - 1) ^ 2 = a ^ 2 - 1 := Real.sq_sqrt (by nlinarith)
+  have hs0 : 0 ≤ √(a ^ 2 - 1) := Real.sqrt_nonneg _
+  have hz : 0 < a + √(a ^ 2 - 1) := by linarith
+  have hinv : (a + √(a ^ 2 - 1))⁻¹ = a - √(a ^ 2 - 1) := inv_eq_of_mul_eq_one_right (by linear_combination -hs)
+  unfold Real.arcosh
+  rw [Real.cosh_eq, Real.exp_neg, Real.exp_log hz, hinv]
+  ring)` does nothing
+  haveI̵
+  haveI̵
+  [apply] _x
+  [apply] _f
+  [apply] _g
+  [apply] _x
+  letI̵
+  haveI̵
+  letI̵
+  letI̵
+  letI̵
+  haveI̵
+  letI̵
+  letI̵
+'CannonClosure.closure_B_readingTheorem1_1' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CannonClosure.closure_A_reading_main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CannonClosure.gap_C_reading_thm_1_1_iff_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.frozen_proper_finite_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.frozen_cosh_hyperbolicDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.frozen_hyperbolicDist_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.frozen_hsphere_false_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.frozen_free_of_torsionFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.readerC_hdist_Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.gap_C_reading_cor_torsion_free_iff_cardinality' depends on axioms: [propext,
+'CannonClosure.bdryB_homeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.thinB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.readerA_thin_to_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.conclA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CannonClosure.conclB' depends on axioms: [propext, Classical.choice, Quot.sound]

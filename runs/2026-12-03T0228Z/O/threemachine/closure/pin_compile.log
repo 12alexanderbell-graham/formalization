@@ -1,0 +1,24 @@
+outside leanOptions: -DautoImplicit=false
+== runs/2026-12-03T0228Z/O/threemachine/closure/Closure.lean
+  Fin.ext_iff
+  [apply] simp
+'ClosureThreeMachine.produces_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.correct_none_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.correct_none_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.correct_some_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.encodeInput_length_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.encodeInput_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.example_correct_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.example_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.example_not_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_A_main_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_A_main_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_A_main_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_A_main_time_bound_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.closure_B_readingOptimization' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClosureThreeMachine.closure_B_readingDecision' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_B_readingRunningTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_C_thm_1_1_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_C_thm_1_1_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_C_time_bound_optimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureThreeMachine.gap_C_time_bound_decision' depends on axioms: [propext, Classical.choice, Quot.sound]

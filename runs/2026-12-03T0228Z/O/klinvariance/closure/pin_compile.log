@@ -1,0 +1,13 @@
+outside leanOptions: -DautoImplicit=false
+== runs/2026-12-03T0228Z/O/klinvariance/closure/Closure.lean
+'KLClosure.normalized_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLClosure.klFamilies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLClosure.closure_A_main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_A_cor_P' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_A_cor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_A_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLClosure.closure_B_main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_B_cor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_B_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLClosure.closure_C_main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KLClosure.closure_C_cor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
