@@ -1,0 +1,163 @@
+% Excerpt of preprints/An-unconditional-first-moment-for-cubic-Gauss-sums-September-25-2026/build (openai/math 3344da5): paper.tex sha256 8cfe4339113b0f73 lines 27-30; paper.tex sha256 8cfe4339113b0f73 lines 40-113; paper.tex sha256 8cfe4339113b0f73 lines 151-193; sections/angular.tex sha256 f14a7c1c4f0b19b7 lines 1-37; verbatim.
+% --- paper.tex lines 27-30
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Res}{Res}
+% --- paper.tex lines 40-113
+\begin{abstract}
+We prove Patterson's first-moment conjecture for normalized cubic
+Gauss sums over all primary Eisenstein primes, unconditionally. The sharp-cutoff main
+term is $(6/5)c_*X^{5/6}/\log X$, where
+$c_*=(2\pi)^{2/3}/(3\Gamma(2/3))$.
+For every fixed nonzero angular Fourier mode of the prime argument,
+we also prove cancellation at the first-moment scale.
+\end{abstract}
+
+\section{Introduction}
+Let $\omega=e^{2\pi i/3}$ and $\mathcal O=\mathbb Z[\omega]$.
+Write $N(z)=z\bar z=|z|^2$, $e(x)=e^{2\pi i x}$, and
+$\Tr(z)=z+\bar z$. An element prime to $3$ is called primary when it
+is congruent to $1$ modulo $3$. Every ideal prime to $3$ has exactly
+one primary generator. In particular, both conjugate prime ideals
+above a split rational prime are counted.
+For primary $b$, let $\chi_b$ be the cubic residue symbol with
+denominator $b$, extended by zero on nonunits modulo $b$, and put
+\begin{equation}\label{eq:gauss-definition}
+ G(b)=\frac{1}{\sqrt{N(b)}}\sum_{v\bmod b}\chi_b(v)
+           e\bigl(\Tr(v/b)\bigr),
+ \qquad c_* = \frac{(2\pi)^{2/3}}{3\Gamma(2/3)}.
+\end{equation}
+
+\begin{theorem}[First moment over primary primes]\label{thm:main}
+As $X\longrightarrow\infty$,
+\begin{equation}\label{eq:main}
+ \sum_{\substack{N\pi\le X\\\pi\equiv1\pmod3\ \mathrm{prime}}}G(\pi)
+ =\frac65c_*\frac{X^{5/6}}{\log X}
+   +o\!\left(\frac{X^{5/6}}{\log X}\right).
+\end{equation}
+The sum is over all primary primes in $\mathcal O$.
+\end{theorem}
+
+Theorem~\ref{thm:angular} compares $G(\pi)$ with the elementary
+model $c_*N(\pi)^{-1/6}$ after inserting $(\pi/|\pi|)^\ell$,
+for every fixed integer $\ell$.
+For $\ell\ne0$ both the model and the twisted Gauss-sum moment are
+$o_\ell(X^{5/6}/\log X)$. The dependence on a fixed mode is essential;
+no uniformity in a growing angular parameter is asserted.
+The cubic Gauss-sum identity then gives cancellation at this same
+scale for every fixed power $G(\pi)^k$ with $3\nmid k$ and
+$|k|>1$; see \eqref{eq:gauss-power-cancellation}.
+
+Partial summation also gives the logarithmically weighted form
+\begin{equation}\label{eq:log-weighted-main}
+ \sum_{\substack{N\pi\le X\\\pi\equiv1\pmod3\ \mathrm{prime}}}
+       G(\pi)\log N\pi
+ =\frac65c_*X^{5/6}+o(X^{5/6}).
+\end{equation}
+Indeed, if $A(y)$ denotes the sum in \eqref{eq:main}, then the weighted
+sum is $A(X)\log X-\int_2^X A(y)\,dy/y$; the integral is
+$O(X^{5/6}/\log X)$.
+
+Theorem~\ref{thm:main} is the asymptotic displayed after Equation~(1.8) of
+Dunn--Radziwi\l\l~\cite{DR2024}. Equivalently, it is the
+rational-prime formulation stated by Wan~\cite[Conjecture~4.13]{Wan2021},
+as the conversion below shows. Thus Theorem~\ref{thm:main}
+resolves positively Patterson's first-moment conjecture in these
+explicit normalizations. Patterson's complementary conjecture predicts
+$o(X^{5/6}/\log X)$ for the sum of $G(\pi)^k$ for every fixed integer
+$k\notin\{0,\pm1\}$; see \cite[Equation (1.9)]{DR2024}.
+The fixed-power consequence above establishes the part with $3\nmid k$;
+nonzero multiples of three require stronger information about angular
+Hecke prime sums. The error here is little-oh at the first-moment
+scale. The distinction between the primary-prime and rational-prime
+normalizations is addressed below.
+
+\subsection{History and significance}
+For a rational prime $p\equiv1\pmod3$, Kummer's sum is
+\[
+ S_p=\sum_{x\bmod p}e(x^3/p).
+\]
+Kummer's numerical observations~\cite{Kummer1846} suggested a bias
+% --- paper.tex lines 151-193
+\subsection{The rational-prime convention}\label{sec:normalization}
+The exact conversion is
+\begin{equation}\label{eq:pairing}
+ G(\pi)+G(\bar\pi)=\frac{S_p}{\sqrt p},
+ \qquad p=\pi\bar\pi\equiv1\pmod3.
+\end{equation}
+Indeed cubic reciprocity and conjugation give
+\[
+ \chi_\pi(\bar\pi)=\chi_{\bar\pi}(\pi)
+     =\overline{\chi_\pi(\bar\pi)},
+\]
+so this cube root of unity is $1$. Via the isomorphism
+$\mathbb Z/p\mathbb Z\simeq\mathcal O/(\pi)$, the additive
+coefficient in $e(\Tr(v/\pi))$ is $\bar\pi\bmod\pi$.
+It can therefore be removed without changing the cubic Gauss
+sum. Counting cube roots in $\mathbb F_p$ gives the sum of the
+two conjugate cubic Gauss sums, proving \eqref{eq:pairing}.
+The conjugacy assertion also follows directly from the definition,
+since $\chi_\pi(-1)=1$. Inert primes have norm $p^2$ and contribute
+$O(\sqrt X)$ in total. Consequently Theorem~\ref{thm:main} gives
+\begin{equation}\label{eq:rational-main}
+ \sum_{\substack{p\le X\\p\equiv1\pmod3}}
+       \frac{S_p}{2\sqrt p}
+\sim \frac35c_*\frac{X^{5/6}}{\log X}
+ =\frac{(2\pi)^{2/3}}{5\Gamma(2/3)}\frac{X^{5/6}}{\log X}.
+\end{equation}
+This is precisely the coefficient in \cite[Conjecture~4.13]{Wan2021}.
+That formulation sums over all rational primes; the primes
+$p\equiv2\pmod3$ have $S_p=0$ because cubing permutes $\mathbb F_p$,
+and $p=3$ does not affect the asymptotic.
+
+\begin{remark}[Scope of the historical identification]\label{rem:normalization}
+The version of \cite{DR2024} cited here prints the coefficient
+$(6/5)c_*$ both in its rational-prime Conjecture~1, whose summand is
+$S_p/(2\sqrt p)$, and in its all-primary-prime display after
+Equation~(1.8). These two displays cannot be equivalent under
+\eqref{eq:pairing}. We use the latter display to identify the precise
+conjectural statement proved here; the rational consequence is
+\eqref{eq:rational-main}. We do not silently identify the conflicting
+normalizations or claim to have settled which printed historical
+coefficient is authoritative.
+\end{remark}
+
+% --- sections/angular.tex lines 1-37
+\section{Fixed angular twists}
+\label{sec:angular}
+
+The first-moment comparison also holds after insertion of a fixed
+angular Fourier mode. The primary-generator convention matters here:
+it permits every integer mode, with no divisibility condition.
+Throughout this appendix, $\ell\in\mathbb Z$ is fixed before $X$ tends
+to infinity. All implied constants and subsequent fixed parameter
+choices may depend on $\ell$.
+For nonzero $z\in\mathbb C$, put
+\[
+ \theta_\ell(z)=(z/|z|)^\ell,\qquad
+ G_\ell(n)=\theta_\ell(n)G(n),\qquad
+ \mathcal D_\ell(n)=\theta_\ell(n)
+       \bigl(G(n)-c_*\mu^2(n)N(n)^{-1/6}\bigr).
+\]
+As before, ideal sums use the unique primary generators.
+
+\begin{theorem}[Comparison in each fixed angular mode]
+\label{thm:angular}
+For every fixed integer $\ell$,
+\begin{equation}
+ \sum_{\substack{N\pi\le X\\\pi\equiv1\pmod3\ \mathrm{prime}}}
+ \theta_\ell(\pi)\bigl(G(\pi)-c_*N(\pi)^{-1/6}\bigr)
+ =o_\ell\!\left(\frac{X^{5/6}}{\log X}\right).
+ \label{eq:angular-comparison}
+\end{equation}
+In particular, for every fixed nonzero integer $\ell$,
+\begin{equation}
+ \sum_{\substack{N\pi\le X\\\pi\equiv1\pmod3\ \mathrm{prime}}}
+       \theta_\ell(\pi)G(\pi)
+ =o_\ell\!\left(\frac{X^{5/6}}{\log X}\right).
+ \label{eq:angular-cancellation}
+\end{equation}
+\end{theorem}
+
+The assertion is pointwise in the integer $\ell$. It makes no claim

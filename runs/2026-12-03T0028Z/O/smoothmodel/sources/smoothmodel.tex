@@ -1,0 +1,134 @@
+% Excerpt of preprints/A-finite-entropy-system-without-a-smooth-positive-volume-model-September-25-2026/build (openai/math 3344da5): main.tex sha256 6701ccfb8628adbe lines 8-16; preamble.tex sha256 2cc5c8d3ea34ff3f lines 23-45; sections/01-introduction.tex sha256 ec5a09dd45de132c lines 1-98; verbatim.
+% --- main.tex lines 8-16
+\begin{abstract}
+We construct an ergodic invertible transformation of a standard nonatomic
+probability space with zero Kolmogorov--Sinai entropy that has no smooth
+positive-volume model. More precisely, it is not measurably conjugate to any
+$C^\infty$ diffeomorphism preserving a strictly positive smooth probability
+density on a compact finite-dimensional manifold. A single example excludes
+every finite dimension, including models on nonorientable manifolds and
+manifolds with smooth boundary.
+\end{abstract}
+% --- preamble.tex lines 23-45
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\KL}{D}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\osc}{osc}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+% --- sections/01-introduction.tex lines 1-98
+\section{Introduction}\label{sec:introduction}
+
+The smooth realization problem asks which measure-preserving systems can
+be represented by smooth dynamics on a compact manifold.
+Here a \emph{smooth positive-volume model} of an invertible
+probability-preserving transformation $(X,\mu,T)$ consists of a compact
+smooth manifold $M$ of finite dimension, a smooth positive probability
+volume $\nu$, and a $C^\infty$ diffeomorphism $S$ preserving $\nu$,
+together with a measure-preserving isomorphism
+\[
+ F:X_0\longrightarrow M_0,\qquad F\circ T=S\circ F,
+\]
+on invariant conull measurable sets. Both $F$ and $F^{-1}$ are measurable;
+no continuity is required. Here smooth positive volume means a probability
+measure with strictly positive smooth local densities,
+$d\nu=f(x)|dx_1\cdots dx_d|$, where $f>0$ is smooth.
+The manifold may have a smooth boundary, with these densities smooth up
+to the boundary. No orientation of $M$ or orientation preservation by
+$S$ is required. The manifold and its dimension may depend on the
+original system.
+
+A standard nonatomic probability space means a probability space
+isomorphic, modulo null sets, to the unit interval with Lebesgue
+probability.
+
+Finite entropy is a necessary restriction in the smooth realization
+problem. For example, Ruelle's differentiable entropy inequality
+\cite[Theorem~2]{Ruelle1978} gives finite entropy from compact derivative
+bounds. The question addressed here is
+whether this entropy restriction suffices when the invariant measure
+must be a smooth positive density.
+
+For invertible ergodic transformations of standard nonatomic
+probability spaces, two positive realization results help locate this
+restriction.
+Lind and Thouvenot realized finite-entropy ergodic transformations by
+Lebesgue-preserving homeomorphisms of the two-torus
+\cite{LindThouvenot1977}. They also proved that a hyperbolic
+two-torus automorphism represents every such system with measure entropy
+below the automorphism's topological entropy, using a suitable invariant
+Borel probability of full support; Quas and Soo recall this earlier result in
+\cite[\S1]{QuasSoo2016}. Quas and Soo's Theorem~2 extends the result to
+toral automorphisms with no root-of-unity eigenvalue.
+Choosing a sufficiently high iterate of a hyperbolic automorphism
+therefore gives a smooth model for any prescribed finite-entropy
+system, with an invariant Borel probability of full support.
+Full support does not require a smooth positive density.
+
+The requirement on the invariant measure is essential. A realization
+with an arbitrary invariant Borel probability, which may be singular,
+does not by itself give a smooth positive-volume model. This distinction is part of the
+classical formulation discussed by Katok and Thouvenot
+\cite[pp.~324--326]{KatokThouvenot1997}. They developed slow entropy
+invariants and constructed ergodic $\Z^2$ actions having no Lipschitz
+realization on a compact space of finite box dimension, even when the
+model may carry an arbitrary invariant Borel probability
+\cite[Proposition~4 and Corollary~2]{KatokThouvenot1997}.
+The commuting generators must be realized together in that problem;
+its obstruction does not by itself answer the question for one
+transformation. Foreman and Weiss
+\cite[p.~2607]{ForemanWeiss2022} also discuss finite-entropy realization,
+in a formulation allowing an invariant measure merely equivalent to
+volume. Our conclusion concerns the smooth positive-density version;
+we do not assert an obstruction for every equivalent-to-volume
+invariant measure. Their anti-classification theorems concern the complexity of the
+measure-isomorphism relation among smooth transformations, including
+an ergodic area-preserving torus subclass
+\cite[Theorems~1--2 and Corollary~4]{ForemanWeiss2022}.
+They do not assert that a particular abstract finite-entropy system
+lacks such a model. Subsequent anti-classification results treat
+weakly mixing smooth transformations \cite[Theorem~B]{Kunde2024} and mixing
+zero-entropy smooth transformations \cite[Theorem~2]{GerberKunde2025Mixing};
+these too study equivalence inside families of smooth models.
+
+We give a negative answer to the smooth-volume realization question,
+already among systems of zero entropy.
+For a finite probability vector $p$, its Shannon entropy is
+\[
+ H(p)=-\sum_a p(a)\log_2 p(a),\qquad 0\log_2 0=0.
+\]
+The entropy $H_\mu(\mathcal P)$ of a finite measurable partition is
+the entropy of its atom probabilities; the entropy of a finite random
+variable is likewise the entropy of its law.
+The Kolmogorov--Sinai entropy of $T$ is
+\[
+ h_\mu(T)=\sup_{\mathcal P}\lim_{n\to\infty}
+ \frac1n H_\mu\!\left(\bigvee_{j=0}^{n-1}T^{-j}\mathcal P\right),
+\]
+where $\mathcal P$ ranges over finite measurable partitions.
+
+\begin{theorem}\label{thm:main}
+There exists an ergodic invertible measure-preserving transformation
+$(X,\mu,T)$ of a standard nonatomic probability space such that
+$h_\mu(T)=0$ and $(X,\mu,T)$ is not measurably conjugate, on invariant conull sets, to
+any $C^\infty$ diffeomorphism of a compact finite-dimensional manifold
+preserving a strictly positive smooth probability density. The manifold
+may have smooth boundary and need not be orientable.
+\end{theorem}
