@@ -1,0 +1,115 @@
+% Excerpt of preprints/Generalized-ionization-energies-for-full-Coulomb-atoms-September-24-2026/build (openai/math 3344da5): paper.tex sha256 0177f9377f1a55f1 lines 26-41; sections/01-introduction.tex sha256 1bc1b23c7efd6efe lines 44-113; sections/06-fixed-sectors.tex sha256 e880db15e30980aa lines 106-130; verbatim.
+% --- paper.tex lines 26-41
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TF}{\mathrm{TF}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+% --- sections/01-introduction.tex lines 44-113
+\subsection{The theorem and its normalization}
+
+In atomic units, let $Z$ be a positive integer and let
+\begin{equation}\label{eq:hamiltonian}
+ H_{Z,N}
+ =\sum_{i=1}^N\left(-\frac12\Delta_i-\frac{Z}{|x_i|}\right)
+   +\sum_{1\le i<l\le N}\frac1{|x_i-x_l|}
+\end{equation}
+act on $\bigwedge^N L^2(\R^3;\C^2)$. Write $E_Z(N)=\inf\sigma(H_{Z,N})$
+and $E_Z(0)=0$. For integers $Z>m\ge1$, define
+\[
+ I_m(Z)=E_Z(Z-m)-E_Z(Z).
+\]
+The kinetic coefficient of the corresponding Thomas--Fermi functional is
+$T=\frac3{10}(3\pi^2)^{2/3}$. More explicitly, put
+\[
+ \mathcal T_Z(\rho)
+ =T\int_{\R^3}\rho^{5/3}
+ -Z\int_{\R^3}\frac{\rho(x)}{|x|}\,dx
+ +\frac12\iint_{\R^3\times\R^3}
+          \frac{\rho(x)\rho(y)}{|x-y|}\,dx\,dy,
+\]
+and let $E_Z^{\TF}(N)$ be its infimum over nonnegative densities of mass $N$
+and finite displayed terms. Set
+$I_m^{\TF}(Z)=E_Z^{\TF}(Z-m)-E_Z^{\TF}(Z)$.
+The constant in the conjecture is characterized by the classical
+Thomas--Fermi weak-ionization law
+\cite[Section~6, Corollary~5]{BenilanBrezis2004}:
+\begin{equation}\label{eq:tf-constant}
+ \lim_{Z\to\infty}I_m^{\TF}(Z)=a_{\TF}m^{7/3},\qquad m>0.
+\end{equation}
+Our identification of the coefficient in \cref{sec:fixed-sectors}
+recovers this characterization in the present normalization.
+
+\begin{theorem}[Generalized ionization energy]\label{thm:main}
+For full nonrelativistic Coulomb atoms with two electron spin states,
+\begin{equation}\label{eq:joint-limit}
+ \frac{I_m(Z)}{m^{7/3}}\longrightarrow a_{\TF}>0
+ \quad\text{whenever}\quad m\longrightarrow\infty,
+ \qquad \frac Zm\longrightarrow\infty,
+\end{equation}
+where $Z>m\ge1$ are integers. In particular,
+\begin{align}
+ \lim_{m\to\infty}
+  \frac{\limsup_{Z\to\infty} I_m(Z)}{m^{7/3}}
+   &=a_{\TF},\label{eq:iterated-upper}\\
+ \lim_{m\to\infty}
+  \frac{\liminf_{Z\to\infty} I_m(Z)}{m^{7/3}}
+   &=a_{\TF}.\label{eq:iterated-lower}
+\end{align}
+The inner limits are taken over integer $Z$ with $m$ fixed. No convergence
+of $I_m(Z)$ at a fixed $m$ is asserted or assumed.
+\end{theorem}
+
+The limits in \cref{eq:iterated-upper,eq:iterated-lower} are precisely the
+energy part of the generalized ionization conjecture formulated by
+Solovej \cite[Section~3, Equation~(1)]{Solovej2016}. The joint assertion \cref{eq:joint-limit} strengthens that order of limits.
+For historical comparison, Solovej established uniform first-ionization
+upper bounds and sharp generalized radius estimates in unrestricted Hartree--Fock
+theory \cite[Theorems~3.8 and~1.5]{Solovej2003}; the generalized conjecture
+and its Hartree--Fock history are discussed in \cite[Section~3]{Solovej2016}.
+Here the energy is the exact spectral infimum of
+\cref{eq:hamiltonian}, with no restriction to Slater determinants.
+
+For this same full two-spin Coulomb model, the companion
+\cite[Corollary~1.3]{Foundation} also proves
+$0<c\le E_Z(Z-1)-E_Z(Z)\le C<\infty$ uniformly for every integer $Z\ge1$.
+This first-ionization bound does not assert convergence at fixed $m$ and
+is distinct from the large-$m$ limits above.
+
+% --- sections/06-fixed-sectors.tex lines 106-130
+We allow real nuclear charges and real electron masses in this subsection.
+For clarity, the admissible finite-mass class can be written as
+\[
+ \mathcal X=\{\rho\ge0:\rho\in L^1(\R^3)\cap L^{5/3}(\R^3)\}.
+\]
+All terms of $\mathcal T_Z$ are finite on this class.  For the direct term,
+interpolation gives $\rho\in L^{6/5}$, and the Sobolev inequality gives the
+embedding $L^{6/5}\subset(\dot H^1)^*$ and the finite Coulomb energy.
+For the nuclear term, use $|x|^{-1}\in L^{5/2}_{\mathrm{loc}}$ near zero
+and the finite mass away from zero.  Thus this is precisely the finite-mass
+class in the definition of $E_Z^{\TF}(M)$.
+
+\begin{proposition}\label{prop:tf-identification}
+With the two-spin coefficient $T$ fixed above,
+\begin{equation}\label{eq:tf-unit-deficit}
+ \lim_{Z\to\infty}
+       \bigl[E_Z^{\TF}(Z-1)-E_Z^{\TF}(Z)\bigr]
+       =\frac37q^{-4/3}.
+\end{equation}
+The limit holds through real charges $Z>1$.  Consequently
+\cref{eq:tf-constant} holds for every fixed real $m>0$, with
+\[
+ a_{\TF}=\frac37q^{-4/3}>0.
+\]
+\end{proposition}

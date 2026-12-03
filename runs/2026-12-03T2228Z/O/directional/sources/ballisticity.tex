@@ -1,0 +1,110 @@
+% Excerpt of preprints/Directional-transience-implies-ballisticity-September-23-2026/build (openai/math 3344da5): 01-introduction.tex sha256 4168aea9523e3c9c lines 10-69; 01-introduction.tex sha256 4168aea9523e3c9c lines 198-244; verbatim.
+% --- 01-introduction.tex lines 10-69
+\subsection{Model and main result}
+
+Let $d\ge2$, let $e_1,\ldots,e_d$ be the coordinate unit vectors, and set
+\[
+ U=\{\pm e_1,\ldots,\pm e_d\},\qquad
+ \Delta_U=\left\{p\in[0,1]^U:\sum_{e\in U}p(e)=1\right\}.
+\]
+Let $\nu$ be a probability measure on $\Delta_U$. An environment is a
+collection $\omega=(\omega(x,\cdot))_{x\in\mathbb Z^d}$ of transition
+rows, with product law
+\[
+ P=\nu^{\otimes\mathbb Z^d}.
+\]
+Thus different sites carry independent, identically distributed rows;
+no independence among the entries of one row is required. Throughout,
+we assume \emph{uniform ellipticity}: there is a constant $\kappa>0$ such
+that
+\[
+ \nu\!\left(\min_{e\in U}p(e)\ge\kappa\right)=1.
+\]
+For fixed $\omega$, the quenched law $P_{x,\omega}$ is that of the Markov
+chain starting at $x$ and satisfying
+\[
+ P_{x,\omega}(X_{n+1}=y+e\mid X_n=y)=\omega(y,e).
+\]
+Its annealed law is $P_x(\cdot)=\int P_{x,\omega}(\cdot)P(d\omega)$.
+We also use $P_x$ for the joint environment-path law when both coordinates
+are needed. Write $E$ for environment expectation, and use the corresponding
+law labels on other expectations when necessary.
+
+For a fixed $\ell\in S^{d-1}$, define
+\[
+ A_\ell=\{X_n\cdot\ell\longrightarrow+\infty\}.
+\]
+The walk is \emph{directionally transient} in direction $\ell$ if
+$P_0(A_\ell)=1$, and \emph{ballistic} in that direction if
+\[
+ P_0\!\left(\liminf_{n\to\infty}\frac{X_n\cdot\ell}{n}>0\right)=1.
+\]
+
+\begin{theorem}[Directional transience implies ballisticity]\label{thm:main}
+Let $d\ge2$ and let $P=\nu^{\otimes\mathbb Z^d}$ be an iid law of
+nearest-neighbor transition rows satisfying uniform ellipticity. If
+$\ell\in S^{d-1}$ and $P_0(A_\ell)=1$, then there exists a deterministic
+vector $v=v(\nu)\in\mathbb R^d$ such that
+\[
+ v\cdot\ell>0,
+ \qquad
+ P_0\!\left(\lim_{n\to\infty}\frac{X_n}{n}=v\right)=1.
+\]
+In particular, the walk is ballistic in the same direction $\ell$.
+\end{theorem}
+
+The direction may be any fixed real unit vector. No drift, symmetry,
+reversibility, independence within a row, or regeneration-time moment
+assumption is added. The velocity is a property of the row law, since an
+almost-sure deterministic vector limit is unique. The assertion is for
+each fixed direction and does not require a common exceptional null set
+for all directions.
+
+% --- 01-introduction.tex lines 198-244
+\subsection{Positive-probability transience}
+
+In dimensions at least three, a separate directional zero--one theorem
+allows us to assume only positive transience probability. The input is
+Theorem~1.1 of the companion manuscript~\cite{OpenAIDirectionalZeroOne2026}. Together with Theorem~\ref{thm:main}, it also identifies
+exactly the directions in which escape has positive probability.
+
+\begin{corollary}[Positive-probability transience and the velocity hemisphere]\label{cor:positive-transience}
+Let $d\ge3$ and let $P=\nu^{\otimes\mathbb Z^d}$ be an iid law of
+nearest-neighbor transition rows satisfying uniform ellipticity. For a
+fixed $\ell\in\mathbb R^d\setminus\{0\}$, set
+$A_\ell=\{X_n\cdot\ell\longrightarrow+\infty\}$. If $P_0(A_\ell)>0$,
+then there is a deterministic nonzero vector $v=v(\nu)$ such that
+\[
+ v\cdot\ell>0,
+ \qquad
+ P_0\!\left(\lim_{n\to\infty}\frac{X_n}{n}=v\right)=1.
+\]
+If such a direction exists, then the deterministic sets of directions
+satisfy
+\[
+ \{u\in S^{d-1}:P_0(A_u)=1\}
+ =\{u\in S^{d-1}:P_0(A_u)>0\}
+ =\{u\in S^{d-1}:v\cdot u>0\}.
+\]
+In particular, $P_0(A_u)=0$ for each fixed $u\in S^{d-1}$ with
+$v\cdot u\le0$, including every equator direction. The equality concerns
+annealed probabilities for each fixed deterministic direction, not a
+simultaneous pathwise assertion over all directions.
+\end{corollary}
+
+\begin{proof}
+Uniform ellipticity implies the strict ellipticity assumed by the
+companion's directional zero--one law. It therefore upgrades
+$P_0(A_\ell)>0$ to $P_0(A_\ell)=1$. Since
+$A_\ell=A_{\ell/\|\ell\|}$, Theorem~\ref{thm:main} gives the stated
+velocity and positive projection.
+
+Fix this vector $v$ and a direction $u\in S^{d-1}$. If $v\cdot u>0$,
+the vector law of large numbers gives $X_n\cdot u/n\to v\cdot u>0$
+almost surely, hence $P_0(A_u)=1$. Conversely, if $P_0(A_u)>0$, the
+preceding argument applied to $u$ gives a deterministic vector $w$ with
+$X_n/n\to w$ almost surely and $w\cdot u>0$. The two probability-one
+convergence events intersect, and uniqueness of a vector limit gives
+$w=v$. Thus $v\cdot u>0$. These two implications prove the equality of
+direction sets and the assertion on the closed opposite hemisphere.
+\end{proof}

@@ -1,0 +1,159 @@
+% Excerpt of preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/build (openai/math 3344da5): preamble.tex sha256 499dad3501142f62 lines 21-24; sections/01-introduction.tex sha256 a16263f9411f12ee lines 15-57; sections/02-foundations.tex sha256 0e95da739a293c3d lines 1-55; sections/02-foundations.tex sha256 0e95da739a293c3d lines 134-164; sections/02-foundations.tex sha256 0e95da739a293c3d lines 253-267; sections/02-foundations.tex sha256 0e95da739a293c3d lines 399-402; verbatim.
+% --- preamble.tex lines 21-24
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\R}{\mathbb R}
+% --- sections/01-introduction.tex lines 15-57
+\subsection{Model and result}
+Let the root spin $\sigma_\rho$ be uniform on $\{1,2,3\}$. Along each
+edge, independently conditional on its parent spin, transmit through
+\begin{equation}\label{eq:channel}
+ K_\lambda(i,j)=
+ \begin{cases}
+ (1+2\lambda)/3,&i=j,\\
+ (1-\lambda)/3,&i\ne j,
+ \end{cases}
+ \qquad -\tfrac12\le\lambda\le1.
+\end{equation}
+The tree is either the rooted $b$-ary tree, with an integer $b\ge2$
+children at every vertex, or a Galton--Watson tree with independent
+$\operatorname{Pois}(d)$ offspring counts, where $d>1$.
+For the regular model set $d=b$. The tree is independent of the root
+spin. The observation at depth $\ell$ consists of the unlabelled tree
+$T_{\le\ell}$ through that depth together with the spins attached to its
+vertices $\partial T_\ell$ at depth $\ell$; neither interior spins nor
+an ordering of siblings are observed. Define
+\begin{equation}\label{eq:advantage}
+ a_\ell=\E\left\|
+ \PP(\sigma_\rho=\cdot\mid T_{\le\ell},\sigma_{\partial T_\ell})
+ -\operatorname{Unif}\{1,2,3\}\right\|_{\mathrm{TV}}.
+\end{equation}
+In the Poisson case this expectation includes both the tree and the
+spins, \emph{without conditioning on survival}. Reconstruction means
+$\lim_{\ell\to\infty}a_\ell>0$; non-reconstruction means that this
+limit is zero. The limit exists by information degradation.
+
+\begin{theorem}[Exact threshold]\label{thm:threshold}
+For every integer $b\ge2$ in the regular model and every real $d>1$
+in the Poisson model, reconstruction occurs if and only if
+\[
+ d\lambda^2>1,
+\]
+with $d=b$ in the regular case. At every admissible equality
+$d\lambda^2=1$, there is non-reconstruction.
+\end{theorem}
+Thus the positive threshold is $\lambda=d^{-1/2}$. On the negative
+side reconstruction occurs precisely when $d>4$ and
+$-1/2\le\lambda<-d^{-1/2}$. In particular, the three-coloring channel
+$\lambda=-1/2$ is non-reconstructible at branching parameter four in
+both models.
+% --- sections/02-foundations.tex lines 1-55
+\section{Posterior experiments and reductions}
+\label{fnd:section}
+
+We represent the spin set by
+\(\mathcal S=\{1,\omega,\omega^2\}\), where
+\(\omega=\exp(2\pi\mathrm{i}/3)\), and write \(S_v\) for the
+complex spin at a vertex \(v\). In the probabilistic recursions,
+\(D\) denotes an offspring count, and
+\begin{equation}\label{fnd:offspring}
+ d=\E D,\qquad
+ \alpha=\frac{\E[D(D-1)]}{d^2}
+ =\begin{cases}1-1/d,&D\equiv d=b,\\1,&D\sim\operatorname{Pois}(d).
+ \end{cases}
+\end{equation}
+All probabilities in the Poisson model are unconditional: the observed
+tree is part of the data, and extinction is not removed from the sample
+space.
+
+\subsection{Observations, likelihoods, and posterior coordinates}
+
+For calculations we construct the tree with ordered children.  At each
+vertex, independently, we draw its offspring count and then the spins of
+its children through \(K_\lambda\).  The root spin is uniform and is
+independent of all offspring counts.  The resulting tree is locally
+finite almost surely.  Let
+\[
+ O_\ell=(T_{\leq\ell},(S_v)_{|v|=\ell})
+\]
+denote its depth-\(\ell\) observation, initially with this auxiliary
+ordering retained.  The unlabelled observation retains the rooted tree
+and its boundary-spin decoration, but forgets all sibling orders.
+
+\begin{lemma}[Removing sibling orders]\label{fnd:ordered}
+The ordered and unlabelled depth observations are equivalent for inference
+of the root spin.  In particular, they have the same reconstruction
+advantage and the same distribution of the root posterior.
+\end{lemma}
+
+\begin{proof}
+Fix a finite unlabelled boundary-decorated tree.  Conditional on any
+specified root spin, the probabilities of all its distinct ordered
+representatives are equal.  Indeed, a permutation of siblings permutes
+independent, identically distributed descendant constructions; summing
+over unobserved internal spins preserves this invariance.  The group of
+such sibling permutations is transitive on the distinct representatives.
+Repeated representatives caused by identical subtrees have equal
+stabilizer multiplicities, so they do not alter the equality of these
+probabilities.
+
+Consequently, conditional on the unlabelled observation, the law of the
+ordering is independent of the root spin.  Forgetting the ordering is a
+deterministic operation, and sampling an ordering from this conditional
+law is an operation that does not use the root spin.  These two operations
+establish the claimed equivalence, including when the boundary is empty.
+\end{proof}
+% --- sections/02-foundations.tex lines 134-164
+\begin{lemma}[Total variation and the posterior second moment]
+\label{fnd:norms}
+For every posterior vector,
+\begin{equation}\label{fnd:tv-pointwise}
+ \frac{|\zeta|}{\sqrt3}
+ \leq\left\|p-\operatorname{Unif}(\mathcal S)\right\|_{\mathrm{TV}}
+ \leq\frac23|\zeta|.
+\end{equation}
+Consequently, writing \(\mu_\ell=\E x_\ell\) for the depth experiment
+and \(a_\ell\) for its mean total variation advantage,
+\begin{equation}\label{fnd:tv-moment}
+ \frac{\mu_\ell}{\sqrt3}\leq a_\ell
+ \leq\frac23\sqrt{\mu_\ell}.
+\end{equation}
+In particular, vanishing advantage is equivalent to vanishing posterior
+second moment.
+\end{lemma}
+
+\begin{proof}
+For any three real numbers with zero sum, half the sum of their absolute
+values equals their largest absolute value.  Applying this to \(v\)
+gives \(\|p-\operatorname{Unif}(\mathcal S)\|_{\mathrm{TV}}
+=\max_i|v_i|/3\).  If \(M=\max_i|v_i|\), their squared sum is at
+most \(2M^2\): after choosing the coordinate of absolute value \(M\),
+the other two have the opposite sign and their absolute values sum to
+\(M\).  Equation~\eqref{fnd:fourier} therefore yields
+\(6x\leq2M^2\).  The same equation gives
+\(M\leq2|\zeta|\), proving Equation~\eqref{fnd:tv-pointwise}.
+Now use \(|\zeta|^2\leq|\zeta|\) and Cauchy--Schwarz to obtain
+Equation~\eqref{fnd:tv-moment}.
+\end{proof}
+% --- sections/02-foundations.tex lines 253-267
+\subsection{Convergence, fixed points, and extinction}
+
+\begin{proposition}[The limiting posterior]\label{fnd:limit}
+On a common realization of the tree and spins, the root posterior
+likelihood vectors \(m^{(\ell)}\) converge almost surely to a vector
+\(m^{(\infty)}\).  Their laws converge weakly to a symmetric balanced
+law \(Q_\infty\) satisfying
+\begin{equation}\label{fnd:fixed-point}
+ Q_\infty=\mathcal R_{\lambda,D}(Q_\infty).
+\end{equation}
+The advantages \(a_\ell\) and moments \(\mu_\ell=\E x_\ell\) are
+nonincreasing and converge to their corresponding expectations under
+\(Q_\infty\).  This holds throughout \(-1/2\leq\lambda\leq1\),
+including parameters for which edge probabilities vanish.
+\end{proposition}
+% --- sections/02-foundations.tex lines 399-402
+\begin{proposition}[A linear estimator]\label{fnd:supercritical}
+In either model, \(d\lambda^2>1\) implies reconstruction, for either
+sign of \(\lambda\).
+\end{proposition}

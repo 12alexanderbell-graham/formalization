@@ -1,0 +1,78 @@
+% Excerpt of preprints/A-directional-zero-one-law-under-strict-ellipticity-September-23-2026/build (openai/math 3344da5): main.tex sha256 c791e7850d869167 lines 15-21; 01-introduction.tex sha256 364c10922a78f91b lines 13-80; verbatim.
+% --- main.tex lines 15-21
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+% --- 01-introduction.tex lines 13-80
+\subsection{The model and the theorem}
+
+Let $d\ge3$ be an integer, let $e_1,\ldots,e_d$ be the coordinate basis,
+and set
+\[
+ U=\{\pm e_1,\ldots,\pm e_d\},\qquad
+ \mathcal P_U=\left\{p\in[0,1]^U:\sum_{e\in U}p(e)=1\right\},
+ \qquad \Omega=\mathcal P_U^{\ZZ^d}.
+\]
+Equip $\Omega$ with its product Borel $\sigma$-field.
+An environment $\omega\in\Omega$ assigns a transition vector
+$\omega(x,\cdot)$ to each site $x$. We call this vector the \emph{row}
+at $x$. Let $\mu$ be a probability measure on $\mathcal P_U$, and let
+$\PP=\mu^{\otimes\ZZ^d}$. Thus the rows are independent and identically
+distributed; entries within one row need not be independent. Assume only
+\begin{equation}\label{eq:ellipticity}
+ \mu\bigl(\{p\in\mathcal P_U:p(e)>0\text{ for every }e\in U\}\bigr)=1.
+\end{equation}
+We call this \emph{strict ellipticity}. By countability, it gives
+$\omega(x,e)>0$ simultaneously for all sites and steps, almost surely.
+Unlike uniform ellipticity, it permits the smallest row entry to be
+arbitrarily close to zero.
+
+The path space is $\mathcal X=(\ZZ^d)^{\NN_0}$ with coordinate
+maps $X_n$ and the $\sigma$-field $\sigma(X_n:n\ge0)$. For $x\in\ZZ^d$ and a fixed environment, the
+\emph{quenched law} $P_{x,\omega}$ is the Markov-chain law specified by
+\[
+ P_{x,\omega}(X_0=x)=1,\qquad
+ P_{x,\omega}(X_{n+1}=X_n+e\mid X_0,\ldots,X_n)=\omega(X_n,e).
+\]
+The \emph{annealed law} and its expectation are
+\[
+ P_x(B)=\int P_{x,\omega}(B)\,\PP(d\omega),\qquad E_x.
+\]
+When both environment and path are needed, we use the joint law
+$\mathsf P_x(d\omega,dX)=\PP(d\omega)P_{x,\omega}(dX)$.
+The path filtration is $\mathcal F_n=\sigma(X_0,\ldots,X_n)$;
+on the joint space the larger filtration
+$\mathcal G_n=\sigma(\omega,X_0,\ldots,X_n)$ also reveals the entire
+environment. Quenched Markov arguments use $\mathcal G_n$.
+The endpoint-posterior martingales later in the proof use
+$\mathcal F_n$, with the environment integrated out.
+An unconditioned annealed path law will also be called the \emph{raw law}.
+
+For a nonzero vector $\ell\in\RR^d$, define
+\[
+ A_\ell=\{X_n\cdot\ell\longrightarrow+\infty\}.
+\]
+\begin{theorem}\label{thm:main}
+Let $d\ge3$, let $\PP$ be an independent and identically distributed
+law of nearest-neighbor transition rows on $\ZZ^d$ satisfying
+\eqref{eq:ellipticity}, and let $\ell\in\RR^d\setminus\{0\}$.
+Then
+\[
+ P_0(A_\ell)\in\{0,1\}.
+\]
+\end{theorem}
+
+The direction is any fixed real vector; no rationality assumption is
+made, and no assertion of one exceptional null set uniform over all
+directions is needed. No inverse-transition or logarithmic moment,
+drift, balance, reversibility, or speed condition supplements
+\eqref{eq:ellipticity}. In the proof, a finite first moment for a
+\emph{spatial radius} is derived under the hypothesis that both signs
+have positive probability. No first moment for a regeneration duration,
+positive speed or ballisticity assertion is used or obtained from that
+estimate.
+
