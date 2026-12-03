@@ -19,9 +19,9 @@ variable {m : ℕ}
 
 /-- Coefficient of the coordinate Laplacian of `p`. -/
 theorem coeff_lap (p : MvPolynomial (Fin (m + 1)) ℝ) (t : Fin (m + 1) →₀ ℕ) :
-    coeff t (∑ i, pderiv i (pderiv i p)) =
-      ∑ i, coeff (t + Finsupp.single i 1 + Finsupp.single i 1) p *
-        (((t + Finsupp.single i 1) i : ℝ) + 1) * ((t i : ℝ) + 1) := by
+    (∑ i, pderiv i (pderiv i p)).coeff t =
+      ∑ i, p.coeff (t + Finsupp.single i 1 + Finsupp.single i 1) *
+        ((((t + Finsupp.single i 1 : Fin (m + 1) →₀ ℕ) i : ℕ) : ℝ) + 1) * ((t i : ℝ) + 1) := by
   rw [coeff_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [coeff_pderiv, coeff_pderiv]
@@ -29,8 +29,8 @@ theorem coeff_lap (p : MvPolynomial (Fin (m + 1)) ℝ) (t : Fin (m + 1) →₀ �
 /-- Cauchy-data uniqueness for harmonic polynomials. -/
 theorem eq_zero_of_cauchy (p : MvPolynomial (Fin (m + 1)) ℝ) (k : ℕ) (hdeg : p.totalDegree ≤ k)
     (hlap : ∑ i, pderiv i (pderiv i p) = 0)
-    (h01 : ∀ s : Fin (m + 1) →₀ ℕ, s 0 ≤ 1 → ∑ i, s i ≤ k → coeff s p = 0) : p = 0 := by
-  have key : ∀ N, ∀ s : Fin (m + 1) →₀ ℕ, s 0 = N → coeff s p = 0 := by
+    (h01 : ∀ s : Fin (m + 1) →₀ ℕ, s 0 ≤ 1 → ∑ i, s i ≤ k → p.coeff s = 0) : p = 0 := by
+  have key : ∀ N, ∀ s : Fin (m + 1) →₀ ℕ, s 0 = N → p.coeff s = 0 := by
     intro N
     induction N using Nat.strong_induction_on with
     | _ N ih =>
@@ -47,19 +47,20 @@ theorem eq_zero_of_cauchy (p : MvPolynomial (Fin (m + 1)) ℝ) (k : ℕ) (hdeg :
             split_ifs with h
             · subst h; omega
             · omega
-          have hL := congrArg (coeff t) hlap
-          rw [coeff_lap, coeff_zero, Fin.sum_univ_succ] at hL
+          have hL := congrArg (fun q : MvPolynomial (Fin (m + 1)) ℝ => q.coeff t) hlap
+          rw [coeff_lap, Fin.sum_univ_succ] at hL
+          simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hL
           have hrest : ∀ j : Fin m,
-              coeff (t + Finsupp.single j.succ 1 + Finsupp.single j.succ 1) p = 0 := by
+              p.coeff (t + Finsupp.single j.succ 1 + Finsupp.single j.succ 1) = 0 := by
             intro j
             refine ih (t 0) ?_ _ ?_
             · have : s 0 = t 0 + 2 := by
                 rw [hst]; simp
               omega
-            · simp [Finsupp.single_apply, Fin.succ_ne_zero, (Fin.succ_ne_zero j).symm]
+            · simp [(Fin.succ_ne_zero j).symm]
           simp only [hrest, zero_mul, Finset.sum_const_zero, add_zero] at hL
           rw [← hst] at hL
-          have hpos : (((t + Finsupp.single 0 1) 0 : ℝ) + 1) * ((t 0 : ℝ) + 1) ≠ 0 := by
+          have hpos : ((((t + Finsupp.single 0 1 : Fin (m + 1) →₀ ℕ) 0 : ℕ) : ℝ) + 1) * ((t 0 : ℝ) + 1) ≠ 0 := by
             positivity
           rw [mul_assoc] at hL
           exact (mul_eq_zero.1 hL).resolve_right hpos
@@ -67,9 +68,9 @@ theorem eq_zero_of_cauchy (p : MvPolynomial (Fin (m + 1)) ℝ) (k : ℕ) (hdeg :
         have := le_totalDegree (mem_support_iff.2 hne)
         rw [Finsupp.sum_fintype _ _ (by simp)] at this
         omega
-  ext s
-  rw [coeff_zero]
-  exact key _ s rfl
+  refine MvPolynomial.ext _ _ fun s => ?_
+  rw [key _ s rfl]
+  simp
 
 /-- The coordinate Laplacian as a linear map. -/
 noncomputable def lapL : MvPolynomial (Fin (m + 1)) ℝ →ₗ[ℝ] MvPolynomial (Fin (m + 1)) ℝ :=
@@ -115,10 +116,13 @@ theorem L_injOn {k : ℕ} (hk : 1 ≤ k) {p : MvPolynomial (Fin (m + 1)) ℝ} (h
       have := sum_update s (k - ∑ i, s i)
       simp only [a] at this ⊢
       omega
-    have h := congrArg (fun f => f.1 ⟨a, ha⟩) hL
-    simp only [L, LinearMap.prod_apply, LinearMap.pi_apply, lcoeff_apply, Prod.fst_zero,
-      Pi.zero_apply, a, Finsupp.update_idem] at h
-    rwa [← h0, Finsupp.update_self] at h
+    have h : p.coeff (Finsupp.update a 0 0) = 0 := congrArg (fun f => f.1 ⟨a, ha⟩) hL
+    have he : Finsupp.update a 0 0 = s := by
+      ext i
+      by_cases hi : i = 0
+      · subst hi; simp [h0]
+      · simp [a, Finsupp.update_apply, hi]
+    rwa [he] at h
   · let b := Finsupp.update s 0 (k - ∑ i, s i)
     have hb : b ∈ A m (k - 1) := by
       rw [mem_finsuppAntidiag]
@@ -126,10 +130,13 @@ theorem L_injOn {k : ℕ} (hk : 1 ≤ k) {p : MvPolynomial (Fin (m + 1)) ℝ} (h
       have := sum_update s (k - ∑ i, s i)
       simp only [b] at this ⊢
       omega
-    have h := congrArg (fun f => f.2 ⟨b, hb⟩) hL
-    simp only [L, LinearMap.prod_apply, LinearMap.pi_apply, lcoeff_apply, Prod.snd_zero,
-      Pi.zero_apply, b, Finsupp.update_idem] at h
-    rwa [← h0, Finsupp.update_self] at h
+    have h : p.coeff (Finsupp.update b 0 1) = 0 := congrArg (fun f => f.2 ⟨b, hb⟩) hL
+    have he : Finsupp.update b 0 1 = s := by
+      ext i
+      by_cases hi : i = 0
+      · subst hi; simp [h0]
+      · simp [b, Finsupp.update_apply, hi]
+    rwa [he] at h
 
 /-- **Rank bound.** The span of any set of harmonic polynomials of degree `≤ k` in `n ≥ 1`
 variables has rank at most `C(n+k-1, k) + C(n+k-2, k-1)`. -/
@@ -155,3 +162,4 @@ theorem rank_span_le {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k)
   rfl
 
 end HarmonicPolyBound
+#print axioms HarmonicPolyBound.rank_span_le
