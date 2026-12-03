@@ -1,0 +1,90 @@
+% Excerpt of preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build (openai/math 3344da5): source/main.tex sha256 ef5cbe7a62fc9af1 lines 18-47; source/sections/introduction.tex sha256 73d98e5f63dc7d89 lines 1-47; source/sections/introduction.tex sha256 73d98e5f63dc7d89 lines 174-182; verbatim.
+% --- source/main.tex lines 18-47
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Prob}{Prob}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[Sharp stability of Brenier maps]{Sharp One-Third Stability of Brenier Maps}
+\author{OpenAI}
+\date{September 25, 2026}
+\begin{document}
+\begin{abstract}
+For the uniform probability measure \(\rho\) on a compact convex body in
+\(\R^d\), \(d\ge2\), quadratic optimal transport maps are one-third
+H\"older continuous in \(L^2(\rho)\) with respect to the target's
+\(2\)-Wasserstein distance. The constant is uniform over all targets supported in a fixed
+compact set, and the exponent is optimal.
+A three-atom family on a fixed cube disproves Letrouit's conjectured
+uniform square-root estimate.
+\end{abstract}
+% --- source/sections/introduction.tex lines 1-47
+\section{Introduction}
+
+Fix an integer \(d\ge2\), a compact convex set \(K\subset\R^d\) with
+nonempty interior, and the uniform probability measure
+\[
+ \rho=\frac{1_K}{|K|}\,dx.
+\]
+For a nonempty compact set \(Y\subset\R^d\), let \(\Prob(Y)\) denote the
+Borel probability measures supported on \(Y\). The quadratic optimal
+transport map from \(\rho\) to \(\mu\in\Prob(Y)\) is denoted by \(T_\mu\).
+It minimizes
+\[
+ \int_K |x-T(x)|^2\,d\rho(x)
+ \quad\text{subject to }T_\#\rho=\mu
+\]
+and is unique up to a \(\rho\)-null set. Such maps are gradients of convex
+potentials, as in Brenier's theorem \cite{Brenier1991}. We give direct
+existence and uniqueness arguments for the maps used here.
+
+For probability measures \(\mu,\nu\) with compact support, write
+\[
+ W_2(\mu,\nu)
+ =\inf_{\pi\in\Pi(\mu,\nu)}
+   \left(\int_{\R^d\times\R^d}|y-z|^2\,d\pi(y,z)\right)^{1/2},
+\]
+where \(\Pi(\mu,\nu)\) is the set of probability couplings. We use
+\(W_1(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}\int|y-z|\,d\pi\)
+only when comparing earlier bounds. Our result is the following uniform
+estimate.
+
+\begin{theorem}\label{main:stability}
+For every \(K,Y\) as above there is a finite constant \(C(K,Y)\) such that
+\[
+ \|T_\mu-T_\nu\|_{L^2(\rho)}
+ \le C(K,Y)\,W_2(\mu,\nu)^{1/3}
+ \qquad\bigl(\mu,\nu\in\Prob(Y)\bigr).
+\]
+The targets may be atomic, singular, or absolutely continuous. The
+exponent \(1/3\) cannot be replaced by any larger exponent in general,
+even for \(K=Y=[-1,1]^d\) and targets with exactly three atoms.
+\end{theorem}
+
+The constant is independent of atom count, positive atom masses, site
+separation, and density bounds. Neither smoothness nor strict convexity
+of \(K\) is required, and \(Y\) need not be convex. An explicit admissible
+constant is obtained in \Cref{gradient:finite}.
+
+% --- source/sections/introduction.tex lines 174-182
+\subsection{Conventions}
+
+Lebesgue volume is denoted by \(|\cdot|\), and surface measure on an affine
+hyperplane by \(dS\). All source masses and moments are normalized by
+\(|K|\). We choose fixed \(R,L\ge1\) such that
+\(K\subset B(0,R)\) and \(Y\subset B(0,L)\). A finite maximum of affine
+functions with slopes in \(B(0,L)\) is convex and \(L\)-Lipschitz.
+Ties between distinct slopes occur on a finite union of hyperplanes and
+therefore have zero source measure.

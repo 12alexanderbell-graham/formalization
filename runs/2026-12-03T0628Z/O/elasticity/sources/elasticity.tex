@@ -1,0 +1,93 @@
+% Excerpt of preprints/Global-Uniqueness-for-the-Smooth-Isotropic-Elasticity-Inverse-Problem-September-24-2026/build (openai/math 3344da5): main.tex sha256 6bcef41f845106bd lines 14-47; sections/introduction.tex sha256 1472cc03ac1ed054 lines 1-56; verbatim.
+% --- main.tex lines 14-47
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diverg}{div}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{#1\cdot #2}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Pcal}{\mathcal P}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title{Global Uniqueness for the Smooth Isotropic Elasticity Inverse Problem}
+\author{OpenAI}
+\date{September 24, 2026}
+\hypersetup{pdftitle={Global Uniqueness for the Smooth Isotropic Elasticity Inverse Problem},pdfauthor={OpenAI}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the full static displacement-to-traction map uniquely determines both real smooth Lam\'e moduli on every bounded connected smooth domain in $\R^3$, provided $\mu>0$ and $3\lambda+2\mu>0$ on the closure. This resolves the smooth three-dimensional isotropic elastic Calder\'on uniqueness problem under these positivity assumptions.
+\end{abstract}
+% --- sections/introduction.tex lines 1-56
+\section{Introduction}\label{sec:introduction}
+
+Let $\Omega\subset\R^3$ be a bounded connected domain with smooth boundary.
+For real functions $\lambda,\mu\in C^\infty(\overline\Omega)$ satisfying
+\begin{equation}\label{eq:energy-positivity}
+  \mu>0,\qquad 3\lambda+2\mu>0
+  \quad\text{on }\overline\Omega,
+\end{equation}
+define the strain, stress, and static elasticity operator by
+\begin{equation}\label{eq:physical-operator}
+ e(u)=\frac{\nabla u+(\nabla u)^T}{2},\qquad
+ \sigma_{\lambda,\mu}(u)=\lambda(\diverg u)I+2\mu e(u),\qquad
+ L_{\lambda,\mu}u=\diverg\sigma_{\lambda,\mu}(u).
+\end{equation}
+Here $\mu$ is the shear modulus and $\lambda+2\mu/3$ is the bulk modulus.
+The inequalities in \eqref{eq:energy-positivity} give uniformly positive
+elastic energy. For each $f\in H^{1/2}(\partial\Omega;\R^3)$ there is a
+unique $u_f\in H^1(\Omega;\R^3)$ with $L_{\lambda,\mu}u_f=0$ and trace $f$.
+The displacement-to-traction map is defined weakly by
+\begin{equation}\label{eq:physical-dn}
+ \langle\Lambda_{\lambda,\mu}f,g\rangle
+ =\int_\Omega\left[
+ \lambda(\diverg u_f)(\diverg v_g)+2\mu e(u_f):e(v_g)
+ \right]\dd x,
+\end{equation}
+where $v_g\in H^1(\Omega;\R^3)$ has trace $g$, and $A:B=\tr(A^TB)$.
+The weak equation makes this expression independent of the extension.
+For smooth boundary data it is the traction
+$\sigma_{\lambda,\mu}(u_f)n$, with $n$ the outward normal.
+
+\begin{theorem}\label{thm:main}
+Let $\Omega\subset\R^3$ be any bounded connected domain with
+$C^\infty$ boundary. For $j=1,2$, let
+$\lambda_j,\mu_j\in C^\infty(\overline\Omega;\R)$ satisfy
+$\mu_j>0$ and $3\lambda_j+2\mu_j>0$ on $\overline\Omega$.
+If
+\[
+ \Lambda_{\lambda_1,\mu_1}
+ =\Lambda_{\lambda_2,\mu_2}
+ \colon H^{1/2}(\partial\Omega;\R^3)
+       \longrightarrow H^{-1/2}(\partial\Omega;\R^3),
+\]
+then $\lambda_1=\lambda_2$ and $\mu_1=\mu_2$ throughout $\Omega$.
+\end{theorem}
+
+Thus Theorem~\ref{thm:main} gives a positive resolution of the smooth
+three-dimensional isotropic elastic Calder\'on uniqueness problem under
+\eqref{eq:energy-positivity}. It uses the full zero-frequency boundary
+operator in fixed Euclidean coordinates. The coefficients need not be
+analytic or close to constants, and their agreement near the boundary is
+not an additional hypothesis.
+
+\paragraph{History and significance.}
+The inverse problem asks whether static boundary measurements determine
+both spatially varying elastic moduli.
+The scalar conductivity problem posed by Calder\'on
