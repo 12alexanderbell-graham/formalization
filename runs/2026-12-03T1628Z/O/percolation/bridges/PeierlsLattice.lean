@@ -75,8 +75,8 @@ theorem lattice_survival [DecidableEq E] (bond : Point → Fin 2 → E)
     · exact ih.tail (hR ω _ k ho).1
     · exact ih.tail (hR ω _ k ho).2
 
-/-- `Relation.ReflTransGen` along a map (written out: the library form of `lift` differs between
-this repository's Mathlib and OpenAI's pin). -/
+/-- `Relation.ReflTransGen` along a map, in the plain form (Mathlib's `ReflTransGen.lift` states it
+with `≤` between relations, which elaborates poorly when the target relation must be inferred). -/
 theorem rtg_map {α β : Type*} {r : α → α → Prop} {q : β → β → Prop} (f : α → β)
     (h : ∀ a b, r a b → q (f a) (f b)) {a b : α} (hab : Relation.ReflTransGen r a b) :
     Relation.ReflTransGen q (f a) (f b) := by
