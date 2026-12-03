@@ -1,0 +1,94 @@
+% Excerpt of preprints/Bounded-degree-coboundary-expanders-in-every-dimension-September-24-2026/build (openai/math 3344da5): source/main.tex sha256 07c4cef48e15bdfd lines 42-55; source/main.tex sha256 07c4cef48e15bdfd lines 67-74; source/sections/introduction.tex sha256 0fa740d8be809a6a lines 1-61; source/sections/introduction.tex sha256 0fa740d8be809a6a lines 101-106; verbatim.
+% --- source/main.tex lines 42-55
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\skel}{\operatorname{skel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\wtH}{\widetilde H}
+\newcommand{\wtC}{\widetilde C}
+\newcommand{\eps}{\varepsilon}
+% --- source/main.tex lines 67-74
+\begin{abstract}
+For every integer $d\ge3$, we construct arbitrarily large finite
+$d$-dimensional simplicial complexes with uniformly bounded vertex degrees
+and uniform $\mathbb F_2$ coboundary expansion in every degree below $d$.
+Together with the known graph and two-dimensional cases, this establishes
+the existence of bounded-degree $\mathbb F_2$ coboundary expanders in every
+positive dimension.
+\end{abstract}
+% --- source/sections/introduction.tex lines 1-61
+\section{Introduction}
+\label{sec:introduction}
+
+In an expander graph, the edge boundary of a set of vertices controls
+its distance from the empty set or the whole vertex set. Coboundary
+expansion extends this condition to sets of faces in a simplicial
+complex. Over $\F$, the coboundary of a set of $i$-faces consists of
+the $(i+1)$-faces containing an odd number of them. We construct
+complexes of increasing size for which this boundary controls distance
+from the space of coboundaries, uniformly in the size and with a bounded
+number of top-dimensional faces at each vertex.
+
+Let $Y$ be a finite pure $s$-dimensional simplicial complex, and let $Y(i)$
+denote its faces with $i+1$ vertices. Purity means that every face is
+contained in an $s$-face. Write $C^i(Y;\F)$ for the functions from
+$Y(i)$ to $\F$. We use the weights
+\begin{equation}\label{eq:weights}
+ w_i^Y(\sigma)=
+ \frac{\#\{\tau\in Y(s):\sigma\subseteq\tau\}}
+ {\binom{s+1}{i+1}\,|Y(s)|},
+ \qquad
+ \norm{f}_{Y,i}=\sum_{\sigma:\,f(\sigma)\ne0}w_i^Y(\sigma).
+\end{equation}
+Equivalently, sample an $s$-face uniformly and then one of its $i$-faces
+uniformly; $\norm{f}_{Y,i}$ is the probability that $f$ is nonzero there.
+All simplicial chains and cochains have coefficients in $\F$ unless
+specified otherwise. The coboundary is
+\[
+ (\delta_i f)(\tau)=\sum_{\substack{\sigma\subset\tau\\|\sigma|=i+1}}
+ f(\sigma)\quad\text{in }\F.
+\]
+Write $Z^i(Y)=\ker\delta_i$ and
+$B^i(Y)=\im\delta_{i-1}$, taking $B^0(Y)$ to be the constant functions.
+For a subspace $A\subseteq C^i(Y;\F)$, put
+\[
+ \dist_{Y,i}(f,A)=\min_{a\in A}\norm{f-a}_{Y,i}.
+\]
+Thus $Z^0(Y)=B^0(Y)$ when $Y$ is connected.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge3$, there exist constants $D<\infty$, $\eps>0$,
+and finite connected pure $d$-dimensional simplicial complexes $X_m$,
+with $|X_m(0)|\longrightarrow\infty$, such that every vertex belongs to
+at most $D$ faces of dimension $d$ and, for every
+$f\in C^i(X_m;\F)$,
+\begin{equation}\label{eq:goal}
+ \norm{\delta_i f}_{X_m,i+1}
+ \ge \eps\,\dist_{X_m,i}(f,B^i(X_m))
+ \qquad(0\le i<d).
+\end{equation}
+The constants are independent of $m$, $i$, and $f$.
+\end{theorem}
+
+The distinction between cocycles and coboundaries is essential. If
+$f\in Z^i(Y)\setminus B^i(Y)$, its coboundary vanishes while its distance
+from $B^i(Y)$ is positive. Thus \eqref{eq:goal} requires the vanishing of
+$H^i(Y;\F)=Z^i(Y)/B^i(Y)$, with reduced cohomology understood in degree
+zero. A uniform inequality against $Z^i(Y)$ alone allows nonzero
+cohomology. Our proof supplies both that quantitative inequality and
+the required vanishing for the same complexes.
+
+% --- source/sections/introduction.tex lines 101-106
+expansion for coset complexes with suitable non-Abelian coefficients.
+Those degree-one results and the cosystolic constructions above do not
+give the vanishing in every degree required by \cref{thm:main}.
+Together with the two-dimensional result and the graph case, our theorem
+gives bounded-degree $\F$ coboundary expanders in every positive
+dimension.

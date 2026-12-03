@@ -1,0 +1,91 @@
+% Excerpt of preprints/Nonuniqueness-for-Bounded-Measurable-Scalar-Conductivities-in-Three-Dimensions-September-23-2026/build (openai/math 3344da5): paper.tex sha256 4e3d1582b34a48c5 lines 26-40; paper.tex sha256 4e3d1582b34a48c5 lines 48-120; verbatim.
+% --- paper.tex lines 26-40
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{I}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+% --- paper.tex lines 48-120
+\begin{abstract}
+We construct two distinct uniformly positive bounded measurable scalar
+conductivities on a ball in $\R^3$ with the same full
+Dirichlet-to-Neumann operator. Both conductivities equal one near the
+boundary. This gives nonuniqueness in the scalar Calder\'on problem at
+bounded measurable regularity.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+Let $\Omega\subset\R^n$ be a bounded connected Lipschitz domain and
+let $\gamma\in L^\infty(\Omega;\R)$ satisfy
+$0<c\leq\gamma\leq C<\infty$ almost everywhere. For
+$f\in H^{1/2}(\partial\Omega)$, let $u_f\in H^1(\Omega)$ be the
+unique function of trace $f$ satisfying
+\begin{equation}\label{eq:weak-model}
+ \int_\Omega\gamma\nabla u_f\cdot\nabla\varphi\dd x=0
+ \qquad(\varphi\in H^1_0(\Omega)).
+\end{equation}
+Its full weak Dirichlet-to-Neumann operator is defined by
+\begin{equation}\label{eq:dn-definition}
+ \ip{\Lambda_\gamma f}{g}
+ =\int_\Omega\gamma\nabla u_f\cdot\nabla v\dd x,
+ \qquad \operatorname{Tr}v=g.
+\end{equation}
+Equation~\eqref{eq:weak-model} makes this independent of the
+extension $v$. Our result concerns this entire operator on the usual
+trace space, at zero frequency.
+The inverse problem asks whether the boundary response to every applied
+voltage determines the conductivity inside the domain.
+
+\begin{theorem}\label{thm:main}
+There exist real scalar functions $\gamma_0,\gamma_1\in
+L^\infty(B(0,3);\R)$ and constants $0<c<C<\infty$ such that
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt]
+\item $c\leq\gamma_j\leq C$ almost everywhere, for $j=0,1$;
+\item both conductivities equal $1$ in a neighborhood of the boundary;
+\item $\abs{\{x:\gamma_0(x)\ne\gamma_1(x)\}}>0$;
+\item $\Lambda_{\gamma_0}=\Lambda_{\gamma_1}$ as bounded operators
+from $H^{1/2}(\partial B(0,3))$ to $H^{-1/2}(\partial B(0,3))$.
+\end{enumerate}
+\end{theorem}
+
+Thus the scalar Calder\'on uniqueness assertion with only bounded
+measurability and uniform positivity has a negative resolution, already
+in dimension three. In particular, the assertion quantified over every
+$n\geq3$ is false. The theorem imposes no derivative regularity and
+does not prescribe the contrast $C/c$ or assert a construction in every
+higher dimension.
+
+\begin{corollary}[Localized nonuniqueness]\label{cor:localized}
+Let $c,C$ be the constants in Theorem~\ref{thm:main}.
+For every bounded connected Lipschitz domain $\Omega\subset\R^3$
+and every finite family of pairwise disjoint balls
+$B_1,\ldots,B_m\Subset\Omega$, $m\geq1$, there are $2^m$
+pairwise distinct real scalar conductivities
+$\gamma_\varepsilon\in L^\infty(\Omega)$, indexed by
+$\varepsilon\in\{0,1\}^m$, such that
+\[
+ c\leq\gamma_\varepsilon\leq C\quad\text{almost everywhere},
+ \qquad
+ \gamma_\varepsilon=1\quad\text{on }
+ \Omega\setminus\bigcup_{i=1}^m B_i,
+\]
+and all their full weak Dirichlet-to-Neumann operators from
+$H^{1/2}(\partial\Omega)$ to $H^{-1/2}(\partial\Omega)$ agree.
+Distinct conductivities differ on a set of positive measure.
+\end{corollary}
+
+The proof, given after the main construction, copies the pair into
+smaller separated balls and minimizes energy over their interface
+traces. It does not require the common response to be that of the
+constant conductivity one.
