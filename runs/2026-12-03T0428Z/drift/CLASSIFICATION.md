@@ -13,3 +13,13 @@ at the pin).
 | O131 threemachine | `instDecidableEqFin`, `ite`, `noConfusionEnum`, `noConfusionTypeEnum` | kept | decidability instance (subsingleton) and Lean core / compiler-generated auxiliaries of enumeration types. O-threemachine PASSED at the pin (run 47034623274, leanchecker 4/4) |
 
 No meaning-changing difference: no O129–O131 row returns to NOT DONE on drift.
+
+## This run's readings (drift run 47045249136: Readings.dixmier, Readings.liebthirring, Readings.planarl1)
+
+| family (report) | definition | classification | reason |
+|---|---|---|---|
+| O132 dixmier | none | — | no direct difference |
+| O133 liebthirring | `MeasureTheory.Lp`, `Lp.instNormedAddCommGroup`, `SeminormedAddGroup.toESeminormedAddMonoid` (missing at the pin) | kept (presumed) | as for O70, O77, O125 (`eLpNorm` generalized to e-seminormed monoids after the pin; same norm on L²). Moot for the closure: O-liebthirring (run 47045245844) compiled readings and closure at the pin and passed match, axioms and nanoda |
+| O133 liebthirring | `instDecidableEqFin`, `ite` | kept | decidability instance, Lean core |
+| O134 planarl1 | `MeasureTheory.Lp`, `Lp.instNorm` | kept (presumed) | as above (the L¹ norm of `Lp ℝ 1 μ`); O-planarl1 and O-treewidthl1 passed match, axioms and nanoda at the pin (run 47045245844) |
+| O134 planarl1 | `Set.Icc.instOne`, `Set.Icc.instZero` | kept | the endpoints 0, 1 of `unitInterval` (arc parameters), same values |
