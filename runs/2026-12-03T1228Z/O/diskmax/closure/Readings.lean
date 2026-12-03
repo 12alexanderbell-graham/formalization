@@ -404,6 +404,8 @@ No `Nat.card`, `ncard`, `tsum`, `deriv` of non-differentiable maps, or `ContDiff
 end WrapB
 
 section WrapC  -- (wrapper added in the concatenation; reader C's file verbatim below, imports removed)
+set_option autoImplicit true  -- (concatenation only: reader C's file uses `univ` without `open Set`; under OpenAI's
+-- autoImplicit false it does not elaborate; this keeps the reader's own elaboration, where `univ` is an auto-bound set)
 
 /-!
 Blind reading C of target O, family `diskmax`: the endpoint gradient bound for the centered disk
