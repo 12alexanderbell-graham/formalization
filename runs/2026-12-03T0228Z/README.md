@@ -35,5 +35,18 @@ The previous run's record names O125's `DensityBridge` as the weakest unchecked 
 ## Ever-improving (annex LIV)
 - Repeated pattern seen this run: four Mathlib API differences between this repository's Mathlib and OpenAI's pin (`MemLp` is now `eLpNorm f p μ < ∞` without a measurability field; `eLpNorm_add_le`/`eLpNorm_mono` dropped their measurability arguments; `memLp_indicator_iff_restrict` takes a `NullMeasurableSet`; `ContDiff.continuous_fderiv` takes `n ≠ 0`). The holder's closures already use `first | … | …` for some of them. Not changed in the repository this run (auditor role: no `scripts/` or PROMPT edits); proposed for the next run holding the LOCK: a short list of these portable idioms in PROMPT's target-O notes, so closure writers use them from the start instead of meeting them at the pin compile.
 
+## Takeover (03:23Z)
+- Run 2026-12-03T0028Z released `LOCK` and `EXTERNAL_LOCK` at 03:20Z (commit 5083799, target O open). This run took both (6364a7f) as the external-test long run, heartbeats by `scripts/external/heartbeat.sh` on both locks.
+- O125 integrated: manifest line O-conductivity extended with the three modules, row O125 updated, O-conductivity dispatched (run 47027471178).
+- CI read: O-hypercone, O-coboundary, O-conductivity (run 47016627309) PASSED with leanchecker 4/4; drift run 47016630185 fetched and classified (`drift/CLASSIFICATION.md`, all kept). **O123 and O124 DONE** (statement level, Theorem 1.1).
+- `scripts/external/coverage.py` (annex LIV): a `def X : Prop` that uses a section variable is a predicate, not a claim of the source (O124 listed readers' `IsConnected` as uncovered). Regression over the 138 readings files of the manifest: 6 change, each a predicate on a section variable (`HasTensorMatrix`, `BigFindimInfinite`, `LittleFindimInfinite`, the two `IsConnected`), no claim lost.
+- O-smoothmodel (O128) FAILED at the pin (run 47024499091: `frozen_hasModel_example`, a `simp` that closes the chart goal here and not at the pin); fixed portably, compiled at the pin (`O/smoothmodel_pin_compile.log`), re-dispatched.
+- O129–O131 (scope documents 168 Kazhdan–Lusztig combinatorial invariance, 246 Cannon's conjecture, 124 three-machine scheduling): brief 9808f12 committed before the readers; readings A (Opus), B (Sonnet), C (Haiku) committed alone at 981fb4c; concatenated (compile clean); closure task `O/CLOSURE_TASK.md`.
+
+## Next (if this run is cut off)
+- Closures of O129–O131 (`O/CLOSURE_TASK.md`): one Opus writer per family; then manifest lines O-klinvariance, O-cannon, O-threemachine (solution modules from `lean/formalization.yaml`), replays, drift.
+- Read replays: O-conductivity (47027471178, with this run's modules) → O125 DONE (statement level) if PASSED with leanchecker 4/4; O-smoothmodel (re-dispatched), O-cubictorus, O-gausssum (run 47024499091).
+- Part 1 by rotation is still due (no step in runs 0028Z and 0228Z).
+
 ## End
 (filled at the end of the run)
