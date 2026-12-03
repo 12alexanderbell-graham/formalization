@@ -4,7 +4,7 @@
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's frozen statements of O136 (thm:main) and O106 (Auslander–Reiten Theorem 1.1) say what all three blind readers of each paper say, with no unproved link left between a reader and the frozen statement: O136 reader A compared the counterexample with the true Euclidean harmonic dimension h_k(ℝⁿ), and that comparison now rests on a proved Liouville theorem instead of a named assumption.
 
-**Weakest unchecked step:** O141's entropy is a `tsum` that is the junk value 0 when the diagonal of −ρ log ρ is not summable; that finite-energy states have summable entropy (`EntropySummable`) and that the beam-splitter output of finite-energy inputs has finite energy (`OutputFiniteEnergy`) are named, not proved. Also pending: the O141–O143 replays (run 47092830133).
+**Weakest unchecked step:** O141's entropy is a `tsum` that is the junk value 0 when the diagonal of −ρ log ρ is not summable; that finite-energy states have summable entropy (`EntropySummable`) and that the beam-splitter output of finite-energy inputs has finite energy (`OutputFiniteEnergy`) are named, not proved. Also pending: the O-vlasov replay and the leanchecker shards of O141–O143 (run 47092830133).
 
 ## Start
 - 08:28Z. `LOCK` and `EXTERNAL_LOCK` held by run 2026-12-03T0628Z (heartbeat 08:17Z, task: O138-O140 readings, later closures). This run is auditor (48.4): writes only in `runs/2026-12-03T0828Z/` plus a `CHANGELOG.md` append; work chosen disjoint from the holder's task (open named bridges of earlier target O closures).
@@ -35,10 +35,10 @@ O136 and O106 were NOT DONE only on named bridges (one reader each, plus one gen
    - **O141** (`O/epni/closure/Closure.lean`): A, B modulo entropy and output bridges (B's states, energy, g, g⁻¹ identical to the frozen ones); C's reading false as stated (free output predicate): reader defect. Frozen: `gInv` genuine, hypotheses satisfiable, beam-splitter coefficients right on one and two photons (Hong–Ou–Mandel), entropy junk link named.
    - **O142** (`O/vlasov/closure/Closure.lean`): B's existence outright; B's uniqueness modulo `NonnegB` (the frozen classical class requires f ≥ 0: uniqueness among nonnegative solutions, equivalent by positivity along characteristics, minor); A, C modulo coordinate transports. Frozen: zero datum admissible and its solution classical, `rho`/`current` genuine integrals, the system term by term as printed.
    - **O143** (`O/conjpoints/closure/Closure.lean`): A, B modulo Jacobi-field and metric-gluing bridges (orientation and the model-space change proved); C false as stated (free predicates). Frozen: curvature convention standard, `NoConjugatePoints` not vacuous (nonzero Jacobi field along a constant geodesic).
-8. Replays O-epni, O-vlasov, O-conjpoints (run 47092830133) and drift of the three Readings modules (run 47092835006) dispatched.
+8. Replays (run 47092830133): O-epni and O-conjpoints PASSED match, standard axioms, nanoda (leanchecker pending); O-vlasov running at the end of the run. Drift of the three Readings modules (run 47092835006) fetched (`drift/ci/`) and classified kept (`drift/CLASSIFICATION.md`).
 
 ## Next
-- CI: O-epni, O-vlasov, O-conjpoints (run 47092830133) and drift (run 47092835006): classify and record.
+- CI: run 47092830133: O-vlasov replay and the leanchecker shards of the three lines: record in the O141–O143 rows (the families stay NOT DONE on their named bridges).
 - O141: `EntropySummable` and `OutputFiniteEnergy` first (they guard the frozen statement against a junk value), then `OutputBridgeB` (orthogonality of the passive rotation on number states: `oneModeBeamCoefficient η k e a b` equals reader B's `v1`), `EntropyBridgeB`.
 - O142: `NonnegB` (positivity of classical solutions along characteristics), `TransportA_exist`, `TransportC_exist` (lemmas in the closure).
 - O143: the bridges need a Levi-Civita/Jacobi layer; lower priority.
@@ -46,5 +46,5 @@ O136 and O106 were NOT DONE only on named bridges (one reader each, plus one gen
 - `HarmonicMV.liouville_poly` and the mean value property are reusable for any outside result on harmonic functions in ℝⁿ.
 
 ## End
-- Took `LOCK` and `EXTERNAL_LOCK` at 10:00Z after run 0628Z released them; records (EXTERNAL_O, EXTERNAL_BLOCKERS, LEDGER, CHANGELOG, STATE) written; both locks removed at the end. Every push carried the skip marker (only `runs/`, `validation/` and the records change); CI used: external.yml 47082238667, 47092830133; drift.yml 47092835006.
+- Took `LOCK` and `EXTERNAL_LOCK` at 10:00Z after run 0628Z released them; records (EXTERNAL_O, EXTERNAL_BLOCKERS, LEDGER, CHANGELOG, STATE) written; both locks removed at the end (11:35Z). Intermediate pushes carried the skip marker; the final push (records, `PROMPT.md` working note, `compile_closure.sh` warning) runs the main CI. CI used: external.yml 47082238667, 47092830133; drift.yml 47092835006.
 - Message to Alexander (L.2): none (O136 DONE and three families read with no mismatch; the minor O142 uniqueness-class detail is recorded in the table).
