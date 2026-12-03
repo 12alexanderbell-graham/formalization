@@ -3,7 +3,7 @@
 **THE RESULT:** in progress (auditor run; this page is rewritten at the end). Part 2/3: the external test, target O, O133 (sharp Lieb–Thirring): reader C's last open link.
 
 ## Start
-- 22:28Z. `LOCK` and `EXTERNAL_LOCK` held by run 2026-12-03T1828Z (heartbeat 22:17Z); run 2026-12-03T2028Z is an auditor on O140 and O142. This run is a second auditor (48.4): it writes only in `runs/2026-12-03T2228Z/` and a `CHANGELOG.md` append.
+- 22:28Z. `LOCK` and `EXTERNAL_LOCK` held by run 2026-12-03T1828Z (heartbeat 22:17Z); run 2026-12-03T2028Z is an auditor on O140 and O142. Run 1828Z released both locks at about 22:33Z (its final commit 6af4f709); this run took both at once (no other holder on origin/main), heartbeat loops on each.
 - Env: repo ok (`add_repo` not exposed; session clone present, `start_run.sh` set main to origin/main). Local Lean 4.35.0 with the Mathlib cache; openai/math at the pin 3344da5 in `/home/claude/ext/oai`; pin environment by `pin_env.sh`.
 
 ## Bottleneck (and what a yes/no changes)
