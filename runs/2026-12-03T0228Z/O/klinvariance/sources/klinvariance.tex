@@ -1,0 +1,81 @@
+% Excerpt of preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/build (openai/math 3344da5): 01-introduction.tex sha256 4d241ef6d5b78742 lines 1-39; 01-introduction.tex sha256 4d241ef6d5b78742 lines 215-243; 05-comparison.tex sha256 252ad94537c1671d lines 407-415; verbatim.
+% --- 01-introduction.tex lines 1-39
+\section{Introduction}\label{sec:introduction}
+The defining recursion for Kazhdan--Lusztig polynomials uses the simple
+generators of a Coxeter system, while geometric and categorical
+constructions use root labels.  An abstract Bruhat interval poset retains
+neither kind of data.
+
+For a Coxeter system $(W,S)$, write $\ell$ for its length function and
+$\le$ for Bruhat order. For $u\le b$, the interval
+\[
+ [u,b]=\{x\in W:u\le x\le b\}
+\]
+is a finite graded poset of rank $\ell(b)-\ell(u)$, even when $W$ is
+infinite. Let $P^W_{u,b}(q)$ denote the usual equal-parameter
+Kazhdan--Lusztig polynomial, normalized by $P^W_{u,u}=1$ and
+$\deg P^W_{u,b}< (\ell(b)-\ell(u))/2$ for $u<b$.
+The combinatorial invariance conjecture asks whether isomorphic interval
+posets have the same polynomial. An isomorphism here is only a bijection
+preserving and reflecting order; it carries no labels or root data.
+The following theorem gives a positive answer in full equal-parameter
+generality.
+
+\begin{theorem}[Combinatorial invariance]\label{thm:main}
+Let $(W,S)$ and $(W',S')$ be arbitrary Coxeter systems, and let
+$u\le b$ in $W$ and $u'\le b'$ in $W'$.
+If
+\[
+ \iota:[u,b]\longrightarrow[u',b']
+\]
+is an isomorphism of abstract Bruhat interval posets, then their
+equal-parameter Kazhdan--Lusztig polynomials satisfy
+\[
+ P^W_{u,b}(q)=P^{W'}_{u',b'}(q).
+\]
+\end{theorem}
+The statement includes infinite and noncrystallographic groups.
+Restricting $\iota$ to subintervals also determines every
+polynomial $P_{x,y}$ on the interval; reciprocity then recovers all its
+$R$-polynomials (Corollary~\ref{cor:all-subintervals}).
+
+% --- 01-introduction.tex lines 215-243
+\subsection{Conventions}
+Write $1$ for the identity of a Coxeter group. For comparable elements set
+\[
+ d(x,y)=\ell(y)-\ell(x).
+\]
+An upward Bruhat edge is $x\to tx$, where $t$ is a reflection and $tx>x$.
+Its label is the positive root of $t$; labels are always on the left.
+
+We use the equal-parameter polynomials with $P_{x,x}=R_{x,x}=1$, and
+both polynomials zero when $x\not\le y$.
+For $x<y$, $\deg P_{x,y}<d(x,y)/2$.
+The $R$-polynomial convention is, for $s\in S$ with $sy<y$,
+\[
+ R_{x,y}(q)=
+ \begin{cases}
+ R_{sx,sy}(q),&sx<x,\\
+ (q-1)R_{x,sy}(q)+qR_{sx,sy}(q),&sx>x.
+ \end{cases}
+\]
+Together with the degree condition, the reciprocity identity
+\begin{equation}\label{eq:reciprocity}
+ q^{d(x,y)}P_{x,y}(q^{-1})
+ =\sum_{x\le z\le y}R_{x,z}(q)P_{z,y}(q)
+\end{equation}
+fixes the normalization of $P$ \cite{KL79}.
+The same conventions apply to primed systems.
+Polynomial rings are over $\mathbb R$, with root labels in degree one.
+Ranks of graded free modules record basis degrees with positive
+exponents for generators in positive degree.
+% --- 05-comparison.tex lines 407-415
+\begin{corollary}\label{cor:all-subintervals}
+Every poset isomorphism \(\iota:[u,b]\to[u',b']\) preserves all
+Kazhdan--Lusztig polynomials on its subintervals:
+\[
+ P_{x,y}(q)=P'_{\iota(x),\iota(y)}(q)
+ \qquad(u\le x\le y\le b).
+\]
+It also preserves the corresponding \(R\)-polynomials.
+\end{corollary}

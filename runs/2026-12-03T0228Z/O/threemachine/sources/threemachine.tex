@@ -1,0 +1,66 @@
+% Excerpt of preprints/A-polynomial-time-algorithm-for-three-machine-unit-job-scheduling-September-24-2026/build (openai/math 3344da5): paper.tex sha256 38f8318c45e57810 lines 68-131; verbatim.
+% --- paper.tex lines 68-131
+\begin{abstract}
+We give a uniform deterministic polynomial-time algorithm for scheduling
+unit-length jobs with arbitrary precedence constraints on three identical
+parallel machines. The algorithm constructs a schedule of minimum makespan
+and decides exactly whether all jobs can finish by a specified deadline.
+The proof reorganizes feasible schedules
+into intervals whose job sets have descriptions of bounded size.
+A dynamic program searches a family containing polynomially many such
+descriptions. Global boundary conditions and simplification of inherited
+information keep the descriptions bounded throughout the decomposition.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A precedence-constrained schedule must respect two kinds of restrictions:
+jobs related by precedence must run in order, while unrelated jobs compete
+for the available machines. Even when every job takes one unit of time, the
+interaction between these restrictions is subtle. The two-processor case
+was treated by Fujii, Kasami, and Ninomiya
+\citep{FujiiKasamiNinomiya1969,FujiiKasamiNinomiya1971Erratum}, and
+Coffman and Graham gave an optimal list-scheduling algorithm
+\citep{CG1972}. Allowing the number of machines to be part of the input
+yields an NP-complete problem \citep[Theorem~1]{Ullman1975}.
+The fixed-three decision problem appears as OPEN8 in Appendix~A13 of
+Garey and Johnson \citep{GJ1979} and has remained a central complexity
+question in scheduling \citep{NSW2025}.
+
+We consider the following precise decision problem. The input is an
+explicitly listed directed acyclic graph \(G=(V,E)\), with
+\(V=\{1,\ldots,n\}\), and an integer \(T\) satisfying \(1\le T\le n\).
+Every vertex is a nonpreemptive job of processing time one. The question
+is whether there is a function
+\[
+ \tau:V\longrightarrow\{1,\ldots,T\}
+\]
+such that each value is taken at most three times and
+\(\tau(u)<\tau(v)\) for every \((u,v)\in E\).
+There are no release dates, communication delays, eligibility restrictions,
+or additional resources.
+Slot \(t\) means execution during \([t-1,t)\), and the makespan is
+the last completion time. Allowing nonnegative real start times would
+not improve the optimum: fix the machine assignment and within-machine
+order of a feasible schedule. The graph augmented by machine-order arcs
+is acyclic, as witnessed by the original schedule. In a topological order
+of this graph, set each start time to the maximum of zero and its
+predecessors' completion times. Induction gives integer start times,
+and no completion time increases.
+The standard notation for the problem is
+\(P3\mid\mathrm{prec},p_j=1\mid C_{\max}\)
+\citep{GrahamLawlerLenstraRinnooyKan1979}.
+
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+Let an explicitly listed finite directed acyclic graph specify the
+precedence constraints on \(n\ge1\) nonpreemptive unit-length jobs
+on three identical machines. There is a uniform deterministic algorithm
+that constructs a feasible schedule of minimum makespan.
+Given also an integer deadline \(1\le T\le n\), it decides feasibility
+exactly and returns a schedule whenever the answer is affirmative.
+Both tasks can be performed in
+\(O((L+2)^{150020})\) steps on a deterministic multitape Turing machine,
+where \(L\) is the total binary input length.
+\end{theorem}
+\end{samepage}

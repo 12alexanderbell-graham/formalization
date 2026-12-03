@@ -1,0 +1,84 @@
+% Excerpt of preprints/A-Modulus-Proof-of-Cannons-Conjecture-September-23-2026/build (openai/math 3344da5): main.tex sha256 4f0168d2709b36f0 lines 45-59; main.tex sha256 4f0168d2709b36f0 lines 69-110; main.tex sha256 4f0168d2709b36f0 lines 274-296; verbatim.
+% --- main.tex lines 45-59
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Sphere}{\mathbb S^2}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\Qhat}{\widehat{\mathcal Q}}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+% --- main.tex lines 69-110
+\begin{abstract}
+We prove that every hyperbolic group whose boundary is homeomorphic to
+the two-sphere admits a proper cocompact isometric action on hyperbolic
+three-space with finite kernel. This resolves Cannon's conjecture
+positively.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+Cannon's conjecture asks whether a hyperbolic group whose boundary is a
+topological two-sphere acts geometrically on hyperbolic three-space.
+It links the topology at infinity of a group to its three-dimensional
+geometry. Here a group is \emph{hyperbolic} if a Cayley graph for a
+finite generating set has uniformly thin geodesic triangles; its boundary
+consists of asymptotic classes of geodesic rays, with the usual visual
+topology. An isometric action is \emph{geometric} if it is proper and
+cocompact.
+
+The following theorem resolves Cannon's conjecture positively.
+
+\begin{theorem}[Cannon's conjecture]
+\label{thm:main}
+Let $G$ be a hyperbolic group with $\partial G$ homeomorphic to $\Sphere$.
+There is a homomorphism $\rho:G\to\Isom(\HH^3)$ for which the action
+on $\HH^3$ is proper and cocompact. Its kernel is finite.
+\end{theorem}
+
+Properness means that $\{g\in G:\rho(g)K\cap K\ne\varnothing\}$ is
+finite for every compact $K\subset\HH^3$; cocompactness means that one
+compact set has translates covering $\HH^3$. A finite kernel is allowed, and the image may contain orientation-reversing
+isometries. In particular, the theorem does not require a choice of
+orientation preserved by $G$.
+
+For torsion-free $G$, the quotient is a closed hyperbolic
+three-manifold, possibly nonorientable. We prove this consequence and
+the resulting virtual-structure statements in \Cref{sec:consequences}.
+
+% --- main.tex lines 274-296
+\section{Consequences}
+\label{sec:consequences}
+
+\begin{corollary}
+\label{cor:torsion-free}
+If $G$ is a torsion-free hyperbolic group and $\partial G$ is homeomorphic to $\Sphere$,
+then $G$ is the fundamental group of a closed hyperbolic three-manifold.
+\end{corollary}
+\begin{proof}
+Point stabilizers in a proper action are finite, hence trivial when
+$G$ is torsion-free. Thus the action in \Cref{thm:main} is free, and
+$\HH^3/G$ is a closed hyperbolic three-manifold with fundamental group
+$G$. The manifold may be nonorientable.
+\end{proof}
+
+\begin{corollary}[Virtual structure in the torsion-free case]
+\label{cor:virtual-structure}
+Let $G$ be a torsion-free hyperbolic group with $\partial G$ homeomorphic
+to $\Sphere$. Some finite-index subgroup of $G$ is isomorphic to
+$\pi_1(\Sigma)\rtimes\ZZ$ for a closed connected orientable surface
+$\Sigma$. In particular, $G$ has positive virtual first Betti number.
+Moreover, $G$ is virtually compact special and residually finite.
+\end{corollary}
