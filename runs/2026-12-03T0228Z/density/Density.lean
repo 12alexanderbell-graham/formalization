@@ -304,10 +304,15 @@ theorem densityBridge : DensityBridge := by
   have hUm : StronglyMeasurable U := hu'm.indicator mball
   have hGjm : ∀ j, StronglyMeasurable (Gj j) := fun j =>
     ((EuclideanSpace.proj j : R3 →L[ℝ] ℝ).continuous.comp_stronglyMeasurable hG'm).indicator mball
-  have hU2 : MemLp U 2 volume := (memLp_indicator_iff_restrict mball.nullMeasurableSet).2 hu'2
-  have hGj2 : ∀ j, MemLp (Gj j) 2 volume := fun j =>
-    (memLp_indicator_iff_restrict mball.nullMeasurableSet).2
-      ((EuclideanSpace.proj j : R3 →L[ℝ] ℝ).comp_memLp' hG'2)
+  have hU2 : MemLp U 2 volume := by
+    first
+    | exact (memLp_indicator_iff_restrict mball.nullMeasurableSet).2 hu'2
+    | exact (memLp_indicator_iff_restrict mball).2 hu'2
+  have hGj2 : ∀ j, MemLp (Gj j) 2 volume := fun j => by
+    have hc := (EuclideanSpace.proj j : R3 →L[ℝ] ℝ).comp_memLp' hG'2
+    first
+    | exact (memLp_indicator_iff_restrict mball.nullMeasurableSet).2 hc
+    | exact (memLp_indicator_iff_restrict mball).2 hc
   have hUloc : LocallyIntegrable U volume := hU2.locallyIntegrable (by norm_num)
   -- the four component limits
   have hr : Tendsto (fun n => (bump n).rOut) atTop (𝓝 0) := tendsto_rSeq
