@@ -60,4 +60,6 @@ The previous run's record names O125's `DensityBridge` as the weakest unchecked 
 - External test: open bridges `BruhatIntervalsFinite`, `RankInvariance` (O129, the subword property), `BridgeA_Boundary` (O130), `SimB_opt`/`SimB_dec` (O131), `TorusIsometryLift` (O126), `DetXDivides` (O123); next unread families after 168, 246, 124 (`family_map.py` order: 251, …).
 
 ## End
-(filled at the end of the run)
+- 04:50Z. Local: every Lean file of this run compiled with this repository's Mathlib and at OpenAI's pin (`PIN=`), `#print axioms` read (standard, plus the frozen `sorry` only where a frozen theorem is used). CI (external.yml): O-conductivity 47027471178 replay PASSED with this run's modules, leanchecker 1, 2, 4 passed, 3 still running → O125 DONE when it passes (next run); O-smoothmodel 47028748671 PASSED 4/4; run 47034623274: O-threemachine and O-cannon replays PASSED, O-klinvariance running, leanchecker to follow; drift of the three new Readings modules dispatched. Lean judge of this run's final push: read by the next run.
+- Run 2026-12-03T0428Z started at 04:28Z while this run held both locks and is reading O132–O134 (scope documents 251, 262, …) in its own folder: disjoint from this run's families; the next holder of `EXTERNAL_LOCK` continues from its record.
+- `LOCK` and `EXTERNAL_LOCK` removed (target O open).
