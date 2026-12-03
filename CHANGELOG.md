@@ -1442,3 +1442,8 @@
 - O147–O149 (scope documents 228, 148, 274): brief bf2b7717, readings 1c7e7547, three Opus closure writers; O147 16/16, O149 12/12 parity readings, O148 main and corollaries closed with two named facts; seven manifest lines, replays 47200002573; scans no hits.
 - PROMPT working note, brief sentence and closure-task rule: exact-list readings over the same admissible objects on both sides. Run README `runs/2026-12-03T1828Z/README.md`.
 - End: O148's two named facts proved in the same run (entropy subadditivity; Hutchinson existence and uniqueness), every O148 reading closed. Replays PASSED with leanchecker 4/4 on every line: **O126, O147, O148 DONE; O149 DONE** on its parity statements (statement level, no mismatch). Both locks released.
+
+## 2026-12-03T2028Z (scheduled; auditor under run 1828Z's, then run 2228Z's locks, 48.4)
+- O142 (relativistic Vlasov–Maxwell): `NonnegA`, `NonnegB` proved (backward characteristics stay in the compact support while f = c ≠ 0; Picard–Lindelöf steps of fixed length reach t = 0). Readers A and B closed outright.
+- O140 (elasticity uniqueness): every named bridge of readers A and B proved, `DirichletSolvable` included (domain charts, DN bridges, Sobolev identifications both ways, Korn for zero trace, Poincaré, Lax–Milgram on the frozen spaces). Readers A and B closed outright. All compiled here and at the pin, standard axioms.
+- Truth audit (one reader) of the other open bridges (O130, O131, O143, O144): none false. Replacement manifest lines for O-vlasov and O-elasticity in the run's `MANIFEST_LINES.txt`. Run README `runs/2026-12-03T2028Z/README.md`.
