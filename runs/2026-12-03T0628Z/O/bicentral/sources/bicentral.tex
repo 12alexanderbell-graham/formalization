@@ -1,0 +1,215 @@
+% Excerpt of preprints/Bounded-recovery-for-modular-spectral-averages-September-23-2026/build (openai/math 3344da5): preamble.tex sha256 f486d774ed8a8d94 lines 31-44; paper.tex sha256 7f19ea4ad57aa8cb lines 8-16; sections/01-introduction.tex sha256 9d5ef22fe14b8ed9 lines 1-24; sections/01-introduction.tex sha256 9d5ef22fe14b8ed9 lines 84-135; sections/03-modular-averaging.tex sha256 a429c7b3ecda03bd lines 1-31; sections/03-modular-averaging.tex sha256 a429c7b3ecda03bd lines 105-160; sections/04-bounded-recovery.tex sha256 5a1da03164d87cff lines 20-40; verbatim.
+% --- preamble.tex lines 31-44
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\BC}{BC}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\linspan}{span}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+% --- paper.tex lines 8-16
+\begin{abstract}
+We prove a bounded spectral recovery theorem for a von Neumann algebra with
+a faithful normal state whose centralizer consists only of scalars. A positive
+averaged squared norm for an arbitrary bounded Hilbert-space operator on
+shrinking modular spectral bands can be recovered on uniformly bounded algebra
+elements with shrinking spectral support. We apply this theorem to spectral
+intertwining rigidity and obtain an alternative proof of bicentralizer triviality
+for type $\mathrm{III}_1$ factors with separable predual.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-24
+\section{Introduction}
+
+Spectral localization in the standard Hilbert space of a von Neumann
+algebra does not by itself produce uniformly bounded elements of the
+algebra. This distinction matters when an argument starts with spectral
+vectors but its asymptotic identities apply only to bounded operator
+sequences. Our main analytical result, \Cref{rec:bounded}, provides a
+bounded recovery principle for this situation.
+
+Let $M$ be a von Neumann algebra with a faithful normal state $\phi$.
+Write $M_\phi$ for the fixed-point algebra of its modular automorphism
+group $\sigma^\phi$. We call $\phi$ ergodic when $M_\phi=\C1$.
+On the standard Hilbert space $H=L^2(M)$, put
+$\xi=\phi^{1/2}$, $D=\log\Delta_\phi$, and $U_t=e^{itD}$.
+For an arbitrary fixed $T\in\B(H)$, consider unit vectors supported in
+spectral intervals of $D$ shrinking to a real number $s$.
+\Cref{rec:bounded} shows that a positive limiting averaged value of
+$\norm{TU_th}^2$ on these vectors can be recovered as a positive value of
+$\norm{Tv\xi}^2$ on a sequence of uniformly bounded $v\in M$.
+The recovered vectors remain in intervals shrinking to $s$, with widths
+at most four times the original widths. The averaging uses a fixed
+translation-invariant mean obtained from symmetric interval averages.
+The exact quantifiers and mean are given in
+\Cref{mod:average,rec:bounded}.
+% --- sections/01-introduction.tex lines 84-135
+\begin{theorem}\label{thm:main}
+Let $M$ be a type $\mathrm{III}_1$ factor with separable predual and let
+$\phi$ be any faithful normal state on $M$. Then
+\[
+  \BC(M,\phi)=\C1.
+\]
+\end{theorem}
+
+By \cite[Corollary~3.6]{HI2017}, \Cref{thm:main} also implies that every
+type $\mathrm{III}_1$ factor with separable predual admits a maximal
+abelian subalgebra with a faithful normal conditional expectation.
+This is an existence statement for the factor; the expectation need not
+preserve the scalar-centralizer state used in bounded recovery.
+
+The independent analytical contribution is the bounded recovery theorem, which applies
+to arbitrary $T$ without assuming a bicentralizer intertwining law.
+Houdayer and Marrakchi obtain the same symmetric spectral relation used
+below through multiplication isometries and a singular KMS state on the
+continuous core
+\cite[Section~8.4, Propositions~8.8--8.10]{HoudayerMarrakchi2026}.
+Here modular averaging and bounded recovery lead to that relation through
+two interval estimates.
+
+Houdayer and Marrakchi explicitly disclose assistance from
+\emph{GPT-5.6 Sol} and \emph{GPT-6 Astra}
+\cite[p.~7]{HoudayerMarrakchi2026}. They credit Sol with counterexample
+exploration and an initial strict-outerness argument, and Astra with
+the singular tracial-state ingredient in their resonance strategy.
+They describe checking and rewriting the proofs and retaining
+responsibility for them. These are their stated contributions to that
+work, whose relative tracial-action theory is also developed in the paper.
+
+\paragraph{The rigidity statement.}
+A continuous action on $M$ means a $u$-continuous action on its
+automorphism group. Bounded recovery gives the following spectral proof
+of rigidity.
+
+\begin{theorem}[Spectral intertwining rigidity]\label{thm:rigidity}
+Let $M$ be a von Neumann algebra with a faithful normal state $\phi$ such
+that $M_\phi=\C1$. Let $b:\R\curvearrowright M$ be a continuous
+$\phi$-preserving action. Suppose that, for every $s\in\R$, every uniformly
+bounded sequence $(w_n)$ in $M$, and every $a\in M$,
+\begin{equation}\label{eq:flow-property}
+  \norm{\phi w_n-e^s w_n\phi}_{M_*}\longrightarrow0
+  \quad\Longrightarrow\quad
+  w_na-b_s(a)w_n\longrightarrow0
+  \quad\text{strongly}.
+\end{equation}
+Then $b_s=\id_M$ for every $s\in\R$.
+\end{theorem}
+
+The conclusion also follows from the announced absolute theorem.
+% --- sections/03-modular-averaging.tex lines 1-31
+\section{Modular localization and averaging}\label{sec:modular}
+
+The recovery argument requires two kinds of control: modular spectral
+localization must imply a predual norm estimate, and modular averaging
+must control the moments of an operator even when its norm is large.
+We establish these facts here. The two norm limits in
+\Cref{mod:means} will control different terms in the fourth-moment
+expansion in \Cref{sec:recovery}.
+
+Throughout this Section $M$ is a von Neumann algebra with a faithful
+normal state $\phi$. Let $H=L^2(M)$ be its standard Hilbert space,
+$\xi=\phi^{1/2}$ its cyclic separating unit vector, and
+\[
+  L(a)h=ah,\qquad R(a)h=ha,\qquad
+  D=\log\Delta_\phi,\qquad U_t=e^{itD}.
+\]
+Write $E_D$ for the spectral resolution of $D$ and $J$ for the modular
+conjugation. Inner products are linear in the first variable.
+We use the standard modular theory of \cite{Takesaki2003}.
+We write $\sigma_t=\sigma^\phi_t$.
+Standard modular theory gives
+\begin{equation}\label{eq:modular-identities}
+  U_t(a\xi)=\sigma_t(a)\xi,\qquad
+  e^{D/2}a\xi=\xi a,\qquad
+  R(a)=JL(a)^*J.
+\end{equation}
+Indeed, $M\xi$ is contained in the domain of the closed Tomita operator
+$S=J\Delta_\phi^{1/2}$, with $S(a\xi)=a^*\xi$.
+Thus $\Delta_\phi^{1/2}a\xi=Ja^*\xi=\xi a$.
+These standard-form conventions are also those of
+\cite[Section~2.1]{AHHM2020}.
+% --- sections/03-modular-averaging.tex lines 105-160
+
+For the rest of this Section assume $M_\phi=\C1$.
+Let $\mu_k$ be uniform probability measure on $[-k,k]$, for
+$k\in\N$.
+
+\begin{lemma}[Two norm ergodic limits]\label{mod:means}
+For every $y\in M$ and $\psi\in M_*$,
+\begin{align}
+  \int\sigma_t(y)\xi\,d\mu_k(t)&\longrightarrow\phi(y)\xi
+       &&\text{in }H,\label{eq:hilbert-mean}\\
+  \int\psi\circ\sigma_{-t}\,d\mu_k(t)&\longrightarrow\psi(1)\phi
+       &&\text{in }M_*.\label{eq:predual-mean}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The unitary mean ergodic theorem gives a norm limit for the vectors in
+\eqref{eq:hilbert-mean}. The corresponding operator averages have norm
+at most $\norm{y}$. For each fixed $u$, translating the interval changes
+their averages in operator norm by at most
+$\abs{u}\norm{y}/k$ for all sufficiently large $k$.
+Every weak operator cluster point is consequently fixed by $\sigma$,
+hence scalar. Evaluation under $\phi$ identifies it as $\phi(y)1$.
+This identifies the Hilbert norm limit and proves
+\eqref{eq:hilbert-mean}.
+
+The action on $M_*$ is norm continuous on each functional.
+For positive normal functionals this follows from their realization as
+vector functionals in standard form and the strong continuity of $U$;
+linear decomposition gives the general case.
+The predual averages are therefore Bochner integrals and are
+contractions. Let
+\[
+  \mathcal N=\overline{\linspan}^{\,\norm{\cdot}}
+   \{\rho\circ\sigma_u-\rho:\rho\in M_*,\ u\in\R\}.
+\]
+Its annihilator in $(M_*)^*=M$ is $M_\phi=\C1$.
+The Hahn--Banach theorem implies
+$\mathcal N=\{\psi\in M_*:\psi(1)=0\}$.
+The averages tend to zero in norm on each generator of $\mathcal N$,
+by the interval boundary estimate, and hence on all of $\mathcal N$ by
+contractivity. They fix $\phi$. Apply this to $\psi-\psi(1)\phi$ to
+obtain \eqref{eq:predual-mean}.
+\end{proof}
+
+Fix a free ultrafilter $\omega$ on $\N$. For a bounded continuous scalar
+function $f$ define
+\[
+  m_t f(t)=\lim_{k\to\omega}\int f(t)\,d\mu_k(t).
+\]
+This positive normalized mean is invariant under translations and under
+$t\mapsto-t$. For a bounded continuous $H$-valued function $F$, put
+\[
+  \norm{F}_{\mathrm{av}}
+  =\bigl(m_t\norm{F(t)}^2\bigr)^{1/2}.
+\]
+% --- sections/04-bounded-recovery.tex lines 20-40
+\begin{theorem}[Bounded recovery]
+\label{rec:bounded}
+Let $M$ be a von Neumann algebra with a faithful normal state $\phi$ such
+that $M_\phi=\C1$.  Use the standard-space notation and the fixed mean $m$
+of \Cref{mod:average}.  Fix $T\in\B(H)$ and $s\in\R$.  Suppose that
+$\delta_n>0$ tends to zero and that $h_n\in H$ are unit vectors with
+$D$-spectral support in $[s-\delta_n,s+\delta_n]$.  If
+\begin{equation}
+\label{eq:recovery-positive}
+ \limsup_{n\to\infty}m_t\norm{TU_th_n}^{2}>0,
+\end{equation}
+then there are a subsequence $(n_j)$, elements $v_j\in M$, and constants
+$C_*<\infty$ and $\eta>0$ such that, for every $j$,
+\[
+ \norm{v_j}\le C_*,\qquad
+ \norm{Tv_j\xi}\ge\eta,
+\]
+and $v_j\xi$ has $D$-spectral support in
+$[s-4\delta_{n_j},s+4\delta_{n_j}]$.
+\end{theorem}
+

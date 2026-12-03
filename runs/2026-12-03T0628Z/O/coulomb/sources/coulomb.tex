@@ -1,0 +1,149 @@
+% Excerpt of preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build (openai/math 3344da5): paper.tex sha256 ab209f85690292c9 lines 17-52; sections/introduction.tex sha256 357ddfcc0400da83 lines 1-58; sections/infima.tex sha256 ad35731824c00d3a lines 11-20; sections/riesz.tex sha256 72a5c14573865e25 lines 1-40; verbatim.
+% --- paper.tex lines 17-52
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\E}{E_*}
+\newcommand{\dd}{\,d}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calU}{\mathcal U}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1.5em}
+\title{A counterexample to the Monge ansatz\\
+for the three-marginal Coulomb cost}
+\author{OpenAI}
+\date{September 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a smooth compactly supported probability density on
+\(\R^3\), with a smooth compactly supported square root, for which the
+three-marginal Coulomb transport minimum is not attained by any pair of
+measure-preserving Borel maps. Nevertheless, the Monge and Kantorovich
+infima agree: we construct preserving maps whose costs approach the
+Kantorovich minimum. For every \(d\ge2\) and \(s>0\), we also construct a
+smooth identical marginal with the same nonattainment and equality-of-infima
+properties for the inverse-power interaction
+\(\sum_{i<j}|x_i-x_j|^{-s}\) on \(\R^d\).
+\end{abstract}
+
+\input{sections/introduction}
+% --- sections/introduction.tex lines 1-58
+\section{The problem and the result}\label{sec:introduction}
+
+For a Borel probability measure \(\mu\) on \(\R^3\), let
+\(\Pi(\mu,\mu,\mu)\) denote the probability measures on \((\R^3)^3\)
+with all three coordinate marginals equal to \(\mu\). We use the
+Coulomb cost
+\begin{equation}\label{eq:cost}
+ c(x_1,x_2,x_3)=\frac1{|x_1-x_2|}
+                 +\frac1{|x_1-x_3|}
+                 +\frac1{|x_2-x_3|},
+\end{equation}
+where \(c=+\infty\) if two coordinates coincide, and write
+\[
+ \E(\mu)=\inf_{\pi\in\Pi(\mu,\mu,\mu)}\int c\dd\pi.
+\]
+Here and below \(|\cdot|\) is the Euclidean norm.
+A \emph{Monge plan} is a coupling of the form
+\((\Id,T_2,T_3)_\#\mu\), where \(T_2,T_3:\R^3\to\R^3\) are
+Borel maps and \((T_2)_\#\mu=(T_3)_\#\mu=\mu\).
+For a Borel map \(T\), the pushforward is defined by
+\(T_\#\mu(A)=\mu(T^{-1}(A))\).
+For a map defined on a set of full measure, we use the same notation
+for the pushforward of the measure restricted to that set.
+
+The question is whether absolute continuity of \(\mu\), together
+with \(\E(\mu)<\infty\), guarantees an optimal Monge plan.
+We give a counterexample with additional regularity.
+
+\begin{theorem}\label{thm:main}
+There is a nonnegative density \(\rho\) on \(\R^3\) such that
+\[
+ \int_{\R^3}\rho(x)\dd x=1,\qquad
+ \rho\in C_c^\infty(\R^3),\qquad
+ \sqrt{\rho}\in C_c^\infty(\R^3),
+\]
+with the following properties. For \(\mu=\rho\dd x\), the value
+\(\E(\mu)\) is finite and is attained by a coupling in
+\(\Pi(\mu,\mu,\mu)\), but every pair of Borel maps
+\(T_2,T_3:\R^3\to\R^3\) satisfying
+\((T_2)_\#\mu=(T_3)_\#\mu=\mu\) obeys
+\[
+ \int_{\R^3}c\bigl(x,T_2(x),T_3(x)\bigr)\dd\mu(x)>\E(\mu).
+\]
+The inequality permits the left-hand side to be infinite.
+\end{theorem}
+
+The maps in the theorem are arbitrary Borel maps. In particular, the
+conclusion concerns existence of any Monge optimizer and includes
+maps with no cyclic relation or regularity.
+The theorem also excludes optimal symmetrizations of admissible
+Monge plans, since permutation averaging preserves their marginals
+and Coulomb cost.
+
+\paragraph{History and significance.}
+Coulomb multi-marginal transport arises in the strong-interaction
+limit of density functional theory. In this setting the description
+of optimal configurations by measure-preserving maps is usually
+called the Monge or co-motion ansatz. The co-motion formulation was
+% --- sections/infima.tex lines 11-20
+\begin{proposition}\label{prop:equal-infima}
+For the probability measure \(\mu\) of Theorem~\ref{thm:main},
+\[
+ \inf_{\substack{T_2,T_3:\R^3\to\R^3\ \mathrm{Borel}\\
+                 (T_2)_\#\mu=(T_3)_\#\mu=\mu}}
+ \int c(x,T_2(x),T_3(x))\dd\mu(x)=\E(\mu).
+\]
+Every pair in this infimum has cost strictly greater than the common
+infimum, but pairs with finite cost approach it.
+\end{proposition}
+% --- sections/riesz.tex lines 1-40
+\section{Inverse-power Riesz interactions}\label{sec:riesz}
+
+The construction is not specific to the Coulomb exponent or to three
+spatial dimensions. For an integer \(d\ge2\) and a real number \(s>0\),
+define on \((\R^d)^3\)
+\begin{equation}\label{eq:riesz-cost}
+ c_s(x_1,x_2,x_3)=\sum_{1\le i<j\le3}|x_i-x_j|^{-s},
+\end{equation}
+with \(c_s=+\infty\) if two coordinates coincide. For a Borel probability
+measure \(\mu\) on \(\R^d\), let \(\Pi(\mu,\mu,\mu)\) now denote the
+couplings on \((\R^d)^3\), and write
+\[
+ E_s(\mu)=\inf_{\pi\in\Pi(\mu,\mu,\mu)}\int c_s\dd\pi.
+\]
+
+\begin{theorem}\label{thm:riesz}
+For every integer \(d\ge2\) and every real \(s>0\), there is a
+nonnegative density \(\rho\) on \(\R^d\) such that
+\[
+ \int_{\R^d}\rho(x)\dd x=1,\qquad
+ \rho\in C_c^\infty(\R^d),\qquad
+ \sqrt{\rho}\in C_c^\infty(\R^d),
+\]
+with the following properties. For \(\mu=\rho\dd x\), the value
+\(E_s(\mu)\) is finite and attained by a coupling, but every pair of
+Borel maps \(T_2,T_3:\R^d\to\R^d\) with
+\((T_2)_\#\mu=(T_3)_\#\mu=\mu\) satisfies
+\[
+ \int_{\R^d}c_s\bigl(x,T_2(x),T_3(x)\bigr)\dd\mu(x)>E_s(\mu).
+\]
+The left-hand side may be infinite.
+Nevertheless,
+\[
+ \inf_{\substack{T_2,T_3:\R^d\to\R^d\ \mathrm{Borel}\\
+                 (T_2)_\#\mu=(T_3)_\#\mu=\mu}}
+ \int c_s(x,T_2(x),T_3(x))\dd\mu(x)=E_s(\mu),
+\]
+and pairs with finite cost approach this infimum.
+\end{theorem}
+

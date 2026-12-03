@@ -1,0 +1,76 @@
+% Excerpt of preprints/A-counterexample-to-integer-degree-harmonic-dimension-comparison-September-25-2026/build (openai/math 3344da5): paper.tex sha256 6e86aa035698ff3b lines 70-98; sections/introduction.tex sha256 5d49b4aeae4a849d lines 1-44; verbatim.
+% --- paper.tex lines 70-98
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{I}
+\newcommand{\Hk}{\mathcal H}
+\newcommand{\tf}{\mathrm{tf}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A counterexample to integer-degree\\harmonic dimension comparison}
+\author{OpenAI}
+\date{September 25, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For some even $n\ge8$ and integer $k\ge2$, we construct a complete smooth
+metric on $\mathbb R^n$ with nonnegative Ricci curvature whose space of real
+harmonic functions of pointwise polynomial growth at most $k$ has dimension
+larger than the Euclidean harmonic-polynomial dimension. The metric is
+Euclidean near the origin, has asymptotic volume ratio strictly between zero
+and one, and has nonunique tangent cones at infinity. This answers the integer-degree form of Yau's dimension comparison
+question in the negative.
+\end{abstract}
+
+% --- sections/introduction.tex lines 1-44
+\section{Introduction}\label{sec:introduction}
+
+For a complete connected smooth Riemannian manifold $(M^n,g)$ without
+boundary, let $\mathcal H_d(M,g)$ be the real vector space of harmonic
+functions satisfying
+\[
+ |u(x)|\leq C_u(1+d_g(o,x))^d\qquad(x\in M)
+\]
+for some finite constant $C_u$, where $d\geq0$ and $o\in M$ is a base
+point. Changing $o$ does not change the space. Write
+$h_d(M,g)=\dim_{\mathbb R}\mathcal H_d(M,g)$. On Euclidean space, an
+entire harmonic function with integer growth at most $k$ is a harmonic
+polynomial of degree at most $k$. Consequently
+\begin{equation}\label{eq:euclidean-comparator}
+ h_k(\mathbb R^n,g_{\mathrm E})
+ =\binom{n+k-1}{k}+\binom{n+k-2}{k-1}\qquad(k\geq1).
+\end{equation}
+The integer-degree comparison problem asks whether $\operatorname{Ric}_g
+\geq0$ forces $h_k(M,g)\leq h_k(\mathbb R^n,g_{\mathrm E})$ for every
+integer $k\geq1$. The condition defining $\mathcal H_k$ is pointwise at
+every distance. Bounds only along a sequence of spheres do not establish it.
+
+\begin{theorem}\label{thm:main}
+There are an even integer $n\geq8$, an integer $k\geq2$, and a complete
+smooth metric $g$ on $\mathbb R^n$ such that $\operatorname{Ric}_g\geq0$
+and
+\[
+ h_k(\mathbb R^n,g)>h_k(\mathbb R^n,g_{\mathrm E}).
+\]
+The metric is Euclidean near the origin, and its asymptotic volume ratio
+satisfies
+\[
+ 0<\lim_{R\to\infty}
+ \frac{\operatorname{vol}_g B_g(0,R)}{\omega_nR^n}<1,
+\]
+where $\omega_n$ is the volume of the Euclidean unit ball.
+\end{theorem}
+
+The exact finite spectral selection in Appendix~\ref{sec:finite-selection}
+permits the choices \(n=16\) and \(k=50000\).
+
+Theorem~\ref{thm:main} answers the integer-degree form of Yau's dimension
+comparison question in the negative. Yau's questions on polynomial-growth harmonic functions distinguish finite
+dimensionality from the sharper Euclidean comparison~\cite{Yau,LiTam}.
