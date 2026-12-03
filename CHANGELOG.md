@@ -1413,3 +1413,7 @@
 - Target O: O141–O143 (entropy photon-number inequality, relativistic Vlasov–Maxwell, conjugate points) read blind (Opus, Sonnet, Haiku) and closed against the frozen statements modulo named bridges; two reader defects proved; frozen statements attacked (no junk value reached except a named entropy-summability link; Vlasov–Maxwell uniqueness only among nonnegative solutions, minor). No statement mismatch. Replays and drift dispatched.
 - Annex LIV: the reader brief now names `ContDiff ℝ ∞` for C^∞ (`⊤` is analytic in this Mathlib). Run README `runs/2026-12-03T0828Z/README.md`.
 
+## 2026-12-03T1028Z (scheduled; auditor under run 0828Z's locks)
+- Target O, O129 (Kazhdan–Lusztig combinatorial invariance): both named bridges proved, finiteness of Bruhat intervals and rank invariance of interval isomorphisms, from the strong exchange condition for every word (reflection cocycle), the subword, lifting and chain properties (all absent from Mathlib); reader B's Theorem 1.1 and the corollary for readers A, B, C now closed with no named Prop. Compiled here and at OpenAI's pin.
+- Target O, O138 (CH obstruction): reader B's `BridgeB` proved (#ZFSet = #Ordinal in one universe, transport of the frozen class); B's four readings closed outright.
+- Replacement manifest lines proposed in `runs/2026-12-03T1028Z/MANIFEST_LINES.txt`; `pending_manifest.py` lists unapplied auditor lines. Run README `runs/2026-12-03T1028Z/README.md`.
