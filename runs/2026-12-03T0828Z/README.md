@@ -38,7 +38,7 @@ O136 and O106 were NOT DONE only on named bridges (one reader each, plus one gen
 8. Replays (run 47092830133): O-epni and O-conjpoints PASSED match, standard axioms, nanoda (leanchecker pending); O-vlasov running at the end of the run. Drift of the three Readings modules (run 47092835006) fetched (`drift/ci/`) and classified kept (`drift/CLASSIFICATION.md`).
 
 ## Next
-- CI: run 47092830133: O-vlasov replay and the leanchecker shards of the three lines: record in the O141–O143 rows (the families stay NOT DONE on their named bridges).
+- CI: the final push 2d1ecf88 is judged by Lean judge run 47097020991 (goal guard, packet and changes jobs green; checked and work jobs running at the end of the run): read it first. Run 47092830133: O-vlasov replay and the leanchecker shards of the three lines: record in the O141–O143 rows (the families stay NOT DONE on their named bridges).
 - O141: `EntropySummable` and `OutputFiniteEnergy` first (they guard the frozen statement against a junk value), then `OutputBridgeB` (orthogonality of the passive rotation on number states: `oneModeBeamCoefficient η k e a b` equals reader B's `v1`), `EntropyBridgeB`.
 - O142: `NonnegB` (positivity of classical solutions along characteristics), `TransportA_exist`, `TransportC_exist` (lemmas in the closure).
 - O143: the bridges need a Levi-Civita/Jacobi layer; lower priority.
