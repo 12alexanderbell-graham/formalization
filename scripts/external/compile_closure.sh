@@ -66,6 +66,14 @@ report() { # name exit-code
     *) echo "FAILED: $1 (lean exit $2)" ;;
   esac
 }
+# Run 2026-12-03T0828Z (annex LIV): in this Mathlib `ContDiff 𝕜 ⊤` is ANALYTIC (`⊤ : WithTop ℕ∞` is ω); C^∞ is
+# `ContDiff 𝕜 ∞` (`open scoped ContDiff`). Three readers of run 2026-12-02T1628Z and one prover brief of run
+# 2026-12-03T0828Z wrote `⊤` meaning C^∞ (the prover proved that brief's statement false). Warn on every file passed.
+smoothwarn() { # file
+  grep -nE "(ContDiff|ContDiffOn|ContDiffAt|ContDiffWithinAt|ContMDiff|ContMDiffOn|ContMDiffAt|IsManifold)[^\n]*[[:space:]]⊤" "$1" \
+    | head -5 | sed "s|^|WARNING ($1): '⊤' is analytic (ω) in this Mathlib, C^∞ is '∞': |" || true
+}
+for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}" ;; *.lean) smoothwarn "$a" ;; esac; done
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
   case "$1" in
     *=*) build "${1%%=*}" "${1#*=}" ;;
