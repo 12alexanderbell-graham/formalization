@@ -1418,3 +1418,8 @@
 - Target O, O138 (CH obstruction): reader B's `BridgeB` proved (#ZFSet = #Ordinal in one universe, transport of the frozen class); B's four readings closed outright.
 - Took both locks at 11:37Z after run 0828Z released them: re-replays O-klinvariance, O-chobstruction PASSED (leanchecker 4/4): **O129 and O138 DONE** (statement level); **O139 DONE** from run 0628Z's replay, drift classified kept.
 - Annex LIV: `start_run.sh` lists auditor-proposed manifest lines not yet applied (`scripts/external/pending_manifest.py`). Run README `runs/2026-12-03T1028Z/README.md`.
+
+## 2026-12-03T1228Z (scheduled; both locks)
+- Target O: O141–O143 replays recorded PASSED (leanchecker 4/4). Three more families read blind and closed: O144 (Talagrand's expectation thresholds and discrete convexity), O145 (critical percolation on ℤ³ and on quasi-transitive graphs), O146 (centered disk maximal endpoint bound); every main theorem closed outright for every reader; six replays PASSED; no statement mismatch.
+- Bridges proved: upper semicontinuity of θ on ℤ³ (bond and site), the ℤ^d lattice structure for three readers, ∫(‖x‖+2)⁻² = ∞ on ℝ².
+- Annex LIV: `scripts/external/decl_targets.lean` and `split_closure.py` split two-challenge closures per manifest line; PROMPT working note. Run README `runs/2026-12-03T1228Z/README.md`.
