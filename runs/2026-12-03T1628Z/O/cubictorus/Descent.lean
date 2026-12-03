@@ -139,6 +139,35 @@ theorem descend (g : Cover ≃ᵢ Cover) (hg : ReaderA.IsTorusIsometryLift g) :
   intro x
   exact (hF x).symm
 
+theorem ivec_zero : ivec 0 = 0 := by ext i; simp [ivec]
+
+theorem ivec_norm_ge_one (n : Fin 3 → ℤ) (hn : n ≠ 0) : 1 ≤ ‖ivec n‖ := by
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hn
+  have h1 : (1 : ℝ) ≤ |(n i : ℝ)| := by
+    have : (1 : ℤ) ≤ |n i| := Int.one_le_abs hi
+    exact_mod_cast this
+  calc (1 : ℝ) ≤ |(n i : ℝ)| := h1
+    _ = ‖(ivec n) i‖ := by simp [ivec, Real.norm_eq_abs]
+    _ ≤ ‖ivec n‖ := PiLp.norm_apply_le (ivec n) i
+
+/-- **The quotient is isometric at scale 1/2**: `dist (q x) (q y) = ‖x - y‖` when `‖x - y‖ ≤ 1/2`
+(the first step towards lifting torus isometries locally). -/
+theorem dist_quotient_of_small (x y : Cover) (h : ‖x - y‖ ≤ 1 / 2) :
+    dist (quotientMap x) (quotientMap y) = ‖x - y‖ := by
+  obtain ⟨n, hn⟩ := dist_quotient_eq x y
+  refine le_antisymm ?_ ?_
+  · have := dist_quotient_le x y 0
+    rwa [ivec_zero, sub_zero] at this
+  · rw [hn]
+    by_cases h0 : n = 0
+    · subst h0; rw [ivec_zero, sub_zero]
+    · have h1 := ivec_norm_ge_one n h0
+      have h2 : ‖ivec n‖ ≤ ‖x - y - ivec n‖ + ‖x - y‖ := by
+        have := norm_sub_le (x - y) (x - y - ivec n)
+        simp only [sub_sub_cancel] at this
+        linarith [norm_sub_rev (x - y) (x - y - ivec n)]
+      linarith
+
 /-- The second conjunct of run 0028Z's `TorusIsometryLift`. -/
 theorem torusIsometryLift_descent :
     ∀ g : Cover ≃ᵢ Cover, ReaderA.IsTorusIsometryLift g →
@@ -151,3 +180,4 @@ end CubicClosure
 
 #print axioms CubicClosure.dist_quotient_le
 #print axioms CubicClosure.torusIsometryLift_descent
+#print axioms CubicClosure.dist_quotient_of_small
