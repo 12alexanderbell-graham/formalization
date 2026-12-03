@@ -37,10 +37,14 @@ O126 was NOT DONE on the lifting half of the named bridge `TorusIsometryLift` an
 - **An iff reading whose right side drops the left side's admissibility is false at that edge** (O126, readers A and C, independently): "minimizer ⟺ a.e. a listed region" with minimizers required measurable (A) or periodic (C) while the right side is not. Root cause: briefs asked readers to avoid junk values but not to keep both sides of an exact-list claim over the same admissible objects. Fixed: the brief template sentence (this run's brief), the closure task rule (test that edge first, prove the negation and the corrected reading), and a PROMPT working note. Check later: no reading refuted at an admissibility edge in a batch briefed after this run.
 
 ## Next
-- Read external.yml 47200002573 (O147–O149 lines) and the O-cubictorus leanchecker shard 4 of 47184141623; record them in the rows (O126, O147 DONE when they pass; O149 DONE on the parity statements with the localization coverage gap; O148 DONE when O-selfsimilar-main 47207239965 and O-selfsimilar-cor pass).
+- O149's localization estimate: if a later release or a challenge states it, close the three readings against it; until then the readings stay unchecked (disclosed).
 - Reusable from O148: `Subadditive.lean` (entropy of push-forwards and products), `Hutchinson.lean` (coding map, Bernoulli product split, uniqueness by characteristic functions) for any later self-similar or IFS family.
 - Open bridges of target O (run 1628Z's list minus O126 and O142, which run 2028Z proved): O144 `LiFractionalBridge`; O130 `BridgeA_Boundary`; O131 `SimB_opt`/`SimB_dec`; O133 `CSystemAt`; O140 chart and Dirichlet bridges; O143 Jacobi-field bridges.
 - Next unread families: `family_map.py` scope documents by largest challenge after 228, 148, 274.
 
 ## End
-- (filled at the end)
+- Replays: O-cubictorus 47184141623 PASSED match, standard axioms, nanoda, leanchecker 4/4 (shard 4 re-run alone after a lost runner): **O126 DONE** (statement level). external.yml 47200002573: O-radial-ct, O-radial-rdi, O-radial-fixed, O-selfsimilar-cor, O-qac-parity, O-qac-regular PASSED match, standard axioms (every new closure declaration standard), nanoda, leanchecker 4/4 each (O-qac-regular shard 2 lost its runner at 50 min, passed in 6 min re-run alone); O-selfsimilar-main with `Subadditive` and `Hutchinson` 47207239965 PASSED likewise. **O147, O148 DONE; O149 DONE** on its parity statements (localization: no frozen statement, coverage INCOMPLETE). Drift 47210802253 classified kept.
+- Lost runners: three this run (O-cubictorus shard 4, and before it 47162892225's shards 2 and 3; O-qac-regular shard 2), each at 48–50 minutes while sibling shards finished in 5–15 minutes, and each re-run passed in minutes: a runner fault, not a slow module set. The working note's rule (re-run the shard alone) held every time.
+- Lean judge 47173594297 (run 1628Z's final push) completed success.
+- Records: EXTERNAL_O rows O126, O147–O149 and section; LEDGER; CHANGELOG; STATE; PROMPT working note; drift classification. Both locks removed at the end; intermediate pushes carried the skip marker.
+- Message to Alexander (L.2): none (four DONE verdicts, no statement mismatch; the two refuted readings are our readers' defects; the next table is due at 156 families).
