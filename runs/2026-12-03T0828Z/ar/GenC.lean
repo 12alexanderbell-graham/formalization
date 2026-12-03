@@ -1,5 +1,5 @@
 import Closure.AR
-import Closure.ProductGen
+import Closure.ARProductGen
 
 /-!
 # Reader C's generator formulation
