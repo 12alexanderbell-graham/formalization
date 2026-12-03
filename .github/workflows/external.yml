@@ -30,6 +30,9 @@ jobs:
       names: ${{ steps.m.outputs.names }}
     steps:
       - uses: actions/checkout@v5
+      # Run 2026-12-03T0028Z (annex LIV): one manifest, one path per module name, every extra file present.
+      - name: Lint the manifest
+        run: python3 scripts/external/check_manifest.py
       - id: m
         run: |
           names=$(grep -v '^#' validation/external_replays.txt | grep -v '^\s*$' | cut -d'|' -f1 | sed 's/ *$//' | ONLY="${{ github.event.inputs.only }}" python3 -c "import json,os,sys; o=os.environ.get('ONLY','').split(); print(json.dumps([l.strip() for l in sys.stdin if l.strip() and (not o or l.strip() in o)]))")
