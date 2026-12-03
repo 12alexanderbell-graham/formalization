@@ -1416,4 +1416,5 @@
 ## 2026-12-03T1028Z (scheduled; auditor under run 0828Z's locks)
 - Target O, O129 (Kazhdan–Lusztig combinatorial invariance): both named bridges proved, finiteness of Bruhat intervals and rank invariance of interval isomorphisms, from the strong exchange condition for every word (reflection cocycle), the subword, lifting and chain properties (all absent from Mathlib); reader B's Theorem 1.1 and the corollary for readers A, B, C now closed with no named Prop. Compiled here and at OpenAI's pin.
 - Target O, O138 (CH obstruction): reader B's `BridgeB` proved (#ZFSet = #Ordinal in one universe, transport of the frozen class); B's four readings closed outright.
-- Replacement manifest lines proposed in `runs/2026-12-03T1028Z/MANIFEST_LINES.txt`; `pending_manifest.py` lists unapplied auditor lines. Run README `runs/2026-12-03T1028Z/README.md`.
+- Took both locks at 11:37Z after run 0828Z released them: re-replays O-klinvariance, O-chobstruction PASSED (leanchecker 4/4): **O129 and O138 DONE** (statement level); **O139 DONE** from run 0628Z's replay, drift classified kept.
+- Annex LIV: `start_run.sh` lists auditor-proposed manifest lines not yet applied (`scripts/external/pending_manifest.py`). Run README `runs/2026-12-03T1028Z/README.md`.
