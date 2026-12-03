@@ -389,6 +389,72 @@ end ConductivityDensity
 namespace ConductivityDensity
 open ConductivityClosure
 
+/-! ## `WeakGradUnique` (reader C): weak gradients on the ball are unique a.e. -/
+
+theorem memLp_fderiv_test {ψ : R3 → ℝ} (hψ : IsTest ψ) (v : R3) :
+    MemLp (fun x => fderiv ℝ ψ x v) 2 ballMeasure :=
+  (continuous_fderiv_apply_of_test hψ.1 v).memLp_of_hasCompactSupport
+    ((hψ.2.1.fderiv (𝕜 := ℝ)).comp_left (g := fun L : R3 →L[ℝ] ℝ => L v) (by simp))
+
+theorem weakGradUnique : WeakGradUnique := by
+  intro u₀ u₁ G₀ G₁ W hu₀ hu₁ hG₀ hG₁ hW h₀ h₁ hd
+  have comp : ∀ {G : R3 → R3}, MemLp G 2 ballMeasure → ∀ j : Fin 3,
+      MemLp (fun x => G x j) 2 ballMeasure := fun hG j =>
+    (EuclideanSpace.proj j : R3 →L[ℝ] ℝ).comp_memLp' hG
+  have key : ∀ j : Fin 3, ∀ᵐ x ∂ballMeasure, W x j = G₀ x j - G₁ x j := by
+    intro j
+    set f : R3 → ℝ := fun x => W x j - (G₀ x j - G₁ x j) with hfdef
+    have hf2 : MemLp f 2 ballMeasure := (comp hW j).sub ((comp hG₀ j).sub (comp hG₁ j))
+    have hfi : IntegrableOn f ball volume := hf2.integrable (by norm_num)
+    have hz := (Metric.isOpen_ball : IsOpen ball).ae_eq_zero_of_integral_contDiff_smul_eq_zero
+      (μ := volume) hfi.locallyIntegrableOn ?_
+    · have hz' : ∀ᵐ x ∂volume, x ∈ ball → f x = 0 := hz
+      have hz'' : ∀ᵐ x ∂ballMeasure, f x = 0 := (ae_restrict_iff' mball).2 hz'
+      filter_upwards [hz''] with x hx
+      have := hx
+      simp only [f] at this
+      linarith
+    · intro ψ hψc hψs hψt
+      have hψ : IsTest ψ := ⟨hψc, hψs, hψt⟩
+      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := ball)
+        (fun x hx => by simp [test_zero_outside hψ hx])]
+      have i1 : Integrable (fun x => u₀ x * fderiv ℝ ψ x (EuclideanSpace.single j 1)) (volume.restrict ball) :=
+        hu₀.integrable_mul (memLp_fderiv_test hψ _)
+      have i2 : Integrable (fun x => u₁ x * fderiv ℝ ψ x (EuclideanSpace.single j 1)) (volume.restrict ball) :=
+        hu₁.integrable_mul (memLp_fderiv_test hψ _)
+      have i3 : Integrable (fun x => G₀ x j * ψ x) (volume.restrict ball) :=
+        (comp hG₀ j).integrable_mul (memLp_test hψ)
+      have i4 : Integrable (fun x => G₁ x j * ψ x) (volume.restrict ball) :=
+        (comp hG₁ j).integrable_mul (memLp_test hψ)
+      have i5 : Integrable (fun x => W x j * ψ x) (volume.restrict ball) :=
+        (comp hW j).integrable_mul (memLp_test hψ)
+      have e0 := h₀ ψ hψ j
+      have e1 := h₁ ψ hψ j
+      have ed := hd ψ hψ j
+      rw [show (fun x => (u₀ x - u₁ x) * fderiv ℝ ψ x (EuclideanSpace.single j 1)) =
+          fun x => u₀ x * fderiv ℝ ψ x (EuclideanSpace.single j 1) -
+            u₁ x * fderiv ℝ ψ x (EuclideanSpace.single j 1) by funext x; ring,
+        integral_sub i1 i2] at ed
+      have hfun : (fun x => ψ x • f x) =
+          fun x => (W x j * ψ x - G₀ x j * ψ x) + G₁ x j * ψ x := by
+        funext x; simp only [f, smul_eq_mul]; ring
+      have i53 : Integrable (fun x => W x j * ψ x - G₀ x j * ψ x) (volume.restrict ball) :=
+        i5.sub i3
+      rw [hfun, integral_add i53 i4, integral_sub i5 i3]
+      linarith
+  have hall : ∀ᵐ x ∂ballMeasure, ∀ j, W x j = G₀ x j - G₁ x j := ae_all_iff.2 key
+  filter_upwards [hall] with x hx
+  ext j
+  simp [hx j]
+
+theorem closure_C_reading_thm1_1 : type_of% @ReaderC.reading_thm1_1 :=
+  ConductivityClosure.closure_C_reading_thm1_1 densityBridge weakGradUnique
+
+end ConductivityDensity
+
+namespace ConductivityDensity
+open ConductivityClosure
+
 /-! ## Readings of O125 closed with no density hypothesis -/
 
 theorem closure_A_reading_thm_1_1 : type_of% @ReaderA.reading_thm_1_1 :=
@@ -411,3 +477,5 @@ end ConductivityDensity
 #print axioms ConductivityDensity.closure_B_reading_thm11_i
 #print axioms ConductivityDensity.closure_B_reading_thm11_items
 #print axioms DensityCore.tendsto_approx
+#print axioms ConductivityDensity.weakGradUnique
+#print axioms ConductivityDensity.closure_C_reading_thm1_1
