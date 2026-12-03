@@ -16,7 +16,11 @@ Run 2026-12-03T0028Z left the classification readings of O126 open on two named 
   coordinate torus (a null set), so the bridge must be stated up to a null set (as the frozen
   `CongruentAE` is), not as an equality of sets;
 * proves the corrected slab conjunct exactly (`region_slab`): the image is the frozen slab plus the
-  coordinate torus `{x₀ = -V/2}`.
+  coordinate torus `{x₀ = -V/2}`, which is `torusVolume`-null (`coordTorus_null`), so the image equals
+  the frozen slab almost everywhere (`region_slab_ae`); the corrected bridge `RegionBridgeAE` (ball and
+  tube exact, slab a.e.) is proved (`regionBridgeAE`).
+
+What remains of O126's classification readings: `TorusIsometryLift` and the closures themselves.
 
 A closure built "modulo `RegionBridge`" would have rested on a false hypothesis; none was built.
 -/
@@ -195,6 +199,59 @@ theorem region_slab (V : ℝ) (hV : 0 < V) (hV2 : V ≤ 1 / 2) :
         · change ((y' i : ℝ) : AddCircle (1 : ℝ)) = t i
           simp only [y', Function.update_of_ne hi]; exact (hy i).1
 
+/-- A coordinate hyperplane of the cover is Lebesgue-null. -/
+theorem hyperplane_null (a : ℝ) : volume {x : Cover | x 0 = a} = 0 := by
+  have hm : MeasurableSet {x : Cover | x 0 = a} :=
+    measurableSet_eq_fun (by fun_prop) measurable_const
+  have h := (PiLp.volume_preserving_toLp (Fin 3)).measure_preimage hm.nullMeasurableSet
+  rw [← h]
+  have : (WithLp.toLp 2 : (Fin 3 → ℝ) → Cover) ⁻¹' {x : Cover | x 0 = a} = {y : Fin 3 → ℝ | y 0 = a} := by
+    ext y; simp
+  rw [this, MeasureTheory.volume_pi]
+  exact Measure.pi_hyperplane (fun _ : Fin 3 => (volume : Measure ℝ)) (0 : Fin 3) a
+
+/-- A coordinate torus `{t₀ = c}` is `torusVolume`-null. -/
+theorem coordTorus_null (c : AddCircle (1 : ℝ)) : torusVolume {t : Torus | t 0 = c} = 0 := by
+  obtain ⟨c', rfl⟩ := QuotientAddGroup.mk_surjective c
+  have hm : MeasurableSet {t : Torus | t 0 = ((c' : ℝ) : AddCircle (1 : ℝ))} :=
+    measurableSet_eq_fun (by fun_prop) measurable_const
+  have hq : Measurable quotientMap := by
+    unfold quotientMap; fun_prop
+  rw [torusVolume, Measure.map_apply hq hm]
+  have hsub : quotientMap ⁻¹' {t : Torus | t 0 = ((c' : ℝ) : AddCircle (1 : ℝ))} ⊆
+      ⋃ n : ℤ, {x : Cover | x 0 = c' + n} := by
+    intro x hx
+    simp only [Set.mem_preimage, Set.mem_setOf_eq, quotientMap_apply] at hx
+    have h0 : (((x 0 - c' : ℝ)) : AddCircle (1 : ℝ)) = 0 := by
+      rw [AddCircle.coe_sub, hx, sub_self]
+    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp h0
+    refine Set.mem_iUnion.mpr ⟨n, ?_⟩
+    simp only [Set.mem_setOf_eq]
+    simp only [zsmul_eq_mul, mul_one] at hn
+    linarith
+  have hnull : volume (quotientMap ⁻¹' {t : Torus | t 0 = ((c' : ℝ) : AddCircle (1 : ℝ))}) = 0 :=
+    measure_mono_null hsub (measure_iUnion_null fun n => hyperplane_null _)
+  exact nonpos_iff_eq_zero.mp ((Measure.restrict_apply_le _ _).trans hnull.le)
+
+/-- **Slab conjunct up to a null set**: for `0 < V ≤ 1/2` the translated image of reader B's slab
+equals the frozen slab `torusVolume`-almost everywhere (the form the frozen `CongruentAE` uses). -/
+theorem region_slab_ae (V : ℝ) (hV : 0 < V) (hV2 : V ≤ 1 / 2) :
+    quotientMap '' ((fun x => x - WithLp.toLp 2 (Pi.single 0 (V / 2))) '' ReaderB.slabR V)
+      =ᵐ[torusVolume] canonicalSlab V := by
+  rw [region_slab V hV hV2]
+  exact union_ae_eq_left_of_ae_eq_empty (ae_eq_empty.mpr (coordTorus_null _))
+
+/-- The corrected bridge: `RegionBridge` with its slab conjunct up to a `torusVolume`-null set. -/
+def RegionBridgeAE : Prop :=
+  ∀ V : ℝ, 0 < V → V ≤ 1 / 2 →
+    quotientMap '' ReaderB.ballR V = canonicalBall V ∧
+    quotientMap '' ReaderB.tubeR V = {x : Torus | ‖x 0‖ ^ 2 + ‖x 1‖ ^ 2 < Real.sqrt (V / Real.pi) ^ 2} ∧
+    quotientMap '' ((fun x => x - WithLp.toLp 2 (Pi.single 0 (V / 2))) '' ReaderB.slabR V)
+      =ᵐ[torusVolume] canonicalSlab V
+
+theorem regionBridgeAE : RegionBridgeAE :=
+  fun V hV hV2 => ⟨region_ball V, region_tube V, region_slab_ae V hV hV2⟩
+
 end
 
 end CubicClosure
@@ -203,3 +260,5 @@ end CubicClosure
 #print axioms CubicClosure.region_tube
 #print axioms CubicClosure.not_regionBridge
 #print axioms CubicClosure.region_slab
+#print axioms CubicClosure.region_slab_ae
+#print axioms CubicClosure.regionBridgeAE
