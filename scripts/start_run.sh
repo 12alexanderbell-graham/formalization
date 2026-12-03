@@ -45,6 +45,11 @@ if [ -f LOCK ]; then
   fi
 fi
 
+# Run 2026-12-03T1028Z (annex LIV): auditor runs (48.4) may not edit the manifest, so they propose replacement lines in
+# runs/<run>/MANIFEST_LINES.txt; nothing pointed the next lock holder at them (runs 0828Z, 1028Z). List unapplied ones.
+echo "== auditor manifest lines (apply when holding EXTERNAL_LOCK, then check_manifest.py and dispatch external.yml)"
+python3 scripts/external/pending_manifest.py . || true
+
 echo "== Lean"
 if ! command -v lake >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/lake" ]; then
   tmp="$(mktemp -d)"
