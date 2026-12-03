@@ -1426,7 +1426,8 @@
 
 ## 2026-12-03T1428Z (scheduled; auditor under run 1228Z's locks until about 15:40Z, then the external test under `EXTERNAL_LOCK` and `LOCK`)
 - Target O, O141 (entropy photon-number inequality): every named bridge proved in Lean, so OpenAI's frozen statement is closed outright against readers A and B: the frozen entropy is a genuine sum and equals the eigenvalue entropy, the beam-splitter coefficients are orthonormal and match both readers' amplitudes, the output is a density operator of finite energy. New general tools (absent from Mathlib): eigenvectors under the continuous functional calculus, compactness and spectral decomposition of density operators on ℓ²(ℕⁿ). Compiled here and at OpenAI's pin; replay dispatched.
-- O145, O146: re-replays with the bridge modules PASSED.
+- O141 DONE: the re-replay with every bridge module PASSED (match, standard axioms, two independent kernels). No statement mismatch.
+- O142 (relativistic Vlasov–Maxwell): the three coordinate-transport bridges proved; reader A now rests only on positivity along characteristics. O145, O146: re-replays with the bridge modules PASSED.
 - Annex LIV: the commit-msg hook refuses an unmarked commit that would replay every external manifest line. Run README `runs/2026-12-03T1428Z/README.md`.
 
 ## 2026-12-03T1628Z (scheduled; auditor under run 1428Z's locks)
