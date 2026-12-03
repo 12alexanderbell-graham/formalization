@@ -13,7 +13,7 @@
 # PIN=<lake project dir> (run 2026-12-02T0828Z, annex LIV): compile against that project's Lean and Mathlib instead
 # of this repository's, for challenges that do not elaborate under our Mathlib (O93: `PMF.uniformOfFinset`; O97:
 # a typeclass timeout in `RealSingularHomology`). Make one with scripts/external/pin_env.sh <outside lean dir> <dir>.
-set -euo pipefail
+set -uo pipefail
 root="$(git rev-parse --show-toplevel)"; cd "$root"
 export PATH="$HOME/.elan/bin:$PATH"
 OUT=$1; S=$2; shift 2
@@ -48,7 +48,23 @@ echo "outside leanOptions: ${LEANOPTS:-none}"
 build() { # module file
   local mod=$1 file=$2 rel=${1//.//}.lean
   mkdir -p "$S/$(dirname "$rel")"; cp "$file" "$S/$rel"
-  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" -o "$S/${mod//.//}.olean" "$S/$rel" 2>&1 | grep -v "declaration uses .sorry" || true
+  rm -f "$S/${mod//.//}.olean"
+  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" -o "$S/${mod//.//}.olean" "$S/$rel" > "$S/_build.log" 2>&1; local rc=$?
+  grep -v "declaration uses .sorry" "$S/_build.log" || true
+  report "$mod" "$rc"
+  [ -f "$S/${mod//.//}.olean" ] || echo "FAILED: no olean for $mod (later files importing it will fail)"
+}
+# Run 2026-12-03T0628Z (annex LIV): every lean call was piped through grep with `|| true`, so a lean process killed by
+# the out-of-memory killer (exit 137, no message) or stopped by a timeout printed nothing and read as success (O136's
+# local compile, O135's pin build left no olean). Report every nonzero exit explicitly.
+report() { # name exit-code
+  case "$2" in
+    0) ;;
+    1) echo "FAILED: $1 (lean exit 1: errors above)" ;;
+    137|9) echo "FAILED: $1 (lean exit $2: killed, probably out of memory; nothing above means nothing was checked)" ;;
+    124) echo "FAILED: $1 (timeout)" ;;
+    *) echo "FAILED: $1 (lean exit $2)" ;;
+  esac
 }
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
   case "$1" in
@@ -61,5 +77,7 @@ done
 for f in "$@"; do
   echo "== $f"
   cp "$f" "$S/_check.lean"
-  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" "$S/_check.lean" 2>&1 | grep -E "error|depends on axioms|^  |^⊢" | head -80 || true
+  LEAN_PATH="$S:$LP" lean $LEANOPTS --root="$S" "$S/_check.lean" > "$S/_check.log" 2>&1; rc=$?
+  grep -E "error|depends on axioms|^  |^⊢" "$S/_check.log" | head -80 || true
+  report "$f" "$rc"
 done
