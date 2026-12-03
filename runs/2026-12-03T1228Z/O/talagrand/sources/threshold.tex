@@ -1,0 +1,132 @@
+% Excerpt of preprints/Integral-and-fractional-expectation-thresholds-are-equivalent-September-23-2026/build (openai/math 3344da5): source/main.tex sha256 ea39e774daa574aa lines 18-23; source/main.tex sha256 ea39e774daa574aa lines 37-41; source/sections/introduction.tex sha256 a5b02aa4c011d053 lines 1-66; source/sections/consequences.tex sha256 56eef8e80f084b25 lines 1-50; verbatim.
+% --- source/main.tex lines 18-23
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+% --- source/main.tex lines 37-41
+\begin{abstract}
+We prove Talagrand's conjecture that integral and fractional expectation
+thresholds are within a universal constant factor, with the same covering
+budget.
+\end{abstract}
+% --- source/sections/introduction.tex lines 1-66
+\section{Introduction}
+
+Expectation thresholds measure how cheaply an increasing family can be
+covered by elementary containment events. Their fractional relaxation
+allows a member to be covered by a total weight of one, distributed
+among its subsets. Talagrand conjectured that this relaxation changes
+the expectation threshold by at most a universal factor
+\cite[Conjecture~6.3]{Talagrand2010}. We prove this conjecture.
+
+Let $X$ be a finite nonempty set and let $\F$ be a nonempty proper
+increasing subfamily of $2^X$. For a family $\G\subseteq2^X$ and a
+function $g:2^X\to[0,1]$, define
+\[
+ \langle\G\rangle
+ =\{H\subseteq X:\exists S\in\G,\ S\subseteq H\},
+ \qquad
+ c_p(\G)=\sum_{S\in\G}p^{|S|},
+\]
+and
+\[
+ \langle g\rangle
+ =\left\{H\subseteq X:\sum_{S\subseteq H}g(S)\ge1\right\},
+ \qquad
+ w(g,p)=\sum_{S\subseteq X}g(S)p^{|S|}.
+\]
+Throughout, $p\in[0,1]$ and $p^0=1$, including when $p=0$.
+Thus a cover supplies, inside each member of $\F$, at least one
+generator $S\in\G$. If $X_p$ includes the elements of $X$ independently
+with probability $p$, the cost of that generator is
+$\mathbb P(S\subseteq X_p)=p^{|S|}$.
+We say that $\F$ is \emph{$p$-small} if there is a family $\G$ with
+$\F\subseteq\langle\G\rangle$ and $c_p(\G)\le1/2$.
+Its integral and fractional expectation thresholds are
+\begin{align*}
+ q(\F)
+ &=\max\{p\in[0,1]:\F\text{ is }p\text{-small}\},\\
+ q_f(\F)
+ &=\max\{p\in[0,1]:\exists g:2^X\to[0,1],
+       \F\subseteq\langle g\rangle,
+       \ w(g,p)\le1/2\}.
+\end{align*}
+In particular, $q(\F)\le q_f(\F)$, by taking $g$ to be the indicator
+of an integral cover.
+
+These maxima are well-defined. Since $\varnothing\notin\F$, both
+feasible parameter sets contain zero. Integral feasibility is a finite
+union of closed subsets of $[0,1]$. Fractional feasibility is the
+projection of the compact set of pairs $(p,g)$ satisfying the displayed
+constraints in $[0,1]\times[0,1]^{2^X}$.
+
+\Needspace{9\baselineskip}
+\begin{theorem}\label{thm:main}
+For every finite nonempty $X$ and every nonempty proper increasing
+family $\F\subseteq2^X$,
+\[
+ q_f(\F)\le25\cdot512^4\,q(\F).
+\]
+Both thresholds use the budget $1/2$. The constant is independent of
+$|X|$, the sizes of the minimal members of $\F$, and the support of
+the fractional cover.
+\end{theorem}
+
+The conclusion preserves the covering budget: every fractional cover of
+cost at most $1/2$ at a parameter $r$ admits an integral cover of cost at
+most $1/2$ at $r/(25\cdot512^4)$.
+
+% --- source/sections/consequences.tex lines 1-50
+\section{A consequence for unions of two sets}\label{sec:consequence}
+
+The comparison also strengthens a recent bound for sets that cannot be
+covered by two members of a large class. For $\mathcal A\subseteq2^X$,
+write $\mu_p(\mathcal A)=\P(X_p\in\mathcal A)$ and define
+\[
+ \operatorname{Bad}_2(\mathcal A)
+ =\{S\subseteq X:S\nsubseteq A_1\cup A_2
+                   \text{ for all }A_1,A_2\in\mathcal A\}.
+\]
+When $\mu_p(\mathcal A)>1/2$, Li's fractional discrete-convexity
+theorem~\cite[Corollary~3.1]{Li2026} provides a fractional cover for this
+family. Combining that input with Theorem~\ref{thm:main} gives the
+following integral conclusion.
+
+\begin{corollary}\label{cor:two-unions}
+Let $X$ be a finite nonempty set, let $0<p<1$, and let
+$\mathcal A\subseteq2^X$ satisfy $\mu_p(\mathcal A)>1/2$.
+Set $C=25\cdot512^4$. There is a family $\mathcal G\subseteq2^X$ such
+that
+\[
+ \operatorname{Bad}_2(\mathcal A)\subseteq\langle\mathcal G\rangle,
+ \qquad
+ \sum_{S\in\mathcal G}\left(\frac{p}{2C}\right)^{|S|}\le\frac12.
+\]
+In particular, $\operatorname{Bad}_2(\mathcal A)$ is
+$(p/(2C))$-small. No monotonicity assumption on $\mathcal A$ is needed.
+\end{corollary}
+
+\begin{proof}
+If $\operatorname{Bad}_2(\mathcal A)$ is empty, take
+$\mathcal G=\varnothing$. Otherwise this is a nonempty increasing
+family. It is proper because $\mathcal A$ is nonempty and hence
+$\varnothing\notin\operatorname{Bad}_2(\mathcal A)$.
+Li's theorem, in the covering formulation given by
+Park~\cite[Theorem~3.4]{Park2026}, supplies a fractional cover of
+$\operatorname{Bad}_2(\mathcal A)$ of cost at most $1/2$ at parameter
+$p/2$. Its coefficients may be capped at one without affecting coverage
+or increasing cost. Theorem~\ref{thm:main} therefore yields an integral
+cover of cost at most $1/2$ at parameter $p/(2C)$.
+\end{proof}
+
+Park~\cite[Corollary~3.5]{Park2026} obtained the same conclusion with
+smallness parameter
+\[
+ \frac{p}{K\max\{1,\log\log(1/p)\}}
+\]
+for a universal $K$. Corollary~\ref{cor:two-unions} removes the double
+logarithmic loss
+while retaining unions of two members and the covering budget $1/2$.

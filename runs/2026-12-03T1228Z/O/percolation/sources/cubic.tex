@@ -1,0 +1,85 @@
+% Excerpt of preprints/Critical-bond-and-site-percolation-on-the-cubic-lattice-September-24-2026/build (openai/math 3344da5): critical-percolation-z3.tex sha256 09a9326839f2531e lines 35-40; introduction.tex sha256 9c122e26801cef5b lines 1-35; introduction.tex sha256 9c122e26801cef5b lines 86-117; introduction.tex sha256 9c122e26801cef5b lines 145-151; verbatim.
+% --- critical-percolation-z3.tex lines 35-40
+\begin{abstract}
+We prove that nearest-neighbor Bernoulli bond and site percolation on
+$\mathbb Z^3$ have no infinite cluster at their respective critical parameters.
+The proof combines a finite connection inequality for independent hyperedges
+with a finite-scale extension estimate and an adaptive exploration.
+\end{abstract}
+% --- introduction.tex lines 1-35
+\section{Introduction}
+
+In Bernoulli bond percolation on the nearest-neighbor cubic lattice
+$\mathbb Z^3$, each edge is independently open with probability $p$.
+In Bernoulli site percolation, the independent open bits instead belong to
+the vertices, and an open path must have every vertex open, including its
+endpoints. Write $\mathbb P_p$ for the law of the model under consideration
+and define its critical parameter by
+\[
+ p_c=\inf\{p\in[0,1]:
+       \mathbb P_p(0\text{ belongs to an infinite open cluster})>0\}.
+\]
+By translation invariance and a countable union over vertices, the same
+threshold is obtained by asking for the existence of any infinite cluster.
+The bond and site thresholds are defined separately throughout.
+
+\begin{theorem}\label{thm:main}
+For nearest-neighbor Bernoulli bond percolation on $\mathbb Z^3$, there is
+almost surely no infinite open cluster at the bond critical parameter.
+The same assertion holds for nearest-neighbor Bernoulli site percolation
+at the site critical parameter.
+\end{theorem}
+
+Write $\theta(p)=\mathbb P_p(0\text{ belongs to an infinite open cluster})$.
+The theorem gives continuity at the transition: $\theta(p)$ tends to
+zero as $p\downarrow p_c$. To see this consequence directly, for $n\ge1$ let $E_n$ be
+the event that the origin reaches the boundary of the box
+$[-n,n]^3\cap\mathbb Z^3$ by an open path inside that box. Then
+$\mathbb P_p(E_n)\downarrow\theta(p)$ as $n\to\infty$. At $p_c$, the
+theorem makes this limit zero. Given $\varepsilon>0$, first choose $n$
+with $\mathbb P_{p_c}(E_n)<\varepsilon$; since $E_n$ depends on finitely
+many bits, the same strict inequality holds for $p$ sufficiently close
+to $p_c$. Thus $\theta(p)\le\mathbb P_p(E_n)<\varepsilon$ there.
+The proof below establishes critical extinction for both models without
+using an external criticality theorem.
+% --- introduction.tex lines 86-117
+\paragraph{Finite comparison and the proof method.}
+Our main finite ingredient is a connection inequality for independent,
+possibly nonuniform hyperedges. For a node $o$ and nonempty node set $A$,
+it asserts that
+\begin{equation}\label{intro:comparison}
+ \mathbb P(o\leftrightarrow A,\ o\leftrightarrow T)
+ \ge \mathbb P(o\leftrightarrow A)
+          \min_{a\in A}\mathbb P(a\leftrightarrow T).
+\end{equation}
+Here an open hyperedge joins all of its nodes. The inequality implies that
+if every possible relay in $A$ reaches a target $T$ with probability at
+least $1-b$, then the probability of reaching $A$ but missing $T$ is at
+most $b$. This failure bound also holds for sites, and after any set of bits
+has been fixed while the remaining bits retain their product law. Thus it
+remains available during an exploration.
+
+Taking $T$ to be a singleton in \eqref{intro:comparison} and enlarging
+the event on the left gives the multiplicative gluing inequality of
+Kozma and Nitzan~\cite[Conjecture~1]{KozmaNitzan2024}.
+They also record that van den Berg and Engelenburg independently
+considered this inequality. Section~4 of Kozma and Nitzan connects finite comparisons
+to criticality through renormalization. The proof of
+\eqref{intro:comparison} uses increasing functions of clusters, a
+nonnegative cone of conditional connection columns, and alternating
+conditional cluster resampling. Conditional resampling has precedents in
+percolation correlation inequalities \cite[Section~2.1]{BHK2006}.
+We prove the required comparison and every lattice relay estimate locally.
+The general bond criticality theorem does not imply the site assertion:
+independent site bits become independent hyperedges, and their endpoint
+convention must be preserved. The finite hyperedge comparison
+and its stability under fixed bits are useful independently of the lattice
+application.
+% --- introduction.tex lines 145-151
+\paragraph{Connection conventions.}
+For a vertex $x$ and vertex set $T$, the notation $x\leftrightarrow T$
+means that an open path in the specified graph joins $x$ to some vertex of
+$T$. For two sets, at least one pair of their vertices must be so joined.
+We permit paths of zero edges. Such a path always gives a self-connection
+for bonds and hyperedges, but for sites its single vertex must be open.
+All graphs and hypergraphs in the finite comparison are undirected.

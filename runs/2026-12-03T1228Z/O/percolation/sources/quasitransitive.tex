@@ -1,0 +1,154 @@
+% Excerpt of preprints/No-percolation-at-criticality-on-quasi-transitive-graphs-September-24-2026/build (openai/math 3344da5): main.tex sha256 a4aa10a1d4912244 lines 23-34; main.tex sha256 a4aa10a1d4912244 lines 42-47; sections/introduction.tex sha256 0e5d662838d9a399 lines 1-58; sections/gluing.tex sha256 796955f4259a246a lines 11-30; sections/assembly.tex sha256 08ad22ac2a61a232 lines 1-52; verbatim.
+% --- main.tex lines 23-34
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pc}{p_c}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+% --- main.tex lines 42-47
+\begin{abstract}
+We prove that critical Bernoulli bond percolation has no infinite
+cluster on any infinite connected locally finite quasi-transitive graph
+with critical probability less than one. This resolves the bond form of
+the criticality conjecture of Benjamini and Schramm.
+\end{abstract}
+% --- sections/introduction.tex lines 1-58
+\section{Introduction}
+\label{sec:introduction}
+
+Bernoulli bond percolation on an undirected graph $G=(V,E)$ retains
+each edge independently with probability $p\in[0,1]$. Retained edges
+are called open. The open cluster $C_x$ of a vertex $x$ consists of the
+vertices joined to $x$ by finite open paths, including $x$ itself. Write
+$x\leftrightarrow A$ when $C_x$ meets a set $A\subseteq V$, and
+$x\leftrightarrow y$ when $y\in C_x$. With $\PP_p$ denoting the product
+law, the critical probability is
+\[
+ \pc(G)=\inf\{p\in[0,1]:
+       \PP_p(\text{there is an infinite open cluster})>0\}.
+\]
+A graph is \emph{quasi-transitive} if its automorphism group has finitely
+many orbits on vertices. This includes every vertex-transitive graph
+and every Cayley graph of a finitely generated group with a finite
+generating set.
+
+The criticality problem asks whether an infinite cluster can first
+appear at the threshold itself. Benjamini and Schramm formulated the
+general quasi-transitive conjecture in their systematic study of
+percolation beyond Euclidean lattices
+\cite[Conjecture~4]{BenjaminiSchramm1996}.
+
+\begin{theorem}
+\label{thm:main}
+Let $G$ be an infinite connected locally finite quasi-transitive
+undirected graph. If $\pc(G)<1$, then
+\[
+ \PP_{\pc(G)}(\text{there is an infinite open cluster})=0.
+\]
+Equivalently, $\PP_{\pc(G)}(|C_x|=\infty)=0$ for every vertex $x$.
+\end{theorem}
+
+Theorem~\ref{thm:main} resolves the Benjamini--Schramm criticality
+conjecture positively for Bernoulli bond percolation. Its conclusion
+concerns all vertex orbits.
+The hypothesis $\pc<1$ is necessary: at parameter one every edge is
+open, so an infinite connected graph percolates.
+In particular, the theorem includes nearest-neighbor bond percolation on
+$\Z^d$ for every $d\ge2$; see Corollary~\ref{cor:lattices}.
+
+\subsection{The two subexponential arguments}
+
+For a vertex $x$, let $B(x,r)$ be the graph-distance ball of integer
+radius $r$. Put $V_-(r)=\min_x|B(x,r)|$ and
+$V_+(r)=\max_x|B(x,r)|$. Quasi-transitivity makes these extrema finite
+and compares them up to a bounded shift of $r$. It also implies that
+$V_+(r)^{1/r}$ has a limit. A limit greater than one is the exponential
+case covered by Hutchcroft. In the other case, the proof divides
+according to the following exhaustive alternatives:
+\begin{enumerate}[label=(\roman*)]
+\item $\log V_-(r)/\log r\to\infty$;
+\item $V_-(r)\le r^d$ along an unbounded sequence of radii, for some
+fixed finite $d$.
+\end{enumerate}
+This division requires no classification of intermediate growth.
+% --- sections/gluing.tex lines 11-30
+Connections in this section are witnessed by finite open paths, including
+paths of length zero.  For an undirected graph $G$ with independent edge
+states, write $C^G(x)$ for the vertex cluster of $x$, and put
+$C^G(S)=\bigcup_{x\in S}C^G(x)$.  Superscripts are omitted when the graph
+is clear.  Vertex deletion retains the original probabilities on all
+remaining edges.  Parallel edges are allowed; loops can be discarded.
+
+\begin{theorem}[Joint gluing]
+\label{thm:joint-gluing}
+Let $G$ have countably many vertices and edges, with independent edge-open
+probabilities in $[0,1]$.  For a vertex $o$, a nonempty set $A$ of vertices,
+and any set $T$ of vertices,
+\begin{equation}
+\label{eq:joint-gluing}
+ \mathbb P(o\leftrightarrow A,\ o\leftrightarrow T)
+ \ge \mathbb P(o\leftrightarrow A)
+          \inf_{a\in A}\mathbb P(a\leftrightarrow T).
+\end{equation}
+For finite $A$, the infimum is a minimum.
+\end{theorem}
+% --- sections/assembly.tex lines 1-52
+\section{Completion and the lattice consequence}
+\label{sec:completion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The reduction in Section~\ref{sec:preliminaries} permits us to work
+with a simple graph. By Lemma~\ref{lem:orbit-growth}, its uniform
+exponential growth rate exists. If this rate is greater than one,
+Theorem~\ref{thm:exponential} applies. Otherwise the graph has
+subexponential growth.
+
+In this remaining case, if \eqref{eq:superpoly-growth} holds,
+Theorem~\ref{thm:superpoly} excludes critical percolation. If it does
+not hold, \eqref{eq:polynomial-subsequence} holds along an unbounded
+sequence. Proposition~\ref{prop:nilpotent-model} supplies the group
+action required by Theorem~\ref{thm:structured}, which again excludes
+critical percolation when $\pc<1$. Thus every fixed vertex has
+probability zero of belonging to an infinite critical cluster.
+The countable union over vertices proves the almost-sure assertion.
+\end{proof}
+
+\begin{corollary}
+\label{cor:lattices}
+For nearest-neighbor Bernoulli bond percolation on $\Z^d$, for every
+$d\ge2$, there is almost surely no infinite cluster at the critical
+probability. In particular this holds on $\Z^3$.
+\end{corollary}
+
+\begin{proof}
+The graph is infinite, connected, locally finite, and transitive.
+We verify $\pc<1$ by a planar boundary count on a coordinate copy
+of $\Z^2$. If its origin cluster is finite, the dual edges crossing
+its edge boundary contain a simple cycle surrounding the origin;
+all crossed primal edges are closed. To see the existence of such
+a cycle, the dual boundary has even degree at every vertex and
+decomposes into simple cycles. The positive horizontal ray from
+the origin crosses the whole boundary an odd number of times, so
+one cycle crosses this ray oddly. A closed cycle crosses the whole
+horizontal line evenly, and hence also crosses the negative ray.
+
+A cycle of length $n$ therefore has a positive-ray crossing at
+distance less than $n$ from the origin. Choosing that crossing,
+an orientation, and a nonbacktracking continuation bounds the
+number of candidates by $2n3^n$. Independence bounds the probability
+that the origin cluster is finite by
+\[
+ \sum_{n\ge1}2n3^n(1-p)^n.
+\]
+For $p<1$ sufficiently close to one this sum is less than one,
+so planar percolation occurs with positive probability. The same
+configuration is a subgraph of $\Z^d$, proving $\pc(\Z^d)<1$.
+Theorem~\ref{thm:main} now applies.
+\end{proof}

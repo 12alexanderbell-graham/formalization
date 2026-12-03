@@ -1,0 +1,115 @@
+% Excerpt of preprints/An-Endpoint-Gradient-Bound-for-the-Centered-Disk-Maximal-Operator-September-26-2026/build (openai/math 3344da5): main.tex sha256 d70c2704adb47cee lines 18-29; main.tex sha256 d70c2704adb47cee lines 46-53; sections/introduction.tex sha256 a7f7685b4c6173b5 lines 1-73; sections/extension.tex sha256 15f5b3b8d14b49a9 lines 234-250; verbatim.
+% --- main.tex lines 18-29
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+% --- main.tex lines 46-53
+\begin{abstract}
+We prove the endpoint gradient bound $\|\nabla Mf\|_1\le C\|\nabla f\|_1$
+for every real-valued $f\in W^{1,1}(\R^2)$, where $Mf(x)$ is the supremum
+of the averages of $|f|$ over disks centered at $x$, and $C$ is an absolute
+constant. The maximal function belongs to $W^{1,1}_{\mathrm{loc}}(\R^2)$
+and has a globally integrable weak gradient. This gives a positive resolution
+of the planar centered-disk case of the endpoint question of Haj{\l}asz and
+Onninen.
+% --- sections/introduction.tex lines 1-73
+\section{Introduction}\label{sec:introduction}
+
+For $f\in L^1_{\mathrm{loc}}(\R^2)$, the centered disk maximal function is
+\[
+ Mf(x)=\sup_{r>0}\frac1{\pi r^2}\int_{B(x,r)}|f(y)|\,\dd y,
+ \qquad B(x,r)=\{y\in\R^2:|y-x|<r\}.
+\]
+Every averaging disk is centered at the point of evaluation, and all
+positive radii are allowed. Kinnunen proved that this operator is
+bounded on $W^{1,p}$ for $1<p<\infty$
+\cite[Theorem~1.4]{Kinnunen1997}. The pointwise control of its gradient
+by $M(|\nabla f|)$ gives the corresponding norm bound through the
+strong $L^p$ maximal inequality. At $p=1$ that last step fails.
+Haj{\l}asz and Onninen asked whether the gradient estimate itself
+nevertheless survives \cite[Question~1]{HajlaszOnninen2004}.
+We give a positive resolution of the planar centered-disk case of
+their endpoint question.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C<\infty$ such that, for every
+real-valued $f\in W^{1,1}(\R^2)$, the function $Mf$ is locally
+integrable, belongs to $W^{1,1}_{\mathrm{loc}}(\R^2)$, and satisfies
+\begin{equation}\label{eq:main}
+ \int_{\R^2}|\nabla Mf|\,\dd x
+ \le C\int_{\R^2}|\nabla f|\,\dd x.
+\end{equation}
+In particular, its distributional derivatives are represented by
+globally integrable functions.
+\end{theorem}
+
+Here $W^{1,1}(\R^2)$ is the inhomogeneous Sobolev space: the input and
+its weak first derivatives are globally integrable. Vector norms are
+Euclidean. No radiality or compact-support condition is imposed on
+the input. The maximal function itself need not be globally
+integrable, even for a nonzero nonnegative smooth function of compact
+support. The constant in \eqref{eq:main} is finite and absolute; its
+optimal value is not determined. The argument below concerns disks
+in the plane.
+
+\subsection{The signed estimate behind the theorem}
+
+The intermediate estimate retains the sign of the input. For real
+$g\in C_c^\infty(\R^2)$, put
+\[
+ A_tg(x)=\frac1{\pi t^2}\int_{B(x,t)}g(y)\,\dd y,
+ \qquad S_{a,b}g(x)=\sup_{a\le t\le b}A_tg(x).
+\]
+For fixed $0<a\le b<\infty$, this envelope is compactly supported and
+Lipschitz. The issue is to bound its gradient uniformly as the range
+of radii grows.
+
+\begin{proposition}[Signed finite-band estimate]\label{prop:finite-band}
+There is an absolute constant $C$ such that, for every real
+$g\in C_c^\infty(\R^2)$ and $0<a\le b$ with $b/a$ a power of two, including one,
+\begin{equation}\label{eq:intro-band}
+ \int_{\R^2}|\nabla S_{a,b}g|\,\dd x
+ \le C\int_{\R^2}|\nabla g|\,\dd x.
+\end{equation}
+The constant is independent of $a$, $b$, and the number of dyadic
+radius scales between them.
+\end{proposition}
+
+The proof of Proposition~\ref{prop:finite-band} is given in Section~\ref{sec:assembly}, after the local and multiscale estimates described below. A single radius, $a=b$, is covered directly by convolution. The signed form of Proposition~\ref{prop:finite-band} has a specific purpose in the final regularity argument.
+After extension to Sobolev inputs, one applies it to
+$g_Q=\chi_Q(g-c_Q)$, where $c_Q$ is a local mean and $\chi_Q$ equals
+one on the small disks being tested. On those disks,
+$A_tg_Q=A_tg-c_Q$, so the corresponding envelopes have the same
+gradient. Poincar\'e's inequality then bounds $\|\nabla g_Q\|_1$
+by the gradient of $g$ on a slightly larger square. The function
+$g_Q$ can take both signs. Signed averages also occur in Weigt's
+dyadic and uncentered cube estimates
+\cite{Weigt2023Dyadic,Weigt2025Cubes}; their role here is to permit
+this local subtraction.
+% --- sections/extension.tex lines 234-250
+\begin{corollary}[Bounded-variation inputs]\label{cor:bv-input}
+Let $BV(\R^2)$ denote the globally integrable functions whose
+distributional derivatives have finite total variation. For every
+real $f\in BV(\R^2)$,
+\[
+ Mf\in L^2(\R^2)\cap BV_{\mathrm{loc}}(\R^2),
+ \qquad |D(Mf)|(\R^2)\le C|Df|(\R^2),
+\]
+with the constant from Theorem~\ref{thm:main}.
+Writing $P(F)=|D\1_F|(\R^2)$ for perimeter, every measurable
+set $E$ with $|E|<\infty$ and $P(E)<\infty$ satisfies
+\[
+ \int_0^1 P(\{M\1_E>t\})\,\dd t\le CP(E).
+\]
+These superlevel sets have finite measure for every $t>0$ and
+finite perimeter for almost every $t>0$.
+\end{corollary}
