@@ -111,6 +111,29 @@ def claims_fresh_errors() -> list[str]:
         ["  " + l for l in r.stdout.splitlines()][:12]
 
 
+REPLAY_PATHS = re.compile(r"^(validation/external_replays\.txt|scripts/external/.+|\.github/workflows/external\.yml)$")
+
+
+def full_replay_errors() -> list[str]:
+    """Run 2026-12-03T1428Z (annex LIV): a push whose head commit has no skip token and touches the manifest, a
+    replay script or external.yml starts external.yml's push trigger, which replays EVERY manifest line (207 lines
+    then, about 1000 jobs at six at a time), holds the runners for many hours and evicts the judge's lake cache
+    (PROMPT working note of run 2026-11-27T1428Z). Run 2026-12-03T1228Z's commit 11787e95 (applying a manifest
+    line, then dispatching the targeted replay by hand) did exactly that: run 47140047303, push-triggered, queued
+    behind its own targeted dispatch. The note alone did not stop it, so a final commit that stages such a path is
+    refused; commit those files with the skip-ci marker and dispatch `only: <line>`.
+    CHECK_COMMIT_MSG_FULL_REPLAY=1 allows it when a full re-replay is meant."""
+    if os.environ.get("CHECK_COMMIT_MSG_FULL_REPLAY") == "1":
+        return []
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+    hit = [p for p in staged if REPLAY_PATHS.match(p)]
+    if not hit:
+        return []
+    return ["final commit stages " + ", ".join(hit[:5]) + ": without the skip-ci marker this push replays every "
+            "external manifest line (external.yml push trigger). Commit these with the marker and dispatch "
+            "`only: <line>`, or set CHECK_COMMIT_MSG_FULL_REPLAY=1 if a full re-replay is meant."]
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--selftest"]:
         return selftest()
@@ -124,6 +147,7 @@ def main(argv: list[str]) -> int:
         errs += index_errors()
         errs += mention_errors()
         errs += claims_fresh_errors()
+        errs += full_replay_errors()
     # Run 2026-11-27T1228Z (annex LIV): the external-test run pushes only intermediate commits (skip token), so lines
     # it wrote in its run README ("withdrawn", a level-1 heading over a document that names refuted statements) were
     # never checked until another run's final push, whose CI they would have failed. Intermediate commits that stage a
