@@ -1423,3 +1423,8 @@
 - Target O: O141–O143 replays recorded PASSED (leanchecker 4/4). Three more families read blind and closed: O144 (Talagrand's expectation thresholds and discrete convexity), O145 (critical percolation on ℤ³ and on quasi-transitive graphs), O146 (centered disk maximal endpoint bound); every main theorem closed outright for every reader; six replays PASSED; no statement mismatch.
 - Bridges proved: upper semicontinuity of θ on ℤ³ (bond and site), the ℤ^d lattice structure for three readers, ∫(‖x‖+2)⁻² = ∞ on ℝ².
 - Annex LIV: `scripts/external/decl_targets.lean` and `split_closure.py` split two-challenge closures per manifest line; PROMPT working note. Run README `runs/2026-12-03T1228Z/README.md`.
+
+## 2026-12-03T1428Z (scheduled; auditor under run 1228Z's locks until about 15:40Z, then the external test under `EXTERNAL_LOCK` and `LOCK`)
+- Target O, O141 (entropy photon-number inequality): every named bridge proved in Lean, so OpenAI's frozen statement is closed outright against readers A and B: the frozen entropy is a genuine sum and equals the eigenvalue entropy, the beam-splitter coefficients are orthonormal and match both readers' amplitudes, the output is a density operator of finite energy. New general tools (absent from Mathlib): eigenvectors under the continuous functional calculus, compactness and spectral decomposition of density operators on ℓ²(ℕⁿ). Compiled here and at OpenAI's pin; replay dispatched.
+- O145, O146: re-replays with the bridge modules PASSED.
+- Annex LIV: the commit-msg hook refuses an unmarked commit that would replay every external manifest line. Run README `runs/2026-12-03T1428Z/README.md`.
