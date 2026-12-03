@@ -22,24 +22,43 @@ def theorems(path):
     src = open(path, encoding='utf-8').read()
     src = re.sub(r'/-.*?-/', '', src, flags=re.S)
     src = re.sub(r'--[^\n]*', '', src)
-    out, ns = [], []
+    out, ns, nsvars = [], [], []
     for line in src.splitlines():
         m = re.match(r'\s*namespace\s+([\w.]+)', line)
         if m:
-            ns.append(m.group(1)); continue
+            ns.append(m.group(1)); nsvars.append(set()); continue
         m = re.match(r'\s*end\s+([\w.]+)\s*$', line)
         if m and ns and ns[-1] == m.group(1):
-            ns.pop(); continue
+            ns.pop(); nsvars.pop(); continue
+        # Section variables (run 2026-12-03T0228Z, annex LIV): `variable (Y : SComplex V)` in a namespace makes
+        # a later `def IsConnected : Prop := ... Y ...` a predicate on Y, not a claim of the source (O124's
+        # coverage listed two readers' connectedness predicates as UNCOVERED claims).
+        m = re.match(r'\s*variable\b(.*)', line)
+        if m and nsvars:
+            for grp in re.findall(r'[({]([^(){}\[\]]*?):', m.group(1)):
+                nsvars[-1] |= set(grp.split())
+            continue
         m = (re.match(r'\s*theorem\s+([A-Za-z_][\w.\']*)', line)
              or re.match(r'\s*def\s+([A-Za-z_][\w.\']*)\s*:\s*Prop\b', line))
         if m:
-            out.append(['.'.join(ns + [m.group(1)]), line.lstrip().startswith('theorem'), line + '\n'])
+            out.append(['.'.join(ns + [m.group(1)]), line.lstrip().startswith('theorem'), line + '\n',
+                        set().union(*nsvars) if nsvars else set()])
         elif out:
             out[-1][2] += line + '\n'
     # A reader's theorem WITH a complete proof (no `sorry`) is the reader's own lemma (e.g. that a
     # series converges, so a `tsum` is not a junk 0: target O, run 2026-11-27T0628Z), not a claim
     # of the source; only `sorry`'d theorems and `Prop` definitions are claims to close.
-    return [n for n, is_thm, body in out if not is_thm or re.search(r'\bsorry\b', body)]
+    def predicate(body, vs):
+        # A section variable used free in the body (a name the body binds itself, `∀ (r : ℕ)`, is not).
+        val = body.split(':=', 1)[-1]
+        bound = set()
+        for grp in re.findall(r'[({]([^(){}\[\]:]*?):', val):
+            bound |= set(grp.split())
+        for grp in re.findall(r'(?:∀|∃|∃!|fun|λ)\s+([\w\' ]+?)\s*[:,∈]', val):
+            bound |= set(grp.split())
+        return any(re.search(r'(?<![\w.])' + re.escape(v) + r'(?![\w\'])', val) for v in vs - bound)
+    return [n for n, is_thm, body, vs in out
+            if (is_thm and re.search(r'\bsorry\b', body)) or (not is_thm and not predicate(body, vs))]
 
 
 def closure_mentions(path):
