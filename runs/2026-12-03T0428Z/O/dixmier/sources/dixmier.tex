@@ -1,0 +1,64 @@
+% Excerpt of preprints/Unitarizability-Implies-Amenability-for-Countable-Groups-September-23-2026/build (openai/math 3344da5): main.tex sha256 64400c079d013f69 lines 30-39; sections/introduction.tex sha256 8bb3d67d61a57b5a lines 1-51; verbatim.
+% --- main.tex lines 30-39
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HS}{\mathrm{HS}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+% --- sections/introduction.tex lines 1-51
+\begin{abstract}
+We prove that a discrete group is amenable if and only if every
+uniformly bounded representation on a complex Hilbert space is similar
+to a unitary representation. This resolves Dixmier's unitarizability
+problem affirmatively for discrete groups.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+A representation \(\pi:G\to\mathrm{GL}(H)\) of a discrete group on a
+complex Hilbert space is \emph{uniformly bounded} if
+\[
+ |\pi|:=\sup_{g\in G}\norm{\pi(g)}<\infty.
+\]
+Here \(\mathrm{GL}(H)\) consists of the bounded invertible operators.
+The representation is \emph{unitarizable} if some bounded invertible
+\(S\) makes every \(S\pi(g)S^{-1}\) unitary. Equivalently, the Hilbert
+space admits an equivalent inner product invariant under the
+representation. A group is unitarizable when every uniformly bounded
+representation on every complex Hilbert space is unitarizable. The
+similarity may depend on the representation; its condition number
+\(\norm{S}\norm{S^{-1}}\) is not assumed to have a common bound.
+
+A discrete group \(G\) is \emph{amenable} if there is a positive linear
+functional \(m:\ell^\infty(G)\to\C\) with \(m(1)=1\) and
+\(m(L_gf)=m(f)\), where \((L_gf)(x)=f(g^{-1}x)\).
+The one-operator case goes back to Sz.-Nagy: an invertible operator whose
+integer powers are uniformly bounded is similar to a unitary operator
+\cite[Theorem~I]{SzNagy1947}. His generalized-limit construction of an
+invariant inner product preceded the invariant-mean argument of Day and
+Dixmier \cite{Day1950,Dixmier1950}. Thus amenability implies
+unitarizability. Dixmier explicitly asked whether this property
+characterizes groups admitting an invariant mean
+\cite[\S5, p.~221]{Dixmier1950}. The question asks whether changing the
+Hilbert norm separately for every uniformly bounded representation
+already forces the existence of such a mean.
+
+\begin{theorem}\label{thm:main}
+A discrete group is amenable if and only if it is unitarizable.
+For every discrete nonamenable group \(G\) and every \(\varepsilon>0\),
+there are a complex Hilbert space \(\mathcal K\) and a representation
+\(\pi:G\to\mathrm{GL}(\mathcal K)\) with \(|\pi|\le1+\varepsilon\)
+that is not similar to a unitary representation. If \(G\) is countable,
+\(\mathcal K\) may be chosen separable.
+\end{theorem}
+
+We work in ZFC. All Hilbert spaces below are complex, and
+\(\N=\{1,2,\ldots\}\). The main point is the absence of a similarity for one
+representation, without any a priori control on possible similarities.
+For an uncountable group the induced witness may be nonseparable, as is
+allowed by the definition of unitarizability used here.

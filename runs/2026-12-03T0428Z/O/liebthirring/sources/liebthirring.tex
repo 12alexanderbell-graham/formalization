@@ -1,0 +1,85 @@
+% Excerpt of preprints/Sharp-One-Dimensional-Lieb-Thirring-Constants-September-23-2026/build (openai/math 3344da5): preamble.tex sha256 f19092ceadb50ceb lines 22-34; main.tex sha256 ff78a6c69a714977 lines 6-17; sections/introduction.tex sha256 c2b91386486f9452 lines 1-56; verbatim.
+% --- preamble.tex lines 22-34
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\transpose}{\mathsf T}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\dd}{\,\mathrm d}
+% --- main.tex lines 6-17
+\title{Sharp one-dimensional Lieb--Thirring constants}
+\author{OpenAI}
+\date{September 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve affirmatively the remaining cases of the scalar one-dimensional
+Lieb--Thirring conjecture: for every $\frac12<\gamma<\frac32$,
+the optimal constant is the one-bound-state constant.
+The estimate holds for every nonnegative potential in
+$L^{\gamma+1/2}(\mathbb R)$, with all negative eigenvalues included.
+\end{abstract}
+% --- sections/introduction.tex lines 1-56
+\section{Introduction}\label{sec:intro}
+
+The Lieb--Thirring inequality bounds the negative eigenvalues of a
+Schr\"odinger operator by an integral of its potential. Write
+$t_+=\max\{t,0\}$ and $t_-=\max\{-t,0\}$. On the line, let
+$0\le W\in L^{\gamma+1/2}(\R)$ and let $H_{-W}$ be the self-adjoint operator
+associated with the quadratic form
+\[
+ h_{-W}[v]=\int_\R|v'(x)|^2\,dx-\int_\R W(x)|v(x)|^2\,dx,
+ \qquad v\in H^1(\R).
+\]
+For $\gamma>1/2$, this form is closed and bounded below, and its negative
+spectrum is discrete. We give the needed form and compactness arguments in
+Section~\ref{sec:spectral}. Write
+\[
+ \Tr(H_{-W})_-^\gamma
+   =\sum_{\lambda_j(H_{-W})<0}|\lambda_j(H_{-W})|^\gamma,
+\]
+counting multiplicities; before the inequality is proved this sum is allowed
+to be infinite. The optimal constant is
+\[
+ L_{\gamma,1}=
+ \sup_{\substack{0\le W\in L^{\gamma+1/2}(\R)\\W\not\equiv0}}
+ \frac{\Tr(H_{-W})_-^\gamma}{\displaystyle\int_\R W^{\gamma+1/2}}.
+\]
+Two natural comparisons are the semiclassical constant
+\begin{equation}\label{eq:semiclassical}
+ L_{\gamma,1}^{\cl}
+ =\frac1{2\pi}\int_\R(1-\xi^2)_+^\gamma\,d\xi
+ =\frac{\Gamma(\gamma+1)}{2\sqrt\pi\,\Gamma(\gamma+3/2)}
+\end{equation}
+and the optimal constant when only the lowest eigenvalue is retained,
+denoted by $L_{\gamma,1}^{(1)}$. The one-dimensional Lieb--Thirring
+conjecture predicts the one-bound-state constant for
+$1/2<\gamma<3/2$ and the semiclassical constant for $\gamma\ge3/2$.
+
+\begin{theorem}\label{thm:main}
+For every $1/2<\gamma<3/2$ and every nonnegative
+$W\in L^{\gamma+1/2}(\R)$,
+\begin{equation}\label{eq:main}
+ \Tr(H_{-W})_-^\gamma
+ \le 2\left(\frac{\gamma-1/2}{\gamma+1/2}\right)^{\gamma-1/2}
+       L_{\gamma,1}^{\cl}\int_\R W^{\gamma+1/2}.
+\end{equation}
+The constant is optimal and equals $L_{\gamma,1}^{(1)}$.
+More precisely, if $r=(\gamma-1/2)^{-1}$, equality is attained by
+$W(x)=(r+1)\sech^2(rx)$.
+\end{theorem}
+
+The estimate includes rough, unbounded potentials and infinitely many
+negative eigenvalues. Corollary~\ref{spectral:signed} gives the corresponding
+inequality for signed potentials on their natural dense weighted form
+domain. The theorem concerns scalar potentials on the line; the matrices
+used below encode finite orthonormal families. Its sharpness assertion
+exhibits an equality potential without classifying all optimizers.
+
