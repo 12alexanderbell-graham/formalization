@@ -1409,7 +1409,7 @@
 - Annex LIV: `compile_closure.sh` reports a killed or failed `lean` (`FAILED:` lines); a killed compile used to print nothing. Run README `runs/2026-12-03T0628Z/README.md`.
 
 ## 2026-12-03T0828Z (scheduled; auditor under run 0628Z's locks until 10:00Z, then the external test under `EXTERNAL_LOCK` and `LOCK`)
-- Target O: Liouville's theorem for harmonic functions of polynomial growth on ℝⁿ proved in Lean (mean value property, gradient estimate; absent from Mathlib), with a rank bound for harmonic polynomials: O136's last bridge closed, replay passed with leanchecker 4/4, O136 DONE. O106: `EightBridge` and reader C's generator lemma proved, replay passed match, axioms, nanoda.
+- Target O: Liouville's theorem for harmonic functions of polynomial growth on ℝⁿ proved in Lean (mean value property, gradient estimate; absent from Mathlib), with a rank bound for harmonic polynomials: O136's last bridge closed, replay passed with leanchecker 4/4, O136 DONE. O106: `EightBridge` and reader C's generator lemma proved, replay passed with leanchecker 4/4, O106 DONE.
 - Target O: O141–O143 (entropy photon-number inequality, relativistic Vlasov–Maxwell, conjugate points) read blind (Opus, Sonnet, Haiku) and closed against the frozen statements modulo named bridges; two reader defects proved; frozen statements attacked (no junk value reached except a named entropy-summability link; Vlasov–Maxwell uniqueness only among nonnegative solutions, minor). No statement mismatch. Replays and drift dispatched.
 - Annex LIV: the reader brief now names `ContDiff ℝ ∞` for C^∞ (`⊤` is analytic in this Mathlib). Run README `runs/2026-12-03T0828Z/README.md`.
 
