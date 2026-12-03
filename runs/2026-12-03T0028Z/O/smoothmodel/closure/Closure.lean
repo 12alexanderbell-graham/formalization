@@ -529,7 +529,11 @@ theorem frozen_hasModel_example :
   refine Or.inl ⟨0, E0, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, volume, inferInstance, Diffeomorph.refl _ _ _,
     fun x => ⟨fun _ => 1, contDiffOn_const, fun _ _ => one_pos, ?_⟩, ?_, ?_⟩
-  · simp
+  · -- Portable across Mathlib versions (run 2026-12-03T0228Z: `simp` alone fails at OpenAI's pin).
+    first
+    | (simp; done)
+    | (rw [extChartAt_model_space_eq_id]; simp [Measure.map_id, withDensity_one]; done)
+    | (simp [extChartAt_model_space_eq_id, Measure.map_id, withDensity_one]; done)
   · exact MeasurePreserving.id _
   · refine ⟨univ, univ, MeasurableSet.univ, MeasurableSet.univ, by simp, by simp, rfl, rfl,
       MeasurableEquiv.refl _, MeasurePreserving.id _, ?_⟩

@@ -1,0 +1,48 @@
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:104:19: warning: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Sort u_1} {β : Sort u_2} (e : α ≃ β) {x : β} {y : α}, y = e.symm x ↔ e y = x
+instead of
+  ∀ {α : Sort u} {β : Sort v} {x : α} {y : β} (f : α ≃ β), f x = y ↔ x = f.symm y
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:112:8: warning: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Sort u_1} {β : Sort u_2} (e : α ≃ β) {x : β} {y : α}, y = e.symm x ↔ e y = x
+instead of
+  ∀ {α : Sort u} {β : Sort v} {x : α} {y : β} (f : α ≃ β), f x = y ↔ x = f.symm y
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:347:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:350:27: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:353:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:367:32: warning: `MeasureTheory.NoAtoms` has been deprecated: Use `MeasureTheory.NullSingletonClass` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:424:48: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:425:32: warning: `ContinuousOn.restrict` has been deprecated: Use `ContinuousOn.domRestrict` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:427:52: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:535:64: warning: This simp argument is unused:
+  withDensity_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Measure.map_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:536:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:535:82: warning: Unused tactic linter: `done` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:536:6: warning: Unused tactic linter: `(simp [extChartAt_model_space_eq_id, Measure.map_id, withDensity_one]; done)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/claude-0/-home-claude-formalization/de042e5b-748f-5c60-aea2-cb19044eab9b/scratchpad/pinsm/_check.lean:635:31: warning: `MeasureTheory.NoAtoms` has been deprecated: Use `MeasureTheory.NullSingletonClass` instead
+'SmoothmodelClosure.main_of_zeroEntropyStrengthening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.frozen_hasModel_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_A_main_withoutEntropy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_A_reading_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_A_reading_main_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_B_readingMain_withoutEntropy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'SmoothmodelClosure.closure_B_readingMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_C_reading_thm_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothmodelClosure.closure_C_partial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
