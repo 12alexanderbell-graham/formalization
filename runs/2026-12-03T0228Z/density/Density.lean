@@ -172,4 +172,242 @@ theorem grad_conv {u : R3 → ℝ} {G : R3 → R3}
 
 end Bump
 
+/-! ## Small vector facts -/
+
+theorem gradient_apply (f : R3 → ℝ) (x : R3) (j : Fin 3) :
+    gradient f x j = fderiv ℝ f x (EuclideanSpace.single j 1) := by
+  rw [← inner_gradient f x, EuclideanSpace.inner_single_right]
+  simp
+
+theorem norm_R3_le (v : R3) : ‖v‖ ≤ ‖v 0‖ + ‖v 1‖ + ‖v 2‖ := by
+  rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
+  have h0 := norm_nonneg (v 0)
+  have h1 := norm_nonneg (v 1)
+  have h2 := norm_nonneg (v 2)
+  calc √(‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 + ‖v 2‖ ^ 2) ≤ √((‖v 0‖ + ‖v 1‖ + ‖v 2‖) ^ 2) :=
+        Real.sqrt_le_sqrt (by nlinarith)
+    _ = ‖v 0‖ + ‖v 1‖ + ‖v 2‖ := Real.sqrt_sq (by positivity)
+
+theorem eLpNorm_R3_le {μ : Measure R3} (F : R3 → R3) (hFm : AEStronglyMeasurable F μ)
+    (hF : ∀ j : Fin 3, AEStronglyMeasurable (fun x => F x j) μ) :
+    eLpNorm F 2 μ ≤ eLpNorm (fun x => F x 0) 2 μ + eLpNorm (fun x => F x 1) 2 μ +
+      eLpNorm (fun x => F x 2) 2 μ := by
+  have m0 := (hF 0).norm
+  have m1 := (hF 1).norm
+  have m2 := (hF 2).norm
+  have hb : ∀ x, ‖F x‖ ≤ ‖((fun x => ‖F x 0‖) + (fun x => ‖F x 1‖) + (fun x => ‖F x 2‖)) x‖ := by
+    intro x
+    simp only [Pi.add_apply]
+    rw [Real.norm_of_nonneg (by positivity)]
+    exact norm_R3_le (F x)
+  have n0 : eLpNorm (fun x => ‖F x 0‖) 2 μ = eLpNorm (fun x => F x 0) 2 μ := by
+    first | exact eLpNorm_norm _ (hF 0) | exact eLpNorm_norm _
+  have n1 : eLpNorm (fun x => ‖F x 1‖) 2 μ = eLpNorm (fun x => F x 1) 2 μ := by
+    first | exact eLpNorm_norm _ (hF 1) | exact eLpNorm_norm _
+  have n2 : eLpNorm (fun x => ‖F x 2‖) 2 μ = eLpNorm (fun x => F x 2) 2 μ := by
+    first | exact eLpNorm_norm _ (hF 2) | exact eLpNorm_norm _
+  calc eLpNorm F 2 μ
+      ≤ eLpNorm ((fun x => ‖F x 0‖) + (fun x => ‖F x 1‖) + (fun x => ‖F x 2‖)) 2 μ := by
+        first | exact eLpNorm_mono hb | exact eLpNorm_mono hFm hb
+    _ ≤ eLpNorm ((fun x => ‖F x 0‖) + (fun x => ‖F x 1‖)) 2 μ + eLpNorm (fun x => ‖F x 2‖) 2 μ := by
+        first | exact eLpNorm_add_le (by norm_num) | exact eLpNorm_add_le (m0.add m1) m2 (by norm_num)
+    _ ≤ eLpNorm (fun x => ‖F x 0‖) 2 μ + eLpNorm (fun x => ‖F x 1‖) 2 μ +
+          eLpNorm (fun x => ‖F x 2‖) 2 μ := by
+        gcongr
+        first | exact eLpNorm_add_le (by norm_num) | exact eLpNorm_add_le m0 m1 (by norm_num)
+    _ = _ := by rw [n0, n1, n2]
+
+/-! ## The approximants `f_n` -/
+
+/-- Mollification by the `n`-th bump. -/
+def conv (n : ℕ) (h : R3 → ℝ) : R3 → ℝ := (bump n).normed volume ⋆[lsmul ℝ ℝ, volume] h
+
+/-- `f_n(x) = (φ_n ⋆ ũ)(t_n x)`, with `ũ` the extension of `u` by zero. -/
+def fn (n : ℕ) (u : R3 → ℝ) : R3 → ℝ := fun x => conv n (ball.indicator u) (tSeq n • x)
+
+theorem fn_eq (n : ℕ) (u : R3 → ℝ) :
+    fn n u = approxOp volume (tSeq n) 1 (bump n) (ball.indicator u) := by
+  funext x
+  simp [fn, approxOp, conv]
+
+theorem contDiff_conv (n : ℕ) {h : R3 → ℝ} (hloc : LocallyIntegrable h volume) :
+    ContDiff ℝ (↑(⊤ : ℕ∞)) (conv n h) :=
+  ((bump n).hasCompactSupport_normed (μ := volume)).contDiff_convolution_left (lsmul ℝ ℝ)
+    (bump n).contDiff_normed hloc
+
+theorem contDiff_fn (n : ℕ) {u : R3 → ℝ} (hloc : LocallyIntegrable (ball.indicator u) volume) :
+    ContDiff ℝ (↑(⊤ : ℕ∞)) (fn n u) :=
+  (contDiff_conv n hloc).comp (contDiff_const_smul (tSeq n))
+
+theorem gradient_fn (n : ℕ) {u : R3 → ℝ} {G : R3 → R3}
+    (hloc : LocallyIntegrable (ball.indicator u) volume)
+    (hw : ∀ ψ : R3 → ℝ, IsTest ψ → ∀ j : Fin 3,
+      ∫ x in ball, u x * fderiv ℝ ψ x (EuclideanSpace.single j 1) = -∫ x in ball, G x j * ψ x)
+    {x : R3} (hx : x ∈ ball) (j : Fin 3) :
+    gradient (fn n u) x j =
+      approxOp volume (tSeq n) (tSeq n) (bump n) (ball.indicator (fun z => G z j)) x := by
+  rw [gradient_apply]
+  have hC : Differentiable ℝ (conv n (ball.indicator u)) :=
+    (contDiff_conv n hloc).differentiable (by first | exact le_top | simp)
+  have hd := (hC (tSeq n • x)).hasFDerivAt.comp x ((hasFDerivAt_id x).const_smul (tSeq n))
+  have e : fn n u = conv n (ball.indicator u) ∘ HSMul.hSMul (tSeq n) := rfl
+  rw [e, hd.fderiv]
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.id_apply, map_smul, smul_eq_mul]
+  rw [conv, grad_conv (bump n) hloc hw (closedBall_sub_ball hx) j]
+  simp [approxOp]
+
+/-! ## The bridge -/
+
+/-- `MemLp` from measurability and a finite norm (portable across the two `MemLp` definitions). -/
+theorem mkMemLp {E : Type*} [NormedAddCommGroup E] {μ : Measure R3} {f : R3 → E}
+    (hm : AEStronglyMeasurable f μ) (hlt : eLpNorm f 2 μ < ⊤) : MemLp f 2 μ := by
+  first | exact ⟨hm, hlt⟩ | exact (fun _ => hlt) hm
+
+theorem memLp_approxOp {c : ℝ} (hc : |c| ≤ 1) (n : ℕ) {h : R3 → ℝ} (hm : StronglyMeasurable h)
+    (h2 : MemLp h 2 volume) : MemLp (approxOp volume (tSeq n) c (bump n) h) 2 volume :=
+  mkMemLp (continuous_approxOp volume _ _ _ (h2.locallyIntegrable (by norm_num))).aestronglyMeasurable
+    (lt_of_le_of_lt (eLpNorm_approxOp_le volume (tSeq_mem n).1 hc (bump n) hm h2)
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top h2.eLpNorm_lt_top))
+
+theorem memLp_ball {f : R3 → ℝ} (hf : MemLp f 2 volume) : MemLp f 2 ballMeasure := hf.restrict ball
+
+theorem eLpNorm_ball_le (f : R3 → ℝ) : eLpNorm f 2 ballMeasure ≤ eLpNorm f 2 volume :=
+  eLpNorm_mono_measure f Measure.restrict_le_self
+
+/-- **The density bridge of run 2026-12-03T0028Z, proved.** -/
+theorem densityBridge : DensityBridge := by
+  intro u G h hu hG hw
+  -- strongly measurable representatives
+  set u' := hu.aestronglyMeasurable.mk u with hu'def
+  set G' := hG.aestronglyMeasurable.mk G with hG'def
+  have hu'm : StronglyMeasurable u' := hu.aestronglyMeasurable.stronglyMeasurable_mk
+  have hG'm : StronglyMeasurable G' := hG.aestronglyMeasurable.stronglyMeasurable_mk
+  have hue : u =ᵐ[ballMeasure] u' := hu.aestronglyMeasurable.ae_eq_mk
+  have hGe : G =ᵐ[ballMeasure] G' := hG.aestronglyMeasurable.ae_eq_mk
+  have hu'2 : MemLp u' 2 ballMeasure := hu.ae_eq hue
+  have hG'2 : MemLp G' 2 ballMeasure := hG.ae_eq hGe
+  have hw' : ∀ ψ : R3 → ℝ, IsTest ψ → ∀ j : Fin 3,
+      ∫ x in ball, u' x * fderiv ℝ ψ x (EuclideanSpace.single j 1) =
+        -∫ x in ball, G' x j * ψ x := by
+    intro ψ hψ j
+    have e1 : ∫ x in ball, u' x * fderiv ℝ ψ x (EuclideanSpace.single j 1) =
+        ∫ x in ball, u x * fderiv ℝ ψ x (EuclideanSpace.single j 1) :=
+      integral_congr_ae (by filter_upwards [hue] with x hx; rw [hx])
+    have e2 : ∫ x in ball, G' x j * ψ x = ∫ x in ball, G x j * ψ x :=
+      integral_congr_ae (by filter_upwards [hGe] with x hx; rw [hx])
+    rw [e1, e2]
+    exact hw ψ hψ j
+  -- extensions by zero
+  set U : R3 → ℝ := ball.indicator u' with hUdef
+  set Gj : Fin 3 → R3 → ℝ := fun j => ball.indicator (fun z => G' z j) with hGjdef
+  have hUm : StronglyMeasurable U := hu'm.indicator mball
+  have hGjm : ∀ j, StronglyMeasurable (Gj j) := fun j =>
+    ((EuclideanSpace.proj j : R3 →L[ℝ] ℝ).continuous.comp_stronglyMeasurable hG'm).indicator mball
+  have hU2 : MemLp U 2 volume := (memLp_indicator_iff_restrict mball.nullMeasurableSet).2 hu'2
+  have hGj2 : ∀ j, MemLp (Gj j) 2 volume := fun j =>
+    (memLp_indicator_iff_restrict mball.nullMeasurableSet).2
+      ((EuclideanSpace.proj j : R3 →L[ℝ] ℝ).comp_memLp' hG'2)
+  have hUloc : LocallyIntegrable U volume := hU2.locallyIntegrable (by norm_num)
+  -- the four component limits
+  have hr : Tendsto (fun n => (bump n).rOut) atTop (𝓝 0) := tendsto_rSeq
+  have T0 := tendsto_approx volume bump tSeq (fun _ => 1) hr tSeq_mem tendsto_tSeq
+    (fun _ => by simp) tendsto_const_nhds hUm hU2
+  have TG := fun j => tendsto_approx volume bump tSeq tSeq hr tSeq_mem tendsto_tSeq abs_tSeq_le
+    tendsto_tSeq (hGjm j) (hGj2 j)
+  -- notation for the approximants
+  set A0 : ℕ → R3 → ℝ := fun n => approxOp volume (tSeq n) 1 (bump n) U with hA0
+  set AG : ℕ → Fin 3 → R3 → ℝ := fun n j => approxOp volume (tSeq n) (tSeq n) (bump n) (Gj j)
+    with hAG
+  have mA0 : ∀ n, MemLp (A0 n) 2 volume := fun n =>
+    memLp_approxOp (by simp) n hUm hU2
+  have mAG : ∀ n j, MemLp (AG n j) 2 volume := fun n j =>
+    memLp_approxOp (abs_tSeq_le n) n (hGjm j) (hGj2 j)
+  -- the difference of jets, on the ball
+  set D : ℕ → R3 → R3 := fun n x => WithLp.toLp 2 (fun j => AG n j x - Gj j x) with hD
+  have hjet : ∀ n, smoothJet (fn n u') - jet u G =ᵐ[ballMeasure] jet (A0 n - U) (D n) := by
+    intro n
+    have hball : ∀ᵐ x ∂ballMeasure, x ∈ ball := ae_restrict_mem mball
+    filter_upwards [hball, hue, hGe] with x hx hux hGx
+    rw [smoothJet_eq_jet, ← jet_sub]
+    unfold jet
+    congr 1
+    funext k
+    refine Fin.cases ?_ (fun j => ?_) k
+    · simp only [Fin.cases_zero, Pi.sub_apply, hux, fn_eq, A0, U, Set.indicator_of_mem hx]
+    · simp only [Fin.cases_succ, Pi.sub_apply, D, hGx, WithLp.ofLp_sub]
+      rw [gradient_fn n hUloc hw' hx j]
+      simp [AG, Gj, Set.indicator_of_mem hx]
+  -- the bound by the four component errors
+  have mBall0 : ∀ n, MemLp (A0 n - U) 2 ballMeasure := fun n => memLp_ball ((mA0 n).sub hU2)
+  have comp : ∀ n j, (fun x => D n x j) = AG n j - Gj j := fun n j => by funext x; simp [D]
+  have mBallD : ∀ n, MemLp (D n) 2 ballMeasure := fun n =>
+    memLp_of_components (μ := ballMeasure) (D n) (fun j => by
+      rw [comp n j]; exact memLp_ball ((mAG n j).sub (hGj2 j)))
+  have bound : ∀ n, eLpNorm (smoothJet (fn n u') - jet u G) 2 ballMeasure ≤
+      eLpNorm (A0 n - U) 2 volume + (eLpNorm (AG n 0 - Gj 0) 2 volume +
+        eLpNorm (AG n 1 - Gj 1) 2 volume + eLpNorm (AG n 2 - Gj 2) 2 volume) := by
+    intro n
+    rw [eLpNorm_congr_ae (hjet n)]
+    refine (eLpNorm_jet_le (mBall0 n) (mBallD n)).trans ?_
+    gcongr
+    · first | exact eLpNorm_ball_le _ | exact Measure.restrict_le_self
+    · refine (eLpNorm_R3_le (D n) (mBallD n).aestronglyMeasurable (fun j => by
+        rw [comp n j]; exact (memLp_ball ((mAG n j).sub (hGj2 j))).aestronglyMeasurable)).trans ?_
+      rw [comp n 0, comp n 1, comp n 2]
+      gcongr <;> first | exact eLpNorm_ball_le _ | exact Measure.restrict_le_self
+  have hlim : Tendsto (fun n => eLpNorm (A0 n - U) 2 volume + (eLpNorm (AG n 0 - Gj 0) 2 volume +
+        eLpNorm (AG n 1 - Gj 1) 2 volume + eLpNorm (AG n 2 - Gj 2) 2 volume)) atTop (𝓝 0) := by
+    simpa using T0.add (((TG 0).add (TG 1)).add (TG 2))
+  have htend : Tendsto (fun n => eLpNorm (smoothJet (fn n u') - jet u G) 2 ballMeasure) atTop
+      (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun n => by simp) bound
+  -- the jets of `f_n` are in `H1Space` and converge to the jet of `(u, G)`
+  have hm : ∀ n, MemLp (smoothJet (fn n u')) 2 ballMeasure := by
+    intro n
+    have e : jet u G + jet (A0 n - U) (D n) =ᵐ[ballMeasure] smoothJet (fn n u') := by
+      filter_upwards [hjet n] with x hx
+      rw [Pi.add_apply, ← hx, Pi.sub_apply, add_sub_cancel]
+    exact (h.add (memLp_jet (mBall0 n) (mBallD n))).ae_eq e
+  have hmem : ∀ n, (hm n).toLp _ ∈ H1Space := fun n =>
+    Submodule.le_topologicalClosure _
+      (Submodule.subset_span ⟨fn n u', contDiff_fn n hUloc, hm n, rfl⟩)
+  have hT : Tendsto (fun n => (hm n).toLp (smoothJet (fn n u'))) atTop
+      (𝓝 (h.toLp (jet u G))) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    have e : ∀ n, ‖(hm n).toLp (smoothJet (fn n u')) - h.toLp (jet u G)‖ =
+        (eLpNorm (smoothJet (fn n u') - jet u G) 2 ballMeasure).toReal := by
+      intro n
+      rw [← MemLp.toLp_sub, Lp.norm_toLp]
+    simp_rw [e]
+    have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp htend
+    simpa [Function.comp_def] using this
+  exact (Submodule.isClosed_topologicalClosure _).mem_of_tendsto hT (Eventually.of_forall hmem)
+
 end ConductivityDensity
+
+namespace ConductivityDensity
+open ConductivityClosure
+
+/-! ## Readings of O125 closed with no density hypothesis -/
+
+theorem closure_A_reading_thm_1_1 : type_of% @ReaderA.reading_thm_1_1 :=
+  ConductivityClosure.closure_A_reading_thm_1_1 densityBridge
+
+theorem closure_B_reading_thm11 : type_of% @ReaderB.reading_thm11 :=
+  ConductivityClosure.closure_B_reading_thm11 densityBridge
+
+theorem closure_B_reading_thm11_i : type_of% @ReaderB.reading_thm11_i :=
+  ConductivityClosure.closure_B_reading_thm11_i densityBridge
+
+theorem closure_B_reading_thm11_items : type_of% @ReaderB.reading_thm11_items :=
+  ConductivityClosure.closure_B_reading_thm11_items densityBridge
+
+end ConductivityDensity
+
+#print axioms ConductivityDensity.densityBridge
+#print axioms ConductivityDensity.closure_A_reading_thm_1_1
+#print axioms ConductivityDensity.closure_B_reading_thm11
+#print axioms ConductivityDensity.closure_B_reading_thm11_i
+#print axioms ConductivityDensity.closure_B_reading_thm11_items
+#print axioms DensityCore.tendsto_approx
