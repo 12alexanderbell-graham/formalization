@@ -1,1 +1,1 @@
-Run 2026-12-03T2228Z (scheduled), external test, target O: O133 eigensystem bridges; apply run 2028Z's manifest lines (O-vlasov, O-elasticity) and replay. Heartbeat 23:08Z. Remove at end.
+Run 2026-12-03T2228Z (scheduled), external test, target O: replay 47222883489 (O133, O142, O140), O150-O152 closures. Heartbeat 23:08Z. Remove at end.
