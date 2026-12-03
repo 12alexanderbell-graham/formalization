@@ -1,0 +1,80 @@
+% Excerpt of preprints/A-continuum-temperature-singularity-for-a-radial-pair-potential-September-24-2026/build (openai/math 3344da5): paper.tex sha256 e015f6b486d0276f lines 14-23; paper.tex sha256 e015f6b486d0276f lines 39-46; introduction.tex sha256 4005a3a8b058c8c6 lines 1-58; verbatim.
+% --- paper.tex lines 14-23
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{T}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Vol}{Vol}
+% --- paper.tex lines 39-46
+\begin{abstract}
+We construct a stable radial pair potential in three dimensions whose canonical
+free energy has a strict downward derivative jump at one common finite positive
+inverse temperature throughout an open interval of positive densities. The
+potential has a divergent repulsive core, a nontrivial attractive interval,
+and an integrable tail satisfying $\phi(r)=o(r^{-3})$. Its free-cube canonical
+free energy is finite at every positive inverse temperature and density.
+\end{abstract}
+% --- introduction.tex lines 1-58
+\section{The continuum existence problem}\label{sec:introduction}
+A phase transition in a continuum particle system can be expressed as a loss of
+regularity of its thermodynamic free energy. We consider an existence problem:
+can a single species of particles in $\R^3$, interacting through a stable radial
+pair potential, have a temperature singularity at one fixed density, and can the same
+critical inverse temperature work throughout an open interval of densities?
+We use the following precise class of potentials and normalization.
+
+A potential $\Phi(x)=\phi(|x|)$ is \emph{admissible} if it is Borel measurable,
+$\Phi(0)=+\infty$, and $\phi$ is finite and locally bounded on $(0,\infty)$,
+with the following properties:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\phi(r)\to+\infty$ as $r\downarrow0$;
+\item there are $0<r_1<r_2$ and $a>0$ such that
+      $\phi(r)\le-a$ for every $r\in[r_1,r_2]$;
+\item $\int_R^\infty r^2|\phi(r)|\dd r<\infty$ for some finite $R$;
+\item there is $B<\infty$ such that, for every finite configuration,
+\begin{equation}\label{eq:stability-target}
+ U_N^\Phi(x_1,\ldots,x_N):=\sum_{1\le i<j\le N}\Phi(x_i-x_j)\ge-BN.
+\end{equation}
+\end{enumerate}
+Let $\Lambda_L=[-L/2,L/2]^3$. With free boundary conditions, define
+\begin{equation}\label{eq:canonical-definition}
+ Z_{\Lambda,N}^{\Phi}(\beta)=\frac1{N!}
+ \int_{\Lambda^N}e^{-\beta U_N^\Phi(x_1,\ldots,x_N)}
+ \dd x_1\cdots\dd x_N,\qquad \beta>0,
+\end{equation}
+where $Z_{\Lambda,0}^{\Phi}=1$ and $e^{-\beta\infty}=0$. The position
+measure is Lebesgue measure, independent of $\beta$; no temperature-dependent
+normalization is included.
+For a density $\rho>0$, the canonical free-energy density is
+\begin{equation}\label{eq:free-energy-definition}
+ f_\Phi(\beta,\rho)=-\frac1\beta
+ \lim_{L\to\infty}L^{-3}\log
+ Z_{\Lambda_L,\lfloor\rho L^3\rfloor}^{\Phi}(\beta),
+\end{equation}
+when the limit exists. The problem is to find an admissible $\Phi$ and a fixed
+$\rho$ for which this limit is finite on an interval of positive inverse
+temperatures and fails to be $C^1$ across an interior point.
+
+Write $D_\beta^-$ and $D_\beta^+$ for the left and right derivatives
+with respect to inverse temperature.
+
+\begin{theorem}\label{thm:main}
+There exist an admissible radial difference-only pair potential
+$\Phi(x)=\phi(|x|)$ on $\R^3$, a nonempty open interval
+$I\subset(0,\infty)$, and one $\beta_c\in(1/2,3/2)$ with the following
+properties. The potential satisfies $\phi(r)=o(r^{-3})$ as $r\to\infty$.
+The free-cube limit \eqref{eq:free-energy-definition} exists and is finite
+for every $\beta>0$ and every density $\rho>0$. For every $\rho\in I$,
+the finite one-sided derivatives at the same critical point satisfy
+\[
+ D_\beta^- f_\Phi(\beta_c,\rho)
+ >D_\beta^+ f_\Phi(\beta_c,\rho).
+\]
+Thus one potential and one critical inverse temperature give a strict
+canonical temperature singularity throughout $I$.
+\end{theorem}

@@ -1,0 +1,118 @@
+% Excerpt of preprints/Regular-trajectories-pruning-and-quantum-parity-September-24-2026/build (openai/math 3344da5): paper.tex sha256 660cab0971d83bde lines 31-39; paper.tex sha256 660cab0971d83bde lines 48-56; sections/01-introduction.tex sha256 88a160bbd49306e4 lines 1-66; sections/02-framework.tex sha256 d0f2136ef428c699 lines 1-29; verbatim.
+% --- paper.tex lines 31-39
+\newcommand{\QAC}{\mathsf{QAC}^{0}}
+\newcommand{\Parity}{\mathrm{PARITY}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+% --- paper.tex lines 48-56
+\begin{abstract}
+We prove that constant-depth quantum circuits with arbitrary one-qubit
+gates and unbounded-arity Toffoli gates cannot compute parity with
+any fixed positive worst-case advantage using polynomially many total
+qubits. Ancillary qubits are initialized to $|0\rangle$, one output qubit
+is measured, and all other final registers may be discarded without
+restriction. This resolves Moore's parity conjecture in the
+measured-output model.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-66
+\section{Introduction}
+\label{sec:introduction}
+
+The class $\QAC$ consists of constant-depth quantum circuits with
+arbitrary one-qubit gates and generalized Toffoli gates of unbounded
+arity, using polynomially many total qubits. Ancillary qubits are initialized
+to zero.
+The supports of gates in a layer are pairwise disjoint. This last
+condition makes the availability of fanout a substantive question:
+one cannot simultaneously use a qubit as the control of arbitrarily
+many two-qubit gates. Moore asked whether the coherent fanout
+operation can be implemented in this model, and conjectured a
+negative answer. Its unitary parity counterpart is equivalent
+by Hadamard conjugation
+\citep{Moore1999,GreenHomerMoorePollett2002}.
+
+We prove Moore's parity conjecture in the measured-output model and
+therefore also exclude coherent fanout. The lower bound
+holds for bounded-error computation with a single measured output,
+even when the computation changes the input and leaves arbitrary
+garbage in the other registers.
+
+\subsection{The circuit model and the result}
+
+For $x\in\{0,1\}^{n}$, let
+\[
+  \Parity_n(x)=x_1\mathbin{\oplus}\cdots\mathbin{\oplus}x_n.
+\]
+An allowed circuit acts on $\lvert x\rangle\lvert0\rangle^{\otimes a}$.
+Its gates are arbitrary one-qubit unitaries and generalized Toffoli
+gates
+\[
+ \lvert z_1,\ldots,z_t,b\rangle
+ \longmapsto
+ \lvert z_1,\ldots,z_t,b\mathbin{\oplus}(z_1\cdots z_t)\rangle,
+ \qquad t\ge1,
+\]
+on distinct control and target qubits. Each gate has unit cost,
+regardless of its arity. A depth-$d$ circuit is a product of $d$
+layers of gates with pairwise disjoint supports. There is no
+geometric restriction. At the end, one designated qubit is measured
+in the computational basis. The other registers may be discarded.
+Intermediate measurements, postselection, and additional fanout
+gates are not allowed. All gates and their complex entries may
+depend arbitrarily on $n$, but not on $x$.
+
+\begin{theorem}
+\label{thm:parity}
+Fix positive integers $d,k,C$ and a real $0<\varepsilon\le1/2$.
+There is an integer $n_0=n_0(d,k,C,\varepsilon)$ such that,
+for every $n\ge n_0$, every allowed circuit of depth at most $d$
+on at most $C(n+1)^k$ total qubits has an input $x\in\{0,1\}^{n}$ on which its answer equals
+$\Parity_n(x)$ with probability strictly less than $1/2+\varepsilon$.
+\end{theorem}
+
+Here total qubits means the $n$ inputs together with all ancillary
+qubits. Disjoint nonempty gate supports imply that a depth-$d$ circuit
+on $N$ qubits contains at most $dN$ gates. Thus the theorem covers the
+usual fixed-depth model with polynomially many gates and polynomially
+many ancillas: the ancillary bound gives a polynomial bound on $N$,
+and a polynomial bound on $N$ already bounds the number of gates.
+
+In particular, no nonuniform constant-depth family with polynomial
+resources computes parity with any fixed positive worst-case advantage.
+The theorem is eventual for each fixed depth, polynomial bound, and advantage;
+it permits arbitrary finite exceptions at small input lengths.
+% --- sections/02-framework.tex lines 1-29
+\section{Product tests and regular trajectories}
+\label{sec:framework}
+
+We work on the Hilbert space $(\C^2)^{\otimes m}$.  Vector norms are
+Euclidean norms, and operator norms are the induced norms.  Unless explicitly
+stated otherwise, every starting vector has norm at most one.  Products of
+orthogonal projections used in the analysis are applied without renormalizing
+the resulting vectors.
+All projection insertions below are analytic devices; the permitted
+circuit operations remain unitary until the final output measurement.
+
+\subsection{The gate model and product tests}
+
+The physical circuit has $n$ input qubits, $a$ ancillary qubits initialized to
+$\lvert0\rangle^{\otimes a}$, and a designated output qubit measured in the
+computational basis.  Its gates are arbitrary one-qubit unitaries and the
+generalized Toffoli gates of Section~\ref{sec:introduction}.  Gates in each layer have pairwise
+disjoint supports, and each gate counts once regardless of its arity.
+The gates may depend arbitrarily on the input length,
+including through their complex entries, but are independent of the input
+string.  No input or ancillary register is required to be restored, and the
+output qubit may be an original input qubit.  All other qubits may be discarded
+after the output is measured.  There are no intermediate measurements,
+postselection operations, geometric restrictions, or extra fanout gates.
+
+For the analysis, we allow a reflection
+\[
+ R_g=I-2P_g,
+ \qquad

@@ -1,0 +1,87 @@
+% Excerpt of preprints/A-radial-continuum-phase-transition-with-algebraic-decay-September-24-2026/build (openai/math 3344da5): paper.tex sha256 3de621a38d379b38 lines 34-46; paper.tex sha256 3de621a38d379b38 lines 53-59; sections/introduction.tex sha256 27295f0468de48c8 lines 1-54; sections/foundations.tex sha256 65448f323f01013d lines 13-20; verbatim.
+% --- paper.tex lines 34-46
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\clB}[2]{\overline B(#1,#2)}
+% --- paper.tex lines 53-59
+\begin{abstract}
+We construct a bounded, continuous, stable radial pair potential in three
+dimensions with \(|\phi(r)|\le Cr^{-3-1/32}\) for \(r\ge1\). Throughout an
+open interval of positive densities, its canonical thermodynamic free energy
+is finite at every positive inverse temperature and has a strict downward
+derivative jump at one common finite positive inverse temperature.
+\end{abstract}
+% --- sections/introduction.tex lines 1-54
+\section{Introduction}\label{sec:introduction}
+
+A phase transition is a singularity that appears in the thermodynamic
+limit of a particle system.  We construct one for a radial pair
+interaction with a bounded continuous core and an explicit integrable
+power-law bound on its tail.
+
+We consider identical classical particles in three-dimensional Euclidean space.
+For a radial pair potential \(\phi\), a cube \(\Lambda_L=[0,L]^3\), and \(N\ge0\), set
+\begin{equation}\label{eq:partition}
+ U^\phi(x_1,\ldots,x_N)=\sum_{1\le i<j\le N}\phi(\abs{x_i-x_j}),
+ \qquad
+ Z^\phi_{L,N}(\beta)=\frac1{N!}
+  \int_{\Lambda_L^N}\exp(-\beta U^\phi)\,\dd x_1\cdots\dd x_N,
+\end{equation}
+with \(Z^\phi_{L,0}=1\).
+The position measure is fixed independently of the inverse temperature
+\(\beta>0\).
+A potential is \emph{stable} if \(U^\phi\ge-BN\) for a constant \(B\)
+and every finite configuration.
+
+Let \(p\) denote the packing constant
+\[
+ p=\lim_{L\to\infty}\frac{M_L}{L^3},
+ \qquad
+ M_L=\max\bigl\{\#X:X\subset[0,L]^3,\
+               \abs{x-y}\ge1\ \text{for distinct }x,y\in X\bigr\}.
+\]
+The existence and positivity of \(p\) are proved in \Cref{f:packing};
+its numerical value is not needed.
+
+\begin{theorem}\label{thm:main}
+There is a bounded continuous function
+\(\phi:[0,\infty)\to\R\) and finite constants \(B,C>0\) such that
+\[
+ \sum_{i<j}\phi(\abs{x_i-x_j})\ge-BN,
+ \qquad
+ \abs{\phi(r)}\le C r^{-3-1/32}\quad(r\ge1).
+\]
+There are an open interval \(I\subset(0,\infty)\) centered at \(5p/3\)
+and a common inverse temperature \(\beta_c\in[7/8,9/8]\) such that,
+for every \(\rho\in I\), the canonical free energy
+\[
+ f(\beta,\rho)=
+ -\lim_{L\to\infty}\frac1{\beta L^3}
+       \log Z^\phi_{L,\lfloor\rho L^3\rfloor}(\beta)
+\]
+exists and is finite for every \(\beta>0\).
+Its finite one-sided derivatives at \(\beta_c\) satisfy
+\[
+ f'_-(\beta_c,\rho)>f'_+(\beta_c,\rho).
+\]
+In particular, \(f(\,\cdot\,,\rho)\) is not differentiable at \(\beta_c\).
+\end{theorem}
+% --- sections/foundations.tex lines 13-20
+\begin{lemma}[Packing density]\label{f:packing}
+Let $M_L$ be the maximum cardinality of a subset of $[0,L]^3$ whose
+distinct points have mutual distances at least one.  Then
+\[
+  p=\lim_{L\to\infty}\frac{M_L}{L^3}
+\]
+exists and belongs to $(0,\infty)$.
+\end{lemma}
