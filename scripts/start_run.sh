@@ -49,6 +49,8 @@ fi
 # runs/<run>/MANIFEST_LINES.txt; nothing pointed the next lock holder at them (runs 0828Z, 1028Z). List unapplied ones.
 echo "== auditor manifest lines (apply when holding EXTERNAL_LOCK, then check_manifest.py and dispatch external.yml)"
 python3 scripts/external/pending_manifest.py . || true
+# Run 2026-12-04T0228Z (annex LIV): auditors' other proposed record updates (EXTERNAL_O rows, blocker lines, PROMPT notes).
+python3 scripts/external/pending_records.py . || true
 
 echo "== Lean"
 if ! command -v lake >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/lake" ]; then
