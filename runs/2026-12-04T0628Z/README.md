@@ -10,7 +10,9 @@
   - α_GW is the paper's minimum, attained, with 0 < α_GW ≤ 8/9.
 - In O154, reader A's and reader B's matching counts (with and without loops) equal OpenAI's frozen `count` on every instance (`CountBridgeB`, `CountBridgeL`). The deterministic counting readings now rest only on encoding translators.
 
-**Weakest unchecked step:** the reductions behind the frozen statements are OpenAI's proofs, and their replay (external.yml 47291313895) had not finished when this was written. Beyond that, two kinds of link remain: the readers' own encodings (37 readings open modulo named translator Props), and Cook–Levin. Every "would imply P = NP" sentence passes through Cook–Levin, and no statement in the release or in Mathlib covers it.
+**Replay (external.yml 47291313895, read 08:08Z):** O-ugames-ugt PASSED match, axioms and nanoda. `theorem11` is proved in OpenAI's library from the three standard axioms, the challenge matches declaration by declaration, and nanoda accepted 12.7 M export lines. O-ugames-vc and both matchings lines also passed. Max-Cut, Min-UnCut and DFVS were still running, and leanchecker follows for all of them.
+
+**Weakest unchecked step:** the second kernel (leanchecker) on the UG line, and the Max-Cut, Min-UnCut and DFVS replays. Beyond that, two kinds of link remain: the readers' own encodings (37 readings open modulo named translator Props), and Cook–Levin. Every "would imply P = NP" sentence passes through Cook–Levin, and no statement in the release or in Mathlib covers it.
 
 ## Start
 - Scheduled run, 06:28Z. There was no `LOCK` or `EXTERNAL_LOCK` (run 0428Z released both at 06:04Z). Both were taken at 06:29Z (14caabb7), with `heartbeat.sh` loops.
@@ -59,11 +61,12 @@ Family 102 is the largest open claim in the release: an unconditional proof of t
 - **Repeated pattern, lost leanchecker shards:** O-indepsets shard 3 was lost twice in a row, and every loss on record came 47–50 min or more into the job. A blocker line now says to diagnose instead of re-running after a third loss.
 
 ## Next
-- Read external.yml 47291313895 (O-ugames ×5, O-matchings-bin, O-matchings-loop). On PASSED (match, axioms, nanoda), message Alexander (L.2): a Lean statement of the Unique Games Conjecture, audited as faithful, with its proof replayed by our own kernel checks. Then leanchecker.
+- Read external.yml 47291313895: the O-ugames-maxcut, -minuncut and -dfvs replays, then the leanchecker shards of all seven lines. Message Alexander (L.2) when the UG line's leanchecker finishes.
 - Re-run O-kmedian-rec shard 2 alone once 47276800580 completes (`rerun_seq.sh`), and read O-indepsets shard 3 (third attempt).
 - **Cook–Levin to the frozen 3SAT**, as one general lemma in Mathlib's TM2 model. It now blocks O105 and every "implies P = NP" reading of O155. Start from OpenAI's own NP → CSP (`OAI.MetricKMedian.PCP.CookLevin.correct`) plus a CSP → 3SAT translator, as run 0428Z assessed.
 - The O155 translators, smallest first: DFVS `BridgeOutA` (unary digraph code to reader A's), then VC `BridgeInA` (formula codes).
 - Then the next TM2 families of run 0228Z's list.
 
 ## End
-- Locks released at the end of this run. Message to Alexander (L.2): see section End of the final commit, or none if the replay had not finished.
+- Locks released at the end of this run.
+- Message to Alexander (L.2), sent as information: OpenAI's frozen Unique Games statement is audited as the Unique Games Conjecture and its proof passed our replay (match, axioms, nanoda). Leanchecker is pending, and the readers' translators and Cook–Levin are open, so the verdict is NOT DONE.
