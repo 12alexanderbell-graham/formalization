@@ -1497,4 +1497,4 @@
 - O155: `runs/2026-12-04T1428Z/O/ugames/BridgeCLC.lean`/`BridgeCLCB.lean`, `BridgeC_cookLevin` proved (one-counter header stripper); line O-ugames-bridgec 47356163837.
 - O155: reader B's `reading_maxcut_main` closed in Lean (`runs/2026-12-04T1428Z/O/maxcutB/`: converter, cut checker, glue, `Final`, `Bind`); line O-maxcut-b 47363858563. Reader A's bridge started (`O/maxcutA/`: glue, `TM2Swap`, normalizer, graph half of the converter).
 - Reader defect proved: curried `Sym2.mk` (`O/ugames/Sym2Defect.lean`); `compile_closure.sh` warns on it (`sym2warn`).
-- O-ugames-bridgea's two lost leanchecker shards re-run. Run README `runs/2026-12-04T1428Z/README.md`. Locks released.
+- O-ugames-bridgea's two lost leanchecker shards re-run. Status page regenerated (PASSED 224). Run README `runs/2026-12-04T1428Z/README.md`. Locks released.
