@@ -317,7 +317,45 @@ fi
 # 1-2. compare challenge declarations with the solution's; axioms of the targets
 # On failure print the errors themselves, not only the tail: the O-qrh run 45962257301 showed only the names of
 # three failing modules of an outside package, its errors being thousands of lines above the tail.
-lake build "$SOL" "$CHAL" > build.log 2>&1 || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
+# Run 2026-12-04T1628Z (annex LIV): the replay job of O-maxcut-b (run 47363858563) lost its runner 55 min in ("The
+# hosted runner lost communication with the server", log BlobNotFound), the same silent loss the leanchecker shards
+# showed under swap thrash (run 2026-12-02T0628Z), while each of its 26 program modules elaborates here in under a
+# minute with no memory above the Mathlib import. A lost runner leaves no log, so nothing named the cause. The build
+# phase (closure build, comparison, the program's modules and their axioms) now runs under the same kind of guard as
+# leanchecker: a watchdog prints MemAvailable, swap and the largest lean processes every two minutes, and kills the
+# largest lean process when MemAvailable falls below BUILD_MIN_AVAIL_MB (default 1000), so a thrash becomes a named
+# failure with a log; a build that failed after such a kill is retried once (Lake resumes from what is built).
+build_watchdog() {
+  local n=0 avail pid
+  while sleep 10; do
+    n=$((n + 1))
+    avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
+    if [ $((n % 12)) = 0 ]; then
+      echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,args= --sort=-rss 2>/dev/null | head -3 | awk '{printf "%d MB %s; ", $1 / 1024, $NF}')"
+    fi
+    if [ "$avail" -lt "${BUILD_MIN_AVAIL_MB:-1000}" ]; then
+      pid=$(ps -C lean -o pid=,rss= --sort=-rss 2>/dev/null | awk 'NR == 1 {print $1}') || pid=""
+      if [ -n "$pid" ]; then
+        echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: killing lean pid $pid ($(ps -o rss=,args= -p "$pid" 2>/dev/null | awk '{printf "%d MB %s", $1 / 1024, $NF}'))"
+        echo "$pid" >> build_watchdog_kills.txt
+        kill -9 "$pid" 2>/dev/null || true
+        sleep 5
+      fi
+    fi
+  done
+}
+: > build_watchdog_kills.txt
+build_watchdog & BUILD_WD=$!
+guarded_build() { # log target... : lake build, retried once when the watchdog killed a lean process
+  local log=$1; shift
+  lake build "$@" > "$log" 2>&1 && return 0
+  if [ -s build_watchdog_kills.txt ]; then
+    echo "replay: build of $* failed after a watchdog kill; retrying once (Lake resumes)"; : > build_watchdog_kills.txt
+    lake build "$@" > "$log" 2>&1 && return 0
+  fi
+  return 1
+}
+guarded_build build.log "$SOL" "$CHAL" || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
 lake env lean --run "$HERE/compare_decls.lean" "$CHAL" "$SOL" "${THMS[@]}" > compare.log 2>&1 || {
   grep -v '^  •' compare.log | tail -40; echo "FAIL: compare"; exit 1; }
 grep -v '^  •' compare.log
@@ -331,7 +369,7 @@ for e in ${EXTRA:-}; do
 done
 for e in ${EXTRA:-}; do
   mod=${e%%=*}
-  lake build "$mod" > "build_$mod.log" 2>&1 || { tail -30 "build_$mod.log"; echo "FAIL: build $mod"; exit 1; }
+  guarded_build "build_$mod.log" "$mod" || { tail -30 "build_$mod.log"; echo "FAIL: build $mod"; exit 1; }
   lake env lean "${mod//.//}.lean" > "check_$mod.log" 2>&1 || true
   if grep -q "error" "check_$mod.log"; then cat "check_$mod.log"; echo "FAIL: $mod has errors"; exit 1; fi
   # blind readings are statements with `sorry` by design: no axiom check; for every other extra module
@@ -351,6 +389,7 @@ for e in ${EXTRA:-}; do
   grep "depends on axioms" "check_$mod.log" || true
 done
 EXTRA_LIBS=$(echo "$EXTRA_LIBS" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+kill "$BUILD_WD" 2>/dev/null || true
 # 3. nanoda (optional) - runs BEFORE leanchecker so a leanchecker crash (memory, time) can never stop the
 #    independent check from reporting (Alexander, 2026-11-26: T1 verdict by morning whatever leanchecker does)
 if [ "${NANODA:-0}" = 1 ]; then
