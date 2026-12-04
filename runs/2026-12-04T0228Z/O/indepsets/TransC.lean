@@ -453,3 +453,183 @@ theorem transC_proved : TransC :=
 end TransCProof
 
 #print axioms TransCProof.transC_proved
+
+/-!
+# O105: reader C's graph translator `OutC`, proved
+
+Frozen `nameBits n ++ M` → reader C's `encNat n ++ M` (Elias gamma of `n + 1`, most significant
+first). Pipeline `flipF ∘ uFun ∘ runT δS finS ∘ brF ∘ runT δI finI`:
+`δI` increments `n` while reading its frame (carry) and writes the digits of `n + 1` as one block,
+then every matrix bit as its own block; `brF` reverses the digit block (most significant first);
+`δS` drops the leading digit and marks every other digit as one tick plus one payload bit;
+`unaryHeader` writes `1^(L-1) 0`; `δF` turns that header into `0^(L-1) 1`.
+-/
+
+namespace OutCProof
+
+open TransCProof TransBProof
+
+/-- Phase (0 header flag, 1 header bit, 2 body) and carry. -/
+def δI : Fin 3 × Bool → Bool → (Fin 3 × Bool) × List Bool
+  | (0, c), true => ((1, c), [])
+  | (0, c), false => ((2, c), (if c then P [true] else []) ++ [true, true])
+  | (1, c), b => ((0, b && c), P [xor b c])
+  | (2, c), m => ((2, c), P [m] ++ [true, true])
+
+def finI : Fin 3 × Bool → List Bool := fun _ => []
+
+theorem bound_δI : ∀ q b, (δI q b).2.length ≤ 4 := by decide
+theorem bound_finI : ∀ q, (finI q).length ≤ 4 := by decide
+
+def incCarry : Bool → List Bool → List Bool
+  | c, [] => if c then [true] else []
+  | c, b :: bs => xor b c :: incCarry (b && c) bs
+
+theorem incCarry_false : ∀ bs : List Bool, incCarry false bs = bs
+  | [] => rfl
+  | b :: bs => by simp [incCarry, incCarry_false bs]
+
+theorem incCarry_true : ∀ bs : List Bool, incCarry true bs = incL bs
+  | [] => rfl
+  | false :: bs => by simp [incCarry, incL, incCarry_false]
+  | true :: bs => by simp [incCarry, incL, incCarry_true bs]
+
+def blocks (M : List Bool) : List Bool := M.flatMap fun m => P [m] ++ [true, true]
+
+theorem runI_body : ∀ (c : Bool) (M : List Bool), runT δI finI (2, c) M = blocks M
+  | c, [] => rfl
+  | c, m :: M => by simp [runT, δI, runI_body c M, blocks]
+
+theorem runI_hdr : ∀ (c : Bool) (bs M : List Bool),
+    runT δI finI (0, c) (frame bs ++ M) = P (incCarry c bs) ++ [true, true] ++ blocks M
+  | c, [], M => by
+    cases c <;> simp [frame, runT, δI, runI_body, incCarry, P]
+  | c, b :: bs, M => by
+    simp only [frame, List.cons_append, runT, δI, List.nil_append]
+    rw [runI_hdr (b && c) bs M]
+    simp [incCarry, P]
+
+theorem br_blocks : ∀ M : List Bool, brAux [] (blocks M) = blocks M
+  | [] => rfl
+  | m :: M => by
+    have ih := br_blocks M
+    simp only [blocks] at ih ⊢
+    simp only [List.flatMap_cons, List.append_assoc]
+    rw [brAux_P]
+    simp only [List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append, brAux]
+    rw [ih]
+    simp [P, PE]
+
+/-- Half of a pair, and phase (0 leading digit, 1 digits, 2 body). -/
+def δS : Option Bool × Fin 3 → Bool → (Option Bool × Fin 3) × List Bool
+  | (none, p), b => ((some b, p), [])
+  | (some false, 0), _ => ((none, 1), [])
+  | (some false, 1), d => ((none, 1), [true, true, false, d])
+  | (some false, 2), m => ((none, 2), [false, m])
+  | (some true, _), _ => ((none, 2), [])
+
+def finS : Option Bool × Fin 3 → List Bool := fun _ => []
+
+theorem bound_δS : ∀ q b, (δS q b).2.length ≤ 4 := by decide
+theorem bound_finS : ∀ q, (finS q).length ≤ 4 := by decide
+
+theorem runS_body : ∀ M : List Bool, runT δS finS (none, 2) (blocks M) = P M
+  | [] => rfl
+  | m :: M => by
+    have ih := runS_body M
+    simp only [blocks, P] at ih ⊢
+    simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.cons_append,
+      List.nil_append] at ih ⊢
+    simp [runT, δS, ih]
+
+theorem runS_digs : ∀ (r M : List Bool),
+    runT δS finS (none, 1) (P r ++ [true, true] ++ blocks M) =
+      (r.flatMap fun d => [true, true, false, d]) ++ P M
+  | [], M => by simp [P, runT, δS, runS_body]
+  | d :: r, M => by
+    have := runS_digs r M
+    simp only [P, List.flatMap_cons, List.cons_append, List.nil_append, List.append_assoc] at this ⊢
+    simp only [runT, δS]
+    rw [this]
+    simp
+
+/-- Flip the unary header `1^k 0` into `0^k 1`, copy the rest. -/
+def δF : Bool → Bool → Bool × List Bool
+  | false, true => (false, [false])
+  | false, false => (true, [true])
+  | true, b => (true, [b])
+
+def finF : Bool → List Bool := fun _ => []
+
+theorem bound_δF : ∀ q b, (δF q b).2.length ≤ 1 := by decide
+theorem bound_finF : ∀ q, (finF q).length ≤ 1 := by decide
+
+theorem runF_copy : ∀ w : List Bool, runT δF finF true w = w
+  | [] => rfl
+  | b :: w => by simp [runT, δF, runF_copy w]
+
+theorem runF_hdr : ∀ (k : ℕ) (w : List Bool),
+    runT δF finF false (List.replicate k true ++ false :: w) = List.replicate k false ++ true :: w
+  | 0, w => by simp [runT, δF, runF_copy]
+  | k + 1, w => by simp [List.replicate_succ, runT, δF, runF_hdr k w]
+
+/-- The word-level translator. -/
+def OC : List Bool → List Bool :=
+  runT δF finF false ∘ uFun ∘ runT δS finS (none, 0) ∘ brF ∘ runT δI finI (0, true)
+
+theorem encGraph_toNC (G : Graph) :
+    ReaderC.encGraph (toNC G) = ReaderC.encNat G.vertices ++ matrix G := by
+  simp [ReaderC.encGraph, toNC, matrix]
+
+theorem OC_spec (G : Graph) : OC (graphBits G) = ReaderC.encGraph (toNC G) := by
+  obtain ⟨r, hr⟩ := bits_last (G.vertices + 1) (by omega)
+  have hg : gam G.vertices = true :: r := hr
+  have hb : Nat.bits (G.vertices + 1) = (true :: r).reverse := by
+    rw [← hg, gam, List.reverse_reverse]
+  simp only [OC, Function.comp, graphBits, nameBits]
+  rw [runI_hdr, incCarry_true, ← bits_succ, hb]
+  have e1 : P (true :: r).reverse ++ [true, true] ++ blocks (matrix G) =
+      P (true :: r).reverse ++ ([true, true] ++ blocks (matrix G)) := by simp
+  rw [show (List.flatMap (fun u => List.map (G.adj u) (List.finRange G.vertices))
+      (List.finRange G.vertices)) = matrix G from rfl]
+  rw [e1, brF, brAux_P, List.reverse_reverse]
+  simp only [List.cons_append, List.nil_append, brAux, br_blocks]
+  simp only [List.append_nil]
+  rw [show PE (true :: r) ++ [true, true] ++ blocks (matrix G) =
+      [false, true] ++ (P r ++ [true, true] ++ blocks (matrix G)) by simp [P, PE]]
+  rw [show runT δS finS (none, 0) ([false, true] ++ (P r ++ [true, true] ++ blocks (matrix G))) =
+      runT δS finS (none, 1) (P r ++ [true, true] ++ blocks (matrix G)) from rfl, runS_digs]
+  simp only [uFun, ticks_hdr, ticks_P0, payload_hdr, payload_P0, Nat.add_zero]
+  rw [runF_hdr, encGraph_toNC, encNat_eq, hg]
+  simp
+
+/-- **`OutC` is proved.** -/
+theorem outC_proved : OutC :=
+  ⟨TM2Transducer.ofWord (Poly'.compPoly (Poly'.compPoly (Poly'.compPoly (Poly'.compPoly
+    (transducer δI finI (0, true) 4 bound_δI bound_finI) blockReverse)
+    (transducer δS finS (none, 0) 4 bound_δS bound_finS)) unaryHeader)
+    (transducer δF finF false 1 bound_δF bound_finF)) OC_spec⟩
+
+end OutCProof
+
+open TransCProof OutCProof in
+/-- **Reader C's three readings, closed with no named bridge left** (modulo the frozen
+`mainTheoremReal`, whose `sorry` the replay replaces with OpenAI's proof). -/
+theorem IndepSetsClosure.closure_C_reading_theorem_gap_reduction_closed :
+    type_of% @ReaderC.reading_theorem_gap_reduction :=
+  closure_C_reading_theorem_gap_reduction transC_proved outC_proved
+
+open TransCProof OutCProof in
+theorem IndepSetsClosure.closure_C_reading_consequence_distinguishing_np_hard_closed :
+    type_of% @ReaderC.reading_consequence_distinguishing_np_hard :=
+  closure_C_reading_consequence_distinguishing_np_hard transC_proved outC_proved
+
+open TransCProof OutCProof in
+theorem IndepSetsClosure.closure_C_reading_consequence_c_coloring_np_hard_closed :
+    type_of% @ReaderC.reading_consequence_c_coloring_np_hard :=
+  closure_C_reading_consequence_c_coloring_np_hard transC_proved outC_proved
+
+#print axioms OutCProof.outC_proved
+#print axioms IndepSetsClosure.closure_C_reading_theorem_gap_reduction_closed
+#print axioms IndepSetsClosure.closure_C_reading_consequence_distinguishing_np_hard_closed
+#print axioms IndepSetsClosure.closure_C_reading_consequence_c_coloring_np_hard_closed
