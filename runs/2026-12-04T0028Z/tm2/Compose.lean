@@ -583,7 +583,139 @@ noncomputable def compOfBound (hf : TM2ComputableInPolyTime ea eb f)
 
 end Poly
 
+/-! ## Output size is bounded by input size plus a constant times the number of steps -/
+
+section Size
+
+open TM2.Stmt
+
+attribute [local instance] FinTM2.kFin FinTM2.ΛFin
+
+variable {K' : Type} [DecidableEq K'] [Fintype K'] {Γ' : K' → Type} {Λ' σ' : Type}
+
+/-- Number of `push` instructions on the longest path of a statement. -/
+def pushes : TM2.Stmt Γ' Λ' σ' → ℕ
+  | push _ _ q => pushes q + 1
+  | peek _ _ q => pushes q
+  | pop _ _ q => pushes q
+  | load _ q => pushes q
+  | branch _ q₁ q₂ => max (pushes q₁) (pushes q₂)
+  | goto _ => 0
+  | halt => 0
+
+/-- Total number of symbols on all stacks. -/
+def size (S : ∀ k, List (Γ' k)) : ℕ := ∑ k, (S k).length
+
+theorem size_update (S : ∀ k, List (Γ' k)) (k : K') (x : List (Γ' k)) :
+    size (Function.update S k x) + (S k).length = size S + x.length := by
+  have hpt : (fun k' => (Function.update S k x k').length) =
+      Function.update (fun k' => (S k').length) k x.length := by
+    funext k'
+    by_cases h : k' = k
+    · subst h; simp
+    · simp [h]
+  have hself : (fun k' => (S k').length) =
+      Function.update (fun k' => (S k').length) k (S k).length := (Function.update_eq_self _ _).symm
+  unfold size
+  rw [hpt, Finset.sum_update_of_mem (Finset.mem_univ k)]
+  conv_rhs => rw [hself, Finset.sum_update_of_mem (Finset.mem_univ k)]
+  have : ∀ k' ∈ Finset.univ \ {k}, Function.update (fun k' => (S k').length) k (S k).length k' =
+      (S k').length := fun k' hk' => by
+    rw [Function.update_of_ne (by simpa using hk')]
+  ring
+
+theorem size_stepAux (q : TM2.Stmt Γ' Λ' σ') (v : σ') (S : ∀ k, List (Γ' k)) :
+    size (TM2.stepAux q v S).stk ≤ size S + pushes q := by
+  induction q generalizing v S with
+  | push k f q ih =>
+    have h1 := ih v (Function.update S k (f v :: S k))
+    have h2 := size_update S k (f v :: S k)
+    simp only [TM2.stepAux, pushes, List.length_cons] at h1 h2 ⊢
+    omega
+  | peek k f q ih => exact ih _ _
+  | pop k f q ih =>
+    have h1 := ih (f v (S k).head?) (Function.update S k (S k).tail)
+    have h2 := size_update S k (S k).tail
+    simp only [TM2.stepAux, pushes, List.length_tail] at h1 h2 ⊢
+    omega
+  | load a q ih => exact ih _ _
+  | branch f q₁ q₂ ih₁ ih₂ =>
+    simp only [TM2.stepAux, pushes]
+    cases f v
+    · exact (ih₂ v S).trans (by omega)
+    · exact (ih₁ v S).trans (by omega)
+  | goto f => simp [TM2.stepAux]
+  | halt => simp [TM2.stepAux]
+
+/-- The push constant of a bundled machine. -/
+def pushConst (tm : FinTM2) : ℕ := ∑ l, pushes (tm.m l)
+
+theorem size_iter (tm : FinTM2) : ∀ (n : ℕ) (d d' : tm.Cfg),
+    (flip bind tm.step)^[n] (some d) = some d' →
+    size d'.stk ≤ size d.stk + n * pushConst tm
+  | 0, d, d', h => by
+    simp only [Function.iterate_zero, id, Option.some.injEq] at h
+    subst h; simp
+  | n + 1, d, d', h => by
+    rw [Function.iterate_succ_apply'] at h
+    cases hn : (flip bind tm.step)^[n] (some d) with
+    | none => rw [hn] at h; cases h
+    | some dn =>
+      have ih := size_iter tm n d dn hn
+      rw [hn] at h
+      simp only [flip, Option.bind_eq_bind, Option.bind_some] at h
+      obtain ⟨l, v, S⟩ := dn
+      cases l with
+      | none => simp [FinTM2.step, TM2.step] at h
+      | some l =>
+        simp only [FinTM2.step, TM2.step] at h
+        cases Option.some.inj h
+        have h1 := size_stepAux (tm.m l) v S
+        have h2 : pushes (tm.m l) ≤ pushConst tm := by
+          exact Finset.single_le_sum (f := fun l => pushes (tm.m l)) (fun _ _ => Nat.zero_le _)
+            (Finset.mem_univ l)
+        simp only at ih
+        rw [Nat.add_mul, one_mul]
+        omega
+
+theorem size_update_empty (tm : FinTM2) (k : tm.K) (x : List (tm.Γ k)) :
+    size (Function.update (fun k => ([] : List (tm.Γ k))) k x) = x.length := by
+  have := size_update (fun k => ([] : List (tm.Γ k))) k x
+  have h0 : size (fun k => ([] : List (tm.Γ k))) = 0 := by simp [size]
+  simp only [List.length_nil, add_zero, h0, zero_add] at this
+  exact this
+
+/-- **Output length ≤ input length + (push constant) × (steps).** -/
+theorem output_length_le (tm : FinTM2) (l : List (tm.Γ tm.k₀)) (l' : List (tm.Γ tm.k₁)) (m : ℕ)
+    (h : TM2OutputsInTime tm l (some l') m) : l'.length ≤ l.length + m * pushConst tm := by
+  have := size_iter tm h.steps _ _ h.evals_in_steps
+  rw [haltList_stk, initList_stk, size_update_empty, size_update_empty] at this
+  exact this.trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ h.steps_le_m) _)
+
+end Size
+
+namespace Poly'
+
+variable {α β γ αΓ βΓ γΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ} {ec : γ → List γΓ}
+  {f : α → β} {g : β → γ}
+
+/-- **Polynomial-time computable functions compose** (no extra hypothesis: the middle word is
+bounded by input length + a constant times the first machine's time). -/
+noncomputable def compPoly (hf : TM2ComputableInPolyTime ea eb f)
+    (hg : TM2ComputableInPolyTime eb ec g) : TM2ComputableInPolyTime ea ec (g ∘ f) :=
+  compOfBound hf hg (Polynomial.X + Polynomial.C (pushConst hf.tm) * hf.time) fun a => by
+    have := output_length_le hf.tm _ _ _ (hf.outputsFun a)
+    simp only [List.length_map] at this
+    simp only [Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C]
+    rw [Nat.mul_comm] at this
+    exact this
+
+end Poly'
+
 end TM2Compose
+
+#print axioms TM2Compose.output_length_le
+#print axioms TM2Compose.Poly'.compPoly
 
 #print axioms TM2Compose.outputsInTime
 #print axioms TM2Compose.compOfBound
