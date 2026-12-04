@@ -56,7 +56,12 @@ The hard part was the checker: a stack machine that halts on every word with exa
 5. **Reader B** (`ColorB`, `IndepSetsColorB`):
    - Reader B's statement quantifies over a polynomial-time solver `A`, so the decider is `chk ∘ convB ∘ keep A ∘ dup ∘ f`.
    - `convB_graph` holds for every answer of `A`, so soundness never depends on the solver.
-6. **Manifest:** new lines O-coloring-a (O-cooklevin's modules plus the new ones) and O-coloring-b (O-cooklevin-bin's plus the new ones). `check_manifest.py` returned OK. Dispatched with `dispatch.sh`.
+6. **O155, first step toward the "implies P = NP" readings** (`runs/2026-12-04T1228Z/O/ugames/SameSAT.lean`).
+   - `SameSAT.binary3SAT_iff_language`: the Max-Cut challenge's `binary3SAT` and the Unique Games challenge's `BinaryLanguage.language` accept exactly the same words.
+   - They are written separately, over separate copies of the formula types and the decoder. The proof maps the types and shows the decoders agree.
+   - So `cookLevin_A/B/C` (stated for `language`) reach `ClosureOptimalMaxCut`'s `BridgeX_cookLevin` 3SAT unchanged.
+   - Compiled against the two frozen challenges at the pin text (`compile_closure.sh`); axioms `propext`, `Quot.sound`. Not yet on a replay line.
+7. **Manifest:** new lines O-coloring-a (O-cooklevin's modules plus the new ones) and O-coloring-b (O-cooklevin-bin's plus the new ones). `check_manifest.py` returned OK. Dispatched with `dispatch.sh`.
 
 ## Measure
 - Judgment links closed by the binding replay this run: 1 (O105 reader B, abstract NP-hardness; O-cooklevin-bin, leanchecker 4/4).
@@ -73,7 +78,7 @@ The hard part was the checker: a stack machine that halts on every word with exa
   - If both PASSED: write O105's verdict line. Every reading with a frozen counterpart is closed. The remaining gap is the disclosed and undisclosed coverage in `EXTERNAL_O.md`'s O105 row (scope document 106 does not say the NP-hardness corollaries rest on Cook–Levin). Then message Alexander (L.2).
   - If a module failed: fix it from the log. The binding modules are one line each, and the mocks are described in this README.
 - Read 47330185594 once it completes. Re-run O-sqdiff (runner shutdown) with `rerun-failed-jobs`, then regenerate the status page.
-- O155 "implies P = NP" readings: the input/output bridges. `TM2Keep` and `TM2Dup` are the tools those deciders need: run the frozen reduction, keep the graph, run the reader's algorithm, evaluate the answer. Start with `ClosureOptimalMaxCut`'s `BridgeX_cookLevin` (P ⊆ NP needs a pair-code projection machine per reader; NP ⊆ P is `cookLevin_X` composed with the 3SAT decider). First check that the frozen `binary3SAT` and `BinaryLanguage.language` use the same code.
+- O155 "implies P = NP" readings: the input/output bridges. `TM2Keep` and `TM2Dup` are the tools those deciders need: run the frozen reduction, keep the graph, run the reader's algorithm, evaluate the answer. Start with `ClosureOptimalMaxCut`'s `BridgeX_cookLevin` (P ⊆ NP needs a pair-code projection machine per reader; NP ⊆ P is `cookLevin_X` composed with the 3SAT decider). The 3SAT side is settled (`SameSAT.binary3SAT_iff_language`); put SameSAT on the BridgeX line's manifest entry.
 
 ## End
 - Locks released at the end of the run. Heartbeat loops stopped.
