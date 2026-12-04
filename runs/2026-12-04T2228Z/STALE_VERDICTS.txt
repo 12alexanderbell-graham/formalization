@@ -1,0 +1,20 @@
+CANDIDATE DONE: 12
+  O2: O-catalan PASSED | **NOT DONE** (statement DONE: 7/7; replay with OpenAI's dependency patch PASSED: match, axioms, nanoda 88,413 declarations, coverage COMPLET
+  O5: O-ostmann PASSED | **NOT DONE** (statement DONE: 7/7; replay with the dependency patches PASSED: match, axioms, nanoda 148,846 declarations, coverage COMPLETE;
+  O8: O-falconer PASSED, O-falconer-planar PASSED | **NOT DONE** (statement DONE: 3/3; replay PASSED: match, axioms, nanoda 87,904 declarations, coverage COMPLETE; leanchecker running; second 
+  O11: O-cliquefree PASSED | **DONE pending leanchecker** (statement DONE: 3/3, frozen ⇒ reading; replay PASSED: match, axioms, nanoda 46,877 declarations, coverage COMP
+  O13: O-amenable PASSED | **NOT DONE** (statement DONE: 3/3; replay PASSED with the closure fixed for OpenAI's pin: nanoda 96,392 declarations, coverage COMPLETE; lea
+  O16: O-dyadic PASSED | **NOT DONE** (statement DONE: 5/5; replay PASSED: match, axioms, nanoda 39,826 declarations, coverage COMPLETE; leanchecker pending)
+  O23: O-jacobsthal PASSED, O-jacobsthal-quad PASSED | **NOT DONE** (statement DONE: 6/6 — Theorem 1.1 and Jacobsthal's quadratic question, every reader; replays dispatched)
+  O25: O-latticecov PASSED | **NOT DONE** (statement DONE: 3/3; replay dispatched)
+  O28: O-siegel PASSED | **NOT DONE** (statement DONE: 4/4, every reader; replay dispatched)
+  O29: O-ramsey5 PASSED | **NOT DONE** (statement DONE: 6/6 — bounds and limit, every reader; replay dispatched)
+  O30: O-henon PASSED | **NOT DONE** (statement DONE: 6/6 — Theorem 1.1, and Corollary 1.2 derived in Lean from the frozen theorem at A = B = 0, every reader; repla
+  O35: O-oddkaplansky PASSED | **NOT DONE** (statement DONE: 4/4, every reader; replay dispatched)
+WAITING ON CI: 1
+  O4: O-plane5 RUNNING, O-plane7 PASSED | **NOT DONE** (statement DONE: 9/9 closed with the family's two frozen statements; replays PASSED for both: `no_proper_five_coloring` nanoda 
+RE-DISPATCH: 4
+  O6: O-sqdiff FAILED | **NOT DONE** (statement DONE: 6/6 closed; match and axioms PASSED, closures' axioms standard; nanoda crashed on a stack overflow (ours: its 
+  O14: O-sunflower FAILED | **NOT DONE** (3/7: every reader's qualitative Theorem 1.1 closed; replay dispatched)
+  O107: O-mub FAILED | **NOT DONE (disclosed weaker Lean), replay pending** (run 2026-12-02T1228Z: read 3/3. **Fourier vanishing, "no seven bases" and N(6) ≤ 5 clo
+  O111: O-atomicgaussian PASSED, O-planarpacking FAILED, O-triangularenergy PASSED, O-triangulargaussian PASSED | **NOT DONE, replay pending** (O-triangularenergy's replay job lost its runner after 51 min (infrastructure, no log), re-dispatched; the othe

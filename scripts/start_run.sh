@@ -51,6 +51,11 @@ echo "== auditor manifest lines (apply when holding EXTERNAL_LOCK, then check_ma
 python3 scripts/external/pending_manifest.py . || true
 # Run 2026-12-04T0228Z (annex LIV): auditors' other proposed record updates (EXTERNAL_O rows, blocker lines, PROMPT notes).
 python3 scripts/external/pending_records.py . || true
+# Run 2026-12-04T2228Z (annex LIV): hand-written target-O verdict rows still waiting on replays that have finished
+# (12 rows on 2026-12-04, e.g. O2 "leanchecker pending" with O-catalan PASSED since 2026-11-27). Compared against the
+# generated status page; regenerate it first (replay_status.py) when it is older than the newest replay run.
+echo "== target-O verdict rows behind the CI record (lock holder: re-read, then update EXTERNAL_O.md)"
+python3 scripts/external/stale_verdicts.py || true
 # Run 2026-12-04T1828Z (annex LIV): lost leanchecker shards (no log, step without conclusion) were re-run by hand each
 # run, one run at a time; re-run every recent run whose only failures are lost shards (superseded runs skipped).
 echo "== lost leanchecker shards (re-run)"

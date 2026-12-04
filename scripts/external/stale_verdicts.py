@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""List target-O verdict rows whose only stated wait is a replay that has since finished (run 2026-12-04T2228Z,
+annex LIV).
+
+  python3 scripts/external/stale_verdicts.py [--status validation/EXTERNAL_REPLAY_STATUS.md] [--table validation/EXTERNAL_O.md]
+
+Why: the verdict column of validation/EXTERNAL_O.md is written by hand when a run reads a finished replay. Rows
+are written as "NOT DONE (statement DONE: 7/7; replay PASSED ...; leanchecker pending)" and the run that wrote
+them moves on; replay_status.py (run 2026-12-02T0028Z) made the CI record readable, but nothing compared it with
+the verdict rows. On 2026-12-04 at 23:40Z, rows such as O2 (Catalan, line O-catalan PASSED with leanchecker 4/4
+since 2026-11-27) still read NOT DONE "leanchecker pending": the DONE count reported to Alexander understated
+the system's checked results by every such row, and a FAILED line behind a "replay dispatched" row was not
+re-dispatched.
+How: a row is matched to its manifest lines by the challenge names in backticks in its family column
+(manifest field 6, `ComparatorChallenges.<name>`). Reported:
+  CANDIDATE DONE  the verdict says the statement is complete ("statement DONE", "DONE pending", or "k/k")
+                  and every matched line is PASSED (replay, axioms, nanoda, leanchecker 4/4); the lock
+                  holder re-reads the row and writes DONE (statement level) if nothing else is open.
+  WAITING ON CI   statement complete, some matched line RUNNING/NONE: nothing to do but read later.
+  RE-DISPATCH     statement complete or replay mentioned, some matched line FAILED or PARTIAL.
+A report, not a judge: the row's own text decides (a closed count k/k can coexist with an open coverage item).
+Called by scripts/start_run.sh. Exit 0 always.
+"""
+import argparse
+import os
+import re
+
+
+def read_status(path):
+    st = {}
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'^\| ([A-Za-z0-9][^|]*?) \| (PASSED|RUNNING|PARTIAL|FAILED|NONE) \|', line)
+        if m:
+            st[m.group(1).strip()] = m.group(2)
+    return st
+
+
+def read_manifest(path):
+    by_chal = {}
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        f = [x.strip() for x in line.rstrip('\n').split('|')]
+        if len(f) < 6:
+            continue
+        chal = f[5].split('.')[-1]
+        by_chal.setdefault(chal, []).append(f[0])
+    return by_chal
+
+
+def complete(verdict):
+    v = verdict[:400]
+    if re.search(r'statement DONE|DONE pending', v):
+        return True
+    m = re.search(r'\((?:[^()]*?:\s*)?(\d+)/(\d+)\b', v)
+    return bool(m and m.group(1) == m.group(2))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--status', default='validation/EXTERNAL_REPLAY_STATUS.md')
+    ap.add_argument('--table', default='validation/EXTERNAL_O.md')
+    ap.add_argument('--manifest', default='validation/external_replays.txt')
+    a = ap.parse_args()
+    if not all(os.path.exists(p) for p in (a.status, a.table, a.manifest)):
+        print('stale_verdicts: input missing, skipped')
+        return
+    st, by_chal = read_status(a.status), read_manifest(a.manifest)
+    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': []}
+    for line in open(a.table, encoding='utf-8'):
+        if not re.match(r'^\| O\d+ \|', line):
+            continue
+        f = line.split(' | ')
+        if len(f) < 3:
+            continue
+        row, fam, verdict = f[0].strip('| '), f[1], f[2]
+        if verdict.startswith('**DONE**'):
+            continue
+        chals = [c for c in re.findall(r'`([A-Za-z0-9_]+)`', fam) if c in by_chal]
+        lines = sorted({ln for c in chals for ln in by_chal[c]})
+        if not lines:
+            continue
+        stats = {ln: st.get(ln, 'NONE') for ln in lines}
+        detail = ', '.join(f'{ln} {s}' for ln, s in stats.items())
+        if any(s in ('FAILED', 'PARTIAL') for s in stats.values()):
+            if complete(verdict) or re.search(r'replay', verdict[:400]):
+                out['RE-DISPATCH'].append((row, detail, verdict))
+        elif complete(verdict):
+            key = 'CANDIDATE DONE' if all(s == 'PASSED' for s in stats.values()) else 'WAITING ON CI'
+            out[key].append((row, detail, verdict))
+    for k, rows in out.items():
+        print(f'{k}: {len(rows)}')
+        for row, detail, verdict in rows:
+            v = re.sub(r'\s+', ' ', verdict)[:140]
+            print(f'  {row}: {detail} | {v}')
+
+
+if __name__ == '__main__':
+    main()
