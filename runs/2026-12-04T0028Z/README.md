@@ -58,6 +58,7 @@ Blocker O51: when a reader's encoding differs from the frozen one, a closure nee
 
 ## Next
 - O105 translators. Each is a stream plus a binary counter, which is not finite-state. Build one general tool: "transducer plus an LSB-first binary counter whose value is emitted as a header" (prepend `nameBits`/`encNat`/Elias-gamma of a count). It would cover `TransA` (clause count; the literal count is ≤ 3, so finite), `TransB`, `TransC`, `OutB` (unary-length header = count of payload bits) and `OutC` (gamma of n+1 needs an increment).
+- Design note for those translators: a count that must precede an unbounded block (the frozen clause header `nameBits(#literals)` before the literals) is not finite-state left to right. It is finite-state right to left, because the count (≤ 3) is known when the clause start is reached. So `TransA`'s per-clause part = reverse ; transducer ; reverse, where reverse is a two-stack TM2 machine (pop onto the output stack) and the pieces are joined by `compPoly`. Only the global clause count needs a genuine binary counter: one "prepend nameBits(number of marked symbols)" machine. With it, `TransA`, `TransB` and `TransC` all follow; `OutB`/`OutC` rewrite only the header of `graphBits`.
 - O51 (superstring): close its readings with `compPoly` and the transducer tool.
 - Apply `MANIFEST_LINES.txt` (lock holder) and replay O-indepsets.
 
