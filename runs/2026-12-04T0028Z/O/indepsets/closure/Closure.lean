@@ -1,6 +1,7 @@
 import Readings.indepsets
 import ComparatorChallenges.IndependentSets
 import Closure.TM2Compose
+import Closure.TM2Transducer
 
 /-!
 # Closure of family `indepsets` (target O, O105, challenge `IndependentSets`, scope document 106)
@@ -412,6 +413,42 @@ theorem closure_C_reading_consequence_c_coloring_np_hard (hT : TransC) (hO : Out
       have := h; rw [one_div, inv_mul_eq_div, lt_div_iff₀ (by positivity)] at this; exact this
     nlinarith
 
+/-! ## 4b. `StripA` proved: a three-state transducer drops the `nameBits` header -/
+
+/-- States: 0 = in the header (expect a flag), 1 = skip the payload bit, 2 = copy. -/
+def stripδ : Fin 3 → Bool → Fin 3 × Option Bool
+  | 0, true => (1, none)
+  | 0, false => (2, none)
+  | 1, _ => (0, none)
+  | 2, b => (2, some b)
+
+theorem strip_copy : ∀ w : List Bool, TM2Transducer.run stripδ 2 w = w
+  | [] => rfl
+  | b :: w => by
+    show (stripδ 2 b).2.toList ++ TM2Transducer.run stripδ (stripδ 2 b).1 w = b :: w
+    simp [stripδ, strip_copy w]
+
+theorem strip_frame : ∀ (l w : List Bool), TM2Transducer.run stripδ 0 (frame l ++ w) = w
+  | [], w => by
+    show (stripδ 0 false).2.toList ++ TM2Transducer.run stripδ (stripδ 0 false).1 w = w
+    simp [stripδ, strip_copy]
+  | b :: l, w => by
+    show (stripδ 0 true).2.toList ++ TM2Transducer.run stripδ (stripδ 0 true).1
+      (b :: (frame l ++ w)) = w
+    simp only [stripδ, Option.toList_none, List.nil_append]
+    show (stripδ 1 b).2.toList ++ TM2Transducer.run stripδ (stripδ 1 b).1 (frame l ++ w) = w
+    simp only [stripδ, Option.toList_none, List.nil_append]
+    exact strip_frame l w
+
+theorem stripA_proved : StripA :=
+  ⟨TM2Transducer.ofWord (TM2Transducer.computable stripδ 0) fun G => by
+    simp only [graphBits, nameBits, id]
+    exact strip_frame _ _⟩
+
+/-- Reader A's main reading now rests on `TransA` alone. -/
+theorem closure_A_reading_thm_main' (hT : TransA) : type_of% @ReaderA.reading_thm_main :=
+  closure_A_reading_thm_main hT stripA_proved
+
 end IndepSetsClosure
 
 #print axioms IndepSetsClosure.independenceNumber_spec
@@ -419,6 +456,8 @@ end IndepSetsClosure
 #print axioms IndepSetsClosure.frozen_unsat_not_three_colorable
 #print axioms IndepSetsClosure.closure_A_reading_thm_main
 #print axioms IndepSetsClosure.closure_A_reading_intro_color_class
+#print axioms IndepSetsClosure.stripA_proved
+#print axioms IndepSetsClosure.closure_A_reading_thm_main'
 #print axioms IndepSetsClosure.closure_B_reading_main
 #print axioms IndepSetsClosure.closure_C_reading_theorem_gap_reduction
 #print axioms IndepSetsClosure.closure_C_reading_consequence_distinguishing_np_hard
