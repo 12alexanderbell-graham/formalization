@@ -35,10 +35,12 @@ O133 was NOT DONE only on reader C's named bridges `CSystemAt` (at the equality 
 - Lint: 4 true hits, 0 false hits on 456 readings.
 
 ## Next
-- Read external.yml 47241151313 (seven lines) and the re-run leanchecker shards of 47222883489 (O-elasticity shard 1, O-vlasov shard 2): on PASSED record O140, O142 DONE (run 2028Z's Next) and the O150–O152 replay status in the rows.
+- Read external.yml 47257815030 (O-directional-zo, -dt, -vh with reader C's cylinder modules; O-threestate-sup with `Ordered.lean`, `OrderedPoi.lean`): record match, axioms, nanoda, leanchecker in the O151 and O152 rows (a lost-runner shard: `rerun-failed-jobs`).
 - Bridges by tractability: O152 `BridgeC_reg/poi` (reader C's word-set observations; `Ordered.lean`/`OrderedPoi.lean` are the template); O151 readers A and B path laws (reader C's `traj_cyl_lintegral` is the template); O150 reader C's measure identifications; then O143 nonpos, O130, O131, O144.
-- Dispatch external.yml with `only=O-directional-zo O-directional-dt O-directional-vh O-threestate-sup` once 47241151313 has finished (new modules; a dispatch during the run would compete with its queued leanchecker shards).
 - Next unread families (ascending largest challenge): after 263, 220, 229 come 146, 296 (110 lines), 212 (112), 116, 218 (113).
 
 ## End
-- (filled at the end)
+- external.yml 47222883489: O-liebthirring, O-vlasov, O-elasticity PASSED match, axioms, nanoda, leanchecker 4/4 (two shards re-run after lost runners): **O133, O140, O142 DONE.**
+- external.yml 47241151313 (seven new lines): every replay job PASSED match, standard axioms, nanoda; leanchecker 4/4 on O-ionization-main, -radii, O-threestate-sup, -tc, O-directional-dt; O-directional-zo shard 3 lost its runner (null step, no log), O-directional-vh shard 4 still running at the end. Superseded for the directional lines and O-threestate-sup by 47257815030 (new modules), dispatched about 03:16Z, unread.
+- Message to Alexander (L.2): none (no OpenAI mismatch, no false claim; the O150 refutations are reader defects).
+- Locks released in the final commit.
