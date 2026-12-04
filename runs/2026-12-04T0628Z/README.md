@@ -32,7 +32,7 @@ Family 102 is the largest open claim in the release: an unconditional proof of t
 3. **Closures**: two Opus writers, one module per challenge (`runs/2026-12-04T0628Z/O/ugames/closure/`). They compiled here and at the pin, with standard axioms only.
    - Frozen side, all proved:
      - 3SAT is standard (`decodeFormula_encFormula`, `threeSAT_iff`, garbage words NO).
-     - Output encodings are injective. `gameBits` injectivity was argued but not proved.
+     - Output encodings are injective. `gameBits` injective (`GameBits.lean`, proved late in the run, added to the O-ugames-ugt line after the dispatch; next replay).
      - The gaps are real (`construct_separates`, `GapReduction.decides`, `approx_decides` for VC, Min-UnCut and DFVS).
      - α_GW: `gw_isLeast`, `alphaGW_lt_one`.
      - Simple bipartite is the unordered condition (`simpleBipartite_unordered`).
@@ -63,7 +63,6 @@ Family 102 is the largest open claim in the release: an unconditional proof of t
 - Re-run O-kmedian-rec shard 2 alone once 47276800580 completes (`rerun_seq.sh`), and read O-indepsets shard 3 (third attempt).
 - **Cook–Levin to the frozen 3SAT**, as one general lemma in Mathlib's TM2 model. It now blocks O105 and every "implies P = NP" reading of O155. Start from OpenAI's own NP → CSP (`OAI.MetricKMedian.PCP.CookLevin.correct`) plus a CSP → 3SAT translator, as run 0428Z assessed.
 - The O155 translators, smallest first: DFVS `BridgeOutA` (unary digraph code to reader A's), then VC `BridgeInA` (formula codes).
-- Prove `gameBits` injective (writer 1 left it argued).
 - Then the next TM2 families of run 0228Z's list.
 
 ## End
