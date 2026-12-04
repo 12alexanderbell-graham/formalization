@@ -9,14 +9,14 @@
   - Reader B: `ColorB.coloringB_of_distinguish`.
   - The step from the colouring claim to the distinguishing claim is no longer a sentence in a record. It is a Lean proof built from polynomial-time machines.
   - Both are compiled here with standard axioms. The one-line binding modules (`IndepSetsColor`, `IndepSetsColorB`) were checked against a mock of the replayed closures.
-  - Replays: O-coloring-a 47342154707 and O-coloring-b 47345235963, pending.
+  - Replays: O-coloring-a 47342154707 PASSED match, axioms (every closure module 0 non-standard) and nanoda at 14:02Z, so reader A's reading is closed on OpenAI's library; its leanchecker shards were still running at the end of the run. O-coloring-b 47345235963 was still running.
 - **Four new general tools.** Each compiles with standard axioms, has no `sorry`, and works for any outside result:
   - `TM2Keep.keep`: runs any polynomial-time TM2 machine on the first half of a pair code and keeps the second half. This lets a checker see both an input and a function of it.
   - `TM2Dup.dup`: writes a word twice as a pair.
   - `ColorCheck.computable`: a proper-colouring checker in polynomial time, `(2c+20)(|u|+1)²` steps.
   - `ColorConvB.convB`: translates reader B's codes into the checker's codes.
 
-**Weakest unchecked step:** the two replays O-coloring-a and O-coloring-b. Until they pass, the binding modules have been compiled only against a mock of `IndepSetsNP`/`IndepSetsNPB`, so the closure theorems are not yet checked against OpenAI's library. Beyond O105, the weakest step is the O155 "implies P = NP" readings. They still need input/output bridges: the readers' graph and game encodings, and polynomial-time evaluation of the returned cut or labelling.
+**Weakest unchecked step:** the replay O-coloring-b. Until it passes, reader B's binding module has been compiled only against a mock of `IndepSetsNPB`. O-coloring-a passed match, axioms and nanoda; its second kernel (leanchecker) was still running. Beyond O105, the weakest step is the O155 "implies P = NP" readings. They still need input/output bridges: the readers' graph and game encodings, and polynomial-time evaluation of the returned cut or labelling.
 
 ## Start
 - Scheduled run, 12:28Z. Neither `LOCK` nor `EXTERNAL_LOCK` was held (run 1028Z released both at 12:22Z). Both were taken at 12:29Z (7e86c0de), each with a `heartbeat.sh` loop.
@@ -73,7 +73,8 @@ The hard part was the checker: a stack machine that halts on every word with exa
 
 ## Measure
 - Judgment links closed by the binding replay this run: 1 (O105 reader B, abstract NP-hardness; O-cooklevin-bin, leanchecker 4/4).
-- Judgment links closed in Lean, compiled here, replay pending: 2 (O105 colouring readings, readers A and B).
+- Judgment links closed by the binding replay (match, axioms, nanoda) this run: 1 more (O105 reader A's colouring reading, O-coloring-a). Leanchecker pending.
+- Judgment links closed in Lean, compiled here, replay pending: 1 (O105 reader B's colouring reading).
 - Named bridges proved, replay pending: 2 (O155 `BridgeA_cookLevin`, `BridgeB_cookLevin`).
 - O105 readings with a frozen counterpart still on judgment: 0, down from 2. This holds once both replays pass.
 - New general tools: 4 (`TM2Keep`, `TM2Dup`, `ColorCheck`, `ColorConvB`), about 2,300 lines, standard axioms.
@@ -83,7 +84,7 @@ The hard part was the checker: a stack machine that halts on every word with exa
 - **Parallel forks need fixed interfaces, sent in one message.** An Agent call blocks the orchestrator until it returns. Two forks sent in one message ran together and finished in 7 and 20 minutes. Each had exact signatures to meet, and the shared definitions were compiled first (`Model.lean`). A single fork with an open design took 13 minutes for one file. This is recorded as a PROMPT working note.
 
 ## Next
-- Read external.yml 47342154707 (O-coloring-a) and 47345235963 (O-coloring-b).
+- Read external.yml 47342154707 (O-coloring-a leanchecker shards) and 47345235963 (O-coloring-b).
   - If both PASSED: write O105's verdict line. Every reading with a frozen counterpart is closed. The remaining gap is the disclosed and undisclosed coverage in `EXTERNAL_O.md`'s O105 row (scope document 106 does not say the NP-hardness corollaries rest on Cook–Levin). Then message Alexander (L.2).
   - If a module failed: fix it from the log. The binding modules are one line each, and the mocks are described in this README.
 - Read 47330185594 once it completes. Re-run O-sqdiff (runner shutdown) with `rerun-failed-jobs`, then regenerate the status page.
