@@ -1,0 +1,187 @@
+% Excerpt of preprints/Constant-factor-hardness-of-Min-UnCut-September-23-2026/build (openai/math 3344da5): sections/introduction.tex sha256 1edc7ba448093bd7 lines 1-94; sections/finite.tex sha256 b8024e61a958bc64 lines 356-445; verbatim.
+% --- sections/introduction.tex lines 1-94
+\section{Introduction}
+\label{sec:introduction}
+
+For a finite simple undirected graph $G=(V,E)$ and a bipartition
+$V=S\sqcup(V\setminus S)$, define
+\[
+ \Uncut_G(S)=\abs{\{uv\in E:u,v\in S\text{ or }u,v\notin S\}},
+ \qquad
+ \OPT_{\rm uncut}(G)=\min_{S\subseteq V}\Uncut_G(S).
+\]
+The two parts may be empty and need not be balanced. Equivalently,
+$\OPT_{\rm uncut}(G)$ is the minimum number of edges whose deletion makes
+$G$ bipartite: deleting the uncut edges of a partition suffices, and a
+bipartition of any remaining bipartite graph makes every uncut edge belong
+to the deleted set. This is the edge-deletion problem throughout.
+
+Min-UnCut measures distance from bipartiteness. Although its objective is the
+number of edges minus the maximum cut size, a multiplicative approximation
+for Max-Cut does not give a comparable multiplicative approximation for
+Min-UnCut when the graph is nearly bipartite. Its approximation question
+therefore concerns how accurately one can recognize and exploit that regime.
+Agarwal, Charikar, Makarychev and Makarychev gave a randomized polynomial-time
+$O(\sqrt{\log |V|})$ approximation for Min-UnCut~\cite[Theorem~2.1]{ACMM2005}.
+Under the Unique Games Conjecture, the near-satisfiable Max-Cut gap of
+Khot, Kindler, Mossel and O'Donnell implies arbitrarily large constant
+gaps for weighted Min-UnCut~\cite{KKMO2007}: graphs admitting a cut that
+misses at most an $\eta$ fraction of the total edge weight are hard to
+distinguish from graphs in which every cut misses a constant times
+$\sqrt\eta$ of that weight. The ratio of these two
+uncut costs grows without bound as $\eta$ decreases.
+
+Unconditional lower bounds for particular constants have developed through
+successively stronger finite gadgets. H\aa stad, Huang, Manokaran,
+O'Donnell and Wright proved hardness for every factor below $11/8$ in the
+weighted minimum-deletion formulation of Max-Cut
+\cite[Corollary~3.3]{HHMOW2017}. Wiman strengthened the near-satisfiable
+Max-Cut gap to give factors below $1.45685$~\cite[Theorem~3.18]{Wiman2018}.
+Martinsson subsequently obtained hardness for every factor below
+$73139148/49096883\approx1.48969$ for minimizing the weight of violated
+two-variable parity equations~\cite[Theorem~1.1]{Martinsson2024}.
+The last result transfers to weighted Min-UnCut by replacing equality and
+inequality constraints by paths of lengths four and three, respectively,
+with fresh internal vertices and the constraint's weight on each edge.
+For fixed endpoint bits each path has minimum uncut weight equal to the
+violated constraint's weight, so this preserves absolute minimum cost even
+though the total weight changes. These results concern individual constant
+factors; the theorem below gives every prescribed constant factor on simple
+unweighted graphs.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $K\ge2$, there is a deterministic polynomial-time
+many-one reduction mapping a $3$SAT formula $\varphi$ to a pair $(G,k)$, where
+$G$ is an explicit finite simple undirected unweighted graph and $k\ge1$ is
+a binary-encoded integer, such that
+\[
+ \begin{aligned}
+ \varphi\text{ satisfiable}&\quad\Longrightarrow\quad
+       \OPT_{\rm uncut}(G)\le k,\\
+ \varphi\text{ unsatisfiable}&\quad\Longrightarrow\quad
+       \OPT_{\rm uncut}(G)>Kk.
+ \end{aligned}
+\]
+For each fixed $K$, the graph size, full construction work, and bit complexity
+are polynomial in the bit length of $\varphi$. All constants are effective;
+no advice or oracle is supplied to the reduction.
+\end{theorem}
+
+Theorem~\ref{thm:main} resolves the constant-factor approximability question
+for Min-UnCut in the hardness direction. It assumes neither the Unique Games
+Conjecture nor any other unproved hardness hypothesis. Choosing an integer
+$K$ at least any prescribed real factor $C>1$ shows that a deterministic
+polynomial-time $C$-approximation would imply $\mathsf P=\NP$.
+The positive threshold $k$ separates this assertion from ordinary
+bipartiteness testing. For a randomized approximation with constant success
+probability, the corresponding consequence is $\NP\subseteq\RP$;
+Section~\ref{sec:finite} explains the one-sided test.
+
+In minimum $2$CNF clause deletion, the input is an explicit list of
+two-literal disjunctions, each of unit cost, and one deletes as few clause
+occurrences as possible to make the remaining formula satisfiable. Write
+$\OPT_{\rm del}(F)$ for this minimum and $\operatorname{unsat}(F,a)$ for the
+number of clause occurrences falsified by an assignment $a$. Agarwal et al.
+also give a randomized polynomial-time $O(\sqrt{\log n})$ approximation
+for this problem on $n$ variables~\cite[Theorem~3.1]{ACMM2005}.
+
+\begin{corollary}\label{cor:min-2cnf-deletion}
+For every fixed real $C>1$, minimum $2$CNF clause deletion is NP-hard to
+approximate within factor $C$. In particular, a deterministic polynomial-time
+$C$-approximation would imply $\mathsf P=\NP$.
+\end{corollary}
+
+The proof in Section~\ref{sec:2cnf-consequence} replaces each edge by two
+clauses and preserves the optimum deletion cost exactly.
+
+% --- sections/finite.tex lines 356-445
+Given a $3$SAT instance, perform the deterministic reduction in
+Theorem~\ref{thm:max3lin} with the rational completeness error chosen by
+Proposition~\ref{prop:bit-gap}. It supplies the nonempty uniform list of
+length $M_0$. Carry out Lemmas~\ref{lem:finite-game} and
+\ref{lem:graph-realization}, compute $D_0$ by
+\eqref{eq:polynomial-denominator}, and output the graph together with
+\[
+ k=5D_0.
+\]
+This is a positive integer, computed without knowledge of the optimum.
+In the YES case these Lemmas give
+\[
+ \OPT_{\mathrm{uncut}}(G)<\frac92D_0<5D_0=k.
+\]
+In the NO case they give
+\[
+ \OPT_{\mathrm{uncut}}(G)>
+       \left(10K-\frac12\right)D_0
+       >5KD_0=Kk,
+\]
+where the second inequality holds for every $K\ge2$.
+
+All parameter searches in the preceding sections use the displayed
+effective inequalities. The additional integer searches, rational
+integrations, cell enumerations, and sign-table construction in this
+Section are also algorithms. The reduction performs this preliminary
+work itself; no table or numerical advice is supplied to it. Its cost
+is a finite constant for fixed $K$. The starting reduction has
+polynomial work and output length, and Lemma~\ref{lem:graph-realization}
+establishes polynomial work and output length for every subsequent
+step. The integer $k$ has $O_K(1+\log M_0)$ bits. Composition is
+therefore a deterministic polynomial-time many-one reduction with all
+the graph properties and the strict positive-threshold gap in the
+statement.
+\end{proof}
+
+For clarity, the deterministic and randomized approximation consequences
+are distinct. Let $C>1$ be a fixed real factor and choose a fixed integer
+$K\ge\max\{2,C\}$. A deterministic polynomial-time algorithm returning
+a bipartition of cost at most $C\OPT_{\mathrm{uncut}}(G)$ would decide
+$3$SAT: run it on the output graph and accept exactly when its cut has
+cost at most $Kk$. In a YES instance its cost is at most $Ck\le Kk$;
+in a NO instance every bipartition costs more than $Kk$. Thus such an
+algorithm implies $\mathsf P=\NP$.
+
+If instead a randomized polynomial-time algorithm returns such a
+bipartition with probability at least a fixed positive constant, validate
+the returned bipartition and apply the same cost check. A NO instance
+can never be accepted, regardless of the algorithm's random choices.
+A YES instance is accepted whenever the approximation succeeds.
+Independent repetition a fixed number of times raises this probability
+to at least $1/2$ if necessary. This puts $3$SAT in $\RP$, and composing
+with deterministic reductions to $3$SAT gives $\NP\subseteq\RP$.
+The randomized conclusion is therefore the latter containment.
+
+\subsection{Minimum 2CNF clause deletion}
+\label{sec:2cnf-consequence}
+
+\begin{proof}[Proof of Corollary~\ref{cor:min-2cnf-deletion}]
+Given $G=(V,E)$, introduce a variable $x_v$ for each vertex and, for each edge
+$uv$, the two clauses
+\[
+ (x_u\lor x_v),\qquad(\neg x_u\lor\neg x_v).
+\]
+Call the resulting formula $F_G$. Equal endpoint values falsify exactly one
+of these clauses, while unequal values satisfy both. Thus, for every
+assignment $a$ and $S_a=\{v:a(x_v)=1\}$,
+\[
+ \operatorname{unsat}(F_G,a)=\Uncut_G(S_a).
+\]
+Deleting an assignment's false clauses gives a feasible deletion set of the
+same cost. Conversely, from every feasible deletion set $D$, a polynomial-time
+$2$SAT algorithm finds an assignment $a$ satisfying $F_G\setminus D$.
+Every original clause it falsifies belongs to $D$, so
+$\Uncut_G(S_a)=\operatorname{unsat}(F_G,a)\le\abs{D}$. Consequently,
+\[
+ \OPT_{\rm del}(F_G)=\min_a\operatorname{unsat}(F_G,a)
+                  =\OPT_{\rm uncut}(G).
+\]
+
+Fix $C>1$ and choose a fixed integer $K\ge\max\{2,C\}$ in
+Theorem~\ref{thm:main}. The construction has $\abs{V}$ variables and
+$2\abs{E}$ clauses and preserves the gap at the same binary-encoded integer
+$k\ge1$: $\OPT_{\rm del}(F_G)\le k$ if the source formula is satisfiable,
+and $\OPT_{\rm del}(F_G)>Kk$ otherwise. A $C$-approximation
+returns a feasible deletion set with $\abs{D}\le Ck\le Kk$ in the former
+case, whereas every feasible deletion set has $\abs{D}>Kk$ in the latter.
+Comparing its size with the integer $Kk$ therefore decides $3$SAT in
+polynomial time.
+\end{proof}

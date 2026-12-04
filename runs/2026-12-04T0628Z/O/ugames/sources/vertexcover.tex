@@ -1,0 +1,51 @@
+% Excerpt of preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/build (openai/math 3344da5): sections/introduction.tex sha256 bedaabac1360f2ab lines 1-49; verbatim.
+% --- sections/introduction.tex lines 1-49
+\section{Introduction}
+\label{sec:introduction}
+
+A vertex cover of a graph is a set of vertices meeting every edge.
+Its complement is an independent set, a set containing no two adjacent
+vertices. This elementary duality lets us express the hardness gap
+in terms of the densities of independent sets.
+For a finite simple undirected graph \(G\), write \(\tau(G)\) for
+the minimum size of a vertex cover and \(n=|V(G)|\). An
+\(\alpha\)-approximation returns an actual cover of size at most
+\(\alpha\tau(G)\). The endpoints of a maximal matching give a
+factor-\(2\) approximation. We prove that every fixed improvement
+in this factor is NP-hard.
+
+\begin{theorem}[Explicit cover gap]
+\label{thm:gap}
+For every fixed integer \(m\geq4\), there is a deterministic
+polynomial-time reduction from \(\mathrm{3SAT}\) to finite simple
+undirected unweighted graphs with the following guarantees:
+\[
+\begin{array}{ll}
+\text{the formula is satisfiable}
+ &\Longrightarrow\quad
+ \tau(G)<\left(\dfrac12+\dfrac1m\right)|V(G)|,\\[6pt]
+\text{the formula is unsatisfiable}
+ &\Longrightarrow\quad
+ \tau(G)>\left(1-\dfrac1m\right)|V(G)|.
+\end{array}
+\]
+The output lists all vertices and edges explicitly.
+\end{theorem}
+
+\begin{corollary}
+\label{thm:hardness}
+For every fixed real \(\alpha\) with \(1\leq\alpha<2\),
+approximating Vertex Cover within factor \(\alpha\) is NP-hard.
+Thus, unless \(\mathrm P=\mathrm{NP}\), no deterministic
+polynomial-time algorithm achieves factor \(2-\varepsilon\)
+for any fixed \(\varepsilon\in(0,1]\).
+\end{corollary}
+
+The ratio of the two thresholds is \(2-6/(m+2)\), which tends to
+\(2\). The reduction is polynomial for each fixed \(m\); its
+constants are allowed to depend on the desired approximation factor.
+We prove the approximation consequence, including an exact rational
+separating threshold, in \Cref{sec:conclusion}.
+
+\input{sections/history}
+

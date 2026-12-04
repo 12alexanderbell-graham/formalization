@@ -1,0 +1,138 @@
+% Excerpt of preprints/The-Unique-Games-Theorem-September-23-2026/build (openai/math 3344da5): sections/00-introduction.tex sha256 500522d4bf64a2b4 lines 1-56; sections/01-preliminaries.tex sha256 595fc272570cc6c9 lines 1-12; sections/06-finish.tex sha256 73ed3e3bb951e4cf lines 176-241; verbatim.
+% --- sections/00-introduction.tex lines 1-56
+\section{Introduction}\label{sec:introduction}
+
+A permutation constraint prescribes exactly one label at one endpoint for
+each label at the other. The Unique Games Conjecture asserts that systems
+of such constraints can be hard to approximate even when almost all
+constraints can be satisfied. We resolve this conjecture positively, with an
+explicit unweighted reduction from \(\mathrm{3SAT}\).
+
+\subsection{The theorem}
+
+A \emph{Unique Games instance} has a finite vertex set, a finite alphabet
+\(K\), and a nonempty list of oriented constraints
+\(e=(u_e,v_e,\pi_e)\), where \(\pi_e\) is a permutation of \(K\).
+A labeling \(a\) satisfies \(e\) when
+\(a(v_e)=\pi_e(a(u_e))\). Its value is the fraction of satisfied
+constraints, and \(\val(G)\) is the maximum value of a labeling.
+The instance is \emph{explicit and unweighted} when the entire vertex
+and constraint lists are written out, including the table of each
+permutation. A simple bipartite instance has two disjoint vertex sets
+and at most one constraint on each pair of opposite vertices.
+
+\begin{theorem}[Unique Games Theorem]\label{thm:ugc}
+For every fixed \(\varepsilon,\delta\in(0,1/2)\), there are an integer
+\(s\ge1\) and a deterministic polynomial-time reduction from
+\(\mathrm{3SAT}\) to explicit unweighted Unique Games instances
+\(G_\varphi\) over \(K=\F_2^s\) such that
+\[
+\begin{aligned}
+ \varphi\text{ satisfiable}
+ &\quad\Longrightarrow\quad \val(G_\varphi)\ge1-\varepsilon,\\
+ \varphi\text{ unsatisfiable}
+ &\quad\Longrightarrow\quad \val(G_\varphi)\le\delta.
+\end{aligned}
+\]
+The graph is simple and bipartite, and every constraint is a translation
+\(a(v_e)=a(u_e)+c_e\) of \(K\). The alphabet, the degree of the
+running-time polynomial, and its constants depend only on
+\(\varepsilon,\delta\).
+\end{theorem}
+
+Thus the result resolves the Unique Games Conjecture positively in its
+usual edge-value formulation~\cite[Conjecture~2.5]{Khot10}.
+The two errors are prescribed independently, before the alphabet is chosen.
+Binary translation constraints are a known equivalent formulation of the
+conjecture~\cite[Corollary~13 and Section~11.1]{KKMO07}; the reduction
+here produces that form directly.
+
+Theorem~\ref{thm:ugc} supplies the Unique Games hypothesis in earlier
+hardness reductions for cut, covering, constraint-satisfaction, ordering,
+deletion, and clustering problems
+\cite{KKMO07,KhotRegev2008,Raghavendra08,GuruswamiEtAl2011OrderingCSP,CKKRS2006,DemaineEtAl2006Clustering}.
+The reductions and the resulting approximation thresholds are due to
+those authors. Section~\ref{sec:consequences} gives the precise problem
+formulations, strict thresholds, and reduction qualifications, together
+with proofs of the consequences.
+
+% --- sections/01-preliminaries.tex lines 1-12
+\section{Conventions}\label{sec:preliminaries}
+
+\paragraph{Weighted games.}
+Intermediate instances may have loops, repeated constraint occurrences,
+and positive rational weights summing to one. Their value is the maximum
+total weight satisfied by a labeling. Occurrences retain separate IDs
+even if their constraints coincide. All rational numbers are encoded by
+binary numerators and denominators.
+
+A bipartite \emph{projection game} has a question for each vertex on
+either side, finite answer sets, and a map from left answers to right
+answers on each constraint. A strategy chooses one answer to each
+% --- sections/06-finish.tex lines 176-241
+Given a 3SAT formula, apply Theorem~\ref{thm:parity} and
+Lemma~\ref{lem:distinct-parity}, and construct the matrix game $H$
+of Section~\ref{sec:game}.  Proposition~\ref{prop:matrix-gap} gives
+\[
+ \begin{array}{ll}
+ \text{YES:}&\val(H)\ge1-d,
+       \quad d=k\xi+p_*/2\le\eps_0/t,\\[2pt]
+ \text{NO:}&\val(H)\le99/100.
+ \end{array}
+\]
+Apply Lemma~\ref{lem:unweighted-subdivision} with $\tau$ to obtain
+the unweighted simple bipartite game $B$.  It satisfies
+\[
+ \begin{array}{ll}
+ \text{YES:}&\val(B)\ge1-(d+\tau)/4,\\[2pt]
+ \text{NO:}&\val(B)\le1-1/800,
+ \end{array}
+\]
+where the NO bound is Equation~\eqref{eq:post-subdivision-gap}.
+The final output is $G=B^{\otimes t}$.  Its NO value is at most
+$\delta_0\le\delta$, by Equations~\eqref{eq:projection-repetition}
+and \eqref{eq:final-repetition-gap}.  On a YES input, use a labeling
+of $B$ coordinatewise.  A union bound gives
+\[
+ \val(G)\ge1-\frac{t(d+\tau)}4
+ \ge1-\eps_0/2\ge1-\eps.
+\]
+
+The output has the claimed graph and constraint form.  Its two vertex
+sets are the $t$-fold products of the two sides of $B$.  A pair of
+product vertices determines at most one edge in each coordinate,
+since $B$ is simple, and hence at most one product edge.  Independent
+uniform edge sampling is uniform on these product edges.  The
+constraints of $H$ are translations on $K$, by
+Section~\ref{sec:game}; rounding and subdivision preserve them.
+The product of translations with offsets $c_1,\ldots,c_t$ is
+translation by $(c_1,\ldots,c_t)$ on $K^t=\F_2^{\ell t}$.  This is
+the alphabet $\F_2^s$ in the theorem, with $s=\ell t\ge1$ fixed by
+the prescribed errors.
+
+\paragraph{Polynomial encoding.}
+Suppose the preprocessed parity instance has $N_{\mathcal E}$ positive
+equation occurrences.  There are $N_{\mathcal E}^k$ equation tuples.
+The number of tables, noise outcomes, and perturbation vectors for each
+tuple is fixed after the parameter choices above, so the number $h$ of
+listed matrix-test occurrences is a fixed constant times
+$N_{\mathcal E}^k$.  Omit
+zero-probability outcomes and retain repeated occurrences separately.
+Each weight is a product of $k$ parity weights, a fixed rational
+noise probability, and fixed uniform-sampling factors.  It has
+polynomial binary length.
+
+Exact table keys and folded representatives are computed by linear
+algebra in fixed dimensions, keeping the original variable and
+occurrence IDs.  At most $2h$ endpoints appear.  Even comparing every
+pair of keys to identify equal vertices takes polynomial time; number
+the resulting distinct vertices consecutively.
+Largest-remainder rounding uses $Q=\lceil h/\tau\rceil=O(h)$ copies;
+subdivision creates $3Q$ new vertices and $4Q$ edges.  The final
+product has $(4Q)^t$ edges and polynomially many vertices, because
+$t$ is fixed.  Full permutation tables on the fixed alphabet
+$\F_2^{\ell t}$ have constant size, and endpoint indices have
+$O(t\log(h+1))$ bits.  These observations give a deterministic
+polynomial-time explicit construction throughout and complete the
+proof.
+\end{proof}

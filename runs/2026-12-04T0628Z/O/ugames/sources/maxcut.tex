@@ -1,0 +1,101 @@
+% Excerpt of preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build (openai/math 3344da5): sections/introduction.tex sha256 10149bce0692ec9b lines 1-61; sections/conclusion.tex sha256 f1637c849066a6f0 lines 53-89; verbatim.
+% --- sections/introduction.tex lines 1-61
+\section{Introduction}
+
+For a graph with nonnegative edge weights, Max-Cut asks for a partition of the
+vertices maximizing the weight of edges crossing the partition. A cut is
+encoded by signs on vertices, and an edge contributes exactly when its signs
+differ. For a maximization problem, an $\alpha$-approximation returns a
+feasible solution worth at least $\alpha$ times the optimum. Unless stated
+otherwise, the graph and its rational weights are given explicitly.
+We write $\operatorname{MaxCut}(G)$ for the maximum crossing weight and,
+when the edge weights sum to one, also denote this value by $\Val(G)$.
+The decision problem of whether a weighted graph has a cut of at least a
+given weight appears among Karp's original NP-complete
+problems~\cite{Karp72}. Approximation asks how much of this optimum can
+still be guaranteed in polynomial time.
+Goemans and Williamson~\cite{GW95} gave a semidefinite programming algorithm with random-hyperplane rounding
+for Max-Cut, with expected approximation ratio approaching
+\begin{equation}\label{eq:gw-constant}
+ \GW=\min_{-1\le \rho<1}
+ \frac{2\arccos\rho}{\pi(1-\rho)}
+ =0.878567\ldots.
+\end{equation}
+The expression compares two contributions of an edge whose endpoint
+vectors have inner product $\rho$: its semidefinite objective value is
+$(1-\rho)/2$, whereas a random hyperplane separates the vectors with
+probability $\arccos(\rho)/\pi$. The minimum ratio over $\rho$ is the
+uniform guarantee of this rounding rule.
+Determining whether this ratio is optimal under ordinary NP-hardness has
+been a central question in approximation algorithms. H\aa stad's
+hardness theorem~\cite{Hastad01}, combined with the gadgets of
+Trevisan, Sorkin, Sudan, and Williamson~\cite{TSSW00}, rules out ratios
+greater than $16/17$.
+Khot, Kindler, Mossel, and O'Donnell~\cite{KKMO07} established optimality of
+$\GW$ assuming the Unique Games Conjecture~\cite{Khot02}; the analytic input
+is the Majority Is Stablest theorem of Mossel, O'Donnell, and
+Oleszkiewicz~\cite{MOO10}.
+
+We resolve the unconditional optimality question for Max-Cut.
+
+\begin{theorem}\label{thm:main}
+For every fixed $\alpha$ with $\GW<\alpha\le1$, it is NP-hard to approximate
+Max-Cut within a factor of $\alpha$. This holds for simple unweighted graphs.
+\end{theorem}
+
+The statement means that a polynomial-time algorithm which always returns a
+cut of weight at least $\alpha$ times the maximum would imply
+$\mathrm P=\mathrm{NP}$. We prove the following more precise gap theorem.
+Write
+\begin{equation}\label{eq:B}
+ B(t)=\frac{2}{\pi}\arcsin t,\qquad 0<t<1.
+\end{equation}
+
+\begin{theorem}\label{thm:gap}
+Fix a rational $t\in(0,1)$ and a constant
+$0<\eps<(t-B(t))/4$. For graphs equipped with a rational probability
+distribution on edges, it is NP-hard to distinguish
+\begin{align*}
+ \textnormal{YES:}\quad&\Val\ge\frac{1+t}{2}-\eps,\\
+ \textnormal{NO:}\quad&\Val\le\frac{1+B(t)}{2}+\eps,
+\end{align*}
+where $\Val$ is the maximum cut weight.
+\end{theorem}
+% --- sections/conclusion.tex lines 53-89
+in constant time relative to the input size. The resulting graph is
+therefore computable in deterministic polynomial time. It has a rational
+edge distribution and satisfies the asserted, weaker $\eps$-loss bounds.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+Substituting $\rho=-t$ into \eqref{eq:gw-constant} gives
+\begin{equation}\label{eq:gw-ratio}
+ \GW=\min_{-1<t\le1}\frac{1+B(t)}{1+t},
+\end{equation}
+where the same formula defines $B(t)=2\arcsin(t)/\pi$ for negative $t$.
+For $-1<t\le0$ the ratio is at least one, whereas for $0<t<1$ it is
+less than one. At $t=1$ it equals one, and as $t\downarrow-1$ it
+diverges. Thus its minimum occurs in $(0,1)$.
+
+Fix $\GW<\alpha\le1$. By continuity and the density of the rationals,
+choose a rational $t\in(0,1)$ such that
+\[
+ \alpha\frac{1+t}{2}>\frac{1+B(t)}{2}.
+\]
+Choose positive rational $\eps$ and $\epsilon'$ small enough that
+$\eps<(t-B(t))/4$ and
+\begin{equation}\label{eq:strict-final-gap}
+ \alpha\left(\frac{1+t}{2}-\eps-\epsilon'\right)
+ >\frac{1+B(t)}{2}+\eps+\epsilon'.
+\end{equation}
+Apply \Cref{thm:gap}. Delete loops while retaining the original weight
+scale, so that the remaining weights sum to at most one. Apply
+\Cref{lem:unweighted} with error $\epsilon'$, producing a simple
+unweighted graph whose maximum cut, on the common scale $Q$, differs
+from the original maximum cut weight by at most $\epsilon'$.
+An $\alpha$-approximation algorithm on that graph returns, in the YES
+case, a cut of scaled value at least the left side of
+\eqref{eq:strict-final-gap}. In the NO case, no cut has scaled value
+greater than its right side. A fixed rational threshold strictly between them therefore
+distinguishes the NP-hard promise cases. This proves the theorem.
+\end{proof}

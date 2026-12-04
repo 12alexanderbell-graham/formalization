@@ -1,0 +1,81 @@
+% Excerpt of preprints/Constant-factor-hardness-of-directed-feedback-vertex-set-September-23-2026/build (openai/math 3344da5): sections/introduction.tex sha256 199166b37f9bcaed lines 1-79; verbatim.
+% --- sections/introduction.tex lines 1-79
+\section{Introduction}\label{sec:introduction}
+
+A directed feedback vertex set of a finite digraph $G$ is a set
+$F\subseteq V(G)$ for which the induced digraph $G-F$ is acyclic. Write
+\[
+  \DFVS(G)=\min\{\abs F:G-F\text{ is acyclic}\}.
+\]
+Equivalently, $F$ intersects every directed cycle. A topological order
+of $G-F$ certifies this property in polynomial time. The minimum-cost
+version assigns a positive rational cost to each vertex and minimizes
+the sum of the deleted costs. Throughout, digraphs are finite and
+loopless; two vertices may have arcs in both directions. An
+$A$-approximation, for $A\ge1$, returns a feedback vertex set of
+size at most $A\DFVS(G)$.
+
+\subsection{The approximation question}
+
+Writing $n=\abs{V(G)}$, the general $O(\log n\log\log n)$
+approximation guarantee originates
+in Seymour's work on fractional packing of directed circuits
+\cite{Seymour1995}. Even, Naor, Schieber, and Sudan give a constructive
+algorithm covering weighted directed feedback sets \cite{Even1998}.
+
+Ordinary NP-hardness of approximation already follows from Vertex Cover,
+which asks for a smallest vertex set meeting every edge of an undirected graph.
+Replacing every edge of an undirected graph by its two opposite arcs
+makes a vertex set a directed feedback vertex set exactly when it is a
+vertex cover. Thus the earlier hardness factors below
+$10\sqrt5-21$ of Dinur and Safra \cite{DinurSafra2005}, and the factors
+strictly below $\sqrt2$ obtained by the completed two-to-one games line
+\cite[Section~1.3.1]{KMS2018}, transfer to DFVS. These results exclude
+particular constants; excluding every constant had required a stronger
+complexity assumption.
+
+Guruswami, Manokaran, and Raghavendra established
+the Unique-Games barrier against every constant factor through maximum
+acyclic subgraph and feedback arc set \cite{GMR2008}. The expanded
+ordering-constraint framework appears in the journal paper with
+H\aa stad and Charikar \cite{GHMRC2011}. Svensson gave a direct
+Unique-Games-based construction with strong structure in the YES case
+\cite{Svensson2013}. Guruswami and Lee subsequently gave a simpler proof
+with structured completeness and short cycles in every sufficiently
+large induced subgraph in the NO case \cite{GuruswamiLee2016}.
+The recent discussion of Ghorbani and Mnich records the remaining gap
+for general digraphs \cite{GhorbaniMnich2026}.
+
+We prove the corresponding exclusion of every constant factor from
+ordinary NP-hardness.
+
+\begin{theorem}\label{thm:main}
+For every fixed real constant $A\ge1$, it is NP-hard to approximate
+minimum directed feedback vertex set within factor $A$ on unweighted
+digraphs. More precisely, there is a deterministic polynomial-time
+reduction from an NP-hard promise problem to instances $(G,k)$ with
+$k\in\N_{>0}$. The polynomial and its constants may depend on $A$.
+The reduction has the following alternatives:
+\[
+  \textnormal{YES: }\DFVS(G)\le k,
+  \qquad
+  \textnormal{NO: }\DFVS(G)>Ak.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} implies that a deterministic polynomial-time
+algorithm with any constant approximation guarantee exists if and
+only if $\mathrm P=\mathrm{NP}$. For the reverse implication, membership
+of the size-bounded decision problem in NP permits exact optimization
+and witness search when $\mathrm P=\mathrm{NP}$. The theorem establishes
+that the required approximation factor grows without bound with the
+input size, assuming $\mathrm P\ne\mathrm{NP}$. It does not identify
+that growth rate or improve the general approximation algorithm.
+
+A directed feedback arc set is a set of arcs whose deletion leaves an
+acyclic digraph. Corollary~\ref{cor:feedback-arc} transfers the same
+hardness to this problem on unweighted simple loopless digraphs, through
+a reduction preserving both the optimum and approximation solutions.
+The vertex-set hardness also holds when opposite arcs are forbidden,
+as shown in Remark~\ref{rem:no-opposite-arcs}.
+
