@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Dispatch external.yml for some manifest lines, only once the remote holds exactly the local manifest
+# (run 2026-12-04T0228Z, annex LIV).
+#
+#   scripts/external/dispatch.sh O-indepsets [O-other ...]
+#
+# Why: run 2026-12-04T0228Z pushed a manifest change, the push was rejected (the heartbeat loop had pushed a lock
+# refresh a second earlier), the `git push -q ... | tail -1` pipeline hid the failure, and the dispatch ran at the
+# heartbeat commit with the OLD line (run 47262127957, cancelled). The workflow reads the manifest at the head of
+# main when it starts, so a dispatch is only meaningful after the manifest change is on origin/main.
+# How: pull --rebase and push (three tries), refuse unless HEAD == origin/main and the remote manifest equals the
+# local one, then dispatch and print the new run id (the newest workflow_dispatch run at that head).
+set -uo pipefail
+[ $# -ge 1 ] || { echo "usage: $0 <manifest name> [...]"; exit 2; }
+root="$(git rev-parse --show-toplevel)"; cd "$root"
+repo="$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')"
+for i in 1 2 3; do
+  git pull -q --rebase && git push -q && break
+  sleep 5
+done
+git fetch -q origin
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  echo "REFUSED: HEAD $(git rev-parse --short HEAD) != origin/main $(git rev-parse --short origin/main)"; exit 1
+fi
+if ! git diff --quiet origin/main -- validation/external_replays.txt; then
+  echo "REFUSED: validation/external_replays.txt differs from origin/main"; exit 1
+fi
+for n in "$@"; do
+  grep -q "^$n |" validation/external_replays.txt || { echo "REFUSED: no manifest line named $n"; exit 1; }
+done
+head=$(git rev-parse origin/main)
+gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" || exit 1
+for i in $(seq 1 12); do
+  sleep 5
+  id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \
+    --jq ".workflow_runs[] | select(.head_sha == \"$head\") | .id" | head -1)
+  [ -n "$id" ] && { echo "dispatched: run $id at ${head:0:8} for: $*"; exit 0; }
+done
+echo "dispatched at ${head:0:8}, run id not yet listed (read it with gh api .../external.yml/runs)"
