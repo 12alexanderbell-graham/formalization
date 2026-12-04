@@ -71,4 +71,7 @@ O105 rested on five named translators (`TransA`, `TransB`, `OutB`, `TransC`, `Ou
 - Then run 2228Z's list: O152 `BridgeC_reg/poi`, O151 path laws, O150 reader C's measure identifications, O143, O130, O131, O144, and the next unread families (146, 296, 212, 116, 218).
 
 ## End
-- (filled at the end)
+- external.yml 47262209222 (O-indepsets, every module): **PASSED** match, standard axioms, nanoda; every closure module 0 non-standard (TransC 118 declarations, StackMachines3 37). 47259432832 (modules through TransB) PASSED the same. Leanchecker shards of both were queued or running at 04:15Z: the next holder reads them (`gh api .../actions/runs/<id>/jobs`) and records them in row O105.
+- external.yml 47257815030 (run 2228Z's lines): every replay job PASSED; its leanchecker shards were running at 03:56Z and are unread.
+- Locks released at about 04:17Z, before the 04:28Z run, so that run can take them.
+- Message to Alexander (L.2): none. This is a closure and general tools, not a mismatch or a false claim of OpenAI's.
