@@ -1,0 +1,35 @@
+% Excerpt of preprints/A-Fully-Polynomial-Randomized-Approximation-Scheme-for-Perfect-Matchings-in-General-Graphs-September-23-2026/build (openai/math 3344da5): main.tex sha256 dcf28553d442dfc5 lines 113-145; verbatim.
+% --- main.tex lines 113-145
+Otherwise, it achieves relative error $\eps$ with failure probability at
+most $\delta$ in worst-case bit time polynomial in the input length,
+$\eps^{-1}$, and $\log\delta^{-1}$.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+\label{sec:introduction}
+
+Let $G=(V,E)$ be a finite simple undirected graph. A perfect matching is a
+set of edges incident to each vertex exactly once. Write
+\[
+ Z(G)=\#\{M\subseteq E:M\text{ is a perfect matching of }G\}.
+\]
+A fully polynomial randomized approximation scheme approximates $Z(G)$
+within a prescribed relative error, with a prescribed success probability,
+in time polynomial in the input length and the reciprocal error.
+The confidence parameter enters through its logarithm. We prove the
+following theorem, including a bound on the time of every execution.
+
+\begin{theorem}\label{thm:main}
+There is a uniform classical randomized algorithm which, given $G$ and
+rational parameters $0<\eps<1$ and $0<\delta<1/2$, returns a nonnegative
+rational number $\widehat Z$ such that
+\[
+ \Prb\bigl[(1-\eps)Z(G)\le \widehat Z\le(1+\eps)Z(G)\bigr]
+ \ge 1-\delta.
+\]
+If $Z(G)=0$, the output is zero with certainty. The worst-case bit running
+time is polynomial in the input encoding length, $\eps^{-1}$, and
+$\log\delta^{-1}$.
+\end{theorem}
+
+As consequences, \cref{sec:prescribed-degree} gives counting schemes for

@@ -1,0 +1,72 @@
+% Excerpt of preprints/The-Approximation-Threshold-for-Metric-k-Median-September-24-2026/build (openai/math 3344da5): sections/introduction.tex sha256 102327d3b72b111c lines 1-62; sections/preliminaries.tex sha256 35fa2cbfcdf987f9 lines 1-7; verbatim.
+% --- sections/introduction.tex lines 1-62
+\section{Introduction}\label{sec:introduction}
+
+In metric \(k\)-median, a finite set \(J\) of clients and a finite set \(F\)
+of candidate facilities lie in a common metric space. Given an integer \(k\),
+one chooses at most \(k\) facilities to minimize the sum of the distances
+from clients to their nearest chosen facility. For a nonempty set
+\(S\subseteq F\), write
+\[
+ d(j,S)=\min_{i\in S}d(j,i),\qquad
+ \cost(S)=\sum_{j\in J}d(j,S),\qquad
+ \OPT_k=\min_{\substack{S\subseteq F\\1\le|S|\le k}}\cost(S).
+\]
+The input distances are rational and encoded in binary, and
+\(1\le k\le |F|\). Both \(k\) and the metric are unrestricted.
+Candidate facilities are specified as part of the input; we do not
+require \(F=J\). The empty-client instance has cost zero and can be
+handled immediately.
+
+The facility budget is a central difficulty: a solution with small
+connection cost can be much easier to obtain when extra facilities are
+allowed. Our approach first permits a constant additive surplus, makes
+that approximation deterministic, and then removes the surplus using an
+established reduction.
+
+\begin{theorem}\label{thm:main}
+For every fixed \(\varepsilon>0\), there is a deterministic algorithm which,
+given a finite rational metric \(k\)-median instance with \(1\le k\le |F|\),
+returns \(S\subseteq F\), \(|S|\le k\), such that
+\[
+ \sum_{j\in J}d(j,S)\le
+ \left(1+\frac2e+\varepsilon\right)\OPT_k.
+\]
+Its running time is polynomial in the binary encoding length of the instance.
+The polynomial may depend on \(\varepsilon\).
+\end{theorem}
+
+Hardness below \(1+2/e\) in this facility model follows from the
+Max-\(k\)-Coverage gap: covered clients have distance one and uncovered
+clients have distance at least three. We use the formulation under \(P\ne NP\)
+recorded by Anand and Lee~\cite[Sections~1 and~1.1]{AnandLee2024}, based on
+Feige's perfect-completeness coverage gap~\cite[Theorem~5.3]{Feige1998}.
+For an explicit metric completion, represent sets by facilities and
+universe elements by a disjoint client set. Give distinct points within
+either part distance two, and give a facility--client pair distance one
+for incidence and three otherwise. This is a metric: a same-part edge
+of length two is bounded by \(1+1\), and a cross-part edge of length at
+most three is bounded by \(2+1\). For a universe of size \(m\), the
+connection cost is exactly \(3m-2c\) when the chosen sets cover \(c\)
+elements; a perfect cover has cost \(m\). Thus a gap between
+covering every element and covering at most a
+\(1-1/e+\delta\) fraction gives the lower bound
+\(1+2/e-2\delta\), for every fixed positive \(\delta\).
+Together with Theorem~\ref{thm:main},
+this proves the following consequence.
+
+\begin{corollary}\label{cor:threshold}
+If \(P\ne NP\), the infimum of deterministic polynomial-time approximation
+factors for metric \(k\)-median with specified candidate facilities is \(1+2/e\).
+\end{corollary}
+
+The infimum in Corollary~\ref{cor:threshold} does not assert attainment of the
+endpoint factor. The hardness assumption and candidate-facility model are part
+% --- sections/preliminaries.tex lines 1-7
+\section{Preliminaries and the reduction}\label{sec:preliminaries}
+
+We use the client set \(J\), candidate set \(F\), connection cost
+\(\cost\), and optimum \(\OPT_k\) defined in the introduction.
+Polynomial time includes the binary encodings of all distances.
+We henceforth assume \(J\ne\varnothing\) and \(1\le k\le |F|\).
+This section fixes the fractional representation and states the external
