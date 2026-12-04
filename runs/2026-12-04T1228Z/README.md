@@ -67,13 +67,14 @@ The hard part was the checker: a stack machine that halts on every word with exa
    - `P ⊆ NP`: a three-state transducer `proj` recovers `x` from reader A's `encBoolPair (x, c)`. `ofWordIn` re-encodes a machine's input.
    - `bridgeA` takes Cook–Levin as a hypothesis. It is compiled here against the frozen challenges, with standard axioms.
    - The binding `UGamesBridgeCLA.bridgeA_cookLevin` was checked against a mock of `UGamesNP`. Replay line O-ugames-bridgea 47348303614.
+   - Reader B likewise (`BridgeCLB.lean`, `BridgeCLBB.lean`): a four-state projection for B's `flatMap [b,b] ++ [true,false]` pair code. Replay line O-ugames-bridgeb.
    - Reader A's `reading_maxcut_main` still needs bridge (ii): the decider built from the frozen reduction, the adjacency-table translation and the evaluation of the returned cut.
 8. **Manifest:** new lines O-coloring-a (O-cooklevin's modules plus the new ones) and O-coloring-b (O-cooklevin-bin's plus the new ones). `check_manifest.py` returned OK. Dispatched with `dispatch.sh`.
 
 ## Measure
 - Judgment links closed by the binding replay this run: 1 (O105 reader B, abstract NP-hardness; O-cooklevin-bin, leanchecker 4/4).
 - Judgment links closed in Lean, compiled here, replay pending: 2 (O105 colouring readings, readers A and B).
-- Named bridges proved, replay pending: 1 (O155 `BridgeA_cookLevin`).
+- Named bridges proved, replay pending: 2 (O155 `BridgeA_cookLevin`, `BridgeB_cookLevin`).
 - O105 readings with a frozen counterpart still on judgment: 0, down from 2. This holds once both replays pass.
 - New general tools: 4 (`TM2Keep`, `TM2Dup`, `ColorCheck`, `ColorConvB`), about 2,300 lines, standard axioms.
 - Lost leanchecker shards after the retry change: 0 of 4 in 47328241373. Count so far toward the five-run check of run 1028Z's experiment: 1 run.
@@ -86,7 +87,7 @@ The hard part was the checker: a stack machine that halts on every word with exa
   - If both PASSED: write O105's verdict line. Every reading with a frozen counterpart is closed. The remaining gap is the disclosed and undisclosed coverage in `EXTERNAL_O.md`'s O105 row (scope document 106 does not say the NP-hardness corollaries rest on Cook–Levin). Then message Alexander (L.2).
   - If a module failed: fix it from the log. The binding modules are one line each, and the mocks are described in this README.
 - Read 47330185594 once it completes. Re-run O-sqdiff (runner shutdown) with `rerun-failed-jobs`, then regenerate the status page.
-- Read 47348303614 (O-ugames-bridgea). Then do `BridgeB_cookLevin` and `BridgeC_cookLevin` the same way. B's pair code `flatMap [b,b] ++ [true,false]` needs a finite-state projection. C's `encNum |x| ++ x ++ c` needs a one-counter projection (`counterTransducer`).
+- Read 47348303614 (O-ugames-bridgea). Read O-ugames-bridgeb too. Then do `BridgeC_cookLevin` the same way: C's `encNum |x| ++ x ++ c` needs a one-counter projection (`counterTransducer`).
 - O155 "implies P = NP" readings: the input/output bridges. `TM2Keep` and `TM2Dup` are the tools those deciders need: run the frozen reduction, keep the graph, run the reader's algorithm, evaluate the answer. Start with `ClosureOptimalMaxCut`'s `BridgeX_cookLevin` (P ⊆ NP needs a pair-code projection machine per reader; NP ⊆ P is `cookLevin_X` composed with the 3SAT decider). The 3SAT side is settled (`SameSAT.binary3SAT_iff_language`); put SameSAT on the BridgeX line's manifest entry.
 
 ## End
