@@ -21,9 +21,9 @@ Not yet written (next step): reader B's `InNP L → L ∈ OAI.MetricKMedian.Comp
 `exists_finite` plus a reindexing of the verifier machine (reader B's `pairEnc x w` is literally
 OpenAI's `encodePair (x, w)`, via `Nat.size_eq_bits_len`).
 
-STATUS (run 2026-12-04T0428Z): written, NOT COMPILED. Two compile attempts against the pin
-(Lean 4.34.1) timed out: the machine was saturated by other agents' lean processes, and even a
-bare `import Mathlib` did not finish in 5 minutes.
+STATUS (run 2026-12-04T0428Z): compiles with no errors or warnings under this repository's Mathlib
+(`lake env lean`) and at the OpenAI pin (/home/claude/ext/pin, Lean 4.34.1, `-DautoImplicit=false`);
+`#print axioms` at the end of the file.
 -/
 
 open Turing
@@ -60,7 +60,7 @@ theorem pushed_finite [Finite σ] (k : K) (q : TM2.Stmt Γ Λ σ) : (pushed k q)
 
 theorem mem_pushed_push (k : K) (f : σ → Γ k) (q : TM2.Stmt Γ Λ σ) (s : σ) :
     f s ∈ pushed k (.push k f q) :=
-  Or.inl (by rw [dif_pos rfl]; exact ⟨s, rfl⟩)
+  Or.inl (by simp)
 
 end Pushed
 
@@ -100,14 +100,14 @@ noncomputable def machine : FinTM2 where
   σ := tm.σ
   initialState := tm.initialState
   σFin := tm.σFin
-  Γk₀Fin := by classical; haveI := tm.Γk₀Fin; infer_instance
+  Γk₀Fin := @Subtype.fintype _ _ (Classical.decPred _) tm.Γk₀Fin
   m l := tr tm (tm.m l) fun _ _ hg => Or.inr (Or.inr ⟨l, hg⟩)
 
 /-- Forget the restriction on a stack family. -/
 def absStk (S : ∀ k, List (Γ' tm k)) : ∀ k, List (tm.Γ k) := fun k => (S k).map Subtype.val
 
 /-- Forget the restriction on a configuration. -/
-def absCfg (c : (machine tm).Cfg) : tm.Cfg := ⟨c.l, c.var, absStk tm c.stk⟩
+def absCfg (c : TM2.Cfg (Γ' tm) tm.Λ tm.σ) : TM2.Cfg tm.Γ tm.Λ tm.σ := ⟨c.l, c.var, absStk tm c.stk⟩
 
 theorem absStk_update (S : ∀ k, List (Γ' tm k)) (k : tm.K) (L : List (Γ' tm k)) :
     absStk tm (Function.update S k L) = Function.update (absStk tm S) k (L.map Subtype.val) := by
@@ -123,22 +123,24 @@ theorem stepAux_abs (q : TM2.Stmt tm.Γ tm.Λ tm.σ) :
   | push k f q ih =>
     intro h v S
     simp only [tr, TM2.stepAux]
-    rw [ih, absStk_update]
+    refine (ih _ _ _).trans ?_
+    rw [absStk_update]
     rfl
   | peek k f q ih =>
     intro h v S
     simp only [tr, TM2.stepAux]
-    rw [ih]
-    simp [absStk, List.head?_map]
+    refine (ih _ _ _).trans ?_
+    simp only [absStk, List.head?_map]
   | pop k f q ih =>
     intro h v S
     simp only [tr, TM2.stepAux]
-    rw [ih, absStk_update]
-    simp [absStk, List.head?_map, List.map_tail]
+    refine (ih _ _ _).trans ?_
+    rw [absStk_update]
+    simp only [absStk, List.head?_map, List.map_tail]
   | load f q ih =>
     intro h v S
     simp only [tr, TM2.stepAux]
-    rw [ih]
+    exact ih _ _ _
   | branch f q₁ q₂ ih₁ ih₂ =>
     intro h v S
     simp only [tr, TM2.stepAux]
@@ -154,8 +156,7 @@ theorem step_abs (c : (machine tm).Cfg) :
   cases l with
   | none => rfl
   | some l =>
-    change some (absCfg tm (TM2.stepAux (tr tm (tm.m l) _) v S)) = some (TM2.stepAux (tm.m l) v _)
-    rw [stepAux_abs]
+    exact congrArg some (stepAux_abs tm (tm.m l) _ v S)
 
 theorem iter_abs (n : ℕ) : ∀ c : Option (machine tm).Cfg,
     ((flip bind (machine tm).step)^[n] c).map (absCfg tm) =
@@ -180,29 +181,29 @@ theorem absCfg_injective : Function.Injective (absCfg tm) := by
 
 theorem absCfg_initList (s : List (Γ' tm tm.k₀)) :
     absCfg tm (initList (machine tm) s) = initList tm (s.map Subtype.val) := by
-  simp only [absCfg, initList, TM2.Cfg.mk.injEq]
-  refine ⟨rfl, rfl, ?_⟩
+  simp only [absCfg, initList]
+  congr 1
   funext k
   by_cases h : k = tm.k₀
-  · subst h; simp [absStk, machine]
+  · subst h; simp [absStk, machine]; exact rfl
   · simp [absStk, machine, h]
 
 theorem absCfg_haltList (s : List (Γ' tm tm.k₁)) :
     absCfg tm (haltList (machine tm) s) = haltList tm (s.map Subtype.val) := by
-  simp only [absCfg, haltList, TM2.Cfg.mk.injEq]
-  refine ⟨rfl, rfl, ?_⟩
+  simp only [absCfg, haltList]
+  congr 1
   funext k
   by_cases h : k = tm.k₁
-  · subst h; simp [absStk, machine]
+  · subst h; simp [absStk, machine]; exact rfl
   · simp [absStk, machine, h]
 
 theorem finite_Γ' [Finite (tm.Γ tm.k₁)] (k : tm.K) : Finite (Γ' tm k) := by
   by_cases h0 : k = tm.k₀
-  · subst h0; haveI := tm.Γk₀Fin; infer_instance
+  · subst h0; have := tm.Γk₀Fin; infer_instance
   by_cases h1 : k = tm.k₁
   · subst h1; infer_instance
   have hfin : {g : tm.Γ k | Good tm k g}.Finite := by
-    haveI := tm.ΛFin; haveI := tm.σFin
+    have := tm.ΛFin; have := tm.σFin
     refine (Set.finite_iUnion fun l => pushed_finite k (tm.m l)).subset ?_
     intro g hg
     rcases hg with hg | hg | ⟨l, hl⟩
@@ -216,7 +217,7 @@ stack alphabets are all finite**, with the same time polynomial. -/
 theorem exists_finite {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
     {f : α → β} (M : TM2ComputableInPolyTime ea eb f) :
     ∃ M' : TM2ComputableInPolyTime ea eb f, ∀ k, Finite (M'.tm.Γ k) := by
-  haveI : Finite (M.tm.Γ M.tm.k₁) := Finite.of_equiv _ M.outputAlphabet.symm
+  have : Finite (M.tm.Γ M.tm.k₁) := Finite.of_equiv _ M.outputAlphabet.symm
   let iA : Γ' M.tm M.tm.k₀ ≃ αΓ :=
     (Equiv.subtypeUnivEquiv (p := Good M.tm M.tm.k₀) fun _ => Or.inl rfl).trans M.inputAlphabet
   let oA : Γ' M.tm M.tm.k₁ ≃ βΓ :=
@@ -228,13 +229,19 @@ theorem exists_finite {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List �
   refine ⟨⟨hM.steps, ?_⟩, hM.steps_le_m⟩
   apply Option.map_injective (absCfg_injective M.tm)
   rw [iter_abs]
-  simp only [Option.map_some, Option.map_map]
+  simp only [Option.map_some]
   change (flip bind M.tm.step)^[hM.steps] (some (absCfg M.tm (initList (machine M.tm) _))) =
     some (absCfg M.tm (haltList (machine M.tm) _))
-  rw [absCfg_initList, absCfg_haltList, List.map_map, List.map_map]
-  have h1 : (Subtype.val ∘ iA.invFun) = M.inputAlphabet.invFun := rfl
-  have h2 : (Subtype.val ∘ oA.invFun) = M.outputAlphabet.invFun := rfl
-  rw [h1, h2]
-  exact hM.evals_in_steps
+  have hi : absCfg M.tm (initList (machine M.tm) ((ea a).map iA.invFun)) =
+      initList M.tm ((ea a).map M.inputAlphabet.invFun) :=
+    (absCfg_initList M.tm _).trans (congrArg (initList M.tm) List.map_map)
+  have ho : absCfg M.tm (haltList (machine M.tm) ((eb (f a)).map oA.invFun)) =
+      haltList M.tm ((eb (f a)).map M.outputAlphabet.invFun) :=
+    (absCfg_haltList M.tm _).trans (congrArg (haltList M.tm) List.map_map)
+  refine (congrArg (fun c => (flip bind M.tm.step)^[hM.steps] (some c)) hi).trans ?_
+  exact hM.evals_in_steps.trans (congrArg some ho.symm)
 
 end FiniteAlphabet
+
+#print axioms FiniteAlphabet.exists_finite
+#print axioms FiniteAlphabet.finite_Γ'
