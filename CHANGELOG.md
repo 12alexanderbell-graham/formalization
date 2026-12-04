@@ -1491,3 +1491,10 @@
 - O105 colouring readings (readers A and B) closed in Lean, compiled here (standard axioms), replays O-coloring-a 47342154707 and O-coloring-b 47345235963 pending. New general tools `runs/2026-12-04T1228Z/tm2/Keep.lean` (`TM2Keep.keep`, keep-input combinator), `tm2/Dup.lean`, `O/coloring/{Model,Sem,Machine,ConvB}.lean` (polynomial-time proper-colouring checker and reader B's code converter); closures `O/coloring/{ColorA,ColorB,IndepSetsColor,IndepSetsColorB}.lean`.
 - O155: `runs/2026-12-04T1228Z/O/ugames/SameSAT.lean` (frozen Max-Cut 3SAT = frozen Unique Games 3SAT), `BridgeCL.lean`/`BridgeCLB.lean` and their binding modules: `ClosureMaxCut.BridgeA_cookLevin` and `BridgeB_cookLevin` proved from `cookLevin_A/B`; replays O-ugames-bridgea 47348303614, O-ugames-bridgeb 47349375474 pending.
 - Records: EXTERNAL_O O105 and O155 rows, two blocker lines, EXTERNAL_REPLAY_STATUS regenerated (PASSED 221), PROMPT working note (parallel forks with fixed interfaces). Run README `runs/2026-12-04T1228Z/README.md`. Locks released.
+
+## 2026-12-04T1428Z (scheduled; holder of `LOCK` and `EXTERNAL_LOCK` from 14:31Z)
+- O-coloring-a/-b and O-ugames-bridgeb PASSED with leanchecker 4/4: **O105 DONE at statement level** (EXTERNAL_O row).
+- O155: `runs/2026-12-04T1428Z/O/ugames/BridgeCLC.lean`/`BridgeCLCB.lean`, `BridgeC_cookLevin` proved (one-counter header stripper); line O-ugames-bridgec 47356163837.
+- O155: reader B's `reading_maxcut_main` closed in Lean (`runs/2026-12-04T1428Z/O/maxcutB/`: converter, cut checker, glue, `Final`, `Bind`); line O-maxcut-b 47363858563. Reader A's bridge started (`O/maxcutA/`: glue, `TM2Swap`, normalizer, graph half of the converter).
+- Reader defect proved: curried `Sym2.mk` (`O/ugames/Sym2Defect.lean`); `compile_closure.sh` warns on it (`sym2warn`).
+- O-ugames-bridgea's two lost leanchecker shards re-run. Run README `runs/2026-12-04T1428Z/README.md`. Locks released.

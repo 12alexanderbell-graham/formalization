@@ -73,7 +73,16 @@ smoothwarn() { # file
   grep -nE "(ContDiff|ContDiffOn|ContDiffAt|ContDiffWithinAt|ContMDiff|ContMDiffOn|ContMDiffAt|IsManifold)[^\n]*[[:space:]]⊤" "$1" \
     | head -5 | sed "s|^|WARNING ($1): '⊤' is analytic (ω) in this Mathlib, C^∞ is '∞': |" || true
 }
-for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}" ;; *.lean) smoothwarn "$a" ;; esac; done
+# Run 2026-12-04T1428Z (annex LIV): in this Mathlib `Sym2.mk : α → α → Sym2 α` is CURRIED. `Sym2.mk (u, v)` is the
+# function `fun b => s((u, v), b)`, and `edges.map Sym2.mk` a list of such functions, so "distinct as unordered
+# edges" silently becomes "distinct as ordered pairs" (the graph may list (u, v) and (v, u)). Found twice in blind
+# readings: O-planarl1 reader C (run 2026-12-03T0428Z) and O155 readers A, B, C (simple graphs and simple UG
+# instances, found by run 2026-12-04T1428Z's converter fork). The unordered edge is `s(u, v)` / `Sym2.mk u v`.
+sym2warn() { # file
+  grep -nE "map Sym2\.mk([^ ]|$)|map Sym2\.mk[[:space:]]*\)|Sym2\.mk[[:space:]]*\([^()]*,[^()]*\)" "$1" \
+    | head -5 | sed "s|^|WARNING ($1): Sym2.mk is curried in this Mathlib; a pair argument or 'map Sym2.mk' gives functions, not unordered edges: |" || true
+}
+for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}"; sym2warn "${a#*=}" ;; *.lean) smoothwarn "$a"; sym2warn "$a" ;; esac; done
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do
   case "$1" in
     *=*) build "${1%%=*}" "${1#*=}" ;;
