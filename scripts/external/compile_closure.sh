@@ -83,13 +83,14 @@ sym2warn() { # file
     | head -5 | sed "s|^|WARNING ($1): Sym2.mk is curried in this Mathlib; a pair argument or 'map Sym2.mk' gives functions, not unordered edges: |" || true
 }
 for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}"; sym2warn "${a#*=}" ;; *.lean) smoothwarn "$a"; sym2warn "$a" ;; esac; done
-while [ $# -gt 0 ] && [ "$1" != "--" ]; do
-  case "$1" in
-    *=*) build "${1%%=*}" "${1#*=}" ;;
-    *) build "ComparatorChallenges.$1" "$OUT/ComparatorChallenges/$1.lean" ;;
-  esac
-  shift
-done
+# Run 2026-12-04T2228Z (annex LIV): modules were built in argument order, so a `Closure.X=path` that imports a
+# challenge failed ("object file ... TriangleFace.olean does not exist") when the challenge name came after it on
+# the command line. Challenges import only Mathlib: build every bare challenge name first, then the `Mod=path`
+# modules in the order given (those may import each other, so their order is kept).
+pre=()
+while [ $# -gt 0 ] && [ "$1" != "--" ]; do pre+=("$1"); shift; done
+for a in "${pre[@]}"; do case "$a" in *=*) ;; *) build "ComparatorChallenges.$a" "$OUT/ComparatorChallenges/$a.lean" ;; esac; done
+for a in "${pre[@]}"; do case "$a" in *=*) build "${a%%=*}" "${a#*=}" ;; esac; done
 [ "${1:-}" = "--" ] && shift
 for f in "$@"; do
   echo "== $f"
