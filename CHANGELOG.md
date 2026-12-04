@@ -1485,3 +1485,8 @@
 - CI repair (annex LIV): `external.yml` leanchecker shard: first attempt stopped at 42 min with a memory monitor, second attempt in the same job.
 - Records: EXTERNAL_O O105 and O155 rows, two blocker lines, EXTERNAL_REPLAY_STATUS regenerated, PROMPT working notes (mock-module compile, shard retry). Run README `runs/2026-12-04T1028Z/README.md`.
 - `scripts/external/replay_status.py`: within an attempt a completed job wins over phantom queued copies (O-ugames-dfvs read RUNNING after passing); status regenerated (PASSED 220). Re-dispatch 47330185594 of 18 lines left FAILED/PARTIAL by the infrastructure losses of 47140047303. Locks released.
+
+## 2026-12-04T1228Z (scheduled; holder of `LOCK` and `EXTERNAL_LOCK` from 12:29Z)
+- Replay O-cooklevin-bin 47328241373 PASSED (leanchecker 4/4): O105 reader B's abstract NP-hardness reading closed and replayed; O155 reader C's Cook–Levin replayed.
+- O105 colouring readings (readers A and B) closed in Lean, compiled here (standard axioms), replays O-coloring-a 47342154707 and O-coloring-b 47345235963 pending. New general tools `runs/2026-12-04T1228Z/tm2/Keep.lean` (`TM2Keep.keep`, keep-input combinator), `tm2/Dup.lean`, `O/coloring/{Model,Sem,Machine,ConvB}.lean` (polynomial-time proper-colouring checker and reader B's code converter); closures `O/coloring/{ColorA,ColorB,IndepSetsColor,IndepSetsColorB}.lean`.
+- Records: EXTERNAL_O O105 and O155 rows, two blocker lines, EXTERNAL_REPLAY_STATUS regenerated (PASSED 221), PROMPT working note (parallel forks with fixed interfaces). Run README `runs/2026-12-04T1228Z/README.md`. Locks released.
