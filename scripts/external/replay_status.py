@@ -92,10 +92,16 @@ def main():
         # .../actions/jobs/<id>/rerun`, same run, same build artifact); the default job listing then returns only
         # the latest attempt's jobs (the re-run shard), and the line's replay job would vanish from this run.
         # List every attempt and keep, per job name, the most recent attempt.
+        # Run 2026-12-04T1028Z (annex LIV): after `rerun-failed-jobs` the API listed, for attempt 3 of run
+        # 47291313895, five phantom `queued` copies of the re-run shard beside its completed one (same name, same
+        # attempt); the first copy won and O-ugames-dfvs read RUNNING though the shard had PASSED. Within an
+        # attempt, a completed job now wins over a queued one, then the larger job id.
+        def rank(j):
+            return ((j.get('run_attempt') or 1), j.get('status') == 'completed', j.get('id') or 0)
         best = {}
         for j in jobs:
             k = j['name']
-            if k not in best or (j.get('run_attempt') or 1) > (best[k].get('run_attempt') or 1):
+            if k not in best or rank(j) > rank(best[k]):
                 best[k] = j
         jobs = list(best.values())
         rep, lc = {}, collections.defaultdict(dict)

@@ -1484,3 +1484,4 @@
 - Target O: `PairCodeBin` (binary-length-header pair codes, compiled here), `IndepSetsNPB` (O105 reader B's abstract NP-hardness reading), `UGamesNPC` (O155 reader C's Cook–Levin); manifest line O-cooklevin-bin, replay 47328241373.
 - CI repair (annex LIV): `external.yml` leanchecker shard: first attempt stopped at 42 min with a memory monitor, second attempt in the same job.
 - Records: EXTERNAL_O O105 and O155 rows, two blocker lines, EXTERNAL_REPLAY_STATUS regenerated, PROMPT working notes (mock-module compile, shard retry). Run README `runs/2026-12-04T1028Z/README.md`.
+- `scripts/external/replay_status.py`: within an attempt a completed job wins over phantom queued copies (O-ugames-dfvs read RUNNING after passing); status regenerated (PASSED 220). Re-dispatch 47330185594 of 18 lines left FAILED/PARTIAL by the infrastructure losses of 47140047303. Locks released.

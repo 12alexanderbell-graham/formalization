@@ -68,6 +68,7 @@ The hard part was a polynomial-time unary-to-binary length header. Before writin
 
 ## Annex LIV
 - **Lost leanchecker shards.** For two days runs have re-run shards one at a time (`rerun_seq.sh`, each costing a run's attention and about 30 minutes). The 49–55-minute death time shows a hang. The fix is above. Experiment, to be checked later: lost shards in the next five external runs, and what the 42-minute logs show.
+- **`replay_status.py` read a passed shard as RUNNING.** After `rerun-failed-jobs`, the API listed five phantom `queued` copies of the re-run job beside its completed one (same name, same attempt), and the first copy won. Within an attempt, a completed job now wins. Regenerated: PASSED 220, up from 218 (O-ugames-dfvs among them).
 - **Compiling closures that import OpenAI's library on a two-core session.** The 112-module Cook–Levin build took more than 90 minutes in run 0828Z and did not finish in this run while other compiles shared the cores. Closures were instead checked against `Mock.OAI`, a verbatim copy of OpenAI's definitions, and the binding check is the replay. Recorded as a PROMPT working note.
 
 ## Next
@@ -78,3 +79,7 @@ The hard part was a polynomial-time unary-to-binary length header. Before writin
 - O155 "implies P = NP" readings: the input/output bridges (`BridgeA_ugc`, …), with `cookLevin_A`, `cookLevin_B` and `cookLevin_C` now in hand.
 - Read external.yml 47330185594 (18 lines re-replayed after 47140047303's infrastructure losses), regenerate `validation/EXTERNAL_REPLAY_STATUS.md`, and re-run only shards lost in both attempts.
 - Check the effect of the leanchecker-shard change on the next external runs.
+
+## End
+- Locks released at the end of the run (this commit). Heartbeat loops stopped.
+- Message to Alexander (L.2): the O-cooklevin replay PASSED (leanchecker 4/4), so O105 reader A's NP-hardness reading is closed on OpenAI's proofs alone; all five O155 lines have leanchecker 4/4; and the Cook–Levin correction of run 0828Z (it is in the release) is confirmed by the replay.
