@@ -8,44 +8,50 @@ import ComparatorChallenges.CoulombRadii
 Frozen statements: `OAI.CoulombAtom.generalized_ionization` (CoulombIonization) and
 `OAI.NeutralAtom.generalized_outer_radii` (CoulombRadii). Scope document 263.
 
-Every reading theorem is proved below from the frozen theorems, modulo named bridge Props
-(status (c)). The logical part of every link (joint limit as sequences versus thresholds versus a
-filter on pairs, real versus `EReal` limsup/liminf and their junk values, the uniqueness of the
-Thomas-Fermi constant, the shift `Z = N + 1`, the subtype `{Z // m < Z}`, `largeCharge m = atTop`,
-the scaling constant inside or outside the limsup) is proved. The Thomas-Fermi bridge of reader A is
-proved outright (`tfEnergy_A`). What is left open is model identification of the quantum objects,
-stated as the following named Props (each tested for refutation, see the comments at each):
+## Main finding: a parse defect in readers A and B
 
-* `A_CoreBridge`, `B_CoreBridge`: the form infimum over smooth compactly supported normalized
-  antisymmetric states (readers A, B) equals the frozen infimum over the antisymmetric `H¹` form
-  domain (density of the core in the form norm plus continuity of the form; Hardy, KLMN).
-* `B_XclsCoulombFinite`: on `L¹ ∩ L^{5/3}` the two Coulomb terms of the Thomas-Fermi functional are
-  integrable (Hölder with the inverse distance in `L^{5/2}` of a ball).
-* `FrozenFormBounded`, `TFBounded`: the frozen energy sets are nonempty and bounded below (only
-  reader C, whose infima are in `EReal`, needs them: the frozen real `sInf` would otherwise be junk).
-* `C_FormBridge`, `C_TFSetBridge`, `C_GroundToFrozen`, `C_RadiusBridge`, `A_RadiusBridge`,
-  `B_RadiusBridge`: measure-theoretic identifications (product with counting measure versus a sum over
-  spins, complex versus real test functions, `lintegral` versus Bochner integral, the index set
-  `{i // i ≠ 0}` versus `Fin n`); provable, not done in the time box.
-* `A_GroundToFrozen`: a distributional eigenfunction at the bottom of the spectrum lies in the form
-  domain and minimizes the form (essential self-adjointness on the core, Kato).
-* `B_GroundToFrozen`: a form minimizer over the core infimum is a frozen ground state (Hardy
-  integrability on `H¹` and the core density).
+`∫ x, body` parses `body` at precedence 60, so `T * ∫ x, f x - Z * ∫ x, g x + c` is
+`T * ∫ x, (f x - Z * ∫ x, (g x + c))`. Checked by `rfl` (`TF_A_parse`, `calT_B_parse`,
+`energy_A_parse`, `formValue_B_parse`): reader A's `TF` and `energy`, reader B's `calT` and
+`Radii.formValue` have this shape. On a space of infinite measure the outer integrand is
+"integrable function plus a constant", whose Bochner integral is the integral of the function or
+the junk `0` (`integral_add_const_cases`). Consequences, proved:
+* reader A's and reader B's Thomas-Fermi energies are identically `0` (`TFEnergy_A_zero`,
+  `ETF_B_zero`: values are `≥ 0`, dilations `t³ ρ(t x)` keep the admissible class and the mass and
+  give values `≤ T t² ∫ρ^{5/3}`); hence reader A's `IsTFConstant` is unsatisfiable
+  (`A_not_TFConstant`) and reader B's holds exactly at `a = 0` (`B_TFConstant_iff`);
+* reader A's ground energies are `≥ 0` (`groundEnergy_A_nonneg`), so the previous writer's
+  bridge `A_CoreBridge` (reader A's `groundEnergy = ` frozen `energy`) was FALSE and is removed;
+* reader B's closed form is `≥ 0` on every state with an `L²` weak gradient
+  (`formValue_B_nonneg`), so reader B's ground-state class (form value `= E0 < 0`) is empty
+  modulo `B_E0Neg` (`B_ground_vacuous`).
+Reader C's definitions and the frozen definitions do not have the defect (checked by `rfl` against
+fully parenthesized forms in a scratch file).
 
-Links (reading → frozen theorem used; bridges):
-* A `reading_joint_limit` → `generalized_ionization` (JointLimit, TFCharacterization); `A_CoreBridge`.
-* A `reading_iterated_upper/lower` → `generalized_ionization` (IteratedLimits); `A_CoreBridge`.
-* A `reading_radii_limsup/liminf` → `generalized_outer_radii`; `A_GroundToFrozen`, `A_RadiusBridge`.
-* B `readingTFConstantExists` → `generalized_ionization`; `B_XclsCoulombFinite`.
-* B `readingJointLimit`, `readingIteratedUpper/Lower` → `generalized_ionization`;
-  `B_XclsCoulombFinite`, `B_CoreBridge`.
-* B `readingRadiiLimsup/Liminf` → `generalized_outer_radii`; `B_GroundToFrozen`, `B_RadiusBridge`.
-* C `ionization_main` → `generalized_ionization`; `C_FormBridge`, `FrozenFormBounded`,
-  `C_TFSetBridge`, `TFBounded`.
-* C `radii_main` → `generalized_outer_radii`; `C_GroundToFrozen`, `C_RadiusBridge`.
+## Links (reading → status; frozen theorem; named Props)
+* A `reading_joint_limit`, `reading_iterated_upper`, `reading_iterated_lower`: (b) refuted outright
+  (`refute_A_*`; no Prop, no frozen theorem).
+* A `reading_radii_limsup/liminf`: (c) via `generalized_outer_radii` modulo `A_GroundToFrozen`,
+  `A_RadiusBridge` (`closure_A_radii_*`).
+* B `readingTFConstantExists`, `readingJointLimit`: (b) refuted outright (`refute_B_*`).
+* B `readingIteratedUpper/Lower`: (b) refuted modulo the true `B_CoreBridge`, using
+  `generalized_ionization` (`refute_B_Iterated*`: the only admissible `a` is `0`, the frozen limit
+  is `a_TF > 0`).
+* B `readingRadiiLimsup/Liminf`: (c) modulo `B_E0Neg`, vacuously (`closure_B_Radii*`): the
+  reading is degenerate, no reader-B ground state exists.
+* C `ionization_main`: (c) via `generalized_ionization` modulo `C_FormBridge`, `FrozenFormBounded`,
+  `C_TFSetBridge`, `TFBounded` (`closure_C_ionization_main`).
+* C `radii_main`: (c) via `generalized_outer_radii` modulo `C_GroundToFrozen`, `C_RadiusBridge`
+  (`closure_C_radii_main`).
+The corrected reader-A Thomas-Fermi set (same class, parenthesized functional) is the frozen one
+(`tfSet_A_corrected`).
 
-Auditor lemmas on the frozen statements: `audit_largeCharge`, `audit_iterated_genuine`,
-`audit_ionization_junk`, `audit_tfEnergy_neg`, `audit_tf_unique`.
+## Auditor lemmas on the frozen statements
+`audit_largeCharge` (the filter is `atTop`), `audit_iterated_genuine` (the real `limsup`/`liminf`
+junk is excluded for large `m` by `a > 0`), `audit_ionization_junk` (truncated `Z - m` for `Z ≤ m`,
+never seen), `audit_tfEnergy_neg` (`sInf ∅` junk at negative mass, never seen), `audit_tf_unique`
+(the Thomas-Fermi constant is unique), `joint_eps` (the sequential joint limit gives the
+threshold form).
 -/
 
 namespace ClosureIonization
@@ -61,7 +67,7 @@ lemma ereal_sInf_coe {S : Set ℝ} (hne : S.Nonempty) (hb : BddBelow S) :
     sInf (((↑) : ℝ → EReal) '' S) = ((sInf S : ℝ) : EReal) :=
   (coe_mono.map_csInf_of_continuousAt continuous_coe_real_ereal.continuousAt hne hb).symm
 
-lemma ereal_limsup_coe {ι : Type*} {F : Filter ι} {u : ι → ℝ} (h : limsup u F ≠ 0) :
+lemma ereal_limsup_coe {ι : Type*} {F : Filter ι} [F.NeBot] {u : ι → ℝ} (h : limsup u F ≠ 0) :
     limsup (fun n => (u n : EReal)) F = ((limsup u F : ℝ) : EReal) := by
   have hb : IsBoundedUnder (· ≤ ·) F u := by
     by_contra hb; exact h (Real.limsup_of_not_isBoundedUnder hb)
@@ -69,7 +75,7 @@ lemma ereal_limsup_coe {ι : Type*} {F : Filter ι} {u : ι → ℝ} (h : limsup
     by_contra hc; exact h (Real.limsup_of_not_isCoboundedUnder hc)
   exact (coe_mono.map_limsup_of_continuousAt u continuous_coe_real_ereal.continuousAt hb hc).symm
 
-lemma ereal_liminf_coe {ι : Type*} {F : Filter ι} {u : ι → ℝ} (h : liminf u F ≠ 0) :
+lemma ereal_liminf_coe {ι : Type*} {F : Filter ι} [F.NeBot] {u : ι → ℝ} (h : liminf u F ≠ 0) :
     liminf (fun n => (u n : EReal)) F = ((liminf u F : ℝ) : EReal) := by
   have hb : IsBoundedUnder (· ≥ ·) F u := by
     by_contra hb; exact h (Real.liminf_of_not_isBoundedUnder hb)
@@ -162,8 +168,9 @@ lemma joint_eps {a : ℝ} (h : JointLimit a) :
     tendsto_atTop_mono (fun j => hK j) tendsto_natCast_atTop_atTop
   have hlim := h m Z (fun j => ⟨h1 j, h2 j⟩) hm hZ
   obtain ⟨j, hj⟩ := (hlim.eventually (Metric.ball_mem_nhds a hε)).exists
-  rw [Metric.mem_ball, Real.dist_eq] at hj
-  exact absurd (hbad j) (not_le.2 hj)
+  have hj' : |ionization (m j) (Z j) / (m j : ℝ) ^ (7 / 3 : ℝ) - a| < ε := by
+    simpa only [Metric.mem_ball, Real.dist_eq] using hj
+  exact absurd (hbad j) (not_le.2 hj')
 
 open OAI.CoulombAtom in
 /-- Audit: the Thomas-Fermi constant of the frozen statement is unique. -/
@@ -263,15 +270,223 @@ lemma posPart_admissible {M : ℝ} {ρ : Space → ℝ} (h : TFAdmissible M ρ) 
   unfold tfFunctional
   rw [integral_congr_ae ek, integral_congr_ae en, integral_congr_ae er]
 
+/-! ## Parse audit: integral binders that swallow the rest of a definition
+
+`∫ x, body` parses `body` at precedence 60, so `T * ∫ x, f x - Z * ∫ x, g x + c` is
+`T * ∫ x, (f x - Z * ∫ x, (g x + c))`. Reader A's `TF` and `energy`, and reader B's `calT` and
+`Radii.formValue`, are of this shape (checked by `rfl` below). On a space of infinite measure the
+outer integrand is then "integrable function plus a constant", whose Bochner integral is the
+integral of the function when the constant is `0` and the junk `0` otherwise. -/
+
+lemma integral_add_const_cases {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (hμ : μ Set.univ = ⊤) {F f : α → ℝ} {c : ℝ} (hf : Integrable f μ)
+    (hF : ∀ x, F x = f x + c) :
+    (∫ x, F x ∂μ) = ∫ x, f x ∂μ ∨ (∫ x, F x ∂μ) = 0 := by
+  by_cases h : Integrable F μ
+  · left
+    have hc : Integrable (fun _ : α => c) μ :=
+      (h.sub hf).congr (ae_of_all _ fun x => by simp only [Pi.sub_apply, hF]; ring)
+    rcases integrable_const_iff.1 hc with hc | hc
+    · exact integral_congr_ae (ae_of_all _ fun x => by simp only [hF, hc, add_zero])
+    · haveI := hc
+      exact absurd hμ (measure_ne_top μ Set.univ)
+  · right
+    exact integral_undef h
+
+lemma integral_add_const_bounds {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (hμ : μ Set.univ = ⊤) {F f : α → ℝ} {c : ℝ} (hf : Integrable f μ)
+    (hF : ∀ x, F x = f x + c) (h0 : 0 ≤ ∫ x, f x ∂μ) :
+    0 ≤ (∫ x, F x ∂μ) ∧ (∫ x, F x ∂μ) ≤ ∫ x, f x ∂μ := by
+  rcases integral_add_const_cases hμ hf hF with h | h
+  · rw [h]; exact ⟨h0, le_rfl⟩
+  · rw [h]; exact ⟨le_rfl, h0⟩
+
+lemma volume_univ_E3 : (volume : Measure OAI.CoulombAtom.Space) Set.univ = ⊤ :=
+  measure_univ_of_isAddLeftInvariant _
+
+lemma volume_univ_conf (n : ℕ) :
+    (volume : Measure (Fin (n + 1) → OAI.CoulombAtom.Space)) Set.univ = ⊤ :=
+  measure_univ_of_isAddLeftInvariant _
+
+/-- If every value is `≥ 0` and, once the set is nonempty, there are values `≤ C t²` for every
+`t > 0`, the real infimum is `0` (also for the empty set, by the junk `sInf ∅ = 0`). -/
+lemma sInf_eq_zero_of_scaling {S : Set ℝ} (hlow : ∀ e ∈ S, 0 ≤ e)
+    (hsc : S.Nonempty → ∃ C : ℝ, ∀ t : ℝ, 0 < t → ∃ e ∈ S, e ≤ C * t ^ 2) : sInf S = 0 := by
+  rcases S.eq_empty_or_nonempty with h | hne
+  · rw [h, Real.sInf_empty]
+  obtain ⟨C, hC⟩ := hsc hne
+  refine le_antisymm ?_ (Real.sInf_nonneg hlow)
+  have hT : Tendsto (fun t : ℝ => C * t ^ 2) (𝓝[>] 0) (𝓝 0) := by
+    have h0 : Tendsto (fun t : ℝ => C * t ^ 2) (𝓝 0) (𝓝 (C * 0 ^ 2)) :=
+      (continuous_const.mul (continuous_pow 2)).tendsto (0 : ℝ)
+    rw [show C * (0 : ℝ) ^ 2 = 0 by ring] at h0
+    exact h0.mono_left nhdsWithin_le_nhds
+  refine ge_of_tendsto hT ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  obtain ⟨e, he, hle⟩ := hC t ht
+  exact (csInf_le ⟨0, hlow⟩ he).trans hle
+
+section Dilation
+open OAI.CoulombAtom
+
+instance : Measure.IsAddHaarMeasure (volume : Measure (Space × Space)) :=
+  Measure.prod.instIsAddHaarMeasure _ _
+
+/-- The mass-preserving dilation `ρ_t(x) = t³ ρ(t x)`. -/
+def dil (t : ℝ) (ρ : Space → ℝ) : Space → ℝ := fun x => t ^ 3 * ρ (t • x)
+
+lemma integral_comp_smul_E3 (f : Space → ℝ) (t : ℝ) :
+    ∫ x, f (t • x) = |(t ^ 3)⁻¹| * ∫ x, f x := by
+  rw [Measure.integral_comp_smul, finrank_euclideanSpace_fin, smul_eq_mul]
+
+lemma rpow53_pow3 {t : ℝ} (ht : 0 < t) : (t ^ 3) ^ ((5 : ℝ) / 3) = t ^ 5 := by
+  rw [show (t ^ 3 : ℝ) = t ^ ((3 : ℕ) : ℝ) by rw [Real.rpow_natCast], ← Real.rpow_mul ht.le,
+    show ((3 : ℕ) : ℝ) * (5 / 3) = ((5 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+
+lemma dil_props {ρ : Space → ℝ} (hnn : ∀ x, 0 ≤ ρ x) (h1 : Integrable ρ)
+    (hk : Integrable (fun x => ρ x ^ ((5 : ℝ) / 3))) {t : ℝ} (ht : 0 < t) :
+    (∀ x, 0 ≤ dil t ρ x) ∧ Integrable (dil t ρ) ∧ (∫ x, dil t ρ x) = ∫ x, ρ x ∧
+      Integrable (fun x => dil t ρ x ^ ((5 : ℝ) / 3)) ∧
+      (∫ x, dil t ρ x ^ ((5 : ℝ) / 3)) = t ^ 2 * ∫ x, ρ x ^ ((5 : ℝ) / 3) := by
+  have htne : t ≠ 0 := ht.ne'
+  have ht3 : 0 < t ^ 3 := pow_pos ht 3
+  have habs : |(t ^ 3)⁻¹| = (t ^ 3)⁻¹ := abs_of_pos (inv_pos.2 ht3)
+  have hpt : ∀ x, dil t ρ x ^ ((5 : ℝ) / 3) = t ^ 5 * ρ (t • x) ^ ((5 : ℝ) / 3) := fun x => by
+    unfold dil; rw [Real.mul_rpow ht3.le (hnn _), rpow53_pow3 ht]
+  refine ⟨fun x => mul_nonneg ht3.le (hnn _), (h1.comp_smul htne).const_mul _, ?_, ?_, ?_⟩
+  · unfold dil
+    rw [integral_const_mul, integral_comp_smul_E3, habs, ← mul_assoc, mul_inv_cancel₀ ht3.ne',
+      one_mul]
+  · simp_rw [hpt]
+    exact (hk.comp_smul htne).const_mul _
+  · simp_rw [hpt]
+    have hc := integral_comp_smul_E3 (fun y => ρ y ^ ((5 : ℝ) / 3)) t
+    try simp only at hc
+    have h52 : t ^ 5 * (t ^ 3)⁻¹ = t ^ 2 := by
+      rw [show t ^ 5 = t ^ 2 * t ^ 3 by ring, mul_assoc, mul_inv_cancel₀ ht3.ne', mul_one]
+    rw [integral_const_mul, hc, habs, ← mul_assoc, h52]
+
+end Dilation
+
 /-! ## Reader A -/
 
 section ReaderAClosure
 open OAI.CoulombAtom
 
-/-- Thomas-Fermi bridge for reader A, proved: same value set as the frozen one. -/
-lemma tfSet_A (Z N : ℝ) :
+/-- Reader A's middle constant (the binder of the nuclear integral swallows the repulsion). -/
+noncomputable def J_A (ρ : ReaderA.E3 → ℝ) : ℝ :=
+  ∫ x, (ρ x / ‖x‖ + (1 / 2) * ∫ p : ReaderA.E3 × ReaderA.E3, ρ p.1 * ρ p.2 / ‖p.1 - p.2‖)
+
+/-- Parse audit of reader A's Thomas-Fermi functional (holds by `rfl`). -/
+lemma TF_A_parse (Z : ℝ) (ρ : ReaderA.E3 → ℝ) : ReaderA.Ionization.TF Z ρ =
+    ReaderA.Ionization.Tcoef * ∫ x, (ρ x ^ ((5 : ℝ) / 3) - Z * J_A ρ) := rfl
+
+lemma Tcoef_A_pos : 0 < ReaderA.Ionization.Tcoef := by
+  unfold ReaderA.Ionization.Tcoef; positivity
+
+lemma TF_A_bounds (Z : ℝ) {ρ : ReaderA.E3 → ℝ} (hnn : ∀ x, 0 ≤ ρ x)
+    (hk : Integrable (fun x => ρ x ^ ((5 : ℝ) / 3))) :
+    0 ≤ ReaderA.Ionization.TF Z ρ ∧
+      ReaderA.Ionization.TF Z ρ ≤ ReaderA.Ionization.Tcoef * ∫ x, ρ x ^ ((5 : ℝ) / 3) := by
+  have h0 : 0 ≤ ∫ x, ρ x ^ ((5 : ℝ) / 3) := integral_nonneg fun x => Real.rpow_nonneg (hnn x) _
+  obtain ⟨h1, h2⟩ := integral_add_const_bounds volume_univ_E3 hk (c := -(Z * J_A ρ))
+    (F := fun x => ρ x ^ ((5 : ℝ) / 3) - Z * J_A ρ) (fun x => sub_eq_add_neg _ _) h0
+  rw [TF_A_parse]
+  exact ⟨mul_nonneg Tcoef_A_pos.le h1, mul_le_mul_of_nonneg_left h2 Tcoef_A_pos.le⟩
+
+lemma dil_TFAdmissible_A {ρ : Space → ℝ} (h : ReaderA.Ionization.IsTFAdmissible ρ) {t : ℝ}
+    (ht : 0 < t) : ReaderA.Ionization.IsTFAdmissible (dil t ρ) := by
+  obtain ⟨hnn, h1, -, hk, hn, hr⟩ := h
+  obtain ⟨hnn', h1', -, hk', -⟩ := dil_props hnn (memLp_one_iff_integrable.1 h1) hk ht
+  have htne : t ≠ 0 := ht.ne'
+  refine ⟨hnn', memLp_one_iff_integrable.2 h1',
+    (memLp53_iff h1'.aestronglyMeasurable hnn').2 hk', hk', ?_, ?_⟩
+  · refine ((hn.comp_smul htne).const_mul (t ^ 4)).congr (ae_of_all _ fun x => ?_)
+    simp only [dil, norm_smul, Real.norm_eq_abs, abs_of_pos ht]
+    rcases eq_or_ne ‖x‖ 0 with hx | hx
+    · simp [hx]
+    · first | (field_simp; done) | (field_simp; ring)
+  · refine ((hr.comp_smul htne).const_mul (t ^ 7)).congr (ae_of_all _ fun p => ?_)
+    simp only [dil, Prod.smul_fst, Prod.smul_snd, ← smul_sub, norm_smul, Real.norm_eq_abs,
+      abs_of_pos ht]
+    rcases eq_or_ne ‖p.1 - p.2‖ 0 with hx | hx
+    · simp [hx]
+    · first | (field_simp; done) | (field_simp; ring)
+
+/-- Reader A's Thomas-Fermi energy is identically `0` (values `≥ 0` by the parse; dilations of
+any admissible density give values `≤ T t² ∫ρ^{5/3}`; the empty set gives the junk `0`). -/
+theorem TFEnergy_A_zero (Z N : ℝ) : ReaderA.Ionization.TFEnergy Z N = 0 := by
+  unfold ReaderA.Ionization.TFEnergy
+  apply sInf_eq_zero_of_scaling
+  · rintro e ⟨ρ, hρ, -, rfl⟩
+    exact (TF_A_bounds Z hρ.nonneg hρ.int_kin).1
+  · rintro ⟨-, ρ, hρ, hN, -⟩
+    refine ⟨ReaderA.Ionization.Tcoef * ∫ x, ρ x ^ ((5 : ℝ) / 3), fun t ht => ?_⟩
+    obtain ⟨-, -, hmass, -, hk⟩ :=
+      dil_props hρ.nonneg (memLp_one_iff_integrable.1 hρ.memL1) hρ.int_kin ht
+    have hadm := dil_TFAdmissible_A hρ ht
+    refine ⟨_, ⟨dil t ρ, hadm, hmass.trans hN, rfl⟩, ?_⟩
+    calc ReaderA.Ionization.TF Z (dil t ρ)
+        ≤ ReaderA.Ionization.Tcoef * ∫ x, dil t ρ x ^ ((5 : ℝ) / 3) :=
+          (TF_A_bounds Z hadm.nonneg hadm.int_kin).2
+      _ = _ := by rw [hk]; ring
+
+/-- Reader A's `IsTFConstant` is unsatisfiable: `TFIon ≡ 0`, so the limit `a · 1^{7/3}` is `0`,
+against `0 < a`. -/
+theorem A_not_TFConstant (a : ℝ) : ¬ ReaderA.Ionization.IsTFConstant a := by
+  rintro ⟨ha, h⟩
+  have h1 := h 1 one_pos
+  simp only [ReaderA.Ionization.TFIon, TFEnergy_A_zero, sub_self, Real.one_rpow, mul_one] at h1
+  have := tendsto_nhds_unique tendsto_const_nhds h1
+  linarith
+
+/-- (b) Reader A's `eq:joint-limit` is false as written. -/
+theorem refute_A_joint_limit : ¬ type_of% @ReaderA.Ionization.reading_joint_limit := by
+  rintro ⟨a, ha, -⟩
+  exact A_not_TFConstant a ha
+
+/-- (b) Reader A's `eq:iterated-upper` is false as written. -/
+theorem refute_A_iterated_upper : ¬ type_of% @ReaderA.Ionization.reading_iterated_upper := by
+  rintro ⟨a, ha, -⟩
+  exact A_not_TFConstant a ha
+
+/-- (b) Reader A's `eq:iterated-lower` is false as written. -/
+theorem refute_A_iterated_lower : ¬ type_of% @ReaderA.Ionization.reading_iterated_lower := by
+  rintro ⟨a, ha, -⟩
+  exact A_not_TFConstant a ha
+
+/-- Reader A's energy form has the same parse defect: the binder of the kinetic integral swallows
+the Coulomb terms. Its middle constant: -/
+noncomputable def C_A {N : ℕ} (Z : ℕ) (ψ : ReaderA.WaveFn N) : ℝ :=
+  ∑ σ, ∑ i, ∫ x, ((Z : ℝ) * ‖x i‖⁻¹ * ‖ψ x σ‖ ^ 2
+    + ∑ σ, ∑ p ∈ ReaderA.pairs N, ∫ x, ‖x p.1 - x p.2‖⁻¹ * ‖ψ x σ‖ ^ 2)
+
+lemma energy_A_parse {N : ℕ} (Z : ℕ) (ψ : ReaderA.WaveFn N) :
+    ReaderA.Ionization.energy Z ψ =
+      (1 / 2) * ∑ σ, ∑ i, ∫ x, (ReaderA.gradSq ψ σ i x - C_A Z ψ) := rfl
+
+/-- Reader A's ground energies are `≥ 0` (so `A_CoreBridge` of the previous writer,
+`groundEnergy Z N = energy Z N`, is false: the frozen `E_Z(N)` is negative for `Z, N ≥ 1`). -/
+theorem groundEnergy_A_nonneg (Z N : ℕ) : 0 ≤ ReaderA.Ionization.groundEnergy Z N := by
+  unfold ReaderA.Ionization.groundEnergy
+  split_ifs with hN
+  · exact le_rfl
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN
+  refine Real.sInf_nonneg ?_
+  rintro e ⟨ψ, hψ, rfl⟩
+  rw [energy_A_parse]
+  refine mul_nonneg (by norm_num) (Finset.sum_nonneg fun σ _ => Finset.sum_nonneg fun i _ => ?_)
+  have hg0 : ∀ x, 0 ≤ ReaderA.gradSq ψ σ i x := fun x =>
+    Finset.sum_nonneg fun a _ => by positivity
+  exact (integral_add_const_bounds (volume_univ_conf n) (hψ.int_kin σ i) (c := -C_A Z ψ)
+    (F := fun x => ReaderA.gradSq ψ σ i x - C_A Z ψ) (fun x => sub_eq_add_neg _ _)
+    (integral_nonneg hg0)).1
+
+/-- The corrected reading (same admissible class, functional parenthesized as the text means)
+has the frozen value set. -/
+lemma tfSet_A_corrected (Z N : ℝ) :
     {e : ℝ | ∃ ρ : ReaderA.E3 → ℝ, ReaderA.Ionization.IsTFAdmissible ρ ∧ ∫ x, ρ x = N ∧
-        ReaderA.Ionization.TF Z ρ = e}
+        tfFunctional Z ρ = e}
       = {e | ∃ ρ : Space → ℝ, TFAdmissible N ρ ∧ tfFunctional Z ρ = e} := by
   ext e
   constructor
@@ -280,66 +495,6 @@ lemma tfSet_A (Z N : ℝ) :
   · rintro ⟨ρ, hρ, rfl⟩
     obtain ⟨hnn', h1', h53', ⟨-, -, hmass', hk', hn', hr'⟩, hval⟩ := posPart_admissible hρ Z
     exact ⟨_, ⟨hnn', h1', h53', hk', hn', hr'⟩, hmass', hval⟩
-
-lemma tfEnergy_A (Z N : ℝ) : ReaderA.Ionization.TFEnergy Z N = tfEnergy Z N := by
-  unfold ReaderA.Ionization.TFEnergy tfEnergy
-  rw [tfSet_A]
-
-lemma tfIon_A : ReaderA.Ionization.TFIon = tfIonization := by
-  funext m Z
-  unfold ReaderA.Ionization.TFIon tfIonization
-  rw [tfEnergy_A, tfEnergy_A]
-
-lemma isTFConstant_A {a : ℝ} :
-    ReaderA.Ionization.IsTFConstant a ↔ 0 < a ∧ TFCharacterization a := by
-  unfold ReaderA.Ionization.IsTFConstant TFCharacterization
-  rw [tfIon_A]
-
-/-- Open bridge (c): the infimum of the energy form over reader A's trial states (normalized,
-pointwise antisymmetric, `C_c^∞` in the positions for each spin configuration) equals the frozen
-infimum over the antisymmetric `H¹` form domain, for every charge `Z` and every `N ≥ 1`.
-Refutation attempts: `Z = 0` (both infima `0`, approached by dilation, attained by neither);
-`N > Z + 1` (no ground state; still equal, both are the bottom of the spectrum); junk values
-(both sets nonempty by a Slater determinant of disjoint bumps, bounded below by `-N Z²/2`, so no
-`sInf` junk); antisymmetrization of a `C_c^∞` approximant stays in the core. Missing in Mathlib:
-density of `C_c^∞` in `H¹((ℝ³)^N)`, Hardy's inequality, KLMN. -/
-def A_CoreBridge : Prop :=
-  ∀ Z N : ℕ, 1 ≤ N → ReaderA.Ionization.groundEnergy Z N = energy (Z : ℝ) N
-
-lemma ionEnergy_A (hB : A_CoreBridge) {m Z : ℕ} (h1 : 1 ≤ m) (h2 : m < Z) :
-    ReaderA.Ionization.ionEnergy m Z h1 h2 = ionization m Z := by
-  unfold ReaderA.Ionization.ionEnergy ionization
-  rw [hB Z (Z - m) (by omega), hB Z Z (by omega)]
-
-lemma ionSeq_A (hB : A_CoreBridge) {m : ℕ} (hm : 1 ≤ m) :
-    (fun Z => ((ReaderA.Ionization.ionSeq m Z : ℝ) : EReal)) =ᶠ[atTop]
-      (fun Z => ((ionization m Z : ℝ) : EReal)) := by
-  filter_upwards [eventually_gt_atTop m] with Z hZ
-  unfold ReaderA.Ionization.ionSeq
-  rw [dif_pos ⟨hm, hZ⟩, ionEnergy_A hB]
-
-theorem closure_A_joint_limit (hB : A_CoreBridge) :
-    type_of% @ReaderA.Ionization.reading_joint_limit := by
-  obtain ⟨a, ha, hTF, hJ, -⟩ := generalized_ionization
-  refine ⟨a, isTFConstant_A.2 ⟨ha, hTF⟩, fun ε hε => ?_⟩
-  obtain ⟨M, K, hMK⟩ := joint_eps hJ ε hε
-  refine ⟨M, K, fun m Z h1 h2 hM hK => ?_⟩
-  rw [ionEnergy_A hB]
-  exact hMK m Z h1 h2 hM hK
-
-theorem closure_A_iterated_upper (hB : A_CoreBridge) :
-    type_of% @ReaderA.Ionization.reading_iterated_upper := by
-  obtain ⟨a, ha, hTF, -, hI⟩ := generalized_ionization
-  refine ⟨a, isTFConstant_A.2 ⟨ha, hTF⟩, (iter_upper_transfer ha hI.1).congr' ?_⟩
-  filter_upwards [eventually_ge_atTop 1] with m hm
-  rw [limsup_congr (ionSeq_A hB hm)]
-
-theorem closure_A_iterated_lower (hB : A_CoreBridge) :
-    type_of% @ReaderA.Ionization.reading_iterated_lower := by
-  obtain ⟨a, ha, hTF, -, hI⟩ := generalized_ionization
-  refine ⟨a, isTFConstant_A.2 ⟨ha, hTF⟩, (iter_lower_transfer ha hI.2).congr' ?_⟩
-  filter_upwards [eventually_ge_atTop 1] with m hm
-  rw [liminf_congr (ionSeq_A hB hm)]
 
 end ReaderAClosure
 
@@ -351,7 +506,12 @@ satisfying `H_Z Ψ = E Ψ` against all `C_c^∞` test functions, with `E` below 
 antisymmetric core) is a frozen normalized ground state (it has a weak gradient in `L²`, finite
 Coulomb terms, and minimizes the frozen form). True: `H_Z` is essentially self-adjoint on `C_c^∞`
 (Kato), so `Ψ ∈ D(H_Z) ⊂ H¹`, `⟨Ψ, H_Z Ψ⟩ = E ≤` the form on the core, hence on the form domain
-(density). Missing in Mathlib: Kato's theorem, Hardy's inequality, the density. -/
+(density). Reader A's radii definitions (`H`, `inner`, `potential`, `IsGroundState`) do not have the
+parse defect of its energy section (checked). Refutation attempts: `Z = 1` (no pairs; hydrogen
+ground state is an eigenfunction, `E = -1/2`), non-antisymmetric tests in the eigen-equation
+(harmless: `H` commutes with permutations), the `‖0‖⁻¹ = 0` convention (null sets),
+integrability of `conj Ψ · H φ` (`|y|⁻¹ ∈ L²_loc(ℝ³)`, so `H φ ∈ L²`). Missing in Mathlib: Kato's
+theorem, Hardy's inequality, the density. -/
 def A_GroundToFrozen : Prop :=
   ∀ (n : ℕ) (Ψ : ReaderA.WaveFn (n + 1)), ReaderA.Radii.IsGroundState (n + 1) Ψ →
     IsNormalizedGroundState (n + 1) (fun s x => Ψ x s)
@@ -360,7 +520,9 @@ def A_GroundToFrozen : Prop :=
 `lintegral` over the index set `{i // i.val ≠ 0}`, exterior mass compared in `ℝ≥0∞`) equals the
 frozen radius (Bochner integrals over `Fin n`, `Fin.cons`). Provable: `Fin n ≃ {i // i.val ≠ 0}`
 is measure preserving for the product Lebesgue measures, the slices are integrable for almost
-every `x` (Fubini), and both exterior masses are finite and nonnegative. -/
+every `x` (Fubini), and both exterior masses are finite (total mass `n + 1`) and nonnegative, so
+the two sets `{r ≥ 0 : … ≤ m}` coincide. Refutation attempts: `n = 0` (empty index set, Dirac
+mass on both sides), `m ≥ n + 1` (both radii `0`), non-integrable slices (null set of `x`). -/
 def A_RadiusBridge : Prop :=
   ∀ (n m : ℕ) (h1 : 1 ≤ m) (h2 : m < n + 1) (Ψ : ReaderA.WaveFn (n + 1)),
     ReaderA.Radii.IsGroundState (n + 1) Ψ →
@@ -382,8 +544,10 @@ theorem closure_A_radii_limsup (hG : A_GroundToFrozen) (hR : A_RadiusBridge) :
   refine hF.congr' ?_
   filter_upwards [eventually_ge_atTop 1] with m hm
   unfold upperRadius
-  rw [audit_largeCharge, ← limsup_nat_add _ 1, limsup_congr (radiusSeq_A hR Ψ hΨ hm)]
-  rfl
+  rw [audit_largeCharge]
+  congr 1
+  rw [← limsup_nat_add (fun Z : ℕ => ((ReaderA.Radii.radiusSeq Ψ m Z : ℝ) : EReal)) 1]
+  exact (limsup_congr (radiusSeq_A hR Ψ hΨ hm)).symm
 
 theorem closure_A_radii_liminf (hG : A_GroundToFrozen) (hR : A_RadiusBridge) :
     type_of% @ReaderA.Radii.reading_radii_liminf := by
@@ -393,8 +557,10 @@ theorem closure_A_radii_liminf (hG : A_GroundToFrozen) (hR : A_RadiusBridge) :
   refine hF.congr' ?_
   filter_upwards [eventually_ge_atTop 1] with m hm
   unfold lowerRadius
-  rw [audit_largeCharge, ← liminf_nat_add _ 1, liminf_congr (radiusSeq_A hR Ψ hΨ hm)]
-  rfl
+  rw [audit_largeCharge]
+  congr 1
+  rw [← liminf_nat_add (fun Z : ℕ => ((ReaderA.Radii.radiusSeq Ψ m Z : ℝ) : EReal)) 1]
+  exact (liminf_congr (radiusSeq_A hR Ψ hΨ hm)).symm
 
 end ReaderARadii
 
@@ -403,45 +569,83 @@ end ReaderARadii
 section ReaderBClosure
 open OAI.CoulombAtom
 
-/-- Open bridge (c): on reader B's class `𝒳` (pointwise nonnegative, `L¹ ∩ L^{5/3}`, no
-integrability of the Coulomb terms required) the two Coulomb terms are integrable, so reader B's
-Bochner integrals are not junk. True: `ρ/|x| ≤ ρ` off the unit ball and Hölder on the ball with
-`|x|⁻¹ ∈ L^{5/2}` (since `5/2 < 3`); the same bound uniformly in the other variable gives the
-direct term. Refutation attempts: measurability (both are a.e. strongly measurable from `MemLp`),
-`ρ = 0`, densities concentrated at the origin (`ρ ∈ L^{5/3}` caps the singularity). -/
-def B_XclsCoulombFinite : Prop :=
-  ∀ ρ : ReaderB.E3 → ℝ, ρ ∈ ReaderB.Ionization.Xcls →
-    Integrable (fun x => ρ x / ‖x‖) volume ∧ Integrable (directIntegrand ρ) volume
+/-- Reader B's middle constant in `calT` (same parse defect as reader A's `TF`). -/
+noncomputable def J_B (ρ : ReaderB.E3 → ℝ) : ℝ :=
+  ∫ x, (ρ x / ‖x‖ + (1 / 2) * ∫ p : ReaderB.E3 × ReaderB.E3, ρ p.1 * ρ p.2 / ‖p.1 - p.2‖
+    ∂(volume.prod volume))
 
-lemma tfSet_B (hX : B_XclsCoulombFinite) (Z N : ℝ) :
-    {e : ℝ | ∃ ρ ∈ ReaderB.Ionization.Xcls, ∫ x, ρ x = N ∧ e = ReaderB.Ionization.calT Z ρ}
-      = {e | ∃ ρ : Space → ℝ, TFAdmissible N ρ ∧ tfFunctional Z ρ = e} := by
-  ext e
+lemma calT_B_parse (Z : ℝ) (ρ : ReaderB.E3 → ℝ) : ReaderB.Ionization.calT Z ρ =
+    ReaderB.Ionization.TT * ∫ x, (ρ x ^ (5 / 3 : ℝ) - Z * J_B ρ) := rfl
+
+lemma TT_B_pos : 0 < ReaderB.Ionization.TT := by
+  unfold ReaderB.Ionization.TT; positivity
+
+lemma calT_B_bounds (Z : ℝ) {ρ : ReaderB.E3 → ℝ} (hnn : ∀ x, 0 ≤ ρ x)
+    (hk : Integrable (fun x => ρ x ^ (5 / 3 : ℝ))) :
+    0 ≤ ReaderB.Ionization.calT Z ρ ∧
+      ReaderB.Ionization.calT Z ρ ≤ ReaderB.Ionization.TT * ∫ x, ρ x ^ (5 / 3 : ℝ) := by
+  have h0 : 0 ≤ ∫ x, ρ x ^ (5 / 3 : ℝ) := integral_nonneg fun x => Real.rpow_nonneg (hnn x) _
+  obtain ⟨h1, h2⟩ := integral_add_const_bounds volume_univ_E3 hk (c := -(Z * J_B ρ))
+    (F := fun x => ρ x ^ (5 / 3 : ℝ) - Z * J_B ρ) (fun x => sub_eq_add_neg _ _) h0
+  rw [calT_B_parse]
+  exact ⟨mul_nonneg TT_B_pos.le h1, mul_le_mul_of_nonneg_left h2 TT_B_pos.le⟩
+
+lemma Xcls_kin {ρ : ReaderB.E3 → ℝ} (hρ : ρ ∈ ReaderB.Ionization.Xcls) :
+    Integrable (fun x => ρ x ^ (5 / 3 : ℝ)) :=
+  (memLp53_iff hρ.2.1.aestronglyMeasurable hρ.1).1 hρ.2.2
+
+lemma dil_Xcls {ρ : ReaderB.E3 → ℝ} (hρ : ρ ∈ ReaderB.Ionization.Xcls) {t : ℝ} (ht : 0 < t) :
+    dil t ρ ∈ ReaderB.Ionization.Xcls := by
+  obtain ⟨hnn', h1', -, hk', -⟩ :=
+    dil_props hρ.1 (memLp_one_iff_integrable.1 hρ.2.1) (Xcls_kin hρ) ht
+  exact ⟨hnn', memLp_one_iff_integrable.2 h1', (memLp53_iff h1'.aestronglyMeasurable hnn').2 hk'⟩
+
+/-- Reader B's Thomas-Fermi energy is identically `0`. -/
+theorem ETF_B_zero (Z N : ℝ) : ReaderB.Ionization.ETF Z N = 0 := by
+  unfold ReaderB.Ionization.ETF
+  apply sInf_eq_zero_of_scaling
+  · rintro e ⟨ρ, hρ, -, rfl⟩
+    exact (calT_B_bounds Z hρ.1 (Xcls_kin hρ)).1
+  · rintro ⟨-, ρ, hρ, hN, -⟩
+    refine ⟨ReaderB.Ionization.TT * ∫ x, ρ x ^ (5 / 3 : ℝ), fun t ht => ?_⟩
+    obtain ⟨-, -, hmass, -, hk⟩ :=
+      dil_props hρ.1 (memLp_one_iff_integrable.1 hρ.2.1) (Xcls_kin hρ) ht
+    have hX := dil_Xcls hρ ht
+    refine ⟨_, ⟨dil t ρ, hX, hmass.trans hN, rfl⟩, ?_⟩
+    calc ReaderB.Ionization.calT Z (dil t ρ)
+        ≤ ReaderB.Ionization.TT * ∫ x, dil t ρ x ^ (5 / 3 : ℝ) :=
+          (calT_B_bounds Z hX.1 (Xcls_kin hX)).2
+      _ = _ := by rw [hk]; ring
+
+/-- Reader B's `IsTFConstant a` holds exactly for `a = 0`. -/
+theorem B_TFConstant_iff (a : ℝ) : ReaderB.Ionization.IsTFConstant a ↔ a = 0 := by
   constructor
-  · rintro ⟨ρ, hρ, hN, rfl⟩
-    obtain ⟨hnn, h1, h53⟩ := hρ
-    obtain ⟨hn, hr⟩ := hX ρ ⟨hnn, h1, h53⟩
-    exact ⟨ρ, ⟨ae_of_all _ hnn, memLp_one_iff_integrable.1 h1, hN,
-      (memLp53_iff h1.aestronglyMeasurable hnn).1 h53, hn, hr⟩, rfl⟩
-  · rintro ⟨ρ, hρ, rfl⟩
-    obtain ⟨hnn', h1', h53', ⟨-, -, hmass', -⟩, hval⟩ := posPart_admissible hρ Z
-    exact ⟨_, ⟨hnn', h1', h53'⟩, hmass', hval.symm⟩
+  · intro h
+    have h1 := h 1 one_pos
+    simp only [ReaderB.Ionization.ITF, ETF_B_zero, sub_self, Real.one_rpow, mul_one] at h1
+    exact (tendsto_nhds_unique tendsto_const_nhds h1).symm
+  · rintro rfl m _
+    simp only [ReaderB.Ionization.ITF, ETF_B_zero, sub_self, zero_mul]
+    exact tendsto_const_nhds
 
-lemma ETF_B (hX : B_XclsCoulombFinite) (Z N : ℝ) : ReaderB.Ionization.ETF Z N = tfEnergy Z N := by
-  unfold ReaderB.Ionization.ETF tfEnergy
-  rw [tfSet_B hX]
+/-- (b) Reader B's `readingTFConstantExists` is false as written. -/
+theorem refute_B_TFConstantExists : ¬ type_of% @ReaderB.Ionization.readingTFConstantExists := by
+  rintro ⟨a, ha, h⟩
+  rw [B_TFConstant_iff] at h
+  linarith
 
-lemma isTFConstant_B (hX : B_XclsCoulombFinite) {a : ℝ} :
-    ReaderB.Ionization.IsTFConstant a ↔ TFCharacterization a := by
-  have : ReaderB.Ionization.ITF = tfIonization := by
-    funext m Z
-    unfold ReaderB.Ionization.ITF tfIonization
-    rw [ETF_B hX, ETF_B hX]
-  unfold ReaderB.Ionization.IsTFConstant TFCharacterization
-  rw [this]
+/-- (b) Reader B's `readingJointLimit` is false as written (at `a = 0` it asserts `0 < 0`). -/
+theorem refute_B_JointLimit : ¬ type_of% @ReaderB.Ionization.readingJointLimit := by
+  intro h
+  exact lt_irrefl _ (h 0 ((B_TFConstant_iff 0).2 rfl)).1
 
-/-- Open bridge (c): as `A_CoreBridge`, for reader B's core infimum (Coulomb terms as
-`lintegral` then `toReal`, finite on `C_c^∞` since `|x|⁻¹` is locally integrable in `ℝ³`). -/
+/-- Open bridge (c): as `A_CoreBridge` was meant, for reader B's core infimum (Coulomb terms as
+`lintegral` then `toReal`, finite on `C_c^∞` since `|x|⁻¹` is locally integrable in `ℝ³`; reader
+B's `kin`, `attr`, `repul` and `EZ` have no parse defect, checked). True: density of the
+antisymmetric `C_c^∞` core in the antisymmetric `H¹` form domain, continuity of the form (Hardy).
+Refutation attempts: `Z = 0` (both `0`, not attained), `N > Z + 1` (still the bottom of the
+spectrum), nonemptiness and boundedness (Slater determinant; `≥ -N Z²/2`), the frozen pointwise
+versus a.e. antisymmetry (immaterial for infima). -/
 def B_CoreBridge : Prop :=
   ∀ Z N : ℕ, 1 ≤ N → ReaderB.Ionization.EZ Z N = energy (Z : ℝ) N
 
@@ -450,32 +654,10 @@ lemma I_B (hB : B_CoreBridge) {m Z : ℕ} (h1 : 1 ≤ m) (h2 : m < Z) :
   unfold ReaderB.Ionization.I ionization
   rw [hB Z (Z - m) (by omega), hB Z Z (by omega)]
 
-theorem closure_B_TFConstantExists (hX : B_XclsCoulombFinite) :
-    type_of% @ReaderB.Ionization.readingTFConstantExists := by
-  obtain ⟨a, ha, hTF, -⟩ := generalized_ionization
-  exact ⟨a, ha, (isTFConstant_B hX).2 hTF⟩
-
-theorem closure_B_JointLimit (hX : B_XclsCoulombFinite) (hB : B_CoreBridge) :
-    type_of% @ReaderB.Ionization.readingJointLimit := by
-  intro a ha
-  obtain ⟨a₀, ha₀, hTF, hJ, -⟩ := generalized_ionization
-  obtain rfl : a = a₀ := audit_tf_unique ((isTFConstant_B hX).1 ha) hTF
-  refine ⟨ha₀, Metric.tendsto_nhds.2 fun ε hε => ?_⟩
-  obtain ⟨M, K, hMK⟩ := joint_eps hJ ε hε
-  have hmem : {p : ℕ × ℕ | 1 ≤ p.1 ∧ p.1 < p.2} ∩ (Prod.fst ⁻¹' Set.Ici ⌈M⌉₊) ∩
-      ((fun p : ℕ × ℕ => (p.2 : ℝ) / (p.1 : ℝ)) ⁻¹' Set.Ici K) ∈ ReaderB.Ionization.jointFilter :=
-    inter_mem_inf (inter_mem_inf (mem_principal_self _) (preimage_mem_comap (Ici_mem_atTop _)))
-      (preimage_mem_comap (Ici_mem_atTop _))
-  filter_upwards [hmem] with p hp
-  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hp
-  rw [Real.dist_eq, I_B hB h1 h2]
-  exact hMK p.1 p.2 h1 h2 ((Nat.le_ceil M).trans (by exact_mod_cast h3)) h4
-
-theorem closure_B_IteratedUpper (hX : B_XclsCoulombFinite) (hB : B_CoreBridge) :
-    type_of% @ReaderB.Ionization.readingIteratedUpper := by
-  intro a ha
-  obtain ⟨a₀, ha₀, hTF, -, hI⟩ := generalized_ionization
-  obtain rfl : a = a₀ := audit_tf_unique ((isTFConstant_B hX).1 ha) hTF
+lemma B_iter_upper (hB : B_CoreBridge) {a₀ : ℝ} (ha₀ : 0 < a₀) (hI : IteratedLimits a₀) :
+    Tendsto (fun m : ℕ => limsup (fun Z : ℕ =>
+      ((ReaderB.Ionization.I m Z / (m : ℝ) ^ (7 / 3 : ℝ) : ℝ) : EReal)) atTop)
+      atTop (𝓝 (a₀ : EReal)) := by
   refine (iter_upper_transfer ha₀ hI.1).congr' ?_
   filter_upwards [eventually_ge_atTop 1] with m hm
   have hc : (0 : ℝ) < (m : ℝ) ^ (7 / 3 : ℝ) := Real.rpow_pos_of_pos (by exact_mod_cast hm) _
@@ -485,11 +667,10 @@ theorem closure_B_IteratedUpper (hX : B_XclsCoulombFinite) (hB : B_CoreBridge) :
   filter_upwards [eventually_gt_atTop m] with Z hZ
   rw [I_B hB hm hZ]
 
-theorem closure_B_IteratedLower (hX : B_XclsCoulombFinite) (hB : B_CoreBridge) :
-    type_of% @ReaderB.Ionization.readingIteratedLower := by
-  intro a ha
-  obtain ⟨a₀, ha₀, hTF, -, hI⟩ := generalized_ionization
-  obtain rfl : a = a₀ := audit_tf_unique ((isTFConstant_B hX).1 ha) hTF
+lemma B_iter_lower (hB : B_CoreBridge) {a₀ : ℝ} (ha₀ : 0 < a₀) (hI : IteratedLimits a₀) :
+    Tendsto (fun m : ℕ => liminf (fun Z : ℕ =>
+      ((ReaderB.Ionization.I m Z / (m : ℝ) ^ (7 / 3 : ℝ) : ℝ) : EReal)) atTop)
+      atTop (𝓝 (a₀ : EReal)) := by
   refine (iter_lower_transfer ha₀ hI.2).congr' ?_
   filter_upwards [eventually_ge_atTop 1] with m hm
   have hc : (0 : ℝ) < (m : ℝ) ^ (7 / 3 : ℝ) := Real.rpow_pos_of_pos (by exact_mod_cast hm) _
@@ -499,51 +680,78 @@ theorem closure_B_IteratedLower (hX : B_XclsCoulombFinite) (hB : B_CoreBridge) :
   filter_upwards [eventually_gt_atTop m] with Z hZ
   rw [I_B hB hm hZ]
 
+/-- (b) modulo the true `B_CoreBridge`: reader B's `readingIteratedUpper` is false (its only
+admissible `a` is `0`, the frozen limit is `a_TF > 0`). -/
+theorem refute_B_IteratedUpper (hB : B_CoreBridge) :
+    ¬ type_of% @ReaderB.Ionization.readingIteratedUpper := by
+  intro h
+  have h0 := h 0 ((B_TFConstant_iff 0).2 rfl)
+  obtain ⟨a₀, ha₀, -, -, hI⟩ := generalized_ionization
+  have h1 := tendsto_nhds_unique (B_iter_upper hB ha₀ hI) h0
+  have : a₀ = 0 := by exact_mod_cast h1
+  linarith
+
+/-- (b) modulo the true `B_CoreBridge`: reader B's `readingIteratedLower` is false. -/
+theorem refute_B_IteratedLower (hB : B_CoreBridge) :
+    ¬ type_of% @ReaderB.Ionization.readingIteratedLower := by
+  intro h
+  have h0 := h 0 ((B_TFConstant_iff 0).2 rfl)
+  obtain ⟨a₀, ha₀, -, -, hI⟩ := generalized_ionization
+  have h1 := tendsto_nhds_unique (B_iter_lower hB ha₀ hI) h0
+  have : a₀ = 0 := by exact_mod_cast h1
+  linarith
+
 end ReaderBClosure
 
 section ReaderBRadii
 open OAI.NeutralAtom
 
-/-- Open bridge (c): a reader-B ground state (a.e. antisymmetric, normalized, weak gradient in `L²`
-against complex `C_c^∞` tests, form value equal to the infimum `E0` over the smooth core) is a
-frozen normalized ground state. True: on `H¹` the Coulomb terms are finite (Hardy), so reader B's
-`lintegral`-`toReal` terms are the frozen integrals and the frozen integrability holds; `E0` equals
-the frozen form infimum (core density), so the form value is minimal. Missing in Mathlib: Hardy's
-inequality, density of `C_c^∞` in `H¹`. -/
-def B_GroundToFrozen : Prop :=
-  ∀ (n : ℕ) (ψ : ReaderB.Radii.Wave (n + 1)), ReaderB.Radii.IsGroundState (n + 1) ψ →
-    IsNormalizedGroundState (n + 1) ψ
+/-- Parse audit of reader B's closed form (holds by `rfl`): the kinetic binder swallows
+`- attr ψ + repul ψ`. -/
+lemma formValue_B_parse {N : ℕ} (ψ : ReaderB.Radii.Wave N)
+    (g : ReaderB.Radii.Spins N → Fin N → Fin 3 → ReaderB.Radii.Conf N → ℂ) :
+    ReaderB.Radii.formValue ψ g = (1 / 2) * ∑ σ, ∑ i, ∑ k,
+      ∫ x, (‖g σ i k x‖ ^ 2 - ReaderB.Radii.attr ψ + ReaderB.Radii.repul ψ) := rfl
 
-/-- Open bridge (c), measure-theoretic: reader B's radius (density as `lintegral` of
-`ofReal ‖ψ‖²`, exterior mass in `ℝ≥0∞`) equals the frozen radius (Bochner) for a ground state and
-`m ≥ 1`. Provable (Tonelli, a.e. integrable slices, finite total mass). -/
-def B_RadiusBridge : Prop :=
-  ∀ (n m : ℕ) (ψ : ReaderB.Radii.Wave (n + 1)), 1 ≤ m → ReaderB.Radii.IsGroundState (n + 1) ψ →
-    ReaderB.Radii.R n m ψ = radius ψ m
+/-- Reader B's form value is `≥ 0` at every state with an `L²` weak gradient. -/
+lemma formValue_B_nonneg (n : ℕ) (ψ : ReaderB.Radii.Wave (n + 1))
+    (g : ReaderB.Radii.Spins (n + 1) → Fin (n + 1) → Fin 3 → ReaderB.Radii.Conf (n + 1) → ℂ)
+    (hW : ReaderB.Radii.WeakGrad ψ g) : 0 ≤ ReaderB.Radii.formValue ψ g := by
+  rw [formValue_B_parse]
+  refine mul_nonneg (by norm_num) (Finset.sum_nonneg fun σ _ => Finset.sum_nonneg fun i _ =>
+    Finset.sum_nonneg fun k _ => ?_)
+  have hm : MemLp (g σ i k) ((2 : ℕ) : ℝ≥0∞) volume := by exact_mod_cast ((hW σ).2 i k).1
+  have hf := hm.integrable_norm_pow two_ne_zero
+  exact (integral_add_const_bounds (volume_univ_conf n) hf
+    (c := -ReaderB.Radii.attr ψ + ReaderB.Radii.repul ψ)
+    (F := fun x => ‖g σ i k x‖ ^ 2 - ReaderB.Radii.attr ψ + ReaderB.Radii.repul ψ)
+    (fun x => by ring) (integral_nonneg fun x => by positivity)).1
 
-theorem closure_B_RadiiLimsup (hG : B_GroundToFrozen) (hR : B_RadiusBridge) :
-    type_of% @ReaderB.Radii.readingRadiiLimsup := by
+/-- Open bridge (c), physics: the neutral bottom of the spectrum is negative, `E0 (n+1) < 0`
+(reader B's `E0` has no parse defect). True: a normalized antisymmetric `C_c^∞` state with one
+electron near a hydrogenic orbital of charge `n + 1` and the others spread far out has energy
+`≈ -(n+1)²/2 < 0`. Refutation attempts: `n = 0` (hydrogen, `-1/2`), empty core set (nonempty:
+Slater determinant), unbounded below (no: `≥ -(n+1)³/2`). -/
+def B_E0Neg : Prop := ∀ n : ℕ, ReaderB.Radii.E0 (n + 1) < 0
+
+/-- Reader B's ground-state class is empty (modulo `B_E0Neg`): a ground state needs
+`formValue = E0 < 0`, while `formValue ≥ 0`. -/
+theorem B_ground_vacuous (hE : B_E0Neg) (n : ℕ) (ψ : ReaderB.Radii.Wave (n + 1)) :
+    ¬ ReaderB.Radii.IsGroundState (n + 1) ψ := by
+  rintro ⟨-, -, g, hW, hv⟩
+  have := formValue_B_nonneg n ψ g hW
+  rw [hv] at this
+  linarith [hE n]
+
+/-- (c) modulo `B_E0Neg`, vacuously: reader B's `intro:limsup` holds because no reader-B ground
+state exists. -/
+theorem closure_B_RadiiLimsup (hE : B_E0Neg) : type_of% @ReaderB.Radii.readingRadiiLimsup := by
   intro Ψ hΨ
-  have hF := (generalized_outer_radii Ψ (fun N => hG N (Ψ N) (hΨ N))).1
-  refine hF.congr' ?_
-  filter_upwards [eventually_ge_atTop 1] with m hm
-  unfold upperRadius
-  rw [audit_largeCharge, limsup_const_mul_coe (Real.rpow_nonneg (Nat.cast_nonneg m) _)]
-  congr 1
-  refine limsup_congr (Eventually.of_forall fun n => ?_)
-  rw [hR n m (Ψ n) hm (hΨ n)]
+  exact absurd (hΨ 0) (B_ground_vacuous hE 0 (Ψ 0))
 
-theorem closure_B_RadiiLiminf (hG : B_GroundToFrozen) (hR : B_RadiusBridge) :
-    type_of% @ReaderB.Radii.readingRadiiLiminf := by
+theorem closure_B_RadiiLiminf (hE : B_E0Neg) : type_of% @ReaderB.Radii.readingRadiiLiminf := by
   intro Ψ hΨ
-  have hF := (generalized_outer_radii Ψ (fun N => hG N (Ψ N) (hΨ N))).2
-  refine hF.congr' ?_
-  filter_upwards [eventually_ge_atTop 1] with m hm
-  unfold lowerRadius
-  rw [audit_largeCharge, liminf_const_mul_coe (Real.rpow_nonneg (Nat.cast_nonneg m) _)]
-  congr 1
-  refine liminf_congr (Eventually.of_forall fun n => ?_)
-  rw [hR n m (Ψ n) hm (hΨ n)]
+  exact absurd (hΨ 0) (B_ground_vacuous hE 0 (Ψ 0))
 
 end ReaderBRadii
 
@@ -675,40 +883,47 @@ theorem closure_C_radii_main (hG : C_GroundToFrozen) (hR : C_RadiusBridge) :
   · filter_upwards [eventually_ge_atTop 1] with m hm
     unfold upperRadius ReaderC.innerLimsupR
     rw [audit_largeCharge, limsup_subtype_gt
-      (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) m, ← limsup_nat_add _ 1]
+      (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) m]
     congr 1
-    refine limsup_congr ?_
-    filter_upwards [eventually_ge_atTop m] with N hN
-    rw [hR N m (Ψ (N + 1)) hm (hΨ (N + 1) (by omega))]
+    rw [← limsup_nat_add (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) 1]
+    exact limsup_congr (Eventually.of_forall fun N =>
+      (hR N m (Ψ (N + 1)) hm (hΨ (N + 1) (by omega))).symm)
   · filter_upwards [eventually_ge_atTop 1] with m hm
     unfold lowerRadius ReaderC.innerLiminfR
     rw [audit_largeCharge, liminf_subtype_gt
-      (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) m, ← liminf_nat_add _ 1]
+      (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) m]
     congr 1
-    refine liminf_congr ?_
-    filter_upwards [eventually_ge_atTop m] with N hN
-    rw [hR N m (Ψ (N + 1)) hm (hΨ (N + 1) (by omega))]
+    rw [← liminf_nat_add (fun Z => ReaderC.radiusR m (ReaderC.neutralDensity Z (Ψ Z))) 1]
+    exact liminf_congr (Eventually.of_forall fun N =>
+      (hR N m (Ψ (N + 1)) hm (hΨ (N + 1) (by omega))).symm)
 
 end ReaderCRadii
 
 end ClosureIonization
 
-#print axioms ClosureIonization.closure_A_joint_limit
-#print axioms ClosureIonization.closure_A_iterated_upper
-#print axioms ClosureIonization.closure_A_iterated_lower
-#print axioms ClosureIonization.closure_A_radii_limsup
-#print axioms ClosureIonization.closure_A_radii_liminf
-#print axioms ClosureIonization.closure_B_TFConstantExists
-#print axioms ClosureIonization.closure_B_JointLimit
-#print axioms ClosureIonization.closure_B_IteratedUpper
-#print axioms ClosureIonization.closure_B_IteratedLower
-#print axioms ClosureIonization.closure_B_RadiiLimsup
-#print axioms ClosureIonization.closure_B_RadiiLiminf
-#print axioms ClosureIonization.closure_C_ionization_main
-#print axioms ClosureIonization.closure_C_radii_main
-#print axioms ClosureIonization.tfEnergy_A
 #print axioms ClosureIonization.audit_tf_unique
 #print axioms ClosureIonization.audit_iterated_genuine
 #print axioms ClosureIonization.audit_ionization_junk
 #print axioms ClosureIonization.audit_tfEnergy_neg
 #print axioms ClosureIonization.audit_largeCharge
+#print axioms ClosureIonization.TFEnergy_A_zero
+#print axioms ClosureIonization.A_not_TFConstant
+#print axioms ClosureIonization.refute_A_joint_limit
+#print axioms ClosureIonization.refute_A_iterated_upper
+#print axioms ClosureIonization.refute_A_iterated_lower
+#print axioms ClosureIonization.groundEnergy_A_nonneg
+#print axioms ClosureIonization.closure_A_radii_limsup
+#print axioms ClosureIonization.closure_A_radii_liminf
+#print axioms ClosureIonization.ETF_B_zero
+#print axioms ClosureIonization.B_TFConstant_iff
+#print axioms ClosureIonization.refute_B_TFConstantExists
+#print axioms ClosureIonization.refute_B_JointLimit
+#print axioms ClosureIonization.refute_B_IteratedUpper
+#print axioms ClosureIonization.refute_B_IteratedLower
+#print axioms ClosureIonization.B_ground_vacuous
+#print axioms ClosureIonization.closure_B_RadiiLimsup
+#print axioms ClosureIonization.closure_B_RadiiLiminf
+#print axioms ClosureIonization.closure_C_ionization_main
+#print axioms ClosureIonization.closure_C_radii_main
+#print axioms ClosureIonization.tfSet_A_corrected
+#print axioms ClosureIonization.joint_eps

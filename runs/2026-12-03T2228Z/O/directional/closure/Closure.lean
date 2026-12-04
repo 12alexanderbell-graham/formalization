@@ -19,13 +19,15 @@ Run 2026-12-03T2228Z. Readings: `Readings.directional` (readers A, B, C). Frozen
   proved below). Disclosed (scope 220: "The limiting velocity is unique").
 * `ReaderA.reading_zeroone_main`: (c) closed modulo `BridgeA_ZO`, from `directional_zero_one`.
 * `ReaderB.readingZeroOne`: (c) modulo `BridgeB_ZO`, from `directional_zero_one`.
-* `ReaderC.zeroOne_main`: (c) modulo `BridgeC_ZO`, from `directional_zero_one`.
+* `ReaderC.zeroOne_main`: (c) modulo `BridgeC_ZO` (`closure_C_zeroone`), and modulo the weaker
+  `CylC_ZO` (`closure_C_zeroone_cyl`), from `directional_zero_one`.
 * `ReaderA.reading_ballisticity_main`, `ReaderA.reading_ballisticity_ballistic`: (c) modulo
   `BridgeA_DT`, from `directional_transience_implies_ballisticity`.
 * `ReaderB.readingBallisticityMain`, `ReaderB.readingBallisticityInParticular`: (c) modulo
   `BridgeB_DT`, same frozen theorem.
 * `ReaderC.directional_implies_velocity`, `ReaderC.directional_implies_ballistic`: (c) modulo
-  `BridgeC_DT`, same frozen theorem.
+  `BridgeC_DT`, and modulo the weaker `CylC_DT` (`closure_C_main_cyl`,
+  `closure_C_ballistic_cyl`), same frozen theorem.
   The "in particular" (ballistic) readings are derived from the velocity in a few lines
   (`ballistic_of_velocity`); no frozen theorem states them; disclosed (scope 220 title
   "ballisticity", and "convergence of X_n/n to a deterministic velocity with positive
@@ -47,19 +49,36 @@ from `infinitePi` and kept constant. The rows are transported by `rowZO` (to the
 * `BridgeC_ZO`, `BridgeC_DT`: for every quenched family in reader C's sense (cylinder formula,
   measurable in the environment), reader C's annealed law equals the frozen annealed law on
   every measurable path event.
-The missing mathematics is the same in all six: the finite-dimensional marginals of Mathlib's
-`Kernel.trajMeasure` for the joint chain are the integrals over the environment of the
-products of row entries along the path (an induction over `Kernel.partialTraj`), together with
-uniqueness of a probability measure on `ℕ → ℤ^d` from its cylinder values (and, for reader B,
-the computation of the joint law from conditional expectations). Mathlib has no lemma that
-transports `Kernel.traj` along a map of state spaces, nor a disintegration of a trajectory
-measure with a frozen coordinate; this was beyond the time box. Refutation attempts (row law on
-the empty row type when `d = 0`: no probability measure exists, so the bridges are vacuous
-there; non-measurable maps under `Measure.map`: `rowZO`, `rowDT`, the frozen initial and
-position maps are measurable, proved; non-measurable events: excluded by hypothesis, and every
-event used is proved measurable; a.e. versus everywhere conditions: reader C's cylinder formula
-holds for every environment, reader B's a.e., which still determines the joint law) found no
-counterexample.
+Reader C's two bridges are PROVED from smaller Props: `bridgeC_ZO_of_cyl : CylC_ZO → BridgeC_ZO`
+and `bridgeC_DT_of_cyl : CylC_DT → BridgeC_DT`, using `ext_of_cyl` (proved: two probability
+measures on `ℕ → α`, `α` countable with measurable singletons, that agree on the point cylinders
+`{X_0 = y_0, …, X_n = y_n}` are equal; the initial-segment cylinders form a π-system generating
+the product σ-field) and `annealedC_measure` (reader C's annealed law is the measure
+`(envLaw μ).bind (Q 0)`). `CylC_ZO`, `CylC_DT` state only that the frozen annealed law gives the
+point cylinder `{X_0 = y_0, …, X_n = y_n}` the mass
+`∫ 1{y_0 = 0} ∏_{k<n} ω(y_k, y_{k+1} - y_k) dℙ(ω)` (reader C's `stepProb`). The missing
+mathematics is now one computation on Mathlib's side: the finite-dimensional marginals of
+`Kernel.trajMeasure` for the frozen joint chain (an induction over `Kernel.partialTraj` with the
+environment coordinate kept constant). For readers A and B it is the same computation for
+reader A's quenched trajectory measure (plus its measurability in `ω`), and for reader B the
+joint law of `(environment, X_0, …, X_n)` from the conditional expectations in `IsWalk`; both
+were beyond the time box and are left as `BridgeA_*`, `BridgeB_*`.
+
+Refutation attempts on every bridge and cylinder Prop (all failed; the Props are true):
+`d = 0`: the row type is empty (a sum over no steps is not one), so no probability row law
+exists and the Props are vacuous there; `d = 1`: the two steps are distinct, and the frozen
+transition puts on `x + e` the summed mass of all steps landing there, which is exactly
+`stepProb`; non-measurable maps under `Measure.map`: `rowZO`, `rowDT`, the frozen initial and
+position maps are measurable (proved); non-measurable events: excluded by hypothesis, and every
+event the closures use is proved measurable; `ENNReal.ofReal` of the cylinder product: the
+product is nonnegative, no truncation; reader A's `lintegral` of a possibly non-measurable
+integrand: the quenched cylinder masses are finite products of coordinate maps of `ω`, so the
+integrand is measurable and the lower integral is the integral; reader B's `condExp`: the
+history σ-field is below the ambient one (`env`, `X n` measurable by `IsWalk`) and `P` is
+finite, so `condExp` is not the junk zero; its a.e. one-step law still determines the joint law
+by induction; reader C's cylinder formula holds for every environment, and its family is
+measurable in `ω` by hypothesis. Existence of reader B walks and reader C families (needed so
+that those readings are not vacuously true) holds by Ionescu-Tulcea but is not proved here.
 
 ## Auditor findings on the frozen statements (proved below)
 * `annealed_isProb`, `annealedLaw_isProb`: both frozen annealed laws are probability measures
@@ -71,6 +90,9 @@ counterexample.
 * `DirectionalTransience.environmentLaw` is `Measure.infinitePi`, which is the zero measure when
   a factor is not a probability measure; every frozen theorem assumes `IsProbabilityMeasure`.
 * `HasVelocity` divides by `n` at `n = 0` (junk value zero), irrelevant along `atTop`.
+* Not proved: an instance of `DirectionallyTransient` (true by the strong law of large numbers
+  for, e.g., a deterministic uniformly elliptic environment with drift `e_1`, so the
+  ballisticity hypothesis is satisfiable; not formalized in the time box).
 * The frozen statements say what the scope lines and the printed theorems say (dimension
   bounds, strict versus uniform ellipticity, any nonzero real direction, Euclidean unit sphere
   `dot ℓ ℓ = 1`, deterministic velocity with positive projection, annealed law from the origin
@@ -303,7 +325,7 @@ lemma annealedA_mono {d : ℕ} (μ : Measure (ReaderA.Row d)) {S T : Set (ℕ �
 
 lemma annealedA_le_one {d : ℕ} (μ : Measure (ReaderA.Row d)) [IsProbabilityMeasure μ]
     (S : Set (ℕ → Fin d → ℤ)) : ReaderA.annealed μ 0 S ≤ 1 := by
-  calc ReaderA.annealed μ 0 S ≤ ∫⁻ _, 1 ∂ReaderA.envLaw μ := lintegral_mono fun _ => prob_le_one
+  calc ReaderA.annealed μ 0 S ≤ ∫⁻ _, 1 ∂(ReaderA.envLaw μ) := lintegral_mono fun _ => prob_le_one
     _ = 1 := by rw [lintegral_one, measure_univ]
 
 lemma annealedC_mono {d : ℕ} (μ : Measure (ReaderC.Row d)) (Q : ReaderC.Site d →
@@ -315,7 +337,7 @@ lemma annealedC_le_one {d : ℕ} (μ : Measure (ReaderC.Row d)) [IsProbabilityMe
     (Q : ReaderC.Site d → ReaderC.Env d → Measure (ReaderC.Path d))
     (hQ : ReaderC.IsQuenchedFamily Q) (S : Set (ℕ → Fin d → ℤ)) :
     ReaderC.annealed μ Q 0 S ≤ 1 := by
-  calc ReaderC.annealed μ Q 0 S ≤ ∫⁻ _, 1 ∂ReaderC.envLaw μ :=
+  calc ReaderC.annealed μ Q 0 S ≤ ∫⁻ _, 1 ∂(ReaderC.envLaw μ) :=
         lintegral_mono fun ω => by
           haveI := ((hQ 0).1 ω).1
           exact prob_le_one
@@ -340,8 +362,8 @@ theorem closure_A_unique : type_of% @ReaderA.reading_ballisticity_unique := by
     calc (2 : ℝ≥0∞) = ReaderA.annealed ν 0 (ReaderA.eventLLN v) +
           ReaderA.annealed ν 0 (ReaderA.eventLLN w) := by rw [hv, hw]; norm_num
       _ ≤ ∫⁻ ω, (ReaderA.quenched ω 0 (ReaderA.eventLLN v) +
-          ReaderA.quenched ω 0 (ReaderA.eventLLN w)) ∂ReaderA.envLaw ν := le_lintegral_add _ _
-      _ ≤ ∫⁻ _, 1 ∂ReaderA.envLaw ν := lintegral_mono hle
+          ReaderA.quenched ω 0 (ReaderA.eventLLN w)) ∂(ReaderA.envLaw ν) := le_lintegral_add _ _
+      _ ≤ ∫⁻ _, 1 ∂(ReaderA.envLaw ν) := lintegral_mono hle
       _ = 1 := by rw [lintegral_one, measure_univ]
   norm_num at h2
 
@@ -371,8 +393,8 @@ theorem closure_C_unique : type_of% @ReaderC.velocity_unique := by
     calc (2 : ℝ≥0∞) = ReaderC.annealed ν Q 0 (ReaderC.velocityEvent v) +
           ReaderC.annealed ν Q 0 (ReaderC.velocityEvent w) := by rw [hv, hw]; norm_num
       _ ≤ ∫⁻ ω, (Q 0 ω (ReaderC.velocityEvent v) + Q 0 ω (ReaderC.velocityEvent w))
-          ∂ReaderC.envLaw ν := le_lintegral_add _ _
-      _ ≤ ∫⁻ _, 1 ∂ReaderC.envLaw ν := lintegral_mono hle
+          ∂(ReaderC.envLaw ν) := le_lintegral_add _ _
+      _ ≤ ∫⁻ _, 1 ∂(ReaderC.envLaw ν) := lintegral_mono hle
       _ = 1 := by rw [lintegral_one, measure_univ]
   norm_num at h2
 
@@ -419,6 +441,156 @@ def BridgeC_DT : Prop :=
     (Q : ReaderC.Site d → ReaderC.Env d → Measure (ReaderC.Path d)),
     ReaderC.IsQuenchedFamily Q → ∀ B : Set (ℕ → Fin d → ℤ), MeasurableSet B →
       ReaderC.annealed μ Q 0 B = OAI.DirectionalTransience.annealedLaw (μ.map rowDT) B
+
+/-! ## Uniqueness from point cylinders (proved), and reader C's bridges reduced to cylinders -/
+
+/-- Initial-segment cylinders `{p | ∀ k < n, p k = y k}`. -/
+def segCyl {α : Type*} (n : ℕ) (y : ℕ → α) : Set (ℕ → α) := {p | ∀ k < n, p k = y k}
+
+def segCyls (α : Type*) : Set (Set (ℕ → α)) := {S | ∃ n y, S = segCyl n y}
+
+lemma segCyl_inter_of_le {α : Type*} {n m : ℕ} {y z : ℕ → α} (hnm : n ≤ m)
+    (hne : (segCyl n y ∩ segCyl m z).Nonempty) : segCyl n y ∩ segCyl m z = segCyl m z := by
+  obtain ⟨p, hp1, hp2⟩ := hne
+  ext q
+  constructor
+  · rintro ⟨_, h⟩; exact h
+  · intro hq
+    refine ⟨fun k hk => ?_, hq⟩
+    rw [hq k (lt_of_lt_of_le hk hnm), ← hp2 k (lt_of_lt_of_le hk hnm), hp1 k hk]
+
+lemma isPiSystem_segCyls (α : Type*) : IsPiSystem (segCyls α) := by
+  rintro _ ⟨n, y, rfl⟩ _ ⟨m, z, rfl⟩ hne
+  rcases le_total n m with h | h
+  · exact ⟨m, z, segCyl_inter_of_le h hne⟩
+  · rw [Set.inter_comm] at hne ⊢
+    exact ⟨n, y, segCyl_inter_of_le h hne⟩
+
+lemma measurableSet_segCyl {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
+    (n : ℕ) (y : ℕ → α) : MeasurableSet (segCyl n y) := by
+  have : segCyl n y = ⋂ k, ⋂ (_ : k < n), (fun p : ℕ → α => p k) ⁻¹' {y k} := by
+    ext p; simp [segCyl]
+  rw [this]
+  exact MeasurableSet.iInter fun k => MeasurableSet.iInter fun _ =>
+    measurable_pi_apply k (measurableSet_singleton _)
+
+lemma pi_eq_generate_segCyls {α : Type*} [MeasurableSpace α] [Countable α]
+    [MeasurableSingletonClass α] :
+    (MeasurableSpace.pi : MeasurableSpace (ℕ → α)) =
+      MeasurableSpace.generateFrom (segCyls α) := by
+  apply le_antisymm
+  · refine iSup_le fun n => ?_
+    have hm : @Measurable _ _ (MeasurableSpace.generateFrom (segCyls α)) _
+        (fun p : ℕ → α => p n) := by
+      apply @measurable_to_countable' α (ℕ → α) _ _ (MeasurableSpace.generateFrom (segCyls α))
+      intro x
+      have : (fun p : ℕ → α => p n) ⁻¹' {x} =
+          ⋃ y : Fin n → α, segCyl (n + 1) (fun k => if h : k < n then y ⟨k, h⟩ else x) := by
+        ext p
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion, segCyl,
+          Set.mem_setOf_eq]
+        constructor
+        · intro hp
+          refine ⟨fun k => p k.1, fun k hk => ?_⟩
+          by_cases h : k < n
+          · simp [h]
+          · have : k = n := by omega
+            subst this; simp [hp]
+        · rintro ⟨y, hy⟩
+          simpa using hy n (Nat.lt_succ_self n)
+      rw [this]
+      exact MeasurableSet.iUnion fun y => MeasurableSpace.measurableSet_generateFrom ⟨_, _, rfl⟩
+    exact hm.comap_le
+  · apply MeasurableSpace.generateFrom_le
+    rintro _ ⟨n, y, rfl⟩
+    exact measurableSet_segCyl n y
+
+/-- Two probability measures on `ℕ → α` with the same point-cylinder values are equal. -/
+theorem ext_of_cyl {α : Type*} [MeasurableSpace α] [Countable α] [MeasurableSingletonClass α]
+    (m1 m2 : Measure (ℕ → α)) [IsProbabilityMeasure m1] [IsProbabilityMeasure m2]
+    (h : ∀ (n : ℕ) (y : Fin (n + 1) → α),
+      m1 {p | ∀ k : Fin (n + 1), p k.1 = y k} = m2 {p | ∀ k : Fin (n + 1), p k.1 = y k}) :
+    m1 = m2 := by
+  refine ext_of_generate_finite (segCyls α) pi_eq_generate_segCyls
+    (isPiSystem_segCyls α) ?_ (by simp)
+  rintro _ ⟨n, y, rfl⟩
+  cases n with
+  | zero =>
+    have : segCyl 0 y = Set.univ := by ext p; simp [segCyl]
+    rw [this]; simp
+  | succ n =>
+    have : segCyl (n + 1) y =
+        {p | ∀ k : Fin (n + 1), p k.1 = (fun k : Fin (n + 1) => y k.1) k} := by
+      ext p
+      simp only [segCyl, Set.mem_setOf_eq]
+      exact ⟨fun hp k => hp k.1 k.2, fun hp k hk => hp ⟨k, hk⟩⟩
+    rw [this]
+    exact h n _
+
+/-- Reader C's annealed law is a probability measure (the bind of its quenched family). -/
+lemma annealedC_measure {d : ℕ} (μ : Measure (ReaderC.Row d)) [IsProbabilityMeasure μ]
+    (Q : ReaderC.Site d → ReaderC.Env d → Measure (ReaderC.Path d))
+    (hQ : ReaderC.IsQuenchedFamily Q) :
+    IsProbabilityMeasure ((ReaderC.envLaw μ).bind (Q 0)) ∧
+      ∀ S, MeasurableSet S → (ReaderC.envLaw μ).bind (Q 0) S = ReaderC.annealed μ Q 0 S := by
+  have hQm : Measurable (Q 0) := Measure.measurable_of_measurable_coe _ (hQ 0).2
+  have hMB : ∀ S, MeasurableSet S → (ReaderC.envLaw μ).bind (Q 0) S = ReaderC.annealed μ Q 0 S :=
+    fun S hS => Measure.bind_apply hS hQm.aemeasurable
+  refine ⟨⟨?_⟩, hMB⟩
+  rw [hMB _ MeasurableSet.univ]
+  unfold ReaderC.annealed
+  calc ∫⁻ ω, Q 0 ω Set.univ ∂(ReaderC.envLaw μ) = ∫⁻ _, 1 ∂(ReaderC.envLaw μ) :=
+        lintegral_congr fun ω => by
+          have := ((hQ 0).1 ω).1
+          exact measure_univ
+    _ = 1 := by rw [lintegral_one, measure_univ]
+
+lemma measurableSet_pcyl {d : ℕ} (n : ℕ) (y : Fin (n + 1) → Fin d → ℤ) :
+    MeasurableSet {p : ℕ → Fin d → ℤ | ∀ k : Fin (n + 1), p k.1 = y k} := by
+  have : {p : ℕ → Fin d → ℤ | ∀ k : Fin (n + 1), p k.1 = y k} =
+      ⋂ k : Fin (n + 1), (fun p : ℕ → Fin d → ℤ => p k.1) ⁻¹' {y k} := by
+    ext p; simp
+  rw [this]
+  exact MeasurableSet.iInter fun k => measurable_pi_apply k.1 (measurableSet_singleton _)
+
+/-- The frozen zero-one annealed law has reader C's cylinder values (the one missing fact
+behind `BridgeC_ZO`; `bridgeC_ZO_of_cyl` proves `BridgeC_ZO` from it). -/
+def CylC_ZO : Prop :=
+  ∀ (d : ℕ) (μ : Measure (ReaderC.Row d)) [IsProbabilityMeasure μ] (n : ℕ)
+    (y : Fin (n + 1) → Fin d → ℤ),
+    OAI.DirectionalZeroOne.annealed (μ.map rowZO) 0 {p | ∀ k : Fin (n + 1), p k.1 = y k} =
+      ∫⁻ ω, ENNReal.ofReal ((if y 0 = 0 then (1 : ℝ) else 0) *
+        ∏ k : Fin n, ReaderC.stepProb ω (y k.castSucc) (y k.succ)) ∂(ReaderC.envLaw μ)
+
+/-- The frozen transience annealed law has reader C's cylinder values. -/
+def CylC_DT : Prop :=
+  ∀ (d : ℕ) (μ : Measure (ReaderC.Row d)) [IsProbabilityMeasure μ] (n : ℕ)
+    (y : Fin (n + 1) → Fin d → ℤ),
+    OAI.DirectionalTransience.annealedLaw (μ.map rowDT) {p | ∀ k : Fin (n + 1), p k.1 = y k} =
+      ∫⁻ ω, ENNReal.ofReal ((if y 0 = 0 then (1 : ℝ) else 0) *
+        ∏ k : Fin n, ReaderC.stepProb ω (y k.castSucc) (y k.succ)) ∂(ReaderC.envLaw μ)
+
+theorem bridgeC_ZO_of_cyl (h : CylC_ZO) : BridgeC_ZO := by
+  intro d μ _ Q hQ B hB
+  obtain ⟨hP, hMB⟩ := annealedC_measure μ Q hQ
+  have hEq : (ReaderC.envLaw μ).bind (Q 0) =
+      OAI.DirectionalZeroOne.annealed (μ.map rowZO) 0 :=
+    ext_of_cyl _ _ fun n y => by
+      rw [hMB _ (measurableSet_pcyl n y), h d μ n y]
+      unfold ReaderC.annealed
+      exact lintegral_congr fun ω => ((hQ 0).1 ω).2 n y
+  rw [← hMB B hB, hEq]
+
+theorem bridgeC_DT_of_cyl (h : CylC_DT) : BridgeC_DT := by
+  intro d μ _ Q hQ B hB
+  obtain ⟨hP, hMB⟩ := annealedC_measure μ Q hQ
+  have hEq : (ReaderC.envLaw μ).bind (Q 0) =
+      OAI.DirectionalTransience.annealedLaw (μ.map rowDT) :=
+    ext_of_cyl _ _ fun n y => by
+      rw [hMB _ (measurableSet_pcyl n y), h d μ n y]
+      unfold ReaderC.annealed
+      exact lintegral_congr fun ω => ((hQ 0).1 ω).2 n y
+  rw [← hMB B hB, hEq]
 
 /-! ## Zero-one law: closed modulo the bridges -/
 
@@ -592,6 +764,18 @@ theorem closure_C_ballistic (hBr : BridgeC_DT) :
   refine ⟨c, hc, hev.mono fun n hn => ?_⟩
   simpa only [ReaderC.dot, div_eq_inv_mul] using hn
 
+/-! ## Reader C through the cylinder Props (weaker hypotheses than the bridges) -/
+
+theorem closure_C_zeroone_cyl (h : CylC_ZO) : type_of% @ReaderC.zeroOne_main :=
+  closure_C_zeroone (bridgeC_ZO_of_cyl h)
+
+theorem closure_C_main_cyl (h : CylC_DT) : type_of% @ReaderC.directional_implies_velocity :=
+  closure_C_main (bridgeC_DT_of_cyl h)
+
+theorem closure_C_ballistic_cyl (h : CylC_DT) :
+    type_of% @ReaderC.directional_implies_ballistic :=
+  closure_C_ballistic (bridgeC_DT_of_cyl h)
+
 end DirectionalClosure
 
 #print axioms DirectionalClosure.closure_A_unique
@@ -606,6 +790,12 @@ end DirectionalClosure
 #print axioms DirectionalClosure.closure_B_ballistic
 #print axioms DirectionalClosure.closure_C_main
 #print axioms DirectionalClosure.closure_C_ballistic
+#print axioms DirectionalClosure.closure_C_zeroone_cyl
+#print axioms DirectionalClosure.closure_C_main_cyl
+#print axioms DirectionalClosure.closure_C_ballistic_cyl
+#print axioms DirectionalClosure.bridgeC_ZO_of_cyl
+#print axioms DirectionalClosure.bridgeC_DT_of_cyl
+#print axioms DirectionalClosure.ext_of_cyl
 #print axioms DirectionalClosure.annealed_isProb
 #print axioms DirectionalClosure.annealedLaw_isProb
 #print axioms DirectionalClosure.strictEllipticity_nonvacuous
