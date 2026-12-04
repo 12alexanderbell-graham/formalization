@@ -46,7 +46,7 @@ The hard part was a polynomial-time unary-to-binary length header. Before writin
    - `msb_pair`: `msbF (pairBits p) = encPair p`;
    - `pairC`, `inNP_C`, `cookLevin_C`.
    Checked here against `Mock.OAI`, a verbatim copy of OpenAI's `encodeWord`, `pairBits`, `NPVerifier` and `InNP` (from `OAI/Computability/BinPacking/Model.lean`): `inNP_C` uses standard axioms. `cookLevin_C` is `CookLevinFrozen.cookLevin_ugt` applied to it, as in `UGamesNP.cookLevin_A`.
-4. **`IndepSetsNPB`** (O105 reader B): `lsb_pair`, `pairB`, `inNP_B`, then `closure_B_reading_abstract_distinguish`. That closure composes OpenAI's Cook–Levin to the frozen `formulaBits`, the frozen `mainTheoremReal`, and run 0228Z's `outB_proved`.
+4. **`IndepSetsNPB`** (O105 reader B): `lsb_pair`, `pairB`, `inNP_B`, then `closure_B_reading_abstract_distinguish`. That closure composes OpenAI's Cook–Levin to the frozen `formulaBits`, the frozen `mainTheoremReal`, and run 0228Z's `outB_proved`. Checked here against `Mock.IS` (`Mock.OAI`, `cookLevin_is` as `sorry`, and a copy of `IndepSetsNP.toWord`), with `Readings.indepsets`, the frozen challenge, `IndepSets`, `FiniteAlphabet`, `TransA` and `TransB` compiled here: no errors; `inNP_B` uses standard axioms, and the closure uses standard axioms plus `sorryAx` from the mock's `cookLevin_is` and the frozen `mainTheoremReal`.
 5. **Manifest:** new line `O-cooklevin-bin` (O-cooklevin's modules plus `StackMachines2`, `StackMachines3`, `TransA`, `TransB` and the three new modules). It is a separate line, so a failure cannot change O-cooklevin's record. `check_manifest.py` returned OK. Dispatched as 47328241373 at a9fdefe4.
 6. **CI repair, annex LIV (`external.yml`, leanchecker shards).** Data from the last 15 external runs:
    - all 319 passing shard jobs finished within 34 minutes;
@@ -56,6 +56,8 @@ The hard part was a polynomial-time unary-to-binary length header. Before writin
    - the first attempt now stops at 42 minutes, keeps its log, and prints memory, swap, disk and the largest process every two minutes;
    - a second attempt of the same shard runs in the same job.
    A genuine kernel rejection fails both attempts, so the job fails as before. Nothing is skipped.
+
+7. **Lines left without a full replay record by the push-triggered full re-replay of 2026-12-03** (external.yml 47140047303, cut by runner shutdowns): the regenerated status page lists 18 lines as FAILED (no FAIL line, infrastructure) or PARTIAL (leanchecker not run). They were re-dispatched together as 47330185594 (`dispatch.sh`). This run is also the first test of the shard-retry change.
 
 ## Measure
 - Judgment links closed by the binding replay this run: 1 (O105 reader A, abstract NP-hardness; O-cooklevin, leanchecker 4/4).
@@ -74,4 +76,5 @@ The hard part was a polynomial-time unary-to-binary length header. Before writin
   - If a module failed: fix it from the log. The pin project at `/home/claude/ext/pin` holds a partial OpenAI build.
 - O105 colouring readings (reader A `reading_abstract_coloring_np_hard`, reader B `reading_abstract_coloring`). Both need a decider that runs the reduction, calls the solver, and checks the colouring. The general tool is a TM2 combinator `x ↦ (f x, x)` ("keep the input"), plus a polynomial-time checker for "this word encodes a proper c-colouring of this graph". The mathematics is already settled: with δ = 1/(c+1) < 1/3, a NO graph has no proper c-colouring, because some colour class would have at least n/c > δn vertices.
 - O155 "implies P = NP" readings: the input/output bridges (`BridgeA_ugc`, …), with `cookLevin_A`, `cookLevin_B` and `cookLevin_C` now in hand.
+- Read external.yml 47330185594 (18 lines re-replayed after 47140047303's infrastructure losses), regenerate `validation/EXTERNAL_REPLAY_STATUS.md`, and re-run only shards lost in both attempts.
 - Check the effect of the leanchecker-shard change on the next external runs.
