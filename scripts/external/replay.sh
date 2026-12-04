@@ -292,31 +292,6 @@ run_leanchecker() {
   echo "leanchecker: replayed $LC_TOTAL modules, batches of $LC_BATCH, $LC_JOBS at a time ($LC_RETRIED re-run singly after a batch failure): OK"
 }
 
-# Shard mode (LC_SHARD=k/n, Alexander 2026-11-26: "shard leanchecker over several GitHub jobs"): rebuild
-# (a no-op on the build directory restored from the replay job), then leanchecker on modules number
-# k, k+n, k+2n, ... of the closure (plus the program's extra modules), and stop. Compare, axioms and nanoda
-# are the replay job's; a shard only adds the second kernel's replay of its slice.
-if [ -n "${LC_SHARD:-}" ]; then
-  k=${LC_SHARD%/*}; n=${LC_SHARD#*/}
-  for e in ${EXTRA:-}; do
-    mod=${e%%=*}; file=${e#*=}; rel=${mod//.//}.lean
-    mkdir -p "$(dirname "$rel")"; cp "$OLDPWD_SRC/$file" "$rel" 2>/dev/null || cp "$file" "$rel"
-  done
-  ALL=$(cat closure_modules.txt; for e in ${EXTRA:-}; do echo "${e%%=*}"; done)
-  # shellcheck disable=SC2086
-  lake build $ALL > build.log 2>&1 || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
-  echo "shard build: $(grep -c 'Built ' build.log || true) modules (re)built, the rest from the restored build"
-  SLICE=$(printf '%s\n' $ALL | awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1')
-  echo "leanchecker shard $k/$n: $(printf '%s\n' $SLICE | wc -l) of $(printf '%s\n' $ALL | wc -l) modules"
-  # shellcheck disable=SC2086
-  [ -z "$SLICE" ] || run_leanchecker $SLICE
-  echo "== leanchecker shard $k/$n PASSED"
-  exit 0
-fi
-
-# 1-2. compare challenge declarations with the solution's; axioms of the targets
-# On failure print the errors themselves, not only the tail: the O-qrh run 45962257301 showed only the names of
-# three failing modules of an outside package, its errors being thousands of lines above the tail.
 # Run 2026-12-04T1628Z (annex LIV): the replay job of O-maxcut-b (run 47363858563) lost its runner 55 min in ("The
 # hosted runner lost communication with the server", log BlobNotFound), the same silent loss the leanchecker shards
 # showed under swap thrash (run 2026-12-02T0628Z), while each of its 26 program modules elaborates here in under a
@@ -344,8 +319,6 @@ build_watchdog() {
     fi
   done
 }
-: > build_watchdog_kills.txt
-build_watchdog & BUILD_WD=$!
 guarded_build() { # log target... : lake build, retried once when the watchdog killed a lean process
   local log=$1; shift
   lake build "$@" > "$log" 2>&1 && return 0
@@ -355,6 +328,40 @@ guarded_build() { # log target... : lake build, retried once when the watchdog k
   fi
   return 1
 }
+# Run 2026-12-04T1628Z, continued: the shard jobs rebuild the closure when the replay job left no artifact (its runner
+# was lost), and shard 4 of run 47363858563 lost its runner the same way 53 min in, while shard 3's monitor showed
+# one lean process at 11 GB RSS and 1.2-2.2 GB of swap in use during that build: two such modules elaborating at
+# once exceed the 16 GB runner. The shard build is guarded the same way.
+# Shard mode (LC_SHARD=k/n, Alexander 2026-11-26: "shard leanchecker over several GitHub jobs"): rebuild
+# (a no-op on the build directory restored from the replay job), then leanchecker on modules number
+# k, k+n, k+2n, ... of the closure (plus the program's extra modules), and stop. Compare, axioms and nanoda
+# are the replay job's; a shard only adds the second kernel's replay of its slice.
+if [ -n "${LC_SHARD:-}" ]; then
+  k=${LC_SHARD%/*}; n=${LC_SHARD#*/}
+  for e in ${EXTRA:-}; do
+    mod=${e%%=*}; file=${e#*=}; rel=${mod//.//}.lean
+    mkdir -p "$(dirname "$rel")"; cp "$OLDPWD_SRC/$file" "$rel" 2>/dev/null || cp "$file" "$rel"
+  done
+  ALL=$(cat closure_modules.txt; for e in ${EXTRA:-}; do echo "${e%%=*}"; done)
+  # shellcheck disable=SC2086
+  : > build_watchdog_kills.txt; build_watchdog & BUILD_WD=$!
+  # shellcheck disable=SC2086
+  guarded_build build.log $ALL || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
+  kill "$BUILD_WD" 2>/dev/null || true
+  echo "shard build: $(grep -c 'Built ' build.log || true) modules (re)built, the rest from the restored build"
+  SLICE=$(printf '%s\n' $ALL | awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1')
+  echo "leanchecker shard $k/$n: $(printf '%s\n' $SLICE | wc -l) of $(printf '%s\n' $ALL | wc -l) modules"
+  # shellcheck disable=SC2086
+  [ -z "$SLICE" ] || run_leanchecker $SLICE
+  echo "== leanchecker shard $k/$n PASSED"
+  exit 0
+fi
+
+# 1-2. compare challenge declarations with the solution's; axioms of the targets
+# On failure print the errors themselves, not only the tail: the O-qrh run 45962257301 showed only the names of
+# three failing modules of an outside package, its errors being thousands of lines above the tail.
+: > build_watchdog_kills.txt
+build_watchdog & BUILD_WD=$!
 guarded_build build.log "$SOL" "$CHAL" || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
 lake env lean --run "$HERE/compare_decls.lean" "$CHAL" "$SOL" "${THMS[@]}" > compare.log 2>&1 || {
   grep -v '^  •' compare.log | tail -40; echo "FAIL: compare"; exit 1; }
