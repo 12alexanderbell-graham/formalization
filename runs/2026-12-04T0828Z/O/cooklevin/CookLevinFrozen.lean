@@ -40,8 +40,8 @@ namespace CookLevinFrozen
 /-! ## OpenAI's unary formula code as `UnaryClauses` input -/
 
 /-- A clause of OpenAI's dense formulas as three (index, sign) pairs. -/
-def tup {n : ℕ} (c : Target.Clause n) : Fin 3 → ℕ × Bool :=
-  fun i => (c[i].variableIndex.val, c[i].positive)
+def tup {n : ℕ} (cl : OAI.BinPackingGames.Foundations.Target.Clause n) : Fin 3 → ℕ × Bool :=
+  fun i => (cl[i].variableIndex.val, cl[i].positive)
 
 theorem encodeWords_flatMap {α : Type} (f : α → List ℕ) : ∀ l : List α,
     Complexity.encodeWords (l.flatMap f) = l.flatMap (fun a => Complexity.encodeWords (f a))
@@ -51,13 +51,14 @@ theorem encodeWords_flatMap {α : Type} (f : α → List ℕ) : ∀ l : List α,
 
 theorem encodeWord_uw (n : ℕ) : Complexity.encodeWord n = uw n := rfl
 
-theorem clause_bits {n : ℕ} (c : Target.Clause n) :
-    Complexity.encodeWords (Complexity.clauseWords c) = clU (tup c) := by
+theorem clause_bits {n : ℕ} (cl : OAI.BinPackingGames.Foundations.Target.Clause n) :
+    Complexity.encodeWords (Complexity.clauseWords cl) = clU (tup cl) := by
   simp only [Complexity.clauseWords, Complexity.literalWords, Complexity.encodeWords_append]
-  simp [Complexity.encodeWords, encodeWord_uw, clU, litU, tup, List.append_assoc]
+  simp only [Complexity.encodeWords, encodeWord_uw, clU, litU, tup, List.append_assoc, List.append_nil]
+  rfl
 
 /-- OpenAI's unary code of a formula, as read by `UnaryClauses.fn_formula`. -/
-theorem bp_bits (φ : Target.Formula) :
+theorem bp_bits (φ : OAI.BinPackingGames.Foundations.Target.Formula) :
     Complexity.formulaBits φ =
       uw φ.variables ++ uw (φ.clauses.map tup).length ++ (φ.clauses.map tup).flatMap clU := by
   simp only [Complexity.formulaBits, Complexity.formulaWords, Complexity.encodeWords_append,
@@ -89,9 +90,9 @@ open OAI.UniqueGamesTheorem.BinaryFormula OAI.UniqueGamesTheorem.BinaryEncoding
 def P : Par := ⟨false, [true], [false]⟩
 
 /-- OpenAI's dense formula as a frozen sparse formula (index `i` becomes name `i`). -/
-def toUG (φ : Target.Formula) : Formula :=
-  ⟨φ.clauses.map fun c => #v[⟨c[0].variableIndex.val, c[0].positive⟩,
-    ⟨c[1].variableIndex.val, c[1].positive⟩, ⟨c[2].variableIndex.val, c[2].positive⟩]⟩
+def toUG (φ : OAI.BinPackingGames.Foundations.Target.Formula) : Formula :=
+  ⟨φ.clauses.map fun cl => #v[⟨cl[0].variableIndex.val, cl[0].positive⟩,
+    ⟨cl[1].variableIndex.val, cl[1].positive⟩, ⟨cl[2].variableIndex.val, cl[2].positive⟩]⟩
 
 /-- The concrete code the frozen `decodeFormula` inverts (as in run 0628Z's closure). -/
 def encLit (l : Literal) : List Bool := l.positive :: frameL l.name.bits
@@ -100,7 +101,7 @@ def encClause (cl : Clause) : List Bool := encLit cl[0] ++ encLit cl[1] ++ encLi
 
 def encClauses : List Clause → List Bool
   | [] => [false]
-  | c :: cs => true :: (encClause c ++ encClauses cs)
+  | cl :: cs => true :: (encClause cl ++ encClauses cs)
 
 theorem parseFrame_frame (bits rest : List Bool) :
     parseFrame (frameL bits ++ rest) = some (bits, rest) := by
@@ -136,7 +137,7 @@ theorem parseClause_enc (cl : Clause) (rest : List Bool) :
 theorem encClauses_length (cs : List Clause) : cs.length + 1 ≤ (encClauses cs).length := by
   induction cs with
   | nil => simp [encClauses]
-  | cons c cs ih => simp [encClauses]; omega
+  | cons cl cs ih => simp [encClauses]; omega
 
 theorem parseClauses_enc (cs : List Clause) (rest : List Bool) (fuel : ℕ) (h : cs.length < fuel) :
     parseClauses fuel (encClauses cs ++ rest) = some (cs, rest) := by
@@ -144,7 +145,7 @@ theorem parseClauses_enc (cs : List Clause) (rest : List Bool) (fuel : ℕ) (h :
   | nil =>
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp at h; omega⟩
     simp [encClauses, parseClauses]
-  | cons c cs ih =>
+  | cons cl cs ih =>
     obtain ⟨f, rfl⟩ : ∃ f, fuel = f + 1 := ⟨fuel - 1, by simp at h; omega⟩
     simp only [List.length_cons] at h
     simp [encClauses, parseClauses, List.append_assoc, parseClause_enc, ih f (by omega)]
@@ -157,33 +158,38 @@ theorem decodeFormula_enc (ψ : Formula) : decodeFormula (encClauses ψ.clauses)
   rw [h]
   rfl
 
-theorem encClauses_map {n : ℕ} (cs : List (Target.Clause n)) :
-    encClauses (cs.map fun c => #v[⟨c[0].variableIndex.val, c[0].positive⟩,
-      ⟨c[1].variableIndex.val, c[1].positive⟩, ⟨c[2].variableIndex.val, c[2].positive⟩]) =
+theorem encClauses_map {n : ℕ} (cs : List (OAI.BinPackingGames.Foundations.Target.Clause n)) :
+    encClauses (cs.map fun cl => #v[⟨cl[0].variableIndex.val, cl[0].positive⟩,
+      ⟨cl[1].variableIndex.val, cl[1].positive⟩, ⟨cl[2].variableIndex.val, cl[2].positive⟩]) =
       (cs.map tup).flatMap (clB P) ++ P.endm := by
   induction cs with
   | nil => rfl
-  | cons c cs ih =>
+  | cons cl cs ih =>
     simp only [List.map_cons, encClauses, ih, List.flatMap_cons]
     simp [encClause, encLit, clB, litB, tup, P, List.append_assoc]
 
 /-- **The translator on OpenAI's unary code**: it outputs the frozen code of `toUG φ`. -/
-theorem fn_bp (φ : Target.Formula) : fn P (Complexity.formulaBits φ) = encClauses (toUG φ).clauses := by
+theorem fn_bp (φ : OAI.BinPackingGames.Foundations.Target.Formula) : fn P (Complexity.formulaBits φ) = encClauses (toUG φ).clauses := by
   rw [bp_bits, fn_formula]
   simp [P, toUG, encClauses_map]
-  rfl
 
-theorem sat_iff (φ : Target.Formula) : (toUG φ).Satisfiable ↔ φ.Satisfiable := by
+theorem sat_iff (φ : OAI.BinPackingGames.Foundations.Target.Formula) : (toUG φ).Satisfiable ↔ φ.Satisfiable := by
+  have key : ∀ (b p : Bool), ((if p then b else !b) = true) ↔ b = p := by
+    intro b p; cases b <;> cases p <;> simp
   constructor
   · rintro ⟨a, ha⟩
-    refine ⟨fun i => a i.val, fun c hc => ?_⟩
-    have := ha _ (List.mem_map.2 ⟨c, hc, rfl⟩)
-    simpa [Clause.eval, Literal.eval, Target.Clause.eval, Target.Literal.eval] using this
+    refine ⟨fun i => a i.val, fun cl hcl => ?_⟩
+    have := ha _ (List.mem_map.2 ⟨cl, hcl, rfl⟩)
+    simp only [Clause.eval, Literal.eval, Bool.or_eq_true, key] at this
+    simp only [OAI.BinPackingGames.Foundations.Target.Clause.eval, OAI.BinPackingGames.Foundations.Target.Literal.eval, Bool.or_eq_true, key]
+    simpa using this
   · rintro ⟨a, ha⟩
-    refine ⟨fun i => if h : i < φ.variables then a ⟨i, h⟩ else false, fun c hc => ?_⟩
-    obtain ⟨c, hc, rfl⟩ := List.mem_map.1 hc
-    have := ha c hc
-    simpa [Clause.eval, Literal.eval, Target.Clause.eval, Target.Literal.eval] using this
+    refine ⟨fun i => if h : i < φ.variables then a ⟨i, h⟩ else false, fun C hC => ?_⟩
+    obtain ⟨cl, hcl, rfl⟩ := List.mem_map.1 hC
+    have := ha cl hcl
+    simp only [OAI.BinPackingGames.Foundations.Target.Clause.eval, OAI.BinPackingGames.Foundations.Target.Literal.eval, Bool.or_eq_true, key] at this
+    simp only [Clause.eval, Literal.eval, Bool.or_eq_true, key]
+    simpa using this
 
 /-- The translator as a polynomial-time computation from OpenAI's unary code. -/
 noncomputable def translator : Turing.TM2ComputableInPolyTime Complexity.formulaBits
@@ -197,8 +203,8 @@ verifier in OpenAI's sense reduces, by a polynomial-time `FinTM2` with finite st
 `OAI.UniqueGamesTheorem.BinaryLanguage.language`, the 3SAT language of the frozen `theorem11`. -/
 theorem cookLevin_ugt (L : List Bool → Prop) (hL : Complexity.CookLevin.InNP L) :
     ∃ (r : List Bool → List Bool)
-      (c : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) (id : List Bool → List Bool) r),
-      (∀ k, Finite (c.tm.Γ k)) ∧ ∀ x, L x ↔ OAI.UniqueGamesTheorem.BinaryLanguage.language (r x) := by
+      (cl : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) (id : List Bool → List Bool) r),
+      (∀ k, Finite (cl.tm.Γ k)) ∧ ∀ x, L x ↔ OAI.UniqueGamesTheorem.BinaryLanguage.language (r x) := by
   obtain ⟨src, hfin⟩ := Complexity.CookLevin.Completeness.threeSATReduction L hL
   refine ⟨_, TM2Compose.Poly'.compPoly src.computation UG.translator,
     compPoly_finite _ _ hfin (sm_finite UG.P), fun x => ?_⟩
@@ -217,13 +223,13 @@ open OAI.LargeIndependentSets
 /-- Output code: the framed clause count first, the framed length 3 before each clause, no end mark. -/
 def P : Par := ⟨true, frameL [true, true], []⟩
 
-def lit {n : ℕ} (l : Target.Literal n) : Literal := ⟨l.variableIndex.val, l.positive⟩
+def lit {n : ℕ} (l : OAI.BinPackingGames.Foundations.Target.Literal n) : Literal := ⟨l.variableIndex.val, l.positive⟩
 
 /-- OpenAI's dense formula as a frozen independent-sets formula (three literals per clause). -/
-def toIS (φ : Target.Formula) : Formula :=
-  ⟨φ.clauses.map fun c => [lit c[0], lit c[1], lit c[2]], by
+def toIS (φ : OAI.BinPackingGames.Foundations.Target.Formula) : Formula :=
+  ⟨φ.clauses.map fun cl => [lit cl[0], lit cl[1], lit cl[2]], by
     intro C hC
-    obtain ⟨c, -, rfl⟩ := List.mem_map.1 hC
+    obtain ⟨cl, -, rfl⟩ := List.mem_map.1 hC
     simp⟩
 
 theorem frame_eq : ∀ x : List Bool, frame x = frameL x
@@ -234,37 +240,36 @@ theorem bits_three : Nat.bits 3 = [true, true] := by
   rw [show (3 : ℕ) = 2 * 1 + 1 by rfl, Nat.bit1_bits, show (1 : ℕ) = 2 * 0 + 1 by rfl, Nat.bit1_bits]
   rfl
 
-theorem clauses_map {n : ℕ} (cs : List (Target.Clause n)) :
-    (cs.map fun c => [lit c[0], lit c[1], lit c[2]]).flatMap clauseBits = (cs.map tup).flatMap (clB P) := by
+theorem clauses_map {n : ℕ} (cs : List (OAI.BinPackingGames.Foundations.Target.Clause n)) :
+    (cs.map fun cl => [lit cl[0], lit cl[1], lit cl[2]]).flatMap clauseBits = (cs.map tup).flatMap (clB P) := by
   induction cs with
   | nil => rfl
-  | cons c cs ih =>
+  | cons cl cs ih =>
     simp only [List.map_cons, List.flatMap_cons, ih]
     simp [clauseBits, nameBits, literalBits, frame_eq, bits_three, clB, P, litB, tup, lit,
       List.append_assoc]
 
 /-- **The translator on OpenAI's unary code**: it outputs the frozen `formulaBits` of `toIS φ`. -/
-theorem fn_bp (φ : Target.Formula) : fn P (Complexity.formulaBits φ) = formulaBits (toIS φ) := by
+theorem fn_bp (φ : OAI.BinPackingGames.Foundations.Target.Formula) : fn P (Complexity.formulaBits φ) = formulaBits (toIS φ) := by
   rw [bp_bits, fn_formula]
   simp [P, toIS, formulaBits, nameBits, frame_eq, clauses_map]
-  rfl
 
-theorem sat_iff (φ : Target.Formula) : (toIS φ).Satisfiable ↔ φ.Satisfiable := by
+theorem sat_iff (φ : OAI.BinPackingGames.Foundations.Target.Formula) : (toIS φ).Satisfiable ↔ φ.Satisfiable := by
   have key : ∀ (b p : Bool), ((if p then b else !b) = true) ↔ b = p := by
     intro b p; cases b <;> cases p <;> simp
   constructor
   · rintro ⟨a, ha⟩
-    refine ⟨fun i => a i.val, fun c hc => ?_⟩
-    have := ha _ (List.mem_map.2 ⟨c, hc, rfl⟩)
+    refine ⟨fun i => a i.val, fun cl hc => ?_⟩
+    have := ha _ (List.mem_map.2 ⟨cl, hc, rfl⟩)
     simp only [List.mem_cons, List.not_mem_nil, or_false, exists_eq_or_imp, exists_eq_left,
       lit] at this
-    simp only [Target.Clause.eval, Target.Literal.eval, Bool.or_eq_true, key]
+    simp only [OAI.BinPackingGames.Foundations.Target.Clause.eval, OAI.BinPackingGames.Foundations.Target.Literal.eval, Bool.or_eq_true, key]
     tauto
   · rintro ⟨a, ha⟩
     refine ⟨fun i => if h : i < φ.variables then a ⟨i, h⟩ else false, fun C hC => ?_⟩
-    obtain ⟨c, hc, rfl⟩ := List.mem_map.1 hC
-    have := ha c hc
-    simp only [Target.Clause.eval, Target.Literal.eval, Bool.or_eq_true, key] at this
+    obtain ⟨cl, hc, rfl⟩ := List.mem_map.1 hC
+    have := ha cl hc
+    simp only [OAI.BinPackingGames.Foundations.Target.Clause.eval, OAI.BinPackingGames.Foundations.Target.Literal.eval, Bool.or_eq_true, key] at this
     simp only [List.mem_cons, List.not_mem_nil, or_false, exists_eq_or_imp, exists_eq_left, lit,
       Fin.is_lt, dite_true, Fin.eta]
     tauto
@@ -279,8 +284,8 @@ verifier in OpenAI's sense reduces, by a polynomial-time `FinTM2` with finite st
 the frozen `formulaBits` code, to satisfiability of frozen independent-sets formulas. -/
 theorem cookLevin_is (L : List Bool → Prop) (hL : Complexity.CookLevin.InNP L) :
     ∃ (r : List Bool → OAI.LargeIndependentSets.Formula)
-      (c : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) OAI.LargeIndependentSets.formulaBits r),
-      (∀ k, Finite (c.tm.Γ k)) ∧ ∀ x, L x ↔ (r x).Satisfiable := by
+      (cl : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) OAI.LargeIndependentSets.formulaBits r),
+      (∀ k, Finite (cl.tm.Γ k)) ∧ ∀ x, L x ↔ (r x).Satisfiable := by
   obtain ⟨src, hfin⟩ := Complexity.CookLevin.Completeness.threeSATReduction L hL
   refine ⟨_, TM2Compose.Poly'.compPoly src.computation IS.translator,
     compPoly_finite _ _ hfin (sm_finite IS.P), fun x => ?_⟩

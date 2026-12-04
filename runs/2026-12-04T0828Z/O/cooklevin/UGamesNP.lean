@@ -36,19 +36,23 @@ noncomputable def pairB : TM2ComputableInPolyTime Complexity.CookLevin.pairBits 
       rw [PairCode.pairF_code]
       rfl
 
+/-- Reader A's one-bit output code `encBool b = [b]` is OpenAI's `fun bit => [bit]`. -/
+def recode {α : Type} {ea : α → List Bool} {f : α → Bool}
+    (h : TM2ComputableInPolyTime ea ReaderA.encBool f) : TM2ComputableInPolyTime ea (fun b : Bool => [b]) f :=
+  { toTM2ComputableAux := h.toTM2ComputableAux, time := h.time, outputsFun := h.outputsFun }
+
 theorem pairA_finite : ∀ k, Finite (pairA.tm.Γ k) := fun _ => by change Finite Bool; infer_instance
 theorem pairB_finite : ∀ k, Finite (pairB.tm.Γ k) := fun _ => by change Finite Bool; infer_instance
 
 /-- **Reader A's NP is contained in OpenAI's NP.** -/
 theorem inNP_A (L : Set (List Bool)) (h : ReaderA.InNP L) : Complexity.CookLevin.InNP (fun x => x ∈ L) := by
   obtain ⟨q, V, ⟨M, hM⟩, hq⟩ := h
-  have hC := CookLevinFrozen.compPoly_finite pairA M pairA_finite hM
+  have hC := CookLevinFrozen.compPoly_finite pairA (recode M) pairA_finite hM
   refine ⟨{ witnessBound := q
             verify := V
-            computation := Poly'.compPoly pairA M
+            computation := Poly'.compPoly pairA (recode M)
             finiteAlphabet := fun k => @Fintype.ofFinite _ (hC k) }, fun x => ?_⟩
-  rw [hq x]
-  rfl
+  exact hq x
 
 /-- **Reader B's NP is contained in OpenAI's NP.** -/
 theorem inNP_B (L : List Bool → Prop) (h : ReaderB.InNP L) : Complexity.CookLevin.InNP L := by
@@ -58,8 +62,7 @@ theorem inNP_B (L : List Bool → Prop) (h : ReaderB.InNP L) : Complexity.CookLe
             verify := V
             computation := Poly'.compPoly pairB M
             finiteAlphabet := fun k => @Fintype.ofFinite _ (hC k) }, fun x => ?_⟩
-  rw [hq x]
-  rfl
+  exact hq x
 
 /-- **Cook–Levin in reader A's model, to the frozen Unique Games 3SAT.** -/
 theorem cookLevin_A (L : Set (List Bool)) (h : ReaderA.InNP L) :

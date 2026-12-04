@@ -59,8 +59,7 @@ theorem inNP_A (L : Set (List Bool)) (h : ReaderA.InNP L) :
             verify := fun p => V (ReaderA.pairEncode p.1 p.2)
             computation := Poly'.compPoly pairA M
             finiteAlphabet := fun k => @Fintype.ofFinite _ (hC k) }, fun x => ?_⟩
-  rw [hq x]
-  rfl
+  exact hq x
 
 /-- **Closure of reader A's `reading_abstract_distinguish_np_hard`, no named bridge.** -/
 theorem closure_A_reading_abstract_distinguish_np_hard :
