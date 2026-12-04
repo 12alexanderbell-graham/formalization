@@ -80,3 +80,7 @@ The hard part was pass 2. An edge costs `O(log n)` output symbols, so no potenti
 - Reader B's `reading_minuncut_2cnf_approx` ("a C-approximation implies P = NP") and `reading_minuncut_c_approx` next. Each needs a checker: count the violated clauses or the uncut edges of the algorithm's answer, then compare with `C·k`, like `MaxCutB.chk`. It also needs reader B's 3SAT to reach `BridgeB_cookLevin`'s binary 3SAT; `InB.T` is the input map, but it must be made total onto frozen formula words (see the PROMPT working note).
 - Reader B's VC readings next. Both `reading_vc_gap` (frozen `explicit_cover_gap`, GapReduction, so `InB.T` serves as input) and `reading_vc_hardness` need an `ExplicitGraph.bits` (edge list) to upper-triangle converter. That is a membership search per pair, so use fuel-guarded binary comparisons as in `MaxCutAP2`. The hardness reading can use the gap route with a popcount checker, like Max-Cut's `chk`.
 - Then DFVS and UG for reader B. For each, check first whether its frozen reduction is GapReduction-style (use `InB.T`) or typed (use a total transducer like `MinUncutB.tr`).
+
+## End
+- Status page regenerated at 18:22Z: PASSED 225, RUNNING 17, FAILED 5, NONE 1. O-minuncut-2cnf 47395692578 was in its replay job at 18:24Z.
+- `EXTERNAL_LOCK` released at 18:24Z. The heartbeat loop was stopped.
