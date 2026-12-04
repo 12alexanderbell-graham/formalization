@@ -51,6 +51,10 @@ echo "== auditor manifest lines (apply when holding EXTERNAL_LOCK, then check_ma
 python3 scripts/external/pending_manifest.py . || true
 # Run 2026-12-04T0228Z (annex LIV): auditors' other proposed record updates (EXTERNAL_O rows, blocker lines, PROMPT notes).
 python3 scripts/external/pending_records.py . || true
+# Run 2026-12-04T1828Z (annex LIV): lost leanchecker shards (no log, step without conclusion) were re-run by hand each
+# run, one run at a time; re-run every recent run whose only failures are lost shards (superseded runs skipped).
+echo "== lost leanchecker shards (re-run)"
+scripts/external/rerun_lost.sh 40 || true
 
 echo "== Lean"
 if ! command -v lake >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/lake" ]; then

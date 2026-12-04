@@ -1506,3 +1506,10 @@
 - O155: reader B's `reading_minuncut_main` closed in Lean (`O/minuncutB/`: output converter, total input transducer, glue, `FinalMU`, `BindMU`); line O-minuncut-b 47389492506.
 - PROMPT working note: translators in front of typed frozen reductions must be total. Run README `runs/2026-12-04T1628Z/README.md`.
 - O-maxcut-a, O-minuncut-b, O-inb PASSED match, axioms, nanoda (leanchecker running). O155: reader B's `reading_minuncut_2cnf` closed in Lean (`O/minuncutB/C2*.lean`, `Glue2CNF.lean`, `Bind2CNF.lean`; the release's uncovered cor:min-2cnf-deletion derived from the frozen theorem); line O-minuncut-2cnf 47395692578. Status page regenerated (PASSED 225).
+
+## 2026-12-04T1828Z (scheduled; holder of `EXTERNAL_LOCK` from 18:29Z)
+- Read: O-minuncut-2cnf PASSED (leanchecker 4/4); O-maxcut-b, O-maxcut-a, O-minuncut-b, O-inb leanchecker 4/4 after three lost shards were re-run.
+- O155: reader B's `reading_minuncut_c_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncutB/`: `IfaceC`, `GlueC`, `InT`, `OutG*`, `ChkU*`, `FinalC`, `BindC`); line O-minuncut-capx 47404460052 PASSED with leanchecker 4/4.
+- O155: reader B's `reading_minuncut_2cnf_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`: `Iface2A`, `Glue2A`, `C2G`, `Pop*`, `Final2A`, `Bind2A`); line O-minuncut-2cnfx 47410325339.
+- O155: reader B's `reading_vc_gap` reduced to one converter (`runs/2026-12-04T1828Z/O/vcB/IfaceVC.lean`, `GlueVC.lean`); converter machine and part of its run proof (`CV*.lean`), unfinished.
+- `scripts/external/rerun_lost.sh` (re-runs lost leanchecker shards; called by `start_run.sh`). EXTERNAL_O O155 row, status page regenerated. Run README `runs/2026-12-04T1828Z/README.md`. Lock released.
