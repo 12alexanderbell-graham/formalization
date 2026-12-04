@@ -176,8 +176,25 @@ jobs:
           path: work/.lake/build
           key: ext-build-${{ matrix.name }}-${{ env.X_REV }}-${{ github.run_id }}
           restore-keys: ext-build-${{ matrix.name }}-${{ env.X_REV }}-
+      # Run 2026-12-04T1028Z (annex LIV): 16 of 335 shard jobs in the last 15 runs "lost their runner" (no log),
+      # every one 49-55 min after it started, while every one of 319 passing shards finished within 34 min, and
+      # 4 of 4 re-run shards passed. So a shard either finishes by about 34 min or hangs until the runner is lost.
+      # The first attempt is now stopped at 42 min (a stopped step keeps its log, with the memory lines below, so
+      # the hang can be located), and a second attempt runs in the same job (same build, same modules, same
+      # check: a genuine leanchecker rejection fails both attempts and the job). Nothing is skipped.
       - name: leanchecker on shard ${{ matrix.shard }} of 4
+        id: lc
+        timeout-minutes: 42
+        continue-on-error: true
         run: |
           echo "build artifact: ${{ steps.art.outcome }}; cache fallback: exact key hit = '${{ steps.restore.outputs.cache-hit }}', key = '${{ steps.restore.outputs.cache-matched-key }}'"
           du -sh work/.lake/build 2>/dev/null || echo "no build directory restored: this shard rebuilds the closure"
+          ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
+          LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+      - name: leanchecker on shard ${{ matrix.shard }} of 4, second attempt (only when the first did not pass)
+        if: steps.lc.outcome != 'success'
+        timeout-minutes: 60
+        run: |
+          echo "first attempt: ${{ steps.lc.outcome }}; running the same shard again"
+          ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
           LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
