@@ -49,7 +49,8 @@ The hard part was two polynomial-time machines that must halt on every word, not
    - The glue is done (`GlueA.lean`), with a new general tool `TM2Swap.swap` that swaps the two halves of a pair code.
    - The answer normalizer is done (`Norm*.lean`, `MaxCutA.norm`, `12|w| + 81` steps).
    - The graph half of the edge-list converter is done (`ConvAGraph.lean`: `toS`, `cut_eq`, `convOf`).
-   - Still missing: the edge-list machine (`EdgeMachine`). Its output is `O(log n)` per edge, so it needs a two-pass design (see Next).
+   - Pass 1 of the edge-list machine is done (`ConvAP1Machine.lean`, `ConvAP1.lean`: frame of `n` copied, one row marker and one `[true, x]` token per entry `j ≥ i`, `40|w| + 31` steps, `p1_valid`). `ConvAAssemble.lean` reduces `MaxCutA.conv` to one value of `MaxCutAConv.Pass2`.
+   - Still missing: pass 2 (tokens to reader A's edge list with two binary counters). Its output is `O(log n)` per edge, so a linear potential cannot bound it (see Next).
 5. **Annex LIV:** `compile_closure.sh` now warns on `Sym2.mk` applied to a pair and on `map Sym2.mk` (`sym2warn`). This is the second family where blind readers wrote the old uncurried form (O-planarl1 reader C, run 2026-12-03T0428Z). The warning flags every known occurrence.
 
 ## Measure
@@ -70,11 +71,8 @@ The hard part was two polynomial-time machines that must halt on every word, not
   - If PASSED (and later leanchecker 4/4): mark reader B's `reading_maxcut_main` CLOSED in `EXTERNAL_O.md`'s O155 row.
   - If FAILED: fix it from the log. The binding module is one line; the line's target is `OAI.OptimalMaxCut.main`, so the closure's use of it is a verified leaf.
 - Read O-ugames-bridgec 47356163837 (leanchecker) and the re-run shards of O-ugames-bridgea 47348303614. Once 47330185594 completes, re-run O-sqdiff with `rerun-failed-jobs` and regenerate the status page.
-- **The reader defect.** Record in `EXTERNAL_READERS.md`, and in the O155 row, that A's and C's simple-graph readings (and A's and B's simple UG instances) are weaker than the paper. Their closures prove weaker statements, so B's closure is the faithful one for Max-Cut. Re-check the UG closure's "no reader defect".
-- **Reader A's edge-list machine** (`ConvAGraph.lean`, `EdgeMachine`), in two passes:
-  1. Fork CONV's machine with the row walk skipping `i+1` entries, emitting one constant token per entry `j > i` plus row markers.
-  2. A token-to-edge-list machine with two LSB-first binary counters (`incL`, `inc_runs`), with a quadratic time bound.
-  Then a binding module (`OAI.OptimalMaxCut.main`, `UGamesBridgeCLA.bridgeA_cookLevin`) and a manifest line including `Closure.TM2Swap`.
+- **The reader defect.** Recorded in the O155 row and `EXTERNAL_BLOCKERS.md`: that A's and C's simple-graph readings (and A's and B's simple UG instances) are weaker than the paper. Their closures prove weaker statements, so B's closure is the faithful one for Max-Cut. Re-check the UG closure's "no reader defect".
+- **Reader A's pass 2** (`ConvAAssemble.lean`: a value of `MaxCutAConv.Pass2`, i.e. `F (MaxCutAP1.p1Out G) = ReaderA.encSGraph (toS G)`, polynomial on every word). Copy the frame of `n`; two LSB-first binary counters `I` (row) and `J` (column), `J := I` at each row marker; on `[true, true]` write `true :: frame i.bits ++ frame j.bits`; increment `J` per token (`incL`, `inc_runs`). The time bound needs a potential that includes a budget for counter lengths (counters ≤ input length), or a direct step count. Then `MaxCutA.conv := convOfPass2 P`, a binding module (`OAI.OptimalMaxCut.main`, `UGamesBridgeCLA.bridgeA_cookLevin`) and a manifest line including `Closure.TM2Swap`. Remember that A's reading is weaker than the paper (curried `Sym2.mk`).
 - Then the VC, Min-UnCut and DFVS P = NP readings, reader B first.
 
 ## End
