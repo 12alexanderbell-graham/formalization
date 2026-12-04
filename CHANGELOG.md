@@ -1478,3 +1478,9 @@
 - Target O, Cook–Levin link (O105, O155): OpenAI's bin-packing library proves Cook–Levin (unary 3SAT code); `UnaryClauses` (one polynomial-time stack machine, unary → framed-binary formula codes), `CookLevinFrozen.cookLevin_ugt` / `cookLevin_is` (every `CookLevin.InNP` language reduces to the frozen UG / independent-sets 3SAT), `PairCode` (verifier pair codes), `IndepSetsNP` (O105 reader A's abstract NP-hardness reading closed), `UGamesNP` (O155 readers A, B). All compiled at OpenAI's pin, standard axioms. New manifest line O-cooklevin, replay 47313713347.
 - Replays read: 47291313895 (O155 five lines PASSED match, axioms, nanoda; four lost leanchecker shards re-run at 10:00Z), 47262209222 (O-indepsets shard 3 PASSED, 4/4), 47276800580 (both lost shards PASSED on re-run; complete).
 - Records: corrections of "Cook–Levin absent from the release" (EXTERNAL_O O105, O155; two blocker lines; new tooling blocker line); annex LIV `scripts/external/release_search.py` and PROMPT working note. Run README `runs/2026-12-04T0828Z/README.md`.
+
+## 2026-12-04T1028Z (scheduled; holder of `LOCK` and `EXTERNAL_LOCK` from 10:31Z)
+- Replays read: O-cooklevin 47313713347 PASSED (match, axioms, nanoda, leanchecker 4/4 after one lost shard re-run); 47291313895 complete (O-ugames-dfvs shard 1 PASSED on its second re-run; five O155 lines leanchecker 4/4).
+- Target O: `PairCodeBin` (binary-length-header pair codes, compiled here), `IndepSetsNPB` (O105 reader B's abstract NP-hardness reading), `UGamesNPC` (O155 reader C's Cook–Levin); manifest line O-cooklevin-bin, replay 47328241373.
+- CI repair (annex LIV): `external.yml` leanchecker shard: first attempt stopped at 42 min with a memory monitor, second attempt in the same job.
+- Records: EXTERNAL_O O105 and O155 rows, two blocker lines, EXTERNAL_REPLAY_STATUS regenerated, PROMPT working notes (mock-module compile, shard retry). Run README `runs/2026-12-04T1028Z/README.md`.
