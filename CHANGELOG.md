@@ -1498,3 +1498,10 @@
 - O155: reader B's `reading_maxcut_main` closed in Lean (`runs/2026-12-04T1428Z/O/maxcutB/`: converter, cut checker, glue, `Final`, `Bind`); line O-maxcut-b 47363858563. Reader A's bridge started (`O/maxcutA/`: glue, `TM2Swap`, normalizer, graph half of the converter).
 - Reader defect proved: curried `Sym2.mk` (`O/ugames/Sym2Defect.lean`); `compile_closure.sh` warns on it (`sym2warn`).
 - O-ugames-bridgea's two lost leanchecker shards re-run. Status page regenerated (PASSED 224). Run README `runs/2026-12-04T1428Z/README.md`. Locks released.
+
+## 2026-12-04T1628Z (scheduled; holder of `EXTERNAL_LOCK` from 16:31Z)
+- O-maxcut-b: first dispatch lost its replay runner (47363858563); re-dispatched 47378916505 PASSED match, axioms, nanoda (leanchecker running). `scripts/external/replay.sh`: build-phase watchdog (heartbeat, kill the largest lean under 1000 MB available, one retry), also on the shard rebuild.
+- O155: reader A's pass 2 built (`runs/2026-12-04T1628Z/O/maxcutA/ConvAP2*.lean`, `MaxCutAP2`, fuel-guarded counters, 51(|w|+1)² steps); `MaxCutA.conv`, `FinalA`, `BindA`: reader A's `reading_maxcut_main` closed in Lean; line O-maxcut-a 47384914902.
+- O155: reader B's input bridge `InB.T` (`O/ugames/InB*.lean`); line O-inb 47386508812.
+- O155: reader B's `reading_minuncut_main` closed in Lean (`O/minuncutB/`: output converter, total input transducer, glue, `FinalMU`, `BindMU`); line O-minuncut-b 47389492506.
+- PROMPT working note: translators in front of typed frozen reductions must be total. Run README `runs/2026-12-04T1628Z/README.md`.
