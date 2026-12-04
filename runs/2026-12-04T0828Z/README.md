@@ -9,7 +9,10 @@
   - `CookLevinFrozen.cookLevin_is`: every NP language reduces to satisfiability of the frozen independent-sets formulas, output in the frozen `formulaBits`.
 - Reader A's O105 reading `reading_abstract_distinguish_np_hard` (the paper's abstract: for every 0 < δ < 1/3 it is NP-hard to tell three-colourable graphs from graphs with every independent set smaller than δ times the number of vertices) is closed with no named bridge (`IndepSetsNP`). The proof translates reader A's NP into OpenAI's (`PairCode`, `FiniteAlphabet.exists_finite`), then applies Cook–Levin, the frozen `mainTheoremReal`, and run 0228Z's output translator.
 
-**Weakest unchecked step:** the two files that import OpenAI's library (`CookLevinFrozen`, `IndepSetsNP`). Locally, the 112-module bin-packing Cook–Levin closure was still building at the pin when the run ended (two cores). The binding check is the replay of the new line `O-cooklevin` (external.yml 47308260244). Until it passes, these two theorems are written, not checked. `UnaryClauses` and `PairCode` compiled here with standard axioms.
+- Readers A and B of O155 have their NP inside OpenAI's (`UGamesNP.inNP_A`, `inNP_B`), so Cook–Levin holds in their models down to the frozen Unique Games 3SAT (`cookLevin_A`, `cookLevin_B`).
+- All of these compiled at OpenAI's pin against OpenAI's own library, with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). OpenAI's Cook–Levin closure (112 modules, built locally) has no `sorry`. The one exception is `closure_A_reading_abstract_distinguish_np_hard`, which rests on the frozen `mainTheoremReal`'s `sorry`; the replay replaces that `sorry` by OpenAI's proof.
+
+**Weakest unchecked step:** the binding replay of line `O-cooklevin`, which checks match, module axioms, nanoda and leanchecker (external.yml 47313713347, unread at the end of the run). Beyond that, the "implies P = NP" readings of O155 still need the open input/output bridges (`BridgeA_ugc`, …), and reader C's NP needs a pair-code variant with a binary header.
 
 ## Start
 - Scheduled run, 08:28Z. There was no `LOCK` or `EXTERNAL_LOCK` (run 0628Z released both). Both were taken at 08:31Z (5ab760e7), with `heartbeat.sh` loops.
@@ -41,16 +44,23 @@ The hardest part looked like writing a CSP → 3SAT translator. Before planning 
 5. **`IndepSetsNP`**:
    - `inNP_A`: reader A's `InNP` ⊆ OpenAI's `CookLevin.InNP`;
    - `closure_A_reading_abstract_distinguish_np_hard`.
-6. **Manifest**: new line `O-cooklevin`, the IS challenge compared, with OpenAI's Cook–Levin closure and the UG challenge copied with `@`. It is a separate line so a failure here cannot change O-indepsets' record. `check_manifest.py` returned OK. Dispatched external.yml 47308260244 at 195420a1.
+6. **`UGamesNP`** (O155): `recode`, `inNP_A`, `inNP_B` (readers A's and B's pair codes are `PairCode` instances), `cookLevin_A`, `cookLevin_B`.
+7. **Compiled at OpenAI's pin** (Lean 4.34.1, Mathlib d13f23b, OpenAI's library built locally in the pin project):
+   - `UnaryClauses`, `PairCode`, `CookLevinFrozen`, `IndepSetsNP` and `UGamesNP` all compiled;
+   - every theorem uses standard axioms only, except the reading closure, which rests on the frozen `sorry` as stated above.
+   Two errors came up on the way: Mathlib's cycle notation `c[…]` captured a variable named `c` (renamed to `cl`), and `rw` on beta-unreduced goals failed (replaced by `exact`).
+8. **Manifest**: new line `O-cooklevin`. The IS challenge is the compared statement, and OpenAI's Cook–Levin closure and the UG challenge are copied with `@`. It is a separate line, so a failure here cannot change O-indepsets' record. `check_manifest.py` returned OK.
+   - The first dispatch, 47308260244, was cancelled because it carried the pre-fix files.
+   - It was re-dispatched as 47313713347 at b6147fd6, with `UGamesNP` added.
 7. **Replays read**:
    - 47291313895: all seven lines PASSED match, axioms and nanoda, including O-ugames-maxcut, -minuncut and -dfvs, which were still running at 0628Z's end.
-     - Leanchecker on O-ugames-ugt: shards 1, 3 and 4 PASSED. Shard 2 lost its runner (no log, 55 min in). `rerun_seq.sh` was started to re-run it when the run completes.
-     - The other lines' shards PASSED or are running.
-   - 47276800580: O-kmedian-rec shard 2 and O-matchings-entb shard 1 had lost their runners, and both were re-run (`rerun-failed-jobs`, attempt 2).
+     - Leanchecker: four shards lost their runners (O-ugames-ugt 2, O-ugames-maxcut 4, O-ugames-vc 4, O-ugames-dfvs 1; no log, about 50 min in). `rerun_seq.sh` re-ran all four at 10:00Z (attempt 2, running at the end of the run). Every other shard PASSED.
+   - 47276800580: O-kmedian-rec shard 2 and O-matchings-entb shard 1 had lost their runners. Both were re-run (`rerun-failed-jobs`, attempt 2) and PASSED (09:26Z, 09:30Z), so the run is complete and green.
    - 47262209222: O-indepsets shard 3 PASSED on its third attempt (08:12Z), so O-indepsets has leanchecker 4/4.
 
 ## Measure
-- Judgment links closed by machine-checked statements (pending the O-cooklevin replay): 1 reading of O105 (reader A, abstract NP-hardness). The general Cook–Levin step for O105 and O155 is now reduced, in each reader's model, to that reader's pair-code translator.
+- Judgment links closed by statements compiled at the pin (the O-cooklevin replay is pending): 1 reading of O105 (reader A, abstract NP-hardness).
+- Cook–Levin in a reader's model, down to the frozen 3SAT: 3 reader models (O105 A; O155 A and B). Left: O105 B and O155 C, which need a binary-header pair code.
 - New general tools: 3 (`UnaryClauses`, `PairCode`, `release_search.py`).
 - Record errors found and corrected: 1 (three records said "Cook–Levin absent from the release").
 
@@ -59,9 +69,10 @@ The hardest part looked like writing a CSP → 3SAT translator. Before planning 
 - **Local builds of OpenAI library modules** go through the pin project (`OAI` symlink plus `[[lean_lib]]`, see the PROMPT note). On this 2-core session, a 112-module closure did not finish in the run. Dispatch the replay early, as was done here.
 
 ## Next
-- Read external.yml 47308260244 (O-cooklevin). If it PASSED, record O105 reader A's NP-hardness reading CLOSED and `cookLevin_ugt` / `cookLevin_is` checked, and update the O105/O155 rows. If a module failed, fix it at the pin; the local pin build of `OAI.Computability.BinPacking.CookLevin.Completeness` may still need to be rebuilt.
-- Read the O-ugames-ugt leanchecker shard 2 re-run (`rerun_seq.sh` on 47291313895), and message Alexander (L.2) when the UG line has leanchecker 4/4.
-- Read 47276800580 attempt 2 (O-kmedian-rec shard 2, O-matchings-entb shard 1).
+- Read external.yml 47313713347 (O-cooklevin).
+  - If it PASSED: record O105 reader A's NP-hardness reading as CLOSED, and `cookLevin_ugt`, `cookLevin_is`, `cookLevin_A` and `cookLevin_B` as replayed. Update the O105 and O155 rows.
+  - If a module failed: rebuild the pin project (`/home/claude/ext/pin`, see the PROMPT note; the OpenAI build takes over an hour on two cores) and fix it.
+- Read the attempt-2 leanchecker shards of 47291313895 (UG 2, Max-Cut 4, VC 4, DFVS 1). Message Alexander (L.2) when the UG line has leanchecker 4/4, together with the Cook–Levin correction.
 - O105 reader B's `reading_abstract_distinguish` (pair code `encNat |x| ++ x ++ w`: a `PairCode` variant with a binary length header, then as `IndepSetsNP` with `OutB`).
 - O155 "implies P = NP" readings: reader A's `InNP` is `encBoolPair` = `PairCode` with `e b = [true, b]`, `mk = [false]`. Then `cookLevin_ugt` plus the open input/output translators (`BridgeA_ugc`, …).
 
