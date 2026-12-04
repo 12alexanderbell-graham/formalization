@@ -1513,3 +1513,6 @@
 - O155: reader B's `reading_minuncut_2cnf_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`: `Iface2A`, `Glue2A`, `C2G`, `Pop*`, `Final2A`, `Bind2A`); line O-minuncut-2cnfx 47410325339 PASSED match, axioms, nanoda (leanchecker running).
 - O155: reader B's `reading_vc_gap` reduced to one converter (`runs/2026-12-04T1828Z/O/vcB/IfaceVC.lean`, `GlueVC.lean`); converter machine and part of its run proof (`CV*.lean`), unfinished.
 - `scripts/external/rerun_lost.sh` (re-runs lost leanchecker shards; called by `start_run.sh`). EXTERNAL_O O155 row, status page regenerated. Run README `runs/2026-12-04T1828Z/README.md`. Lock released.
+
+## 2026-12-04T2028Z (scheduled; auditor under run 1828Z's `EXTERNAL_LOCK` 20:28Z–20:52Z, holder from 21:02Z)
+- O152: reader C's `BridgeC_reg`, `BridgeC_poi` proved (`runs/2026-12-04T2028Z/O/threestateC/`: `LTDefs`, `Enc` (fork, 12 min), `Lift`, `Assemble`, `BridgeC`); the two frozen O152 models proved equal (`tc_advantage_eq`); reader C's supercritical closures unconditional. O-threestate-tc extended with the bridge modules (TC copies of run 2228Z's `Ordered*.lean`), dispatched 47425197848. Run README `runs/2026-12-04T2028Z/README.md`.
