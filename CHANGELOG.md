@@ -1510,6 +1510,6 @@
 ## 2026-12-04T1828Z (scheduled; holder of `EXTERNAL_LOCK` from 18:29Z)
 - Read: O-minuncut-2cnf PASSED (leanchecker 4/4); O-maxcut-b, O-maxcut-a, O-minuncut-b, O-inb leanchecker 4/4 after three lost shards were re-run.
 - O155: reader B's `reading_minuncut_c_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncutB/`: `IfaceC`, `GlueC`, `InT`, `OutG*`, `ChkU*`, `FinalC`, `BindC`); line O-minuncut-capx 47404460052 PASSED with leanchecker 4/4.
-- O155: reader B's `reading_minuncut_2cnf_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`: `Iface2A`, `Glue2A`, `C2G`, `Pop*`, `Final2A`, `Bind2A`); line O-minuncut-2cnfx 47410325339.
+- O155: reader B's `reading_minuncut_2cnf_approx` closed in Lean (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`: `Iface2A`, `Glue2A`, `C2G`, `Pop*`, `Final2A`, `Bind2A`); line O-minuncut-2cnfx 47410325339 PASSED match, axioms, nanoda (leanchecker running).
 - O155: reader B's `reading_vc_gap` reduced to one converter (`runs/2026-12-04T1828Z/O/vcB/IfaceVC.lean`, `GlueVC.lean`); converter machine and part of its run proof (`CV*.lean`), unfinished.
 - `scripts/external/rerun_lost.sh` (re-runs lost leanchecker shards; called by `start_run.sh`). EXTERNAL_O O155 row, status page regenerated. Run README `runs/2026-12-04T1828Z/README.md`. Lock released.

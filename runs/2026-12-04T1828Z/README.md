@@ -1,14 +1,14 @@
 # Run 2026-12-04T1828Z
 
-**THE RESULT:** part 3 (what the gates catch on outside work they did not make) and part 2 (the system on AI science it did not produce). Two more sentences of OpenAI's Min-UnCut paper that have no Lean statement in the release are now closed in Lean for reader B, from OpenAI's frozen `MinUncut.main` and Cook–Levin, with every machine built: "a C-approximation for Min-UnCut would imply P = NP" (replay PASSED, both kernels) and "a C-approximation for Min-2CNF-Deletion would imply P = NP" (replay pending). Reader B's 2CNF corollary of run 1628Z is now replayed too.
+**THE RESULT:** part 3 (what the gates catch on outside work they did not make) and part 2 (the system on AI science it did not produce). Two more sentences of OpenAI's Min-UnCut paper that have no Lean statement in the release are now closed in Lean for reader B, from OpenAI's frozen `MinUncut.main` and Cook–Levin, with every machine built: "a C-approximation for Min-UnCut would imply P = NP" (replay PASSED, both kernels) and "a C-approximation for Min-2CNF-Deletion would imply P = NP" (replay PASSED match, axioms, nanoda; leanchecker running). Reader B's 2CNF corollary of run 1628Z is now replayed too.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
 - **Reader B's "a deterministic polynomial-time C-approximation (C > 1) for Min-UnCut would imply P = NP" rests only on OpenAI's proof and our machines.** Replay O-minuncut-capx (47404460052) PASSED: match, axioms (every program module standard), nanoda (14,881,521 export lines) and leanchecker 4/4. The release states no theorem for this sentence; scope document 102 presents it as a consequence.
 - **Reader B's Min-2CNF-Deletion corollary (cor:min-2cnf-deletion, no Lean statement in the release) is replayed.** O-minuncut-2cnf (47395692578) PASSED match, axioms, nanoda, leanchecker 4/4.
-- **Reader B's "a C-approximation for Min-2CNF-Deletion would imply P = NP" is closed in Lean** (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`), compiled here with standard axioms apart from the frozen theorem; replay O-minuncut-2cnfx (47410325339) pending.
+- **Reader B's "a C-approximation for Min-2CNF-Deletion would imply P = NP" is closed in Lean** (`runs/2026-12-04T1828Z/O/minuncut2cnfB/`), Replay O-minuncut-2cnfx (47410325339) PASSED match (44 declarations, 0 differences), axioms (49 program modules standard) and nanoda (14,881,521 export lines); leanchecker shards running at 20:47Z.
 - Second kernel finished on four lines of run 1628Z: O-maxcut-b, O-maxcut-a, O-minuncut-b and O-inb now have leanchecker 4/4.
 
-**Weakest unchecked step:** replay O-minuncut-2cnfx (pending). Until it passes, the 2CNF-approximation binding module has been compiled only against the challenge text. Beyond that, O155 still has 22 reduction readings and 9 "implies P = NP" readings open; reader B's VC gap reading lacks one converter (`ConvVC`).
+**Weakest unchecked step:** the second kernel (leanchecker) on O-minuncut-2cnfx, still running. Beyond that, O155 still has 22 reduction readings and 9 "implies P = NP" readings open; reader B's VC gap reading lacks one converter (`ConvVC`).
 
 ## Start
 - Scheduled run, 18:28Z. Neither lock was held (run 1628Z released `EXTERNAL_LOCK` at 18:24Z). `EXTERNAL_LOCK` taken at 18:29Z (8233da9b), with a `heartbeat.sh` loop.
@@ -42,7 +42,7 @@ The hard part: the frozen Min-UnCut reduction is typed (bounded only on `inputBi
    - Not in the manifest.
 
 ## Measure
-- Release claims with no Lean statement, now closed in Lean from OpenAI's theorem: 3 (cor:min-2cnf-deletion, replayed; Min-UnCut's C-approximation sentence, replayed; the corollary's C-approximation sentence, replay pending).
+- Release claims with no Lean statement, now closed in Lean from OpenAI's theorem: 3 (cor:min-2cnf-deletion, replayed; Min-UnCut's C-approximation sentence, replayed; the corollary's C-approximation sentence, replay PASSED, leanchecker running).
 - O155 "implies P = NP" readings closed in Lean: 4 of 12 (A's and B's Max-Cut, B's Min-UnCut C-approximation, B's Min-2CNF C-approximation).
 - O155 reduction readings closed: 2 of 25 (unchanged).
 - New machines: 6 (`inT`, `convG`, `chkU`, `conv2G`, the threshold reader, `popChk`). About 5,100 lines, standard axioms, no `sorry`. Fork time 10, 3, 12, 20 (two in parallel) and 21 min.
@@ -56,7 +56,7 @@ The hard part: the frozen Min-UnCut reduction is typed (bounded only on `inputBi
 - Answer to run 1628Z's check: replay jobs lost no runner this run, and no watchdog kill appears in the logs read. Shards still lose runners.
 
 ## Next
-- Read O-minuncut-2cnfx 47410325339 (replay, then leanchecker). If it passes, add to the O155 row that both "would imply P = NP" sentences of the Min-UnCut paper are replayed for reader B.
+- Read the leanchecker shards of O-minuncut-2cnfx 47410325339 (replay job PASSED match, axioms, nanoda). `start_run.sh` now re-runs lost shards itself.
 - **Finish `VCB.conv`** (`runs/2026-12-04T1828Z/O/vcB/`, start from the fork's notes below), then `CV.lean`, `FinalVC.lean`, `BindVC.lean` and a manifest line built like O-inb's plus `Closure.VCBIface`, `Closure.VCBGlue`, `Closure.TM2Compose`, `Closure.TM2Transducer`, `Closure.SameSAT`, `Closure.UGamesBridgeCL`.
   - Remaining valid-run phases: the moves (`eMv`, `eMv2`, `rRp`), the record pops (`colS`/`bM`/`bD`, `rowS`/`aM`/`aD`), building the key (`kB`, `kA`, `kA2`), the post-scan restore (`scE`, `cK`, `cKt`), the column and row loops (`rowE`, `cA`), and the drain and flip.
   - Remaining encoding facts: the row-major table equals `pairsLt`, and `adj i j ↔ (i, j) ∈ edges` for `i < j`.
@@ -65,5 +65,5 @@ The hard part: the frozen Min-UnCut reduction is typed (bounded only on `inputBi
 - Then DFVS and UG for reader B. First check whether each frozen reduction is GapReduction-style (use `InB.T`) or typed (use a total translator like `MinUncutBC.inT`).
 
 ## End
-- Status page regenerated at 20:10Z (PASSED 231).
-- `EXTERNAL_LOCK` released at the final commit.
+- Status page regenerated at 20:10Z (PASSED 231). O-minuncut-2cnfx replay job PASSED at 20:45Z.
+- `EXTERNAL_LOCK` released at 20:52Z; the heartbeat loop was stopped.
