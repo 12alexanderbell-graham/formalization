@@ -67,7 +67,7 @@ The hard part was the checker: a stack machine that halts on every word with exa
    - `P ⊆ NP`: a three-state transducer `proj` recovers `x` from reader A's `encBoolPair (x, c)`. `ofWordIn` re-encodes a machine's input.
    - `bridgeA` takes Cook–Levin as a hypothesis. It is compiled here against the frozen challenges, with standard axioms.
    - The binding `UGamesBridgeCLA.bridgeA_cookLevin` was checked against a mock of `UGamesNP`. Replay line O-ugames-bridgea 47348303614.
-   - Reader B likewise (`BridgeCLB.lean`, `BridgeCLBB.lean`): a four-state projection for B's `flatMap [b,b] ++ [true,false]` pair code. Replay line O-ugames-bridgeb.
+   - Reader B likewise (`BridgeCLB.lean`, `BridgeCLBB.lean`): a four-state projection for B's `flatMap [b,b] ++ [true,false]` pair code. Replay line O-ugames-bridgeb 47349375474.
    - Reader A's `reading_maxcut_main` still needs bridge (ii): the decider built from the frozen reduction, the adjacency-table translation and the evaluation of the returned cut.
 8. **Manifest:** new lines O-coloring-a (O-cooklevin's modules plus the new ones) and O-coloring-b (O-cooklevin-bin's plus the new ones). `check_manifest.py` returned OK. Dispatched with `dispatch.sh`.
 
