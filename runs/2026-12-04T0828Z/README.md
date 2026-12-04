@@ -77,4 +77,5 @@ The hardest part looked like writing a CSP → 3SAT translator. Before planning 
 - O155 "implies P = NP" readings: reader A's `InNP` is `encBoolPair` = `PairCode` with `e b = [true, b]`, `mk = [false]`. Then `cookLevin_ugt` plus the open input/output translators (`BridgeA_ugc`, …).
 
 ## End
-- Locks released at the end of this run.
+- Locks released at 10:16Z.
+- No message to Alexander this run. Nothing new is verified by the binding replay yet (L.2); the next run messages him with the O-cooklevin result, the UG leanchecker 4/4 and the Cook–Levin correction.
