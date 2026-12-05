@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Compile one closure module at an outside project's pin, with that project's built library on the path
+# (run 2026-12-05T0228Z, annex LIV; companion of fetch_build.sh and pin_env.sh).
+#
+#   PIN=<pin env dir> ART=<fetch_build.sh dest> [S=<scratch dir>] scripts/external/pin_compile.sh Closure.X path/X.lean
+#
+# Earlier closure modules are looked up in S first: Lean resolves a module root (`Closure`) in the FIRST path entry
+# that has that directory, so every `Closure/*` olean of the artifact is linked into S/Closure once (otherwise a module
+# compiled into S hides the artifact's other `Closure.*` modules: "object file ... does not exist").
+# Prints errors (not `sorry` warnings), the `#print axioms` lines, and OK/FAILED with the exit code.
+set -uo pipefail
+mod=$1; file=$2; S=${S:-/tmp/pin_scratch}; rel=${mod//.//}
+: "${PIN:?set PIN to a pin_env.sh project}"; : "${ART:?set ART to a fetch_build.sh directory}"
+export PATH="$HOME/.elan/bin:$PATH"
+LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
+TC=$(cat "$PIN/lean-toolchain"); export PATH="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin:$PATH"
+for root in "$ART"/lib/lean/*/; do
+  r=$(basename "$root"); mkdir -p "$S/$r"
+  find "$root" -maxdepth 1 -type f | while read -r f; do [ -e "$S/$r/$(basename "$f")" ] || ln -s "$f" "$S/$r/"; done
+  find "$root" -mindepth 1 -maxdepth 1 -type d | while read -r d; do [ -e "$S/$r/$(basename "$d")" ] || ln -s "$d" "$S/$r/"; done
+done
+mkdir -p "$S/$(dirname "$rel")"; rm -f "$S/$rel.lean" "$S/$rel.olean"; cp "$file" "$S/$rel.lean"
+LEAN_PATH="$S:$ART/lib/lean:$LP" timeout 1500 lean -DautoImplicit=false --root="$S" -o "$S/$rel.olean" "$S/$rel.lean" 2>&1 \
+  | grep -v "declaration uses .sorry"; rc=${PIPESTATUS[0]}
+[ -f "$S/$rel.olean" ] && echo "OK $mod (lean exit $rc)" || echo "FAILED $mod (lean exit $rc)"
