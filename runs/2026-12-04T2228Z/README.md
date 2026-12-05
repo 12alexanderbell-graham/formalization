@@ -55,6 +55,7 @@ O154's triangle-face readings were open on (T1)–(T3). Yes: every reading of Le
 - **LEDGER:** "2026-12-04T2228Z (auditor): O154 triangle-face bridges T1–T3 proved, four readings closed; H attained proved outright (A, B); O150 `C_TFSetBridge` proved; lines O-matchings-tri, O-matchings-entb, O-ionization-main proposed."
 
 ## Next
+- Main CI of the final push f4109979: Lean judge 47454484273 (goal guard, packet, changes green at 00:40Z; checked and work jobs running). Nothing promoted to `Checked` this run.
 - Read external.yml 47447474962 leanchecker shards (O-matchings-tri, O-matchings-entb, O-ionization-main): record in the O154 and O150 rows.
 - Read O-dfvs-b 47453384823 (match, the per-declaration axiom gate on the 19 converter modules, nanoda, leanchecker): record reader B's DFVS readings in the O155 row.
 - Read the re-run shards of 47436296437: if O-directional-zo/dt/vh are 4/4, **O151 is DONE at statement level** (run 2028Z's Next). Read O-vc-hardb 47440481808 leanchecker; O-sqdiff, O-sunflower 47447531212 (then O6 likely DONE: statement 6/6).
