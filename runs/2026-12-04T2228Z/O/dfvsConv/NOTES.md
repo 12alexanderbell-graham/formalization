@@ -31,28 +31,34 @@ Chain (dependency order): `Closure.StackMachine`, `Closure.DFConvMachine`, `Clos
 `Closure.DFConvSkip` (run 2028Z), then `Closure.DFConvCellA`, `Closure.DFConvCellB`, `Closure.DFConvCell`,
 `Closure.DFConvRows`, `Closure.DFConvValid` (this run); `ComparatorChallenges.DirectedFeedback` before `DFConvValid`.
 
-Remaining, in order:
-4. Halting within a polynomial on EVERY word, every stack but 13 empty at the end. Not started. Two routes:
-   (a) a potential as in `runs/2026-12-04T2028Z/O/vcB/CVHalt*.lean`/`CVInv.lean` (`halts_of_potential_inv`). Sizes:
-   only stacks 0 (input) and 11 (`E'`) carry arbitrary bits; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 only ever receive `true`
-   (pushes `P 3 [true]`, `P4`, `P 2 [true]`, `P 8 [true]`, `P2 9 [true]`, and moves from true-only stacks), 12 gets
-   output bits. `A = |S0| + |S11|` never increases (cells move 0 → 11 → 0). `|S4| + |S8|` never increases (rowS pops
-   4, jC pushes 8). Within a row `|S7| + |S9|` is constant (colS pops 7, ce pushes 9) and cp2 sets `|S7| = |S5|` once
-   per row. A cell costs at most `(A + 1) (2 (|S8| + |S9| + |S10|) + 12) + |S11|` steps; a row
-   `|S5| · cell + 3 |S5| + |S9| + O(1)`; the table `|S4| · row`. With `t` a fixed size bound proved as an invariant
-   (`A, |S4| + |S8|, |S5| + |S10|, |S7| + |S9| ≤ t`, `t = |w|` at `init w`), weights:
-   row level `R(t) · (|S4|)`, column level `Cc(t) · |S7|`, cell level from the record count left on stack 0, local
-   counters per state (as `H` in `CVHalt.lean`); input phase `≤ c · t²` (halving: each pass halves `S1`/`S3`).
-   Total `O((|w| + 1)^4)`.
-   (b) compositional: redo the run lemmas for ARBITRARY stack contents with explicit step counts (all counters are
-   `true^x` on every word, so `aPart`, `bPart`, `cell_run`, `row_run` generalize with stack 0 arbitrary: a malformed
-   record ends the scan through `aR`/`bR none`; `arcLoop` for an arbitrary list `l` on stack 0 ends in `ce` with
-   `E' = l.reverse`), then the input phase for an arbitrary word (each of `kR`, `nR`, `skS`, `mS` stops at the first
-   `false` or at the end, then `dr 0`). Probably shorter than (a) here because the loops are already proved.
-   Then `InvD`-style: the drain leaves only stack 13 (`runs/2026-12-04T2028Z/O/vcB/CVInv.lean`, `invD_step`); note
-   `fin` has `rd = none` (the `rd_some` lemma of `CVHaltB.lean` fails for it; handle `fin` separately).
-5. `outF`, `computable` (`StackMachine.computable (spec wk) .kR 0 13 …`), `ConvG` (`wk = false`), `ConvGK`
-   (`wk = true`) as in `runs/2026-12-04T2028Z/O/vcB/CV.lean`, `spec` from `run_valid` and the `encDigraph` identity
-   above; then `BindD.lean`: `DFVSB.reading_B_dfvs_main_of ⟨convGK⟩`, `DFVSB.reading_B_dfvs_approx_of ⟨convG⟩`
-   (`runs/2026-12-04T2028Z/O/dfvsB/FinalD.lean`), and the O-dfvs-b line extended with the ten modules above (plus
-   `ComparatorChallenges.DirectedFeedback` is the line's own challenge, already built first by `replay.sh`).
+**Second fork session (same run): items 4 and 5 done; reader B's two DFVS readings closed.** Compositional route
+(4b). All compiled at the pin as one clean chain in the order of `MANIFEST_LINE.txt` (fresh scratch dir), no `sorry`,
+standard axioms for every program module:
+
+- `DBound.lean` (`Closure.DFConvBound`): `RN wk c c' n` (reach within `n` steps), `RN.single/trans/mono/of_eq/step`;
+  `aE_runN`, `aM_runN`, `aT_runN`, `aT_endN` (input ends inside a record), `aPartN`.
+- `DBoundB.lean` (`Closure.DFConvBoundB`): the same against `J`, `bPartN`, `bEmptyN`.
+- `DBoundCell.lean` (`Closure.DFConvBoundCell`): `decomp` (every word is `true^a ++ false :: r` or `true^a`),
+  **`scanN`**: the arc scan halts on ANY stack-0 content within `(|l|+1)(2i+2j+20)` steps.
+- `DBoundRows.lean` (`Closure.DFConvBoundRows`): `ce_runN`, `cellN`, `colLoopN`, `jC_runN`, `cp1_runN`, `cp2_runN`,
+  `colS_endN`, `rowN`, `rowC`, **`rowLoopN`** (the table on any stack 0, with the pushed bits' length).
+- `DBoundEnd.lean` (`Closure.DFConvBoundEnd`): `Ends wk c B` (halts within `B` with every stack but 13 empty),
+  `dr_runN`, `drain_auxN`, `fl_runN`, **`finishN`**.
+- `DBoundHalve.lean` (`Closure.DFConvBoundHalve`): bounded copies of run 2028Z's halving (`halve_runN`, `6x + 12`).
+- `DBoundInput.lean` (`Closure.DFConvBoundInput`): `kR_runN`, `nR_runN`, `skR_runN`, `mS_runN` and the early ends
+  `kR_endN`, `nR_endN`, `skR_endN`, `mS_endN`.
+- `DBoundHalts.lean` (`Closure.DFConvBoundHalts`): `encN_len`, backward through the phases `E_fin`, `E_table`, `E_mS`,
+  `E_skS`, `E_hS`, `E_nR`, **`E_init wk w : Ends wk (init w) (EI |w|)`**: halting on EVERY word.
+- `DConv.lean` (`Closure.DFConv`): `doneUnique`, `outF`, `outF_spec`, `outF_eq`, `EI_le` (`EI L ≤ 1000 (L+3)^4`),
+  `computable`, `computable_finite`, `out_true`/`out_false` (`out` is reader B's `encDigraph (toD G)` (`++ encNat k`)),
+  **`convGK : DFVSB.ConvGK`**, **`convG : DFVSB.ConvG`**.
+- `BindD.lean` (`Closure.DFVSBBind`): **`DFVSBBind.closure_B_reading_dfvs_main : type_of% @ReaderB.reading_dfvs_main`**,
+  **`DFVSBBind.closure_B_reading_dfvs_approx : type_of% @ReaderB.reading_dfvs_approx`**; axioms propext, sorryAx,
+  Classical.choice, Quot.sound locally, `sorryAx` from the frozen challenge `OAI.DirectedFeedback.main` (whose stub
+  shows the same set); `convGK`, `convG`, `E_init`, `run_valid`: standard three.
+
+Replacement manifest line for `O-dfvs-b`: `runs/2026-12-04T2228Z/O/dfvsConv/MANIFEST_LINE.txt` (the current line plus
+run 2028Z's four converter modules and this run's fifteen, in dependency order; `check_manifest.py` OK).
+
+Remaining: apply the line and replay O-dfvs-b (match, per-declaration axioms, nanoda, leanchecker); then reader B's UG
+readings and `reading_maxcut_gap`, readers A and C of O155.
