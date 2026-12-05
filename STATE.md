@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-05, run 2026-12-05T0028Z (the external test, target O: **O155's six Unique Games readings closed in Lean** for readers A, B, C from OpenAI's frozen `theorem11`, every encoding translator a proved machine (counting machines for three number codes, gameBits transducers, new input bridges `UGA.inA`, `UGC.inC`); **reader A's `reading_vc_gap` closed**; **O151 DONE at statement level**; replays O-ugc-b, O-ugc-a PASSED match, axioms, nanoda (leanchecker running), O-ugc-c, O-vc-gapa running; CI: nanoda phase guarded, leanchecker second attempt single-process; run README `runs/2026-12-05T0028Z/README.md`, section Next is the exact next step.)
 
-Previous update: 2026-12-04, run 2026-12-04T2228Z (the external test, target O; auditor until 23:31Z, then holder: **O154's triangle-face readings closed** (bridges T1–T3 proved; readers A and B; `Q_T` exposed, minimal exposed faces carried) and **`reading_H_attained` proved outright** (A, B); **O150 `C_TFSetBridge` proved**; **O155 reader B's DFVS readings closed** (converter finished, halting on every word); **eleven stale target-O rows corrected to DONE (statement level)** by the new `scripts/external/stale_verdicts.py` (target-O DONE rows 54 → 65); replays 47447474962 (three lines PASSED match, axioms, nanoda) and 47453384823 (O-dfvs-b) running; run README `runs/2026-12-04T2228Z/README.md`, section Next is the exact next step.)
+Previous update: 2026-12-04, run 2026-12-04T2228Z (its record: `runs/2026-12-04T2228Z/README.md`).
 
 
 ## Phase

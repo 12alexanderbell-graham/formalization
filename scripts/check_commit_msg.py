@@ -90,13 +90,35 @@ def mention_errors() -> list[str]:
     staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
     if not any(SCANNED.match(p) for p in staged):
         return []
-    r = subprocess.run([sys.executable, "scripts/trust/check_headline_mentions.py", "--base", "origin/main",
+    base = green_base() or "origin/main"
+    r = subprocess.run([sys.executable, "scripts/trust/check_headline_mentions.py", "--base", base,
                         "--no-stale"], capture_output=True, text=True,
                        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if r.returncode == 0:
         return []
-    return ["final commit: check_headline_mentions.py fails on lines new since origin/main (CI's frozen step would "
+    return [f"final commit: check_headline_mentions.py fails on lines new since {base[:12]} (CI's frozen step would "
             "fail):"] + ["  " + l for l in r.stdout.splitlines() if ": M" in l][:12]
+
+
+def green_base() -> str | None:
+    """Run 2026-12-05T0028Z (annex LIV): CI checks headline mentions on lines new since the newest GREEN ancestor
+    (scripts/ci_changes.py), this hook checked lines new since origin/main. After one red final push the two differ:
+    run 2026-12-04T2228Z's final push failed on STATE.md's "Previous update" line (the previous "Last updated" line
+    with a new prefix, so a new line since the green base e583b9e9) and run 2026-12-05T0028Z's hook passed the same
+    kind of line. So the hook now uses CI's base when `gh` can read the green runs of lean.yml (else origin/main)."""
+    try:
+        out = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/workflows/lean.yml/runs?status=success&per_page=100",
+                              "--jq", ".workflow_runs[].head_sha"], capture_output=True, text=True, timeout=60)
+        green = set(out.stdout.split()) if out.returncode == 0 else set()
+        if not green:
+            return None
+        revs = subprocess.run(["git", "rev-list", "--max-count=3000", "HEAD"], capture_output=True, text=True).stdout
+        for sha in revs.split():
+            if sha in green:
+                return sha
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return None
 
 
 def claims_fresh_errors() -> list[str]:
