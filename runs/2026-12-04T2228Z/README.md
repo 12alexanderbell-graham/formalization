@@ -11,10 +11,14 @@
 
 - **Twelve target-O verdict rows read NOT DONE although every condition they wait on has passed** (found by the new `scripts/external/stale_verdicts.py`, which compares the hand-written rows of `validation/EXTERNAL_O.md` with the CI record): O2, O5, O8, O11, O13, O16, O23, O25, O28, O29, O30, O35 say "statement DONE k/k" and "leanchecker pending" or "replay dispatched", and every replay line of their challenges is PASSED with leanchecker 4/4 (some since 2026-11-27). The DONE count understated the checked results by up to twelve families; four rows wait on FAILED lines nobody re-dispatched (O6, O14, O107, O111). List with run ids: `runs/2026-12-04T2228Z/STALE_VERDICTS.txt`; `start_run.sh` now prints it every run.
 
-**Weakest unchecked step:** the replay at OpenAI's pin with OpenAI's proof substituted (match, axioms, nanoda, leanchecker) has not run: this run was an auditor (48.4) and may not edit the manifest; the line is in `runs/2026-12-04T2228Z/MANIFEST_LINES.txt` for the lock holder. Locally the closures depend on `sorryAx` only through the frozen challenge's `sorry` (the three bridge modules alone: standard axioms).
+- **O155 reader B's two directed-feedback-vertex-set readings** ("DFVS ≥ … is NP-hard to approximate", main theorem and approximation corollary) **follow from OpenAI's frozen `DirectedFeedback.main`** (`runs/2026-12-04T2228Z/O/dfvsConv/BindD.lean`): run 2028Z's output converter (reader B's graph code to OpenAI's) is finished, with a proof that it halts on every word within 1000(L+3)⁴ steps and leaves only its output.
+- **Eleven families are DONE at statement level that the records said were not** (O2 Catalan, O8 Falconer, O11, O13, O16, O23, O25, O28, O29, O30, O35): every reading closed, every replay line PASSED with leanchecker 4/4.
+
+**Weakest unchecked step:** the replays with OpenAI's proofs substituted: O-matchings-tri, O-matchings-entb, O-ionization-main PASSED match, axioms, nanoda (external.yml 47447474962), leanchecker running at 00:20Z; O-dfvs-b (47453384823) dispatched at 00:19Z, not yet read.
 
 ## Start
 - Scheduled run, 22:28Z. `EXTERNAL_LOCK` held by run 2026-12-04T2028Z (heartbeat 22:15Z, then every 15 min; task: O152 re-replay, then O155 reader B's VC readings). No `LOCK`. This run worked as auditor (48.4) on work disjoint from the holder's task: O154's triangle-face bridges, listed open in run 2028Z's section Next ("O153 and O154 encoding bridges") and in `runs/2026-12-04T0428Z/O/matchings/closure/ClosureTriangleFace.lean`.
+- 23:31Z run 2028Z released `EXTERNAL_LOCK` (final commit 5fdfc318); this run took it at 23:33Z (204fce78) with a `heartbeat.sh` loop, applied its own auditor proposals and continued run 2028Z's section Next.
 - Environment: repo reachable (`add_repo` not exposed; session clone on a stale shallow `main`, reset by `start_run.sh`); Lean 4.35.0 and the Mathlib cache by `start_run.sh`; OpenAI's release cloned at 3344da5 (`/home/claude/ext/oai`), pin environment by `pin_env.sh` (`/home/claude/ext/pin`, Lean 4.34.1, Mathlib d13f23b). 2 cores.
 
 ## Bottleneck (and what a yes or a no would change)
@@ -27,16 +31,20 @@ O154's triangle-face readings were open on (T1)–(T3). Yes: every reading of Le
 4. **H attained** (`O/hattained/ClosureHAttained.lean`): `attained`: for finitely many points `w a` (injective) and `x ∈ conv (w '' S)`, the laws on `S` with mean `x` are nonempty (weights from `Finset.mem_convexHull'`), closed and inside the unit cube, so compact, and `∑ negMulLog` attains its maximum there; readers A's and B's `reading_H_attained` follow (`IsGreatest.csSup_eq`). No frozen dependency.
 5. **O150 `C_TFSetBridge`** (`O/ionization/TFSetC.lean`, fork): for an everywhere-nonnegative density in L¹ ∩ L^{5/3}, reader C's admissibility (lintegrals finite, `∫⁻ ofReal ρ = ofReal M`) is the frozen one (Bochner integrability, `∫ ρ = M`) (`adm_iff`), and reader C's value (`toReal` of lintegrals, the direct term iterated) is `tfFunctional` (`value_eq`, Tonelli on `volume.prod volume`); frozen densities are first replaced by their positive part (`posPart_admissible`, run 2228Z of 2026-12-03).
 6. **Stale verdicts (annex LIV)**: `scripts/external/stale_verdicts.py` matches each target-O row to its manifest lines by the challenge names in its family column and reports CANDIDATE DONE (statement complete, every line PASSED), WAITING ON CI and RE-DISPATCH (a line FAILED/PARTIAL). Run against a fresh `replay_status.py` page (253 lines: PASSED 232, RUNNING 14, FAILED 5, NONE 2): 12 / 1 / 4. Called from `scripts/start_run.sh`. Root cause: verdict rows are written when a run happens to read a finished replay; `replay_status.py` made the CI record readable on 2026-12-02 but nothing compared it with the rows. `compile_closure.sh`: bare challenge names are built before `Mod=path` modules.
-7. **Compiled** here (Lean 4.35.0) and at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b): no errors; the four closures' axioms are the standard three plus `sorryAx` from the frozen challenge only (`TFConvex.*`, `TFBridge.*`: standard axioms). `check_manifest.py` OK on the proposed line.
+7. **Holder (from 23:33Z).** Applied this run's proposals (lines O-matchings-tri, O-matchings-entb, O-ionization-main; `check_manifest.py` OK; dispatched 47447474962); re-read the twelve CANDIDATE DONE rows: eleven written DONE (statement level), O5 kept NOT DONE (headline DONE; second challenge `OstmannComplete` has no readings); O154, O150 rows updated; re-dispatched O-sqdiff, O-sunflower (47447531212); lost leanchecker shards of 47436296437 (O-directional dt 4, vh 4, zo 1: no log, step without conclusion) re-run by `rerun_lost.sh`.
+8. **O155 reader B, DFVS** (fork, 19 + 24 min, `runs/2026-12-04T2228Z/O/dfvsConv/`, NOTES.md there): run 2028Z's NOTES items 1–5: the cell lemma (`cell_run`), the row loop (`rowLoop`), `run_valid`; step-bounded copies of every phase (`DBound*.lean`) giving `E_init wk w`: from any word the machine halts within `EI |w| ≤ 1000(|w|+3)⁴` steps with every stack but 13 empty; `convG`, `convGK` (`DConv.lean`); `BindD.lean`: `closure_B_reading_dfvs_main`, `closure_B_reading_dfvs_approx` (axioms: standard plus the frozen challenge's `sorryAx`). Line O-dfvs-b extended by 19 modules, dispatched 47453384823.
+9. **Compiled** here (Lean 4.35.0) and at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b): no errors; the four closures' axioms are the standard three plus `sorryAx` from the frozen challenge only (`TFConvex.*`, `TFBridge.*`: standard axioms). `check_manifest.py` OK on the proposed line.
 
 ## Measure
 - O154 triangle-face readings with a frozen counterpart: open 4 → 0 (closed from the frozen theorem); named bridges (T1), (T2), (T3) proved.
 - O154 coverage readings with no frozen statement: "H attained" open 2 → 0 (proved outright).
 - O150 named bridges: 6 → 5 (reader C's `C_TFSetBridge` proved).
-- New Lean: 5 modules (about 1,260 lines), standard axioms, no `sorry`; one fork (7 min).
+- Target-O rows DONE (statement level): 54 → 65 (eleven stale rows corrected; no new closure needed).
+- O155 reader B's DFVS readings open 2 → 0 (closed from the frozen theorem; replay pending).
+- New Lean: 5 modules (about 1,260 lines) plus 19 converter modules (about 2,500 lines with run 2028Z's four), standard axioms, no `sorry`; one fork (7 min).
 - Time: 22:30Z–22:50Z setup and plan, 22:50Z–23:05Z bridges, 23:05Z–23:10Z closures, compiled at the pin 23:12Z.
 
-## Proposed record updates for the lock holder
+## Proposed record updates for the lock holder (applied by this run itself after it took `EXTERNAL_LOCK` at 23:33Z)
 - **Manifest:** replace line `O-matchings-tri` by the line in `runs/2026-12-04T2228Z/MANIFEST_LINES.txt` (adds `Closure.TFConvex`, `Closure.TFBridge`, `Closure.MatchTri2`), then `check_manifest.py` and `scripts/external/dispatch.sh O-matchings-tri`.
 - **Manifest:** replace line `O-matchings-entb` by the second line of `MANIFEST_LINES.txt` (adds `Closure.HAttained`), dispatch with the first.
 - **Manifest:** replace line `O-ionization-main` by the third line of `MANIFEST_LINES.txt` (adds `Closure.TFSetC`).
@@ -47,6 +55,12 @@ O154's triangle-face readings were open on (T1)–(T3). Yes: every reading of Le
 - **LEDGER:** "2026-12-04T2228Z (auditor): O154 triangle-face bridges T1–T3 proved, four readings closed; H attained proved outright (A, B); O150 `C_TFSetBridge` proved; lines O-matchings-tri, O-matchings-entb, O-ionization-main proposed."
 
 ## Next
-- Lock holder: apply the proposed line and dispatch O-matchings-tri; read it (match, axioms of the three new modules, nanoda, leanchecker 4/4).
-- Lock holder: same for O-matchings-entb (`Closure.HAttained`) and O-ionization-main (`Closure.TFSetC`).
-- O154 remains NOT DONE on the FPRAS readings (coin-tape simulation of `RandomMachine`) and the counting translators (B2, L2).
+- Read external.yml 47447474962 leanchecker shards (O-matchings-tri, O-matchings-entb, O-ionization-main): record in the O154 and O150 rows.
+- Read O-dfvs-b 47453384823 (match, the per-declaration axiom gate on the 19 converter modules, nanoda, leanchecker): record reader B's DFVS readings in the O155 row.
+- Read the re-run shards of 47436296437: if O-directional-zo/dt/vh are 4/4, **O151 is DONE at statement level** (run 2028Z's Next). Read O-vc-hardb 47440481808 leanchecker; O-sqdiff, O-sunflower 47447531212 (then O6 likely DONE: statement 6/6).
+- `stale_verdicts.py` at the start: O5 stays listed (its open item is named); O4 waits on O-plane5.
+- Then run 2028Z's Next: reader B's UG readings (`reading_ugc`, `reading_ugc_conjecture`) and `reading_maxcut_gap`; readers A and C of O155.
+- O154 remains NOT DONE on the FPRAS readings (coin-tape simulation of `RandomMachine`) and the counting translators (B2, L2); O150 on `C_FormBridge`, `FrozenFormBounded`, `TFBounded` (reader C) and the radii bridges.
+
+## End
+- `EXTERNAL_LOCK` released at the final commit; the heartbeat loop stopped. Message to Alexander (L.2): none (closures and record corrections; no mismatch, no false claim).
