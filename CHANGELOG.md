@@ -1523,3 +1523,8 @@
 - O150: `C_TFSetBridge` proved (`O/ionization/TFSetC.lean`); line O-ionization-main extended. external.yml 47447474962: the three lines PASSED match, axioms, nanoda.
 - O155 reader B: DFVS converter finished (`O/dfvsConv/`), `reading_dfvs_main`, `reading_dfvs_approx` closed; line O-dfvs-b extended, 47453384823.
 - `scripts/external/stale_verdicts.py` (in `start_run.sh`): eleven stale target-O rows corrected to DONE (statement level); O5 annotated; O-sqdiff, O-sunflower re-dispatched; lost shards of 47436296437 re-run. `compile_closure.sh`: challenges built first. Run README `runs/2026-12-04T2228Z/README.md`. Lock released.
+
+## 2026-12-05T0028Z (scheduled; holder of `EXTERNAL_LOCK` from 00:31Z)
+- O155: the six Unique Games readings (readers A, B, C) closed from `theorem11` (`runs/2026-12-05T0028Z/O/ugcB/`, `ugcA/`, `ugcC/`: counting machines, gameBits transducers, input bridges `UGA.inA`, `UGC.inC`, glue, bindings); lines O-ugc-b, O-ugc-a, O-ugc-c (replay jobs of the first two PASSED). Reader A's `reading_vc_gap` closed (`O/vcA/`), line O-vc-gapa. Max-Cut thm:gap route recorded (`O/MAXCUT_GAP_NOTES.md`).
+- O151 DONE at statement level; O150, O154, O155 rows updated with replays read 4/4. Status page regenerated (PASSED 240).
+- CI (annex LIV): `replay.sh` guards the export and nanoda phase (O-sqdiff now fails named: nanoda out of memory); `external.yml` leanchecker second attempt with one process. Re-dispatched O-sqdiff, O-mub, O-planarpacking, O-plane5, O-tracelower, O-erdosap. Run README `runs/2026-12-05T0028Z/README.md`. Lock released.
