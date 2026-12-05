@@ -10,7 +10,7 @@
 - **O151 is DONE at statement level** (O-directional-zo/dt/vh leanchecker 4/4, 47436296437). Replayed with leanchecker 4/4: O154's triangle-face closures and `reading_H_attained` (O-matchings-tri, -entb), O150's `C_TFSetBridge` (O-ionization-main), O155 reader B's DFVS readings (O-dfvs-b 47453384823) and vertex-cover hardness readings (O-vc-hardb 47440481808).
 - **`reading_maxcut_gap` (thm:gap, no frozen statement) is within reach**: OpenAI's library proves its core for every t (soundness `exists_weighted_soundness`, completeness `weightedMax_complete`, machine `exists_encoded_gridComputer`); only the normalisation to total weight 1 and a weighted-graph printer are missing (`runs/2026-12-05T0028Z/O/MAXCUT_GAP_NOTES.md`, by a read-only fork).
 
-**O-ugc-b PASSED with leanchecker 4/4 (47458070343): reader B's two readings are replayed.** **Weakest unchecked step:** leanchecker on O-ugc-a (47459532169), whose replay job PASSED at OpenAI's pin with OpenAI's proof of `theorem11` substituted (match; per-declaration axiom gate: every new module 0 non-standard; nanoda 12,733,201 export lines); O-ugc-c (47460452085) and O-vc-gapa (47463003160) still in their replay jobs at 01:45Z.
+**O-ugc-b PASSED with leanchecker 4/4 (47458070343): reader B's two readings are replayed.** **O-ugc-a PASSED with leanchecker 4/4 (47459532169) at 02:06Z.** **Weakest unchecked step:** leanchecker on O-ugc-c (47460452085), whose replay job PASSED at OpenAI's pin with OpenAI's proof of `theorem11` substituted (match; per-declaration axiom gate: every new module 0 non-standard; nanoda 12,733,201 export lines); O-vc-gapa (47463003160) still in its replay job at 02:06Z.
 
 ## Start
 - Scheduled run, 00:28Z. No `LOCK`, no `EXTERNAL_LOCK` (run 2228Z released it). This run took `EXTERNAL_LOCK` at 00:31Z (a9d59439) with a `heartbeat.sh` loop.
@@ -40,7 +40,7 @@ O155's Unique Games readings (six) were open on encoding translators: OpenAI's m
 - Time: 00:28Z–00:45Z start and plan, 00:45Z–01:00Z reader B (three forks), 01:00Z–01:10Z reader A, 01:12Z–01:18Z reader C, 01:25Z–01:42Z reader A's VC gap, CI repairs and records.
 
 ## Next
-- Read leanchecker of O-ugc-a 47459532169 (replay job PASSED; O-ugc-b PASSED 4/4), and O-ugc-c 47460452085, O-vc-gapa 47463003160 in full; record in the O155 row.
+- Read leanchecker of O-ugc-c 47460452085 (replay job PASSED; O-ugc-b, O-ugc-a PASSED 4/4) and O-vc-gapa 47463003160 in full; record in the O155 row. Read the Lean judge of 482cc854 (47465020408; 6bef1e0b's 47463395914 before it): green clears run 2228Z's red final push.
 - O-sqdiff 47460587376: leanchecker shards (nanoda named as out of memory, see What we did 5); read 47461021919 (second attempts with one leanchecker process: does the swap thrash go away?); O-sunflower 47447531212.
 - O155 next: **reader B's `reading_maxcut_gap`** by `MAXCUT_GAP_NOTES.md` (edge-count lemma, normalisation with padding loops, weighted-graph printer to `encWGraph`, `InB.T` and `SameSAT`); then reader A's `reading_vc_hardness`, `reading_vc_two_minus_eps` (Cook–Levin `bridgeA_cookLevin` exists; a cover-size checker in reader A's code) and reader C's VC gap (`UGC.inC`, a converter to reader C's graph code), then Min-UnCut and DFVS for A and C, now that `UGA.inA` and `UGC.inC` exist (output converters to their graph encodings, as reader B's `VCBConv`, `MinUncutB`, `DFConv`).
 - O154: FPRAS readings (coin-tape simulation of `RandomMachine`) and the counting translators (B2, L2); O150: `C_FormBridge`, `FrozenFormBounded`, `TFBounded` and the radii bridges.
