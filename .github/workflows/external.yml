@@ -193,8 +193,13 @@ jobs:
           LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       - name: leanchecker on shard ${{ matrix.shard }} of 4, second attempt (only when the first did not pass)
         if: steps.lc.outcome != 'success'
-        timeout-minutes: 60
+        # Run 2026-12-05T0028Z (annex LIV): second attempts that ran two leanchecker processes lost their runner under
+        # swap thrash (run 47330185594: O-erdosap shard 1, monitor "swap used MB 10579", two leanchecker processes of
+        # about 9 GB each on a 16 GB runner, then "runner has received a shutdown signal"; O-mub, O-planarpacking,
+        # O-sunflower likewise). The second attempt now runs one leanchecker process at a time (same modules, same
+        # check, half the peak memory) and gets the longer time that needs.
+        timeout-minutes: 110
         run: |
-          echo "first attempt: ${{ steps.lc.outcome }}; running the same shard again"
+          echo "first attempt: ${{ steps.lc.outcome }}; running the same shard again, one leanchecker process at a time"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
-          LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
