@@ -14,6 +14,7 @@ by name: one name for two files makes a drift report or a citation ambiguous. Ch
 Exit 1 with the offending lines on any violation. Run by external.yml's list job before any replay starts.
 """
 import os
+import re
 import sys
 
 
@@ -45,6 +46,25 @@ def main():
             if mod in mods and mods[mod][0] != p:
                 errs.append(f'line {n} ({name}): module {mod} = {p}, but line {mods[mod][1]} maps it to {mods[mod][0]}')
             mods.setdefault(mod, (p, n))
+        # Run 2026-12-05T0228Z (annex LIV): line O-mcgap-c imported ComparatorChallenges.UniqueGamesTheorem through
+        # Closure.UniqueGamesTheorem without listing it as @ComparatorChallenges.UniqueGamesTheorem; replay.sh copies
+        # only the solution closure, the line's challenge and @-listed outside modules, so the build failed after
+        # 20 minutes (47473717899). Every import of an extra file under the challenge's root (e.g. ComparatorChallenges)
+        # must be the line's challenge or @-listed.
+        croot = f[5].split('.')[0]
+        given = {f[5]} | {e[1:] for e in extra.split() if e.startswith('@')}
+        for e in extra.split():
+            if e.startswith('@') or '=' not in e:
+                continue
+            fp = os.path.join(root, e.split('=', 1)[1])
+            if not os.path.isfile(fp):
+                continue
+            for ln in open(fp, encoding='utf-8'):
+                m = re.match(r'\s*import\s+(\S+)', ln)
+                if m and m.group(1).split('.')[0] == croot and m.group(1) not in given:
+                    errs.append(f'line {n} ({name}): {e.split("=", 1)[0]} imports {m.group(1)}, '
+                                f'neither the challenge nor listed as @{m.group(1)}')
+                    given.add(m.group(1))
     if errs:
         print('\n'.join(errs))
         print(f'check_manifest: {len(errs)} problem(s)')
