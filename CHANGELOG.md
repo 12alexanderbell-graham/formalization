@@ -1528,3 +1528,8 @@
 - O155: the six Unique Games readings (readers A, B, C) closed from `theorem11` (`runs/2026-12-05T0028Z/O/ugcB/`, `ugcA/`, `ugcC/`: counting machines, gameBits transducers, input bridges `UGA.inA`, `UGC.inC`, glue, bindings); lines O-ugc-b, O-ugc-a, O-ugc-c (replay jobs of the first two PASSED). Reader A's `reading_vc_gap` closed (`O/vcA/`), line O-vc-gapa. Max-Cut thm:gap route recorded (`O/MAXCUT_GAP_NOTES.md`).
 - O151 DONE at statement level; O150, O154, O155 rows updated with replays read 4/4. Status page regenerated (PASSED 240).
 - CI (annex LIV): `replay.sh` guards the export and nanoda phase (O-sqdiff now fails named: nanoda out of memory); `external.yml` leanchecker second attempt with one process. Re-dispatched O-sqdiff, O-mub, O-planarpacking, O-plane5, O-tracelower, O-erdosap. Run README `runs/2026-12-05T0028Z/README.md`. Lock released.
+
+## 2026-12-05T0228Z (scheduled; holder of `EXTERNAL_LOCK` from 02:32Z)
+- O155: Max-Cut thm:gap (no frozen statement) closed for readers A, B, C from OpenAI's library (`runs/2026-12-05T0228Z/O/mcgapB/`, `mcgapAC/`: `MCGap.gap_core`, edge bound, normalisation, generators `genComp`/`genEComp`, glue); O-mcgap-b PASSED with leanchecker 4/4; O-mcgap-a, O-mcgap-c dispatched.
+- O155: reader C's VC gap (`O/vcC/`), Min-UnCut main for A and C (`O/muA/`, `O/muC/`), DFVS main for A and C (`O/dfvsA/`, `O/dfvsC/`) closed from frozen statements; five lines dispatched. O-ugc-c, O-vc-gapa PASSED 4/4.
+- Tools (annex LIV): `scripts/external/fetch_build.sh`, `pin_compile.sh`; `check_manifest.py` checks challenge imports of extra files; PROMPT working note. Run README `runs/2026-12-05T0228Z/README.md`. Lock released.
