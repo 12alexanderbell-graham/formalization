@@ -410,8 +410,6 @@ if [ "${NANODA:-0}" = 1 ]; then
     git clone -q https://github.com/ammkrn/nanoda_lib.git "$NAN"
     (cd "$NAN" && git checkout -q 8de7e0c4ed3052745a7f8725164efd9e76d84c56 && cargo build --release -q)
   fi
-  # shellcheck disable=SC2046
-  lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt) > export.ndjson
   # stack: nanoda's worker threads default to 32 MiB and overflowed on OpenAI's SquareDifference closure
   # (run 2026-11-27T0628Z, job of run 45963613011: "thread 'thread_0' has overflowed its stack"); 1 GiB is
   # address space reserved, not memory used. NANODA_STACK overrides it.
@@ -421,7 +419,27 @@ if [ "${NANODA:-0}" = 1 ]; then
   "unpermitted_axiom_hard_error": true, "nat_extension": true, "string_extension": true,
   "print_success_message": true }
 CFG
-  "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1 || { tail -20 nanoda.log; echo "FAIL: nanoda"; exit 1; }
+  # Guard (run 2026-12-05T0028Z, annex LIV): O-sqdiff's replay job twice went silent right after the axiom check
+  # (the export and nanoda phase, which had no heartbeat) and its runner was lost about 50 min later ("runner has
+  # received a shutdown signal", runs 47330185594 and 47447531212), so neither nanoda nor leanchecker reported and
+  # nothing named the cause. The export and nanoda now run OOM-preferred (the kernel kills them, not the runner
+  # service), under `timeout` (NANODA_TIMEOUT seconds, default 2700) and with a memory heartbeat and watchdog
+  # (kills them below NANODA_MIN_AVAIL_MB, default 1000): a hang or a thrash becomes a named FAIL with a log. The
+  # pass condition is unchanged (nanoda must accept the export).
+  ( n=0; while sleep 10; do n=$((n + 1)); avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo)
+      [ $((n % 12)) = 0 ] && echo "nanoda heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"
+      if [ "${avail:-999999}" -lt "${NANODA_MIN_AVAIL_MB:-1000}" ]; then
+        echo "nanoda watchdog: MemAvailable ${avail} MB < ${NANODA_MIN_AVAIL_MB:-1000} MB: killing nanoda_bin and lean4export"
+        pkill -9 -f nanoda_bin || true; pkill -9 -f lean4export || true; fi; done ) &
+  NAN_WD=$!
+  nan_rc=0
+  # shellcheck disable=SC2046
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt) > export.ndjson || nan_rc=$?
+  [ "$nan_rc" = 0 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: lean4export (exit $nan_rc$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" \
+    "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1 || nan_rc=$?
+  kill "$NAN_WD" 2>/dev/null || true
+  [ "$nan_rc" = 0 ] || { tail -20 nanoda.log; echo "FAIL: nanoda (exit $nan_rc$( [ "$nan_rc" = 124 ] && echo ', timeout')$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
   tail -3 nanoda.log; echo "nanoda: OK ($(wc -l < export.ndjson) export lines)"; echo "== RESULT so far: match, axioms and nanoda PASSED (leanchecker follows)"
 fi
 # 4. leanchecker on every copied module and the program's extra modules (run_leanchecker, defined above)
