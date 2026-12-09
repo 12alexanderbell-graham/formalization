@@ -1,0 +1,30 @@
+let	decl_line	root	mutation	official	upstream	patched	official_msg	upstream_msg	patched_msg
+520	736	type	identity	OK	OK	OK			
+520	736	type	nondep-flip	OK	OK	OK			
+520	736	type	type-swap to 783	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (31556) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31558) panicked at src/tc.rs:1022:71:
+520	736	type	body-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (31568) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31571) panicked at src/tc.rs:1022:71:
+520	736	type	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (31580) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31586) panicked at src/tc.rs:1022:71:
+520	736	type	inline	OK	OK	OK			
+544	755	value	identity	OK	OK	OK			
+544	755	value	nondep-flip	OK	OK	OK			
+544	755	value	type-swap to 783	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (31623) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31626) panicked at src/tc.rs:1022:71:
+544	755	value	body-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (31634) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31638) panicked at src/tc.rs:1022:71:
+544	755	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (31645) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31650) panicked at src/tc.rs:1022:71:
+544	755	value	inline	OK	OK	OK			
+828	1126	type	identity	OK	OK	OK			
+828	1126	type	nondep-flip	OK	OK	OK			
+828	1126	type	value-lit 100->101	REJ	REJ	REJ	  [self : OfNat Nat 101] → Nat	thread 'thread_0' (31689) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31693) panicked at src/tc.rs:1022:71:
+828	1126	type	value-lit 100->99	REJ	REJ	REJ	  [self : OfNat Nat 99] → Nat	thread 'thread_0' (31704) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31708) panicked at src/tc.rs:1022:71:
+828	1126	type	value-lit 10->11	REJ	REJ	REJ	  [self : OfNat Nat 11] → Nat	thread 'thread_0' (31720) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31723) panicked at src/tc.rs:1022:71:
+828	1126	type	value-lit 10->9	REJ	REJ	REJ	  [self : OfNat Nat 9] → Nat	thread 'thread_0' (31731) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31735) panicked at src/tc.rs:1022:71:
+828	1126	type	type-swap to 469	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'g'	thread 'thread_0' (31744) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31747) panicked at src/tc.rs:1022:71:
+828	1126	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (31760) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31763) panicked at src/tc.rs:1022:71:
+828	1126	type	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (31773) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31779) panicked at src/tc.rs:1022:71:
+828	1126	type	inline	OK	OK	OK			
+844	1145	type	identity	OK	OK	OK			
+844	1145	type	nondep-flip	OK	OK	OK			
+844	1145	type	type-swap to 783	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'g'	thread 'thread_0' (31820) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31823) panicked at src/tc.rs:1022:71:
+844	1145	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (31835) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31839) panicked at src/tc.rs:1022:71:
+844	1145	type	body-lit 4->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (31848) panicked at src/tc.rs:1006:71:	thread 'thread_0' (31851) panicked at src/tc.rs:1022:71:
+844	1145	type	var-redirect at depth 1	REJ	REJ	REJ	  @h k 1	thread 'thread_0' (31859) panicked at src/tc.rs:307:18:	thread 'thread_0' (31861) panicked at src/tc.rs:313:18:
+844	1145	type	inline	OK	OK	OK			

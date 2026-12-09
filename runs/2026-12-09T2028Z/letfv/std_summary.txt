@@ -1,0 +1,13 @@
+files: 157; mutants: 4079
+body-lit	REJ	REJ	REJ	459
+identity	OK	OK	OK	711
+inline	OK	OK	OK	15
+nondep-flip	OK	OK	OK	711
+type-swap	REJ	REJ	REJ	1105
+value-lit	OK	OK	OK	2
+value-lit	REJ	REJ	REJ	391
+value-swap	OK	OK	OK	11
+value-swap	REJ	REJ	REJ	4
+var-redirect	OK	OK	OK	93
+var-redirect	REJ	REJ	REJ	577
+disagreements with the official kernel: 0

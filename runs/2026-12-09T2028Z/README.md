@@ -48,4 +48,15 @@ For each `letE` node of an export, one occurrence is mutated by copying the path
 
 **0 disagreements** between any checker and the official kernel (`letfv/attack_results.tsv`). The 28 accepted swaps and redirects are accepted by the official kernel too (the variable was unused or the replacement had the same value).
 
-**Corpus 2 (running):** per-declaration exports of 300 Init/Std declarations whose values contain lets (`letfv/findlets.lean`, `letfv/export_each.sh`), each under 40k lines mutated at up to 40 lets, 6 mutants per let (`letfv/mutate_std.sh`).
+**Corpus 2: Init/Std.** 300 Init/Std declarations (outside `Lean.*`) whose values contain lets (`letfv/findlets.lean`), each exported with its dependency closure (`letfv/export_each.sh`, index `letfv/std_exports_index.txt`). Exports up to 60k lines were mutated: 142 declarations at the lets inside the declaration itself (`ONLY=<name>`, up to 20 lets, 8 mutants each; `letfv/mutate_std.sh`), and a first pass of 15 exports at any let of the file. **4,079 mutants, 0 disagreements** with the official kernel, by either nanoda build (`letfv/std_summary.txt`, `letfv/std_results.tsv`):
+
+| mutation | official = upstream = patched | count |
+|---|---|---|
+| identity, nondep-flip, inline | OK | 711, 711, 15 |
+| value-lit | REJ / OK | 391 / 2 |
+| value-swap | REJ / OK | 4 / 11 |
+| type-swap | REJ | 1,105 |
+| body-lit | REJ | 459 |
+| var-redirect | REJ / OK | 577 / 93 |
+
+**Corpus 3: argument order.** The patch's new `whnf` branch applies the let value to the spine's arguments (`foldl_apps`); `LetAttack.fn_head2` is symmetric in its arguments, so `letfv/LetOrder.lean` adds `f 5 2 = 3` for `f := fun x y => x - y` (term and tactic), a three-argument `g 1 2 3 = 123`, and a partial application under a binder. Accepted by all three; 29 mutants, 0 disagreements (`letfv/order_results.tsv`).

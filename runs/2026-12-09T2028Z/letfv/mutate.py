@@ -23,8 +23,11 @@ lines = open(exp).read().splitlines()
 expr = {}          # id -> (kind, payload dict)
 expr_line = {}     # id -> line index
 decls = []         # (line index, kind, payload)
+names = {}         # name id -> (kind, payload)
 for i, l in enumerate(lines):
     o = json.loads(l)
+    if 'in' in o:
+        k = [x for x in o if x != 'in'][0]; names[o['in']] = (k, o[k]); continue
     if 'ie' in o:
         k = [x for x in o if x != 'ie'][0]
         expr[o['ie']] = (k, o[k]); expr_line[o['ie']] = i
@@ -83,10 +86,18 @@ def rebuild(b, path, leaf):
     return cur
 
 # find, for each let, one occurrence: (decl idx, root field, path, binder depth at the let)
+def name_str(i, memo={}):
+    if i == 0: return ''
+    if i in memo: return memo[i]
+    k, p = names[i]; pre = name_str(p['pre'])
+    memo[i] = (pre + '.' if pre else '') + (p['str'] if k == 'str' else str(p['i'])); return memo[i]
+
+ONLY = os.environ.get('ONLY')   # restrict to lets in declarations whose name is ONLY or starts with ONLY + '.'
 def find_paths():
     found = {}
     for di, (li, k, p) in enumerate(decls):
         if k not in ('thm', 'def', 'opaque'): continue
+        if ONLY and not (name_str(p['name']) == ONLY or name_str(p['name']).startswith(ONLY + '.')): continue
         for rf in ('type', 'value'):
             root = p[rf]; seen = set(); stack = [(root, [], 0)]
             while stack:
