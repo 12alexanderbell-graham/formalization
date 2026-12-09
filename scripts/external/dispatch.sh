@@ -29,11 +29,16 @@ for n in "$@"; do
   grep -q "^$n |" validation/external_replays.txt || { echo "REFUSED: no manifest line named $n"; exit 1; }
 done
 head=$(git rev-parse origin/main)
+# Run 2026-12-09T1628Z (annex LIV): two dispatches in a row at the same head printed the same run id (the second
+# found the first's run before its own was listed). Remember the runs already at this head and print only a new one.
+before=" $(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=20" \
+  --jq ".workflow_runs[] | select(.head_sha == \"$head\") | .id" | tr '\n' ' ') "
 gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \
-    --jq ".workflow_runs[] | select(.head_sha == \"$head\") | .id" | head -1)
+    --jq ".workflow_runs[] | select(.head_sha == \"$head\") | .id" | while read -r x; do
+      case "$before" in *" $x "*) ;; *) echo "$x";; esac; done | head -1)
   [ -n "$id" ] && { echo "dispatched: run $id at ${head:0:8} for: $*"; exit 0; }
 done
 echo "dispatched at ${head:0:8}, run id not yet listed (read it with gh api .../external.yml/runs)"
