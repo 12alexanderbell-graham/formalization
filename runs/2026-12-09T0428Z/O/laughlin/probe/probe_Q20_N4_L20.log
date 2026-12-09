@@ -1,0 +1,92 @@
+ok   Q=2: C2 v_p = (Q-1)Q v_p for all 3 frozen pair vectors (exact)
+ok   Q=2: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=2: spin-(Q-1) eigenspace of C2 has dimension 3 = 2Q-1
+ok   Q=3: C2 v_p = (Q-1)Q v_p for all 5 frozen pair vectors (exact)
+ok   Q=3: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=3: spin-(Q-1) eigenspace of C2 has dimension 5 = 2Q-1
+ok   Q=4: C2 v_p = (Q-1)Q v_p for all 7 frozen pair vectors (exact)
+ok   Q=4: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=4: spin-(Q-1) eigenspace of C2 has dimension 7 = 2Q-1
+ok   Q=5: C2 v_p = (Q-1)Q v_p for all 9 frozen pair vectors (exact)
+ok   Q=5: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=5: spin-(Q-1) eigenspace of C2 has dimension 9 = 2Q-1
+ok   Q=6: C2 v_p = (Q-1)Q v_p for all 11 frozen pair vectors (exact)
+ok   Q=6: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=6: spin-(Q-1) eigenspace of C2 has dimension 11 = 2Q-1
+ok   Q=7: C2 v_p = (Q-1)Q v_p for all 13 frozen pair vectors (exact)
+ok   Q=7: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=7: spin-(Q-1) eigenspace of C2 has dimension 13 = 2Q-1
+ok   Q=8: C2 v_p = (Q-1)Q v_p for all 15 frozen pair vectors (exact)
+ok   Q=8: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=8: spin-(Q-1) eigenspace of C2 has dimension 15 = 2Q-1
+ok   Q=9: C2 v_p = (Q-1)Q v_p for all 17 frozen pair vectors (exact)
+ok   Q=9: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=9: spin-(Q-1) eigenspace of C2 has dimension 17 = 2Q-1
+ok   Q=10: C2 v_p = (Q-1)Q v_p for all 19 frozen pair vectors (exact)
+ok   Q=10: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=10: spin-(Q-1) eigenspace of C2 has dimension 19 = 2Q-1
+ok   Q=11: C2 v_p = (Q-1)Q v_p for all 21 frozen pair vectors (exact)
+ok   Q=11: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=11: spin-(Q-1) eigenspace of C2 has dimension 21 = 2Q-1
+ok   Q=12: C2 v_p = (Q-1)Q v_p for all 23 frozen pair vectors (exact)
+ok   Q=12: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=12: spin-(Q-1) eigenspace of C2 has dimension 23 = 2Q-1
+ok   Q=13: C2 v_p = (Q-1)Q v_p for all 25 frozen pair vectors (exact)
+ok   Q=13: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=13: spin-(Q-1) eigenspace of C2 has dimension 25 = 2Q-1
+ok   Q=14: C2 v_p = (Q-1)Q v_p for all 27 frozen pair vectors (exact)
+ok   Q=14: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=14: spin-(Q-1) eigenspace of C2 has dimension 27 = 2Q-1
+ok   Q=15: C2 v_p = (Q-1)Q v_p for all 29 frozen pair vectors (exact)
+ok   Q=15: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=15: spin-(Q-1) eigenspace of C2 has dimension 29 = 2Q-1
+ok   Q=16: C2 v_p = (Q-1)Q v_p for all 31 frozen pair vectors (exact)
+ok   Q=16: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=16: spin-(Q-1) eigenspace of C2 has dimension 31 = 2Q-1
+ok   Q=17: C2 v_p = (Q-1)Q v_p for all 33 frozen pair vectors (exact)
+ok   Q=17: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=17: spin-(Q-1) eigenspace of C2 has dimension 33 = 2Q-1
+ok   Q=18: C2 v_p = (Q-1)Q v_p for all 35 frozen pair vectors (exact)
+ok   Q=18: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=18: spin-(Q-1) eigenspace of C2 has dimension 35 = 2Q-1
+ok   Q=19: C2 v_p = (Q-1)Q v_p for all 37 frozen pair vectors (exact)
+ok   Q=19: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=19: spin-(Q-1) eigenspace of C2 has dimension 37 = 2Q-1
+ok   Q=20: C2 v_p = (Q-1)Q v_p for all 39 frozen pair vectors (exact)
+ok   Q=20: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=20: spin-(Q-1) eigenspace of C2 has dimension 39 = 2Q-1
+ok   N=2, Q=3: frozen `energy` = <psi, sum_(i<j) P_ij psi> with the Casimir P (all 6x6 entries, max diff 4.4e-16)
+ok   N=2: frozen `laughlinVector` antisymmetric and nonzero (norm^2 4)
+ok   N=2: Laughlin energy 0
+ok   N=2: zero space of H_(N,Q) is one-dimensional (unique zero mode)
+     N=2: gap above the zero mode 1.000000 (>= 1/25: True)
+ok   N=3, Q=6: frozen `energy` = <psi, sum_(i<j) P_ij psi> with the Casimir P (all 35x35 entries, max diff 2.1e-15)
+ok   N=3: frozen `laughlinVector` antisymmetric and nonzero (norm^2 2.1)
+ok   N=3: Laughlin energy 0
+ok   N=3: zero space of H_(N,Q) is one-dimensional (unique zero mode)
+     N=3: gap above the zero mode 0.785714 (>= 1/25: True)
+ok   N=4, Q=9: frozen `energy` = <psi, sum_(i<j) P_ij psi> with the Casimir P (all 210x210 entries, max diff 5.8e-15)
+ok   N=4: frozen `laughlinVector` antisymmetric and nonzero (norm^2 0.120465)
+ok   N=4: Laughlin energy 0
+ok   N=4: zero space of H_(N,Q) is one-dimensional (unique zero mode)
+     N=4: gap above the zero mode 0.680604 (>= 1/25: True)
+ok   plane, total degree <= 2: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 3.3e-16)
+ok   plane, total degree <= 3: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 3.3e-16)
+ok   plane, total degree <= 4: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 2.8e-16)
+ok   plane, total degree <= 5: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 4.4e-16)
+ok   plane, total degree <= 6: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 9.7e-16)
+ok   plane, total degree <= 7: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 1.1e-15)
+ok   plane, total degree <= 8: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 2.1e-15)
+ok   plane, total degree <= 9: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 3.3e-15)
+ok   plane, total degree <= 10: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 2.0e-15)
+ok   plane, total degree <= 11: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 7.7e-15)
+ok   plane, total degree <= 12: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 4.8e-15)
+ok   plane, total degree <= 13: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 1.7e-15)
+ok   plane, total degree <= 14: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 2.6e-15)
+ok   plane, total degree <= 15: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 1.5e-15)
+ok   plane, total degree <= 16: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 9.8e-16)
+ok   plane, total degree <= 17: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 8.7e-15)
+ok   plane, total degree <= 18: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 2.3e-14)
+ok   plane, total degree <= 19: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 4.9e-15)
+ok   plane, total degree <= 20: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 1.5e-15)
+0 FAIL

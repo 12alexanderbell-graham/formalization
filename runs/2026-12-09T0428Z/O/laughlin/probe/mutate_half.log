@@ -1,0 +1,22 @@
+ok   Q=2: C2 v_p = (Q-1)Q v_p for all 3 frozen pair vectors (exact)
+FAIL Q=2: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=2: spin-(Q-1) eigenspace of C2 has dimension 3 = 2Q-1
+ok   Q=3: C2 v_p = (Q-1)Q v_p for all 5 frozen pair vectors (exact)
+FAIL Q=3: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=3: spin-(Q-1) eigenspace of C2 has dimension 5 = 2Q-1
+ok   Q=4: C2 v_p = (Q-1)Q v_p for all 7 frozen pair vectors (exact)
+FAIL Q=4: frozen pair vectors orthonormal (exact Gram = identity)
+ok   Q=4: spin-(Q-1) eigenspace of C2 has dimension 7 = 2Q-1
+FAIL N=2, Q=3: frozen `energy` = <psi, sum_(i<j) P_ij psi> with the Casimir P (all 6x6 entries, max diff 1.0e+00)
+ok   N=2: frozen `laughlinVector` antisymmetric and nonzero (norm^2 4)
+ok   N=2: Laughlin energy 0
+ok   N=2: zero space of H_(N,Q) is one-dimensional (unique zero mode)
+     N=2: gap above the zero mode 1.000000 (>= 1/25: True)
+FAIL N=3, Q=6: frozen `energy` = <psi, sum_(i<j) P_ij psi> with the Casimir P (all 35x35 entries, max diff 2.3e+00)
+ok   N=3: frozen `laughlinVector` antisymmetric and nonzero (norm^2 2.1)
+ok   N=3: Laughlin energy 0
+ok   N=3: zero space of H_(N,Q) is one-dimensional (unique zero mode)
+     N=3: gap above the zero mode 0.785714 (>= 1/25: True)
+ok   plane, total degree <= 2: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 3.3e-16)
+ok   plane, total degree <= 3: sum_p |v_p^pl><v_p^pl| (frozen coefficients) = projector onto relative degree one (max diff 3.3e-16)
+5 FAIL
