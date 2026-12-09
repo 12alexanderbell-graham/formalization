@@ -50,3 +50,43 @@ Analysis on `QuasiLocal d ℓ` (a closed star subalgebra of the C*-algebra `Spin
 - `continuous_of_pos (ω : QuasiLocal d ℓ →ₗ[ℂ] ℂ) (h : ∀ a, 0 ≤ ω (star a * a)) : Continuous ω`
 - `pos_iff (z : ℂ) : (z.im = 0 ∧ 0 ≤ z.re) ↔ 0 ≤ z`
 - `im_of_selfAdjoint (ω : QuasiLocal d ℓ →ₗ[ℂ] ℂ) (h : ∀ a, 0 ≤ ω (star a * a)) (a) (ha : IsSelfAdjoint a) : (ω a).im = 0`
+
+## Wave 2 (after HBasic, HEdges, HStates; reuse their lemmas, read their files first)
+
+Both modules define, verbatim from the frozen theorem's statement (copy the text character for character):
+```
+def FrozenMain : Prop := ∀ (d ℓ : ℕ), 3 ≤ d → 1 ≤ ℓ →
+    DynamicsConverges d ℓ ∧
+      ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β →
+        ∃ ω : State d ℓ, TranslationInvariant ω ∧ IsKMS β ω ∧
+          (ω.functional (spinZ d ℓ 0)).im = 0 ∧
+          (ℓ : ℝ) / 8 ≤ (ω.functional (spinZ d ℓ 0)).re
+```
+(put `FrozenMain` in its own tiny module `Closure.HFrozen`, file `HFrozen.lean`, written by the orchestrator; import it.)
+Each reader statement is written out as a `def ..._Stmt : Prop` copied character for character from the reading
+(the reading theorems are `sorry`: never apply them).
+
+### ClosureB.lean (module Closure.HClosureB), namespace `ClosureH`
+- `B_tau_eq` / `B_transl_eq` / `B_ham_eq` / `B_Sz0_eq` / `B_QL_eq` and whatever bridges are needed: reader B's
+  `HS d ℓ` IS the frozen `SpinHilbert d ℓ` (same type), `elemOp = matrixUnit`, `QLAlg = quasiLocalAlgebra`,
+  `siteCLM x M = siteOp x M`, `ham Λ = (hamiltonian d ℓ Λ : SpinOperator d ℓ)`, `evolveFin = coe ∘ finiteDynamics`,
+  `transl x A` corresponds to `translation d ℓ x A`, and under `DynamicsConverges d ℓ`, `tau t A` corresponds to `dynamics d ℓ t A`.
+- `B_translation_proved : ∀ d ℓ x A, <reader B's reading_translation statement>` (prove it outright).
+- `B_of_frozen : FrozenMain → B_main_Stmt`
+- `frozen_of_B : B_main_Stmt → (∀ d ℓ t A, B_dyn_Stmt d ℓ t A) → FrozenMain`, where `B_dyn_Stmt` is reader B's
+  `reading_dynamics` statement; if only the box sequence is needed, also state and prove the version with the box
+  hypothesis only, and say which.
+- `B_dyn_boxes_of_frozen : FrozenMain → ∀ d ℓ, 3 ≤ d → 1 ≤ ℓ → ∀ t A, <reader B's dynamics statement restricted to Λ = box d>`.
+
+### ClosureA.lean (module Closure.HClosureA), namespace `ClosureH`
+Reader A's Hilbert space is `ℓ²` over the subtype `ReaderHA.Conf d ℓ` of functions with finite support, the frozen one
+over the finsupp type `Configuration d ℓ`. Build the equivalence `Conf d ℓ ≃ Configuration d ℓ`, the unitary `U`
+between the two `lp` spaces and the star-algebra isomorphism of bounded operators (`LinearIsometryEquiv.conjStarAlgEquiv`;
+the frozen `l2Reindex` is the template), and prove that it maps reader A's `matUnit {x} s t` / `siteQL x M` to
+`siteOp x M`, reader A's `QL` onto `quasiLocalAlgebra`, reader A's `ham Λ` to the frozen `hamiltonian` (via
+`sum_volumeEdges_eq_A` and site commutation), `Sz0` to `spinZ 0`, `tauLoc` to `finiteDynamics`, and reader A's
+translation unitaries `Uop x`, `Uinv x` to `operatorRelabel (Equiv.addLeft x)` (or its inverse: check the direction).
+Then:
+- `A_of_frozen : FrozenMain → A_main_Stmt`
+- `frozen_of_A : A_main_Stmt → A_dyn_Stmt → FrozenMain` (reader A's `reading_dynamics` statement, quantified as in
+  the reading); state also the weakest form actually used.
