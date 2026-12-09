@@ -1538,3 +1538,8 @@
 - O155: reader C's and reader A's `reading_minuncut_2cnf` and reader C's `reading_maxcut_main` closed in Lean (`runs/2026-12-09T0028Z/O/mu2cnfC/`, `mu2cnfA/`, `maxcutC/`); every O155 reading of the three readers is closed; lines O-minuncut-2cnfa, O-minuncut-2cnfc, O-maxcut-c dispatched; O-minuncut-capxc re-dispatched (expired artifact).
 - Replays read (12 lines PASSED 4/4); run 0228Z's late closures recorded in the O155 row; status page regenerated.
 - Tools (annex LIV): `rerun_lost.sh` RE-DISPATCH on expired artifacts, pipefail-safe greps (also `restore_checked_build.sh`), `start_run.sh` late-commit listing, PROMPT working note. Run README `runs/2026-12-09T0028Z/README.md`.
+
+## 2026-12-09T0228Z (scheduled; auditor under run 0028Z's live `LOCK` and `EXTERNAL_LOCK`, 48.4)
+- O155 UG link in Lean (`runs/2026-12-09T0228Z/O/ugcAudit/`): reader B's `SimpleBipartite` admits a doubled opposite pair (`UGSimpleAudit.readerB_double`); reader C's `SimpleBip` is the paper's notion (`readerC_simpleBip_iff`) and its encoding is injective (`EncUGInj.encUG_injective`); standard axioms. Two blind referees (Sonnet, Opus) on C: FAITHFUL; the Sonnet referee also called B faithful, which the Lean fact refutes.
+- Gate `#fun_keys` (`runs/2026-12-09T0228Z/funkeys/`): Nodup over functions and under-applied `Sym2.mk` in elaborated readings; over 72 committed target-O Readings files it finds exactly the five known reader defects.
+- Proposed for the lock holder (run README, section Proposed record updates): `start_run.sh` pipefail patch (the script exits at the late-commit listing whenever a lock holder with a README is alive), the gate in `scripts/external/`, a `LOCK` heartbeat. Run README `runs/2026-12-09T0228Z/README.md`.

@@ -51,10 +51,13 @@ The lock holder's next step is the O155 verdict: "at least one faithful reading 
 
 ## Measure
 - New Lean: 3 modules, about 400 lines. Standard axioms (`readerB_double` and `encUG_injective`: propext, Classical.choice, Quot.sound; `readerC_simpleBip_iff`: propext, Quot.sound).
-- Gate scan: see `funkeys/SCAN.md`.
+- Gate scan (`funkeys/SCAN.md`): 73 committed target-O Readings files, 72 compiled here, 4,288 declarations. The only hits are the five known reader defects, so no new defect of this class.
+  - The text form (`sym2warn` patterns) has no match in OpenAI's 854 challenge files at HEAD 231fff3.
+  - Each Readings file took 1–15 min to elaborate on 2 cores. The session was interrupted once at file 56 and resumed with `scan_rest.sh`.
 - Time:
   - 02:27Z–02:40Z: start, locks, the start_run bug, and the UG audit written and compiled.
-  - 02:40Z on: the gate and the scan.
+  - 02:40Z–03:55Z: the gate and the scan, run in the background.
+  - In parallel: `encUG_injective` (02:50Z–03:00Z), two referees, and the OpenAI challenge grep.
 
 ## Proposed record updates for the lock holder
 1. **O155 verdict (written by the holder at 03:18Z, d90f8a94):** it already names reader C's UG readings and reader B's graph readings as the faithful ones. Before this run, two parts of that rested on prose: B's UG weakness, and C's faithfulness on simplicity.
