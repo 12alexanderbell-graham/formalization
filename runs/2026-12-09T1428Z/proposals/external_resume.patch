@@ -1,0 +1,101 @@
+--- a/.github/workflows/external.yml	2026-12-09 14:28:09.445300228 +0000
++++ b/.github/workflows/external.yml	2026-12-09 14:53:12.485668930 +0000
+@@ -22,6 +22,7 @@
+ 
+ permissions:
+   contents: read
++  actions: read   # run 2026-12-09T1428Z: the replay job resumes from an earlier run's build artifact
+ 
+ jobs:
+   list:
+@@ -85,11 +86,56 @@
+       # sources, Lake rebuilds any module whose sources' hash differs, and leanchecker and nanoda re-check
+       # the declarations in them independently.
+       - name: Restore partial build of this line
++        id: restore_partial
+         uses: actions/cache/restore@v4
+         with:
+           path: work/.lake/build
+           key: ext-build-${{ matrix.name }}-${{ env.X_REV }}-${{ github.run_id }}
+           restore-keys: ext-build-${{ matrix.name }}-${{ env.X_REV }}-
++      # Run 2026-12-09T1428Z (auditor proposal, annex LIV): a closure too large for one 320-minute step never
++      # finished, because the partial build never reached the next dispatch. (1) The cache save at the end of the
++      # job failed every time ("file changed as we read it": the step timeout does not kill lake and its lean
++      # processes, which kept writing until job cleanup; O-sunflower, O-erdosap, O-mub, O-planarpacking in runs
++      # 47461021919 and 48212466312), and (2) the one save that did succeed (O-planarpacking, 2026-12-02, run
++      # 46937776740) was evicted from the 10 GB Actions cache before the next dispatch three days later. The job's
++      # artifact (`ext-build-<line>`, two days, outside the Actions cache) is packed on every outcome; resume from
++      # the newest one of an earlier run when the cache has nothing. Trust is unchanged: Lake rebuilds every
++      # module whose trace does not match its sources and imports, and leanchecker and nanoda re-check.
++      - name: Find the newest build of this line from an earlier run (artifact; only when the cache missed)
++        id: prev
++        if: steps.restore_partial.outputs.cache-matched-key == ''
++        continue-on-error: true
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          rid=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=ext-build-${{ matrix.name }}&per_page=100" \
++            --jq '[.artifacts[] | select(.expired == false and .workflow_run.id != ${{ github.run_id }})] | sort_by(.created_at) | last | .workflow_run.id // empty')
++          echo "earlier build of ${{ matrix.name }}: run ${rid:-none}"
++          echo "run_id=$rid" >> "$GITHUB_OUTPUT"
++      - name: Download that build
++        id: prevart
++        if: steps.prev.outputs.run_id != ''
++        continue-on-error: true
++        uses: actions/download-artifact@v4
++        with:
++          name: ext-build-${{ matrix.name }}
++          path: resume
++          run-id: ${{ steps.prev.outputs.run_id }}
++          github-token: ${{ github.token }}
++      - name: Unpack that build into the work directory
++        if: steps.prevart.outcome == 'success'
++        continue-on-error: true
++        run: |
++          mkdir -p work
++          if [ -f resume/ext-build.tar ]; then tar -xf resume/ext-build.tar -C work && rm -f resume/ext-build.tar
++          else mkdir -p work/.lake/build && cp -a resume/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
++          echo "resumed from run ${{ steps.prev.outputs.run_id }}: $(find work/.lake/build -name '*.olean' | wc -l) oleans"
++          # A build packed before the stop step existed (no .quiescent marker) was read while lean still wrote it:
++          # drop every module whose .olean is within 40 minutes of the newest one, so Lake rebuilds them.
++          if [ ! -f work/.lake/build/.quiescent ]; then
++            bash scripts/external/trim_racy_build.sh work/.lake/build 2400
++          fi
++          rm -f work/.lake/build/.quiescent
+       - name: Replay (closure build, match, axioms, leanchecker, nanoda, program closures)
+         timeout-minutes: 320
+         # REPLAY_BUDGET_S: this step's limit, so replay.sh can give nanoda the rest of it (run 2026-12-09T0428Z).
+@@ -107,6 +153,17 @@
+       # shard 1: "replay heartbeat ... lean --json" during the second attempt). The outside packages' builds
+       # (extra_requires.txt, never Mathlib or its dependencies, which come from `lake exe cache get`) now travel
+       # with it, as one tar file.
++      # Run 2026-12-09T1428Z (auditor proposal, annex LIV): stop the replay's leftover processes before packing.
++      # When the step times out, lake and its lean children keep running and writing .lake/build until job cleanup,
++      # so the tar and the cache save read a changing directory (the same survival the leanchecker second attempt
++      # handles with pkill, run 2026-12-09T1228Z).
++      - name: Stop leftover build processes (before packing)
++        if: always()
++        run: |
++          pkill -9 -x lake || true; pkill -9 -x lean || true; pkill -9 -x leanchecker || true; pkill -9 -x nanoda || true
++          sleep 3
++          if pgrep -a -x lean || pgrep -a -x lake; then echo "WARNING: build processes still running"
++          else echo "no build process left"; [ -d work/.lake/build ] && date -u > work/.lake/build/.quiescent; fi
+       - name: Pack the build and the outside packages' builds for the shards
+         if: always()
+         continue-on-error: true
+@@ -132,12 +189,9 @@
+           retention-days: 2
+           if-no-files-found: ignore
+           include-hidden-files: true
+-      - name: Save the partial build for the next dispatch (only when the replay did not finish)
+-        if: failure() || cancelled()
+-        uses: actions/cache/save@v4
+-        with:
+-          path: work/.lake/build
+-          key: ext-build-${{ matrix.name }}-${{ env.X_REV }}-${{ github.run_id }}
++      # Run 2026-12-09T1428Z (auditor proposal, annex LIV): the partial build is no longer saved to the Actions cache.
++      # The artifact above carries it to the next dispatch (step "Find the newest build of this line"); a multi-GB
++      # cache entry per unfinished line evicts the judge's own lake cache (2026-11-27, see the comment above).
+   # leanchecker (the toolchain kernel's replay, second independent check) sharded over jobs (Alexander,
+   # 2026-11-26): each shard restores the replay job's build directory and replays every 4th module of the
+   # closure, so no runner holds more than a quarter of it and a lost shard names only its own modules.
