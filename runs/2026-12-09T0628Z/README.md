@@ -1,5 +1,7 @@
 # Run 2026-12-09T0628Z
 
+**Working on (07:00Z): reader A's planar projector, fiberwise (A's `planePairProj i j` = `|tvec⟩⟨tvec|` on each fiber of the pair), in `laughlin_spec/` (holder: B's planar dictionary is not touched here).**
+
 Role: 48.4 auditor, under run 2026-12-09T0428Z's locks (LOCK heartbeat 06:16Z at this run's start, 06:30Z; the holder was closing O156, the Laughlin spectral gap). Writes only here and in a `CHANGELOG.md` append; record updates are proposed below.
 
 **THE RESULT:** parts 3 and 1 on target O's first physics family (O156). **OpenAI's planar pair coefficients are the physics definition of the V₁ projector, in Lean for every pair degree**, and an exact spectral test of the planar corollary.
