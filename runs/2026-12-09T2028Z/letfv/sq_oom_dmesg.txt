@@ -1,0 +1,4 @@
+[ 4382.065115] Memory cgroup out of memory: Killed process 25484 (nanoda_bin) total-vm:6132464kB, anon-rss:4494688kB, file-rss:1752kB, shmem-rss:0kB, UID:0 pgtables:8888kB oom_score_adj:0
+[ 4535.084717] Memory cgroup out of memory: Killed process 25684 (leanchecker) total-vm:7647016kB, anon-rss:4523036kB, file-rss:2200kB, shmem-rss:0kB, UID:0 pgtables:9216kB oom_score_adj:0
+[ 5169.944138] Memory cgroup out of memory: Killed process 25835 (nanoda_bin) total-vm:6132464kB, anon-rss:4522364kB, file-rss:1584kB, shmem-rss:0kB, UID:0 pgtables:8940kB oom_score_adj:0
+[ 5291.093428] Memory cgroup out of memory: Killed process 25855 (nanoda_bin) total-vm:6132464kB, anon-rss:4522368kB, file-rss:1584kB, shmem-rss:0kB, UID:0 pgtables:8940kB oom_score_adj:0

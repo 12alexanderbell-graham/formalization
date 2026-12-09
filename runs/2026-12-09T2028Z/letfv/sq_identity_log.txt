@@ -1,0 +1,5 @@
+pass 1: 9267073 lines, 8792080 exprs, 407376 names, 63764 declarations, 66 s
+target: OAI.SquareDifference.source_ordered_contraction line 9267072 kind thm
+lets in the target: 32; nodes visited: 8148
+identity: patched ('OK', '') 84 s
+identity: official ('OK', '') 131 s

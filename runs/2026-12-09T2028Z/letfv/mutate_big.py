@@ -169,6 +169,9 @@ def mutants(L):
     def add(name, fn):
         b = Builder(); newL = fn(b)
         out.append((name, b, rf, rebuild(b, path, newL) if path else newL))
+    # nondep-flip: meaning-preserving control (the official kernel ignores the flag); FLIP_ONLY=1 makes it the only one
+    add('nondep-flip', lambda b: b.mk('letE', {**p, 'nondep': not p['nondep']}))
+    if os.environ.get('FLIP_ONLY'): return out
     # value-succ: a natural-number let's value v becomes Nat.succ v (same type, different value)
     if NAT_SUCC is not None and is_nat(p['type']):
         add('value-succ', lambda b: b.mk('letE', {**p, 'value': b.mk('app', {'fn': b.mk('const', {'name': NAT_SUCC, 'us': []}), 'arg': p['value']})}))
@@ -208,10 +211,12 @@ def patched(f):
     open(f + '.json', 'w').write(CFG % f)
     rc, out = run([NPT, f + '.json'], int(os.environ.get('T_PATCHED', 1800)))
     if rc == 0 and 'no typechecker errors' in out: return 'OK', ''
+    if rc in (-9, 137): return 'KILLED', f'rc={rc} (out of memory: killed)'
     return ('TIME' if rc == 124 else 'REJ'), next((l for l in out.splitlines() if 'panicked' in l or 'rror' in l), out[-150:])[:150]
 def official(f):
     rc, out = run([LC, '--from-export', f], int(os.environ.get('T_OFFICIAL', 3600)))
     if rc == 0 and 'accepts' in out: return 'OK', ''
+    if rc in (-9, 137): return 'KILLED', f'rc={rc} (out of memory: killed)'
     return ('TIME' if rc == 124 else 'REJ'), (out.strip().splitlines() or [f'rc={rc}'])[-1][:150]
 
 if os.environ.get('LIST_ONLY'): sys.exit(0)

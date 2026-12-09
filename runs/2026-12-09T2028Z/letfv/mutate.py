@@ -213,12 +213,14 @@ def verdict_nanoda(bin_, f):
     rc, out = run([bin_, cfg])
     ok = rc == 0 and 'no typechecker errors' in out
     if ok: return 'OK', ''
+    if rc in (-9, 137): return 'KILLED', f'rc={rc}'
     first = next((l for l in out.splitlines() if 'panicked' in l or 'rror' in l), out.strip()[-120:])
     return ('TIME' if rc == 124 else 'REJ'), first[:140]
 
 def verdict_lean(f):
     rc, out = run([LC, '--from-export', f])
     if rc == 0 and 'accepts' in out: return 'OK', ''
+    if rc in (-9, 137): return 'KILLED', f'rc={rc}'
     return ('TIME' if rc == 124 else 'REJ'), out.strip().splitlines()[-1][:140] if out.strip() else f'rc={rc}'
 
 def decl_name(di):
