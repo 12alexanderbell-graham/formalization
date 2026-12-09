@@ -5,13 +5,13 @@ count decides whether the line prints "coverage ... COMPLETE" (coverage.py's tex
 counted a bridge-conditional theorem, a refutation, a sorry'd closure, a comment and a docstring as "closed").
 
   import <Readings modules> <Closure modules> CoverageCheck
-  #closure_coverage <challenge module> <outside modules> <verified target theorems>
+  #closure_coverage <challenge module> <verified target theorems>
 
 A reading claim is a theorem of a module whose name starts with `Readings` and whose proof uses `sorryAx`.
 It is CLOSED by a theorem `c` of a module whose name starts with `Closure` when
   * c's statement, after peeling non-dependent hypotheses each of which is the statement of a frozen
-    theorem (of a `ComparatorChallenges*` module, of a module named in the command's arguments, or a theorem
-    named there: the replay passes its challenge, outside challenge modules and verified targets; this is the
+    theorem (of a module named in the command's arguments, or a theorem named there: the replay passes its
+    challenge module and verified targets; with no arguments, any `ComparatorChallenges*` module; this is the
     frozen ⇒ reading direction), is the claim's statement, or a conjunction having it as a conjunct, or `F ↔ claim`/`claim ↔ F`
     with F such a statement (compared by `isDefEq` with fresh universe metavariables, reducible
     transparency first, then default with a heartbeat cap), and
@@ -94,9 +94,10 @@ end CoverageCheck
 
 syntax (name := closureCoverage) "#closure_coverage" (ppSpace ident)* : command
 
-/- `#closure_coverage A B ...`: frozen statements a closure may assume are the theorems of modules
-`ComparatorChallenges*`, of every module named among the arguments, and every theorem named among them
-(the replay passes its challenge modules and its verified target theorems). -/
+/- `#closure_coverage A B ...`: frozen statements a closure may assume are the theorems of every module named
+among the arguments and every theorem named among them (the replay passes its challenge module and its
+verified target theorems only: a theorem of ANOTHER line's challenge is proved on that line, not this one, so a
+closure assuming it is conditional here). With no arguments: the theorems of `ComparatorChallenges*` modules. -/
 open CoverageCheck in
 elab_rules : command
   | `(#closure_coverage $xs*) => do
@@ -112,7 +113,7 @@ elab_rules : command
   for i in [0:mods.size] do
     let m := mods[i]!
     let kind := if startsWith m "Readings" then 0 else if startsWith m "Closure" then 1
-      else if startsWith m "ComparatorChallenges" || args.contains m then 2 else 3
+      else if args.contains m || (args.isEmpty && startsWith m "ComparatorChallenges") then 2 else 3
     if kind == 3 then continue
     for n in env.header.moduleData[i]!.constNames do
       let some ci := env.find? n | continue

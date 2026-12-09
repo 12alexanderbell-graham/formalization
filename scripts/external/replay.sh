@@ -543,7 +543,7 @@ if [ -n "$READ_FILES" ]; then
   mkdir -p .lake/build/lib/lean
   { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
     echo "import CoverageCheck"
-    echo "#closure_coverage $CHAL $OUTSIDE_MODS ${THMS[*]}"; } > _coverage.lean
+    echo "#closure_coverage $CHAL ${THMS[*]}"; } > _coverage.lean
   # shellcheck disable=SC2016
   if lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean -o .lake/build/lib/lean/CoverageCheck.olean CoverageCheck.lean' > coverage_lean_build.log 2>&1 \
      && lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean _coverage.lean' > coverage_lean.log 2>&1; then
