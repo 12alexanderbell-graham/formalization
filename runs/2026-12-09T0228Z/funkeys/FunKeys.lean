@@ -10,8 +10,10 @@ a duplicate-freeness or set-forming operation applied to a list of FUNCTIONS, or
 arguments than its type takes inside such a key. This command reports every elaborated declaration in the given
 namespaces whose body or type contains
 
-* `List.Nodup`, `Multiset.Nodup`, `List.dedup`, `List.toFinset`, `List.eraseDups` or `Finset.card`/`Set.ncard`
-  at an element type that is a pi type (a function type), or
+* `List.Nodup`, `Multiset.Nodup`, `List.dedup`, `List.toFinset`, `List.eraseDups` or `Multiset.toFinset` at an
+  element type that is a pi type (a function type), or
+(`Finset.card` of a set of functions is left out on purpose: counting coin sequences `Fin k → Bool` is legitimate,
+and the first scan flagged six such counts, all intended.)
 * `Sym2.mk` applied to fewer than its two explicit arguments.
 
 Usage: a file `import <Readings module>` then `import FunKeys` and `#fun_keys ReaderA ReaderB ReaderC`.
@@ -22,7 +24,7 @@ open Lean Meta Elab Command
 namespace FunKeys
 
 def keyOps : List Name :=
-  [`List.Nodup, `Multiset.Nodup, `List.dedup, `List.toFinset, `List.eraseDups, `Finset.card, `Set.ncard]
+  [`List.Nodup, `Multiset.Nodup, `List.dedup, `List.toFinset, `List.eraseDups, `Multiset.toFinset]
 
 /-- Number of explicit binders of a constant's type (syntactic). -/
 def explicitArity (env : Environment) (c : Name) : Nat := Id.run do
@@ -71,7 +73,7 @@ elab "#fun_keys" ns:ident* : command => do
     if c.isInternal || isAuxRecursor env c || isNoConfusion env c then continue
     if ci matches .ctorInfo _ || ci matches .recInfo _ then continue
     if let .str _ s := c then
-      if s ∈ ["injEq", "inj", "sizeOf_spec", "ext_iff", "ext"] then continue
+      if s ∈ ["injEq", "inj", "sizeOf_spec", "ext_iff", "ext", "noConfusionType"] then continue
     decls := decls + 1
     let mut r := scan env ci.type #[]
     if let some v := ci.value? then
