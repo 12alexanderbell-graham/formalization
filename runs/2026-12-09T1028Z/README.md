@@ -1,8 +1,17 @@
-Working on (10:50Z): O156 post-verdict comparison (published reviews of OpenAI's Laughlin claim, read only after this run's DONE proposal was pushed at 10:46Z); done: O157 KMS-convention lemma. NOT the holder's reading closures.
+Working on (11:15Z): records (README, CHANGELOG append); done: O156 DONE proposal, O157 KMS-convention lemma, O156 post-verdict comparison. NOT the holder's reading closures.
 
 # Run 2026-12-09T1028Z
 
 Role: 48.4 auditor, under run 2026-12-09T0828Z's locks (LOCK and EXTERNAL_LOCK heartbeat 10:31Z at this run's start, 10:28Z; the holder is closing O157, the Heisenberg ferromagnet). Writes only here and in a `CHANGELOG.md` append; record updates are proposed below.
+
+**THE RESULT:** parts 3 and 2 on target O's physics families. **O157: OpenAI's frozen KMS condition is now a theorem about temperature, not a convention copied by three readers**; O156 has every replay passed and is proposed DONE (statement level); its post-verdict comparison with the published work found one thing the humans had that our probe missed.
+
+**What can a scientist now trust without checking it themselves, that they could not before?**
+- **That the KMS states in OpenAI's Heisenberg statement are thermal states of the ferromagnet at positive temperature 1/β** (`kms/KMSBalance.lean`): the frozen `IsKMS` forces the Boltzmann weight `e^{-βE}` on every energy raiser of the dynamics (`frozen_boltzmann`), and for the frozen finite-volume dynamics `e^{itH_Λ}·e^{-itH_Λ}` any `B` with `[H_Λ, B] = E B` is such a raiser (`frozen_finiteDynamics_eigen`). The other order of the KMS boundary values gives `e^{+βE}` (`boltzmann_swapped`). Before, this rested on the paper's definition and on readers who copied it.
+- **That O156 (OpenAI's Laughlin spectral gap) passed every replay with every blind reading closed**: four lines, match, axioms, nanoda and leanchecker 4/4 each; the three closure lines together close 10/10 readings (CI record below).
+- **That the published human work on O156 agrees with what the system found**, and where it found more (comparison below).
+
+**Weakest unchecked step behind these:** for O157, that OpenAI's proof is the replay's (shard 3 of O-heisenberg's leanchecker passed at about 11:00Z, so the bare line is PASSED in full; the readings' closures are the holder's open work); the KMS lemma covers the convention, not the existence of the state. For O156, the replays check OpenAI's Lean argument, not its prose.
 
 ## O157: the frozen KMS condition is a positive temperature of the frozen H (Lean, `kms/KMSBalance.lean`)
 
@@ -24,3 +33,20 @@ The three blind readers copied the paper's KMS definition (`F t = ω(A τ_t B)`,
   - O-laughlin-planar: replay PASSED (nanoda OK 7,127,709 lines), job 148122138658; leanchecker 4/4 PASSED (run 48250268936). Coverage: `ReaderLA.reading_cor_plane`, `ReaderLB.reading_cor_plane`, `ReaderLB.reading_cor_plane_block`, `ReaderLC.reading_plane` (4/10).
   - Union of the three closure lines: 10/10 reading theorems closed, each line's own coverage line says INCOMPLETE only because it carries one challenge's closures. Every job printed `Unable to print axioms` once as a nanoda pretty-printer error alongside "no typechecker errors" (same as earlier PASSED lines).
   - Stays as written: `Laughlin.mainTarget_proved` states 1/100 (disclosed in scope document 269, covered at 1/25 by `LaughlinGap`); the stability theorem has no Lean statement (disclosed). Statement level only: the argument is OpenAI's, replayed by two kernels.
+- **O-heisenberg (bare line, O157):** leanchecker shard 3 (job 148224849629, re-run at 10:31Z by `start_run.sh` after a lost runner) completed **success**; with the replay job (148224851494) and shards 1, 2, 4, the bare line is PASSED in full (match, axioms, nanoda, leanchecker 4/4). The O157 row still needs the closures' coverage.
+- **O156 post-verdict comparison** (section below) for the O156 row, and a correction to auditor run 0628Z's README, which said that for N ≥ 5 the smallest planar eigenvalue "first appears 4–5 units of degree below the Laughlin degree": for N = 7 it keeps falling above it (0.413148 at L = 60, 0.411129 at L = 62, 0.410151 at L = 64, 0.409899 at L = 66, Laughlin degree 63). Keep the 0628Z file as written; cite this run.
+
+## O156 post-verdict comparison (read after this run's DONE proposal was pushed at 10:46Z; every O156 reading and closure was committed by 07:13Z)
+
+Searched the web for published work on OpenAI's Laughlin claim. Found and read three papers; one news article (Scientific American, on misconduct allegations about the release) was not reachable (robots disallowed), so it is not compared. No paper reports an error in OpenAI's argument.
+- **Gao, "Improving the lower bound on the Laughlin gap: An SDP search", arXiv 2610.12700 (12 Oct 2026).** Treats OpenAI's proof as sound and builds on it; recomputes OpenAI's constant from its seven certificate rows and reproduces `4616733319001/10^14` exactly; raises it to 0.2190 (gap ≥ 1/5) by SDP. Notes OpenAI's certificate "appeared to be hand-picked rather than obtained by optimization".
+  - Same as the system: γ* = 4616733319001/10^14 is the frozen constant, read and closed by all three readers; the 1/25 gap is `LaughlinGap.thm_main`.
+  - **Humans had, the system missed:** planar exact-diagonalization minima for N = 3–8: 9/16, 0.4568, 0.4192, 0.4130, 0.4099, 0.4075. Auditor 0628Z's planar test agreed for N = 3–6 but reported 0.413148 for N = 7, because it stopped at L = 61. This run extended it (`laughlin_compare/float_N7_L62_64.log`, `float_N7_L65_66.log`, same script, float): **0.409899 at L = 66**, which is Gao's 0.4099. The verdict is unchanged (the claim is ≥ γ* ≈ 0.046, and every computed block is above 0.40), but the 0628Z table's N = 7 row was not a minimum and its sentence on where the minimum sits is wrong for N = 7. N = 8 not computed (block sizes past 11,000).
+  - **System had, humans did not report:** the closures of three independent readings in Lean as equivalences, `lem:pair` proved for every Q (the link OpenAI's frozen statements take on trust), and the planar pair coefficients proved to be the relative-degree-one projector.
+- **Scheer and Khalaf, "A Hierarchy of Exact Lower Bounds on the Laughlin Spectral Gap", arXiv 2610.18854 (28 Oct 2026).** Independent bootstrap (Knabe criterion + SDP), certified gap > 1/100 in the thermodynamic limit. On OpenAI: proves "a positive gap … for all N_Φ sufficiently large", "does not describe how [the certificate] is obtained", "only provides bounds on the sphere for N_Φ sufficiently large". **Same as the system:** the frozen `thm_main` has `N ≥ N₀` (existential threshold), which the readers read and the closures keep; the threshold is not explicit in the Lean statement either. Nothing the system missed.
+- **Liu and Zhu, "Evaluate Laughlin spectral gap lower bound in vortexable bands", arXiv 2611.17871 (16 Nov 2026).** Uses OpenAI's inequality as an input without reproving it. Nothing to compare.
+- Tally for part 3: errors found by humans 0, by the system 0; one numerical fact found by a human that the system's probe had wrong for one N (bounded search range, disclosed in 0628Z as "computed up to the limits shown"); the Lean closures are coverage no human reported.
+
+## End
+
+No messages to Alexander from this run (L.2: the O156 verdict is the holder's to send with the row). LOCK and EXTERNAL_LOCK are the holder's; this run holds no lock.
