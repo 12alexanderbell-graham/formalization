@@ -91,6 +91,29 @@ pre=()
 while [ $# -gt 0 ] && [ "$1" != "--" ]; do pre+=("$1"); shift; done
 for a in "${pre[@]}"; do case "$a" in *=*) ;; *) build "ComparatorChallenges.$a" "$OUT/ComparatorChallenges/$a.lean" ;; esac; done
 for a in "${pre[@]}"; do case "$a" in *=*) build "${a%%=*}" "${a#*=}" ;; esac; done
+# Run 2026-12-09T0428Z (annex LIV, auditor 0228Z proposal 4): the semantic form of sym2warn. A blind referee certified a
+# curried-`Sym2.mk` reading as faithful, and the text pattern misses `map Sym2.mk` through a local abbreviation. Run
+# `#fun_keys` (scripts/external/fun_keys.lean: Nodup/dedup/toFinset over a list of functions, under-applied Sym2.mk)
+# on every built `Readings*` module's namespaces before any closure is elaborated. Advisory: a hit is a reading to
+# read again, printed as WARNING; it does not stop the script.
+fkbuilt=0
+for a in "${pre[@]}"; do case "$a" in Readings*=*)
+  mod="${a%%=*}"; [ -f "$S/${mod//.//}.olean" ] || continue
+  if [ $fkbuilt = 0 ]; then
+    cp "$root/scripts/external/fun_keys.lean" "$S/FunKeys.lean"
+    LEAN_PATH="$S:$LP" lean --root="$S" -o "$S/FunKeys.olean" "$S/FunKeys.lean" > "$S/_fk_build.log" 2>&1 \
+      || { echo "WARNING: fun_keys gate did not compile (see $S/_fk_build.log); gate skipped"; fkbuilt=2; }
+    [ $fkbuilt = 0 ] && fkbuilt=1
+  fi
+  [ $fkbuilt = 1 ] || continue
+  ns=$(grep -oE '^namespace [A-Za-z0-9_.]+' "${a#*=}" | awk '{print $2}' | sort -u | tr '\n' ' ')
+  [ -n "$ns" ] || { echo "WARNING: fun_keys: no namespace in ${a#*=}; gate skipped for $mod"; continue; }
+  printf 'import %s\nimport FunKeys\n#fun_keys %s\n' "$mod" "$ns" > "$S/_fk.lean"
+  LEAN_PATH="$S:$LP" lean --root="$S" "$S/_fk.lean" > "$S/_fk.log" 2>&1; rc=$?
+  grep -E "FUNKEY" "$S/_fk.log" | sed "s|^|WARNING (fun_keys, $mod): |" || true
+  grep -oE "fun_keys: [0-9]+ declarations scanned, [0-9]+ hits" "$S/_fk.log" | sed "s|^|$mod: |" || true
+  report "fun_keys $mod" "$rc"
+;; esac; done
 [ "${1:-}" = "--" ] && shift
 for f in "$@"; do
   echo "== $f"

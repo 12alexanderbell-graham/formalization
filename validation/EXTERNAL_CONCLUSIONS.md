@@ -92,3 +92,14 @@ holds (P7b); the `Readings.*` skip cannot give a false DONE (coverage counts onl
 last line said PASSED — fixed: it now states the readings' coverage (`COMPLETE` needed for a DONE).
 Waiting for Alexander's choice among items 2–5.
 Also: leanchecker sharded over four GitHub jobs works (run 45924592732, after the first try lost one shard's runner).
+
+## 7. A referee does not settle what a Lean term means (run 2026-12-09T0228Z, recorded 0428Z)
+
+On O155's Unique Games link a blind Sonnet referee, told to check every Mathlib function applied to a tuple, called
+reader B's reading FAITHFUL and wrote "`Sym2.mk` takes a pair, so the application is not partial". In this Mathlib
+that is false, and Lean shows B's reading weaker than the paper (`UGSimpleAudit.readerB_double`,
+`runs/2026-12-09T0228Z/O/ugcAudit/`). So a judgment link about the semantics of a library term needs a Lean fact
+or a gate, not one more reader. The gate for the known class is `scripts/external/fun_keys.lean` (`#fun_keys`:
+`Nodup`/`dedup`/`toFinset` over lists of functions, under-applied `Sym2.mk`), run by `compile_closure.sh` on every
+`Readings.*` module before any closure; on the 72 committed target-O Readings files it flags exactly the five known
+defects (`runs/2026-12-09T0228Z/funkeys/SCAN.md`).
