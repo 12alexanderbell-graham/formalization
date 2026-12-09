@@ -1,4 +1,4 @@
-Working on (22:25Z): records; replays O-boltzmann-c, -a, -a2 running.
+Working on (20:53Z): records; replays O-boltzmann-c, -a, -a2 running.
 
 # Run 2026-12-09T1828Z
 
@@ -53,7 +53,7 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 
 ## Next
 - Read O-boltzmann-c (48395739684), O-boltzmann-a (48398587376) and O-boltzmann-a2 (48400533536): replay, coverage and leanchecker. If all pass, O160's statement verdict can be written: frozen ⟺ A plus F14, frozen ⇒ C, with B vacuous and B2 still unread.
-- O-erdosap (48351406541): the replay job ended in failure at about 22:20Z, and its leanchecker shards were running. Read its log (it returned HTTP 404 while the run was still in progress) for "resumed from run" and the cause. Read O-planarpacking, O-mub and O-sunflower as well.
+- O-erdosap (48351406541): the replay job ended in failure before 20:45Z, and its leanchecker shards were running. Read its log (it returned HTTP 404 while the run was still in progress) for "resumed from run" and the cause. Read O-planarpacking, O-mub and O-sunflower as well.
 - The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
 - O160: reader B2 (`O/boltzmann/B2/`; check it against the trivial witness first, as the referee did for B).
 - Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.
