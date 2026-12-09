@@ -1,0 +1,13 @@
+lets with an occurrence: 156; mutants: 1126
+mutation	official	upstream	patched	count
+body-lit	REJ	REJ	REJ	120
+identity	OK	OK	OK	156
+inline	OK	OK	OK	21
+nondep-flip	OK	OK	OK	156
+type-swap	REJ	REJ	REJ	312
+value-lit	REJ	REJ	REJ	159
+value-swap	OK	OK	OK	22
+value-swap	REJ	REJ	REJ	42
+var-redirect	OK	OK	OK	6
+var-redirect	REJ	REJ	REJ	132
+disagreements (any checker vs oracle, or patched vs upstream): 0

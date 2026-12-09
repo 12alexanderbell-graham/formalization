@@ -1,0 +1,6 @@
+tutorial/good/130_quotLiftReduction.ndjson	accept	accepted	accepted
+tutorial/good/131_quotIndReduction.ndjson	accept	accepted	accepted
+upstream 7aa17cf: 219/223 as expected; accept->accepted: 101, accept->rejected: 2, either->accepted: 10, either->rejected: 18, either->timeout: 2, reject->rejected: 90
+patched: 219/223 as expected; accept->accepted: 101, accept->rejected: 2, either->accepted: 10, either->rejected: 18, either->timeout: 2, reject->rejected: 90
+tests where the builds differ: 0
+patched accepts a reject test: 0

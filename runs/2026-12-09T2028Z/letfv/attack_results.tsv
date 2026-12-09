@@ -1,0 +1,1127 @@
+let	decl_line	root	mutation	official	upstream	patched	official_msg	upstream_msg	patched_msg
+624	833	type	identity	OK	OK	OK			
+624	833	type	nondep-flip	OK	OK	OK			
+624	833	type	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (3819) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3821) panicked at src/tc.rs:1022:71:
+624	833	type	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (3827) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3829) panicked at src/tc.rs:1022:71:
+624	833	type	value-swap from 625	OK	OK	OK			
+624	833	type	value-swap from 706	OK	OK	OK			
+624	833	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (3851) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3853) panicked at src/tc.rs:1022:71:
+624	833	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (3859) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3861) panicked at src/tc.rs:1022:71:
+624	833	type	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (3867) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3869) panicked at src/tc.rs:1022:71:
+624	833	type	var-redirect at depth 0	OK	OK	OK			
+625	833	type	identity	OK	OK	OK			
+625	833	type	nondep-flip	OK	OK	OK			
+625	833	type	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (3899) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3901) panicked at src/tc.rs:1022:71:
+625	833	type	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (3907) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3909) panicked at src/tc.rs:1022:71:
+625	833	type	value-swap from 624	REJ	REJ	REJ	    2	thread 'thread_0' (3915) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3917) panicked at src/tc.rs:1022:71:
+625	833	type	value-swap from 705	REJ	REJ	REJ	    2	thread 'thread_0' (3923) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3925) panicked at src/tc.rs:1022:71:
+625	833	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (3931) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3933) panicked at src/tc.rs:1022:71:
+625	833	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (3939) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3941) panicked at src/tc.rs:1022:71:
+625	833	type	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (3947) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3949) panicked at src/tc.rs:1022:71:
+625	833	type	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (3955) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3957) panicked at src/tc.rs:1022:71:
+652	867	type	identity	OK	OK	OK			
+652	867	type	nondep-flip	OK	OK	OK			
+652	867	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (3979) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3981) panicked at src/tc.rs:1022:71:
+652	867	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (3987) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3989) panicked at src/tc.rs:1022:71:
+652	867	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (3995) panicked at src/tc.rs:1006:71:	thread 'thread_0' (3997) panicked at src/tc.rs:1022:71:
+652	867	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (4003) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4005) panicked at src/tc.rs:1022:71:
+652	867	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (4011) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4013) panicked at src/tc.rs:1022:71:
+652	867	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (4019) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4021) panicked at src/tc.rs:1022:71:
+652	867	type	inline	OK	OK	OK			
+701	931	type	identity	OK	OK	OK			
+701	931	type	nondep-flip	OK	OK	OK			
+701	931	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b'	thread 'thread_0' (4051) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4053) panicked at src/tc.rs:1022:71:
+701	931	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b'	thread 'thread_0' (4059) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4061) panicked at src/tc.rs:1022:71:
+701	931	type	body-lit 4->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (4067) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4069) panicked at src/tc.rs:1022:71:
+701	931	type	body-lit 9->10	REJ	REJ	REJ	  [self : OfNat Nat 10] → Nat	thread 'thread_0' (4075) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4077) panicked at src/tc.rs:1022:71:
+701	931	type	inline	OK	OK	OK			
+705	938	type	identity	OK	OK	OK			
+705	938	type	nondep-flip	OK	OK	OK			
+705	938	type	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (4107) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4109) panicked at src/tc.rs:1022:71:
+705	938	type	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (4115) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4117) panicked at src/tc.rs:1022:71:
+705	938	type	value-swap from 625	REJ	REJ	REJ	    3	thread 'thread_0' (4123) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4125) panicked at src/tc.rs:1022:71:
+705	938	type	value-swap from 706	REJ	REJ	REJ	    3	thread 'thread_0' (4131) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4133) panicked at src/tc.rs:1022:71:
+705	938	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (4139) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4141) panicked at src/tc.rs:1022:71:
+705	938	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (4147) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4149) panicked at src/tc.rs:1022:71:
+705	938	type	var-redirect at depth 0	REJ	REJ	REJ	    3	thread 'thread_0' (4155) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4157) panicked at src/tc.rs:1022:71:
+705	938	type	inline	OK	OK	OK			
+706	938	type	identity	OK	OK	OK			
+706	938	type	nondep-flip	OK	OK	OK			
+706	938	type	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (4187) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4189) panicked at src/tc.rs:1022:71:
+706	938	type	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (4195) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4197) panicked at src/tc.rs:1022:71:
+706	938	type	value-swap from 624	OK	OK	OK			
+706	938	type	value-swap from 705	OK	OK	OK			
+706	938	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (4219) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4221) panicked at src/tc.rs:1022:71:
+706	938	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (4227) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4229) panicked at src/tc.rs:1022:71:
+706	938	type	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (4235) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4238) panicked at src/tc.rs:1022:71:
+706	938	type	inline	OK	OK	OK			
+712	957	type	identity	OK	OK	OK			
+712	957	type	nondep-flip	OK	OK	OK			
+712	957	type	value-swap from 624	REJ	REJ	REJ	    16	thread 'thread_0' (4268) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4270) panicked at src/tc.rs:1022:71:
+712	957	type	value-swap from 625	REJ	REJ	REJ	    16	thread 'thread_0' (4276) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4278) panicked at src/tc.rs:1022:71:
+712	957	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (4284) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4286) panicked at src/tc.rs:1022:71:
+712	957	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (4292) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4294) panicked at src/tc.rs:1022:71:
+712	957	type	var-redirect at depth 0	REJ	REJ	REJ	    16	thread 'thread_0' (4300) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4302) panicked at src/tc.rs:1022:71:
+713	957	type	identity	OK	OK	OK			
+713	957	type	nondep-flip	OK	OK	OK			
+713	957	type	value-swap from 624	REJ	REJ	REJ	    16	thread 'thread_0' (4324) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4326) panicked at src/tc.rs:1022:71:
+713	957	type	value-swap from 625	REJ	REJ	REJ	    16	thread 'thread_0' (4332) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4334) panicked at src/tc.rs:1022:71:
+713	957	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (4340) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4342) panicked at src/tc.rs:1022:71:
+713	957	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (4348) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4350) panicked at src/tc.rs:1022:71:
+713	957	type	var-redirect at depth 0	REJ	REJ	REJ	    16	thread 'thread_0' (4356) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4358) panicked at src/tc.rs:1022:71:
+714	957	type	identity	OK	OK	OK			
+714	957	type	nondep-flip	OK	OK	OK			
+714	957	type	value-swap from 624	REJ	REJ	REJ	    16	thread 'thread_0' (4380) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4382) panicked at src/tc.rs:1022:71:
+714	957	type	value-swap from 625	REJ	REJ	REJ	    16	thread 'thread_0' (4388) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4390) panicked at src/tc.rs:1022:71:
+714	957	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'c'	thread 'thread_0' (4396) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4398) panicked at src/tc.rs:1022:71:
+714	957	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'c'	thread 'thread_0' (4404) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4406) panicked at src/tc.rs:1022:71:
+714	957	type	var-redirect at depth 0	REJ	REJ	REJ	    16	thread 'thread_0' (4412) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4414) panicked at src/tc.rs:1022:71:
+715	957	type	identity	OK	OK	OK			
+715	957	type	nondep-flip	OK	OK	OK			
+715	957	type	value-swap from 624	REJ	REJ	REJ	    16	thread 'thread_0' (4436) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4438) panicked at src/tc.rs:1022:71:
+715	957	type	value-swap from 625	OK	OK	OK			
+715	957	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b'	thread 'thread_0' (4452) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4454) panicked at src/tc.rs:1022:71:
+715	957	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b'	thread 'thread_0' (4460) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4462) panicked at src/tc.rs:1022:71:
+715	957	type	var-redirect at depth 0	REJ	REJ	REJ	    16	thread 'thread_0' (4468) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4470) panicked at src/tc.rs:1022:71:
+716	957	type	identity	OK	OK	OK			
+716	957	type	nondep-flip	OK	OK	OK			
+716	957	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (4492) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4494) panicked at src/tc.rs:1022:71:
+716	957	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (4500) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4502) panicked at src/tc.rs:1022:71:
+716	957	type	value-swap from 624	REJ	REJ	REJ	    16	thread 'thread_0' (4513) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4515) panicked at src/tc.rs:1022:71:
+716	957	type	value-swap from 625	REJ	REJ	REJ	    16	thread 'thread_0' (4521) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4523) panicked at src/tc.rs:1022:71:
+716	957	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'a'	thread 'thread_0' (4529) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4531) panicked at src/tc.rs:1022:71:
+716	957	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'a'	thread 'thread_0' (4537) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4539) panicked at src/tc.rs:1022:71:
+716	957	type	inline	OK	OK	OK			
+1190	1552	value	identity	OK	OK	OK			
+1190	1552	value	nondep-flip	OK	OK	OK			
+1190	1552	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (4581) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4583) panicked at src/tc.rs:1022:71:
+1190	1552	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (4589) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4591) panicked at src/tc.rs:1022:71:
+1190	1552	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (4597) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4599) panicked at src/tc.rs:1022:71:
+1190	1552	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4605) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4607) panicked at src/tc.rs:1022:71:
+1190	1552	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4613) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4615) panicked at src/tc.rs:1022:71:
+1190	1552	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (4621) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4623) panicked at src/tc.rs:1022:71:
+1190	1552	value	var-redirect at depth 0	REJ	REJ	REJ	  @n 0	thread 'thread_0' (4629) panicked at src/tc.rs:307:18:	thread 'thread_0' (4631) panicked at src/tc.rs:313:18:
+1590	2036	value	identity	OK	OK	OK			
+1590	2036	value	nondep-flip	OK	OK	OK			
+1590	2036	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4661) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4663) panicked at src/tc.rs:1022:71:
+1590	2036	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4669) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4671) panicked at src/tc.rs:1022:71:
+1590	2036	value	var-redirect at depth 0	REJ	REJ	REJ	  @h α	thread 'thread_0' (4677) panicked at src/tc.rs:307:18:	thread 'thread_0' (4679) panicked at src/tc.rs:313:18:
+1590	2036	value	inline	OK	OK	OK			
+2228	2749	value	identity	OK	OK	OK			
+2228	2749	value	nondep-flip	OK	OK	OK			
+2228	2749	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4709) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4711) panicked at src/tc.rs:1022:71:
+2228	2749	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4717) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4719) panicked at src/tc.rs:1022:71:
+2228	2749	value	var-redirect at depth 3	REJ	REJ	REJ	  @x✝² k	thread 'thread_0' (4725) panicked at src/tc.rs:307:18:	thread 'thread_0' (4727) panicked at src/tc.rs:313:18:
+2228	2749	value	var-redirect at depth 5	REJ	REJ	REJ	  @x✝³ k	thread 'thread_0' (4733) panicked at src/tc.rs:307:18:	thread 'thread_0' (4735) panicked at src/tc.rs:313:18:
+3430	4247	value	identity	OK	OK	OK			
+3430	4247	value	nondep-flip	OK	OK	OK			
+3430	4247	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4757) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4759) panicked at src/tc.rs:1022:71:
+3430	4247	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4765) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4767) panicked at src/tc.rs:1022:71:
+3430	4247	value	var-redirect at depth 0	REJ	REJ	REJ	  ∀ (t : Eq n m), (fun x h => Eq n.succ x.succ) m t	thread 'thread_0' (4773) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4775) panicked at src/tc.rs:1022:71:
+3431	4247	value	identity	OK	OK	OK			
+3431	4247	value	nondep-flip	OK	OK	OK			
+3431	4247	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4828) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4830) panicked at src/tc.rs:1022:71:
+3431	4247	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4836) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4838) panicked at src/tc.rs:1022:71:
+3431	4247	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (n.beq m) Bool.true → Eq n m	thread 'thread_0' (4844) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4846) panicked at src/tc.rs:1022:71:
+3684	4562	value	identity	OK	OK	OK			
+3684	4562	value	nondep-flip	OK	OK	OK			
+3684	4562	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4868) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4870) panicked at src/tc.rs:1022:71:
+3684	4562	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (4876) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4878) panicked at src/tc.rs:1022:71:
+3684	4562	value	var-redirect at depth 1	REJ	REJ	REJ	  Eq (n.beq m) Bool.false → Eq n m → False	thread 'thread_0' (4891) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4893) panicked at src/tc.rs:1022:71:
+4650	5712	value	identity	OK	OK	OK			
+4650	5712	value	nondep-flip	OK	OK	OK			
+4650	5712	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4915) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4917) panicked at src/tc.rs:1022:71:
+4650	5712	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4923) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4925) panicked at src/tc.rs:1022:71:
+4650	5712	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (4931) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4933) panicked at src/tc.rs:1022:71:
+4650	5712	value	var-redirect at depth 2	REJ	REJ	REJ	  @x✝¹ m	thread 'thread_0' (4939) panicked at src/tc.rs:307:18:	thread 'thread_0' (4941) panicked at src/tc.rs:313:18:
+4650	5712	value	var-redirect at depth 4	REJ	REJ	REJ	  @x✝² m	thread 'thread_0' (4947) panicked at src/tc.rs:307:18:	thread 'thread_0' (4949) panicked at src/tc.rs:313:18:
+4848	5989	value	identity	OK	OK	OK			
+4848	5989	value	nondep-flip	OK	OK	OK			
+4848	5989	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4971) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4973) panicked at src/tc.rs:1022:71:
+4848	5989	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'funType_1'	thread 'thread_0' (4979) panicked at src/tc.rs:1006:71:	thread 'thread_0' (4981) panicked at src/tc.rs:1022:71:
+4848	5989	value	var-redirect at depth 2	REJ	REJ	REJ	  @h m	thread 'thread_0' (4987) panicked at src/tc.rs:307:18:	thread 'thread_0' (4989) panicked at src/tc.rs:313:18:
+4848	5989	value	var-redirect at depth 4	REJ	REJ	REJ	  @h✝ m	thread 'thread_0' (4995) panicked at src/tc.rs:307:18:	thread 'thread_0' (4997) panicked at src/tc.rs:313:18:
+5498	6876	value	identity	OK	OK	OK			
+5498	6876	value	nondep-flip	OK	OK	OK			
+5498	6876	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5019) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5021) panicked at src/tc.rs:1022:71:
+5498	6876	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5027) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5029) panicked at src/tc.rs:1022:71:
+5498	6876	value	var-redirect at depth 0	REJ	REJ	REJ	    ∀ {a : Nat} (t : Eq (HSub.hSub n m) a), (fun x h => LT.lt x n.succ) a t	thread 'thread_0' (5035) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5037) panicked at src/tc.rs:1022:71:
+8535	10445	value	identity	OK	OK	OK			
+8535	10445	value	nondep-flip	OK	OK	OK			
+8535	10445	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5067) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5069) panicked at src/tc.rs:1022:71:
+8535	10445	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5075) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5077) panicked at src/tc.rs:1022:71:
+8535	10445	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5084) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5086) panicked at src/tc.rs:1022:71:
+8535	10445	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le n m → Or (Eq n m) (LT.lt n m)	thread 'thread_0' (5092) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5094) panicked at src/tc.rs:1022:71:
+8764	10715	value	identity	OK	OK	OK			
+8764	10715	value	nondep-flip	OK	OK	OK			
+8764	10715	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5116) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5118) panicked at src/tc.rs:1022:71:
+8764	10715	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5124) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5126) panicked at src/tc.rs:1022:71:
+8764	10715	value	var-redirect at depth 0	REJ	REJ	REJ	        (fun this => Acc (fun x1 x2 => LT.lt x1 x2) m) this	thread 'thread_0' (5132) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5134) panicked at src/tc.rs:1022:71:
+8764	10715	value	var-redirect at depth 1	REJ	REJ	REJ	  Or (Eq m n) (LT.lt m n) → Acc (fun x1 x2 => LT.lt x1 x2) m	thread 'thread_0' (5140) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5142) panicked at src/tc.rs:1022:71:
+9050	11116	value	identity	OK	OK	OK			
+9050	11116	value	nondep-flip	OK	OK	OK			
+9050	11116	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5164) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5166) panicked at src/tc.rs:1022:71:
+9050	11116	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5172) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5174) panicked at src/tc.rs:1022:71:
+9050	11116	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HDiv.hDiv (HSub.hSub n k) k) (HSub.hSub n k) → LT.lt (HSub.hSub n k) n → LT.lt (HDiv.hDiv (HSub.hSub n k) k) n	thread 'thread_0' (5180) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5182) panicked at src/tc.rs:1022:71:
+9051	11116	value	identity	OK	OK	OK			
+9051	11116	value	nondep-flip	OK	OK	OK			
+9051	11116	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (5204) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5206) panicked at src/tc.rs:1022:71:
+9051	11116	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hSub'	thread 'thread_0' (5212) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5214) panicked at src/tc.rs:1022:71:
+9051	11116	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hSub'	thread 'thread_0' (5220) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5222) panicked at src/tc.rs:1022:71:
+9051	11116	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt (HSub.hSub n k) n → LE.le (HDiv.hDiv (HSub.hSub n k) k) (HSub.hSub n k)	thread 'thread_0' (5228) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5230) panicked at src/tc.rs:1022:71:
+9051	11116	value	var-redirect at depth 1	REJ	REJ	REJ	  LT.lt (HSub.hSub n k) n → LT.lt (HDiv.hDiv (HSub.hSub n k) k) n	thread 'thread_0' (5236) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5238) panicked at src/tc.rs:1022:71:
+9113	11116	value	identity	OK	OK	OK			
+9113	11116	value	nondep-flip	OK	OK	OK			
+9113	11116	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (5260) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5262) panicked at src/tc.rs:1022:71:
+9113	11116	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5268) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5270) panicked at src/tc.rs:1022:71:
+9113	11116	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (5276) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5278) panicked at src/tc.rs:1022:71:
+9113	11116	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (5284) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5286) panicked at src/tc.rs:1022:71:
+9113	11116	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5292) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5294) panicked at src/tc.rs:1022:71:
+9113	11116	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5300) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5302) panicked at src/tc.rs:1022:71:
+9113	11116	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (5320) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5322) panicked at src/tc.rs:1022:71:
+9113	11116	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5328) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5332) panicked at src/tc.rs:1022:71:
+9424	11542	value	identity	OK	OK	OK			
+9424	11542	value	nondep-flip	OK	OK	OK			
+9424	11542	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5394) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5396) panicked at src/tc.rs:1022:71:
+9424	11542	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5402) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5404) panicked at src/tc.rs:1022:71:
+9424	11542	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5426) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5428) panicked at src/tc.rs:1022:71:
+9424	11542	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5436) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5445) panicked at src/tc.rs:1022:71:
+9424	11542	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd n (HAdd.hAdd m 1)) (HAdd.hAdd m n).succ → Eq (HAdd.hAdd n (HAdd.hAdd m 1)) (HAdd.hAdd (HAdd.hAdd m 1) n)	thread 'thread_0' (5454) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5456) panicked at src/tc.rs:1022:71:
+9621	11815	value	identity	OK	OK	OK			
+9621	11815	value	nondep-flip	OK	OK	OK			
+9621	11815	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5509) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5511) panicked at src/tc.rs:1022:71:
+9621	11815	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5535) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5537) panicked at src/tc.rs:1022:71:
+9621	11815	value	var-redirect at depth 0	REJ	REJ	REJ	  (fun k => Eq (HAdd.hAdd n.succ k) m.succ) k → Exists fun k => Eq (HAdd.hAdd n.succ k) m.succ	thread 'thread_0' (5545) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5557) panicked at src/tc.rs:1022:71:
+9626	11815	value	identity	OK	OK	OK			
+9626	11815	value	nondep-flip	OK	OK	OK			
+9626	11815	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5639) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5641) panicked at src/tc.rs:1022:71:
+9626	11815	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5649) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5661) panicked at src/tc.rs:1022:71:
+9626	11815	value	var-redirect at depth 0	REJ	REJ	REJ	      (fun this => Exists fun k => Eq (HAdd.hAdd n.succ k) m.succ) this	thread 'thread_0' (5667) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5669) panicked at src/tc.rs:1022:71:
+9627	11815	value	identity	OK	OK	OK			
+9627	11815	value	nondep-flip	OK	OK	OK			
+9627	11815	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5719) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5721) panicked at src/tc.rs:1022:71:
+9627	11815	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5744) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5752) panicked at src/tc.rs:1022:71:
+9627	11815	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le n m → Exists fun k => Eq (HAdd.hAdd n k) m	thread 'thread_0' (5758) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5760) panicked at src/tc.rs:1022:71:
+10202	12514	value	identity	OK	OK	OK			
+10202	12514	value	nondep-flip	OK	OK	OK			
+10202	12514	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5798) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5800) panicked at src/tc.rs:1022:71:
+10202	12514	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (5808) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5811) panicked at src/tc.rs:1022:71:
+10202	12514	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5817) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5825) panicked at src/tc.rs:1022:71:
+10202	12514	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5831) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5833) panicked at src/tc.rs:1022:71:
+10202	12514	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le a b → Eq (HAdd.hAdd a (HSub.hSub b a)) b	thread 'thread_0' (5850) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5853) panicked at src/tc.rs:1022:71:
+10203	12514	value	identity	OK	OK	OK			
+10203	12514	value	nondep-flip	OK	OK	OK			
+10203	12514	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hne'	thread 'thread_0' (5903) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5905) panicked at src/tc.rs:1022:71:
+10203	12514	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hne'	thread 'thread_0' (5911) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5915) panicked at src/tc.rs:1022:71:
+10203	12514	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5939) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5941) panicked at src/tc.rs:1022:71:
+10203	12514	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (5949) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5961) panicked at src/tc.rs:1022:71:
+10203	12514	value	var-redirect at depth 1	REJ	REJ	REJ	  Ne (HSub.hSub b a) 0 → Eq (HSub.hSub b a).pred.succ (HSub.hSub b a)	thread 'thread_0' (5967) panicked at src/tc.rs:1006:71:	thread 'thread_0' (5969) panicked at src/tc.rs:1022:71:
+10682	13059	value	identity	OK	OK	OK			
+10682	13059	value	nondep-flip	OK	OK	OK			
+10682	13059	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (6025) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6027) panicked at src/tc.rs:1022:71:
+10682	13059	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (6039) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6051) panicked at src/tc.rs:1022:71:
+10682	13059	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd k (HAdd.hAdd n w)) (HAdd.hAdd k m) → Eq (HAdd.hAdd (HAdd.hAdd k n) w) (HAdd.hAdd k m)	thread 'thread_0' (6057) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6059) panicked at src/tc.rs:1022:71:
+10683	13059	value	identity	OK	OK	OK			
+10683	13059	value	nondep-flip	OK	OK	OK			
+10683	13059	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (6116) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6125) panicked at src/tc.rs:1022:71:
+10683	13059	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (6134) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6139) panicked at src/tc.rs:1022:71:
+10683	13059	value	var-redirect at depth 1	REJ	REJ	REJ	    Eq (HAdd.hAdd k (HAdd.hAdd n w)) (HAdd.hAdd k m) → Eq (HAdd.hAdd (HAdd.hAdd k n) w) (HAdd.hAdd k m)	thread 'thread_0' (6151) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6154) panicked at src/tc.rs:1022:71:
+10882	13339	value	identity	OK	OK	OK			
+10882	13339	value	nondep-flip	OK	OK	OK			
+10882	13339	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6186) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6194) panicked at src/tc.rs:1022:71:
+10882	13339	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6200) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6203) panicked at src/tc.rs:1022:71:
+10882	13339	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6214) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6221) panicked at src/tc.rs:1022:71:
+10882	13339	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HAdd.hAdd (HDiv.hDiv (HSub.hSub n k) k) k) n → LT.lt (HAdd.hAdd (HDiv.hDiv (HSub.hSub n k) k) 1) n	thread 'thread_0' (6227) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6229) panicked at src/tc.rs:1022:71:
+10883	13339	value	identity	OK	OK	OK			
+10883	13339	value	nondep-flip	OK	OK	OK			
+10883	13339	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6283) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6286) panicked at src/tc.rs:1022:71:
+10883	13339	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6312) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6314) panicked at src/tc.rs:1022:71:
+10883	13339	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6339) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6341) panicked at src/tc.rs:1022:71:
+10883	13339	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HDiv.hDiv (HSub.hSub n k) k) (HSub.hSub n k) → LE.le (HAdd.hAdd (HDiv.hDiv (HSub.hSub n k) k) k) n	thread 'thread_0' (6347) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6349) panicked at src/tc.rs:1022:71:
+10931	13339	value	identity	OK	OK	OK			
+10931	13339	value	nondep-flip	OK	OK	OK			
+10931	13339	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (6412) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6414) panicked at src/tc.rs:1022:71:
+10931	13339	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6436) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6440) panicked at src/tc.rs:1022:71:
+10931	13339	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (6456) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6458) panicked at src/tc.rs:1022:71:
+10931	13339	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6464) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6480) panicked at src/tc.rs:1022:71:
+10931	13339	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (6491) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6493) panicked at src/tc.rs:1022:71:
+10931	13339	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6509) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6511) panicked at src/tc.rs:1022:71:
+10931	13339	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (6523) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6535) panicked at src/tc.rs:1022:71:
+10931	13339	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (6543) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6545) panicked at src/tc.rs:1022:71:
+11175	13656	value	identity	OK	OK	OK			
+11175	13656	value	nondep-flip	OK	OK	OK			
+11175	13656	value	value-swap from 624	OK	OK	OK			
+11175	13656	value	value-swap from 625	OK	OK	OK			
+11175	13656	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (6649) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6667) panicked at src/tc.rs:1022:71:
+11175	13656	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (6684) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6686) panicked at src/tc.rs:1022:71:
+11175	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (6710) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6712) panicked at src/tc.rs:1022:71:
+11175	13656	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6720) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6732) panicked at src/tc.rs:1022:71:
+11175	13656	value	var-redirect at depth 1	REJ	REJ	REJ	  Nat → Nat → Nat	thread 'thread_0' (6738) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6740) panicked at src/tc.rs:1022:71:
+11176	13656	value	identity	OK	OK	OK			
+11176	13656	value	nondep-flip	OK	OK	OK			
+11176	13656	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (6791) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6797) panicked at src/tc.rs:1022:71:
+11176	13656	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (6815) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6817) panicked at src/tc.rs:1022:71:
+11176	13656	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6836) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6838) panicked at src/tc.rs:1022:71:
+11176	13656	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (6844) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6846) panicked at src/tc.rs:1022:71:
+11176	13656	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b₂'	thread 'thread_0' (6852) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6854) panicked at src/tc.rs:1022:71:
+11176	13656	value	type-swap to 43	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b₂'	thread 'thread_0' (6876) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6878) panicked at src/tc.rs:1022:71:
+11176	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (6897) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6899) panicked at src/tc.rs:1022:71:
+11176	13656	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (6905) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6907) panicked at src/tc.rs:1022:71:
+11177	13656	value	identity	OK	OK	OK			
+11177	13656	value	nondep-flip	OK	OK	OK			
+11177	13656	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (6958) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6967) panicked at src/tc.rs:1022:71:
+11177	13656	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (6982) panicked at src/tc.rs:1006:71:	thread 'thread_0' (6984) panicked at src/tc.rs:1022:71:
+11177	13656	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7000) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7005) panicked at src/tc.rs:1022:71:
+11177	13656	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (7011) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7013) panicked at src/tc.rs:1022:71:
+11177	13656	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b₁'	thread 'thread_0' (7035) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7037) panicked at src/tc.rs:1022:71:
+11177	13656	value	type-swap to 43	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'b₁'	thread 'thread_0' (7046) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7048) panicked at src/tc.rs:1022:71:
+11177	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7064) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7066) panicked at src/tc.rs:1022:71:
+11177	13656	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7078) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7089) panicked at src/tc.rs:1022:71:
+11178	13656	value	identity	OK	OK	OK			
+11178	13656	value	nondep-flip	OK	OK	OK			
+11178	13656	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7124) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7126) panicked at src/tc.rs:1022:71:
+11178	13656	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (7148) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7151) panicked at src/tc.rs:1022:71:
+11178	13656	value	value-swap from 624	OK	OK	OK			
+11178	13656	value	value-swap from 625	OK	OK	OK			
+11178	13656	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'm''	thread 'thread_0' (7199) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7201) panicked at src/tc.rs:1022:71:
+11178	13656	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'm''	thread 'thread_0' (7208) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7215) panicked at src/tc.rs:1022:71:
+11178	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7226) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7228) panicked at src/tc.rs:1022:71:
+11178	13656	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7250) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7252) panicked at src/tc.rs:1022:71:
+11179	13656	value	identity	OK	OK	OK			
+11179	13656	value	nondep-flip	OK	OK	OK			
+11179	13656	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7303) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7305) panicked at src/tc.rs:1022:71:
+11179	13656	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (7313) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7316) panicked at src/tc.rs:1022:71:
+11179	13656	value	value-swap from 624	REJ	REJ	REJ	  InvImage (fun x1 x2 => LT.lt x1 x2) (fun x => PSigma.casesOn x fun n m => n) (PSigma.mk n' m') (PSigma.mk n m) → Nat	thread 'thread_0' (7332) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7334) panicked at src/tc.rs:1022:71:
+11179	13656	value	value-swap from 625	REJ	REJ	REJ	  InvImage (fun x1 x2 => LT.lt x1 x2) (fun x => PSigma.casesOn x fun n m => n) (PSigma.mk n' m') (PSigma.mk n m) → Nat	thread 'thread_0' (7340) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7348) panicked at src/tc.rs:1022:71:
+11179	13656	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n''	thread 'thread_0' (7364) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7366) panicked at src/tc.rs:1022:71:
+11179	13656	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n''	thread 'thread_0' (7385) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7387) panicked at src/tc.rs:1022:71:
+11179	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7393) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7395) panicked at src/tc.rs:1022:71:
+11179	13656	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (7415) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7419) panicked at src/tc.rs:1022:71:
+11792	14468	value	identity	OK	OK	OK			
+11792	14468	value	nondep-flip	OK	OK	OK			
+11792	14468	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7457) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7461) panicked at src/tc.rs:1022:71:
+11792	14468	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7482) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7484) panicked at src/tc.rs:1022:71:
+11792	14468	value	var-redirect at depth 0	REJ	REJ	REJ	  @h (Int.negSucc i)	thread 'thread_0' (7494) panicked at src/tc.rs:307:18:	thread 'thread_0' (7496) panicked at src/tc.rs:313:18:
+14695	18297	value	identity	OK	OK	OK			
+14695	18297	value	nondep-flip	OK	OK	OK			
+14695	18297	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (7544) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7548) panicked at src/tc.rs:1022:71:
+14695	18297	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7566) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7568) panicked at src/tc.rs:1022:71:
+14695	18297	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7574) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7576) panicked at src/tc.rs:1022:71:
+14695	18297	value	var-redirect at depth 0	REJ	REJ	REJ	  ∀ (n m : Nat), Eq (HSub.hSub (HAdd.hAdd n m) n) m	thread 'thread_0' (7582) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7584) panicked at src/tc.rs:1022:71:
+14854	18486	value	identity	OK	OK	OK			
+14854	18486	value	nondep-flip	OK	OK	OK			
+14854	18486	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (7637) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7639) panicked at src/tc.rs:1022:71:
+14854	18486	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7661) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7663) panicked at src/tc.rs:1022:71:
+14854	18486	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (7669) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7673) panicked at src/tc.rs:1022:71:
+14854	18486	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (7689) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7691) panicked at src/tc.rs:1022:71:
+14854	18486	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HSub.hSub (HAdd.hAdd n m) (HAdd.hAdd 0 m)) n → Eq (HSub.hSub (HAdd.hAdd n m) m) n	thread 'thread_0' (7697) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7699) panicked at src/tc.rs:1022:71:
+15258	18951	value	identity	OK	OK	OK			
+15258	18951	value	nondep-flip	OK	OK	OK			
+15258	18951	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'Heq'	thread 'thread_0' (7749) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7751) panicked at src/tc.rs:1022:71:
+15258	18951	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'Heq'	thread 'thread_0' (7777) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7779) panicked at src/tc.rs:1022:71:
+15258	18951	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq n m → LT.lt m n → LT.lt m m	thread 'thread_0' (7792) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7794) panicked at src/tc.rs:1022:71:
+17297	21212	value	identity	OK	OK	OK			
+17297	21212	value	nondep-flip	OK	OK	OK			
+17297	21212	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (7832) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7834) panicked at src/tc.rs:1022:71:
+17297	21212	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (7840) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7843) panicked at src/tc.rs:1022:71:
+17297	21212	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7851) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7853) panicked at src/tc.rs:1022:71:
+17297	21212	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7865) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7867) panicked at src/tc.rs:1022:71:
+17297	21212	value	var-redirect at depth 0	REJ	REJ	REJ	    Eq (Int.subNatNat m (HAdd.hAdd n k.succ)) (Int.negSucc (HSub.hSub (HAdd.hAdd n k.succ) m).pred)	thread 'thread_0' (7873) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7877) panicked at src/tc.rs:1022:71:
+17388	21212	value	identity	OK	OK	OK			
+17388	21212	value	nondep-flip	OK	OK	OK			
+17388	21212	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (7925) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7927) panicked at src/tc.rs:1022:71:
+17388	21212	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (7945) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7947) panicked at src/tc.rs:1022:71:
+17388	21212	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7953) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7955) panicked at src/tc.rs:1022:71:
+17388	21212	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (7977) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7981) panicked at src/tc.rs:1022:71:
+17388	21212	value	var-redirect at depth 1	REJ	REJ	REJ	  Or (LT.lt m n) (GE.ge m n) → Or (LT.lt m n) (GE.ge m n) → Prop	thread 'thread_0' (7988) panicked at src/tc.rs:1006:71:	thread 'thread_0' (7991) panicked at src/tc.rs:1022:71:
+17388	21212	value	var-redirect at depth 0	REJ	REJ	REJ	        (fun t => Eq h t → Eq (HAdd.hAdd (Int.subNatNat m n) (Int.negSucc k)) (Int.subNatNat m (HAdd.hAdd n k.succ))) t	thread 'thread_0' (8007) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8009) panicked at src/tc.rs:1022:71:
+19320	23314	value	identity	OK	OK	OK			
+19320	23314	value	nondep-flip	OK	OK	OK			
+19320	23314	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (8059) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8061) panicked at src/tc.rs:1022:71:
+19320	23314	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (8068) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8070) panicked at src/tc.rs:1022:71:
+19320	23314	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (8096) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8098) panicked at src/tc.rs:1022:71:
+19320	23314	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd (Neg.neg a) (HAdd.hAdd a b)) (HAdd.hAdd (Neg.neg a) (HAdd.hAdd a c)) → Eq b c	thread 'thread_0' (8106) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8111) panicked at src/tc.rs:1022:71:
+19383	23383	value	identity	OK	OK	OK			
+19383	23383	value	nondep-flip	OK	OK	OK			
+19383	23383	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8161) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8172) panicked at src/tc.rs:1022:71:
+19383	23383	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8179) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8181) panicked at src/tc.rs:1022:71:
+19383	23383	value	var-redirect at depth 0	REJ	REJ	REJ	  (∀ (n : Nat) (hn : Eq (HAdd.hAdd a n.succ.cast) a), (fun x => False) ⋯) → (fun x => False) ⋯	thread 'thread_0' (8187) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8189) panicked at src/tc.rs:1022:71:
+19384	23383	value	identity	OK	OK	OK			
+19384	23383	value	nondep-flip	OK	OK	OK			
+19384	23383	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8240) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8242) panicked at src/tc.rs:1022:71:
+19384	23383	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8248) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8250) panicked at src/tc.rs:1022:71:
+19384	23383	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8276) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8280) panicked at src/tc.rs:1022:71:
+19384	23383	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq n.succ 0 → False	thread 'thread_0' (8286) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8288) panicked at src/tc.rs:1022:71:
+19385	23383	value	identity	OK	OK	OK			
+19385	23383	value	nondep-flip	OK	OK	OK			
+19385	23383	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (8330) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8332) panicked at src/tc.rs:1022:71:
+19385	23383	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (8373) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8375) panicked at src/tc.rs:1022:71:
+19385	23383	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8381) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8383) panicked at src/tc.rs:1022:71:
+19385	23383	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8415) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8418) panicked at src/tc.rs:1022:71:
+19385	23383	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8424) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8426) panicked at src/tc.rs:1022:71:
+19385	23383	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd a (Int.ofNat n.succ)) (HAdd.hAdd a (Int.ofNat 0)) → Eq (Int.ofNat n.succ) (Int.ofNat 0)	thread 'thread_0' (8440) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8457) panicked at src/tc.rs:1022:71:
+19775	23856	value	identity	OK	OK	OK			
+19775	23856	value	nondep-flip	OK	OK	OK			
+19775	23856	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8508) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8515) panicked at src/tc.rs:1022:71:
+19775	23856	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8528) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8530) panicked at src/tc.rs:1022:71:
+19775	23856	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8536) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8538) panicked at src/tc.rs:1022:71:
+19775	23856	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8552) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8564) panicked at src/tc.rs:1022:71:
+19775	23856	value	var-redirect at depth 0	REJ	REJ	REJ	  Ne n 0 → LT.lt 0 n	thread 'thread_0' (8586) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8588) panicked at src/tc.rs:1022:71:
+20234	24394	value	identity	OK	OK	OK			
+20234	24394	value	nondep-flip	OK	OK	OK			
+20234	24394	value	value-lit 0->1	REJ	REJ	REJ	  Eq (Int.ofNat (HAdd.hAdd m n)) (Int.ofNat 1) → Eq (HAdd.hAdd m n) 1	thread 'thread_0' (8626) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8631) panicked at src/tc.rs:1022:71:
+20234	24394	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8638) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8641) panicked at src/tc.rs:1022:71:
+20234	24394	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8648) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8650) panicked at src/tc.rs:1022:71:
+20234	24394	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8665) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8667) panicked at src/tc.rs:1022:71:
+20234	24394	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd m n) 0 → Eq n 0	thread 'thread_0' (8674) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8676) panicked at src/tc.rs:1022:71:
+20235	24394	value	identity	OK	OK	OK			
+20235	24394	value	nondep-flip	OK	OK	OK			
+20235	24394	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8701) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8703) panicked at src/tc.rs:1022:71:
+20235	24394	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8709) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8711) panicked at src/tc.rs:1022:71:
+20235	24394	value	body-lit 0->1	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8717) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8719) panicked at src/tc.rs:1022:71:
+20235	24394	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8725) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8727) panicked at src/tc.rs:1022:71:
+20235	24394	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd a n.cast) b → Eq (HAdd.hAdd (HAdd.hAdd b m.cast) n.cast) b	thread 'thread_0' (8733) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8735) panicked at src/tc.rs:1022:71:
+20730	24988	value	identity	OK	OK	OK			
+20730	24988	value	nondep-flip	OK	OK	OK			
+20730	24988	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8757) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8759) panicked at src/tc.rs:1022:71:
+20730	24988	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8765) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8767) panicked at src/tc.rs:1022:71:
+20730	24988	value	var-redirect at depth 0	REJ	REJ	REJ	    Eq ((fun _a => _a.NonNeg) (Neg.neg (HSub.hSub b a))) ((fun _a => _a.NonNeg) (HSub.hSub a b))	thread 'thread_0' (8773) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8775) panicked at src/tc.rs:1022:71:
+22230	26833	value	identity	OK	OK	OK			
+22230	26833	value	nondep-flip	OK	OK	OK			
+22230	26833	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8797) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8799) panicked at src/tc.rs:1022:71:
+22230	26833	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8805) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8807) panicked at src/tc.rs:1022:71:
+22230	26833	value	var-redirect at depth 0	REJ	REJ	REJ	    ∀ (t : Nat), (fun x => ∀ (x_1 : Nat) (hfuel : LT.lt x_1 x), LT.lt (Nat.modCore.go y hy x x_1 hfuel) y) t	thread 'thread_0' (8813) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8815) panicked at src/tc.rs:1022:71:
+22295	26894	value	identity	OK	OK	OK			
+22295	26894	value	nondep-flip	OK	OK	OK			
+22295	26894	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8837) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8839) panicked at src/tc.rs:1022:71:
+22295	26894	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8845) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8847) panicked at src/tc.rs:1022:71:
+22295	26894	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8853) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8855) panicked at src/tc.rs:1022:71:
+22295	26894	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8861) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8863) panicked at src/tc.rs:1022:71:
+22295	26894	value	var-redirect at depth 0	REJ	REJ	REJ	  ∀ {x y : Nat}, LT.lt 0 y → LT.lt (x.modCore y) y	thread 'thread_0' (8869) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8871) panicked at src/tc.rs:1022:71:
+22357	26965	value	identity	OK	OK	OK			
+22357	26965	value	nondep-flip	OK	OK	OK			
+22357	26965	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8893) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8895) panicked at src/tc.rs:1022:71:
+22357	26965	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (8901) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8903) panicked at src/tc.rs:1022:71:
+22357	26965	value	var-redirect at depth 0	REJ	REJ	REJ	    (fun x x_1 x_2 => LT.lt (HMod.hMod x x_1) x_1) x✝² x✝¹ x✝	thread 'thread_0' (8909) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8911) panicked at src/tc.rs:1022:71:
+22600	27291	value	identity	OK	OK	OK			
+22600	27291	value	nondep-flip	OK	OK	OK			
+22600	27291	value	value-swap from 624	REJ	REJ	REJ	    Eq ((Lean.Omega.normalizeConstraint s x).sat' (Lean.Omega.normalizeCoeffs s x) v) Bool.true	thread 'thread_0' (8933) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8935) panicked at src/tc.rs:1022:71:
+22600	27291	value	value-swap from 625	REJ	REJ	REJ	    Eq ((Lean.Omega.normalizeConstraint s x).sat' (Lean.Omega.normalizeCoeffs s x) v) Bool.true	thread 'thread_0' (8941) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8943) panicked at src/tc.rs:1022:71:
+22600	27291	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'gcd'	thread 'thread_0' (8949) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8951) panicked at src/tc.rs:1022:71:
+22600	27291	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'gcd'	thread 'thread_0' (8957) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8959) panicked at src/tc.rs:1022:71:
+22600	27291	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (8965) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8967) panicked at src/tc.rs:1022:71:
+22600	27291	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (8973) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8975) panicked at src/tc.rs:1022:71:
+22600	27291	value	var-redirect at depth 0	REJ	REJ	REJ	  Nat → Nat → Prop	thread 'thread_0' (8981) panicked at src/tc.rs:1006:71:	thread 'thread_0' (8983) panicked at src/tc.rs:1022:71:
+22916	27711	value	identity	OK	OK	OK			
+22916	27711	value	nondep-flip	OK	OK	OK			
+22916	27711	value	value-lit 0->1	REJ	REJ	REJ	  Eq (Eq (Int.ofNat (HDiv.hDiv 1 a✝)) 0) True → Eq (Int.ofNat (HDiv.hDiv 1 a✝)) 0	thread 'thread_0' (9005) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9007) panicked at src/tc.rs:1022:71:
+22916	27711	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9013) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9015) panicked at src/tc.rs:1022:71:
+22916	27711	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9021) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9023) panicked at src/tc.rs:1022:71:
+22916	27711	value	var-redirect at depth 0	REJ	REJ	REJ	    (∀ (a : Nat), (fun x => Eq (HDiv.hDiv 0 x) 0) (Int.negSucc a)) → (fun x => Eq (HDiv.hDiv 0 x) 0) x✝	thread 'thread_0' (9029) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9031) panicked at src/tc.rs:1022:71:
+22948	27711	value	identity	OK	OK	OK			
+22948	27711	value	nondep-flip	OK	OK	OK			
+22948	27711	value	value-lit 0->1	REJ	REJ	REJ	  Eq (Eq (Neg.neg (Int.ofNat (HDiv.hDiv 1 a✝.succ))) 0) True → Eq (Neg.neg (Int.ofNat (HDiv.hDiv 1 a✝.succ))) 0	thread 'thread_0' (9053) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9055) panicked at src/tc.rs:1022:71:
+22948	27711	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9061) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9063) panicked at src/tc.rs:1022:71:
+22948	27711	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (9069) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9071) panicked at src/tc.rs:1022:71:
+22948	27711	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9077) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9079) panicked at src/tc.rs:1022:71:
+22948	27711	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9085) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9087) panicked at src/tc.rs:1022:71:
+22948	27711	value	var-redirect at depth 0	REJ	REJ	REJ	  (∀ (a : Nat), (fun x => Eq (HDiv.hDiv 0 x) 0) (Int.negSucc a)) → (fun x => Eq (HDiv.hDiv 0 x) 0) x✝	thread 'thread_0' (9093) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9095) panicked at src/tc.rs:1022:71:
+24272	29563	value	identity	OK	OK	OK			
+24272	29563	value	nondep-flip	OK	OK	OK			
+24272	29563	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9117) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9119) panicked at src/tc.rs:1022:71:
+24272	29563	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9125) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9127) panicked at src/tc.rs:1022:71:
+24272	29563	value	var-redirect at depth 1	REJ	REJ	REJ	  List.rec PUnit (fun head tail tail_ih => PProd (List β → List γ) tail_ih) x✝ → List γ	thread 'thread_0' (9133) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9135) panicked at src/tc.rs:1022:71:
+24415	29563	value	identity	OK	OK	OK			
+24415	29563	value	nondep-flip	OK	OK	OK			
+24415	29563	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9157) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9159) panicked at src/tc.rs:1022:71:
+24415	29563	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9165) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9167) panicked at src/tc.rs:1022:71:
+24415	29563	value	var-redirect at depth 2	REJ	REJ	REJ	  List.rec PUnit (fun head tail tail_ih => PProd (List β → List γ) tail_ih) (List.cons x_2 xs) → List γ	thread 'thread_0' (9173) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9175) panicked at src/tc.rs:1022:71:
+24415	29563	value	var-redirect at depth 1	REJ	REJ	REJ	  List.rec PUnit (fun head tail tail_ih => PProd (List β → List γ) tail_ih) (List.cons x_2 xs) → List γ	thread 'thread_0' (9181) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9183) panicked at src/tc.rs:1022:71:
+24653	29563	value	identity	OK	OK	OK			
+24653	29563	value	nondep-flip	OK	OK	OK			
+24653	29563	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9205) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9207) panicked at src/tc.rs:1022:71:
+24653	29563	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'r'	thread 'thread_0' (9213) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9215) panicked at src/tc.rs:1022:71:
+24653	29563	value	var-redirect at depth 0	REJ	REJ	REJ	  List.below (motive := fun x => List β → List γ) x✝¹ → List β → List γ	thread 'thread_0' (9221) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9223) panicked at src/tc.rs:1022:71:
+24653	29563	value	var-redirect at depth 4	REJ	REJ	REJ	  List.rec PUnit (fun head tail tail_ih => PProd (List β → List γ) tail_ih) x✝¹ → List γ	thread 'thread_0' (9229) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9231) panicked at src/tc.rs:1022:71:
+28312	33875	value	identity	OK	OK	OK			
+28312	33875	value	nondep-flip	OK	OK	OK			
+28312	33875	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9253) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9255) panicked at src/tc.rs:1022:71:
+28312	33875	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9261) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9263) panicked at src/tc.rs:1022:71:
+28312	33875	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd (HMul.hMul k n) (HMul.hMul k l)) (HMul.hMul k m) → LE.le (HMul.hMul k n) (HMul.hMul k m)	thread 'thread_0' (9269) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9271) panicked at src/tc.rs:1022:71:
+29085	34760	value	identity	OK	OK	OK			
+29085	34760	value	nondep-flip	OK	OK	OK			
+29085	34760	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9293) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9295) panicked at src/tc.rs:1022:71:
+29085	34760	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9301) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9303) panicked at src/tc.rs:1022:71:
+29085	34760	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9309) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9311) panicked at src/tc.rs:1022:71:
+29085	34760	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9317) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9319) panicked at src/tc.rs:1022:71:
+29085	34760	value	var-redirect at depth 0	REJ	REJ	REJ	      (Int.negSucc (HSub.hSub (HMul.hMul m.succ k) (HMul.hMul m.succ n)).pred)	thread 'thread_0' (9325) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9327) panicked at src/tc.rs:1022:71:
+29140	34760	value	identity	OK	OK	OK			
+29140	34760	value	nondep-flip	OK	OK	OK			
+29140	34760	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9349) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9351) panicked at src/tc.rs:1022:71:
+29140	34760	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9357) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9359) panicked at src/tc.rs:1022:71:
+29140	34760	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9365) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9367) panicked at src/tc.rs:1022:71:
+29140	34760	value	var-redirect at depth 0	REJ	REJ	REJ	      (HSub.hSub (HMul.hMul m.succ n) (HMul.hMul m.succ k)).cast	thread 'thread_0' (9373) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9375) panicked at src/tc.rs:1022:71:
+29626	35562	value	identity	OK	OK	OK			
+29626	35562	value	nondep-flip	OK	OK	OK			
+29626	35562	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9397) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9399) panicked at src/tc.rs:1022:71:
+29626	35562	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h''	thread 'thread_0' (9405) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9407) panicked at src/tc.rs:1022:71:
+29626	35562	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9413) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9415) panicked at src/tc.rs:1022:71:
+29626	35562	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt (HMul.hMul m.succ n) (HMul.hMul m.succ k) → LE.le (HMul.hMul m.succ n) (HMul.hMul m.succ k)	thread 'thread_0' (9421) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9423) panicked at src/tc.rs:1022:71:
+29802	35562	value	identity	OK	OK	OK			
+29802	35562	value	nondep-flip	OK	OK	OK			
+29802	35562	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (9445) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9447) panicked at src/tc.rs:1022:71:
+29802	35562	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₁'	thread 'thread_0' (9453) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9455) panicked at src/tc.rs:1022:71:
+29802	35562	value	var-redirect at depth 0	REJ	REJ	REJ	      (Int.negSucc (HSub.hSub (HMul.hMul m.succ n) (HMul.hMul m.succ k)).pred)	thread 'thread_0' (9461) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9463) panicked at src/tc.rs:1022:71:
+31432	37216	value	identity	OK	OK	OK			
+31432	37216	value	nondep-flip	OK	OK	OK			
+31432	37216	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'extfunApp'	thread 'thread_0' (9485) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9487) panicked at src/tc.rs:1022:71:
+31432	37216	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'extfunApp'	thread 'thread_0' (9493) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9495) panicked at src/tc.rs:1022:71:
+31432	37216	value	var-redirect at depth 0	REJ	REJ	REJ	    Eq (Quot.mk eqv f) (Quot.mk eqv g) → Eq (f_1 (Quot.mk eqv f)) (f_1 (Quot.mk eqv g))	thread 'thread_0' (9501) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9503) panicked at src/tc.rs:1022:71:
+31433	37216	value	identity	OK	OK	OK			
+31433	37216	value	nondep-flip	OK	OK	OK			
+31433	37216	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'eqv'	thread 'thread_0' (9525) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9527) panicked at src/tc.rs:1022:71:
+31433	37216	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'eqv'	thread 'thread_0' (9533) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9535) panicked at src/tc.rs:1022:71:
+31433	37216	value	var-redirect at depth 0	REJ	REJ	REJ	  (((x : α) → β x) → ((x : α) → β x) → Prop) → Sort (imax u v)	thread 'thread_0' (9541) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9543) panicked at src/tc.rs:1022:71:
+31433	37216	value	var-redirect at depth 2	REJ	REJ	REJ	    Quot r → (f : ((x : α) → β x) → β x) → (∀ (a b : (x : α) → β x), r a b → Eq (f a) (f b)) → β x	thread 'thread_0' (9549) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9551) panicked at src/tc.rs:1022:71:
+33396	39418	value	identity	OK	OK	OK			
+33396	39418	value	nondep-flip	OK	OK	OK			
+33396	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9573) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9575) panicked at src/tc.rs:1022:71:
+33396	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9581) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9583) panicked at src/tc.rs:1022:71:
+33396	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9589) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9591) panicked at src/tc.rs:1022:71:
+33396	39418	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (9597) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9599) panicked at src/tc.rs:1022:71:
+33396	39418	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (9605) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9607) panicked at src/tc.rs:1022:71:
+33396	39418	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9613) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9615) panicked at src/tc.rs:1022:71:
+33396	39418	value	var-redirect at depth 0	REJ	REJ	REJ	  Not (And (LT.lt 0 0) (LE.le 0 a)) → ∀ {α : Type} {t e : α}, Eq (ite (And (LT.lt 0 0) (LE.le 0 a)) t e) e	thread 'thread_0' (9621) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9623) panicked at src/tc.rs:1022:71:
+33428	39418	value	identity	OK	OK	OK			
+33428	39418	value	nondep-flip	OK	OK	OK			
+33428	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9645) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9647) panicked at src/tc.rs:1022:71:
+33428	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9653) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9655) panicked at src/tc.rs:1022:71:
+33428	39418	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9661) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9663) panicked at src/tc.rs:1022:71:
+33428	39418	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9669) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9671) panicked at src/tc.rs:1022:71:
+33428	39418	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9677) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9679) panicked at src/tc.rs:1022:71:
+33428	39418	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9685) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9687) panicked at src/tc.rs:1022:71:
+33428	39418	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9693) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9695) panicked at src/tc.rs:1022:71:
+33428	39418	value	var-redirect at depth 0	REJ	REJ	REJ	      (fun x h => Eq x a) a_1 t	thread 'thread_0' (9701) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9703) panicked at src/tc.rs:1022:71:
+33615	39662	value	identity	OK	OK	OK			
+33615	39662	value	nondep-flip	OK	OK	OK			
+33615	39662	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9725) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9727) panicked at src/tc.rs:1022:71:
+33615	39662	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9733) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9735) panicked at src/tc.rs:1022:71:
+33615	39662	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9741) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9743) panicked at src/tc.rs:1022:71:
+33615	39662	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9749) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9751) panicked at src/tc.rs:1022:71:
+33615	39662	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9757) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9759) panicked at src/tc.rs:1022:71:
+33615	39662	value	var-redirect at depth 0	REJ	REJ	REJ	    Eq (ite (Eq 0 0) n ((HMod.hMod n 0).gcd 0)) ((HMod.hMod n 0).gcd 0)	thread 'thread_0' (9765) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9767) panicked at src/tc.rs:1022:71:
+34216	40340	value	identity	OK	OK	OK			
+34216	40340	value	nondep-flip	OK	OK	OK			
+34216	40340	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9795) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9797) panicked at src/tc.rs:1022:71:
+34216	40340	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9803) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9805) panicked at src/tc.rs:1022:71:
+34216	40340	value	var-redirect at depth 0	REJ	REJ	REJ	  (fun c_1 => Eq c (HMul.hMul a c_1)) (HMul.hMul d e) → Exists fun c_1 => Eq c (HMul.hMul a c_1)	thread 'thread_0' (9811) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9813) panicked at src/tc.rs:1022:71:
+34719	40851	value	identity	OK	OK	OK			
+34719	40851	value	nondep-flip	OK	OK	OK			
+34719	40851	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9849) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9851) panicked at src/tc.rs:1022:71:
+34719	40851	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9857) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9859) panicked at src/tc.rs:1022:71:
+34719	40851	value	var-redirect at depth 0	REJ	REJ	REJ	    Iff (Dvd.dvd k (HMod.hMod m n)) (Dvd.dvd k m)	thread 'thread_0' (9865) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9867) panicked at src/tc.rs:1022:71:
+35255	41495	value	identity	OK	OK	OK			
+35255	41495	value	nondep-flip	OK	OK	OK			
+35255	41495	value	value-lit 0->1	REJ	REJ	REJ	  Eq (Eq (Int.ofNat (HDiv.hDiv a✝ 1)) 0) True → Eq (Int.ofNat (HDiv.hDiv a✝ 1)) 0	thread 'thread_0' (9903) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9905) panicked at src/tc.rs:1022:71:
+35255	41495	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9911) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9913) panicked at src/tc.rs:1022:71:
+35255	41495	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (9919) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9921) panicked at src/tc.rs:1022:71:
+35255	41495	value	var-redirect at depth 0	REJ	REJ	REJ	    (∀ (a : Nat), (fun x => Eq (HDiv.hDiv x 0) 0) (Int.negSucc a)) → (fun x => Eq (HDiv.hDiv x 0) 0) x✝	thread 'thread_0' (9927) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9929) panicked at src/tc.rs:1022:71:
+37450	43925	value	identity	OK	OK	OK			
+37450	43925	value	nondep-flip	OK	OK	OK			
+37450	43925	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9951) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9953) panicked at src/tc.rs:1022:71:
+37450	43925	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (9959) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9961) panicked at src/tc.rs:1022:71:
+37450	43925	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (9967) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9969) panicked at src/tc.rs:1022:71:
+37450	43925	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (9975) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9977) panicked at src/tc.rs:1022:71:
+37450	43925	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'npos'	thread 'thread_0' (9983) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9985) panicked at src/tc.rs:1022:71:
+37450	43925	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'npos'	thread 'thread_0' (9991) panicked at src/tc.rs:1006:71:	thread 'thread_0' (9993) panicked at src/tc.rs:1022:71:
+37450	43925	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt 0 n → Iff (LT.lt (HDiv.hDiv m n) k.succ) (LT.lt m (HMul.hMul k.succ n))	thread 'thread_0' (9999) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10001) panicked at src/tc.rs:1022:71:
+37996	44531	value	identity	OK	OK	OK			
+37996	44531	value	nondep-flip	OK	OK	OK			
+37996	44531	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (10023) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10026) panicked at src/tc.rs:1022:71:
+37996	44531	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (10035) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10037) panicked at src/tc.rs:1022:71:
+37996	44531	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'npos'	thread 'thread_0' (10043) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10045) panicked at src/tc.rs:1022:71:
+37996	44531	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'npos'	thread 'thread_0' (10052) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10054) panicked at src/tc.rs:1022:71:
+37996	44531	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10060) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10066) panicked at src/tc.rs:1022:71:
+37996	44531	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10086) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10100) panicked at src/tc.rs:1022:71:
+37996	44531	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt 0 n → Iff (LT.lt (HDiv.hDiv x n) (HDiv.hDiv x n).succ) (LT.lt x (HMul.hMul (HDiv.hDiv x n).succ n))	thread 'thread_0' (10120) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10128) panicked at src/tc.rs:1022:71:
+38479	45046	value	identity	OK	OK	OK			
+38479	45046	value	nondep-flip	OK	OK	OK			
+38479	45046	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₃'	thread 'thread_0' (10224) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10230) panicked at src/tc.rs:1022:71:
+38479	45046	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₃'	thread 'thread_0' (10250) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10258) panicked at src/tc.rs:1022:71:
+38479	45046	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10288) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10298) panicked at src/tc.rs:1022:71:
+38479	45046	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10324) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10330) panicked at src/tc.rs:1022:71:
+38479	45046	value	var-redirect at depth 0	REJ	REJ	REJ	      (HAdd.hAdd (HDiv.hDiv (HSub.hSub (HSub.hSub x (HMul.hMul n p)) n) n) 1)	thread 'thread_0' (10336) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10338) panicked at src/tc.rs:1022:71:
+38480	45046	value	identity	OK	OK	OK			
+38480	45046	value	nondep-flip	OK	OK	OK			
+38480	45046	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (10360) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10362) panicked at src/tc.rs:1022:71:
+38480	45046	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h₂'	thread 'thread_0' (10368) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10370) panicked at src/tc.rs:1022:71:
+38480	45046	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10376) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10378) panicked at src/tc.rs:1022:71:
+38480	45046	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10384) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10386) panicked at src/tc.rs:1022:71:
+38480	45046	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HMul.hMul n p) x → Eq (HAdd.hAdd (HSub.hSub x (HMul.hMul n p)) (HMul.hMul n p)) x	thread 'thread_0' (10392) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10394) panicked at src/tc.rs:1022:71:
+38480	45046	value	var-redirect at depth 1	REJ	REJ	REJ	  LE.le (HMul.hMul n p) x → Eq (HDiv.hDiv (HSub.hSub x (HMul.hMul n p)) n) (HSub.hSub (HDiv.hDiv x n) p)	thread 'thread_0' (10400) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10402) panicked at src/tc.rs:1022:71:
+39205	45918	value	identity	OK	OK	OK			
+39205	45918	value	nondep-flip	OK	OK	OK			
+39205	45918	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (10424) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10426) panicked at src/tc.rs:1022:71:
+39205	45918	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10432) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10434) panicked at src/tc.rs:1022:71:
+39205	45918	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10440) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10442) panicked at src/tc.rs:1022:71:
+39205	45918	value	var-redirect at depth 0	REJ	REJ	REJ	              (fun x x_1 => Eq (HDiv.hDiv x (Neg.neg x_1)) (Neg.neg (HDiv.hDiv x x_1))) x✝¹ x✝	thread 'thread_0' (10448) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10450) panicked at src/tc.rs:1022:71:
+39650	46373	value	identity	OK	OK	OK			
+39650	46373	value	nondep-flip	OK	OK	OK			
+39650	46373	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10472) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10474) panicked at src/tc.rs:1022:71:
+39650	46373	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10480) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10482) panicked at src/tc.rs:1022:71:
+39650	46373	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10488) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10490) panicked at src/tc.rs:1022:71:
+39650	46373	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10496) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10498) panicked at src/tc.rs:1022:71:
+39650	46373	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10504) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10506) panicked at src/tc.rs:1022:71:
+39650	46373	value	var-redirect at depth 0	REJ	REJ	REJ	    LT.lt (HAdd.hAdd 0 (Neg.neg b)) (Neg.neg a)	thread 'thread_0' (10512) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10514) panicked at src/tc.rs:1022:71:
+39651	46373	value	identity	OK	OK	OK			
+39651	46373	value	nondep-flip	OK	OK	OK			
+39651	46373	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10536) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10538) panicked at src/tc.rs:1022:71:
+39651	46373	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10544) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10546) panicked at src/tc.rs:1022:71:
+39651	46373	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10552) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10554) panicked at src/tc.rs:1022:71:
+39651	46373	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10560) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10562) panicked at src/tc.rs:1022:71:
+39651	46373	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10568) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10570) panicked at src/tc.rs:1022:71:
+39651	46373	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt 0 (HAdd.hAdd (Neg.neg a) b) → ∀ (c : Int), LT.lt (HAdd.hAdd 0 c) (HAdd.hAdd (HAdd.hAdd (Neg.neg a) b) c)	thread 'thread_0' (10577) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10579) panicked at src/tc.rs:1022:71:
+39680	46405	value	identity	OK	OK	OK			
+39680	46405	value	nondep-flip	OK	OK	OK			
+39680	46405	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10601) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10603) panicked at src/tc.rs:1022:71:
+39680	46405	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10614) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10616) panicked at src/tc.rs:1022:71:
+39680	46405	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10622) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10624) panicked at src/tc.rs:1022:71:
+39680	46405	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (10630) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10632) panicked at src/tc.rs:1022:71:
+39680	46405	value	var-redirect at depth 0	REJ	REJ	REJ	  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)	thread 'thread_0' (10638) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10640) panicked at src/tc.rs:1022:71:
+40281	47338	value	identity	OK	OK	OK			
+40281	47338	value	nondep-flip	OK	OK	OK			
+40281	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (10662) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10664) panicked at src/tc.rs:1022:71:
+40281	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Int 0] → Int	thread 'thread_0' (10670) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10672) panicked at src/tc.rs:1022:71:
+40281	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (10678) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10680) panicked at src/tc.rs:1022:71:
+40281	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Int 0] → Int	thread 'thread_0' (10686) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10688) panicked at src/tc.rs:1022:71:
+40281	47338	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'H'	thread 'thread_0' (10694) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10696) panicked at src/tc.rs:1022:71:
+40281	47338	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'H'	thread 'thread_0' (10702) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10704) panicked at src/tc.rs:1022:71:
+40281	47338	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10732) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10734) panicked at src/tc.rs:1022:71:
+40281	47338	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (10742) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10744) panicked at src/tc.rs:1022:71:
+40282	47338	value	identity	OK	OK	OK			
+40282	47338	value	nondep-flip	OK	OK	OK			
+40282	47338	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (10771) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10773) panicked at src/tc.rs:1022:71:
+40282	47338	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (10779) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10781) panicked at src/tc.rs:1022:71:
+40282	47338	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (10787) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10789) panicked at src/tc.rs:1022:71:
+40282	47338	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (10795) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10797) panicked at src/tc.rs:1022:71:
+40282	47338	value	var-redirect at depth 1	REJ	REJ	REJ	      (Int.negSucc (HSub.hSub m (HMul.hMul n k.succ)))	thread 'thread_0' (10803) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10807) panicked at src/tc.rs:1022:71:
+40412	47338	value	identity	OK	OK	OK			
+40412	47338	value	nondep-flip	OK	OK	OK			
+40412	47338	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10829) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10831) panicked at src/tc.rs:1022:71:
+40412	47338	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10837) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10839) panicked at src/tc.rs:1022:71:
+40412	47338	value	var-redirect at depth 0	REJ	REJ	REJ	    (fun c x b H => Eq ((HAdd.hAdd a (HMul.hMul b c)).ediv c) (HAdd.hAdd (a.ediv c) b)) c ⋯ b H	thread 'thread_0' (10845) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10847) panicked at src/tc.rs:1022:71:
+40421	47338	value	identity	OK	OK	OK			
+40421	47338	value	nondep-flip	OK	OK	OK			
+40421	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10869) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10871) panicked at src/tc.rs:1022:71:
+40421	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10877) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10879) panicked at src/tc.rs:1022:71:
+40421	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10885) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10887) panicked at src/tc.rs:1022:71:
+40421	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10893) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10895) panicked at src/tc.rs:1022:71:
+40421	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10901) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10903) panicked at src/tc.rs:1022:71:
+40421	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10909) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10911) panicked at src/tc.rs:1022:71:
+40421	47338	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10917) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10919) panicked at src/tc.rs:1022:71:
+40421	47338	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10925) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10927) panicked at src/tc.rs:1022:71:
+40597	47338	value	identity	OK	OK	OK			
+40597	47338	value	nondep-flip	OK	OK	OK			
+40597	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10949) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10951) panicked at src/tc.rs:1022:71:
+40597	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10957) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10959) panicked at src/tc.rs:1022:71:
+40597	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10965) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10967) panicked at src/tc.rs:1022:71:
+40597	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10973) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10975) panicked at src/tc.rs:1022:71:
+40597	47338	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (10981) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10983) panicked at src/tc.rs:1022:71:
+40597	47338	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (10989) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10991) panicked at src/tc.rs:1022:71:
+40597	47338	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (10997) panicked at src/tc.rs:1006:71:	thread 'thread_0' (10999) panicked at src/tc.rs:1022:71:
+40597	47338	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11005) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11007) panicked at src/tc.rs:1022:71:
+41223	48016	value	identity	OK	OK	OK			
+41223	48016	value	nondep-flip	OK	OK	OK			
+41223	48016	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11029) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11031) panicked at src/tc.rs:1022:71:
+41223	48016	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11037) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11039) panicked at src/tc.rs:1022:71:
+41223	48016	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11045) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11047) panicked at src/tc.rs:1022:71:
+41223	48016	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11053) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11055) panicked at src/tc.rs:1022:71:
+41223	48016	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11061) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11063) panicked at src/tc.rs:1022:71:
+41223	48016	value	var-redirect at depth 0	REJ	REJ	REJ	    Eq (HDiv.hDiv (HMul.hMul a b) b) (HAdd.hAdd (HDiv.hDiv 0 b) a)	thread 'thread_0' (11069) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11071) panicked at src/tc.rs:1022:71:
+41900	48753	value	identity	OK	OK	OK			
+41900	48753	value	nondep-flip	OK	OK	OK			
+41900	48753	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'w'	thread 'thread_0' (11093) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11095) panicked at src/tc.rs:1022:71:
+41900	48753	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'w'	thread 'thread_0' (11101) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11103) panicked at src/tc.rs:1022:71:
+41900	48753	value	var-redirect at depth 2	REJ	REJ	REJ	  Dvd.dvd d (Lean.Omega.IntList.gcd xs).cast → Eq (Dvd.dvd d (Lean.Omega.IntList.gcd xs).cast) True	thread 'thread_0' (11109) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11111) panicked at src/tc.rs:1022:71:
+41901	48753	value	identity	OK	OK	OK			
+41901	48753	value	nondep-flip	OK	OK	OK			
+41901	48753	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'wxy'	thread 'thread_0' (11133) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11135) panicked at src/tc.rs:1022:71:
+41901	48753	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'wxy'	thread 'thread_0' (11141) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11143) panicked at src/tc.rs:1022:71:
+41901	48753	value	var-redirect at depth 1	REJ	REJ	REJ	      (HAdd.hAdd (HDiv.hDiv (HMul.hMul x y) d) (HDiv.hDiv (Lean.Omega.IntList.dot xs ys) d))	thread 'thread_0' (11149) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11151) panicked at src/tc.rs:1022:71:
+41902	48753	value	identity	OK	OK	OK			
+41902	48753	value	nondep-flip	OK	OK	OK			
+41902	48753	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'wx'	thread 'thread_0' (11173) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11175) panicked at src/tc.rs:1022:71:
+41902	48753	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'wx'	thread 'thread_0' (11181) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11183) panicked at src/tc.rs:1022:71:
+41902	48753	value	var-redirect at depth 0	REJ	REJ	REJ	  Dvd.dvd d x → Dvd.dvd x (HMul.hMul x y) → Dvd.dvd d (HMul.hMul x y)	thread 'thread_0' (11190) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11192) panicked at src/tc.rs:1022:71:
+41902	48753	value	var-redirect at depth 2	REJ	REJ	REJ	  Dvd.dvd d x → Eq (HDiv.hDiv (HMul.hMul x y) d) (HMul.hMul (HDiv.hDiv x d) y)	thread 'thread_0' (11198) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11200) panicked at src/tc.rs:1022:71:
+42002	48879	value	identity	OK	OK	OK			
+42002	48879	value	nondep-flip	OK	OK	OK			
+42002	48879	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (11222) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11224) panicked at src/tc.rs:1022:71:
+42002	48879	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (11230) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11232) panicked at src/tc.rs:1022:71:
+42002	48879	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11238) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11240) panicked at src/tc.rs:1022:71:
+42002	48879	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11246) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11248) panicked at src/tc.rs:1022:71:
+42002	48879	value	var-redirect at depth 0	REJ	REJ	REJ	    (∀ (a : Nat), (fun x => Eq (HMul.hMul 1 x) x) (Int.negSucc a)) → (fun x => Eq (HMul.hMul 1 x) x) x✝	thread 'thread_0' (11254) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11256) panicked at src/tc.rs:1022:71:
+42021	48879	value	identity	OK	OK	OK			
+42021	48879	value	nondep-flip	OK	OK	OK			
+42021	48879	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (11280) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11282) panicked at src/tc.rs:1022:71:
+42021	48879	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (11288) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11290) panicked at src/tc.rs:1022:71:
+42021	48879	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11296) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11298) panicked at src/tc.rs:1022:71:
+42021	48879	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11304) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11306) panicked at src/tc.rs:1022:71:
+42021	48879	value	var-redirect at depth 0	REJ	REJ	REJ	  (∀ (a : Nat), (fun x => Eq (HMul.hMul 1 x) x) (Int.negSucc a)) → (fun x => Eq (HMul.hMul 1 x) x) x✝	thread 'thread_0' (11312) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11314) panicked at src/tc.rs:1022:71:
+42455	49384	value	identity	OK	OK	OK			
+42455	49384	value	nondep-flip	OK	OK	OK			
+42455	49384	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11336) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11338) panicked at src/tc.rs:1022:71:
+42455	49384	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11351) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11353) panicked at src/tc.rs:1022:71:
+42455	49384	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11359) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11361) panicked at src/tc.rs:1022:71:
+42455	49384	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11373) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11375) panicked at src/tc.rs:1022:71:
+42455	49384	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11381) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11383) panicked at src/tc.rs:1022:71:
+42455	49384	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HAdd.hAdd 0 b) (HAdd.hAdd (HSub.hSub a b) b) → LE.le (HAdd.hAdd 0 b) a	thread 'thread_0' (11389) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11391) panicked at src/tc.rs:1022:71:
+43082	50158	value	identity	OK	OK	OK			
+43082	50158	value	nondep-flip	OK	OK	OK			
+43082	50158	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11413) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11415) panicked at src/tc.rs:1022:71:
+43082	50158	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 't'	thread 'thread_0' (11421) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11423) panicked at src/tc.rs:1022:71:
+43082	50158	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 't'	thread 'thread_0' (11429) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11431) panicked at src/tc.rs:1022:71:
+43082	50158	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11437) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11439) panicked at src/tc.rs:1022:71:
+43082	50158	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11445) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11447) panicked at src/tc.rs:1022:71:
+43082	50158	value	var-redirect at depth 0	REJ	REJ	REJ	  (Exists fun n => Eq (HSub.hSub a 0) n.cast) → Exists fun n => Eq a n.cast	thread 'thread_0' (11453) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11455) panicked at src/tc.rs:1022:71:
+43337	50429	value	identity	OK	OK	OK			
+43337	50429	value	nondep-flip	OK	OK	OK			
+43337	50429	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11477) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11479) panicked at src/tc.rs:1022:71:
+43337	50429	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11504) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11506) panicked at src/tc.rs:1022:71:
+43337	50429	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11512) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11514) panicked at src/tc.rs:1022:71:
+43337	50429	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HAdd.hAdd b (Neg.neg b)) (HAdd.hAdd a (Neg.neg b)) → LE.le 0 (HAdd.hAdd a (Neg.neg b))	thread 'thread_0' (11520) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11528) panicked at src/tc.rs:1022:71:
+44332	51439	value	identity	OK	OK	OK			
+44332	51439	value	nondep-flip	OK	OK	OK			
+44332	51439	value	value-lit 0->1	REJ	REJ	REJ	  Iff (LT.lt (Nat.cast 1) k.cast) (LT.lt 0 k) → LT.lt 0 k → LT.lt (Nat.cast 1) k.cast	thread 'thread_0' (11552) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11554) panicked at src/tc.rs:1022:71:
+44332	51439	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (11560) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11562) panicked at src/tc.rs:1022:71:
+44332	51439	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (11568) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11570) panicked at src/tc.rs:1022:71:
+44332	51439	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11576) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11578) panicked at src/tc.rs:1022:71:
+44332	51439	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11584) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11586) panicked at src/tc.rs:1022:71:
+44332	51439	value	var-redirect at depth 6	REJ	REJ	REJ	  LT.lt 0 k.cast → Iff (LE.le 0 (HDiv.hDiv (HSub.hSub u t) k.cast)) (LE.le 0 (HSub.hSub u t))	thread 'thread_0' (11592) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11594) panicked at src/tc.rs:1022:71:
+44332	51439	value	var-redirect at depth 7	REJ	REJ	REJ	  LT.lt 0 k.cast → Iff (LE.le 0 (HDiv.hDiv (HAdd.hAdd t (Neg.neg l)) k.cast)) (LE.le 0 (HAdd.hAdd t (Neg.neg l)))	thread 'thread_0' (11600) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11602) panicked at src/tc.rs:1022:71:
+45092	52313	value	identity	OK	OK	OK			
+45092	52313	value	nondep-flip	OK	OK	OK			
+45092	52313	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11625) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11627) panicked at src/tc.rs:1022:71:
+45092	52313	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11673) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11675) panicked at src/tc.rs:1022:71:
+45092	52313	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11681) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11685) panicked at src/tc.rs:1022:71:
+45092	52313	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HAdd.hAdd (HMod.hMod a b) (HMul.hMul b (HDiv.hDiv a b))) a → Eq (HAdd.hAdd 0 (HMul.hMul b (HDiv.hDiv a b))) a	thread 'thread_0' (11691) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11693) panicked at src/tc.rs:1022:71:
+45542	52773	value	identity	OK	OK	OK			
+45542	52773	value	nondep-flip	OK	OK	OK			
+45542	52773	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (11721) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11723) panicked at src/tc.rs:1022:71:
+45542	52773	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Int 0] → Int	thread 'thread_0' (11740) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11751) panicked at src/tc.rs:1022:71:
+45542	52773	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11766) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11772) panicked at src/tc.rs:1022:71:
+45542	52773	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11785) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11787) panicked at src/tc.rs:1022:71:
+45542	52773	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Int 2] → Int	thread 'thread_0' (11797) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11801) panicked at src/tc.rs:1022:71:
+45542	52773	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11816) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11818) panicked at src/tc.rs:1022:71:
+45542	52773	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (HMod.hMod (HMul.hMul 1 a) a) 0 → Eq (HMod.hMod a a) 0	thread 'thread_0' (11835) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11837) panicked at src/tc.rs:1022:71:
+45684	52923	value	identity	OK	OK	OK			
+45684	52923	value	nondep-flip	OK	OK	OK			
+45684	52923	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11864) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11866) panicked at src/tc.rs:1022:71:
+45684	52923	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (11872) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11881) panicked at src/tc.rs:1022:71:
+45684	52923	value	var-redirect at depth 0	REJ	REJ	REJ	      (HMod.hMod (HAdd.hAdd (HAdd.hAdd (HMod.hMod m n) (HMul.hMul n (HDiv.hDiv m n))) k) n)	thread 'thread_0' (11905) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11909) panicked at src/tc.rs:1022:71:
+46301	53622	value	identity	OK	OK	OK			
+46301	53622	value	nondep-flip	OK	OK	OK			
+46301	53622	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11959) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11961) panicked at src/tc.rs:1022:71:
+46301	53622	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (11972) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11978) panicked at src/tc.rs:1022:71:
+46301	53622	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (11986) panicked at src/tc.rs:1006:71:	thread 'thread_0' (11991) panicked at src/tc.rs:1022:71:
+46301	53622	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt (HAdd.hAdd b (Neg.neg b)) (HAdd.hAdd a (Neg.neg b)) → LT.lt 0 (HAdd.hAdd a (Neg.neg b))	thread 'thread_0' (11998) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12000) panicked at src/tc.rs:1022:71:
+46332	53655	value	identity	OK	OK	OK			
+46332	53655	value	nondep-flip	OK	OK	OK			
+46332	53655	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12035) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12037) panicked at src/tc.rs:1022:71:
+46332	53655	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (12049) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12052) panicked at src/tc.rs:1022:71:
+46332	53655	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (12060) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12062) panicked at src/tc.rs:1022:71:
+46332	53655	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12068) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12074) panicked at src/tc.rs:1022:71:
+46332	53655	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12082) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12088) panicked at src/tc.rs:1022:71:
+46332	53655	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt (HAdd.hAdd 0 b) (HAdd.hAdd (HSub.hSub a b) b) → LT.lt (HAdd.hAdd 0 b) a	thread 'thread_0' (12096) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12099) panicked at src/tc.rs:1022:71:
+46428	53757	value	identity	OK	OK	OK			
+46428	53757	value	nondep-flip	OK	OK	OK			
+46428	53757	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12134) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12137) panicked at src/tc.rs:1022:71:
+46428	53757	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12151) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12153) panicked at src/tc.rs:1022:71:
+46428	53757	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12165) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12167) panicked at src/tc.rs:1022:71:
+46428	53757	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12179) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12187) panicked at src/tc.rs:1022:71:
+46428	53757	value	var-redirect at depth 0	REJ	REJ	REJ	  LT.lt 0 (HMul.hMul c (HSub.hSub b a)) → LT.lt 0 (HSub.hSub (HMul.hMul c b) (HMul.hMul c a))	thread 'thread_0' (12196) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12198) panicked at src/tc.rs:1022:71:
+46603	53937	value	identity	OK	OK	OK			
+46603	53937	value	nondep-flip	OK	OK	OK			
+46603	53937	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12250) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12259) panicked at src/tc.rs:1022:71:
+46603	53937	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (12268) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12272) panicked at src/tc.rs:1022:71:
+46603	53937	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (12292) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12298) panicked at src/tc.rs:1022:71:
+46603	53937	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12314) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12317) panicked at src/tc.rs:1022:71:
+46603	53937	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HMul.hMul a b) (HMul.hMul a 0) → LE.le (HMul.hMul a b) 0	thread 'thread_0' (12331) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12333) panicked at src/tc.rs:1022:71:
+46843	54304	value	identity	OK	OK	OK			
+46843	54304	value	nondep-flip	OK	OK	OK			
+46843	54304	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12390) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12392) panicked at src/tc.rs:1022:71:
+46843	54304	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12401) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12403) panicked at src/tc.rs:1022:71:
+46843	54304	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12409) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12414) panicked at src/tc.rs:1022:71:
+46843	54304	value	body-lit 0->1	REJ	REJ	REJ	  Eq (Dvd.dvd m n) (Dvd.dvd m 1) → Dvd.dvd m 1 → Dvd.dvd m n	thread 'thread_0' (12420) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12422) panicked at src/tc.rs:1022:71:
+46843	54304	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le n.cast (Nat.cast 0) → LE.le n 0	thread 'thread_0' (12428) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12430) panicked at src/tc.rs:1022:71:
+48007	55527	value	identity	OK	OK	OK			
+48007	55527	value	nondep-flip	OK	OK	OK			
+48007	55527	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12454) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12456) panicked at src/tc.rs:1022:71:
+48007	55527	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12462) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12464) panicked at src/tc.rs:1022:71:
+48007	55527	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (12478) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12480) panicked at src/tc.rs:1022:71:
+48352	55909	value	identity	OK	OK	OK			
+48352	55909	value	nondep-flip	OK	OK	OK			
+48352	55909	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (12502) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12504) panicked at src/tc.rs:1022:71:
+48352	55909	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12510) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12524) panicked at src/tc.rs:1022:71:
+48352	55909	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12533) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12542) panicked at src/tc.rs:1022:71:
+48352	55909	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (12551) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12553) panicked at src/tc.rs:1022:71:
+48352	55909	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HMul.hMul m 1) (HMul.hMul m pk.succ) → LE.le m (HMul.hMul m pk.succ)	thread 'thread_0' (12559) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12561) panicked at src/tc.rs:1022:71:
+50104	57849	value	identity	OK	OK	OK			
+50104	57849	value	nondep-flip	OK	OK	OK			
+50104	57849	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (12586) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12588) panicked at src/tc.rs:1022:71:
+50104	57849	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (12594) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12596) panicked at src/tc.rs:1022:71:
+50104	57849	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12602) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12604) panicked at src/tc.rs:1022:71:
+50104	57849	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12610) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12612) panicked at src/tc.rs:1022:71:
+50104	57849	value	var-redirect at depth 0	REJ	REJ	REJ	  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)	thread 'thread_0' (12626) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12628) panicked at src/tc.rs:1022:71:
+50133	57849	value	identity	OK	OK	OK			
+50133	57849	value	nondep-flip	OK	OK	OK			
+50133	57849	value	value-lit 0->1	REJ	REJ	REJ	      Eq (Neg.neg (Int.negSucc n)) (Int.ofNat (HMul.hMul (Nat.succ 1) n.succ))	thread 'thread_0' (12659) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12661) panicked at src/tc.rs:1022:71:
+50133	57849	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (12667) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12669) panicked at src/tc.rs:1022:71:
+50133	57849	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (12675) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12677) panicked at src/tc.rs:1022:71:
+50133	57849	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12683) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12685) panicked at src/tc.rs:1022:71:
+50133	57849	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12696) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12698) panicked at src/tc.rs:1022:71:
+50133	57849	value	var-redirect at depth 0	REJ	REJ	REJ	  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)	thread 'thread_0' (12704) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12706) panicked at src/tc.rs:1022:71:
+50181	57908	value	identity	OK	OK	OK			
+50181	57908	value	nondep-flip	OK	OK	OK			
+50181	57908	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12728) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12732) panicked at src/tc.rs:1022:71:
+50181	57908	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12738) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12740) panicked at src/tc.rs:1022:71:
+50181	57908	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12746) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12748) panicked at src/tc.rs:1022:71:
+50181	57908	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12754) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12756) panicked at src/tc.rs:1022:71:
+50181	57908	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12762) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12765) panicked at src/tc.rs:1022:71:
+50181	57908	value	var-redirect at depth 0	REJ	REJ	REJ	    LE.le (HAdd.hAdd 0 (Neg.neg b)) (Neg.neg a)	thread 'thread_0' (12771) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12773) panicked at src/tc.rs:1022:71:
+50182	57908	value	identity	OK	OK	OK			
+50182	57908	value	nondep-flip	OK	OK	OK			
+50182	57908	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12796) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12804) panicked at src/tc.rs:1022:71:
+50182	57908	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12813) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12815) panicked at src/tc.rs:1022:71:
+50182	57908	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12821) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12823) panicked at src/tc.rs:1022:71:
+50182	57908	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12829) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12831) panicked at src/tc.rs:1022:71:
+50182	57908	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12837) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12839) panicked at src/tc.rs:1022:71:
+50182	57908	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le 0 (HAdd.hAdd (Neg.neg a) b) → ∀ (c : Int), LE.le (HAdd.hAdd 0 c) (HAdd.hAdd (HAdd.hAdd (Neg.neg a) b) c)	thread 'thread_0' (12845) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12847) panicked at src/tc.rs:1022:71:
+56702	64807	value	identity	OK	OK	OK			
+56702	64807	value	nondep-flip	OK	OK	OK			
+56702	64807	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12869) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12871) panicked at src/tc.rs:1022:71:
+56702	64807	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12877) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12879) panicked at src/tc.rs:1022:71:
+56702	64807	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12885) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12887) panicked at src/tc.rs:1022:71:
+56702	64807	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (12893) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12895) panicked at src/tc.rs:1022:71:
+56702	64807	value	var-redirect at depth 0	REJ	REJ	REJ	  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)	thread 'thread_0' (12901) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12903) panicked at src/tc.rs:1022:71:
+56779	64889	value	identity	OK	OK	OK			
+56779	64889	value	nondep-flip	OK	OK	OK			
+56779	64889	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12925) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12927) panicked at src/tc.rs:1022:71:
+56779	64889	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12933) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12935) panicked at src/tc.rs:1022:71:
+56779	64889	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (Neg.neg (Neg.neg a)) (Neg.neg (Neg.neg b)) → LE.le a b	thread 'thread_0' (12941) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12943) panicked at src/tc.rs:1022:71:
+56852	64967	value	identity	OK	OK	OK			
+56852	64967	value	nondep-flip	OK	OK	OK			
+56852	64967	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12965) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12967) panicked at src/tc.rs:1022:71:
+56852	64967	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (12973) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12975) panicked at src/tc.rs:1022:71:
+56852	64967	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HMul.hMul b (Neg.neg c)) (HMul.hMul a (Neg.neg c)) → LE.le (Neg.neg (HMul.hMul b c)) (HMul.hMul a (Neg.neg c))	thread 'thread_0' (12981) panicked at src/tc.rs:1006:71:	thread 'thread_0' (12983) panicked at src/tc.rs:1022:71:
+56853	64967	value	identity	OK	OK	OK			
+56853	64967	value	nondep-flip	OK	OK	OK			
+56853	64967	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13005) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13007) panicked at src/tc.rs:1022:71:
+56853	64967	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13013) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13015) panicked at src/tc.rs:1022:71:
+56853	64967	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le 0 (Neg.neg c) → LE.le (HMul.hMul b (Neg.neg c)) (HMul.hMul a (Neg.neg c))	thread 'thread_0' (13021) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13023) panicked at src/tc.rs:1022:71:
+57845	67106	value	identity	OK	OK	OK			
+57845	67106	value	nondep-flip	OK	OK	OK			
+57845	67106	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (13045) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13047) panicked at src/tc.rs:1022:71:
+57845	67106	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13053) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13055) panicked at src/tc.rs:1022:71:
+57845	67106	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13061) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13063) panicked at src/tc.rs:1022:71:
+57845	67106	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le 0 k → LE.le (HMul.hMul k t) (HMul.hMul k u)	thread 'thread_0' (13069) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13071) panicked at src/tc.rs:1022:71:
+58247	67106	value	identity	OK	OK	OK			
+58247	67106	value	nondep-flip	OK	OK	OK			
+58247	67106	value	value-lit 0->1	REJ	REJ	REJ	  [self : OfNat Int 1] → Int	thread 'thread_0' (13093) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13095) panicked at src/tc.rs:1022:71:
+58247	67106	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13101) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13103) panicked at src/tc.rs:1022:71:
+58247	67106	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13109) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13111) panicked at src/tc.rs:1022:71:
+58247	67106	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le 0 k → LE.le (HMul.hMul k l) (HMul.hMul k t)	thread 'thread_0' (13117) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13119) panicked at src/tc.rs:1022:71:
+59344	67564	value	identity	OK	OK	OK			
+59344	67564	value	nondep-flip	OK	OK	OK			
+59344	67564	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13141) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13143) panicked at src/tc.rs:1022:71:
+59344	67564	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13149) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13151) panicked at src/tc.rs:1022:71:
+59344	67564	value	var-redirect at depth 0	REJ	REJ	REJ	  LE.le (HAdd.hAdd (Neg.neg a) (HAdd.hAdd a b)) (HAdd.hAdd (Neg.neg a) (HAdd.hAdd a c)) → LE.le b c	thread 'thread_0' (13157) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13159) panicked at src/tc.rs:1022:71:
+62351	71249	value	identity	OK	OK	OK			
+62351	71249	value	nondep-flip	OK	OK	OK			
+62351	71249	value	value-swap from 624	OK	OK	OK			
+62351	71249	value	value-swap from 625	OK	OK	OK			
+62351	71249	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'v'	thread 'thread_0' (13198) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13200) panicked at src/tc.rs:1022:71:
+62351	71249	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'v'	thread 'thread_0' (13206) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13208) panicked at src/tc.rs:1022:71:
+62351	71249	value	body-lit 127->128	REJ	REJ	REJ	  [self : OfNat Nat 128] → Nat	thread 'thread_0' (13214) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13216) panicked at src/tc.rs:1022:71:
+62351	71249	value	body-lit 2047->2048	REJ	REJ	REJ	  [self : OfNat Nat 2048] → Nat	thread 'thread_0' (13222) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13224) panicked at src/tc.rs:1022:71:
+62351	71249	value	var-redirect at depth 0	REJ	REJ	REJ	  Nat → Nat → Prop	thread 'thread_0' (13230) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13232) panicked at src/tc.rs:1022:71:
+63016	72078	value	identity	OK	OK	OK			
+63016	72078	value	nondep-flip	OK	OK	OK			
+63016	72078	value	value-swap from 624	OK	OK	OK			
+63016	72078	value	value-swap from 625	OK	OK	OK			
+63016	72078	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n''	thread 'thread_0' (13270) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13275) panicked at src/tc.rs:1022:71:
+63016	72078	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n''	thread 'thread_0' (13303) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13305) panicked at src/tc.rs:1022:71:
+63016	72078	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (13311) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13313) panicked at src/tc.rs:1022:71:
+63016	72078	value	var-redirect at depth 0	REJ	REJ	REJ	  Nat → Nat → Prop	thread 'thread_0' (13319) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13321) panicked at src/tc.rs:1022:71:
+63017	72078	value	identity	OK	OK	OK			
+63017	72078	value	nondep-flip	OK	OK	OK			
+63017	72078	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (13343) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13345) panicked at src/tc.rs:1022:71:
+63017	72078	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (13351) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13353) panicked at src/tc.rs:1022:71:
+63017	72078	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (13359) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13361) panicked at src/tc.rs:1022:71:
+63017	72078	value	var-redirect at depth 1	REJ	REJ	REJ	  Char → List Char → List Char	thread 'thread_0' (13370) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13384) panicked at src/tc.rs:1022:71:
+64378	73661	value	identity	OK	OK	OK			
+64378	73661	value	nondep-flip	OK	OK	OK			
+64378	73661	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13439) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13442) panicked at src/tc.rs:1022:71:
+64378	73661	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'this'	thread 'thread_0' (13448) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13450) panicked at src/tc.rs:1022:71:
+64378	73661	value	var-redirect at depth 0	REJ	REJ	REJ	  [h : Decidable (dom c i)] → (dom c i → Option elem) → (Not (dom c i) → Option elem) → Option elem	thread 'thread_0' (13456) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13458) panicked at src/tc.rs:1022:71:
+67924	77438	value	identity	OK	OK	OK			
+67924	77438	value	nondep-flip	OK	OK	OK			
+67924	77438	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13480) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13482) panicked at src/tc.rs:1022:71:
+67924	77438	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'h'	thread 'thread_0' (13488) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13490) panicked at src/tc.rs:1022:71:
+67924	77438	value	var-redirect at depth 0	REJ	REJ	REJ	    LE.le (HAdd.hAdd a (Neg.neg b)) (HAdd.hAdd (HAdd.hAdd c b) (Neg.neg b))	thread 'thread_0' (13496) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13498) panicked at src/tc.rs:1022:71:
+68282	77840	type	identity	OK	OK	OK			
+68282	77840	type	nondep-flip	OK	OK	OK			
+68282	77840	type	value-lit 4->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (13520) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13522) panicked at src/tc.rs:1022:71:
+68282	77840	type	value-lit 4->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (13528) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13530) panicked at src/tc.rs:1022:71:
+68282	77840	type	value-swap from 624	OK	OK	OK			
+68282	77840	type	value-swap from 625	OK	OK	OK			
+68282	77840	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (13552) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13554) panicked at src/tc.rs:1022:71:
+68282	77840	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (13560) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13562) panicked at src/tc.rs:1022:71:
+68282	77840	type	inline	OK	OK	OK			
+68284	77840	type	identity	OK	OK	OK			
+68284	77840	type	nondep-flip	OK	OK	OK			
+68284	77840	type	value-lit 4->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (13592) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13594) panicked at src/tc.rs:1022:71:
+68284	77840	type	value-lit 4->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (13600) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13602) panicked at src/tc.rs:1022:71:
+68284	77840	type	value-swap from 624	REJ	REJ	REJ	    8	thread 'thread_0' (13608) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13610) panicked at src/tc.rs:1022:71:
+68284	77840	type	value-swap from 625	REJ	REJ	REJ	    8	thread 'thread_0' (13616) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13618) panicked at src/tc.rs:1022:71:
+68284	77840	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (13624) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13626) panicked at src/tc.rs:1022:71:
+68284	77840	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (13632) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13634) panicked at src/tc.rs:1022:71:
+68284	77840	type	inline	OK	OK	OK			
+68304	77862	type	identity	OK	OK	OK			
+68304	77862	type	nondep-flip	OK	OK	OK			
+68304	77862	type	value-swap from 68519	REJ	REJ	REJ	      q	thread 'thread_0' (13664) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13666) panicked at src/tc.rs:1022:71:
+68304	77862	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'p'	thread 'thread_0' (13672) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13674) panicked at src/tc.rs:1022:71:
+68304	77862	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'p'	thread 'thread_0' (13689) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13691) panicked at src/tc.rs:1022:71:
+68304	77862	type	var-redirect at depth 0	OK	OK	OK			
+68316	77873	type	identity	OK	OK	OK			
+68316	77873	type	nondep-flip	OK	OK	OK			
+68316	77873	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (13730) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13732) panicked at src/tc.rs:1022:71:
+68316	77873	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (13738) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13740) panicked at src/tc.rs:1022:71:
+68316	77873	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (13746) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13748) panicked at src/tc.rs:1022:71:
+68316	77873	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (13754) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13756) panicked at src/tc.rs:1022:71:
+68316	77873	type	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (13762) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13764) panicked at src/tc.rs:1022:71:
+68316	77873	type	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (13770) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13772) panicked at src/tc.rs:1022:71:
+68316	77873	type	inline	OK	OK	OK			
+68337	77897	type	identity	OK	OK	OK			
+68337	77897	type	nondep-flip	OK	OK	OK			
+68337	77897	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (13871) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13873) panicked at src/tc.rs:1022:71:
+68337	77897	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (13879) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13881) panicked at src/tc.rs:1022:71:
+68337	77897	type	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (13887) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13889) panicked at src/tc.rs:1022:71:
+68337	77897	type	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (13895) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13897) panicked at src/tc.rs:1022:71:
+68337	77897	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'v'	thread 'thread_0' (13903) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13905) panicked at src/tc.rs:1022:71:
+68337	77897	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'v'	thread 'thread_0' (13911) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13913) panicked at src/tc.rs:1022:71:
+68337	77897	type	var-redirect at depth 0	REJ	REJ	REJ	  Fin n → Nat	thread 'thread_0' (13919) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13921) panicked at src/tc.rs:1022:71:
+68338	77897	type	identity	OK	OK	OK			
+68338	77897	type	nondep-flip	OK	OK	OK			
+68338	77897	type	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (13943) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13945) panicked at src/tc.rs:1022:71:
+68338	77897	type	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (13951) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13953) panicked at src/tc.rs:1022:71:
+68338	77897	type	value-swap from 625	REJ	REJ	REJ	  LT.lt 1 n → Fin n	thread 'thread_0' (13959) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13961) panicked at src/tc.rs:1022:71:
+68338	77897	type	value-swap from 706	REJ	REJ	REJ	  LT.lt 1 n → Fin n	thread 'thread_0' (13967) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13969) panicked at src/tc.rs:1022:71:
+68338	77897	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (13975) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13977) panicked at src/tc.rs:1022:71:
+68338	77897	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (13983) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13985) panicked at src/tc.rs:1022:71:
+68338	77897	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (13991) panicked at src/tc.rs:1006:71:	thread 'thread_0' (13993) panicked at src/tc.rs:1022:71:
+68338	77897	type	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (13999) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14001) panicked at src/tc.rs:1022:71:
+68343	77902	value	identity	OK	OK	OK			
+68343	77902	value	nondep-flip	OK	OK	OK			
+68343	77902	value	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (14023) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14025) panicked at src/tc.rs:1022:71:
+68343	77902	value	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (14031) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14033) panicked at src/tc.rs:1022:71:
+68343	77902	value	value-swap from 624	OK	OK	OK			
+68343	77902	value	value-swap from 625	REJ	REJ	REJ	  Eq (LetAttack.sq 2) 9	thread 'thread_0' (14047) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14049) panicked at src/tc.rs:1022:71:
+68343	77902	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14059) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14061) panicked at src/tc.rs:1022:71:
+68343	77902	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14067) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14069) panicked at src/tc.rs:1022:71:
+68343	77902	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq (LetAttack.sq 2) 9	thread 'thread_0' (14075) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14077) panicked at src/tc.rs:1022:71:
+68357	77930	type	identity	OK	OK	OK			
+68357	77930	type	nondep-flip	OK	OK	OK			
+68357	77930	type	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (14099) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14101) panicked at src/tc.rs:1022:71:
+68357	77930	type	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (14107) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14109) panicked at src/tc.rs:1022:71:
+68357	77930	type	value-swap from 624	REJ	REJ	REJ	  Fin 2 → Nat	thread 'thread_0' (14115) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14117) panicked at src/tc.rs:1022:71:
+68357	77930	type	value-swap from 705	REJ	REJ	REJ	  Fin 2 → Nat	thread 'thread_0' (14133) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14137) panicked at src/tc.rs:1022:71:
+68357	77930	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (14143) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14145) panicked at src/tc.rs:1022:71:
+68357	77930	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (14151) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14153) panicked at src/tc.rs:1022:71:
+68357	77930	type	inline	OK	OK	OK			
+68367	77954	type	identity	OK	OK	OK			
+68367	77954	type	nondep-flip	OK	OK	OK			
+68367	77954	type	value-swap from 624	REJ	REJ	REJ	        b)	thread 'thread_0' (14183) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14185) panicked at src/tc.rs:1022:71:
+68367	77954	type	value-swap from 625	REJ	REJ	REJ	        b)	thread 'thread_0' (14191) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14193) panicked at src/tc.rs:1022:71:
+68367	77954	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14199) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14201) panicked at src/tc.rs:1022:71:
+68367	77954	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14207) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14209) panicked at src/tc.rs:1022:71:
+68367	77954	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (14215) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14217) panicked at src/tc.rs:1022:71:
+68367	77954	type	var-redirect at depth 0	OK	OK	OK			
+68373	77954	type	identity	OK	OK	OK			
+68373	77954	type	nondep-flip	OK	OK	OK			
+68373	77954	type	value-swap from 701	REJ	REJ	REJ	        b)	thread 'thread_0' (14247) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14249) panicked at src/tc.rs:1022:71:
+68373	77954	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14255) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14257) panicked at src/tc.rs:1022:71:
+68373	77954	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14263) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14265) panicked at src/tc.rs:1022:71:
+68373	77954	type	var-redirect at depth 0	OK	OK	OK			
+68389	77968	type	identity	OK	OK	OK			
+68389	77968	type	nondep-flip	OK	OK	OK			
+68389	77968	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (14295) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14297) panicked at src/tc.rs:1022:71:
+68389	77968	type	type-swap to 43	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (14303) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14305) panicked at src/tc.rs:1022:71:
+68389	77968	type	inline	OK	OK	OK			
+68391	77968	type	identity	OK	OK	OK			
+68391	77968	type	nondep-flip	OK	OK	OK			
+68391	77968	type	value-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (14335) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14337) panicked at src/tc.rs:1022:71:
+68391	77968	type	value-lit 5->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (14343) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14345) panicked at src/tc.rs:1022:71:
+68391	77968	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14351) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14353) panicked at src/tc.rs:1022:71:
+68391	77968	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14359) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14361) panicked at src/tc.rs:1022:71:
+68391	77968	type	var-redirect at depth 0	REJ	REJ	REJ	      Prop	thread 'thread_0' (14367) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14369) panicked at src/tc.rs:1022:71:
+68391	77968	type	inline	OK	OK	OK			
+68392	77968	type	identity	OK	OK	OK			
+68392	77968	type	nondep-flip	OK	OK	OK			
+68392	77968	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (14399) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14401) panicked at src/tc.rs:1022:71:
+68392	77968	type	type-swap to 43	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (14407) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14409) panicked at src/tc.rs:1022:71:
+68392	77968	type	body-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (14415) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14417) panicked at src/tc.rs:1022:71:
+68392	77968	type	inline	OK	OK	OK			
+68423	77996	value	identity	OK	OK	OK			
+68423	77996	value	nondep-flip	OK	OK	OK			
+68423	77996	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (14447) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14449) panicked at src/tc.rs:1022:71:
+68423	77996	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (14455) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14457) panicked at src/tc.rs:1022:71:
+68423	77996	value	value-lit 20->21	REJ	REJ	REJ	  [self : OfNat Nat 21] → Nat	thread 'thread_0' (14467) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14469) panicked at src/tc.rs:1022:71:
+68423	77996	value	value-lit 20->19	REJ	REJ	REJ	  [self : OfNat Nat 19] → Nat	thread 'thread_0' (14475) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14477) panicked at src/tc.rs:1022:71:
+68423	77996	value	value-swap from 624	OK	OK	OK			
+68423	77996	value	value-swap from 625	OK	OK	OK			
+68423	77996	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (14500) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14504) panicked at src/tc.rs:1022:71:
+68423	77996	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (14510) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14512) panicked at src/tc.rs:1022:71:
+68431	78013	type	identity	OK	OK	OK			
+68431	78013	type	nondep-flip	OK	OK	OK			
+68431	78013	type	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (14534) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14536) panicked at src/tc.rs:1022:71:
+68431	78013	type	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (14542) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14544) panicked at src/tc.rs:1022:71:
+68431	78013	type	value-swap from 624	REJ	REJ	REJ	    7	thread 'thread_0' (14550) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14552) panicked at src/tc.rs:1022:71:
+68431	78013	type	value-swap from 705	REJ	REJ	REJ	    7	thread 'thread_0' (14558) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14560) panicked at src/tc.rs:1022:71:
+68431	78013	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (14566) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14568) panicked at src/tc.rs:1022:71:
+68431	78013	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'n'	thread 'thread_0' (14574) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14576) panicked at src/tc.rs:1022:71:
+68431	78013	type	body-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (14582) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14584) panicked at src/tc.rs:1022:71:
+68431	78013	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (14590) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14592) panicked at src/tc.rs:1022:71:
+68435	78026	type	identity	OK	OK	OK			
+68435	78026	type	nondep-flip	OK	OK	OK			
+68435	78026	type	value-lit 6->7	REJ	REJ	REJ	  [self : OfNat Nat 7] → Nat	thread 'thread_0' (14614) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14616) panicked at src/tc.rs:1022:71:
+68435	78026	type	value-lit 6->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (14622) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14624) panicked at src/tc.rs:1022:71:
+68435	78026	type	value-swap from 624	REJ	REJ	REJ	      Prop	thread 'thread_0' (14630) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14632) panicked at src/tc.rs:1022:71:
+68435	78026	type	value-swap from 625	REJ	REJ	REJ	      Prop	thread 'thread_0' (14638) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14640) panicked at src/tc.rs:1022:71:
+68435	78026	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14646) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14648) panicked at src/tc.rs:1022:71:
+68435	78026	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14654) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14656) panicked at src/tc.rs:1022:71:
+68435	78026	type	inline	OK	OK	OK			
+68438	78026	type	identity	OK	OK	OK			
+68438	78026	type	nondep-flip	OK	OK	OK			
+68438	78026	type	value-lit 6->7	REJ	REJ	REJ	  [self : OfNat Nat 7] → Nat	thread 'thread_0' (14686) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14688) panicked at src/tc.rs:1022:71:
+68438	78026	type	value-lit 6->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (14694) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14696) panicked at src/tc.rs:1022:71:
+68438	78026	type	value-swap from 624	OK	OK	OK			
+68438	78026	type	value-swap from 625	OK	OK	OK			
+68438	78026	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14719) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14721) panicked at src/tc.rs:1022:71:
+68438	78026	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'y'	thread 'thread_0' (14727) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14729) panicked at src/tc.rs:1022:71:
+68438	78026	type	inline	OK	OK	OK			
+68439	78026	type	identity	OK	OK	OK			
+68439	78026	type	nondep-flip	OK	OK	OK			
+68439	78026	type	value-lit 6->7	REJ	REJ	REJ	  [self : OfNat Nat 7] → Nat	thread 'thread_0' (14759) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14761) panicked at src/tc.rs:1022:71:
+68439	78026	type	value-lit 6->5	REJ	REJ	REJ	  [self : OfNat Nat 5] → Nat	thread 'thread_0' (14767) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14769) panicked at src/tc.rs:1022:71:
+68439	78026	type	value-swap from 624	REJ	REJ	REJ	      Prop	thread 'thread_0' (14775) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14777) panicked at src/tc.rs:1022:71:
+68439	78026	type	value-swap from 625	REJ	REJ	REJ	      Prop	thread 'thread_0' (14799) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14811) panicked at src/tc.rs:1022:71:
+68439	78026	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14843) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14853) panicked at src/tc.rs:1022:71:
+68439	78026	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (14888) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14909) panicked at src/tc.rs:1022:71:
+68439	78026	type	body-lit 6->7	REJ	REJ	REJ	  [self : OfNat Nat 7] → Nat	thread 'thread_0' (14933) panicked at src/tc.rs:1006:71:	thread 'thread_0' (14943) panicked at src/tc.rs:1022:71:
+68439	78026	type	inline	OK	OK	OK			
+68449	78093	type	identity	OK	OK	OK			
+68449	78093	type	nondep-flip	OK	OK	OK			
+68449	78093	type	value-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (15071) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15077) panicked at src/tc.rs:1022:71:
+68449	78093	type	value-lit 5->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (15105) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15113) panicked at src/tc.rs:1022:71:
+68449	78093	type	value-swap from 624	REJ	REJ	REJ	      5	thread 'thread_0' (15133) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15176) panicked at src/tc.rs:1022:71:
+68449	78093	type	value-swap from 625	REJ	REJ	REJ	      5	thread 'thread_0' (15298) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15399) panicked at src/tc.rs:1022:71:
+68449	78093	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (15533) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15535) panicked at src/tc.rs:1022:71:
+68449	78093	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'x'	thread 'thread_0' (15541) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15543) panicked at src/tc.rs:1022:71:
+68449	78093	type	var-redirect at depth 0	REJ	REJ	REJ	  (Unit → (fun x => Nat) Bool.false) → (fun x => Nat) b	thread 'thread_0' (15549) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15551) panicked at src/tc.rs:1022:71:
+68449	78093	type	inline	OK	OK	OK			
+68514	78112	value	identity	OK	OK	OK			
+68514	78112	value	nondep-flip	OK	OK	OK			
+68514	78112	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (15581) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15583) panicked at src/tc.rs:1022:71:
+68514	78112	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (15589) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15591) panicked at src/tc.rs:1022:71:
+68514	78112	value	value-lit 5->6	REJ	REJ	REJ	  [self : OfNat Nat 6] → Nat	thread 'thread_0' (15597) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15599) panicked at src/tc.rs:1022:71:
+68514	78112	value	value-lit 5->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (15605) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15607) panicked at src/tc.rs:1022:71:
+68514	78112	value	value-swap from 624	OK	OK	OK			
+68514	78112	value	value-swap from 625	OK	OK	OK			
+68514	78112	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (15629) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15631) panicked at src/tc.rs:1022:71:
+68514	78112	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (15637) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15639) panicked at src/tc.rs:1022:71:
+68519	78122	type	identity	OK	OK	OK			
+68519	78122	type	nondep-flip	OK	OK	OK			
+68519	78122	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (15661) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15663) panicked at src/tc.rs:1022:71:
+68519	78122	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (15670) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15672) panicked at src/tc.rs:1022:71:
+68519	78122	type	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (15678) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15680) panicked at src/tc.rs:1022:71:
+68519	78122	type	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (15686) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15688) panicked at src/tc.rs:1022:71:
+68519	78122	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'p'	thread 'thread_0' (15694) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15696) panicked at src/tc.rs:1022:71:
+68519	78122	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'p'	thread 'thread_0' (15702) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15704) panicked at src/tc.rs:1022:71:
+68519	78122	type	inline	OK	OK	OK			
+68532	78134	value	identity	OK	OK	OK			
+68532	78134	value	nondep-flip	OK	OK	OK			
+68532	78134	value	value-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (15742) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15744) panicked at src/tc.rs:1022:71:
+68532	78134	value	value-lit 2->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (15750) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15752) panicked at src/tc.rs:1022:71:
+68532	78134	value	value-lit 10->11	REJ	REJ	REJ	  [self : OfNat Nat 11] → Nat	thread 'thread_0' (15758) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15760) panicked at src/tc.rs:1022:71:
+68532	78134	value	value-lit 10->9	REJ	REJ	REJ	  [self : OfNat Nat 9] → Nat	thread 'thread_0' (15766) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15769) panicked at src/tc.rs:1022:71:
+68532	78134	value	value-swap from 624	REJ	REJ	REJ	  Eq (HPow.hPow 2 10) 1024 → Eq (HPow.hPow 2 10) 1024	thread 'thread_0' (15775) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15777) panicked at src/tc.rs:1022:71:
+68532	78134	value	value-swap from 625	REJ	REJ	REJ	  Eq (HPow.hPow 2 10) 1024 → Eq (HPow.hPow 2 10) 1024	thread 'thread_0' (15783) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15785) panicked at src/tc.rs:1022:71:
+68532	78134	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (15791) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15793) panicked at src/tc.rs:1022:71:
+68532	78134	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'd'	thread 'thread_0' (15799) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15801) panicked at src/tc.rs:1022:71:
+68533	78140	type	identity	OK	OK	OK			
+68533	78140	type	nondep-flip	OK	OK	OK			
+68533	78140	type	value-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (15823) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15825) panicked at src/tc.rs:1022:71:
+68533	78140	type	value-lit 1->0	REJ	REJ	REJ	  [self : OfNat Nat 0] → Nat	thread 'thread_0' (15831) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15833) panicked at src/tc.rs:1022:71:
+68533	78140	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (15839) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15841) panicked at src/tc.rs:1022:71:
+68533	78140	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'f'	thread 'thread_0' (15847) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15849) panicked at src/tc.rs:1022:71:
+68533	78140	type	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (15855) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15857) panicked at src/tc.rs:1022:71:
+68533	78140	type	inline	OK	OK	OK			
+68538	78151	type	identity	OK	OK	OK			
+68538	78151	type	nondep-flip	OK	OK	OK			
+68538	78151	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (15887) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15889) panicked at src/tc.rs:1022:71:
+68538	78151	type	type-swap to 43	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'T'	thread 'thread_0' (15895) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15897) panicked at src/tc.rs:1022:71:
+68538	78151	type	var-redirect at depth 0	REJ	REJ	REJ	  f	thread 'thread_0' (15903) panicked at src/tc.rs:315:18:	thread 'thread_0' (15905) panicked at src/tc.rs:321:18:
+68538	78151	type	inline	OK	OK	OK			
+68565	78241	type	identity	OK	OK	OK			
+68565	78241	type	nondep-flip	OK	OK	OK			
+68565	78241	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (15937) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15939) panicked at src/tc.rs:1022:71:
+68565	78241	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (15953) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15955) panicked at src/tc.rs:1022:71:
+68565	78241	type	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (15961) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15963) panicked at src/tc.rs:1022:71:
+68565	78241	type	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (15974) panicked at src/tc.rs:1006:71:	thread 'thread_0' (15976) panicked at src/tc.rs:1022:71:
+68565	78241	type	var-redirect at depth 0	OK	OK	OK			
+68587	78241	value	identity	OK	OK	OK			
+68587	78241	value	nondep-flip	OK	OK	OK			
+68587	78241	value	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16020) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16022) panicked at src/tc.rs:1022:71:
+68587	78241	value	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (16029) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16031) panicked at src/tc.rs:1022:71:
+68587	78241	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (16039) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16041) panicked at src/tc.rs:1022:71:
+68587	78241	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (16047) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16049) panicked at src/tc.rs:1022:71:
+68587	78241	value	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (16055) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16057) panicked at src/tc.rs:1022:71:
+68587	78241	value	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16063) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16065) panicked at src/tc.rs:1022:71:
+68587	78241	value	var-redirect at depth 0	REJ	REJ	REJ	  (t : Eq n 3) → (fun x h => Fin x) 3 t	thread 'thread_0' (16071) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16073) panicked at src/tc.rs:1022:71:
+68616	78241	value	identity	OK	OK	OK			
+68616	78241	value	nondep-flip	OK	OK	OK			
+68616	78241	value	value-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16095) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16097) panicked at src/tc.rs:1022:71:
+68616	78241	value	value-lit 3->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (16103) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16105) panicked at src/tc.rs:1022:71:
+68616	78241	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (16111) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16113) panicked at src/tc.rs:1022:71:
+68616	78241	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'e'	thread 'thread_0' (16119) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16121) panicked at src/tc.rs:1022:71:
+68616	78241	value	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16127) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16129) panicked at src/tc.rs:1022:71:
+68616	78241	value	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16135) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16137) panicked at src/tc.rs:1022:71:
+68616	78241	value	var-redirect at depth 0	REJ	REJ	REJ	  (t : Eq 3 3) → (fun x h => Fin x) 3 t	thread 'thread_0' (16144) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16146) panicked at src/tc.rs:1022:71:
+68616	78241	value	inline	OK	OK	OK			
+68664	78285	value	identity	OK	OK	OK			
+68664	78285	value	nondep-flip	OK	OK	OK			
+68664	78285	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hk'	thread 'thread_0' (16177) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16179) panicked at src/tc.rs:1022:71:
+68664	78285	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hk'	thread 'thread_0' (16185) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16187) panicked at src/tc.rs:1022:71:
+68664	78285	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (16193) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16195) panicked at src/tc.rs:1022:71:
+68664	78285	value	body-lit 3->4	REJ	REJ	REJ	  [self : OfNat Nat 4] → Nat	thread 'thread_0' (16201) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16203) panicked at src/tc.rs:1022:71:
+68664	78285	value	var-redirect at depth 0	REJ	REJ	REJ	  Eq k 2 → Eq ((fun _a => Eq (HAdd.hAdd _a 1) 3) k) ((fun _a => Eq (HAdd.hAdd _a 1) 3) 2)	thread 'thread_0' (16209) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16211) panicked at src/tc.rs:1022:71:
+68665	78285	value	identity	OK	OK	OK			
+68665	78285	value	nondep-flip	OK	OK	OK			
+68665	78285	value	value-swap from 624	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hk'	thread 'thread_0' (16233) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16235) panicked at src/tc.rs:1022:71:
+68665	78285	value	value-swap from 625	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'hk'	thread 'thread_0' (16249) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16251) panicked at src/tc.rs:1022:71:
+68665	78285	value	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'k'	thread 'thread_0' (16257) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16259) panicked at src/tc.rs:1022:71:
+68665	78285	value	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'k'	thread 'thread_0' (16265) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16267) panicked at src/tc.rs:1022:71:
+68665	78285	value	body-lit 2->3	REJ	REJ	REJ	  [self : OfNat Nat 3] → Nat	thread 'thread_0' (16273) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16275) panicked at src/tc.rs:1022:71:
+68665	78285	value	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (16281) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16283) panicked at src/tc.rs:1022:71:
+68665	78285	value	var-redirect at depth 0	REJ	REJ	REJ	  Nat → Nat → Prop	thread 'thread_0' (16289) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16291) panicked at src/tc.rs:1022:71:
+68665	78285	value	var-redirect at depth 1	REJ	REJ	REJ	  Nat → Nat → Nat	thread 'thread_0' (16297) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16299) panicked at src/tc.rs:1022:71:
+68672	78302	type	identity	OK	OK	OK			
+68672	78302	type	nondep-flip	OK	OK	OK			
+68672	78302	type	value-swap from 624	REJ	REJ	REJ	  Fin (HAdd.hAdd n 1) → Nat	thread 'thread_0' (16321) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16323) panicked at src/tc.rs:1022:71:
+68672	78302	type	value-swap from 625	REJ	REJ	REJ	  Fin (HAdd.hAdd n 1) → Nat	thread 'thread_0' (16329) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16331) panicked at src/tc.rs:1022:71:
+68672	78302	type	type-swap to 3	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'm'	thread 'thread_0' (16337) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16339) panicked at src/tc.rs:1022:71:
+68672	78302	type	type-swap to 42	REJ	REJ	REJ	(kernel) let-declaration type mismatch 'm'	thread 'thread_0' (16345) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16347) panicked at src/tc.rs:1022:71:
+68672	78302	type	body-lit 1->2	REJ	REJ	REJ	  [self : OfNat Nat 2] → Nat	thread 'thread_0' (16353) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16355) panicked at src/tc.rs:1022:71:
+68672	78302	type	body-lit 0->1	REJ	REJ	REJ	  [self : OfNat Nat 1] → Nat	thread 'thread_0' (16361) panicked at src/tc.rs:1006:71:	thread 'thread_0' (16363) panicked at src/tc.rs:1022:71:
+68672	78302	type	var-redirect at depth 0	OK	OK	OK			
