@@ -1,0 +1,185 @@
+% Excerpt of preprints/Nonuniqueness-for-the-periodic-hard-sphere-Boltzmann-equation-September-23-2026/build (openai/math 3344da5): paper.tex sha256 95f6dc782d38c5bd lines 8-17; sections/01-introduction.tex sha256 e76dabdfef7edd7c lines 1-75; sections/02-framework.tex sha256 c61e48a760e6725d lines 1-96; verbatim.
+% --- paper.tex lines 8-17
+\begin{abstract}
+We prove nonuniqueness for the periodic hard-sphere Boltzmann equation by
+constructing two distinct global renormalized solutions with the same
+nonnegative initial density on \(\T^3\times\R^3\). This density has bounded
+velocity support and finite mass, energy, and absolute entropy. Both
+solutions conserve local mass and total momentum and satisfy the global
+energy and entropy-dissipation inequalities. On a common initial interval,
+they are strongly continuous in \(L^1\), and their collision gains and
+losses are integrable.
+\end{abstract}
+% --- sections/01-introduction.tex lines 1-75
+\section{Introduction}\label{sec:introduction}
+
+We study the Cauchy problem for the hard-sphere Boltzmann equation on
+\(\Omega=\T^3_x\times\R^3_v\), where
+\(\T^3=\R^3/\mathbb Z^3\). A nonnegative density \(F(t,x,v)\)
+evolves by free transport and binary elastic collisions:
+\[
+ (\partial_t+v\cdot\nabla_x)F=Q(F,F),\qquad F(0,x,v)=F_0(x,v).
+\]
+For incoming velocities \(v,v_*\) and a collision normal
+\(\omega\in S^2\), put
+\[
+ a=(v-v_*)\cdot\omega,\qquad
+ v'=v-a\omega,\qquad v_*'=v_*+a\omega.
+\]
+Our normalization is
+\[
+ Q(F,F)(v)=\int_{\R^3\times S^2}|a|
+       \bigl(F(v')F(v_*')-F(v)F(v_*)\bigr)\dd v_*\dd\omega,
+\]
+with the common variables \(t,x\) suppressed and ordinary surface area
+measure on \(S^2\). The initial density is assumed to have finite
+mass, kinetic energy, and absolute entropy, meaning that
+\(\int_\Omega F_0(1+|v|^2+|\log F_0|)<\infty\), with
+\(0|\log0|=0\). The question is whether these physical bounds and the
+renormalized equation determine the subsequent evolution uniquely.
+
+The global existence and weak stability theory of DiPerna and Lions
+provides solutions at this level of integrability
+\cite{DiPernaLions1989}. Their entropy-production inequality explicitly
+includes periodic space \cite{DiPernaLions1991};
+\cite[Theorem~4.1]{LevermoreMasmoudi2010} gives a periodic formulation
+with a Maxwellian reference density. The need for renormalization is
+substantive: the stated bounds do not themselves make the quadratic
+collision term locally integrable. Existence and weak stability do not
+supply uniqueness. The uniqueness problem for general renormalized
+solutions is discussed, for example, in
+\cite[Section~2]{Silvestre2022}.
+
+We use the following precise admissibility requirements, written in
+full in Definition~\ref{def:admissible}. With
+\(M(v)=(2\pi)^{-3/2}e^{-|v|^2/2}\), the equation is tested through
+\(M\beta(F/M)\) for every \(C^1\) function \(\beta\) satisfying
+\(\beta(0)=0\) and \(|\beta'(z)|\le C_\beta/(1+z)\); the separately
+renormalized gain and loss are integrable on every finite time interval.
+The solution is weakly continuous in \(L^1(\Omega)\), against every
+bounded measurable test, and takes the prescribed initial value.
+Its mass, energy, and absolute entropy remain bounded on bounded time
+intervals. It conserves local mass and total momentum and satisfies
+both the global energy inequality and the relative-entropy inequality
+with the full Boltzmann entropy dissipation at every time.
+Here admissibility does not require local momentum or local energy
+conservation. Our main result concerns uniqueness within this class.
+
+\begin{theorem}\label{thm:main}
+There is a nonnegative density \(F_0\) on \(\T^3\times\R^3\), with bounded
+velocity support and
+\[
+\int_{\T^3\times\R^3}
+ F_0(1+|v|^2+|\log F_0|)\dd x\dd v<\infty,
+\]
+for which the hard-sphere Boltzmann equation has two distinct global
+admissible solutions, in the sense of Definition~\ref{def:admissible},
+with initial datum \(F_0\).
+On some common initial interval both solutions are strongly continuous
+in \(L^1\), and their collision gains and losses are integrable in
+space-time-velocity.
+\end{theorem}
+
+The two solutions therefore obey the unrenormalized equation on the
+interval where their difference is established. Their common datum has
+bounded velocities but unbounded amplitudes concentrated at successively
+smaller spatial scales. The conservation and dissipation requirements
+remain part of the conclusion.
+
+% --- sections/02-framework.tex lines 1-96
+\section{Equation, admissibility, and notation}\label{sec:framework}
+
+The spatial torus \(\T^3=\R^3/\mathbb Z^3\) has volume one, and
+\(\Omega=\T^3_x\times\R^3_v\). We write \(x=(y,z)\), with two transverse
+coordinates \(y\) and one axial coordinate \(z\), and
+\(v=(\bar v,v_3)\). In a periodic lift these coordinates range in
+\(\R^2\times\R\). All spatially rescaled limits below are taken in the lift.
+We write \(D_t=\partial_t+v\cdot\nabla_x\) for free transport.
+
+For incoming velocities \(v,v_*\) and \(\omega\in S^2\), set
+\[
+a=(v-v_*)\cdot\omega,\qquad
+v'=v-a\omega,\qquad v_*'=v_*+a\omega.
+\]
+The surface measure on \(S^2\) is its ordinary area measure. We use
+\begin{equation}\label{eq:collision}
+\begin{split}
+Q(F,F)&=Q^+(F,F)-Q^-(F,F),\\
+Q^+(F,F)(v)&=\int_{\R^3\times S^2}|a|F(v')F(v_*')\dd v_*\dd\omega,\\
+Q^-(F,F)(v)&=F(v)\nu_F(v).
+\end{split}
+\end{equation}
+Arguments \(t,x\), identical in every factor, are suppressed.
+The associated symmetric gain is denoted \(P(f,g)\), so that
+\(P(F,F)=Q^+(F,F)\). Its symmetry in the hard-sphere normalization is
+included in Lemma~\ref{lem:carleman}. The loss frequency is
+\begin{equation}\label{eq:frequency}
+\nu_f(v)=2\pi\int_{\R^3}|v-w|f(w)\dd w.
+\end{equation}
+A superscript \(b\) on \(P,\nu,Q\) means that the same factor
+\(\ind_{\{|v-v_*|<b\}}\) is inserted into gain and loss.
+This cutoff is invariant under elastic collision.
+
+Put
+\[
+M(v)=(2\pi)^{-3/2}e^{-|v|^2/2},\qquad G=F/M,
+\]
+and define
+\[
+\mathcal H_M(F)=\int_\Omega
+ \bigl(F\log(F/M)-F+M\bigr)\dd x\dd v.
+\]
+The entropy dissipation is
+\[
+\mathcal D(F)=\frac14
+\int_{\T^3\times\R^3\times\R^3\times S^2}
+|a|\,(F'F_*'-FF_*)\log\frac{F'F_*'}{FF_*}
+ \dd x\dd v\dd v_*\dd\omega.
+\]
+The nonnegative integrand is assigned its lower-semicontinuous
+extended value when a factor vanishes. We use \(0|\log0|=0\).
+
+\begin{definition}[Entropy-class solution]\label{def:admissible}
+For a nonnegative datum \(F_0\) satisfying
+\[
+\int_\Omega F_0(1+|v|^2+|\log F_0|)\dd x\dd v<\infty,
+\]
+an admissible global solution is a nonnegative \(F\) with the following
+properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(F\in C_w([0,\infty);L^1(\Omega))\), with \(F(0)=F_0\), where
+weak continuity means continuity against every bounded measurable test.
+On each bounded time interval,
+\(\int_\Omega F(1+|v|^2+|\log F|)\) is uniformly bounded.
+\item \(Q^\pm(F,F)/(1+G)\) belong to
+\(L^1([0,T]\times\Omega)\) for every finite \(T\).
+For every \(\beta\in C^1([0,\infty))\) with \(\beta(0)=0\) and
+\(|\beta'(z)|\le C_\beta/(1+z)\), and every smooth test
+\(\varphi(t,x,v)\) periodic in \(x\) and compactly supported in
+\([0,\infty)\times\R^3_v\),
+\[
+\begin{split}
+&\int_0^\infty\!\!\int_\Omega
+ \bigl[M\beta(G)(\partial_t\varphi+v\cdot\nabla_x\varphi)
+      +\beta'(G)Q(F,F)\varphi\bigr]\dd x\dd v\dd t\\
+&\hspace{2cm}
++\int_\Omega M\beta(F_0/M)\varphi(0,x,v)\dd x\dd v=0 .
+\end{split}
+\]
+\item With \(\rho=\int F\dd v\) and \(j=\int vF\dd v\),
+\(\partial_t\rho+\nabla_x\cdot j=0\) distributionally with the initial
+density \(\int F_0\dd v\). Total momentum is conserved. For every \(t\ge0\),
+\[
+\int_\Omega |v|^2F(t)\le\int_\Omega |v|^2F_0,\qquad
+\mathcal H_M(F(t))+\int_0^t\mathcal D(F(s))\dd s
+ \le\mathcal H_M(F_0).
+\]
+\end{enumerate}
+\end{definition}
+
+The same definition on a finite interval uses tests and traces on that
+interval. We use the global existence theory
+\cite{DiPernaLions1989,DiPernaLions1991,LevermoreMasmoudi2010} only to
+continue solutions already constructed on a short interval. In particular,
+we do not require local momentum or local energy conservation as additional
+admissibility conditions.
