@@ -1,0 +1,8 @@
+# frame: DONE rows of validation/EXTERNAL_O.md at 2ee6f412 with exactly one runs/*/O/*/sources folder: 45 families
+# seed: int('2ee6f412',16); random.Random(seed).sample(frame, 6) (Python 3)
+O98 runs/2026-12-02T0828Z/O/kahnkalai
+O142 runs/2026-12-03T0828Z/O/vlasov
+O114 runs/2026-12-02T1628Z/O/ksat
+O108 runs/2026-12-02T1228Z/O/ryser
+O136 runs/2026-12-03T0628Z/O/harmonicdim
+O85 runs/2026-12-02T0428Z/O/threshold
