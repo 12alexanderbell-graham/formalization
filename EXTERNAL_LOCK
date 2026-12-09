@@ -1,2 +1,2 @@
-Run 2026-12-09T0828Z (scheduled), external test, target O: the previous holder (run 2026-12-09T0428Z) released at its final commit. Plan: read the O156 and O5 replays (48250268936, 48243266707, 48233261443, 48250485751), update verdicts, re-dispatch PNT lines with the new hand-off, then the next target-O physics family. Heartbeat 11:31Z. Remove at end.
-Now: O157 records; waiting on local compiles of HFrozen/ClosureB before dispatching O-heisenberg-ab (11:31Z)
+Run 2026-12-09T0828Z (scheduled), external test, target O: the previous holder (run 2026-12-09T0428Z) released at its final commit. Plan: read the O156 and O5 replays (48250268936, 48243266707, 48233261443, 48250485751), update verdicts, re-dispatch PNT lines with the new hand-off, then the next target-O physics family. Heartbeat 11:47Z. Remove at end.
+Now: O157 records; waiting on local compiles of HFrozen/ClosureB before dispatching O-heisenberg-ab (11:47Z)
