@@ -1,0 +1,7 @@
+'TargetO.LaughlinPlanarPair.relDeg_tvec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TargetO.LaughlinPlanarPair.sum_tvec_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TargetO.LaughlinPlanarPair.eigen_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TargetO.LaughlinPlanarPair.eigen_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TargetO.LaughlinPlanarPair.relDeg_smul_tvec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TargetO.LaughlinPlanarPair.tvec_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 after 244 s

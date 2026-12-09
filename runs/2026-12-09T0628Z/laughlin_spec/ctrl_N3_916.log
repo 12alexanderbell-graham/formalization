@@ -1,0 +1,25 @@
+N=3 L=3 dim=1 ker=0 min_pos=2.250000000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=4 dim=1 ker=0 min_pos=2.250000000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=5 dim=2 ker=0 min_pos=1.687500000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=6 dim=3 ker=0 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=1 -> ok
+N=3 L=7 dim=4 ker=0 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=1 -> ok
+N=3 L=8 dim=5 ker=0 min_pos=0.562500000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=1 -> ok
+N=3 L=9 dim=7 ker=1 min_pos=0.562500000000 max=2.250000  exact: ker=1 neg(A)=0 #below_gamma=1 at_gamma=1 -> ok
+N=3 L=10 dim=8 ker=1 min_pos=0.562500000000 max=2.250000  exact: ker=1 neg(A)=0 #below_gamma=1 at_gamma=1 -> ok
+N=3 L=11 dim=10 ker=2 min_pos=0.562500000000 max=2.250000  exact: ker=2 neg(A)=0 #below_gamma=2 at_gamma=1 -> ok
+N=3 L=12 dim=12 ker=3 min_pos=0.562500000000 max=2.250000  exact: ker=3 neg(A)=0 #below_gamma=3 at_gamma=1 -> ok
+N=3 L=13 dim=14 ker=4 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=4 neg(A)=0 #below_gamma=4 at_gamma=1 -> ok
+N=3 L=14 dim=16 ker=5 min_pos=0.562500000000 max=2.250000  exact: ker=5 neg(A)=0 #below_gamma=5 at_gamma=1 -> ok
+N=3 L=15 dim=19 ker=7 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=7 neg(A)=0 #below_gamma=7 at_gamma=1 -> ok
+N=3 L=16 dim=21 ker=8 min_pos=0.562500000000 max=2.250000  exact: ker=8 neg(A)=0 #below_gamma=8 at_gamma=1 -> ok
+N=3 L=17 dim=24 ker=10 min_pos=0.562500000000 max=2.250000  exact: ker=10 neg(A)=0 #below_gamma=10 at_gamma=1 -> ok
+N=3 L=18 dim=27 ker=12 min_pos=0.562500000000 max=2.250000  exact: ker=12 neg(A)=0 #below_gamma=12 at_gamma=1 -> ok
+N=3 L=19 dim=30 ker=14 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=14 neg(A)=0 #below_gamma=14 at_gamma=1 -> ok
+N=3 L=20 dim=33 ker=16 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=16 neg(A)=0 #below_gamma=16 at_gamma=1 -> ok
+N=3 L=21 dim=37 ker=19 min_pos=0.562500000000 max=2.250000  exact: ker=19 neg(A)=0 #below_gamma=19 at_gamma=1 -> ok
+N=3 L=22 dim=40 ker=21 min_pos=0.562500000000 max=2.250000  exact: ker=21 neg(A)=0 #below_gamma=21 at_gamma=1 -> ok
+N=3 L=23 dim=44 ker=24 min_pos=0.562500000000 max=2.250000  exact: ker=24 neg(A)=0 #below_gamma=24 at_gamma=1 -> ok
+N=3 L=24 dim=48 ker=27 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=27 neg(A)=0 #below_gamma=27 at_gamma=1 -> ok
+N=3: smallest positive eigenvalue over L <= 24: 0.562500000000 at L=20
+7 FAIL / BELOW (gamma = 9/16 = 0.56250000000000)
+exit 1

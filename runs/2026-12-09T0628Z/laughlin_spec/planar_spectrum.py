@@ -20,7 +20,8 @@ Two computations per block:
          quadratic form <psi, H psi> in the MONOMIAL Slater basis (rational entries) and G its diagonal Gram matrix
          (prod a_i!). #negative eigenvalues of A - gamma_* G = #eigenvalues of H below gamma_*; nullity of A = dim ker H.
          The block satisfies the claim exactly iff the two counts are equal.
-Negative control (--gamma X): the exact test must FAIL when X is above the block's smallest positive eigenvalue.
+Negative control (--gamma X): the exact test must FAIL when X is above the block's smallest positive eigenvalue
+(N = 3: 9/16 passes exactly and is attained; 9/16 + 1/1000 must fail from L = 6 on).
 """
 import argparse, itertools, math, sys
 from fractions import Fraction
@@ -176,6 +177,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--N', type=int, nargs='+', default=[2, 3, 4, 5])
     ap.add_argument('--Lmax', type=int, default=30)
+    ap.add_argument('--Lmin', type=int, default=0)
     ap.add_argument('--exact', action='store_true')
     ap.add_argument('--exact-dim-max', type=int, default=120)
     ap.add_argument('--gamma', type=str, default=None, help='test against this rational instead of gamma_*')
@@ -183,7 +185,7 @@ def main():
     gam = Fraction(args.gamma) if args.gamma else GSTAR
     fails = 0
     for N in args.N:
-        Lmin = N * (N - 1) // 2
+        Lmin = max(N * (N - 1) // 2, args.Lmin)
         best = (math.inf, None)
         for L in range(Lmin, args.Lmax + 1):
             basis, H = block_float(N, L)
@@ -195,7 +197,7 @@ def main():
             if mpos < best[0]:
                 best = (mpos, L)
             line = f'N={N} L={L} dim={len(basis)} ker={ker} min_pos={mpos:.12f} max={ev.max() if len(ev) else 0:.6f}'
-            if mpos < float(gam):
+            if mpos < float(gam) - 1e-9:
                 line += '  BELOW gamma'
                 fails += 1
             if args.exact and len(basis) <= args.exact_dim_max:
@@ -203,7 +205,7 @@ def main():
                 negA, zeroA = inertia_neg_zero(A)
                 M = [[A[i][j] - (gam * G[i] if i == j else 0) for j in range(len(G))] for i in range(len(G))]
                 negM, zeroM = inertia_neg_zero(M)
-                ok = (negA == 0 and negM == zeroA and zeroM == 0)
+                ok = (negA == 0 and negM == zeroA)  # eigenvalues equal to gamma are allowed (H^2 - gamma H >= 0)
                 line += f'  exact: ker={zeroA} neg(A)={negA} #below_gamma={negM} at_gamma={zeroM} -> {"ok" if ok else "FAIL"}'
                 if not ok:
                     fails += 1

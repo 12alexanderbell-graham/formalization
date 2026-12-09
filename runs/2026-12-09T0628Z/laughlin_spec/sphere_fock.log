@@ -1,0 +1,110 @@
+fock Q=4 N=2 dim=2 zero=1 min_pos=1.0000000000
+fock Q=4 N=3 dim=2 zero=0 min_pos=1.4000000000
+fock Q=4 N=4 dim=1 zero=0 min_pos=4.2000000000
+fock Q=4 N=5 dim=1 zero=0 min_pos=7.0000000000
+fock Q=4: smallest positive eigenvalue of H_Q over all N: 1.0000000000 (N=2); gamma_* = 0.0461673332; above: True
+fock Q=5 N=2 dim=3 zero=2 min_pos=1.0000000000
+fock Q=5 N=3 dim=3 zero=0 min_pos=0.8571428571
+fock Q=5 N=4 dim=3 zero=0 min_pos=3.0000000000
+fock Q=5 N=5 dim=1 zero=0 min_pos=6.0000000000
+fock Q=5 N=6 dim=1 zero=0 min_pos=9.0000000000
+fock Q=5: smallest positive eigenvalue of H_Q over all N: 0.8571428571 (N=3); gamma_* = 0.0461673332; above: True
+fock Q=6 N=2 dim=3 zero=2 min_pos=1.0000000000
+fock Q=6 N=3 dim=5 zero=1 min_pos=0.7857142857
+fock Q=6 N=4 dim=5 zero=0 min_pos=1.5714285714
+fock Q=6 N=5 dim=3 zero=0 min_pos=4.7142857143
+fock Q=6 N=6 dim=1 zero=0 min_pos=7.8571428571
+fock Q=6 N=7 dim=1 zero=0 min_pos=11.0000000000
+fock Q=6: smallest positive eigenvalue of H_Q over all N: 0.7857142857 (N=3); gamma_* = 0.0461673332; above: True
+fock Q=7 N=2 dim=4 zero=3 min_pos=1.0000000000
+fock Q=7 N=3 dim=6 zero=1 min_pos=0.7424242424
+fock Q=7 N=4 dim=8 zero=0 min_pos=1.1818181818
+fock Q=7 N=5 dim=6 zero=0 min_pos=3.2500000000
+fock Q=7 N=6 dim=4 zero=0 min_pos=6.5000000000
+fock Q=7 N=7 dim=1 zero=0 min_pos=9.7500000000
+fock Q=7 N=8 dim=1 zero=0 min_pos=13.0000000000
+fock Q=7: smallest positive eigenvalue of H_Q over all N: 0.7424242424 (N=3); gamma_* = 0.0461673332; above: True
+fock Q=8 N=2 dim=4 zero=3 min_pos=1.0000000000
+fock Q=8 N=3 dim=8 zero=2 min_pos=0.7132867133
+fock Q=8 N=4 dim=12 zero=0 min_pos=0.7167055884
+fock Q=8 N=5 dim=12 zero=0 min_pos=2.3833722551
+fock Q=8 N=6 dim=8 zero=0 min_pos=5.0000000000
+fock Q=8 N=7 dim=4 zero=0 min_pos=8.3333333333
+fock Q=8 N=8 dim=1 zero=0 min_pos=11.6666666667
+fock Q=8 N=9 dim=1 zero=0 min_pos=15.0000000000
+fock Q=8: smallest positive eigenvalue of H_Q over all N: 0.7132867133 (N=3); gamma_* = 0.0461673332; above: True
+fock Q=9 N=2 dim=5 zero=4 min_pos=1.0000000000
+fock Q=9 N=3 dim=10 zero=3 min_pos=0.6923076923
+fock Q=9 N=4 dim=18 zero=1 min_pos=0.6806042469
+fock Q=9 N=5 dim=20 zero=0 min_pos=1.6405594406
+fock Q=9 N=6 dim=18 zero=0 min_pos=3.4000000000
+fock Q=9 N=7 dim=10 zero=0 min_pos=6.8000000000
+fock Q=9 N=8 dim=5 zero=0 min_pos=10.2000000000
+fock Q=9 N=9 dim=1 zero=0 min_pos=13.6000000000
+fock Q=9 N=10 dim=1 zero=0 min_pos=17.0000000000
+fock Q=9: smallest positive eigenvalue of H_Q over all N: 0.6806042469 (N=4); gamma_* = 0.0461673332; above: True
+fock Q=10 N=2 dim=5 zero=4 min_pos=1.0000000000
+fock Q=10 N=3 dim=13 zero=5 min_pos=0.6764705882
+fock Q=10 N=4 dim=24 zero=1 min_pos=0.6517550069
+fock Q=10 N=5 dim=32 zero=0 min_pos=1.1061224660
+fock Q=10 N=6 dim=32 zero=0 min_pos=2.8333951933
+fock Q=10 N=7 dim=24 zero=0 min_pos=5.1818181818
+fock Q=10 N=8 dim=13 zero=0 min_pos=8.6363636364
+fock Q=10 N=9 dim=5 zero=0 min_pos=12.0909090909
+fock Q=10 N=10 dim=1 zero=0 min_pos=15.5454545455
+fock Q=10 N=11 dim=1 zero=0 min_pos=19.0000000000
+fock Q=10: smallest positive eigenvalue of H_Q over all N: 0.6517550069 (N=4); gamma_* = 0.0461673332; above: True
+fock Q=11 N=2 dim=6 zero=5 min_pos=1.0000000000
+fock Q=11 N=3 dim=15 zero=6 min_pos=0.6640866873
+fock Q=11 N=4 dim=33 zero=3 min_pos=0.6290855900
+fock Q=11 N=5 dim=49 zero=0 min_pos=0.6526914935
+fock Q=11 N=6 dim=58 zero=0 min_pos=1.7386452013
+fock Q=11 N=7 dim=49 zero=0 min_pos=4.1526914935
+fock Q=11 N=8 dim=33 zero=0 min_pos=7.0000000000
+fock Q=11 N=9 dim=15 zero=0 min_pos=10.5000000000
+fock Q=11 N=10 dim=6 zero=0 min_pos=14.0000000000
+fock Q=11 N=11 dim=1 zero=0 min_pos=17.5000000000
+fock Q=11 N=12 dim=1 zero=0 min_pos=21.0000000000
+fock Q=11: smallest positive eigenvalue of H_Q over all N: 0.6290855900 (N=4); gamma_* = 0.0461673332; above: True
+fock Q=12 N=2 dim=6 zero=5 min_pos=1.0000000000
+fock Q=12 N=3 dim=18 zero=8 min_pos=0.6541353383
+fock Q=12 N=4 dim=43 zero=5 min_pos=0.6109902307
+fock Q=12 N=5 dim=73 zero=1 min_pos=0.6093170812
+fock Q=12 N=6 dim=94 zero=0 min_pos=1.4599761041
+fock Q=12 N=7 dim=94 zero=0 min_pos=3.2292068734
+fock Q=12 N=8 dim=73 zero=0 min_pos=5.3076923077
+fock Q=12 N=9 dim=43 zero=0 min_pos=8.8461538462
+fock Q=12 N=10 dim=18 zero=0 min_pos=12.3846153846
+fock Q=12 N=11 dim=6 zero=0 min_pos=15.9230769231
+fock Q=12 N=12 dim=1 zero=0 min_pos=19.4615384615
+fock Q=12 N=13 dim=1 zero=0 min_pos=23.0000000000
+fock Q=12: smallest positive eigenvalue of H_Q over all N: 0.6093170812 (N=5); gamma_* = 0.0461673332; above: True
+fock Q=13 N=2 dim=7 zero=6 min_pos=1.0000000000
+fock Q=13 N=3 dim=21 zero=10 min_pos=0.6459627329
+fock Q=13 N=4 dim=55 zero=8 min_pos=0.5962692128
+fock Q=13 N=5 dim=102 zero=1 min_pos=0.5965716788
+fock Q=13 N=6 dim=151 zero=0 min_pos=1.0298416134
+fock Q=13 N=7 dim=169 zero=0 min_pos=2.5246173359
+fock Q=13 N=8 dim=151 zero=0 min_pos=4.6012701848
+fock Q=13 N=9 dim=102 zero=0 min_pos=7.1428571429
+fock Q=13 N=10 dim=55 zero=0 min_pos=10.7142857143
+fock Q=13 N=11 dim=21 zero=0 min_pos=14.2857142857
+fock Q=13 N=12 dim=7 zero=0 min_pos=17.8571428571
+fock Q=13 N=13 dim=1 zero=0 min_pos=21.4285714286
+fock Q=13 N=14 dim=1 zero=0 min_pos=25.0000000000
+fock Q=13: smallest positive eigenvalue of H_Q over all N: 0.5962692128 (N=4); gamma_* = 0.0461673332; above: True
+fock Q=14 N=2 dim=7 zero=6 min_pos=1.0000000000
+fock Q=14 N=3 dim=25 zero=13 min_pos=0.6391304348
+fock Q=14 N=4 dim=69 zero=12 min_pos=0.5840813022
+fock Q=14 N=5 dim=141 zero=3 min_pos=0.5842983503
+fock Q=14 N=6 dim=227 zero=0 min_pos=0.6088190153
+fock Q=14 N=7 dim=289 zero=0 min_pos=1.8728158604
+fock Q=14 N=8 dim=289 zero=0 min_pos=3.6728158604
+fock Q=14 N=9 dim=227 zero=0 min_pos=6.0088190153
+fock Q=14 N=10 dim=141 zero=0 min_pos=9.0000000000
+fock Q=14 N=11 dim=69 zero=0 min_pos=12.6000000000
+fock Q=14 N=12 dim=25 zero=0 min_pos=16.2000000000
+fock Q=14 N=13 dim=7 zero=0 min_pos=19.8000000000
+fock Q=14 N=14 dim=1 zero=0 min_pos=23.4000000000
+fock Q=14 N=15 dim=1 zero=0 min_pos=27.0000000000
+fock Q=14: smallest positive eigenvalue of H_Q over all N: 0.5840813022 (N=4); gamma_* = 0.0461673332; above: True

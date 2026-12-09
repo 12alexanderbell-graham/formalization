@@ -1,0 +1,13 @@
+N=3 L=3 dim=1 ker=0 min_pos=2.250000000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=4 dim=1 ker=0 min_pos=2.250000000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=5 dim=2 ker=0 min_pos=1.687500000000 max=2.250000  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=3 L=6 dim=3 ker=0 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=0 neg(A)=0 #below_gamma=1 at_gamma=0 -> FAIL
+N=3 L=7 dim=4 ker=0 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=0 neg(A)=0 #below_gamma=1 at_gamma=0 -> FAIL
+N=3 L=8 dim=5 ker=0 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=0 neg(A)=0 #below_gamma=1 at_gamma=0 -> FAIL
+N=3 L=9 dim=7 ker=1 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=1 neg(A)=0 #below_gamma=2 at_gamma=0 -> FAIL
+N=3 L=10 dim=8 ker=1 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=1 neg(A)=0 #below_gamma=2 at_gamma=0 -> FAIL
+N=3 L=11 dim=10 ker=2 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=2 neg(A)=0 #below_gamma=3 at_gamma=0 -> FAIL
+N=3 L=12 dim=12 ker=3 min_pos=0.562500000000 max=2.250000  BELOW gamma  exact: ker=3 neg(A)=0 #below_gamma=4 at_gamma=0 -> FAIL
+N=3: smallest positive eigenvalue over L <= 12: 0.562500000000 at L=6
+14 FAIL / BELOW (gamma = 563/1000 = 0.56300000000000)
+exit 1

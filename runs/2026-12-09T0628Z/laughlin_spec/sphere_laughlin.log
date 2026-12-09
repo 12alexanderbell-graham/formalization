@@ -1,0 +1,12 @@
+laughlin N=2 Q=3 central dim=2 zero modes=1 gap=1.0000000000 (>= 1/25: True) lowest=[0. 1.]
+laughlin N=3 Q=6 central dim=5 zero modes=1 gap=0.7857142857 (>= 1/25: True) lowest=[-6.661338e-16  7.857143e-01  1.047619e+00  1.547619e+00  2.333333e+00]
+laughlin N=4 Q=9 central dim=18 zero modes=1 gap=0.6806042469 (>= 1/25: True) lowest=[1.684330e-15 6.806042e-01 7.132867e-01 1.120060e+00 1.186944e+00
+ 1.569231e+00 1.578137e+00 1.973365e+00]
+laughlin N=5 Q=12 central dim=73 zero modes=1 gap=0.6093170812 (>= 1/25: True) lowest=[4.726754e-15 6.093171e-01 6.365987e-01 7.409053e-01 1.031502e+00
+ 1.167248e+00 1.198583e+00 1.264157e+00]
+laughlin N=6 Q=15 central dim=338 zero modes=1 gap=0.5857799673 (>= 1/25: True) lowest=[-8.881784e-16  5.857800e-01  5.867148e-01  5.998779e-01  7.848317e-01
+  9.871851e-01  9.959961e-01  1.019448e+00]
+laughlin N=7 Q=18 central dim=1656 zero modes=1 gap=0.5487487546 (>= 1/25: True) lowest=[9.617409e-15 5.487488e-01 5.719456e-01 5.736147e-01 5.941045e-01
+ 8.328566e-01 9.431184e-01 9.471207e-01]
+laughlin N=8 Q=21 central dim=8512 zero modes=1 gap=0.5315767947 (>= 1/25: True) lowest=[1.332268e-15 5.315768e-01 5.423832e-01 5.538054e-01 5.572690e-01
+ 6.155524e-01 8.766854e-01 9.190950e-01]

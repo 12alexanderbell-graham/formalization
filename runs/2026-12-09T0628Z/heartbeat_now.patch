@@ -1,0 +1,46 @@
+--- scripts/external/heartbeat.sh	2026-12-09 06:27:45.310636969 +0000
++++ scripts/external/heartbeat.sh	2026-12-09 06:52:11.330513627 +0000
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ # Keep a lock's heartbeat fresh while the session waits on long subagent calls (run 2026-12-02T1228Z, annex LIV).
+ #
+-#   scripts/external/heartbeat.sh <LOCKFILE> <minutes> <stop-file> &     e.g. EXTERNAL_LOCK 15 <scratchpad>/hb.stop
++#   scripts/external/heartbeat.sh <LOCKFILE> <minutes> <stop-file> [<now-file>] &
++#                                                    e.g. EXTERNAL_LOCK 15 <scratchpad>/hb.stop <scratchpad>/now
+ #
+ # Why: the orchestrator blocks while its readers and closure writers run (each 10-90 min). Run 2026-12-02T1228Z
+ # waited 95 min on three closure agents; its EXTERNAL_LOCK heartbeat reached 39 min (the takeover threshold is 40)
+@@ -12,7 +13,11 @@
+ # when <stop-file> exists or when <LOCKFILE> no longer exists on origin/main (the lock was released). While it runs
+ # the session must not edit the heartbeat field itself (it may edit the rest of the lock; a rebase keeps both).
+ set -uo pipefail
+-LOCKF=$1; MIN=$2; STOP=$3
++LOCKF=$1; MIN=$2; STOP=$3; NOWF=${4:-}
++# Auditor 2026-12-09T0628Z (annex LIV, proposed): the holder's current step was invisible to concurrent runs (the LOCK
++# line names a plan, not the step), so an auditor and the holder proved the same lemma in the same hour. With a
++# <now-file>, every beat copies its first line into a "Now: ... (HH:MMZ)" line of the lock files this run holds; the
++# session only rewrites that local file when it starts a step (echo 'closing reader A cor:plane' > <now-file>).
+ root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+ url="$(git -C "$root" remote get-url origin)"
+ dir="$(mktemp -d)/hb"
+@@ -27,6 +32,10 @@
+   [ -f "$LOCKF" ] || { echo "heartbeat: $LOCKF released on origin/main, stopping"; break; }
+   t=$(date -u +%H:%M)
+   sed -i "s/Heartbeat [0-9:]*Z/Heartbeat ${t}Z/" "$LOCKF"
++  if [ -n "$NOWF" ] && [ -s "$NOWF" ]; then
++    now="$(head -1 "$NOWF" | tr -d '\r')"
++    sed -i '/^Now: /d' "$LOCKF"; printf 'Now: %s (%sZ)\n' "$now" "$t" >> "$LOCKF"
++  fi
+   git add "$LOCKF"
+   # Run 2026-12-09T0428Z (annex LIV, auditor 0228Z proposal 5): a run holding both locks kept only EXTERNAL_LOCK
+   # fresh, so by 48.4 its LOCK looked dead after 150 min while the run was alive. Refresh every other lock file
+@@ -36,6 +45,9 @@
+     [ "$other" = "$LOCKF" ] && continue
+     [ -f "$other" ] && [ -n "$me" ] && [ "$(grep -o 'Run [0-9TZ-]*' "$other" | head -1)" = "$me" ] || continue
+     sed -i "s/Heartbeat [0-9:]*Z/Heartbeat ${t}Z/" "$other"
++    if [ -n "$NOWF" ] && [ -s "$NOWF" ]; then
++      sed -i '/^Now: /d' "$other"; printf 'Now: %s (%sZ)\n' "$now" "$t" >> "$other"
++    fi
+     git add "$other"
+   done
+   git commit -q -m "$(head -c 40 "$LOCKF" | grep -o 'Run [0-9TZ-]*'): heartbeat ${t}Z (scripts/external/heartbeat.sh) [skip ci]" || continue

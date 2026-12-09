@@ -1,0 +1,27 @@
+N=5 L=10 dim=1 ker=0 min_pos=5.078125000000 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=11 dim=1 ker=0 min_pos=5.078125000000 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=12 dim=2 ker=0 min_pos=4.804687500000 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=13 dim=3 ker=0 min_pos=4.179687500000 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=14 dim=5 ker=0 min_pos=3.388059291226 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=15 dim=7 ker=0 min_pos=2.781667133576 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=16 dim=10 ker=0 min_pos=2.781667133576 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=17 dim=13 ker=0 min_pos=2.556905649210 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=18 dim=18 ker=0 min_pos=1.902158611274 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=19 dim=23 ker=0 min_pos=1.902158611274 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=20 dim=30 ker=0 min_pos=1.335262310304 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=21 dim=37 ker=0 min_pos=1.335262310304 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=22 dim=47 ker=0 min_pos=0.991883652766 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=23 dim=57 ker=0 min_pos=0.991883652766 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=24 dim=70 ker=0 min_pos=0.991883652766 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=25 dim=84 ker=0 min_pos=0.419189800669 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=26 dim=101 ker=0 min_pos=0.419189800669 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=27 dim=119 ker=0 min_pos=0.419189800669 max=5.078125  exact: ker=0 neg(A)=0 #below_gamma=0 at_gamma=0 -> ok
+N=5 L=28 dim=141 ker=0 min_pos=0.419189800669 max=5.078125
+N=5 L=29 dim=164 ker=0 min_pos=0.419189800669 max=5.078125
+N=5 L=30 dim=192 ker=1 min_pos=0.419189800669 max=5.078125
+N=5 L=31 dim=221 ker=1 min_pos=0.419189800669 max=5.078125
+N=5 L=32 dim=255 ker=2 min_pos=0.419189800669 max=5.078125
+N=5 L=33 dim=291 ker=3 min_pos=0.419189800669 max=5.078125
+N=5 L=34 dim=333 ker=5 min_pos=0.419189800669 max=5.078125
+N=5: smallest positive eigenvalue over L <= 34: 0.419189800669 at L=30
+0 FAIL / BELOW (gamma = 4616733319001/100000000000000 = 0.04616733319001)
