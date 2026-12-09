@@ -11,7 +11,10 @@ set -uo pipefail
 D=$1; MOD=$2; F=$3; PIN=${4:-/home/claude/pin}; REL=${MOD//.//}
 LP=$(cd "$PIN" && PATH="$HOME/.elan/bin:$PATH" lake env printenv LEAN_PATH)
 TC=$(cat "$PIN/lean-toolchain"); export PATH="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin:$PATH"
-mkdir -p "$D/$(dirname "$REL")"; cp "$F" "$D/$REL.lean"; rm -f "$D/$REL.olean"
+# Run 2026-12-09T1828Z (annex LIV): a relative <file.lean> that did not resolve made `cp` fail silently (no `set -e`), and
+# the stale copy already in <dir> was compiled and reported as the current file (worker W15). Fail loudly instead.
+mkdir -p "$D/$(dirname "$REL")"; rm -f "$D/$REL.olean" "$D/$REL.lean"
+cp "$F" "$D/$REL.lean" || { echo "FAIL: cannot copy $F (pass an absolute path); nothing compiled"; exit 2; }
 LEAN_PATH="$D:$LP" lean -DautoImplicit=false --root="$D" -o "$D/$REL.olean" "$D/$REL.lean" > "$D/$REL.log" 2>&1; rc=$?
 grep -v "has been deprecated\|depends on axioms: \[propext, Classical.choice, Quot.sound\]\|depends on axioms: \[propext\]\|depends on axioms: \[propext, Quot.sound\]\|does not depend on any axioms" "$D/$REL.log"
 nonstd=$(grep "depends on axioms" "$D/$REL.log" | grep -vc "\[propext, Classical.choice, Quot.sound\]\|\[propext\]\|\[propext, Quot.sound\]")
