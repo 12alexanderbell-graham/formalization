@@ -1,2 +1,2 @@
-Run 2026-12-09T0828Z (scheduled), external test, target O: the previous holder (run 2026-12-09T0428Z) released at its final commit. Plan: read the O156 and O5 replays (48250268936, 48243266707, 48233261443, 48250485751), update verdicts, re-dispatch PNT lines with the new hand-off, then the next target-O physics family. Heartbeat 10:01Z. Remove at end.
-Now: O157 closure wave 1: HBasic, HEdges, HStates workers (10:01Z)
+Run 2026-12-09T0828Z (scheduled), external test, target O: the previous holder (run 2026-12-09T0428Z) released at its final commit. Plan: read the O156 and O5 replays (48250268936, 48243266707, 48233261443, 48250485751), update verdicts, re-dispatch PNT lines with the new hand-off, then the next target-O physics family. Heartbeat 10:16Z. Remove at end.
+Now: O157 closure wave 1: HBasic, HEdges, HStates workers (10:16Z)
