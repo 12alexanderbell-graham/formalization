@@ -69,5 +69,5 @@ The lock holder's next step is the O155 verdict: "at least one faithful reading 
 5. **48.4 and long runs** (PROMPT working note): `LOCK` carries no heartbeat. Run 0028Z held it past 150 minutes while alive (`EXTERNAL_LOCK` heartbeats 02:31Z, 02:46Z), so by the letter of 48.4 its lock looked dead from 02:58Z. Proposal: `heartbeat.sh` refreshes `LOCK` too when the same run holds both. Until then, a `LOCK` whose run also holds an `EXTERNAL_LOCK` with a heartbeat under 40 minutes old is live. This run did not take it over.
 
 ## Next
-- Lock holder: items 1–4 above.
+- Lock holder: items 1–5 above. `pending_records.py` lists them at the next start (it runs after the late-commit loop, so only once the patch is in, or when no lock holder with a README is alive).
 - Optional: the isolated-vertex clean-up as a Lean fact (C's reading ⟹ the vertex-list form), if the verdict cites it.
