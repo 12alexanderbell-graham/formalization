@@ -93,12 +93,14 @@ def block_float(N, L):
             if val != 0:
                 rows.setdefault((K, S2), []).append((idx[S], val))
     n = len(basis)
-    H = np.zeros((n, n))
-    for key, lst in rows.items():
-        v = np.zeros(n)
-        for i, val in lst:
-            v[i] += val
-        H += np.outer(v, v)
+    # H = sum_K B_K^T B_K, assembled as one sparse product (row = (K, S''), column = S)
+    import scipy.sparse as sps
+    r, c, d = [], [], []
+    for k, (key, lst) in enumerate(rows.items()):
+        for col, val in lst:
+            r.append(k); c.append(col); d.append(val)
+    B = sps.csr_matrix((d, (r, c)), shape=(len(rows), n))
+    H = (B.T @ B).toarray()
     return basis, H
 
 

@@ -1,0 +1,9 @@
+N=7 L=55 dim=3120 ker=0 min_pos=0.762908861483 max=8.134766
+N=7 L=56 dim=3539 ker=0 min_pos=0.421814462324 max=8.134766
+N=7 L=57 dim=4011 ker=0 min_pos=0.421814462324 max=8.134766
+N=7 L=58 dim=4526 ker=0 min_pos=0.417084737198 max=8.134766
+N=7 L=59 dim=5102 ker=0 min_pos=0.415987332461 max=8.134766
+N=7 L=60 dim=5731 ker=0 min_pos=0.413147584888 max=8.134766
+N=7 L=61 dim=6430 ker=0 min_pos=0.413147584888 max=8.134766
+N=7: smallest positive eigenvalue over L <= 61: 0.413147584888 at L=60
+0 FAIL / BELOW (gamma = 4616733319001/100000000000000 = 0.04616733319001)
