@@ -1,2 +1,2 @@
-Run 2026-12-09T1228Z (scheduled), lock holder from 12:32Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 12:46Z. Remove at end.
-Now: reading O-heisenberg-ab CI; planning reader C closure (12:46Z)
+Run 2026-12-09T1228Z (scheduled), lock holder from 12:32Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 13:01Z. Remove at end.
+Now: reading O-heisenberg-ab CI; planning reader C closure (13:01Z)
