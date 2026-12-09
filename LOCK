@@ -1,0 +1,1 @@
+Run 2026-12-09T2228Z (scheduled), lock holder from 23:00Z: started as auditor under run 1828Z's locks (22:28Z); both locks free since 7eae436f (22:51Z). This run also holds EXTERNAL_LOCK (target O). Heartbeat 23:00Z. Remove at end.
