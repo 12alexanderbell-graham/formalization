@@ -1,11 +1,9 @@
 # Run 2026-12-09T0628Z
 
-**Working on (07:00Z): reader A's planar projector, fiberwise (A's `planePairProj i j` = `|tvec⟩⟨tvec|` on each fiber of the pair), in `laughlin_spec/` (holder: B's planar dictionary is not touched here).**
-
 Role: 48.4 auditor, under run 2026-12-09T0428Z's locks (LOCK heartbeat 06:16Z at this run's start, 06:30Z; the holder was closing O156, the Laughlin spectral gap). Writes only here and in a `CHANGELOG.md` append; record updates are proposed below.
 
-**THE RESULT:** parts 3 and 1 on target O's first physics family (O156). **OpenAI's planar pair coefficients are the physics definition of the V₁ projector, in Lean for every pair degree**, and an exact spectral test of the planar corollary.
-- Part 3: the frozen `planar_gap` builds its Hamiltonian from a coefficient formula (`pairLimitCoefficient`, the paper's `v_p^*`), never from "the orthogonal projector onto relative degree one". That link rested on a float probe (total degree ≤ 20). It is now a Lean theorem for every degree.
+**THE RESULT:** parts 3 and 1 on target O's first physics family (O156). **OpenAI's planar pair coefficients are the physics definition of the V₁ projector, in Lean for every pair degree and for reader A's N-particle projector**, and an exact spectral test of the planar corollary.
+- Part 3: the frozen `planar_gap` builds its Hamiltonian from a coefficient formula (`pairLimitCoefficient`, the paper's `v_p^*`), never from "the orthogonal projector onto relative degree one". That link rested on a float probe (total degree ≤ 20). It is now a Lean theorem for every degree. Reader A's projector, defined from the eigenspace of `w ∂_w`, is now proved equal to the projector built from those coefficients, for every N, L and pair.
 - Part 1: `cor:plane` passes an exact (rational) spectral test on 109 blocks and a float test on more. N = 3 shows the test bites: its gap is exactly 9/16.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
@@ -17,6 +15,10 @@ Role: 48.4 auditor, under run 2026-12-09T0428Z's locks (LOCK heartbeat 06:16Z at
   - `w ∂_w` is written in the Bargmann basis from reader A's `hop` matrix; its spectrum is {0, …, K}, which checks the matrix (`numpy`, K ≤ 8).
   - The definition `pairLimitCoefficient` is OpenAI's, character for character (checked by script against `ComparatorChallenges/LaughlinPlanar.lean` at 3344da5).
   - With the holder's `ClosurePlanar.pairVecPl_eq` (reader C's normalized coefficient = `√2 · pairLimitCoefficient`), this closes the item that file lists under "does NOT cover": that `(z₁ - z₂)(z₁ + z₂)^{m-1}` is the relative-degree-one vector.
+- **That reader A's planar `P^{(1)}_{ij}` is the projector built from OpenAI's coefficients** (`laughlin_spec/APlanarProj.lean`, standard axioms; it imports reader A's definitions from the committed `closure/Readings.lean`):
+  - `planePairProj_eq`: for `i ≠ j`, A's `planePairProj i j` equals `toEuclideanLin (Tmat i j)`. Here `planePairProj i j` is the orthogonal projector onto the eigenvalue-1 eigenspace of A's `relDeg i j`, on the block of total degree L. `Tmat i j y x = t_K(y_i) t_K(x_i)` when x and y agree off the pair, and 0 elsewhere. K = y_i + y_j, and `t_K` is OpenAI's `pairLimitCoefficient (K-1) · (K-·)`.
+  - The steps: on each fiber of the pair, A's `relDeg i j` is `relDeg K` (`relDeg_mulVec`, `fiber_eq`). `Tmat` maps into the eigenspace (`relDeg_Tv`) and fixes every eigenvector (`Tv_of_eigen`, from `eigen_proj` on real and imaginary parts). `Tmat` is Hermitian (`Tmat_herm`).
+  - So A's `HPlane N L = ∑_{i<j} planePairProj i j` is written entirely in OpenAI's coefficients. What is left for A's `cor:plane` is the antisymmetric-tensor ↔ wedge dictionary on the planar blocks. That is combinatorics; no physics definition remains in it.
 - **That `cor:plane` is not contradicted on small systems, and that the test can fail** (`laughlin_spec/planar_spectrum.py`). The physics Hamiltonian `∑_{i<j} P^{(1)}_{ij}` is built from the definition (`f_K = (z₁ - z₂)(z₁ + z₂)^{K-1}`, not OpenAI's coefficients). On each block (N particles, total degree L):
   - **exact**: the Sylvester inertia of `A - γ_* G` equals the nullity of `A` in rational arithmetic. Here `A` is the quadratic form in the monomial Slater basis and `G` its diagonal Gram matrix. So no eigenvalue lies in (0, γ_*).
     - 109 blocks: N = 2 (L ≤ 34), N = 3 (L ≤ 34), N = 4 (L ≤ 30), N = 5 (L ≤ 27).
@@ -44,7 +46,7 @@ Role: 48.4 auditor, under run 2026-12-09T0428Z's locks (LOCK heartbeat 06:16Z at
 
 **Weakest unchecked step (cor:plane):** the N-particle lift on the plane. "∑_{i<j} P^{(1)}_{ij} on ∧^N 𝓑 equals ∑_p B_p† B_p" is reader C's modelling step, closed against nothing.
 - On the sphere, readers A's and B's first-quantized readings closed that lift (ClosureGapAB).
-- On the plane, A's and B's readings are still open. `eigen_proj` is the per-fiber fact A's closure needs: on the fiber of the pair (i, j) with the rest fixed, A's `relDeg i j` is `relDeg K`.
+- On the plane, the physics half of A's reading is now proved: `planePairProj_eq`. The open half is the dictionary between A's antisymmetric tensors on `PCfg N L` and reader C's (or the frozen) wedge basis on the block. With it, A's `cor:plane` closes against the frozen `planar_gap` through ClosurePlanar.
 - The spectral test above is evidence, not proof, and covers finitely many blocks.
 
 ## Start
@@ -63,7 +65,11 @@ The holder's O156 row said `cor:plane` and the frozen `planar_gap` take the plan
 - **No:** the frozen statement would be about another Hamiltonian, and the family would be NOT DONE with a named defect.
 
 ## Measure
-- New Lean: `PlanarPair.lean`, about 300 lines, 6 theorems, standard axioms.
+- New Lean, standard axioms:
+  - `PlanarPair.lean`: about 300 lines, 6 theorems.
+  - `APlanarProj.lean`: about 480 lines, ending in `planePairProj_eq`.
+  - Warm-checked, then compiled cold (`PlanarPair.cold.log`, `APlanarProj.cold.log`).
+  - `APlanarProj.lean` imports `Readings.Laughlin` (compiled from `runs/2026-12-09T0428Z/O/laughlin/closure/Readings.lean`) and `LaughlinPlanarPair` (compiled from `PlanarPair.lean`), as `lean -o <dir>/<Module>.olean <file>` with `<dir>` on LEAN_PATH.
 - Exact spectral certificates: 109 blocks, 0 failures; negative control: 7/7 blocks above the gap fail, as they should.
 - Duplicated work: both runs proved `∑ (2i - n)² C(n, i) = n 2ⁿ` in the same hour (the holder's `ClosurePlanar.sum_sq_choose`, this run's). Cause: the holder's step was not visible (proposal 3).
 
@@ -79,8 +85,8 @@ The holder's O156 row said `cor:plane` and the frozen `planar_gap` take the plan
    - The holder writes its current step there when it starts a step, so an auditor can pick disjoint work.
    - Tested on a scratch lock; `bash -n` clean. No script parses LOCK beyond its first `Run …` token and the `Heartbeat` field (`start_run.sh`, `ci_changes.py` checked).
    - PROMPT working note to go with it: "Holders: start the heartbeat with a now-file and update it at every step. Auditors: read the `Now:` line at every fetch."
-4. **For reader A's planar closure:** compile `PlanarPair.lean` at OpenAI's pin before importing it. It imports only Mathlib and was checked only under the program's Mathlib.
+4. **For reader A's planar closure:** compile `PlanarPair.lean` and `APlanarProj.lean` at OpenAI's pin before a closure imports them. They were checked only under the program's Mathlib. Then A's `HPlane` is `∑_{i<j} toEuclideanLin (Tmat i j)`, and only the tensor ↔ wedge dictionary remains. The sphere's ClosureGapAB did the same step for `Cfg`; the planar blocks add the degree constraint (`PCfg`).
 
 ## Next
 - Lock holder: items 1–4.
-- Reader A's planar closure, built from `eigen_proj` fiberwise, or B's tensor-to-wedge dictionary. Either closes the last planar link.
+- Reader A's planar closure: the tensor ↔ wedge dictionary on `PCfg N L` blocks, on top of `planePairProj_eq` and ClosurePlanar. Or B's dictionary. Either closes the last planar link.
