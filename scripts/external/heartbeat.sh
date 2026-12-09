@@ -28,6 +28,16 @@ while [ ! -e "$STOP" ]; do
   t=$(date -u +%H:%M)
   sed -i "s/Heartbeat [0-9:]*Z/Heartbeat ${t}Z/" "$LOCKF"
   git add "$LOCKF"
+  # Run 2026-12-09T0428Z (annex LIV, auditor 0228Z proposal 5): a run holding both locks kept only EXTERNAL_LOCK
+  # fresh, so by 48.4 its LOCK looked dead after 150 min while the run was alive. Refresh every other lock file
+  # held by the same run too.
+  me="$(grep -o 'Run [0-9TZ-]*' "$LOCKF" | head -1)"
+  for other in LOCK EXTERNAL_LOCK; do
+    [ "$other" = "$LOCKF" ] && continue
+    [ -f "$other" ] && [ -n "$me" ] && [ "$(grep -o 'Run [0-9TZ-]*' "$other" | head -1)" = "$me" ] || continue
+    sed -i "s/Heartbeat [0-9:]*Z/Heartbeat ${t}Z/" "$other"
+    git add "$other"
+  done
   git commit -q -m "$(head -c 40 "$LOCKF" | grep -o 'Run [0-9TZ-]*'): heartbeat ${t}Z (scripts/external/heartbeat.sh) [skip ci]" || continue
   for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
   echo "heartbeat ${t}Z pushed"
