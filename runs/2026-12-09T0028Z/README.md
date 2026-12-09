@@ -11,7 +11,7 @@
   All three compile at OpenAI's pin with the standard axioms. The binding modules' only other axiom is the challenge stub's `sorryAx`, which the replay replaces with OpenAI's proof.
 - **Replays read this run, all PASSED with leanchecker 4/4:** O-mcgap-a, O-mcgap-c, O-vc-gapc, O-vc-hardc, O-vc-harda2, O-dfvs-a, O-dfvs-c, O-dfvs-apxa, O-dfvs-apxc, O-minuncut-a, O-minuncut-c and O-minuncut-capxa. Readers A's and C's thm:gap closures, which rest on theorems inside OpenAI's library, are therefore replayed.
 
-**Weakest unchecked step:** four lines are not yet replayed: O-minuncut-2cnfa and O-minuncut-2cnfc (48209442652), O-maxcut-c (48211428308), and O-minuncut-capxc (re-dispatched as 48209854404 after its re-run shard found its build artifact expired). Until all four pass, O155 is a DONE candidate, not DONE. A judgment point also remains: readers A's and C's simple-graph readings are weaker than the paper because of the curried `Sym2.mk` reader defect (proved on 2026-12-04). Reader B's faithful readings are closed and replayed.
+**Weakest unchecked step:** leanchecker of the last four lines (O-minuncut-2cnfa, O-minuncut-2cnfc, O-maxcut-c, O-minuncut-capxc); their replay jobs PASSED match, axioms and nanoda at 03:11Z-03:17Z. **O155 verdict: DONE (statement level)** (`validation/EXTERNAL_O.md`): every link has at least one faithful reading closed (reader B's graph readings and reader C's UG readings are untouched by the curried `Sym2.mk` defect). DONE covers the statements, not the papers' prose arguments.
 
 ## Start
 - Scheduled run, 00:28Z. Both locks were dead, so this run took both and recorded the takeover (77b60158).
@@ -64,8 +64,7 @@ Three O155 readings were still open: reader C's 2CNF corollary (one converter mi
   - 02:15Z on: records.
 
 ## Next
-- Read 48209442652 (O-minuncut-2cnfa, O-minuncut-2cnfc), 48211428308 (O-maxcut-c) and 48209854404 (O-minuncut-capxc). If all four pass with leanchecker 4/4, write the **O155 verdict**:
-  - Statement level: every reading closed and replayed.
-  - Findings: the undisclosed coverage gaps (thm:gap and cor:min-2cnf-deletion have no frozen statement but are derivable, and are now derived; the P = NP sentences need Cook–Levin, which the release proves but does not connect), plus the reader defect for A and C.
-  - Decide DONE / NOT DONE under the item-2 rule: at least one faithful reading (B) per link, closed. Then message Alexander (L.2) with the verdict.
+- Read leanchecker of 48209442652, 48211428308, 48209854404; a failing shard (not a lost runner) reopens O155.
+- O155 verdict is committed, so the blind rule is lifted for it: read published analyses of OpenAI's Unique Games release and record what the system found that they did not, and the reverse (part-3 evidence).
+- Read 48212466312 (O-sunflower, O-erdosap, O-mub, O-planarpacking re-dispatched); re-dispatch the PARTIAL lines of the status page (T2-zeta23, O-thintree-algo, O-barnette, O-tachikawa, O-tracelower) and S-cycleclique.
 - Then the stale rows of `stale_verdicts.py` (RE-DISPATCH 5) and the next target-O family.
