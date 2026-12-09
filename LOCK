@@ -1,2 +1,2 @@
-Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 18:47Z. Remove at end.
-Now: O160 replacement reader B2 (workers: reader B2 since 18:36Z) (18:47Z)
+Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 19:02Z. Remove at end.
+Now: O160 general lemmas (workers: BSphere S4, BRep S6, BColl S3 since 18:50Z); O159 waiting on O-diluted-abc leanchecker (19:02Z)
