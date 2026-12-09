@@ -1,2 +1,0 @@
-Run 2026-12-09T1628Z (scheduled), external test, target O: previous holder (run 2026-12-09T1228Z) released at its final commit. Plan: apply auditor 1428Z's resume patch and dispatch the four stuck lines before their artifacts expire (~12-11 08:00Z); read O158 CI lines; O158 reader A => frozen. Heartbeat 19:02Z. Remove at end.
-Now: O160 general lemmas (workers: BSphere S4, BRep S6, BColl S3 since 18:50Z); O159 waiting on O-diluted-abc leanchecker (19:02Z)

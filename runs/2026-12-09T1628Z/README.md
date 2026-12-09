@@ -6,10 +6,10 @@
 - **That OpenAI's Lean theorem `mezard_parisi` says what the paper's Theorem 2.1 says**, under each of three independent readings of the paper (Opus, Sonnet, Haiku), with no junk value anywhere in the nested power means.
   - `frozen_iff_A`, `frozen_iff_B`, `frozen_iff_C` (`runs/2026-12-09T1628Z/O/diluted/closure/`, 20 modules, cold build at OpenAI's pin, standard axioms; each statement checked equal to the theorem's type by `type_of%`). Reader A's second claim (every quantity finite, e^{-c} ≤ T_0V ≤ e^c) is proved outright (`A_wellposed`). Coverage 4/4.
   - New general measure theory, absent from Mathlib at the pin: the Giry σ-field on `ProbabilityMeasure X` equals the Borel σ-field of the weak topology, `ProbabilityMeasure X` is second countable (X second countable, closed sets outer-approximable), and η ↦ ∫ F d(⊗ηᵢ) is measurable (`DGiry`). With them every level of the hierarchy 𝓜_j is second countable and every nested integral of the frozen functional is genuine (`DMeas`).
-  - OpenAI's proof replays: O-diluted (48357981558) PASSED match (36 reachable declarations, 0 differences), standard axioms, nanoda 67,197 declarations, leanchecker 4/4. O-diluted-b PASSED incl. leanchecker 4/4 with coverage COMPLETE for reader B.
+  - **O159 DONE (statement level)**: O-diluted-abc (48368405208) PASSED match, axioms, nanoda, leanchecker 4/4, coverage COMPLETE 4/4. OpenAI's proof replays: O-diluted (48357981558) PASSED match (36 reachable declarations, 0 differences), standard axioms, nanoda 67,197 declarations, leanchecker 4/4. O-diluted-b PASSED incl. leanchecker 4/4 with coverage COMPLETE for reader B.
 - **O160:** that OpenAI's Boltzmann statement cannot be met by the zero datum (`BRef3`), and that its own integrability clauses close every junk route of its real-valued collision integrals (referee).
 
-**Weakest unchecked step:** O159: the closure line with all three readers (O-diluted-abc, 48368405208) had not finished its leanchecker shards when this README was written (see End). Whether the Panchenko–Talagrand class and finite-depth infimum is "the" Mézard–Parisi conjecture is a judgment on the paper's framing, not machine-checked. O160: the closures; frozen ⇒ C, frozen ⇒ A and A ⇒ frozen′ need a jointly measurable version of F correct at every time, ∫ over S² of |u·ω| = 2π|u| (not in Mathlib) and measure preservation of the collision map.
+**Weakest unchecked step:** O159: whether the Panchenko–Talagrand class and finite-depth infimum is "the" Mézard–Parisi conjecture is a judgment on the paper's framing, not machine-checked. O160: the closures; frozen ⇒ C, frozen ⇒ A and A ⇒ frozen′ need a jointly measurable version of F correct at every time, ∫ over S² of |u·ω| = 2π|u| (not in Mathlib) and measure preservation of the collision map.
 
 ## Start
 - Scheduled run, 16:28Z. Both locks free (run 1228Z released them at 4faf5691); took both (0f5b1641), heartbeat with a now-file.
@@ -31,9 +31,11 @@ Next physics family of target O after O158: O159, the diluted spin glass, whose 
 - Experiment check (run 1228Z note): O-ostmann-complete's resumed leanchecker shards finished (yes). Run 0828Z/1228Z notes: first closure module of the new family was the junk lemma (yes, `DJunk`).
 
 ## Next
-- Read O-diluted-abc (48368405208): if leanchecker 4/4 and coverage COMPLETE, O159 is DONE (statement level) if not already recorded below; then the post-verdict comparison (published reviews of family 221 may be read only after the verdict is committed).
-- Read the four resumed lines (look for "resumed from run" and the `[n/N]` counter in each replay log); if a build finishes, read its leanchecker shards.
-- O160: commission a replacement reader B (Sonnet) with the two traps named; then frozen ⇒ C first (referee's plan, `O/boltzmann/REFEREE.md` section 3), frozen ⇒ A, A ⇒ frozen′.
-- Read O-boltzmann, O-boltzmann-ref (48374888263).
+- Read the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827): look for "resumed from run" and a `[n/N]` counter that skips restored modules in each replay log; if a build finishes, read its leanchecker shards; if a line times out again, the next dispatch resumes from the larger artifact (artifacts of 48212466312 expire about 2026-12-11 07:45Z).
+- Read O-boltzmann, O-boltzmann-ref (48374888263) and O-boltzmann-lemmas (48381408004).
+- O160 closures, in the referee's order (`O/boltzmann/REFEREE.md` section 3): frozen ⇒ C first (S1, S2, S5, S7-S10, S13, S14 on top of the done BSphere = S4, BRep = S6, BColl = S3), then frozen ⇒ A, A ⇒ frozen′, and reader B2 (`O/boltzmann/B2/`, replacement for the vacuous B; check it against the trivial witness first). Worker tip from BColl: declare `IsFiniteMeasure`/`SFinite` instances for `sphereArea` and `volume.prod sphereArea`, and `IsAddHaarMeasure` for `volume` on `Velocity × Velocity`, by hand.
 
 ## End
+- O159 verdict written at 19:03Z (DONE, statement level); post-verdict comparison recorded (survey 2610.17090; Panchenko 2610.39545: no error reported, no Lean replayed by anyone else).
+- Message to Alexander (L.2, major result): O159 DONE; O160 progress; replay resume.
+- `EXTERNAL_LOCK` and `LOCK` released at the final commit; heartbeat stopped.
