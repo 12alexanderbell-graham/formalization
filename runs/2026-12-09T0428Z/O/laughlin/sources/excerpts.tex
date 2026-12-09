@@ -1,0 +1,178 @@
+% Excerpt of preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026/build (openai/math 3344da5): main.tex sha256 5f89ad7c3bf6860b lines 69-78; sections/01-introduction.tex sha256 24a96abec7534a93 lines 1-77; sections/02-operators.tex sha256 0ddf21a0c3d70568 lines 1-28; sections/03-spin.tex sha256 73734849efe93172 lines 1-21; sections/07-plane.tex sha256 f7a4f708caf4810f lines 1-36; verbatim.
+% --- main.tex lines 69-78
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+% --- sections/01-introduction.tex lines 1-77
+\section{The gap and the model}
+\label{sec:intro}
+Laughlin's wave function gave an explicit description of the fractional
+quantum Hall state at filling $1/3$~\cite{Laughlin}. Haldane's spherical
+geometry and pseudopotentials identify a particularly simple parent
+Hamiltonian: every pair pays energy one in relative angular momentum one
+and zero in the other pair sectors~\cite{Haldane}. Its exact Laughlin
+zero mode is known, but a uniform lower bound on the positive spectrum
+requires control of all competing many-particle states. We prove this
+bound for the full interaction on the round sphere, resolving positively
+the spherical fermionic Laughlin spectral-gap conjecture.
+
+The gap question has accompanied this model since its early development.
+Haldane and Rezayi's finite-size study supplied numerical evidence and
+explicitly distinguished the expected hard-core gap from a formal
+proof~\cite{HaldaneRezayi1985FiniteSize}. The density-wave variational
+picture of Girvin, MacDonald, and Platzman explains important features of
+the excitation spectrum~\cite{GMP}. A variational excitation energy is
+an upper bound; the lower bound sought here must hold for every state
+orthogonal to the zero modes.
+
+\subsection{Normalization and main results}
+For an integer \(Q\ge1\), let \(U_Q\) be the spin-\(Q/2\) representation of
+\(SU(2)\), equipped with its invariant inner product. It is the one-particle
+lowest Landau level on the sphere with \(Q\) flux quanta. Equivalently, it is
+the space of homogeneous polynomials of degree \(Q\) in spinor coordinates
+\((u,v)\). For \(2\le N\le Q+1\), define
+\begin{equation}\label{eq:physicalH}
+ H_{N,Q}=\left.\sum_{1\le i<j\le N}P_{ij}^{(1)}
+          \right|_{\bigwedge^N U_Q},
+\end{equation}
+where \(P_{ij}^{(1)}\) is the orthogonal projector onto pair spin \(Q-1\)
+in tensor positions \(i,j\). This is relative angular momentum one. The sum
+preserves the antisymmetric subspace. Each unordered pair has coefficient
+one, with no rescaling depending on \(N\) or \(Q\).
+
+Set \(H_{0,Q}=H_{1,Q}=0\), and write
+\[
+ \FF_Q=\bigoplus_{N=0}^{Q+1}\bigwedge^N U_Q,\qquad
+ H_Q=\bigoplus_{N=0}^{Q+1}H_{N,Q},\qquad
+ \gamma_*=\frac{4616733319001}{10^{14}}> \frac1{25}.
+\]
+Our principal estimate concerns this entire Fock space.
+
+\begin{theorem}\label{thm:fock}
+For every \(0<\gamma<\gamma_*\), there is an integer \(Q_\gamma\) such that
+for every integer \(Q\ge Q_\gamma\),
+\begin{equation}\label{eq:architecture}
+ H_Q^2\ge\gamma H_Q\qquad\text{on }\FF_Q.
+\end{equation}
+The threshold \(Q_\gamma\) is independent of particle number.
+\end{theorem}
+
+Thus the spectrum is contained in \(\{0\}\cup[\gamma,\infty)\).
+In a particle sector without a zero mode, this statement bounds the energy
+away from zero; it does not assert a gap between that sector's two lowest
+eigenvalues. At Laughlin filling the zero mode is unique, and we obtain the
+usual ground-state spectral gap.
+
+\begin{corollary}\label{thm:main}
+There is an integer \(N_0\ge2\) such that, for every \(N\ge N_0\) and
+\(Q=3(N-1)\),
+\begin{equation}\label{eq:main}
+ H_{N,Q}\ge\frac1{25}\bigl(I-P_{\mathrm L,N}\bigr)
+ \qquad\text{on }\bigwedge^N U_Q,
+\end{equation}
+where \(P_{\mathrm L,N}\) projects onto the line spanned by
+\[
+ \Psi_{\mathrm L,N}=\prod_{i<j}(u_iv_j-u_jv_i)^3.
+\]
+\end{corollary}
+
+At fixed magnetic length, the sphere radius is proportional to \(\sqrt Q\),
+so this is the two-dimensional thermodynamic limit. The thresholds in
+Theorem~\ref{thm:fock} and Corollary~\ref{thm:main} are existential.
+The proof does not give an explicit flux threshold or the endpoint
+coefficient \(\gamma_*\) on finite spheres.
+% --- sections/02-operators.tex lines 1-28
+\section{Exterior algebra and the square of the interaction}
+\label{sec:algebra}
+Our first task is to isolate the two-, three-, and four-body terms of $H_Q^2$. The lifting notation below keeps this calculation independent of particle number.
+
+Throughout the operator argument take $Q\ge2$; statements involving limits hold for all sufficiently large integer $Q$. We use the convention that wedges of distinct increasing orthonormal basis vectors have norm one. On
+\[
+ \FF_Q=\bigoplus_{n=0}^{Q+1}\bigwedge^n U_Q,
+\]
+let $B(v)$ be the adjoint of left wedge multiplication by $v$. Thus $B(v)$ is conjugate-linear in $v$, and
+\[
+ B(v\wedge w)=B(w)B(v).
+\]
+For an orthonormal basis $e_0,\ldots,e_Q$ of $U_Q$, write $c_j=B(e_j)$. These operators satisfy the canonical anticommutation relations, and $\norm{c_j}\le1$.
+
+For a matrix on $\bigwedge^k U_Q$, define its lift by linear extension of
+\begin{equation}\label{eq:lift}
+ \LL_k(\ket v\bra w)=B(v)^\dagger B(w).
+\end{equation}
+This map preserves positivity, intertwines rotations, acts as the original matrix on $k$ particles, and vanishes on fewer than $k$ particles. Positivity follows by decomposing a positive matrix into a sum of rank-one positive matrices.
+
+Put $a=Q-1$ and let $V_Q\subset\bigwedge^2 U_Q$ be the spin-$a$ summand. If $v_0,\ldots,v_{2Q-2}$ is an orthonormal basis of $V_Q$, set
+\begin{equation}\label{eq:fockH}
+ B_p=B(v_p),\qquad H_Q=\LL_2(\Pi_{V_Q})=\sum_{p=0}^{2Q-2}B_p^\dagger B_p.
+\end{equation}
+This pair-annihilator form is standard in the algebraic treatment of
+pseudopotentials~\cite[Sections~II.B--D]{OrtizNussinovDukelskySeidel};
+see also \cite[Equation~(2)]{ChenSeidel2015}. We verify its coefficient-one
+normalization here. Its restriction to $\bigwedge^N U_Q$ is \eqref{eq:physicalH}. Indeed contraction in two specified tensor positions corresponds to $B(v)/\sqrt{\binom N2}$ under the isometric identification of wedge and antisymmetric tensor spaces; summing over the $\binom N2$ unordered pairs gives \eqref{eq:fockH}.
+% --- sections/03-spin.tex lines 1-21
+\section{Spin coefficients and their limits}
+\label{sec:spin}
+The three-body comparison will use the exact spin spectrum of the wedge map. The four-body comparison will use only finitely many coupling coefficients and their limits.
+
+The spherical pair coefficients can be expressed through angular-momentum
+coupling~\cite[Section~II.C and Appendix~A]{OrtizNussinovDukelskySeidel}.
+We derive the particular coefficients and fixed-deficit limits needed
+here to keep their phases and normalization explicit.
+
+We now fix $e_p$ and $v_p$ to be the normalized lowering bases of $U_Q$ and $V_Q$, respectively, with $v_0=-e_0\wedge e_1$. For spin $j$, lowering from label $p$ to $p+1$ has coefficient $\sqrt{(p+1)(2j-p)}$. Write $(s)_p=s(s-1)\cdots(s-p+1)$, with $(s)_0=1$.
+
+\begin{lemma}[Pair coefficients]\label{lem:pair}
+The coefficient of $e_i\wedge e_j$ in $v_p$, for $i<j$, vanishes unless $i+j=p+1$, and otherwise equals
+\begin{equation}\label{eq:pair}
+ v_p(i,j)=(i-j)\sqrt{\frac{(Q)_i(Q)_j\,p!}{Q(2Q-2)_p\,i!j!}}.
+\end{equation}
+For fixed $p,i,j$, its limit is
+\begin{equation}\label{eq:pairstar}
+ v_p^*(i,j)=(i-j)\sqrt{\frac{p!}{2^p i!j!}}\,\mathbf1_{i+j=p+1}.
+\end{equation}
+\end{lemma}
+% --- sections/07-plane.tex lines 1-36
+\section{A planar corollary}
+\label{sec:plane}
+
+The full-Fock-space estimate also gives a gap on the plane. We use the
+analytic lowest-Landau-level representation described by Girvin and
+Jach~\cite[Section~II]{GirvinJach}, with Gaussian scale fixed below.
+Let
+$\mathcal B$ be the Bargmann space of entire functions with norm
+\[
+ \|f\|_{\mathcal B}^2=\frac1\pi\int_{\mathbb C}|f(z)|^2e^{-|z|^2}\,d^2z,
+ \qquad e_j(z)=\frac{z^j}{\sqrt{j!}}.
+\]
+Multiplication by $\pi^{-1/2}e^{-|z|^2/2}$ identifies this space unitarily
+with the planar lowest Landau level at magnetic field $2$; changing magnetic
+length is a unitary dilation.
+For a pair of coordinates set $w=(z_1-z_2)/\sqrt2$ and
+$Z=(z_1+z_2)/\sqrt2$.  Let $P^{(1)}$ be the orthogonal projector onto
+relative degree one, with no restriction on the degree in $Z$, and put
+\[
+ H_N^{\mathrm{pl}}=\left.\sum_{1\le i<j\le N}P_{ij}^{(1)}
+                         \right|_{\bigwedge^N\mathcal B}.
+\]
+Thus each pair projector has coefficient one, as on the sphere.
+
+\begin{corollary}[Planar spectral gap]\label{cor:plane}
+For every $N\ge2$, the untruncated planar Hamiltonian satisfies
+\[
+ (H_N^{\mathrm{pl}})^2\ge\gamma_* H_N^{\mathrm{pl}},
+\]
+where $\gamma_*$ is the constant in Theorem~\ref{thm:fock}.
+Equivalently, if $P_{0,N}^{\mathrm{pl}}$ projects onto its kernel, then
+$H_N^{\mathrm{pl}}\ge\gamma_*(I-P_{0,N}^{\mathrm{pl}})$.
+The constant is independent of both particle number and total angular
+momentum.  In particular, the case $\ell=3$ of the spectral gap conjecture
+in \cite[Conjecture~A.1]{Rougerie} holds, in its pair-projector normalization.
+\end{corollary}
