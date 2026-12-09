@@ -101,13 +101,34 @@ jobs:
       # cancelled by its 240-minute limit at module 3639 of 3862, so no judged push could go green. The cache is now
       # written only when the replay step did not succeed (a closure too large for one job continues from it on
       # the next dispatch, as before); the shards download the artifact of this run, or rebuild.
+      # Run 2026-12-09T0428Z (annex LIV): the hand-off held only work/.lake/build, so for a closure that needs
+      # outside packages (PrimeNumberTheoremAnd, AINTLIB: O-ostmann-complete's 3,209 modules) every shard rebuilt
+      # those packages with `lake` before leanchecker could start and hit its 42-minute limit (run 48231363790,
+      # shard 1: "replay heartbeat ... lean --json" during the second attempt). The outside packages' builds
+      # (extra_requires.txt, never Mathlib or its dependencies, which come from `lake exe cache get`) now travel
+      # with it, as one tar file.
+      - name: Pack the build and the outside packages' builds for the shards
+        if: always()
+        continue-on-error: true
+        run: |
+          cd work 2>/dev/null || exit 0
+          [ -d .lake/build ] || exit 0
+          pk=""
+          if [ -s extra_requires.txt ]; then
+            while IFS=$'\t' read -r n _rest; do
+              [ -d ".lake/packages/$n/.lake/build" ] && pk="$pk .lake/packages/$n/.lake/build"
+            done < extra_requires.txt
+          fi
+          echo "hand-off: .lake/build${pk:+ and}$pk"
+          tar -cf ../ext-build.tar .lake/build $pk
+          ls -la ../ext-build.tar
       - name: Hand the build to the leanchecker shards of this run (artifact, two days)
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ext-build-${{ matrix.name }}
-          path: work/.lake/build
+          path: ext-build.tar
           retention-days: 2
           if-no-files-found: ignore
           include-hidden-files: true
@@ -168,7 +189,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: ext-build-${{ matrix.name }}
-          path: work/.lake/build
+          path: handoff
+      - name: Unpack the build (and the outside packages' builds; see the replay job)
+        if: steps.art.outcome == 'success'
+        run: |
+          mkdir -p work
+          if [ -f handoff/ext-build.tar ]; then tar -xf handoff/ext-build.tar -C work && echo "unpacked: $(tar -tf handoff/ext-build.tar | grep -c '' ) entries"
+          else mkdir -p work/.lake/build && cp -a handoff/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
       - name: Restore the replay job's build (cache; only when this run has no artifact)
         id: restore
         if: steps.art.outcome != 'success'

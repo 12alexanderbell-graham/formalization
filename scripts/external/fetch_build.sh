@@ -25,6 +25,14 @@ for page in 1 2 3; do
       echo "artifact $art of run $run: downloading"
       gh api "repos/$repo/actions/artifacts/$art/zip" > "$tmp"
       unzip -q -o "$tmp" -d "$DEST" && rm -f "$tmp"
+      # Run 2026-12-09T0428Z: artifacts made after that run hold ext-build.tar (.lake/build plus the outside
+      # packages' builds); unpack it so $DEST is the build directory as before, packages under $DEST/packages/.
+      if [ -f "$DEST/ext-build.tar" ]; then
+        tar -xf "$DEST/ext-build.tar" -C "$DEST" && rm -f "$DEST/ext-build.tar"
+        cp -a "$DEST/.lake/build/." "$DEST/" && rm -rf "$DEST/.lake/build"
+        [ -d "$DEST/.lake/packages" ] && mv "$DEST/.lake/packages" "$DEST/packages"; rmdir "$DEST/.lake" 2>/dev/null || true
+        for pkd in "$DEST"/packages/*/.lake/build/lib/lean; do [ -d "$pkd" ] && echo "outside package build: LEAN_PATH entry $pkd"; done
+      fi
       echo "build ready: LEAN_PATH entry $DEST/lib/lean ($(find "$DEST/lib/lean" -name '*.olean' | wc -l) oleans)"
       exit 0
     fi
