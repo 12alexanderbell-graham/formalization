@@ -54,7 +54,7 @@ for lf in LOCK EXTERNAL_LOCK; do
   lrun="$(grep -o 'Run 20[0-9-]*T[0-9]*Z' "$lf" | head -1 | cut -d' ' -f2)"
   [ -n "$lrun" ] && [ -f "runs/$lrun/README.md" ] || continue
   last="$(git log -1 --format=%H -- "runs/$lrun/README.md")"
-  late="$(git log --format='%h %s' "$last"..origin/main --grep="Run $lrun" | grep -v heartbeat | cut -c1-160)"
+  late="$(git log --format='%h %s' "$last"..origin/main --grep="Run $lrun" | { grep -v heartbeat || true; } | cut -c1-160)"
   [ -n "$late" ] && { echo "== $lf holder $lrun committed after its README (unrecorded results: add them to the records)"; echo "$late"; }
 done
 
