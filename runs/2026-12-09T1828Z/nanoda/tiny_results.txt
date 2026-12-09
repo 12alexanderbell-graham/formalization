@@ -1,0 +1,9 @@
+tiny pin 8de7e0c: Checked 41 declarations with no typechecker errors
+tiny upstream 7aa17cf: Checked 41 declarations with no typechecker errors
+tiny 7aa17cf + let-fvar patch: Checked 41 declarations with no typechecker errors
+n1 pin 8de7e0c: panicked at src/tc.rs:985:71:
+n1 upstream 7aa17cf: panicked at src/tc.rs:1006:71:
+n1 7aa17cf + let-fvar patch: panicked at src/tc.rs:1022:71:
+n2 pin 8de7e0c: panicked at src/tc.rs:985:71:
+n2 upstream 7aa17cf: panicked at src/tc.rs:1006:71:
+n2 7aa17cf + let-fvar patch: panicked at src/tc.rs:1022:71:

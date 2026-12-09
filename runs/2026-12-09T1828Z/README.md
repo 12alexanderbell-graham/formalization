@@ -1,5 +1,46 @@
-Working on (18:35Z): O6 (O-sqdiff) independent check: nanoda runs out of memory (12 GB, killed by the watchdog, job 145484945406) on OpenAI's SquareDifference export. Reproducing locally at the pin and testing whether nanoda_lib's newer commits (7aa17cf: definitional-height and nested-inductive fixes) check it in bounded memory. NOT the holder's O160 referee/closure, O159 replays, O158 reader A, or the four stuck replay lines.
+Working on (19:55Z): lock holder since 19:39Z. O6 (O-sqdiff) re-dispatched with the nanoda fix; then run 1628Z's Next (four resumed lines, O-boltzmann replays, O160 closures).
 
-# Run 2026-12-09T1828Z (auditor)
+# Run 2026-12-09T1828Z
 
-Role: 48.4 auditor, under run 2026-12-09T1628Z's locks (LOCK and EXTERNAL_LOCK, heartbeat 18:17Z at this run's start, 18:28Z). Writes only here and in a `CHANGELOG.md` append.
+Role: started at 18:28Z as 48.4 auditor under run 2026-12-09T1628Z's locks (heartbeat 18:17Z). That run released both locks at 19:05Z (f839b53e); this run took `LOCK` and `EXTERNAL_LOCK` at 19:39Z (440afbcf) and is the target-O holder from then on.
+
+**THE RESULT:** part 3 (the gates on AI science the program did not make). O6, OpenAI's square-difference power saving, was NOT DONE only because our second kernel (nanoda) ran out of memory on it. This run found the cause in nanoda, not in OpenAI's proof, and fixed it in the replay.
+
+**What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's `OAI.SquareDifference.power_saving` passes a second, independent kernel, not only Lean's own. Locally, at OpenAI's pin, nanoda with a 20-line fix accepts all 67,032 declarations of the export in 56 s, with peak memory 613 MB. The CI replay of that line is dispatched; the verdict waits for it.
+
+**Weakest unchecked step:** the fix is the program's own patch to the independent checker. It is small and matches the reference kernel. It is tested on the full O6 export and on one small test with two mutants, but not on the Lean Kernel Arena's soundness suite. The replay uses it only when upstream nanoda runs out of memory or time, and says so in the log.
+
+## Environment
+- Repo reachable; `add_repo` not exposed, clone present (detached; `start_run.sh` reset it to origin/main). Lean 4.35.0 (repo), and OpenAI's pin built locally (Lean 4.34.1, Mathlib d13f23b; openai/math at 3344da5, sparse checkout of `lean/`). 2 cores, 7 GB.
+
+## O6: why nanoda ran out of memory (root cause)
+Evidence that the failure is nanoda's, not the proof's: on CI (job 145484945406), match and axioms PASSED and leanchecker passed all four shards. nanoda grew from 3.8 GB to 12 GB in two minutes, and the watchdog killed it.
+
+Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 lines, sha256 8434e124…):
+1. **Which declaration.** A per-declaration trace of nanoda shows that 66,877 declarations are checked in under 0.2 s each. Memory then runs away on `OAI.SquareDifference.source_ordered_contraction` (`IntervalContraction.lean:20`). The kill came at 5.5 GB after about 110 s, for the old pin 8de7e0c, for upstream 7aa17cf, and for the traced build (`nanoda/memory_runs.txt`).
+2. **What nanoda is doing.** A gdb backtrace mid-run (`nanoda/backtrace_sqdiff.txt`) shows 124,000 frames of `reduce_quot`, `reduce_rec` and `reduce_proj`. They sit under `do_nat_bin ← try_reduce_nat ← delta_try_nat ← lazy_delta_step`. That is the Nat-literal extension evaluating a `Finset`/`Multiset` (a quotient of lists) to get a number.
+3. **Which comparison.** A trace of the `delta_try_nat` calls in that declaration shows the comparison `0 < (2:ℝ)^(Fintype.card TupleVertex)`. It comes up twice, with two instance paths (`Real.instZero` vs `MulZeroClass.toZero …`). `TupleVertex = Fin 161 → Equiv.Perm (Fin 24)`, so evaluating its card means enumerating (24!)^161 functions.
+4. **Why the reference kernel does not do this.** The proof has `let d := Fintype.card TupleVertex` (line 34). Lean's kernel keeps `d` as a free variable with a value and unfolds it only in head position, and its Nat extension runs only on terms with no free variables (`lazy_delta_reduction`: `!has_fvar(t) && !has_fvar(s)`). nanoda's `infer_let` substitutes the value into the body (`tc.rs`: `self.ctx.inst(body, &[val])`). Every term that mentions `d` becomes closed, the guard (`delta_try_nat`: `!has_fvars(x) && !has_fvars(y)`) passes, and `try_reduce_nat` asks for the whnf of the card. This is a completeness defect, not a soundness defect: substituting a let value is sound.
+
+## The fix
+- **`scripts/external/nanoda_letfv.patch`** (on nanoda 7aa17cf, 20 lines in `tc.rs`): `infer_let` makes a fresh unique local for the let-bound variable, records its value, infers the body, and replaces the local by the value in the result. `whnf_no_unfolding_aux` unfolds such a local only in head position (zeta), as the reference kernel does. Unique ids mean a cache entry can never meet another value. The `val : type` check (`Check` mode) is unchanged.
+- **Results** (`nanoda/memory_runs.txt`, `nanoda/tiny_results.txt`):
+
+| export | pin 8de7e0c | upstream 7aa17cf | 7aa17cf + patch |
+|---|---|---|---|
+| O6 `power_saving` (67,032 declarations) | killed at 5.5 GB (CI: 12 GB) | killed at 5.5 GB | **accepted**, 56 s, peak 613 MB |
+| `LetTiny` (three let theorems, 41 declarations) | accepted | accepted | accepted |
+| mutant n1: `(let x := 2; x + x) = 5 := rfl` | rejected | rejected | rejected |
+| mutant n2: `(let k := 0; k + 0) = n := rfl` | rejected | rejected | rejected |
+
+  The mutants are single-line edits of the export (`nanoda/mutant_n1.diff`, `mutant_n2.diff`), and every rejection is the same `assert_def_eq`.
+- **`scripts/external/replay.sh`** (annex LIV, CI repair):
+  - nanoda is pinned to **7aa17cf**, the revision the Lean Kernel Arena runs. The old pin 8de7e0c lacked four upstream checks: a projection's constructor must belong to the projected structure (`reduce_proj`), auxiliary constructors of nested inductives must be unique, exported recursor rules are type-checked, and a type may use only its declared universe parameters. A nanoda directory restored at another revision is rebuilt, never reused.
+  - **Fallback on resources only:** if upstream nanoda exits 137 (memory) or 124 (time), the replay builds the patched nanoda and runs it on the same export, within the step time left. A rejection by upstream is never overridden. A pass by the patched checker prints `nanoda (let-fvar patch): OK`, never plain `nanoda: OK`, and an O6 verdict must name it.
+  - Tested locally end to end on O-sqdiff (`nanoda/replay_sqdiff_local.log`): upstream killed by the watchdog, fallback built and passed, replay PASSED.
+- Not done: the main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c. Bump it once an outside line has passed on 7aa17cf in CI (it is the judge of every push; a red judge blocks every run).
+- An auditor-phase attempt to run the Lean Kernel Arena's test suite (bugs, corner cases) on the three builds was refused by the environment's permission check. It was not retried by another route.
+
+## Next
+- Read the O-sqdiff dispatch: look for `nanoda (let-fvar patch): OK` in the replay job, then write O6's verdict, naming the patched checker.
+- Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.

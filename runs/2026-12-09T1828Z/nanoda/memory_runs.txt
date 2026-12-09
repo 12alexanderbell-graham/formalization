@@ -1,0 +1,7 @@
+WATCH: killed at RSS 5528 MB after 112 s
+WATCH: exit 137, peak RSS 5528 MB, 113 s
+WATCH: exit 0, peak RSS 613 MB, 56 s
+WATCH: killed at RSS 5564 MB after 110 s
+WATCH: exit 137, peak RSS 5564 MB, 111 s
+WATCH: killed at RSS 5559 MB after 117 s
+WATCH: exit 137, peak RSS 5559 MB, 118 s

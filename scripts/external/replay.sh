@@ -430,9 +430,15 @@ if [ "${NANODA:-0}" = 1 ]; then
     tag=$(echo "$TOOLCHAIN" | sed -E 's/.*:(v[0-9]+\.[0-9]+)\..*/\1.0/')
     (cd "$L4E" && git checkout -q "$tag" && echo "$TOOLCHAIN" > lean-toolchain && lake build > /dev/null)
   fi
-  if [ ! -x "$NAN/target/release/nanoda_bin" ]; then
-    git clone -q https://github.com/ammkrn/nanoda_lib.git "$NAN"
-    (cd "$NAN" && git checkout -q 8de7e0c4ed3052745a7f8725164efd9e76d84c56 && cargo build --release -q)
+  # nanoda pin (run 2026-12-09T1828Z, annex LIV): 7aa17cf (2026-11-30), the revision the Lean Kernel Arena runs. The old
+  # pin 8de7e0c (2026-10-29) lacked four upstream checks: the constructor of a projected value must belong to the
+  # projection's structure (reduce_proj), auxiliary constructors of nested inductives must be unique, exported
+  # recursor rules are type-checked, and a declaration's type may use only its declared universe parameters.
+  # A directory restored from an earlier build at another revision is rebuilt, never reused.
+  NANODA_REV=7aa17cf6d5aca6a298db935f5a317076db2d1e25
+  if [ ! -x "$NAN/target/release/nanoda_bin" ] || [ "$(git -C "$NAN" rev-parse HEAD 2>/dev/null)" != "$NANODA_REV" ]; then
+    rm -rf "$NAN"; git clone -q https://github.com/ammkrn/nanoda_lib.git "$NAN"
+    (cd "$NAN" && git checkout -q "$NANODA_REV" && cargo build --release -q)
   fi
   # stack: nanoda's worker threads default to 32 MiB and overflowed on OpenAI's SquareDifference closure
   # (run 2026-11-27T0628Z, job of run 45963613011: "thread 'thread_0' has overflowed its stack"); 1 GiB is
@@ -471,8 +477,40 @@ CFG
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" \
     "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1 || nan_rc=$?
   kill "$NAN_WD" 2>/dev/null || true
-  [ "$nan_rc" = 0 ] || { tail -20 nanoda.log; echo "FAIL: nanoda (exit $nan_rc$( [ "$nan_rc" = 124 ] && echo ', timeout')$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
-  tail -3 nanoda.log; echo "nanoda: OK ($(wc -l < export.ndjson) export lines)"; echo "== RESULT so far: match, axioms and nanoda PASSED (leanchecker follows)"
+  # Fallback on resources only (run 2026-12-09T1828Z, annex LIV; O6, OpenAI's SquareDifference): upstream nanoda
+  # substitutes a let-bound value into the body (tc.rs infer_let), so `let d := Fintype.card TupleVertex` makes closed
+  # Nat terms; its Nat-literal extension then evaluates the card (an enumeration of (24!)^161 elements) because its
+  # "no free variables" guard no longer applies. The reference kernel keeps a let-bound variable as a free variable
+  # with a value and unfolds it only in head position. scripts/external/nanoda_letfv.patch (20 lines) does the same.
+  # Locally: upstream killed at 5.5 GB after 110 s, patched 67,032 declarations accepted, peak 613 MB, 56 s; both
+  # accept a small let test and reject two mutants of it (runs/2026-12-09T1828Z/README.md). The patched checker runs
+  # ONLY when upstream ran out of memory (137) or time (124): a rejection by upstream is never overridden, and a pass
+  # by the patched checker is reported as such ("nanoda (let-fvar patch)"), never as plain nanoda.
+  if [ "$nan_rc" = 137 ] || [ "$nan_rc" = 124 ]; then
+    tail -5 nanoda.log; echo "nanoda (upstream $NANODA_REV): out of $( [ "$nan_rc" = 124 ] && echo time || echo memory ) (exit $nan_rc); running nanoda with the program's let-fvar patch (scripts/external/nanoda_letfv.patch)"
+    NANL="$NAN-letfv"
+    if [ ! -x "$NANL/target/release/nanoda_bin" ] || [ "$(cat "$NANL/.patch_sha" 2>/dev/null)" != "$(sha256sum "$HERE/nanoda_letfv.patch" | cut -c1-64)$NANODA_REV" ]; then
+      rm -rf "$NANL"; git clone -q https://github.com/ammkrn/nanoda_lib.git "$NANL"
+      (cd "$NANL" && git checkout -q "$NANODA_REV" && git apply --whitespace=nowarn "$HERE/nanoda_letfv.patch" && cargo build --release -q) \
+        && echo "$(sha256sum "$HERE/nanoda_letfv.patch" | cut -c1-64)$NANODA_REV" > "$NANL/.patch_sha"
+    fi
+    ( while sleep 10; do avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo)
+        if [ "${avail:-999999}" -lt "${NANODA_MIN_AVAIL_MB:-1000}" ]; then echo "nanoda watchdog: MemAvailable ${avail} MB: killing nanoda_bin"; pkill -9 -f nanoda_bin || true; fi; done ) &
+    NAN_WD=$!
+    FB_T=${NANODA_TIMEOUT:-2700}
+    if [ -n "${REPLAY_BUDGET_S:-}" ]; then FB_T=$(( REPLAY_BUDGET_S - SECONDS - 900 )); fi
+    [ "$FB_T" -ge 300 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: nanoda (upstream out of resources; no step time left for the let-fvar patch: ${FB_T} s)"; exit 1; }
+    nan_rc=0
+    bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "$FB_T" \
+      "$NANL/target/release/nanoda_bin" nanoda.json > nanoda_letfv.log 2>&1 || nan_rc=$?
+    kill "$NAN_WD" 2>/dev/null || true
+    [ "$nan_rc" = 0 ] || { tail -20 nanoda_letfv.log; echo "FAIL: nanoda (upstream out of resources; let-fvar patch exit $nan_rc)"; exit 1; }
+    tail -3 nanoda_letfv.log; echo "nanoda (let-fvar patch): OK ($(wc -l < export.ndjson) export lines; upstream $NANODA_REV ran out of resources)"
+    echo "== RESULT so far: match, axioms and nanoda (let-fvar patch) PASSED (leanchecker follows)"
+    nan_rc=done
+  fi
+  [ "$nan_rc" = done ] || [ "$nan_rc" = 0 ] || { tail -20 nanoda.log; echo "FAIL: nanoda (exit $nan_rc$( [ "$nan_rc" = 124 ] && echo ', timeout')$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
+  [ "$nan_rc" = done ] || { tail -3 nanoda.log; echo "nanoda: OK ($(wc -l < export.ndjson) export lines)"; echo "== RESULT so far: match, axioms and nanoda PASSED (leanchecker follows)"; }
 fi
 # 4. leanchecker on every copied module and the program's extra modules (run_leanchecker, defined above)
 if [ "${LC_SKIP:-0}" = 1 ]; then

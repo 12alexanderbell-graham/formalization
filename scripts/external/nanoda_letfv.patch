@@ -1,0 +1,70 @@
+diff --git a/src/tc.rs b/src/tc.rs
+index bafc3f0..25d1d61 100644
+--- a/src/tc.rs
++++ b/src/tc.rs
+@@ -75,6 +75,12 @@ pub struct TypeChecker<'x, 't, 'p> {
+     /// to make sure that all of the universe paramters actually used in a declaration `d` are
+     /// properly represented in the declaration's uparams info.
+     pub(crate) declar_info: Option<DeclarInfo<'t>>,
++    /// Values of the let-bound variables currently in scope (run 2026-12-09T1828Z patch, as the
++    /// reference kernel's `infer_let`: a let-bound variable stays a free variable with a value, and
++    /// whnf unfolds it only in head position (zeta). Substituting the value eagerly, as before,
++    /// turns terms that mention the variable into closed terms, so the Nat-literal extension's
++    /// "no free variables" guard no longer protects them.)
++    pub(crate) let_vals: crate::util::FxHashMap<ExprPtr<'t>, ExprPtr<'t>>,
+ }
+ 
+ impl<'p> ExportFile<'p> {
+@@ -190,7 +196,7 @@ impl<'p> ExportFile<'p> {
+ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+     pub fn new(dag: &'x mut TcCtx<'t, 'p>, env: &'x Env<'x, 't>, declar_info: Option<DeclarInfo<'t>>) -> Self {
+         assert_eq!(dag.dbj_level_counter, 0);
+-        Self { ctx: dag, env, tc_cache: TcCache::new(), declar_info } 
++        Self { ctx: dag, env, tc_cache: TcCache::new(), declar_info, let_vals: crate::util::new_fx_hash_map() } 
+     }
+ 
+     /// Conduct the preliminary checks done on all declarations; a declaration
+@@ -556,7 +562,7 @@ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+             App { .. } => self.infer_app(e, flag),
+             Pi { .. } => self.infer_pi(e, flag),
+             Lambda { .. } => self.infer_lambda(e, flag),
+-            Let { binder_type, val, body, .. } => self.infer_let(binder_type, val, body, flag),
++            Let { binder_name, binder_type, val, body, .. } => self.infer_let(binder_name, binder_type, val, body, flag),
+             Const { name, levels, .. } => self.infer_const(name, levels, flag),
+             Proj { ty_name, idx, structure, .. } => self.infer_proj(ty_name, idx, structure, flag),
+             NatLit { .. } => {
+@@ -705,6 +711,7 @@ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+ 
+     fn infer_let(
+         &mut self,
++        binder_name: NamePtr<'t>,
+         binder_type: ExprPtr<'t>,
+         val: ExprPtr<'t>,
+         body: ExprPtr<'t>,
+@@ -717,8 +724,12 @@ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+             // assert that the type annotation of the let value is appropriate.
+             self.assert_def_eq(val_ty, binder_type);
+         }
+-        let body = self.ctx.inst(body, &[val]);
+-        self.infer(body, flag)
++        let local = self.ctx.mk_unique(binder_name, crate::expr::BinderStyle::Default, binder_type);
++        self.let_vals.insert(local, val);
++        let body = self.ctx.inst(body, &[local]);
++        let infd = self.infer(body, flag);
++        let abstrd = self.ctx.abstr(infd, &[local]);
++        self.ctx.inst(abstrd, &[val])
+     }
+     
+     // Not well tested, used for introspection/debugging.
+@@ -868,6 +879,11 @@ impl<'x, 't: 'x, 'p: 't> TypeChecker<'x, 't, 'p> {
+                 (false, e_fun)
+             }
+             App { .. } => panic!(),
++            Local { .. } if self.let_vals.contains_key(&e_fun) => {
++                let v = self.let_vals[&e_fun];
++                let e = self.ctx.foldl_apps(v, args.into_iter());
++                (true, self.whnf_no_unfolding_aux(e, cheap_proj))
++            }
+             Local { .. } | NatLit { .. } | StringLit { .. } => (false, e),
+         };
+         if should_cache && !cheap_proj {

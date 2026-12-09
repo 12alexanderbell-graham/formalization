@@ -1,0 +1,20 @@
+== external replay: OAI.Combinatorics.SquareDifference.Main / ComparatorChallenges.SquareDifference; toolchain leanprover/lean4:v4.34.1; mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+closure: 82 modules, libraries ['ComparatorChallenges', 'OAI']
+skipped 0 challenge declarations not reachable from the target statements: []
+compared 2 reachable challenge declarations: 0 differences
+'OAI.SquareDifference.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+COMPARE OK
+nanoda timeout: 18167 s (step budget 19200 s, 133 s used)
+nanoda heartbeat 19:42:26: MemAvailable 6879 MB; swap used 0 MB; top: nanoda_bin      647976
+scripts/external/replay.sh: line 514: 13106 Killed                  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1
+nanoda (upstream 7aa17cf6d5aca6a298db935f5a317076db2d1e25): out of memory (exit 137); running nanoda with the program's let-fvar patch (scripts/external/nanoda_letfv.patch)
+/home/claude/formalization/scripts/external/nanoda_letfv.patch:23: trailing whitespace.
+warning: 1 line adds whitespace errors.
+Checked 67032 declarations with no typechecker errors, 1 pretty printer errors: [
+nanoda (let-fvar patch): OK (9512000 export lines; upstream 7aa17cf6d5aca6a298db935f5a317076db2d1e25 ran out of resources)
+== RESULT so far: match, axioms and nanoda (let-fvar patch) PASSED (leanchecker follows)
+leanchecker: not run in this job (LC_SKIP=1); the workflow runs it in LC_SHARD jobs over the same build
+# closure: 81 files, 24221 lines; external packages: {'Mathlib': 1}
+# hits: none
+== external replay PASSED: OAI.Combinatorics.SquareDifference.Main proves ComparatorChallenges.SquareDifference (OAI.SquareDifference.power_saving)
+== coverage of the blind readings by Closure.* modules: NONE (no blind reading supplied) (a DONE needs COMPLETE)
