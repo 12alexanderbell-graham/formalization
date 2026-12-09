@@ -58,8 +58,13 @@ convergence of the dynamics only there). -/
 def C_dyn3_Stmt : Prop :=
     ∀ d : ℕ, 3 ≤ d → ∀ n : ℕ, 1 ≤ n → ∀ M : QLA n d, ∃ τ : ℝ → (M.A ≃⋆ₐ[ℂ] M.A), IsDynamics M τ
 
+/-- Reader C's `reading_exists` statement (stated by reader C as a `sorry` "by design"). -/
+def C_exists_Stmt : Prop := ∀ (d n : ℕ), Nonempty (QLA n d)
+
 /-- The copies are exact: they are the types of the reading theorems (only inspected, never applied). -/
 example : C_main_Stmt = type_of% @ReaderHC.reading_main := rfl
+
+example : C_exists_Stmt = type_of% @ReaderHC.reading_exists := rfl
 
 example : C_dyn_Stmt = type_of% @ReaderHC.reading_dynamics := rfl
 
@@ -289,6 +294,10 @@ theorem C_dyn3_of_frozen : FrozenMain → C_dyn3_Stmt := by
   have hconv := (H d n hd hn).1
   exact ⟨_, isDynamics_transport M (modelA n d) _ (isDynamics_model hconv)⟩
 
+/-- Reader C's `reading_exists`, proved: reader A's operator algebra is a model, so reader C's quantification over
+all models is not vacuous. -/
+theorem C_exists_proved : C_exists_Stmt := fun d n => ⟨modelA n d⟩
+
 /-- Exact equivalence: the frozen statement is reader C's main statement together with reader C's dynamics
 (existence of a box-limit dynamics on every model), for `d ≥ 3`, `n ≥ 1`. -/
 theorem frozen_iff_C : FrozenMain ↔ C_main_Stmt ∧ C_dyn3_Stmt :=
@@ -303,3 +312,4 @@ end ClosureH
 #print axioms ClosureH.frozen_of_C_full
 #print axioms ClosureH.C_dyn3_of_frozen
 #print axioms ClosureH.frozen_iff_C
+#print axioms ClosureH.C_exists_proved
