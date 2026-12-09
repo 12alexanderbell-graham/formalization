@@ -92,7 +92,8 @@ jobs:
           restore-keys: ext-build-${{ matrix.name }}-${{ env.X_REV }}-
       - name: Replay (closure build, match, axioms, leanchecker, nanoda, program closures)
         timeout-minutes: 320
-        run: LC_SKIP=1 NANODA=1 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+        # REPLAY_BUDGET_S: this step's limit, so replay.sh can give nanoda the rest of it (run 2026-12-09T0428Z).
+        run: REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=1 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
       # no longer through the Actions cache. Every line saved its closure build to the cache (repository limit
       # 10 GB, least recently used evicted first); on 2026-11-27 about thirty lines evicted the judge's own lake

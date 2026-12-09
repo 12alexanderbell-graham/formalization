@@ -436,6 +436,14 @@ CFG
   # shellcheck disable=SC2046
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt) > export.ndjson || nan_rc=$?
   [ "$nan_rc" = 0 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: lean4export (exit $nan_rc$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
+  # Run 2026-12-09T0428Z (annex LIV): O-laughlin-fock and O-laughlin-planar (1,676-file library) passed match and axioms
+  # and then lost nanoda to the fixed 45-minute timeout (exit 124, run 48233261443) with 13 GB free, while the step had
+  # about three hours of its 320 minutes left. With REPLAY_BUDGET_S (the workflow step's limit, set by external.yml)
+  # and no explicit NANODA_TIMEOUT, nanoda gets what remains of the step minus 15 minutes for coverage, never below 2700.
+  if [ -z "${NANODA_TIMEOUT:-}" ] && [ -n "${REPLAY_BUDGET_S:-}" ]; then
+    NANODA_TIMEOUT=$(( REPLAY_BUDGET_S - SECONDS - 900 )); [ "$NANODA_TIMEOUT" -ge 2700 ] || NANODA_TIMEOUT=2700
+    echo "nanoda timeout: ${NANODA_TIMEOUT} s (step budget ${REPLAY_BUDGET_S} s, ${SECONDS} s used)"
+  fi
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" \
     "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1 || nan_rc=$?
   kill "$NAN_WD" 2>/dev/null || true
