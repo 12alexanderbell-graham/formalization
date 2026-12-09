@@ -2,7 +2,7 @@
 
 > **Unchecked prose.** This file is written by hand; no script checks what its sentences claim. What is machine-checked: the Lean statements in `Checked/`, their docstrings as far as `scripts/trust/check_prose.py` reads them, `TRUST_MAP.md` (generated), `CLAIMS.md` (every headline's claim generated from its Lean statement: rely on it, not on docstrings) and the certified numbers of `FINDINGS.md` (tagged ✓). When this file and those disagree, those win. **Statuses written here (PROVED, withdrawn, …) are hand-written too: a headline's status of record is the generated Status line under it in `CLAIMS.md` (a headline listed there is proved in `Checked` with the axioms shown; a withdrawn headline is not listed).** **Read what a headline claims on `CLAIMS_READER.md`: the generated claims, Status lines and fidelity records of `CLAIMS.md` with no author prose on the page.**
 
-Last updated: 2026-12-09, run 2026-12-09T1228Z (external test, target O: O157 reader C closed, all three readings equivalent to the frozen statement, verdict DONE on replay O-heisenberg-c; O158 spherical perceptron started: readings, referee, replays, junk-route lemmas; run README `runs/2026-12-09T1228Z/README.md`, section Next is the exact next step.)
+Last updated: 2026-12-09, run 2026-12-09T1228Z (external test, target O: O157 DONE (statement level): all three readings equivalent to the frozen statement, replay with coverage COMPLETE; O158 spherical perceptron started: readings, referee, replays, junk-route lemmas; run README `runs/2026-12-09T1228Z/README.md`, section Next is the exact next step.)
 
 Previous update: 2026-12-09, run 2026-12-09T0828Z (its record: `runs/2026-12-09T0828Z/README.md`).
 
