@@ -1,2 +1,0 @@
-Run 2026-12-09T0828Z (scheduled), lock holder from 08:30Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 11:47Z. Remove at end.
-Now: O157 records; waiting on local compiles of HFrozen/ClosureB before dispatching O-heisenberg-ab (11:47Z)

@@ -37,7 +37,7 @@ The release's physics families after O156: the most consequential is 271, a clai
 - New Lean: about 2,950 lines in 7 closure modules plus 890 lines of readings, standard axioms, no `sorry` in any closure.
 
 ## Next
-- Read O-heisenberg-ab (the closures at the pin) and add its run id to the O157 row.
+- Read O-heisenberg-ab (the closures at the pin; dispatched 11:50Z, run 48294300515) and add its result to the O157 row.
 - Close reader C: (i) build a `ReaderHC.QLA` model from the frozen algebra (local matrix algebras as products of `matrixUnit`s; dynamics as *-automorphisms, `dynamics (-t)` as inverse); (ii) uniqueness of the completion up to compatible *-isomorphism (injective *-homs of finite-dimensional C*-algebras are isometric; extend the dense isometric *-map). Then O157 is DONE (statement level).
 - O157 post-verdict comparison: published reviews of OpenAI's Heisenberg claim may now be read (the verdict is committed); record whether they found what the system found.
 - Read O-ostmann-complete's leanchecker (48250485751) and the PNT re-dispatches; regenerate the status page.
