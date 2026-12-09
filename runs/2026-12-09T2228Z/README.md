@@ -28,6 +28,7 @@ Brief and excerpt (introduction lines 1-11, 63-80) committed first (e4987f95); r
 - O-coboundary (O124, DONE): **3/6**, abstract readings CONDITIONAL on `LowDimsA/B/C`. The row said "coverage 6/6": corrected (94e7271b); the d = 1, 2 cases are disclosed by scope 177, so the verdict for Theorem 1.1 stands.
 - O-talagrand-thr (O144, DONE): 12/30 on this line, the two-union corollaries CONDITIONAL on `LiFractionalBridge` exactly as the row records; the convexity readings belong to line O-talagrand-cvx (not re-replayed).
 - O-hyperbolic (O52, NOT DONE): 1/5, reader A closed, B refuted, as the row records.
+- O-vlasov (O142, DONE; 48426691051): 6/7, reader C's `reading_thm_global` CONDITIONAL on `LocalUniquenessC` (and `TransportC_exist` in that theorem), exactly the auditor's M1 and the row's "reader C's local uniqueness has no frozen statement"; text coverage had said COMPLETE.
 So the Lean count agrees with every row read so far except O124's coverage number.
 
 ## 4. O160
@@ -36,7 +37,6 @@ Run 1828Z's two lost leanchecker shards passed on re-run (48406465904 shard 4, 4
 ## Next
 - Read external.yml 48430133495's leanchecker shards (O-variance; replay already PASSED with coverage 3/3): 4/4 makes O85's Theorem 1.2 DONE (statement level).
 - Read 48431766558 (O-heisenberg-ab, -c) and 48431787979 (O-diluted-abc): O157 and O159 rows say "coverage COMPLETE" from the text check; if the Lean count is lower, correct the row (as O124) or find the closure the check misses.
-- Read 48426691051's O-vlasov: the statement-level check should print reader C's `reading_thm_global` NOT CLOSED (CONDITIONAL on `LocalUniquenessC`), coverage INCOMPLETE, matching the row; if it prints anything else, the check is wrong.
 - Re-replay, a few at a time (dispatch with `only`), the DONE lines whose text analysis flagged conditional or alias-shaped closures (`done_coverage.txt`: O152, O144, O157, O159, O123, O124, O134, O138, O155 lines) so their COMPLETE is statement level; any line that drops to INCOMPLETE where its row says closed is a finding.
-- O108 auditor's R1 (coverage.py predicate filter) unverified; low priority now that coverage.py is a cross-check.
+- O108 auditor's R1 checked: conservative mislabel (a predicate listed as uncovered); row wording only.
 - Run 1828Z's remaining Next: the four stuck lines (O-planarpacking, O-mub, O-sunflower, O-erdosap), nanoda bump of the main judge.
