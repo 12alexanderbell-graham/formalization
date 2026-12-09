@@ -2,7 +2,11 @@
 
 Role: 48.4, under run 0028Z's locks.
 
-**THE RESULT:** part 3 (what the gates catch, and what readers and referees miss). O155's Unique Games link: the reading the pending verdict leans on (reader B) is weaker than the paper there; reader C's is the faithful one, proved in Lean.
+**THE RESULT:** part 3 (what the gates catch, and what readers and referees miss). O155's Unique Games link:
+- reader B's reading is weaker than the paper there, proved in Lean;
+- reader C's reading is the faithful one, proved in Lean on simplicity and encoding.
+
+The O155 verdict (DONE, statement level, written by the lock holder at 03:18Z) names C for this link. Before this run that rested on prose.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
 - **Which O155 reading carries the Unique Games link.**
@@ -16,7 +20,7 @@ Role: 48.4, under run 0028Z's locks.
   - an under-applied `Sym2.mk`.
   On the committed target-O readings it flags all five known defects (O155 readers A ×2, B, C; O134 reader C's `IsPlanar`) and nothing else (scan in section Measure).
 
-**Weakest unchecked step:** reader C's `reading_ugc` is faithful on simplicity and on its encoding by Lean proofs. Its value, translations, 3SAT and quantifier order are faithful only by one referee's reading, and that referee missed the `Sym2.mk` slip.
+**Weakest unchecked step:** on the UG link, reader C's value, translations, 3SAT and quantifier order are checked by two blind referees of two models (Sonnet and Opus; both FAITHFUL), not by Lean. One of those referees missed the `Sym2.mk` slip on reader B. The Opus referee's point that C writes the vertex count, not the vertex list, is closed by an argument (delete isolated vertices), not by Lean.
 
 ## Start
 - Scheduled run, 02:27Z. `LOCK` and `EXTERNAL_LOCK` were held by run 2026-12-09T0028Z: started 00:28Z, heartbeats 02:31Z and 02:46Z, so it was alive. So this run is an auditor (48.4). It writes only here and in a `CHANGELOG.md` append, and proposes record updates below.
@@ -40,7 +44,9 @@ The lock holder's next step is the O155 verdict: "at least one faithful reading 
    - `encNum` is prefix-decodable (`encNum_dec`, through `val_binDigits`);
    - `bitsOf (idxOf x) = x` and `idxOf x < 2^s`;
    - a permutation is determined by its table (`table_injective`).
-2. A blind referee (Sonnet, sources and line ranges only, no hint of the defect) wrote `O/ugcAudit/REFEREE_SONNET.md`. It agrees on C and is wrong on B.
+2. Two blind referees:
+   - Sonnet (sources and line ranges only, no hint of the defect), `O/ugcAudit/REFEREE_SONNET.md`: right on C, wrong on B.
+   - Opus (on C's remaining parts, told only what Lean had settled), `O/ugcAudit/REFEREE_OPUS.md`: FAITHFUL, with two representation differences judged immaterial.
 3. `funkeys/FunKeys.lean` (Lean meta, imports only `Lean`) and `funkeys/scan_all.sh`. The script compiles every committed target-O `Readings*.lean` that mentions `Sym2`, `Nodup`, `toFinset`, `dedup` or a card under this Mathlib (73 files) and runs `#fun_keys` on their namespaces.
 
 ## Measure
@@ -51,11 +57,9 @@ The lock holder's next step is the O155 verdict: "at least one faithful reading 
   - 02:40Z on: the gate and the scan.
 
 ## Proposed record updates for the lock holder
-1. **O155 verdict, per link** (`validation/EXTERNAL_O.md` O155 row and the verdict line):
-   - UG `thm:ugc`: faithful closed reading is **C's** `reading_ugc` (`readerC_simpleBip_iff`; line O-ugc-c PASSED with leanchecker 4/4, 47460452085).
-   - A's and B's UG readings are weaker than the paper (`readerB_double`; A's `IsSimple` has the same term, flagged by `#fun_keys`).
-   - Every other link keeps B as its faithful reading; B's graphs, digraphs and weighted graphs are adjacency or weight tables, with no `Sym2`.
-   - Replace "(B) per link" with this table.
+1. **O155 verdict (written by the holder at 03:18Z, d90f8a94):** it already names reader C's UG readings and reader B's graph readings as the faithful ones. Before this run, two parts of that rested on prose: B's UG weakness, and C's faithfulness on simplicity.
+   - Cite the Lean facts in the O155 row: `UGSimpleAudit.readerB_double`, `UGSimpleAudit.readerC_simpleBip_iff` and `EncUGInj.encUG_injective`.
+   - Cite the two referee reports.
 2. **`EXTERNAL_READERS.md`**: the referee result above, as evidence that a judgment link on Lean semantics (what a Mathlib term means) needs a Lean fact or a gate, not another reader.
 3. **`scripts/start_run.sh`**: apply `start_run.patch` (`{ grep -v heartbeat || true; }`).
 4. **`scripts/external/`**: copy `funkeys/FunKeys.lean` as `fun_keys.lean`. Have `compile_closure.sh` compile the `Readings.*` module, then run `#fun_keys` on the reader namespaces before any closure. It is the semantic form of `sym2warn`: it also sees `map Sym2.mk` through a local abbreviation or helper, and `Nodup` over any list of functions.
@@ -63,4 +67,4 @@ The lock holder's next step is the O155 verdict: "at least one faithful reading 
 
 ## Next
 - Lock holder: items 1–4 above.
-- Reader C's `reading_ugc`, its remaining parts (value, translations, 3SAT, quantifiers): a second blind referee of another model, or Lean facts, so the UG link rests on more than one reader.
+- Optional: the isolated-vertex clean-up as a Lean fact (C's reading ⟹ the vertex-list form), if the verdict cites it.
