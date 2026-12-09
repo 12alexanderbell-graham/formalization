@@ -31,10 +31,17 @@ while read -r r st; do
   sup=1
   for l in $(echo "$jobs" | cut -f2 | lines_of); do case "$newer" in *" $l "*) ;; *) sup=0 ;; esac; done
   [ "$sup" = 1 ] && { echo "superseded $r: $(echo "$jobs" | cut -f2 | tr '\n' ';')"; continue; }
-  ok=1
+  ok=1; gone=""
   while IFS=$'\t' read -r jid name lost; do
     case "$name" in leanchecker*) [ "$lost" -gt 0 ] || ok=0 ;; *) ok=0 ;; esac
+    # Run 2026-12-09T0028Z (annex LIV): a lost shard re-run after the line's build artifact expired (two days) and
+    # its cache entry was evicted fails with "Artifact not found" and an empty cache key (O-minuncut-capxc shard 4,
+    # 47481310220, re-run on 2026-12-09); re-running it again can never pass. Name such lines for a fresh dispatch. (grep without -q: under pipefail
+    # grep -q closes the pipe early and the SIGPIPE of gh made the test false.)
+    case "$name" in leanchecker*) if [ "$lost" -eq 0 ] && gh api "repos/$repo/actions/jobs/$jid/logs" </dev/null 2>/dev/null \
+        | grep "Artifact not found for name: ext-build-" >/dev/null; then gone="$gone $(echo "$name" | lines_of)"; fi ;; esac
   done <<< "$jobs"
+  [ -n "$gone" ] && echo "RE-DISPATCH $r (build artifact and cache gone; re-running cannot pass): scripts/external/dispatch.sh$(echo $gone | tr ' ' '\n' | sort -u | sed 's/^/ /' | tr -d '\n')"
   names=$(echo "$jobs" | cut -f2 | tr '\n' ';')
   if [ "$ok" = 1 ]; then
     if [ "$DRY" = "--dry" ]; then echo "would re-run $r: $names"

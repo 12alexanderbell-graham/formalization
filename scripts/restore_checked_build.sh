@@ -61,7 +61,9 @@ except zstandard.ZstdError:
 ' | tar -xf - --no-same-owner --wildcards '.lake/build/*' && rc=0 || rc=$?
   set -o pipefail
   [ "$rc" = "0" ] || { echo "tar failed ($rc); .lake/build is incomplete, remove it" >&2; exit 4; }
-  if find .lake/build -type l | grep -q . || find .lake/build -name '*.olean' -size 0 | grep -q .; then
+  # Run 2026-12-09T0028Z (annex LIV): `| grep -q .` under pipefail can read as "no match" when grep -q exits first
+  # and the writer dies of SIGPIPE; `grep . >/dev/null` reads all input, so a hit is always seen.
+  if find .lake/build -type l | grep . >/dev/null || find .lake/build -name '*.olean' -size 0 | grep . >/dev/null; then
     echo "restored build holds a symlink or an empty .olean; refusing (remove .lake/build)" >&2; exit 4
   fi
   echo "restored .lake/build (streamed) from commit $(cat .lake/build/CHECKED_BUILD_COMMIT 2>/dev/null || echo '?')"
@@ -96,7 +98,7 @@ fi
 # Only .lake/build/... members are accepted (no absolute paths, no ..); a failed listing refuses.
 unzip -p "$zip" "$member" | unz | tar -tf - > "$tmp/members" || { echo "cannot list the artifact; refusing" >&2; exit 4; }
 [ -s "$tmp/members" ] || { echo "empty artifact; refusing" >&2; exit 4; }
-if grep -vE '^\.lake/build(/|$)' "$tmp/members" | grep -q . || grep -q '\.\./' "$tmp/members"; then
+if grep -vE '^\.lake/build(/|$)' "$tmp/members" | grep . >/dev/null || grep -q '\.\./' "$tmp/members"; then
   echo "artifact contains paths outside .lake/build; refusing" >&2
   exit 4
 fi
