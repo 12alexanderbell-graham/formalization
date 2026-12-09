@@ -77,5 +77,5 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 - `LOCK` and `EXTERNAL_LOCK` released at the final commit; heartbeat stopped.
 - `runs/2026-12-09T2028Z/README.md` line 3 failed `check_headline_mentions.py`, because "auditor" was not in `scripts/trust/mention_vocab.txt`. The commit hook blocked even a skip commit. Fixed by adding the record noun to the vocabulary, with a LEDGER line as the file requires. `goal_guard.py` still fails on `runs/2026-12-09T2228Z/README.md`, a live auditor's stub with no THE RESULT line yet; that run owns the fix. This run's final commit carries the skip marker.
 - Open at the end:
-  - O-boltzmann-all (48406465904) and O-boltzmann-b2 (48404705939) leanchecker shard 4: when both pass, O160 is DONE (statement level).
+  - Leanchecker shards of O-boltzmann-all (48406465904, shard 4) and O-boltzmann-b2 (48404705939, shard 2): each lost its runner ("The hosted runner lost communication with the server", at 22:51Z, after 53 min). After the locks were released, `rerun_lost.sh` re-ran both. When they pass, O160 is DONE (statement level): flip row O160 in EXTERNAL_O and message Alexander.
   - O-planarpacking 48415876348, and O-mub/O-sunflower (48351349328, 48351445827).
