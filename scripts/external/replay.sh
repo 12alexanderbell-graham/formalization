@@ -528,8 +528,35 @@ COV="COMPLETE"
 [ -n "$READ_FILES" ] || COV="NONE (no blind reading supplied)"
 for r in $READ_FILES; do
   # shellcheck disable=SC2086
-  python3 "$HERE/coverage.py" "$r" $CLOS_FILES || { echo "coverage: $r has UNCOVERED theorems (see above)"; COV="INCOMPLETE"; }
+  python3 "$HERE/coverage.py" "$r" $CLOS_FILES || { echo "coverage (text): $r has UNCOVERED theorems (see above)"; COV="INCOMPLETE"; }
 done
+# Run 2026-12-09T2228Z (annex LIV): coverage.py matches the TEXT `type_of% @X` anywhere in a closure file, so a
+# theorem that assumes an unproved bridge Prop, a refutation `¬ type_of% @X`, a sorry'd "closure", a comment or a
+# docstring all counted as "closed" (negative control runs/2026-12-09T2228Z/coverage/Holes.lean: 4 of 5 readings
+# "closed" with none closed), and this line printed COMPLETE. The binding count is now statement level, in Lean
+# (coverage_check.lean, `#closure_coverage`): a claim is closed only by a Closure.* theorem whose type, after
+# hypotheses that are the line's frozen statements (challenge modules, verified targets), is the claim's type or
+# has it as a conjunct (or ↔ with a frozen statement), and which reaches no sorryAx through program modules.
+# The text count above stays as a cross-check; a failure of the Lean check is never COMPLETE.
+if [ -n "$READ_FILES" ]; then
+  cp "$HERE/coverage_check.lean" CoverageCheck.lean
+  mkdir -p .lake/build/lib/lean
+  { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
+    echo "import CoverageCheck"
+    echo "#closure_coverage $CHAL $OUTSIDE_MODS ${THMS[*]}"; } > _coverage.lean
+  # shellcheck disable=SC2016
+  if lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean -o .lake/build/lib/lean/CoverageCheck.olean CoverageCheck.lean' > coverage_lean_build.log 2>&1 \
+     && lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean _coverage.lean' > coverage_lean.log 2>&1; then
+    grep "COVERAGE" coverage_lean.log | sed 's/^.*COVERAGE/COVERAGE/'
+    cl=$(grep -oE "COVERAGE [0-9]+/[0-9]+ reading claims closed" coverage_lean.log | tail -1)
+    x=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\1/'); y=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\2/')
+    if [ -z "$cl" ] || [ "$y" = 0 ]; then COV="UNKNOWN (statement-level check printed no count)"
+    elif [ "$x" != "$y" ]; then COV="INCOMPLETE (statement level: $x/$y)"
+    fi
+  else
+    tail -30 coverage_lean_build.log coverage_lean.log 2>/dev/null; COV="UNKNOWN (statement-level coverage check failed to run)"
+  fi
+fi
 # 5. advisory scan
 python3 "$HERE/scan_escapes.py" "$WORK" "$SOL" | tail -2
 echo "== external replay PASSED: $SOL proves $CHAL (${THMS[*]})"

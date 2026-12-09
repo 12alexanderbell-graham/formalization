@@ -1,0 +1,141 @@
+O2	lines=1	readings=7	strict-open-but-old-closed=0	old-uncovered=0
+O4	lines=2	readings=9	strict-open-but-old-closed=0	old-uncovered=0
+O6	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O8	lines=2	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O11	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O13	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O15	lines=0	readings=0	strict-open-but-old-closed=0	old-uncovered=0
+O16	lines=1	readings=5	strict-open-but-old-closed=0	old-uncovered=0
+O17	lines=0	readings=0	strict-open-but-old-closed=0	old-uncovered=0
+O18	lines=0	readings=0	strict-open-but-old-closed=0	old-uncovered=0
+O23	lines=2	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O25	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O28	lines=1	readings=4	strict-open-but-old-closed=0	old-uncovered=0
+O29	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O30	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O35	lines=1	readings=4	strict-open-but-old-closed=0	old-uncovered=0
+O72	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=3
+O75	lines=1	readings=14	strict-open-but-old-closed=0	old-uncovered=9
+O76	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O78	lines=1	readings=10	strict-open-but-old-closed=0	old-uncovered=2
+O79	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O80	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=3
+O81	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=3
+O82	lines=1	readings=5	strict-open-but-old-closed=0	old-uncovered=0
+O85	lines=1	readings=5	strict-open-but-old-closed=0	old-uncovered=2
+O86	lines=1	readings=3	strict-open-but-old-closed=0	old-uncovered=0
+O87	lines=1	readings=7	strict-open-but-old-closed=0	old-uncovered=0
+O88	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O90	lines=1	readings=23	strict-open-but-old-closed=0	old-uncovered=18
+O91	lines=1	readings=11	strict-open-but-old-closed=0	old-uncovered=0
+O92	lines=1	readings=7	strict-open-but-old-closed=4	old-uncovered=0
+    ReaderA.reading_three_is_least	NEGATED	
+    ReaderB.reading_low_dim_periodic	NEGATED	
+    ReaderB.reading_three_is_least	NEGATED	
+    ReaderC.reading_tiling_dim_three_least	NEGATED	
+O98	lines=1	readings=11	strict-open-but-old-closed=0	old-uncovered=5
+O99	lines=1	readings=7	strict-open-but-old-closed=0	old-uncovered=4
+O101	lines=1	readings=13	strict-open-but-old-closed=0	old-uncovered=7
+O105	lines=5	readings=51	strict-open-but-old-closed=0	old-uncovered=41
+O106	lines=2	readings=46	strict-open-but-old-closed=0	old-uncovered=13
+O108	lines=4	readings=31	strict-open-but-old-closed=0	old-uncovered=7
+O114	lines=4	readings=28	strict-open-but-old-closed=0	old-uncovered=0
+O115	lines=1	readings=19	strict-open-but-old-closed=0	old-uncovered=2
+O116	lines=1	readings=13	strict-open-but-old-closed=0	old-uncovered=0
+O118	lines=1	readings=24	strict-open-but-old-closed=3	old-uncovered=17
+    ReaderC.reading_bern_cor_empty_low_dim	NEGATED	
+    ReaderC.reading_bern_cor_locally_finite_seven	NEGATED	
+    ReaderC.reading_bern_cor_dimension_bound	NEGATED	
+O121	lines=1	readings=6	strict-open-but-old-closed=0	old-uncovered=0
+O122	lines=1	readings=13	strict-open-but-old-closed=0	old-uncovered=4
+O123	lines=1	readings=28	strict-open-but-old-closed=4	old-uncovered=4
+    ReaderA.reading_cor_1_2	CONDITIONAL	(hdiv : DetXDivides) (hcone : SameCone)
+    ReaderB.reading_cor12_exists_homogeneous	CONDITIONAL	(hdiv : DetXDivides)
+    ReaderB.reading_cor12_same_cone	CONDITIONAL	(hcone : SameCone)
+    ReaderB.reading_cor12_not_spectrahedral	CONDITIONAL	(hcone : SameCone)
+O124	lines=1	readings=6	strict-open-but-old-closed=3	old-uncovered=0
+    ReaderA.reading_abstract_every_dimension	CONDITIONAL	(h : LowDimsA)
+    ReaderB.reading_abstract	CONDITIONAL	(h : LowDimsB)
+    ReaderC.reading_abstract_every_positive_dimension	CONDITIONAL	(h : LowDimsC)
+O125	lines=1	readings=12	strict-open-but-old-closed=0	old-uncovered=3
+O126	lines=1	readings=19	strict-open-but-old-closed=2	old-uncovered=0
+    ReaderA.reading_no_further_equality_cases	NEGATED	
+    ReaderC.reading_no_further_equality	NEGATED	
+O127	lines=1	readings=17	strict-open-but-old-closed=0	old-uncovered=7
+O129	lines=1	readings=8	strict-open-but-old-closed=0	old-uncovered=2
+O132	lines=2	readings=15	strict-open-but-old-closed=0	old-uncovered=0
+O133	lines=1	readings=19	strict-open-but-old-closed=0	old-uncovered=0
+O134	lines=2	readings=13	strict-open-but-old-closed=2	old-uncovered=0
+    ReaderA.PlanarL1.reading_excluded_planar_minor	CONDITIONAL	(hRS : RS_A.{u})
+    ReaderB.reading_excluded_planar_minor	CONDITIONAL	(hRS : RS_B)
+O135	lines=1	readings=7	strict-open-but-old-closed=0	old-uncovered=5
+O136	lines=1	readings=13	strict-open-but-old-closed=4	old-uncovered=2
+    ReaderA.reading_choices_16_50000	CONDITIONAL	(hE : EuclideanRankBoundA) (h16 : MainClaimAt 16 50000)
+    ReaderA.reading_euclidean_comparator	COMMENT-ONLY	
+    ReaderB.reading_n16_k50000	CONDITIONAL	(h16 : MainClaimAt 16 50000) | (hDiv : DivergenceFormBridge) (h16 : MainClaimAt 16 50000)
+    ReaderC.reader_n16_k50000	CONDITIONAL	(h16 : MainClaimAt 16 50000) | (hDiv : DivergenceFormBridge) (h16 : MainClaimAt 16 50000)
+O137	lines=1	readings=16	strict-open-but-old-closed=1	old-uncovered=4
+    ReaderC.reader_equal_infima	CONDITIONAL	(hM : MongeLeKantorovichSmooth)
+O138	lines=1	readings=14	strict-open-but-old-closed=3	old-uncovered=2
+    ReaderC.reading_main	COMMENT-ONLY	
+    ReaderC.reading_negation	COMMENT-ONLY	
+    ReaderC.reading_negation_all	COMMENT-ONLY	
+O139	lines=1	readings=14	strict-open-but-old-closed=0	old-uncovered=0
+O140	lines=0	readings=0	strict-open-but-old-closed=0	old-uncovered=0
+O141	lines=1	readings=20	strict-open-but-old-closed=3	old-uncovered=12
+    ReaderC.reading_thm_epni	NEGATED	
+    ReaderC.reading_cor_thermal_attenuator_bound	NEGATED	
+    ReaderC.reading_cor_thermal_attenuator_min	NEGATED	
+O142	lines=1	readings=7	strict-open-but-old-closed=1	old-uncovered=0
+    ReaderC.reading_thm_global	CONDITIONAL	(hE : TransportC_exist) (hL : LocalUniquenessC) | (hL : LocalUniquenessC)
+O144	lines=2	readings=30	strict-open-but-old-closed=9	old-uncovered=0
+    ReaderA.reading_threshold_cor_two_unions	CONDITIONAL	(hLi : LiFractionalBridge.{u})
+    ReaderA.reading_threshold_cor_two_unions_small	CONDITIONAL	(hLi : LiFractionalBridge.{u})
+    ReaderA.reading_convexity_cor_two_union	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderA.reading_convexity_cor_two_union_explicit	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderB.readingThrTwoUnions	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderB.readingThrTwoUnionsSmall	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderB.readingCvxTwoUnion	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderC.reading_cor_two_unions	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+    ReaderC.reading_conv_cor_two_union	CONDITIONAL	(hLi : LiFractionalBridge.{0})
+O145	lines=2	readings=35	strict-open-but-old-closed=0	old-uncovered=5
+O146	lines=2	readings=17	strict-open-but-old-closed=0	old-uncovered=5
+O147	lines=3	readings=16	strict-open-but-old-closed=0	old-uncovered=0
+O148	lines=2	readings=24	strict-open-but-old-closed=0	old-uncovered=0
+O149	lines=2	readings=15	strict-open-but-old-closed=0	old-uncovered=3
+O151	lines=2	readings=15	strict-open-but-old-closed=0	old-uncovered=3
+O152	lines=3	readings=37	strict-open-but-old-closed=22	old-uncovered=6
+    ReaderA.reading_limit_regular	CONDITIONAL	(hB : BridgeA_reg) (hA : AntitoneReg)
+    ReaderA.reading_limit_poisson	CONDITIONAL	(hB : BridgeA_poi) (hA : AntitonePoi)
+    ReaderA.reading_threshold_regular	CONDITIONAL	(hB : BridgeA_reg) (hS : SubcritReg)
+    ReaderA.reading_threshold_poisson	CONDITIONAL	(hB : BridgeA_poi) (hS : SubcritPoi)
+    ReaderA.reading_negative_regular	CONDITIONAL	(hB : BridgeA_reg) (hS : SubcritReg)
+    ReaderA.reading_negative_poisson	CONDITIONAL	(hB : BridgeA_poi) (hS : SubcritPoi)
+    ReaderB.readingRegLimitFinite	CONDITIONAL	(hB : BridgeB_reg) (hA : AntitoneReg)
+    ReaderB.readingRegThreshold	CONDITIONAL	(hB : BridgeB_reg) (hS : SubcritReg)
+    ReaderB.readingRegNegative	CONDITIONAL	(hB : BridgeB_reg) (hS : SubcritReg)
+    ReaderB.readingRegThreeColoring	CONDITIONAL	(hB : BridgeB_reg) (hS : SubcritReg)
+    ReaderB.readingPoiLimitFinite	CONDITIONAL	(hB : BridgeB_poi) (hA : AntitonePoi)
+    ReaderB.readingPoiThreshold	CONDITIONAL	(hB : BridgeB_poi) (hS : SubcritPoi)
+    ReaderB.readingPoiNegative	CONDITIONAL	(hB : BridgeB_poi) (hS : SubcritPoi)
+    ReaderB.readingPoiThreeColoring	CONDITIONAL	(hB : BridgeB_poi) (hS : SubcritPoi)
+    ReaderC.regular_limit_exists	CONDITIONAL	(hA : ThreeStateClosure.AntitoneTCReg) | (hB : BridgeC_reg) (hA : AntitoneTCReg)
+    ReaderC.poisson_limit_exists	CONDITIONAL	(hA : ThreeStateClosure.AntitoneTCPoi) | (hB : BridgeC_poi) (hA : AntitoneTCPoi)
+    ReaderC.regular_threshold	CONDITIONAL	(hB : BridgeC_reg) (hS : SubcritTCReg) | (hS : ThreeStateClosure.SubcritTCReg)
+    ReaderC.poisson_threshold	CONDITIONAL	(hB : BridgeC_poi) (hS : SubcritTCPoi) | (hS : ThreeStateClosure.SubcritTCPoi)
+    ReaderC.regular_negative_side	CONDITIONAL	(hB : BridgeC_reg) (hS : SubcritTCReg) | (hS : ThreeStateClosure.SubcritTCReg)
+    ReaderC.regular_four_nonrecon	CONDITIONAL	(hB : BridgeC_reg) (hS : SubcritTCReg) | (hS : ThreeStateClosure.SubcritTCReg)
+    ReaderC.poisson_negative_side	CONDITIONAL	(hB : BridgeC_poi) (hS : SubcritTCPoi) | (hS : ThreeStateClosure.SubcritTCPoi)
+    ReaderC.poisson_four_nonrecon	CONDITIONAL	(hB : BridgeC_poi) (hS : SubcritTCPoi) | (hS : ThreeStateClosure.SubcritTCPoi)
+O155	lines=41	readings=51	strict-open-but-old-closed=3	old-uncovered=5
+    ReaderC.reading_theorem_gap_reduction	CONDITIONAL	(hT : TransC) (hO : OutC)
+    ReaderC.reading_consequence_distinguishing_np_hard	CONDITIONAL	(hT : TransC) (hO : OutC)
+    ReaderC.reading_consequence_c_coloring_np_hard	CONDITIONAL	(hT : TransC) (hO : OutC)
+O156	lines=4	readings=10	strict-open-but-old-closed=0	old-uncovered=0
+O157	lines=3	readings=8	strict-open-but-old-closed=5	old-uncovered=0
+    ReaderHA.reading_dynamics	OTHER-SHAPE	
+    ReaderHB.reading_dynamics	OTHER-SHAPE	
+    ReaderHB.reading_translation	OTHER-SHAPE	
+    ReaderHB.reading_main	OTHER-SHAPE	
+    ReaderHC.reading_dynamics	OTHER-SHAPE	
+O159	lines=4	readings=4	strict-open-but-old-closed=0	old-uncovered=0
