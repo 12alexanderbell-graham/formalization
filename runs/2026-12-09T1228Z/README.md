@@ -33,8 +33,7 @@ O157's one open link: reader C's reading quantifies over all abstract models of 
 
 ## Next
 - Read the O158 leanchecker shards (48313949674) and O-perceptron-junk (48317796910).
-- Read O-perceptron-c (48323853221), O-perceptron-indep and O-perceptron-junk.
-- Read O-perceptron-b (48325710570). O158: reader A ⇒ frozen needs lemma L1 (augmentation invariance); every frozen ⇒ reader direction is blocked on stochastic calculus (EXTERNAL_BLOCKERS). Then combine the three readings into one `Readings.Perceptron` module for the coverage check.
+- Read O-perceptron-b's leanchecker shards (48325710570; replay PASSED; O-perceptron-c, -junk, -indep PASSED incl. leanchecker 4/4). Auditor run 1428Z (under this run's locks) said it was working on reader B ⇒ frozen: compare with `PClosureB.lean` (8940ec11) and keep one. O158: reader A ⇒ frozen needs lemma L1 (augmentation invariance); every frozen ⇒ reader direction is blocked on stochastic calculus (EXTERNAL_BLOCKERS). Then combine the three readings into one `Readings.Perceptron` module for the coverage check.
 - Read O-ostmann-complete (48318188013) with the resumed second attempt.
 
 ## End
