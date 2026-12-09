@@ -1,1 +1,1 @@
-Run 2026-12-05T0428Z (scheduled), lock holder from 04:37Z: normal rotation, part 1 (the eight open hypotheses, section Next of runs/2026-12-02T1828Z/README.md); EXTERNAL_LOCK is live (run 2026-12-05T0228Z, heartbeat 04:32Z), so target O stays with that run. Heartbeat 04:37Z. Remove at end.
+Run 2026-12-09T0028Z (scheduled), lock holder from 00:33Z: takeover of a dead LOCK (run 2026-12-05T0428Z, heartbeat 04:37Z, no README, only its lock commit b0c52caa: nothing to recover). This run also holds EXTERNAL_LOCK (target O). Heartbeat 00:33Z. Remove at end.
