@@ -1,0 +1,71 @@
+% Excerpt of preprints/the-additive-indecomposability-of-the-primes-September-24-2026/build (openai/math 3344da5): sections/01-introduction.tex sha256 58d391e18a6bbb89 lines 1-32; sections/02-preliminaries.tex sha256 36bc43557d1017f5 lines 1-3; sections/02-preliminaries.tex sha256 36bc43557d1017f5 lines 90-121; verbatim.
+% --- sections/01-introduction.tex lines 1-32
+\section{Introduction}\label{sec:introduction}
+
+Let $\mathcal P$ denote the set of positive primes, and put
+$\N_0=\{0,1,2,\ldots\}$.  For $A,B\subseteq\N_0$, write
+$A+B=\{a+b:a\in A,\ b\in B\}$.  Two subsets of $\N_0$ are
+\emph{asymptotically equal} if their symmetric difference is finite.
+Ostmann's conjecture asserts that $\mathcal P$ is asymptotically
+additively indecomposable: it is not asymptotically equal to $A+B$ when
+both summands contain at least two elements.  The conjecture goes back
+to his 1956 treatise~\cite[p.~13]{Ostmann1956}; the eventual-equality
+formulation and its terminology are recorded explicitly in
+\cite[Definition~1.1 and Conjecture~1.2]{ElsholtzHarper}.
+It is also known as the inverse Goldbach problem.
+
+\begin{theorem}[Ostmann's conjecture]\label{cor:ostmann}
+If $A,B\subseteq\N_0$ satisfy $|A|,|B|\ge2$, then
+$(A+B)\mathbin{\triangle}\mathcal P$ is infinite.
+Equivalently, every finite modification of $\mathcal P$ is additively
+indecomposable into two sets with at least two elements each.
+\end{theorem}
+
+Laffer and Mann showed that a hypothetical decomposition must have two
+infinite summands~\cite[Theorem~12]{LafferMann1964}.  We first give a
+short sieve proof of this reduction in Lemma~\ref{lem:finite-factor},
+then state the two-infinite-set contradiction as
+Theorem~\ref{thm:main}.  The rest of the paper proves that theorem.
+
+The conclusion concerns both eventual coverage of the primes and
+eventual exclusion of composite sums.  Neither requirement is replaced
+by a density condition.  In particular, if $|A|,|B|\ge2$ and $A+B$
+contains every sufficiently large prime, then it contains infinitely
+many composite numbers.
+% --- sections/02-preliminaries.tex lines 1-3
+\section{Finite summands and residue supports}\label{sec:preliminaries}
+
+For $C\subseteq\N_0$, put $C(Y)=|C\cap[0,Y]|$.
+% --- sections/02-preliminaries.tex lines 90-121
+
+\begin{lemma}[Finite summands]\label{lem:finite-factor}
+If $A,B\subset\N_0$ have at least two elements each and $A+B$ agrees
+with $\mathcal P$ outside a finite set, then both $A$ and $B$ are infinite.
+\end{lemma}
+
+\begin{proof}
+Suppose $A$ is finite. Two distinct elements of $A$ give two shifts
+of $B$ to which Lemma~\ref{lem:shifted-sieve} applies. Hence
+$B(Y)\ll Y/(\log Y)^2$. On the other hand, every sufficiently large
+prime at most $Y$ is represented using elements of $A\cap[0,Y]$ and
+$B\cap[0,Y]$, so
+\[
+ \frac{Y}{\log Y}\ll A(Y)B(Y)
+ \le |A|B(Y)\ll \frac{Y}{(\log Y)^2},
+\]
+a contradiction. The other case is symmetric.
+\end{proof}
+
+\subsection{The two-infinite-set theorem}
+
+It remains to prove the following technical theorem.
+
+\begin{theorem}[Two infinite summands]\label{thm:main}
+There do not exist two infinite sets $A,B\subseteq\N_0$ such that
+$(A+B)\mathbin{\triangle}\mathcal P$ is finite.
+\end{theorem}
+
+Together with Lemma~\ref{lem:finite-factor}, this proves
+Theorem~\ref{cor:ostmann}: a counterexample to the latter would have
+both summands infinite and would therefore contradict
+Theorem~\ref{thm:main}.
