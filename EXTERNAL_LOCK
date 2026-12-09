@@ -1,2 +1,0 @@
-Run 2026-12-09T1228Z (scheduled), external test, target O: previous holder (run 2026-12-09T0828Z) released at its final commit. Plan: read O-heisenberg-ab (48294300515), close O157 reader C, O157 post-verdict comparison, then next physics family. Heartbeat 15:16Z. Remove at end.
-Now: records; waiting on O-heisenberg-c replay (48313529530) (15:16Z)

@@ -37,4 +37,5 @@ O157's one open link: reader C's reading quantifies over all abstract models of 
 - Read O-ostmann-complete (48318188013) with the resumed second attempt.
 
 ## End
-- See CHANGELOG entry. `EXTERNAL_LOCK` and `LOCK` released at the final commit; heartbeat stopped.
+- Message to Alexander (L.2, major result): O157 DONE; O158 progress.
+- `EXTERNAL_LOCK` and `LOCK` released at the final commit; heartbeat stopped.
