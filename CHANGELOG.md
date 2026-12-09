@@ -1533,3 +1533,8 @@
 - O155: Max-Cut thm:gap (no frozen statement) closed for readers A, B, C from OpenAI's library (`runs/2026-12-05T0228Z/O/mcgapB/`, `mcgapAC/`: `MCGap.gap_core`, edge bound, normalisation, generators `genComp`/`genEComp`, glue); O-mcgap-b PASSED with leanchecker 4/4; O-mcgap-a, O-mcgap-c dispatched.
 - O155: reader C's VC gap (`O/vcC/`), Min-UnCut main for A and C (`O/muA/`, `O/muC/`), DFVS main for A and C (`O/dfvsA/`, `O/dfvsC/`) closed from frozen statements; five lines dispatched. O-ugc-c, O-vc-gapa PASSED 4/4.
 - Tools (annex LIV): `scripts/external/fetch_build.sh`, `pin_compile.sh`; `check_manifest.py` checks challenge imports of extra files; PROMPT working note. Run README `runs/2026-12-05T0228Z/README.md`. Lock released.
+
+## 2026-12-09T0028Z (scheduled; took the dead `EXTERNAL_LOCK` and `LOCK` at 00:33Z; no run since 2026-12-05 05:10Z)
+- O155: reader C's and reader A's `reading_minuncut_2cnf` and reader C's `reading_maxcut_main` closed in Lean (`runs/2026-12-09T0028Z/O/mu2cnfC/`, `mu2cnfA/`, `maxcutC/`); every O155 reading of the three readers is closed; lines O-minuncut-2cnfa, O-minuncut-2cnfc, O-maxcut-c dispatched; O-minuncut-capxc re-dispatched (expired artifact).
+- Replays read (12 lines PASSED 4/4); run 0228Z's late closures recorded in the O155 row; status page regenerated.
+- Tools (annex LIV): `rerun_lost.sh` RE-DISPATCH on expired artifacts, pipefail-safe greps (also `restore_checked_build.sh`), `start_run.sh` late-commit listing, PROMPT working note. Run README `runs/2026-12-09T0028Z/README.md`.

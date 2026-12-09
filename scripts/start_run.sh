@@ -45,6 +45,19 @@ if [ -f LOCK ]; then
   fi
 fi
 
+# Run 2026-12-09T0028Z (annex LIV): run 2026-12-05T0228Z wrote its README and records at 04:23Z, kept working, closed
+# eight more readings and committed them (04:35Z-05:10Z), then its session ended holding both locks; its README said
+# "lock released" and EXTERNAL_O.md never mentioned the later closures. For every dead lock holder WITH a README, list
+# its commits after the last commit that touched that README (heartbeats excluded): those results are unrecorded.
+for lf in LOCK EXTERNAL_LOCK; do
+  [ -f "$lf" ] || continue
+  lrun="$(grep -o 'Run 20[0-9-]*T[0-9]*Z' "$lf" | head -1 | cut -d' ' -f2)"
+  [ -n "$lrun" ] && [ -f "runs/$lrun/README.md" ] || continue
+  last="$(git log -1 --format=%H -- "runs/$lrun/README.md")"
+  late="$(git log --format='%h %s' "$last"..origin/main --grep="Run $lrun" | grep -v heartbeat | cut -c1-160)"
+  [ -n "$late" ] && { echo "== $lf holder $lrun committed after its README (unrecorded results: add them to the records)"; echo "$late"; }
+done
+
 # Run 2026-12-03T1028Z (annex LIV): auditor runs (48.4) may not edit the manifest, so they propose replacement lines in
 # runs/<run>/MANIFEST_LINES.txt; nothing pointed the next lock holder at them (runs 0828Z, 1028Z). List unapplied ones.
 echo "== auditor manifest lines (apply when holding EXTERNAL_LOCK, then check_manifest.py and dispatch external.yml)"
