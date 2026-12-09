@@ -1,0 +1,32 @@
+diff --git a/scripts/external/replay.sh b/scripts/external/replay.sh
+index 3750c300..f1301410 100755
+--- a/scripts/external/replay.sh
++++ b/scripts/external/replay.sh
+@@ -238,6 +238,7 @@ run_leanchecker() {
+   LC_JOBS=${LC_JOBS:-$(nproc)}
+   LC_TIMEOUT=${LC_TIMEOUT:-1800}
+   LC_MIN_AVAIL_MB=${LC_MIN_AVAIL_MB:-1200}
++  LC_MAX_SWAP_MB=${LC_MAX_SWAP_MB:-2000}
+   ALL_MODS="$*"
+   LC_TOTAL=$(printf '%s\n' $ALL_MODS | wc -l)
+   mkdir -p lc_logs lc_running; : > lc_failed_batches.txt; : > lc_done.txt; rm -f lc_running/*
+@@ -261,10 +262,17 @@ run_leanchecker() {
+       if [ $((n % 30)) = 0 ]; then
+         echo "leanchecker heartbeat: MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
+       fi
+-      if [ "$avail" -lt "$LC_MIN_AVAIL_MB" ]; then
++      # Run 2026-12-09T1028Z (auditor proposal, annex LIV): T2-zeta23 shard 4 lost its runner twice (jobs
++      # 145282720704 and 148206796566) with two heavy batches in parallel and 5-11 GB of swap in use while
++      # MemAvailable stayed above LC_MIN_AVAIL_MB until the end. Swap in use while several leanchecker processes
++      # run means the parallel phase has outgrown RAM: kill the largest, so its batch goes to the one-at-a-time
++      # retry (where swap is allowed, since nothing else competes for RAM).
++      swap=$(free -m | awk '/^Swap:/{print $3}') || swap=0
++      nlc=$(ps -C leanchecker -o pid= 2>/dev/null | wc -l) || nlc=0
++      if [ "$avail" -lt "$LC_MIN_AVAIL_MB" ] || { [ "$nlc" -gt 1 ] && [ "${swap:-0}" -gt "$LC_MAX_SWAP_MB" ]; }; then
+         pid=$(ps -C leanchecker -o pid=,rss= --sort=-rss 2>/dev/null | awk 'NR == 1 {print $1}') || pid=""
+         if [ -n "$pid" ]; then
+-          echo "leanchecker watchdog: MemAvailable ${avail} MB < ${LC_MIN_AVAIL_MB} MB: killing pid $pid (rss $(ps -o rss= -p "$pid" 2>/dev/null) kB); running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
++          echo "leanchecker watchdog: MemAvailable ${avail} MB (min ${LC_MIN_AVAIL_MB}), swap used ${swap} MB with ${nlc} leanchecker processes (max ${LC_MAX_SWAP_MB} when parallel): killing pid $pid (rss $(ps -o rss= -p "$pid" 2>/dev/null) kB); running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
+           kill -9 "$pid" 2>/dev/null || true
+           sleep 5
+         fi

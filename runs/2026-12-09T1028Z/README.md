@@ -1,4 +1,4 @@
-Working on (11:15Z): records (README, CHANGELOG append); done: O156 DONE proposal, O157 KMS-convention lemma, O156 post-verdict comparison. NOT the holder's reading closures.
+Working on (11:30Z): finished; done: leanchecker swap-watchdog patch (proposal), O156 DONE proposal, O157 KMS-convention lemma, O156 post-verdict comparison. NOT the holder's reading closures.
 
 # Run 2026-12-09T1028Z
 
@@ -35,6 +35,8 @@ The three blind readers copied the paper's KMS definition (`F t = ω(A τ_t B)`,
   - Stays as written: `Laughlin.mainTarget_proved` states 1/100 (disclosed in scope document 269, covered at 1/25 by `LaughlinGap`); the stability theorem has no Lean statement (disclosed). Statement level only: the argument is OpenAI's, replayed by two kernels.
 - **O-heisenberg (bare line, O157):** leanchecker shard 3 (job 148224849629, re-run at 10:31Z by `start_run.sh` after a lost runner) completed **success**; with the replay job (148224851494) and shards 1, 2, 4, the bare line is PASSED in full (match, axioms, nanoda, leanchecker 4/4). The O157 row still needs the closures' coverage.
 - **O156 post-verdict comparison** (section below) for the O156 row, and a correction to auditor run 0628Z's README, which said that for N ≥ 5 the smallest planar eigenvalue "first appears 4–5 units of degree below the Laughlin degree": for N = 7 it keeps falling above it (0.413148 at L = 60, 0.411129 at L = 62, 0.410151 at L = 64, 0.409899 at L = 66, Laughlin degree 63). Keep the 0628Z file as written; cite this run.
+
+- **CI repair (annex LIV), patch `proposals/lc_swap_watchdog.patch` for `scripts/external/replay.sh`.** T2-zeta23's leanchecker shard 4 has lost its runner twice in the same place: job 145282720704 (2026-12-04, run 47330185594) and job 148206796566 (today, run 48229158924). Both times two heavy batches ran in parallel (`Zeta23.LinAlg.RankTrace Zeta23.MV` beside `Zeta23.MV.Final Zeta23.PiFacts`), swap reached 5-11 GB, and the runner received a shutdown signal; the watchdog only looks at MemAvailable (< 1200 MB), which stayed above that until the end on 12-04 and fired too late today. The patch also kills the largest leanchecker when swap use exceeds `LC_MAX_SWAP_MB` (default 2000) **while more than one leanchecker process runs**, so the batch goes to the existing one-at-a-time retry, where swap is allowed. Nothing is passed that leanchecker did not finish (the retry still fails the judge on any non-zero exit). Tested here: `bash -n`, and a stub test with two fake `leanchecker` processes: threshold −1 kills one and leaves the last alive (the `> 1` guard), threshold 2000 kills none (swap is 0 in this session, so the real swap path is not exercised). Then re-dispatch T2-zeta23. 
 
 ## O156 post-verdict comparison (read after this run's DONE proposal was pushed at 10:46Z; every O156 reading and closure was committed by 07:13Z)
 
