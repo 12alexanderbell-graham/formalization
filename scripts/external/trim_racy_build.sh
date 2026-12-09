@@ -12,6 +12,19 @@ set -euo pipefail
 B=$1; WIN=$2
 lib="$B/lib/lean"
 [ -d "$lib" ] || { echo "trim: no $lib"; exit 0; }
+# Run 2026-12-09T1828Z (annex LIV): on GitHub the old-format artifact arrives through actions/download-artifact, which
+# resets every file time to the download, so the time window below dropped all 376 restored modules of O-planarpacking
+# (run 48350353940: "dropped 376 ... 0 kept") and the resume did nothing. When `lean` is available, check contents
+# instead: drop exactly the modules whose .olean does not hash to the value Lake recorded (`verify_build.lean`,
+# Lake.Hash.ofByteArray = <stem>.olean.hash). A half-written .olean fails that check whatever its time.
+HERE=$(cd "$(dirname "$0")" && pwd)
+if command -v lean > /dev/null 2>&1 && out=$(lean --run "$HERE/verify_build.lean" "$lib" 2> /dev/null) && echo "$out" | grep -q '^checked '; then
+  n=0
+  while IFS= read -r stem; do rm -f "$stem".*; n=$((n + 1)); done < <(echo "$out" | awk '/^BAD /{print $2}')
+  echo "trim (content check): $(echo "$out" | tail -1); dropped $n module(s); $(find "$lib" -name '*.olean' | wc -l) kept"
+  exit 0
+fi
+echo "trim: content check unavailable (no lean); falling back to the time window"
 newest=$(find "$lib" -name '*.olean' -printf '%T@\n' | sort -n | tail -1)
 [ -n "$newest" ] || { echo "trim: no .olean"; exit 0; }
 cut=$(( ${newest%.*} - WIN ))
