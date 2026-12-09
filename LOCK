@@ -1,2 +1,2 @@
-Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 17:01Z. Remove at end.
-Now: O159 wave 1 (workers: referee; DGiry; DJunk since 16:49Z) (17:01Z)
+Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 17:16Z. Remove at end.
+Now: O159 wave 2 (workers: DMeas, DHierB, DModelB since 17:10Z) (17:16Z)

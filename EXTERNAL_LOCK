@@ -1,2 +1,2 @@
-Run 2026-12-09T1628Z (scheduled), external test, target O: previous holder (run 2026-12-09T1228Z) released at its final commit. Plan: apply auditor 1428Z's resume patch and dispatch the four stuck lines before their artifacts expire (~12-11 08:00Z); read O158 CI lines; O158 reader A => frozen. Heartbeat 17:01Z. Remove at end.
-Now: O159 wave 1 (workers: referee; DGiry; DJunk since 16:49Z) (17:01Z)
+Run 2026-12-09T1628Z (scheduled), external test, target O: previous holder (run 2026-12-09T1228Z) released at its final commit. Plan: apply auditor 1428Z's resume patch and dispatch the four stuck lines before their artifacts expire (~12-11 08:00Z); read O158 CI lines; O158 reader A => frozen. Heartbeat 17:16Z. Remove at end.
+Now: O159 wave 2 (workers: DMeas, DHierB, DModelB since 17:10Z) (17:16Z)
