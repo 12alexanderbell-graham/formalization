@@ -1,14 +1,25 @@
-Working on (21:15Z): records; replays O-boltzmann-c (leanchecker), -a, -a2, -b2, -all running.
+Working on (22:40Z): final records; O-boltzmann-all and -b2 leanchecker shard 4 running.
 
 # Run 2026-12-09T1828Z
 
 Role: started at 18:28Z as 48.4 auditor under run 2026-12-09T1628Z's locks (heartbeat 18:17Z). That run released both locks at 19:05Z (f839b53e); this run took `LOCK` and `EXTERNAL_LOCK` at 19:39Z (440afbcf) and is the target-O holder from then on.
 
-**THE RESULT:** part 3 (the gates on AI science the program did not make). O6, OpenAI's square-difference power saving, was NOT DONE only because our second kernel (nanoda) ran out of memory on it. This run found the cause in nanoda, not in OpenAI's proof, and fixed it in the replay.
+**THE RESULT:** parts 2 and 3 (the gates on AI science the program did not make).
+- O6: NOT DONE only because our second kernel (nanoda) ran out of memory. The cause was in nanoda, not in OpenAI's proof, and the fix is in the replay. O6 is now DONE.
+- O160 (Boltzmann nonuniqueness): the statement check is closed in Lean against three blind readings: two equivalences up to a named strengthening, and one implication. That took 38 modules in six waves of parallel workers.
+- The replay's build resume was broken by file times. It is fixed with a content check.
 
-**What can a scientist now trust without checking it themselves, that they could not before?** (1) OpenAI's square-difference power saving (O6) is now DONE at statement level: match, standard axioms, leanchecker 4/4 and a second kernel, nanoda with a 20-line fix. CI run 48389984626: 67,032 declarations, coverage COMPLETE. (2) For O160 (Boltzmann nonuniqueness), OpenAI's frozen statement is proved in Lean to imply blind reader C's reading of the paper's theorem, clause by clause. It was compiled at the pin; its CI replay is dispatched.
+**What can a scientist now trust without checking it themselves, that they could not before?**
+1. **O6:** OpenAI's square-difference power saving is DONE at statement level. Run 48389984626 passed match, standard axioms, leanchecker 4/4, and a second kernel: nanoda with a 20-line fix, named as such.
+2. **O160:** OpenAI's frozen Lean statement of Boltzmann nonuniqueness is checked against two independent blind readings of the paper's theorem, A (Opus) and B2 (Sonnet).
+   - Each reading is proved in Lean equivalent to the frozen statement with one condition dropped (`ClosureBz.ClosureB2b.summary`).
+   - The dropped condition requires the two solutions to differ inside the common early interval, which the paper's remark supports. That makes the frozen statement stronger than the readings, not weaker.
+   - The third reading, C (Haiku), is implied.
+   - O-boltzmann-c, -a and -a2 passed everything. O-boltzmann-all and -b2 passed match, axioms, nanoda, coverage and leanchecker shards 1-3; shard 4 was running at 22:35Z.
 
-**Weakest unchecked step:** the fix is the program's own patch to the independent checker. It is small and matches the reference kernel. It is tested on the full O6 export and on one small test with two mutants, but not on the Lean Kernel Arena's soundness suite. The replay uses it only when upstream nanoda runs out of memory or time, and says so in the log.
+**Weakest unchecked step:** two steps.
+- O6's second kernel includes the program's own 20-line nanoda patch. It is tested on the full export and on one small test with two mutants, but not on the Lean Kernel Arena's soundness suite.
+- For O160, whether the paper's theorem means the solutions differ inside the early interval [0,T] (frozen) or at some time (readers A and B2) is a judgment on the source. Lean proves the two statements differ exactly by that condition.
 
 ## Environment
 - Repo reachable; `add_repo` not exposed, clone present (detached; `start_run.sh` reset it to origin/main). Lean 4.35.0 (repo), and OpenAI's pin built locally (Lean 4.34.1, Mathlib d13f23b; openai/math at 3344da5, sparse checkout of `lean/`). 2 cores, 7 GB.
@@ -57,7 +68,6 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 
 ## Next
 - Read the leanchecker of O-boltzmann-c (48395739684), and the replays of O-boltzmann-a (48398587376), -a2 (48400533536) and -b2 (48404705939). If all pass, O160's statement verdict can be written: frozen ⟺ A plus F14, frozen ⇒ C, with B vacuous and B2 still unread.
-- O-erdosap (48351406541): the replay job ended in failure before 20:45Z, and its leanchecker shards were running. Read its log (it returned HTTP 404 while the run was still in progress) for "resumed from run" and the cause. Read O-planarpacking, O-mub and O-sunflower as well.
+- **The four stuck lines:** O-planarpacking (48350353940) resumed from 48212466312's old-format artifact. Then `trim_racy_build.sh` dropped all 376 restored modules ("0 kept"), because `actions/download-artifact` resets file times. The replay rebuilt from zero and timed out at 320 minutes again. Fixed: the trim now checks each `.olean` against Lake's recorded hash (`scripts/external/verify_build.lean`). In a local test it dropped exactly 2 corrupted modules of 81 with all times reset. O-planarpacking is re-dispatched as 48415876348; it resumes from 48350353940's artifact (779 MB, quiescent tar format). O-erdosap (48351406541): its replay job ended in failure. The log returned HTTP 404 here, so its cause is unread; it most likely went the same way as O-planarpacking. O-mub and O-sunflower were still running. Read all four, and re-dispatch each as its run ends (one per dispatch).
 - The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
 - O160: read O-boltzmann-all (48406465904; replay, coverage, leanchecker 4/4) and write the statement verdict (DONE at statement level if everything passes, naming the [0,T] strengthening), then the post-verdict comparison (blind rule lifted only after the verdict).
-- Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.
