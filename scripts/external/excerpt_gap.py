@@ -3,7 +3,8 @@
 (run 2026-12-09T2228Z; found by the sampled re-audit of O85: Theorem 1.2 of the manuscript sits after the
 excerpt's last line, has no blind reading and no frozen statement, and the verdict row says nothing).
 
-  python3 excerpt_gap.py <families.tsv> <openai/math clone>
+  python3 scripts/external/excerpt_gap.py <families.tsv> <openai/math clone>   (families.tsv of run 2026-12-09T2228Z: runs/2026-12-09T2228Z/excerpt_gap/)
+  For a new brief: one line for the family (OID, scope doc, family folder with sources/, paper dirs), before committing it.
 
 families.tsv: OID, scope doc, family folder (with sources/), paper directories (space separated).
 For each family: every theorem/corollary/proposition-like environment of the introduction (the section titled
