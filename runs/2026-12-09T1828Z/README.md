@@ -1,4 +1,4 @@
-Working on (19:55Z): lock holder since 19:39Z. O6 (O-sqdiff) re-dispatched with the nanoda fix; then run 1628Z's Next (four resumed lines, O-boltzmann replays, O160 closures).
+Working on (21:10Z): records; waiting on O-boltzmann-c (48395739684) and the four resumed lines.
 
 # Run 2026-12-09T1828Z
 
@@ -6,7 +6,7 @@ Role: started at 18:28Z as 48.4 auditor under run 2026-12-09T1628Z's locks (hear
 
 **THE RESULT:** part 3 (the gates on AI science the program did not make). O6, OpenAI's square-difference power saving, was NOT DONE only because our second kernel (nanoda) ran out of memory on it. This run found the cause in nanoda, not in OpenAI's proof, and fixed it in the replay.
 
-**What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's `OAI.SquareDifference.power_saving` passes a second, independent kernel, not only Lean's own. Locally, at OpenAI's pin, nanoda with a 20-line fix accepts all 67,032 declarations of the export in 56 s, with peak memory 613 MB. The CI replay of that line is dispatched; the verdict waits for it.
+**What can a scientist now trust without checking it themselves, that they could not before?** (1) OpenAI's square-difference power saving (O6) is now DONE at statement level: match, standard axioms, leanchecker 4/4 and a second kernel, nanoda with a 20-line fix. CI run 48389984626: 67,032 declarations, coverage COMPLETE. (2) For O160 (Boltzmann nonuniqueness), OpenAI's frozen statement is proved in Lean to imply blind reader C's reading of the paper's theorem, clause by clause. It was compiled at the pin; its CI replay is dispatched.
 
 **Weakest unchecked step:** the fix is the program's own patch to the independent checker. It is small and matches the reference kernel. It is tested on the full O6 export and on one small test with two mutants, but not on the Lean Kernel Arena's soundness suite. The replay uses it only when upstream nanoda runs out of memory or time, and says so in the log.
 
@@ -41,6 +41,14 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 - Not done: the main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c. Bump it once an outside line has passed on 7aa17cf in CI (it is the judge of every push; a red judge blocks every run).
 - An auditor-phase attempt to run the Lean Kernel Arena's test suite (bugs, corner cases) on the three builds was refused by the environment's permission check. It was not retried by another route.
 
+## O160: frozen ⇒ reader C (holder phase)
+- Wave 1 (`O/boltzmann/BRIEF_WAVE1.md`, four parallel Opus workers, about 12 minutes): BTorus (S1, S2), BPieces (S7, S8, S13, S14), BTest (S9a, S10) and BFiber (S5). One brief target, `eLpNorm_one_eq`, was false for non-measurable functions. The worker proved a Vitali counterexample and the corrected form instead of weakening the target.
+- Wave 2 (`O/boltzmann/BRIEF_WAVE2.md`, five workers, about 7 minutes): BGood is the good representative. BRep runs on the lift `Xs × Vel` with the indicator of the cube, then is pulled back by `lowerP`, giving `Ft` Borel and equal to `F t` a.e. for every t ≥ 0. BClauseA, BClauseB, BCollA and BRenorm cover every clause of reader C's `IsAdmissible` and `reading_main`.
+- Assembly `BClosureC.readerC_of_frozen : FrozenStmt → ReaderCStmt`. Both propositions are checked equal to the theorems' types by `type_of%`. It compiled at the pin with standard axioms. Line O-boltzmann-c (48395739684).
+- Still open for O160: C ⇒ frozen is blocked by the referee's two findings (C has no local mass, and its distinctness is ∃ t ≥ 0). Also open: frozen ⇒ A, A ⇒ frozen′ and reader B2.
+
 ## Next
-- Read the O-sqdiff dispatch: look for `nanoda (let-fvar patch): OK` in the replay job, then write O6's verdict, naming the patched checker.
+- Read O-boltzmann-c (48395739684): replay, coverage and leanchecker; then update row O160.
+- The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
+- O160: frozen ⇒ A, then A ⇒ frozen′ (referee section 3; reuse BTorus/BGood/BTest/BFiber, plus S11 and S12 and `EuclideanSpace` positions), and reader B2.
 - Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.
