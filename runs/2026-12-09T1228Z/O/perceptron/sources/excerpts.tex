@@ -1,0 +1,74 @@
+% Excerpt of preprints/The-free-energy-of-the-spherical-random-perceptron-September-24-2026/build (openai/math 3344da5): paper.tex sha256 468da5cd5b5c74d9 lines 24-95; verbatim.
+% --- paper.tex lines 24-95
+\author{OpenAI}
+\date{September 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exact variational formula for the limiting pressure of the spherical
+random perceptron with an arbitrary bounded continuous single-pattern potential.
+The formula holds at every fixed positive density and inverse temperature,
+with convergence in expectation and in probability.
+\end{abstract}
+
+\section{Introduction and statement}
+The spherical perceptron is a model of random constraints on a vector of fixed
+length. Its partition function measures the spherical volume of configurations
+weighted by their responses to independent random patterns. The question here
+is whether the pressure has an exact variational description for every fixed
+density and temperature, even when the single-pattern reward has no convexity,
+concavity, or symmetry.
+
+Let $\alpha,\beta>0$, let $\phi\in C_b(\R;\R)$, and put $M_N=\lfloor\alpha N\rfloor$.
+For independent standard Gaussian vectors $g^1,\ldots,g^{M_N}\in\R^N$, define
+\[
+ S_N=\{x\in\R^N:\|x\|^2=N\},\qquad
+ H_N(x)=\sum_{a=1}^{M_N}\phi\left(\frac{g^a\cdot x}{\sqrt N}\right),
+ \qquad
+ p_N=\frac1N\log\int_{S_N}e^{\beta H_N(x)}\,d\sigma_N(x),
+\]
+where $\sigma_N$ is the uniform \emph{probability} measure. The sign convention is
+positive log-partition pressure; the physical free energy per coordinate is
+$-p_N/\beta$.
+
+Write $\U$ for the nondecreasing measurable functions $m:[0,1]\to[0,1]$ and set
+\[
+ D_m(t)=\int_t^1m(s)\,ds,\qquad
+ S(m)=\frac12\int_0^1\left(\frac1{D_m(t)}-\frac1{1-t}\right)dt.
+\]
+This is a nonnegative extended integral, with $1/0=+\infty$. For $f=\beta\phi$,
+let
+\[
+ V_f(m)=\sup_v\E_B\left[
+ f\left(B_1+\int_0^1m(t)v_t\,dt\right)
+ -\frac12\int_0^1m(t)v_t^2\,dt\right],
+\]
+where $B$ is standard Brownian motion with its usual filtration and the supremum
+is over progressively measurable real controls of finite expected displayed
+cost. This definition applies to bounded continuous $f$ without terminal
+smoothness assumptions. In particular, $|V_f(m)|\le\|f\|_\infty$.
+
+\begin{theorem}\label{thm:main}
+For every $\alpha,\beta>0$ and every $\phi\in C_b(\R;\R)$,
+\[
+ \lim_{N\to\infty}\E p_N
+ =\inf_{m\in\U}\{\alpha V_{\beta\phi}(m)+S(m)\}
+ =:\mathcal P(\alpha,\beta,\phi),
+ \qquad
+ p_N\xrightarrow{\mathbb P}\mathcal P(\alpha,\beta,\phi).
+\]
+Trials of infinite entropy have value $+\infty$. No condition that $m=1$ near
+$1$ is imposed.
+\end{theorem}
+
+The probability normalization of $\sigma_N$ gives the elementary bounds
+\[
+ \alpha\E f(G)\le\mathcal P(\alpha,\beta,\phi)
+       \le\alpha\log\E e^{f(G)},\qquad
+ f=\beta\phi,\quad G\sim N(0,1).
+\]
+At finite $N$, Jensen's inequality inside the spherical integral gives
+$\E p_N\ge(M_N/N)\E f(G)$; applying it instead to the outer logarithm
+gives $\E p_N\le(M_N/N)\log\E e^{f(G)}$.
+For a constant potential $\phi\equiv c$, both bounds coincide at
+$\mathcal P=\alpha\beta c$.
