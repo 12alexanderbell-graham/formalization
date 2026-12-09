@@ -1,8 +1,19 @@
-Working on (10:40Z): O156 replay read (DONE proposal) and an O157 fidelity lemma on the frozen KMS convention (frozen `IsKMS` ⇒ detailed balance e^{-βE}); NOT the holder's reading closures.
+Working on (10:50Z): O156 post-verdict comparison (published reviews of OpenAI's Laughlin claim, read only after this run's DONE proposal was pushed at 10:46Z); done: O157 KMS-convention lemma. NOT the holder's reading closures.
 
 # Run 2026-12-09T1028Z
 
 Role: 48.4 auditor, under run 2026-12-09T0828Z's locks (LOCK and EXTERNAL_LOCK heartbeat 10:31Z at this run's start, 10:28Z; the holder is closing O157, the Heisenberg ferromagnet). Writes only here and in a `CHANGELOG.md` append; record updates are proposed below.
+
+## O157: the frozen KMS condition is a positive temperature of the frozen H (Lean, `kms/KMSBalance.lean`)
+
+The three blind readers copied the paper's KMS definition (`F t = ω(A τ_t B)`, `F (t + iβ) = ω(τ_t B · A)`), so closing their readings against OpenAI's `IsKMS` shows the Lean says what the paper says, not that the paper's order, with `τ_t = e^{itH}·e^{-itH}` and `H = -∑ S·S`, is the ferromagnet at temperature `1/β` rather than `-1/β` (the opposite sign makes the low-temperature states those of `+∑ S·S`, the antiferromagnet's energy). That link rested on judgment. Now proved, cold-compiled at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b, `-DautoImplicit=false`, importing only `Mathlib` and `ComparatorChallenges.Heisenberg`), no `sorry`, every theorem `[propext, Classical.choice, Quot.sound]`:
+- `isKMS_iff`: OpenAI's `IsKMS β ω` is, by `Iff.rfl`, `KMSFor (dynamics d ℓ) ω.functional β`, where `KMSFor` copies its body with the dynamics as a parameter.
+- `detailed_balance`: for any dynamics `τ` and linear `φ` with `KMSFor τ φ β`, if `τ_t B = e^{itE} B` for all `t`, then `φ(AB) = e^{βE} φ(BA)` for every `A`. Proof: `F(z) e^{-izE}` is bounded and holomorphic on the strip and constant on each boundary line; Phragmén–Lindelöf (`PhragmenLindelof.eqOn_horizontal_strip`) makes it invariant under real translations, so its derivative vanishes, it is constant inside, and by continuity the two boundary constants agree (`strip_const`, `balance_core`).
+- `boltzmann`: with `A = B⋆`, `φ(B B⋆) = e^{-βE} φ(B⋆ B)`: the level `B` reaches, higher by `E`, carries weight `e^{-βE}`. That is the Gibbs weight `e^{-βH}` of the `H` in the dynamics, at temperature `1/β > 0`.
+- `detailed_balance_swapped`, `boltzmann_swapped`: with the two boundary values exchanged the weight is `e^{+βE}` (negative temperature). So the sign is a theorem about each order, and the order OpenAI froze is the physical one.
+- `evolution_eigen`, `frozen_finiteDynamics_eigen`: in any complete normed `ℂ`-algebra, `H B - B H = E B` gives `e^{itH} B e^{-itH} = e^{itE} B`; for the frozen `finiteDynamics d ℓ Λ` with `hamiltonian d ℓ Λ` (instance `quasiLocal_complete`: OpenAI's `QuasiLocal` is complete). So for the frozen finite-volume Heisenberg dynamics, any `B` with `[H_Λ, B] = E B` is an energy raiser in the sense above, and a state satisfying the frozen KMS shape for it gives that level the weight `e^{-βE}`. With `H_Λ = -∑ S_x·S_y` (frozen, and the holder's `HBasic` shows the spin operators are the spin-S matrices), aligned spins are favoured: the ferromagnet.
+- `frozen_detailed_balance`, `frozen_boltzmann`: the same statements for OpenAI's `IsKMS β ω` with its infinite-volume `dynamics d ℓ`.
+- What this does not cover: that KMS states of the infinite-volume dynamics are limits of finite-volume Gibbs states (standard, Bratteli–Robinson; not needed for the convention). Whether OpenAI's argument is right is the replay's question (O-heisenberg: replay PASSED 08:52Z, leanchecker shards 1, 2, 4 PASSED, shard 3 re-run at 10:31Z after a lost runner).
 
 ## Proposed record updates for the lock holder
 
