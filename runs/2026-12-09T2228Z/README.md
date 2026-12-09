@@ -6,7 +6,7 @@ Role: started at 22:28Z as 48.4 auditor under run 2026-12-09T1828Z's locks. That
 
 **THE RESULT:** part 3 (the gates on AI science the program did not make). First measurement of how often a target-O DONE is wrong when someone who did not write it attacks it, and the defects that attack found in our own gates, fixed.
 
-**What can a scientist now trust without checking it themselves, that they could not before?** (1) That a replay's "coverage COMPLETE" means every blind reading is proved from the frozen statement in Lean: until this run it meant only that the text `type_of% @X` appeared somewhere in a closure file, including in a bridge-conditional theorem, a refutation, a comment or a docstring. (2) OpenAI's Theorem 1.2 of the sharp-threshold paper (variance ≤ 2^17/(log n)² · total influence for every vertex-invariant Boolean function), which no challenge states and no verdict mentioned, is now read blind by three readers and closed for each from OpenAI's library theorem (replay O-variance 48430133495 PASSED match, standard axioms, nanoda, statement-level coverage 3/3; leanchecker shards queued at the end of this run). (3) O160 (Boltzmann nonuniqueness) is DONE at statement level.
+**What can a scientist now trust without checking it themselves, that they could not before?** (1) That a replay's "coverage COMPLETE" means every blind reading is proved from the frozen statement in Lean: until this run it meant only that the text `type_of% @X` appeared somewhere in a closure file, including in a bridge-conditional theorem, a refutation, a comment or a docstring. (2) OpenAI's Theorem 1.2 of the sharp-threshold paper (O85; variance ≤ 2^17/(log n)² · total influence for every vertex-invariant Boolean function), which no challenge states and no verdict mentioned, is now read blind by three readers and closed for each from OpenAI's library theorem (replay O-variance 48430133495 PASSED: match, standard axioms, nanoda, statement-level coverage 3/3, leanchecker 4/4; DONE at statement level). (3) O160 (Boltzmann nonuniqueness) is DONE at statement level.
 
 **Weakest unchecked step:** lines replayed before this run still carry the old text-level "coverage COMPLETE"; the statement-level count applies to each line only when it is next replayed. The first re-replays already found one DONE row that overstated coverage: O124 said "coverage 6/6", the Lean count is 3/6 (its abstract readings hold only modulo the disclosed d = 1, 2 cases; verdict for Theorem 1.1 unchanged, row corrected). O157 and O159 rows rest on text-level "coverage COMPLETE" and are being re-replayed.
 
@@ -35,8 +35,11 @@ So the Lean count agrees with every row read so far except O124's coverage numbe
 Run 1828Z's two lost leanchecker shards passed on re-run (48406465904 shard 4, 48404705939 shard 2); with O-boltzmann-c, -a, -a2 all green, O160 is DONE (statement level), row updated.
 
 ## Next
-- Read external.yml 48430133495's leanchecker shards (O-variance; replay already PASSED with coverage 3/3): 4/4 makes O85's Theorem 1.2 DONE (statement level).
 - Read 48431766558 (O-heisenberg-ab, -c) and 48431787979 (O-diluted-abc): O157 and O159 rows say "coverage COMPLETE" from the text check; if the Lean count is lower, correct the row (as O124) or find the closure the check misses.
 - Re-replay, a few at a time (dispatch with `only`), the DONE lines whose text analysis flagged conditional or alias-shaped closures (`done_coverage.txt`: O152, O144, O157, O159, O123, O124, O134, O138, O155 lines) so their COMPLETE is statement level; any line that drops to INCOMPLETE where its row says closed is a finding.
 - O108 auditor's R1 checked: conservative mislabel (a predicate listed as uncovered); row wording only.
 - Run 1828Z's remaining Next: the four stuck lines (O-planarpacking, O-mub, O-sunflower, O-erdosap), nanoda bump of the main judge.
+
+## End
+- Alexander notified (L.2): O160 DONE, O85 Theorem 1.2 found unrecorded and now DONE, the coverage-gate defect and its fix, the sampled false-DONE measure.
+- `LOCK` and `EXTERNAL_LOCK` released at the final commit; heartbeat stopped.
