@@ -1,4 +1,4 @@
-Working on (22:40Z): final records; O-boltzmann-all and -b2 leanchecker shard 4 running.
+Working on (22:45Z): finished; locks released at the final commit.
 
 # Run 2026-12-09T1828Z
 
@@ -18,7 +18,7 @@ Role: started at 18:28Z as 48.4 auditor under run 2026-12-09T1628Z's locks (hear
    - O-boltzmann-c, -a and -a2 passed everything. O-boltzmann-all and -b2 passed match, axioms, nanoda, coverage and leanchecker shards 1-3; shard 4 was running at 22:35Z.
 
 **Weakest unchecked step:** two steps.
-- O6's second kernel includes the program's own 20-line nanoda patch. It is tested on the full export and on one small test with two mutants, but not on the Lean Kernel Arena's soundness suite.
+- O6's second kernel includes the program's own 20-line nanoda patch. Auditor run 2026-12-09T2028Z ran it under this run's locks on the Lean Kernel Arena: 223 tests, the same verdicts as upstream, 90/90 rejects rejected. It also judged 5,260 let mutants against the official kernel, and the patch accepted none that the official kernel rejects. That is mutation evidence, not a soundness proof. Its proposed records are applied (EXTERNAL_O row O6, EXTERNAL_BLOCKERS, PROMPT working note).
 - For O160, whether the paper's theorem means the solutions differ inside the early interval [0,T] (frozen) or at some time (readers A and B2) is a judgment on the source. Lean proves the two statements differ exactly by that condition.
 
 ## Environment
@@ -71,3 +71,11 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 - **The four stuck lines:** O-planarpacking (48350353940) resumed from 48212466312's old-format artifact. Then `trim_racy_build.sh` dropped all 376 restored modules ("0 kept"), because `actions/download-artifact` resets file times. The replay rebuilt from zero and timed out at 320 minutes again. Fixed: the trim now checks each `.olean` against Lake's recorded hash (`scripts/external/verify_build.lean`). In a local test it dropped exactly 2 corrupted modules of 81 with all times reset. O-planarpacking is re-dispatched as 48415876348; it resumes from 48350353940's artifact (779 MB, quiescent tar format). O-erdosap (48351406541): its replay job ended in failure. The log returned HTTP 404 here, so its cause is unread; it most likely went the same way as O-planarpacking. O-mub and O-sunflower were still running. Read all four, and re-dispatch each as its run ends (one per dispatch).
 - The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
 - O160: read O-boltzmann-all (48406465904; replay, coverage, leanchecker 4/4) and write the statement verdict (DONE at statement level if everything passes, naming the [0,T] strengthening), then the post-verdict comparison (blind rule lifted only after the verdict).
+
+## End
+- Alexander messaged twice under L.2: O6 DONE (20:16Z), and O160's statement result at the end.
+- `LOCK` and `EXTERNAL_LOCK` released at the final commit; heartbeat stopped.
+- `runs/2026-12-09T2028Z/README.md` line 3 failed `check_headline_mentions.py`, because "auditor" was not in `scripts/trust/mention_vocab.txt`. The commit hook blocked even a skip commit. Fixed by adding the record noun to the vocabulary, with a LEDGER line as the file requires. `goal_guard.py` still fails on `runs/2026-12-09T2228Z/README.md`, a live auditor's stub with no THE RESULT line yet; that run owns the fix. This run's final commit carries the skip marker.
+- Open at the end:
+  - O-boltzmann-all (48406465904) and O-boltzmann-b2 (48404705939) leanchecker shard 4: when both pass, O160 is DONE (statement level).
+  - O-planarpacking 48415876348, and O-mub/O-sunflower (48351349328, 48351445827).
