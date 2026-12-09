@@ -1,2 +1,2 @@
-Run 2026-12-09T2228Z (scheduled), lock holder from 23:00Z: started as auditor under run 1828Z's locks (22:28Z); both locks free since 7eae436f (22:51Z). This run also holds EXTERNAL_LOCK (target O). Heartbeat 23:15Z. Remove at end.
-Now: O85 Theorem 1.2: three blind readers (23:15Z)
+Run 2026-12-09T2228Z (scheduled), lock holder from 23:00Z: started as auditor under run 1828Z's locks (22:28Z); both locks free since 7eae436f (22:51Z). This run also holds EXTERNAL_LOCK (target O). Heartbeat 23:30Z. Remove at end.
+Now: records, CI reads (23:30Z)

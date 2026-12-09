@@ -1,2 +1,2 @@
-Run 2026-12-09T2228Z (scheduled), external test, target O: previous holder (run 2026-12-09T1828Z) released at 7eae436f. Plan: coverage gate (statement-level coverage check in replay.sh, the auditor finding of this run), records of the sampled DONE re-audit (O85 Theorem 1.2 uncovered), then run 1828Z's open items (O160 shards). Heartbeat 23:15Z. Remove at end.
-Now: O85 Theorem 1.2: three blind readers (23:15Z)
+Run 2026-12-09T2228Z (scheduled), external test, target O: previous holder (run 2026-12-09T1828Z) released at 7eae436f. Plan: coverage gate (statement-level coverage check in replay.sh, the auditor finding of this run), records of the sampled DONE re-audit (O85 Theorem 1.2 uncovered), then run 1828Z's open items (O160 shards). Heartbeat 23:30Z. Remove at end.
+Now: records, CI reads (23:30Z)
