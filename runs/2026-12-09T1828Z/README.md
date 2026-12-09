@@ -1,4 +1,4 @@
-Working on (20:53Z): records; replays O-boltzmann-c, -a, -a2 running.
+Working on (21:15Z): records; replays O-boltzmann-c (leanchecker), -a, -a2, -b2, -all running.
 
 # Run 2026-12-09T1828Z
 
@@ -50,12 +50,14 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 - **What this establishes (pending the three replays):** the frozen statement is exactly reader A's reading of Theorem 1.1, plus the requirement that the two solutions already differ inside the common early interval. That extra requirement is referee caveat F14, a strengthening the paper's remark after the theorem supports. No mismatch against the paper was found.
 - Wave 5 (`BRIEF_WAVE5.md`, four workers): frozen ⇒ B2, `ClosureBz.ClosureB2.readerB2_of_frozen`. Reader B2 is the replacement for the vacuous B. The modules are B2Head, B2III, B2Coll, B2Renorm and BClosureB2. Line O-boltzmann-b2 (48404705939).
 - O-boltzmann-c (48395739684): the replay PASSED. Match covered 63 declarations with 0 differences, every closure declaration uses only standard axioms, upstream nanoda 7aa17cf was OK on 12.2 M export lines (the new pin passing on an outside line), and coverage is COMPLETE. Leanchecker was running at 21:05Z.
-- Still open for O160: C ⇒ frozen is blocked by the referee's two findings (C has no local mass, and its distinctness is ∃ t ≥ 0). B2 ⇒ frozen′ follows the pattern of A ⇒ frozen′ in wave 4.
+- Wave 6 (`BRIEF_WAVE6.md`, five workers): B2 ⇒ frozen′. The assembly is `BClosureB2b`, which proves `readerB2_iff_frozenPrime` and `summary : (A ⟺ frozen′) ∧ (B2 ⟺ frozen′) ∧ (frozen ⇒ frozen′) ∧ (frozen ⇒ C)`. Line O-boltzmann-all (48406465904) carries all 33 closure modules.
+- **O160, where the statement check stands:** the two informative blind readings, A (Opus) and B2 (Sonnet), are each equivalent in Lean to frozen′. The frozen statement is frozen′ plus "the solutions already differ inside [0,T]". That extra condition is a strengthening, so it cannot hide a weaker claim. Reader C (Haiku) is implied, but the converse fails because C's reading has no local mass. Reader B's reading was vacuous. No mismatch with the paper was found.
+- Still open for O160: the CI replays. When they pass, write the verdict.
 - **CI repair:** worker W15 found that `mk_module.sh` compiled a stale copy when its source path did not resolve, and reported that copy's results as if they were the current file's. It now fails with exit 2. Every module of this run was checked byte-identical to its compiled copy before commit.
 
 ## Next
 - Read the leanchecker of O-boltzmann-c (48395739684), and the replays of O-boltzmann-a (48398587376), -a2 (48400533536) and -b2 (48404705939). If all pass, O160's statement verdict can be written: frozen ⟺ A plus F14, frozen ⇒ C, with B vacuous and B2 still unread.
 - O-erdosap (48351406541): the replay job ended in failure before 20:45Z, and its leanchecker shards were running. Read its log (it returned HTTP 404 while the run was still in progress) for "resumed from run" and the cause. Read O-planarpacking, O-mub and O-sunflower as well.
 - The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
-- O160: B2 ⇒ frozen′ (wave 4's descent modules are the template), then write the statement verdict.
+- O160: read O-boltzmann-all (48406465904; replay, coverage, leanchecker 4/4) and write the statement verdict (DONE at statement level if everything passes, naming the [0,T] strengthening), then the post-verdict comparison (blind rule lifted only after the verdict).
 - Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.
