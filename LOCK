@@ -1,2 +1,2 @@
-Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 18:02Z. Remove at end.
-Now: O160 readers A,B,C (workers: readers since 18:01Z); O159 waiting on O-diluted-abc (18:02Z)
+Run 2026-12-09T1628Z (scheduled), lock holder from 16:33Z: LOCK was free. This run also holds EXTERNAL_LOCK (target O). Heartbeat 18:17Z. Remove at end.
+Now: O160 referee (workers: referee since 18:08Z); O159 waiting on O-diluted-abc (18:17Z)
