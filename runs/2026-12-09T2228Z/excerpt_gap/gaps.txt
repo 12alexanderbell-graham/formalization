@@ -1,0 +1,51 @@
+O85	intro statements 2	not in excerpt 1
+    theorem thm:variance preprints/A-Sharp-Threshold-Bound-for-Monotone-Graph-Properties-September-25-2026/build/sections/introduction.tex: \label{thm:variance} For every integer $n\ge2$, every Boolean function $f$ on $E_n$ invariant under vertex permutations, and every $0<p<1$, \begin{equ
+O87	intro statements 1	not in excerpt 0
+O88	intro statements 2	not in excerpt 0
+O91	intro statements 2	not in excerpt 0
+O92	intro statements 1	not in excerpt 0
+O98	intro statements 1	not in excerpt 0
+O99	intro statements 1	not in excerpt 0
+O101	intro statements 1	not in excerpt 0
+O106	intro statements 4	not in excerpt 2
+    corollary cor:homological preprints/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026/build/sections/introduction.tex: \label{cor:homological} Let $A,M$ be as in Theorem~\ref{thm:main}. For every field extension $K/k$, put $A_K=K\otimes_k A$, $M_K=K\otimes_k M$, and \[
+    corollary cor:finitistic preprints/A-counterexample-to-Tachikawas-second-conjecture-September-23-2026/build/sections/introduction.tex: \label{cor:finitistic} Let $k$ be the field in Theorem~\ref{thm:main}, let $K/k$ be any field extension, and let $\Gamma_K$ be the algebra in Corollar
+O108	intro statements 4	not in excerpt 0
+O114	intro statements 3	not in excerpt 0
+O115	intro statements 1	not in excerpt 0
+O116	intro statements 1	not in excerpt 0
+O118	intro statements 2	not in excerpt 0
+O121	intro statements 1	not in excerpt 0
+O122	intro statements 1	not in excerpt 0
+O123	intro statements 2	not in excerpt 0
+O124	intro statements 1	not in excerpt 0
+O125	intro statements 2	not in excerpt 0
+O126	intro statements 1	not in excerpt 0
+O127	intro statements 1	not in excerpt 0
+O129	intro statements 1	not in excerpt 0
+O132	intro statements 1	not in excerpt 0
+O133	intro statements 1	not in excerpt 0
+O134	intro statements 2	not in excerpt 0
+O135	intro statements 2	not in excerpt 0
+O136	intro statements 1	not in excerpt 0
+O137	intro statements 1	not in excerpt 0
+O138	intro statements 1	not in excerpt 0
+O139	intro statements 1	not in excerpt 0
+O140	intro statements 1	not in excerpt 0
+O141	intro statements 2	not in excerpt 0
+O142	intro statements 1	not in excerpt 0
+O144	intro statements 3	not in excerpt 0
+O145	intro statements 2	not in excerpt 0
+O146	intro statements 2	not in excerpt 0
+O147	intro statements 2	not in excerpt 0
+O148	intro statements 1	not in excerpt 0
+O149	intro statements 2	not in excerpt 0
+O151	intro statements 3	not in excerpt 0
+O152	intro statements 2	not in excerpt 1
+    corollary cor:sbm preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/build/sections/01-introduction.tex: \label{cor:sbm} In the model above, the following statements hold. \begin{enumerate}[label=(\roman*)] \item If $(a-b)^2\le 3(a+2b)$, then every sequen
+O155	intro statements 8	not in excerpt 0
+O156	intro statements 3	not in excerpt 1
+    theorem thm:main preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026/build/sections/01-introduction.tex: \label{thm:main} There are constants $\lambda_*>0$, $\Delta_*>0$, and $N_*<\infty$ such that, for every $N\ge N_*$, every real bounded measurable $\va
+O157	intro statements 1	not in excerpt 0
+O159	intro statements 0	not in excerpt 0
+# 45 families; introduction statements 79; not in the readers' excerpt 5
