@@ -240,7 +240,23 @@ run_leanchecker() {
   LC_MIN_AVAIL_MB=${LC_MIN_AVAIL_MB:-1200}
   LC_MAX_SWAP_MB=${LC_MAX_SWAP_MB:-2000}
   ALL_MODS="$*"
-  LC_TOTAL=$(printf '%s\n' $ALL_MODS | wc -l)
+  # Run 2026-12-09T1228Z (annex LIV): O-ostmann-complete's shards (803 modules each, job 148174559797) timed out
+  # in the first attempt at 346/803 and the second attempt started again from module 1, while the first
+  # attempt's leanchecker processes were still running (the step timeout does not kill them: the second
+  # attempt's log counted "905/803 modules" with three batches running at LC_JOBS=1). The workflow now kills
+  # the orphans before the second attempt, and with LC_RESUME=1 the modules that the first attempt finished
+  # without failure (in lc_done.txt, not in lc_failed_batches.txt) are not checked again: every module is
+  # still checked to completion once, by the same command; batches cut off mid-run are not in lc_done.txt.
+  if [ "${LC_RESUME:-0}" = 1 ] && [ -s lc_done.txt ]; then
+    tr ' ' '\n' < lc_done.txt | grep -v '^$' | sort -u > lc_done_mods.txt
+    tr ' ' '\n' < lc_failed_batches.txt 2>/dev/null | grep -v '^$' | sort -u > lc_failed_mods.txt || : > lc_failed_mods.txt
+    comm -23 lc_done_mods.txt lc_failed_mods.txt > lc_passed_mods.txt
+    before=$(printf '%s\n' $ALL_MODS | wc -l)
+    ALL_MODS=$(printf '%s\n' $ALL_MODS | grep -vxF -f lc_passed_mods.txt || true)
+    echo "leanchecker: resuming: $((before - $(printf '%s\n' $ALL_MODS | grep -c . || true))) of $before modules passed in the first attempt; checking the other $(printf '%s\n' $ALL_MODS | grep -c . || true)"
+    cat lc_passed_mods.txt > lc_passed_first_attempt.txt
+  fi
+  LC_TOTAL=$(printf '%s\n' $ALL_MODS | grep -c . || true)
   mkdir -p lc_logs lc_running; : > lc_failed_batches.txt; : > lc_done.txt; rm -f lc_running/*
   lc_batch() {
     local log="lc_logs/$1.log" t0=$SECONDS rc=0
@@ -281,7 +297,7 @@ run_leanchecker() {
   }
   export -f lc_batch lc_run; export LC_TOTAL LC_TIMEOUT
   lc_watchdog & LC_WD=$!
-  printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _ || true
+  [ "$LC_TOTAL" = 0 ] || printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _ || true
   LC_FAIL=0; LC_RETRIED=0
   for m in $(cat lc_failed_batches.txt); do
     LC_RETRIED=$((LC_RETRIED + 1))

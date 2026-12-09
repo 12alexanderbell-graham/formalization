@@ -229,5 +229,10 @@ jobs:
         timeout-minutes: 110
         run: |
           echo "first attempt: ${{ steps.lc.outcome }}; running the same shard again, one leanchecker process at a time"
+          # Run 2026-12-09T1228Z (annex LIV): the first attempt's leanchecker processes survive its step timeout
+          # (job 148174559797 counted 905/803 modules with three batches running at LC_JOBS=1): kill them first,
+          # then resume (replay.sh LC_RESUME: modules the first attempt finished without failure are not re-run).
+          pkill -9 -f 'lc_batch' || true; pkill -9 -x xargs || true; pkill -9 -x leanchecker || true; sleep 3
+          echo "leanchecker processes left: $(ps -C leanchecker -o pid= | wc -l)"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
-          LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
