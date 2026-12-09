@@ -2,6 +2,8 @@ import Mathlib
 import Readings.Laughlin
 import ComparatorChallenges.LaughlinPlanar
 
+-- Run 2026-12-09T0428Z: the "not done here" steps below were made unnecessary: `A_plane` is proved in
+-- ClosurePlanarAfin.lean through reader B's block reading (ClosurePlanarB.lean).
 /-! # Target O, Laughlin family: reader A's planar pair projector is OpenAI's `∑_p |v_p⟩⟨v_p|`
 (run 2026-12-09T0428Z).
 

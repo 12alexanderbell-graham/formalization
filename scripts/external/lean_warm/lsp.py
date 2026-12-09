@@ -8,6 +8,8 @@ How: start it once per work dir, then use chk.sh. The work dir needs a file `lea
 `<scratch dir with challenge/readings oleans>:$(cd <pin> && lake env printenv LEAN_PATH)`); LEAN_BIN names the
 toolchain's bin dir (default: the pin's v4.34.1). Advisory only: the binding check is a cold `lean` run and the replay.
   LEAN_BIN=... nohup python3 scripts/external/lean_warm/lsp.py <work dir> &      then   chk.sh <work dir> <file.lean>
+Stop it with `pkill -f "lsp.py <work dir>"` and then its `lean --server` child (`$!` after `cd ... && nohup ... &` is not
+the server's PID; a closure worker of run 2026-12-09T0428Z found that out).
 """
 import json, subprocess, sys, os, time, threading
 G = os.path.abspath(sys.argv[1])
