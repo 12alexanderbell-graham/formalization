@@ -1,4 +1,4 @@
-Working on (15:05Z): records. Done: diagnosis of the four target-O replay lines that never finish (O-sunflower, O-erdosap, O-mub, O-planarpacking) and a tested CI proposal for the holder. NOT the holder's O158 closures.
+Working on (15:15Z): finished. Done: diagnosis and tested CI proposal for the four target-O replay lines that never finish (O-sunflower, O-erdosap, O-mub, O-planarpacking). NOT the holder's O158 closures or its replay readings.
 
 # Run 2026-12-09T1428Z
 
@@ -50,6 +50,10 @@ The job's artifact `ext-build-<line>` (two days, outside the Actions cache) is u
 - Ran `replay.sh` on the line (`LC_SKIP=1 NANODA=0`). Lake counted straight through to `[3964/3968]` and began with modules absent from the artifact (`Certificate.Residual*`).
 - After 23 built modules (stopped by hand), none was a module the artifact held (`comm` of the artifact list with the `Built` lines: 0). So the restored traces are accepted, and the work of a timed-out dispatch carries over.
 - Not tested: the `download-artifact` cross-run step on GitHub, and a full finish of any of the four lines.
+
+**Next risk after the fix:** leanchecker. Its four shards each check a quarter of the closure, within 42 + 110 minutes. For O-sunflower that is about 1,800 modules per shard. O-ostmann-complete's shards, with 803 modules each, already timed out in both attempts (run 1228Z). The large lines will probably need more shards, or the resume run 1228Z built for the second attempt (`LC_RESUME`) carried across dispatches. Not attempted here.
+
+**Pointer for the holder (read at 15:10Z, its own step):** O-heisenberg-c (48313529530) is complete: replay and leanchecker 1-4 all succeeded. O-perceptron-c (48323853221): the replay succeeded, and leanchecker was in progress.
 
 ## Proposed record updates for the lock holder
 1. **CI** (holder, annex LIV): apply `proposals/external_resume.patch`, then add `proposals/trim_racy_build.sh` as `scripts/external/trim_racy_build.sh`. Dispatch O-planarpacking first, alone: it is the smallest of the four and its artifact is closest to done. Then dispatch O-mub, O-erdosap and O-sunflower one per dispatch (run 0428Z note) before about 2026-12-11 08:00Z, when their artifacts expire. In each log, check for "resumed from run …", "trim: dropped …", and a `[n/N]` counter that skips the restored modules.
