@@ -7,6 +7,7 @@
   - Replay O-heisenberg (48262213128): the challenge's 102 reachable declarations match OpenAI's (0 differences); axioms propext, Classical.choice, Quot.sound; nanoda checked 69,949 declarations (OpenAI's own config disables nanoda); leanchecker 4/4.
   - Reader A (Opus) and reader B (Sonnet) each built the quasi-local algebra, the spin operators, H_Λ, the dynamics, states, KMS and translations from the paper's introduction alone. `frozen_iff_A` and `B_of_frozen` / `frozen_of_B_boxes` prove each reading equivalent to the frozen statement (the readings put the existence of the dynamics in a separate theorem; the frozen statement asserts it, so the equivalence carries box convergence on the reader side).
   - The bridges are Lean theorems: the frozen S^z, S^±, S^x, S^y are the spin-S matrices (`HBasic`); each reader's edge sum is the frozen `volumeEdges`, each unordered edge once (`HEdges`); **the exponential inside the subtype `QuasiLocal` is the exponential in B(H)** (`HStates.coe_exp`).
+  - The KMS convention is a Lean theorem too (auditor run 1028Z, `runs/2026-12-09T1028Z/kms/KMSBalance.lean`): the frozen order of boundary values forces the Boltzmann weight e^{-βE} of the frozen H, i.e. the ferromagnet at temperature 1/β > 0.
   - That last lemma carries weight: the hostile referee (`O/heisenberg/REFEREE.md`) found exactly one way the frozen statement could be satisfied without physics (a junk exp makes the dynamics 0, every state KMS, the all-up product state a witness), and `coe_exp` rules it out.
 - **O156 (Laughlin spectral gap): DONE (statement level).** O-laughlin-fock and O-laughlin-planar PASSED match, axioms, nanoda and leanchecker 4/4 (48250268936); with run 0428Z's lines, every replay of the family passed.
 
@@ -27,7 +28,8 @@ The release's physics families after O156: the most consequential is 271, a clai
 3. Closure wave 1 (three Opus workers): `HBasic`, `HEdges`, `HStates`. Wave 2 (two Opus workers): `ClosureB`, `ClosureA`. Orchestrator: `Readings.lean`, `HFrozen.lean` (the frozen statement as a Prop, checked equal to the theorem's type by `type_of%`), coverage links, manifest line O-heisenberg-ab.
 4. Hostile referee on the frozen statement (`O/heisenberg/REFEREE.md`).
 5. Read the CI record: O156 DONE; O-ostmann-complete replay PASSED, leanchecker running (48250485751).
-6. Annex LIV: PROMPT working note (prove the subtype-exp coercion first; `-DautoImplicit=false` in reader compiles; two Lean workers at a time on 7 GB; the kernel timeout across propositionally equal subtypes).
+6. Auditor run 1028Z's proposals applied: O156 DONE with its CI record and post-verdict comparison cited; `lc_swap_watchdog.patch` applied to `replay.sh` (kill the largest leanchecker when swap > 2 GB while several run; T2-zeta23 shard 4 lost its runner twice that way).
+7. Annex LIV: PROMPT working note (prove the subtype-exp coercion first; `-DautoImplicit=false` in reader compiles; two Lean workers at a time on 7 GB; the kernel timeout across propositionally equal subtypes).
 
 ## Measure
 - O157: readings closed 0 → 2 of 3 (both equivalences); proof replay PASSED (match, axioms, nanoda, leanchecker 4/4).
