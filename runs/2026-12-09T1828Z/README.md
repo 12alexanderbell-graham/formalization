@@ -1,4 +1,4 @@
-Working on (21:10Z): records; waiting on O-boltzmann-c (48395739684) and the four resumed lines.
+Working on (22:25Z): records; replays O-boltzmann-c, -a, -a2 running.
 
 # Run 2026-12-09T1828Z
 
@@ -45,10 +45,15 @@ Locally, at the pin (export of `OAI.SquareDifference.power_saving`: 9,512,000 li
 - Wave 1 (`O/boltzmann/BRIEF_WAVE1.md`, four parallel Opus workers, about 12 minutes): BTorus (S1, S2), BPieces (S7, S8, S13, S14), BTest (S9a, S10) and BFiber (S5). One brief target, `eLpNorm_one_eq`, was false for non-measurable functions. The worker proved a Vitali counterexample and the corrected form instead of weakening the target.
 - Wave 2 (`O/boltzmann/BRIEF_WAVE2.md`, five workers, about 7 minutes): BGood is the good representative. BRep runs on the lift `Xs × Vel` with the indicator of the cube, then is pulled back by `lowerP`, giving `Ft` Borel and equal to `F t` a.e. for every t ≥ 0. BClauseA, BClauseB, BCollA and BRenorm cover every clause of reader C's `IsAdmissible` and `reading_main`.
 - Assembly `BClosureC.readerC_of_frozen : FrozenStmt → ReaderCStmt`. Both propositions are checked equal to the theorems' types by `type_of%`. It compiled at the pin with standard axioms. Line O-boltzmann-c (48395739684).
-- Still open for O160: C ⇒ frozen is blocked by the referee's two findings (C has no local mass, and its distinctness is ∃ t ≥ 0). Also open: frozen ⇒ A, A ⇒ frozen′ and reader B2.
+- Wave 3 (`BRIEF_WAVE3.md`, five workers): frozen ⇒ A, `ClosureBz.ClosureA.readerA_of_frozen`. The modules are ATorus (reader A's periodic lift), AClauseA, AClauseIII (local mass through Fubini), ACollA, ARenorm and BClosureA. Line O-boltzmann-a (48398587376).
+- Wave 4 (`BRIEF_WAVE4.md`, five workers): A ⇒ frozen′. Frozen′ is the frozen statement with distinctness at some t ≥ 0, the referee's recommendation. The reader's solution is descended by `torusRepresentative`, and every field of `AdmissibleGlobal` and `StrongEarly` is proved (DBasic, DCons, DColl, DRenorm, DMass). DRenorm extends a frozen `Renormalization` to a C¹ function on ℝ by integrating the extended derivative. Assembly: `ClosureBz.ClosureA2.readerA_iff_frozenPrime : ReaderAStmt ↔ FrozenPrime`. Line O-boltzmann-a2 (48400533536).
+- **What this establishes (pending the three replays):** the frozen statement is exactly reader A's reading of Theorem 1.1, plus the requirement that the two solutions already differ inside the common early interval. That extra requirement is referee caveat F14, a strengthening the paper's remark after the theorem supports. No mismatch against the paper was found.
+- Still open for O160: C ⇒ frozen is blocked by the referee's two findings (C has no local mass, and its distinctness is ∃ t ≥ 0). Reader B2 replaces the vacuous B.
+- **CI repair:** worker W15 found that `mk_module.sh` compiled a stale copy when its source path did not resolve, and reported that copy's results as if they were the current file's. It now fails with exit 2. Every module of this run was checked byte-identical to its compiled copy before commit.
 
 ## Next
-- Read O-boltzmann-c (48395739684): replay, coverage and leanchecker; then update row O160.
+- Read O-boltzmann-c (48395739684), O-boltzmann-a (48398587376) and O-boltzmann-a2 (48400533536): replay, coverage and leanchecker. If all pass, O160's statement verdict can be written: frozen ⟺ A plus F14, frozen ⇒ C, with B vacuous and B2 still unread.
+- O-erdosap (48351406541): the replay job ended in failure at about 22:20Z, and its leanchecker shards were running. Read its log (it returned HTTP 404 while the run was still in progress) for "resumed from run" and the cause. Read O-planarpacking, O-mub and O-sunflower as well.
 - The main judge's nanoda (`scripts/nanoda_checked.sh`) is still at 8de7e0c; bump it to 7aa17cf once outside lines keep passing on it.
-- O160: frozen ⇒ A, then A ⇒ frozen′ (referee section 3; reuse BTorus/BGood/BTest/BFiber, plus S11 and S12 and `EuclideanSpace` positions), and reader B2.
+- O160: reader B2 (`O/boltzmann/B2/`; check it against the trivial witness first, as the referee did for B).
 - Run 1628Z's Next: the four resumed lines (O-planarpacking 48350353940, O-mub 48351349328, O-erdosap 48351406541, O-sunflower 48351445827), O-boltzmann replays (48374888263, 48381408004), and the O160 closures in the referee's order.
