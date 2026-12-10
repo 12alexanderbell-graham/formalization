@@ -12,6 +12,13 @@ set -uo pipefail
 mod=$1; file=$2; S=${S:-/tmp/pin_scratch}; rel=${mod//.//}
 : "${PIN:?set PIN to a pin_env.sh project}"; : "${ART:?set ART to a fetch_build.sh directory}"
 export PATH="$HOME/.elan/bin:$PATH"
+# Run 2026-12-10T1428Z (annex LIV): a closure importing all of Mathlib plus a large outside build (O-smoothpoincare:
+# 2,546 modules) maps three olean parts per module; past vm.max_map_count (65530 in this container) Lean fails with
+# "failed to read file '<some Mathlib>.olean.private'", which reads like a broken cache (one run rebuilt that module
+# for nothing). Raise the limit when allowed, otherwise say so.
+if [ "$(cat /proc/sys/vm/max_map_count 2>/dev/null || echo 262144)" -lt 262144 ]; then
+  sysctl -q -w vm.max_map_count=262144 2>/dev/null || echo "WARNING: vm.max_map_count < 262144 and not raisable: a large import may fail with 'failed to read file ... .olean.private'"
+fi
 LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
 TC=$(cat "$PIN/lean-toolchain"); export PATH="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin:$PATH"
 for root in "$ART"/lib/lean/*/; do

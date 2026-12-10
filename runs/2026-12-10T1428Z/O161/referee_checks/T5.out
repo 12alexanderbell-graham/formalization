@@ -1,0 +1,5 @@
+closure: 134796 constants; unsafe/partial reached: []
+kernel replay into a fresh environment: OK in 766 s
+OAI.Geometry.SmoothPoincare.smooth_dimension_four_false: present after replay; type identical to imported: true; kind thm: true
+OAI.Yamabe.exotic_four_sphere_exists: present after replay; type identical to imported: true; kind thm: true
+exit 0

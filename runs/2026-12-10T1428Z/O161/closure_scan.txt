@@ -1,0 +1,142 @@
+closure: 2545 project modules, 417326 lines
+== axiom: 0
+== sorry: 0
+== admit: 0
+== native_decide: 0
+== implemented_by/extern: 0
+== csimp: 0
+== unsafe: 0
+== opaque: 4
+  OAI.Yamabe.Fredholm.DeterminantOrientation:22: 
+  OAI.Yamabe.Fredholm.Orientation:16: 
+  OAI.Yamabe.Manifolds.Density.Integral:62: opaque selectDen (n : ℕ) :
+  OAI.Yamabe.Manifolds.Density.Integral:76: 
+== partial: 2
+  OAI.Yamabe.Manifolds.SmoothVariants:124: private partial def withArgs (m : Mode) (pr type : Expr) (xs : Array Expr)
+  OAI.Yamabe.Manifolds.SmoothVariants:172: private partial def genHyps (ctx : GenContext) (ys : Array Expr)
+== debug/skipKernel: 0
+== macro/elab/syntax: 35
+  OAI.Geometry.SmoothPoincare:12: 
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:13: 
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:16: 
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:19: 
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:22: 
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:25: 
+  OAI.Yamabe.Manifolds.Differentiate.Engine:529: 
+  OAI.Yamabe.Manifolds.Differentiate.Engine:531: syntax dyArgs := optConfig (&" only")? (" [" dyArg,* "]")?
+  OAI.Yamabe.Manifolds.Differentiate.Engine:579: 
+  OAI.Yamabe.Manifolds.Differentiate.Engine:582: 
+  OAI.Yamabe.Manifolds.Differentiate.Engine:585: 
+  OAI.Yamabe.Manifolds.Differentiate.Rules:66: 
+  OAI.Yamabe.Manifolds.Differentiate.Rules:69: 
+  OAI.Yamabe.Manifolds.Differentiate.Rules:73: 
+  OAI.Yamabe.Manifolds.Jet.Attributes:13: 
+  OAI.Yamabe.Manifolds.Jet.Attributes:16: 
+  OAI.Yamabe.Manifolds.Jet.Attributes:18: 
+  OAI.Yamabe.Manifolds.Jet.Attributes:20: 
+  OAI.Yamabe.Manifolds.Jet.Basic:171: 
+  OAI.Yamabe.Manifolds.Jet.Basic:174: 
+  OAI.Yamabe.Manifolds.Jet.Basic:178: 
+  OAI.Yamabe.Manifolds.MeasuredManifold:19: 
+  OAI.Yamabe.Manifolds.MeasuredManifold:26: macro_rules
+  OAI.Yamabe.Manifolds.MeasuredManifold:38: 
+  OAI.Yamabe.Manifolds.MeasuredManifold:43: macro_rules
+  OAI.Yamabe.Manifolds.SmoothVariants:230: 
+  OAI.Yamabe.Manifolds.SmoothVariants:232: syntax (name := aos) &"aos" (ppSpace aosMode)* : attr
+  OAI.Yamabe.Monopole.OrbitSharp:178: 
+  OAI.Yamabe.Monopole.SpinorBlocks:113: 
+  OAI.Yamabe.Sobolev.Domain:33: 
+  OAI.Yamabe.Sobolev.Domain:39: 
+  OAI.Yamabe.Sobolev.Domain:44: 
+  OAI.Yamabe.Surgery.CoframeWedgeCalculus:407: 
+  OAI.Yamabe.Surgery.CoframeWedgeCalculus:417: 
+  OAI.Yamabe.Surgery.CoframeWedgeCalculus:446: 
+== run_cmd/initialize: 16
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:46: initialize ext : SimpleScopedEnvExtension Entry (List Entry) ← registerSimpleScopedEnvExtension {
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:61: initialize registerBuiltinAttribute (attr `dy "Derivative computation rule" fun stx => do
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:64: initialize registerBuiltinAttribute (attr `dy_op "Differentiation operator" fun stx => do
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:68: initialize registerBuiltinAttribute (attr `dy_abbrev "Differentiation operator wrapper" fun _ =>
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:71: initialize registerBuiltinAttribute (attr `dy_chain "Chain rule" fun stx => do
+  OAI.Yamabe.Manifolds.Differentiate.Attributes:74: initialize registerBuiltinAttribute (attr `dy_eval "Function evaluation differentiation rule" fun stx => do
+  OAI.Yamabe.Manifolds.Differentiate.Engine:41: initialize registerTraceClass `dy
+  OAI.Yamabe.Manifolds.Differentiate.Engine:42: initialize registerTraceClass `dy.tryRule
+  OAI.Yamabe.Manifolds.Differentiate.Engine:43: initialize registerTraceClass `dy.rules
+  OAI.Yamabe.Manifolds.Jet.Attributes:69: initialize ext : SimpleScopedEnvExtension Entry Data ← registerSimpleScopedEnvExtension {
+  OAI.Yamabe.Manifolds.Jet.Attributes:148: initialize registerBuiltinAttribute {
+  OAI.Yamabe.Manifolds.Jet.Attributes:158: initialize registerBuiltinAttribute {
+  OAI.Yamabe.Manifolds.Jet.Attributes:165: initialize registerBuiltinAttribute {
+  OAI.Yamabe.Manifolds.Jet.Attributes:177: initialize registerBuiltinAttribute {
+  OAI.Yamabe.Manifolds.Jet.Engine:19: initialize
+  OAI.Yamabe.Manifolds.SmoothVariants:234: initialize
+== set_option maxRecDepth/others: 739
+  OAI.AlgebraicTopology.VanKampen.StarCover:90: set_option backward.isDefEq.respectTransparency false in
+  OAI.AlgebraicTopology.VanKampen.StarCover:97: set_option backward.isDefEq.respectTransparency false in
+  OAI.AlgebraicTopology.VanKampen.UniversalProperty:30: set_option backward.isDefEq.respectTransparency false in
+  OAI.Analysis.Sard.RankZero:65: set_option backward.isDefEq.respectTransparency false in
+  OAI.Yamabe.AntiSelfDual.Adjoint:13: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.AntiSelfDual.Algebra:15: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.AntiSelfDual.Operators:25: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.AntiSelfDual.Plane:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.AntiSelfDual.Round:14: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.DirichletLaplacian:29: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.TransmissionAlgebra:15: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.TransmissionCut:19: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.TransmissionFlat:15: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.TransmissionGluing:31: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Boundary.TransmissionIndex:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.CharacteristicForms:14: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.Charge:22: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.ChargeInsertion:12: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.ChargeNormalization:14: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.ChargeSplitting:30: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.ChernWeil:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.CurvaturePairing:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.FillingCharge:21: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.FrameExtension:22: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.GaugeEquivalence:22: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.GeneratingClutches:15: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.SeamBijection:19: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Clutching.Transgression:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.BundleLaplacian:29: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.CanonicalCompactification:37: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.ChargeDrop:27: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.Compactification:17: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.CompactnessHypotheses:12: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.ConfigurationSources:19: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.ConfigurationVanishing:25: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.ConfigurationVanishing:56: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.EvaluatedProbes:15: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.FiniteChartCover:16: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.FiniteForcing:10: set_option maxSynthPendingDepth 8
+  OAI.Yamabe.Continuation.FixedStratum:19: set_option maxSynthPendingDepth 8
+== class (hypothesis-carrying): 30
+  OAI.DifferentialTopology.Handles.RegularLevels:75: 
+  OAI.DifferentialTopology.Handles.RegularLevels:80: 
+  OAI.DifferentialTopology.SmoothRetracts:20: 
+  OAI.GeometricTopology.CubicalShelling.Sets:15: 
+  OAI.Yamabe.Manifolds.AtlasMathlib:39: 
+  OAI.Yamabe.Manifolds.Boundary:15: 
+  OAI.Yamabe.Manifolds.Bundle.OrthogonalAction:21: 
+  OAI.Yamabe.Manifolds.Lie.Structure:44: 
+  OAI.Yamabe.Manifolds.MatrixHom:20: 
+  OAI.Yamabe.Manifolds.Model:17: 
+  OAI.Yamabe.Manifolds.Model:59: 
+  OAI.Yamabe.Manifolds.Model:94: 
+  OAI.Yamabe.Manifolds.OrthogonalAction.OrientationAction:11: 
+  OAI.Yamabe.Manifolds.ParameterDomains:23: 
+  OAI.Yamabe.Manifolds.ParameterDomains:27: 
+  OAI.Yamabe.Manifolds.SmoothBumps:13: 
+  OAI.Yamabe.Manifolds.SmoothGroupHom.SmoothHom:17: 
+  OAI.Yamabe.Manifolds.Space.Smoothness:16: 
+  OAI.Yamabe.Manifolds.Space.Smoothness:38: 
+  OAI.Yamabe.Monopole.DefectSymmetry:165: 
+  OAI.Yamabe.Sobolev.Domain:16: 
+  OAI.Yamabe.Sobolev.Domain:23: 
+  OAI.Yamabe.Sobolev.Domain:57: 
+  OAI.Yamabe.Sobolev.Domain:72: 
+  OAI.Yamabe.Sobolev.HilbertSections:35: 
+  OAI.Yamabe.Sobolev.HilbertSections:73: 
+  OAI.Yamabe.Sobolev.Order:9: 
+  OAI.Yamabe.Surgery.Pants.GeometryIdentities:32: 
+  OAI.Yamabe.Surgery.ProductGeometry.ShearForm:25: 
+  OAI.Yamabe.Uhlenbeck.BlockDirac:245: 

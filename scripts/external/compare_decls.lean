@@ -35,6 +35,54 @@ def kindOf : ConstantInfo → String
   | .opaqueInfo _ => "opaque" | .quotInfo _ => "quot" | .inductInfo _ => "inductive"
   | .ctorInfo _ => "ctor" | .recInfo _ => "rec"
 
+
+/-- Axioms reached from `root` by walking every type and value directly (run 2026-12-10T1428Z, annex LIV).
+`collectAxioms` (Lean ≥ 4.3x) does not walk imported bodies: it reads per-module axiom lists that each module's
+own build wrote into its .olean (`exportedAxiomsExt`), so the axiom line of an outside replay rested on data the
+outside build produced. This walk reads the bodies themselves (private level: theorem bodies of `module` files are
+visible) and also reports constants it cannot find (a missing body is a failure, not a pass). -/
+def walkAxioms (env : Environment) (root : Name) : Array Name × Array Name × Nat := Id.run do
+  let env := env.setExporting false
+  let mut seen : NameSet := {}
+  let mut work : Array Name := #[root]
+  let mut axs : Array Name := #[]
+  let mut missing : Array Name := #[]
+  while h : work.size > 0 do
+    let c := work.back
+    work := work.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    match env.find? c with
+    | none => missing := missing.push c
+    | some ci =>
+      let mut es : Array Expr := #[ci.type]
+      match ci with
+      | .axiomInfo _ => axs := axs.push c
+      | .thmInfo v => es := es.push v.value
+      | .defnInfo v => es := es.push v.value
+      | .opaqueInfo v => es := es.push v.value
+      | .inductInfo v => work := work ++ v.ctors.toArray ++ v.all.toArray
+      | .ctorInfo v => work := work.push v.induct
+      | .recInfo v => work := work ++ v.all.toArray
+      | .quotInfo _ => pure ()
+      for e in es do
+        for d in e.getUsedConstants do
+          unless seen.contains d do work := work.push d
+  return (axs, missing, seen.size)
+
+def checkWalk (env : Environment) (c : Name) (cached : Array Name) : IO Nat := do
+  let (axs, missing, n) := walkAxioms env c
+  let std := [``propext, ``Classical.choice, ``Quot.sound]
+  let extra := axs.toList.filter fun a => !std.contains a
+  IO.println s!"'{c}' axioms by direct walk ({n} constants): {axs.toList}"
+  let mut bad := 0
+  if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS (walk) {c}: {extra}"; bad := bad + 1
+  if missing.size != 0 then IO.println s!"MISSING CONSTANTS (walk) {c}: {missing.toList.take 10}"; bad := bad + 1
+  let a := axs.toList.mergeSort (fun x y => Name.quickLt x y || x == y)
+  let b := cached.toList.mergeSort (fun x y => Name.quickLt x y || x == y)
+  if a != b then IO.println s!"AXIOM LISTS DIFFER {c}: walk {a}, collectAxioms {b}"; bad := bad + 1
+  return bad
+
 unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   match args with
@@ -128,6 +176,7 @@ unsafe def main (args : List String) : IO UInt32 := do
         let extra := ax.filter fun a => !([``propext, ``Classical.choice, ``Quot.sound].contains a)
         IO.println s!"'{t}' depends on axioms: {ax}"
         if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS {t}: {extra}"; bad := bad + 1
+        bad := bad + (← checkWalk envS t axs)
     -- supplied definitions: standard axioms only (a target statement that mentions one already pulls it
     -- into the target's axioms; this also covers a supplied definition no target value uses)
     for c in supplied do
@@ -136,6 +185,7 @@ unsafe def main (args : List String) : IO UInt32 := do
       let extra := axs.toList.filter fun a => !([``propext, ``Classical.choice, ``Quot.sound].contains a)
       IO.println s!"supplied '{c}' depends on axioms: {axs.toList}"
       if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS {c}: {extra}"; bad := bad + 1
+      bad := bad + (← checkWalk envS c axs)
     if supplied.size != 0 then
       IO.println s!"NOTE: {supplied.size} definition(s) supplied by the solution: {supplied.toList}. The targets' meaning depends on the solution's values; a blind reading must be closed against them (or for every value of the definition's type)."
     IO.println (if bad == 0 then "COMPARE OK" else s!"COMPARE FAILED: {bad}")
