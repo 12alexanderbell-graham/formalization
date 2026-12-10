@@ -1601,3 +1601,7 @@
 - **CI read:** leanchecker 4/4 on eight 0428Z lines (three lost shards re-run); sweep re-read: COMPLETE 47 families; coverage-only runs for lines the sweep missed (O151 15/15; O155 35/38, mcgap lines dispatched).
 - **Annex LIV:** `compile_closure.sh` warns when a closure passed after `--` is invisible to COVERAGE; PROMPT working note on corollaries. Records: rows O9 O42 O67 O90 O127 O142 O151 O155, LEDGER, STATE, run README `runs/2026-12-10T0628Z/README.md`.
 
+## 2026-12-10T0828Z (scheduled; lock holder)
+- **Corollaries proved instead of recorded as gaps:** O44's two corollaries read blind (brief `runs/2026-12-10T0828Z/O/BRIEF_O44_COROLLARIES.md`, readers Opus/Sonnet/Haiku) and closed 3/3 from `exists_goodVertex` (21/21, new line O-seymour-cor); O47 Corollary 1.2 from log-BM (6/6); O74 Theorem 1.2 from `switchCount` (6/9). Four closure writers (Opus), every closure recompiled independently at the pin, standard axioms.
+- **CI read:** O9, O42, O44, O47 DONE (statement level); O67 13/16 and O155 38/38 confirmed on CI; lost shards re-run.
+- **Annex LIV:** `stale_verdicts.py` CLOSURE QUEUE; PROMPT working note on second reading rounds. Records: rows O9 O42 O44 O47 O67 O74 O155, LEDGER, STATE, run README `runs/2026-12-10T0828Z/README.md`.
