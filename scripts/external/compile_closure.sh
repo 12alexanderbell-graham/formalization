@@ -122,3 +122,23 @@ for f in "$@"; do
   grep -E "error|depends on axioms|^  |^⊢" "$S/_check.log" | head -80 || true
   report "$f" "$rc"
 done
+# Run 2026-12-10T0228Z (annex LIV): the binding coverage count (statement level, coverage_check.lean) was only seen
+# after a CI dispatch (about 6 minutes per line plus queueing; the 135-line sweep of run 0028Z queued for over an
+# hour). COVERAGE="<challenge module> <target> [<target> ...]" runs the same `#closure_coverage` here on every
+# `Readings*=path` and `Closure*=path` module built above (pass closures before `--` so they are built). Advisory,
+# like the rest of this script: the binding count is the replay's, at the outside project's pin.
+if [ -n "${COVERAGE:-}" ]; then
+  cp "$root/scripts/external/coverage_check.lean" "$S/CoverageCheck.lean"
+  LEAN_PATH="$S:$LP" lean --root="$S" -o "$S/CoverageCheck.olean" "$S/CoverageCheck.lean" > "$S/_cov_build.log" 2>&1; rc=$?
+  report "CoverageCheck (build; log $S/_cov_build.log)" "$rc"
+  if [ "$rc" = 0 ]; then
+    chal=${COVERAGE%% *}
+    { echo "import $chal"
+      for a in "${pre[@]}"; do case "$a" in Readings*=*|Closure*=*) echo "import ${a%%=*}" ;; esac; done
+      echo "import CoverageCheck"
+      echo "#closure_coverage $COVERAGE"; } > "$S/_coverage.lean"
+    LEAN_PATH="$S:$LP" lean --root="$S" "$S/_coverage.lean" > "$S/_coverage.log" 2>&1; rc=$?
+    grep -E "COVERAGE|error" "$S/_coverage.log" | sed 's/^.*COVERAGE/COVERAGE/' || true
+    report "coverage (statement level, local; log $S/_coverage.log)" "$rc"
+  fi
+fi
