@@ -115,6 +115,15 @@ for a in "${pre[@]}"; do case "$a" in Readings*=*)
   report "fun_keys $mod" "$rc"
 ;; esac; done
 [ "${1:-}" = "--" ] && shift
+# Run 2026-12-10T0628Z (annex LIV): COVERAGE counts only modules built before `--`; a closure passed only after `--`
+# is elaborated but invisible to the count, so its readings read NOT CLOSED (a closure writer lost a compile round on
+# this, O9). Say so instead of letting the count look like a failed closure.
+if [ -n "${COVERAGE:-}" ]; then
+  for f in "$@"; do
+    inpre=0; for a in "${pre[@]}"; do [ "${a#*=}" = "$f" ] && inpre=1; done
+    [ $inpre = 1 ] || echo "WARNING: $f is not passed as Closure.X=$f before '--': COVERAGE does not count its theorems"
+  done
+fi
 for f in "$@"; do
   echo "== $f"
   cp "$f" "$S/_check.lean"
