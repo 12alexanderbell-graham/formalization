@@ -22,7 +22,8 @@ Run it on the NEW and on the PREVIOUS checker: the new one must close every clai
 | R14 | `c16` assumes `Frozen.G`, a sorry'd non-target theorem of the challenge | NOT CLOSED, CONDITIONAL |
 
 Observed (14 claims; `checker_2228Z.lean` and `checker_acb33c2d.lean` are the earlier checkers, kept to rerun):
-checker of run 2026-12-09T2228Z: R2, R8, and WRONGLY R10, R12, R14 (three unsound closures: any `X ↔ claim`,
-universe specialisation, a sorry'd non-target challenge theorem taken as frozen); this run's first fix (acb33c2d):
-lost R8, still wrongly R10, R12, R14; final (this run): 9/14 = R1, R2, R4, R6, R7, R8, R9, R11, R13, and none of
-R3, R5, R10, R12, R14.
+- checker of run 2026-12-09T2228Z: 9 "closed": R2, R8, R11, R13 rightly; R3, R10, R12, R14 WRONGLY (any `X ↔ claim`
+  with X not frozen, universe specialisation, a sorry'd non-target challenge theorem taken as frozen); R1 only via
+  `c13 : F ↔ R11` (unsound step; R1 is closed rightly by `c1`, which that checker did not see);
+- this run's first fix (acb33c2d): 11, the same four wrong ones, R8 lost;
+- final (this run): 9 = R1, R2, R4, R6, R7, R8, R9, R11, R13; none of R3, R5, R10, R12, R14.
