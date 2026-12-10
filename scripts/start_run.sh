@@ -69,6 +69,11 @@ python3 scripts/external/pending_records.py . || true
 # generated status page; regenerate it first (replay_status.py) when it is older than the newest replay run.
 echo "== target-O verdict rows behind the CI record (lock holder: re-read, then update EXTERNAL_O.md)"
 python3 scripts/external/stale_verdicts.py || true
+# Run 2026-12-10T1228Z (annex LIV): OpenAI's release added family 381 (a Lean disproof of the smooth 4-D Poincaré
+# conjecture) on 2026-12-04 and Anthropic's formal-math repository five new projects; every run cloned the pinned
+# revision and none saw them for six days. MOVED = new commits past every pin; UNTARGETED = Lean projects with no line.
+echo "== outside releases past their pins (new targets: brief, readings, manifest line)"
+timeout 600 python3 scripts/external/release_watch.py || true
 # Run 2026-12-04T1828Z (annex LIV): lost leanchecker shards (no log, step without conclusion) were re-run by hand each
 # run, one run at a time; re-run every recent run whose only failures are lost shards (superseded runs skipped).
 echo "== lost leanchecker shards (re-run)"
