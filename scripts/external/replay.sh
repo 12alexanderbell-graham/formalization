@@ -38,6 +38,16 @@ OLDPWD_SRC=$(pwd); SRC=$(cd "$1" && pwd); WORK=$2; SOL=$3; CHAL=$4; shift 4; THM
 OUTSIDE_MODS=""; _EX=""
 for e in ${EXTRA:-}; do case "$e" in @*) OUTSIDE_MODS="$OUTSIDE_MODS ${e#@}" ;; *) _EX="$_EX $e" ;; esac; done
 EXTRA="${_EX# }"
+# Run 2026-12-10T0228Z (annex LIV): a closure that imports an outside-library module outside the solution's import
+# closure (O101's `OAI.Analysis.MarkovType.ClassicalRenorming`) failed the build ("no such file": only the solution's
+# closure is copied), unless the manifest line also named it as `@Module`. The program files' own imports now decide:
+# every imported module that exists in the outside source tree is copied and built like an `@Module`.
+for e in ${EXTRA:-}; do
+  f="${e#*=}"; [ -f "$OLDPWD_SRC/$f" ] && f="$OLDPWD_SRC/$f"; [ -f "$f" ] || continue
+  for m in $(sed -nE 's/^[[:space:]]*import[[:space:]]+([A-Za-z0-9_.]+).*/\1/p' "$f"); do
+    [ -f "$SRC/${m//.//}.lean" ] && case " $OUTSIDE_MODS " in *" $m "*) ;; *) OUTSIDE_MODS="$OUTSIDE_MODS $m" ;; esac
+  done
+done
 HERE=$(cd "$(dirname "$0")" && pwd)
 export PATH="$HOME/.elan/bin:$PATH"
 mkdir -p "$WORK"; WORK=$(cd "$WORK" && pwd)
