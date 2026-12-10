@@ -19,4 +19,15 @@ def Hyp (n : Nat) : Prop := n + 0 = n ∧ 0 + n = n
 theorem R8 : Hyp 3 := sorry
 /-- R9: a claim that is a middle node of a closure's conjunction tree. -/
 theorem R9 : (2 + 0 = 2 ∧ 0 + 2 = 2) := sorry
+/-- R10: only an equivalence with a NON-frozen statement: must stay CONDITIONAL. -/
+theorem R10 : ∀ n : Nat, n - n = 0 := sorry
+/-- R11: an equivalence with the frozen statement: closed. -/
+theorem R11 : ∀ n : Nat, 0 + n + 0 = n + 0 := sorry
+universe u
+/-- R12: stated for every universe; only a `Type`-level closure: NOT CLOSED (UNIVERSE-SPECIALIZED). -/
+theorem R12 : ∀ (α : Type u), Nonempty (α → α) := sorry
+/-- R13: stated for every universe; a universe-polymorphic closure: closed. -/
+theorem R13 : ∀ (α : Type u), Nonempty (α → α → α) := sorry
+/-- R14: closed only by assuming a sorry'd non-target theorem of the challenge: CONDITIONAL. -/
+theorem R14 : ∀ n : Nat, n * 2 = n + n + 0 := sorry
 end RCtl

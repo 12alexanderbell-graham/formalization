@@ -555,6 +555,31 @@ if [ -n "$READ_FILES" ]; then
     # shellcheck disable=SC2016
     lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean _coverage.lean' > coverage_lean.log 2>&1 || rc_c=$?
   fi
+  # Run 2026-12-10T0028Z (annex LIV): a line whose Closure modules cannot be imported together (O-diluted-abc:
+  # `Closure.DWellA` and `Closure.DFunB` both declare `ClosureD.Vs_pos`) failed the single file above with
+  # "environment already contains" and had no count. Then: one environment per Closure module (it and what it
+  # imports) plus one with the Readings modules alone, merged by coverage_merge.py (closed in some environment).
+  if [ "$rc_c" != 0 ] && grep -q "environment already contains" coverage_lean.log 2>/dev/null; then
+    echo "coverage (statement level): the line's modules cannot be imported together ($(grep -o "environment already contains '[^']*' from [^ ]*" coverage_lean.log | head -1)); one environment per Closure module"
+    cov_logs=""; gi=0; rc_c=0
+    for grp in READINGS $(for e in ${EXTRA:-}; do case "${e%%=*}" in Closure.*) echo "${e%%=*}" ;; esac; done); do
+      gi=$((gi + 1))
+      { if [ "$grp" = READINGS ]; then
+          for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) echo "import ${e%%=*}" ;; esac; done
+        else echo "import $grp"; fi
+        echo "import CoverageCheck"
+        echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_$gi.lean"
+      rc_g=0
+      # shellcheck disable=SC2016
+      lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
+      if [ "$rc_g" != 0 ]; then echo "coverage environment $grp: exit $rc_g"; tail -c 3000 "coverage_lean_$gi.log" || true; rc_c=$rc_g; fi
+      cov_logs="$cov_logs coverage_lean_$gi.log"
+    done
+    if [ "$rc_c" = 0 ]; then
+      # shellcheck disable=SC2086
+      python3 "$HERE/coverage_merge.py" $cov_logs > coverage_lean.log 2>&1 || rc_c=$?
+    fi
+  fi
   echo "coverage (statement level): CoverageCheck build exit $rc_b, check exit $rc_c"
   { grep "COVERAGE" coverage_lean.log 2>/dev/null || true; } | sed 's/^.*COVERAGE/COVERAGE/'
   cl=$({ grep -oE "COVERAGE [0-9]+/[0-9]+ reading claims closed" coverage_lean.log 2>/dev/null || true; } | tail -1)

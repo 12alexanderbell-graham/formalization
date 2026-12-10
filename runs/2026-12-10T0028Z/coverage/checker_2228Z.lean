@@ -1,0 +1,182 @@
+/-
+Statement-level coverage of blind readings by closures (run 2026-12-09T2228Z, annex LIV; EXTERNAL_CONCLUSIONS
+section 5 item 4). `scripts/external/replay.sh` runs it after building a line's Readings/Closure modules, and its
+count decides whether the line prints "coverage ... COMPLETE" (coverage.py's text match remains a cross-check: it
+counted a bridge-conditional theorem, a refutation, a sorry'd closure, a comment and a docstring as "closed").
+
+  import <Readings modules> <Closure modules> CoverageCheck
+  #closure_coverage <challenge module> <verified target theorems>
+
+A reading claim is a theorem of a module whose name starts with `Readings` and whose proof uses `sorryAx`.
+It is CLOSED by a theorem `c` of a module whose name starts with `Closure` when
+  * c's statement, after peeling non-dependent hypotheses each of which is the statement of a frozen
+    theorem (of a module named in the command's arguments, or a theorem named there: the replay passes its
+    challenge module and verified targets; with no arguments, any `ComparatorChallenges*` module; this is the
+    frozen ⇒ reading direction), is the claim's statement, or a conjunction having it as a conjunct, or `F ↔ claim`/`claim ↔ F`
+    with F such a statement (compared by `isDefEq` with fresh universe metavariables, reducible
+    transparency first, then default with a heartbeat cap), and
+  * c depends on no `sorryAx`.
+Every other mention is reported: CONDITIONAL (a remaining hypothesis that is not a frozen statement: a bridge
+Prop), SORRY (the matching closure uses `sorryAx`). Comments and docstrings are invisible here, and so is a
+refutation `¬ claim` (it does not match).
+-/
+import Lean
+open Lean Meta Elab Command
+
+namespace CoverageCheck
+
+def modOf (env : Environment) (n : Name) : Option Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]?
+  | none => some `_current
+
+def startsWith (m : Name) (p : String) : Bool := m.toString.startsWith p
+
+/-- Does `n` reach `sorryAx` through declarations of `Readings*`/`Closure*` modules (or the current file)?
+Declarations of other modules (Mathlib, the frozen challenge, the solution) are leaves: the replay checks
+their axioms separately, and a frozen theorem used directly is the frozen ⇒ reading direction. -/
+def usesSorry (env : Environment) (n : Name) : Bool := Id.run do
+  let mut seen : NameSet := {}
+  let mut work : List Name := [n]
+  while !work.isEmpty do
+    match work with
+    | [] => pure ()
+    | m :: rest =>
+      work := rest
+      if seen.contains m then continue
+      seen := seen.insert m
+      if m == ``sorryAx then return true
+      let own := match modOf env m with
+        | some md => startsWith md "Readings" || startsWith md "Closure" || md == `_current
+        | none => false
+      if m != n && !own then continue
+      match env.find? m with
+      | some (.thmInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.defnInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some ci => work := ci.type.getUsedConstants.toList ++ work
+      | none => pure ()
+  return false
+
+/-- Instantiate a constant's universe parameters with fresh metavariables. -/
+def freshType (ci : ConstantInfo) : MetaM Expr := do
+  let us ← ci.levelParams.mapM fun _ => mkFreshLevelMVar
+  return ci.type.instantiateLevelParams ci.levelParams us
+
+/-- Unfold a head constant declared in a `Readings*`/`Closure*` module (an alias such as
+`def A_Stmt : Prop := …` checked `A_Stmt = type_of% @X := rfl`), repeatedly. -/
+partial def unfoldAlias (env : Environment) (e : Expr) : Expr :=
+  match e.getAppFn with
+  | .const c us =>
+    match env.find? c, modOf env c with
+    | some (.defnInfo v), some md =>
+      if startsWith md "Readings" || startsWith md "Closure" || md == `_current then
+        unfoldAlias env ((v.value.instantiateLevelParams v.levelParams us).beta e.getAppArgs)
+      else e
+    | _, _ => e
+  | _ => e
+
+/-- Equality up to universe metavariables and reducible unfolding, after unfolding program aliases.
+No default-transparency unfolding: a closure states the reading by `type_of%`, so its type is the
+reading's type syntactically; anything further is not counted. -/
+def defEqCapped (a b : Expr) : MetaM Bool := do
+  let env ← getEnv
+  let s ← saveState
+  let r ← try withReducible (isDefEq (unfoldAlias env a) (unfoldAlias env b)) catch _ => pure false
+  unless r do s.restore
+  return r
+
+partial def conjuncts (e : Expr) : List Expr :=
+  match e.and? with
+  | some (a, b) => conjuncts a ++ conjuncts b
+  | none => [e]
+
+end CoverageCheck
+
+syntax (name := closureCoverage) "#closure_coverage" (ppSpace ident)* : command
+
+/- `#closure_coverage A B ...`: frozen statements a closure may assume are the theorems of every module named
+among the arguments and every theorem named among them (the replay passes its challenge module and its
+verified target theorems only: a theorem of ANOTHER line's challenge is proved on that line, not this one, so a
+closure assuming it is conditional here). With no arguments: the theorems of `ComparatorChallenges*` modules. -/
+open CoverageCheck in
+elab_rules : command
+  | `(#closure_coverage $xs*) => do
+  let env ← getEnv
+  let mut claims : Array Name := #[]
+  let mut frozen : Array Name := #[]
+  let args : Array Name := xs.map (·.getId)
+  for a in args do
+    if let some (.thmInfo _) := env.find? a then frozen := frozen.push a
+  let mut closures : Array Name := #[]
+  -- only the modules that matter: Readings*, Closure*, ComparatorChallenges*, OAI* (never all of Mathlib)
+  let mods := env.header.moduleNames
+  for i in [0:mods.size] do
+    let m := mods[i]!
+    let kind := if startsWith m "Readings" then 0 else if startsWith m "Closure" then 1
+      else if args.contains m || (args.isEmpty && startsWith m "ComparatorChallenges") then 2 else 3
+    if kind == 3 then continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some ci := env.find? n | continue
+      unless ci matches .thmInfo _ do continue
+      if n.isInternal then continue
+      if kind == 0 then
+        if usesSorry env n then claims := claims.push n
+      else if kind == 1 then closures := closures.push n
+      else frozen := frozen.push n
+  logInfo m!"COVERAGE input: {claims.size} reading claims, {closures.size} closure theorems, {frozen.size} frozen/outside theorems"
+  let mut nClosed := 0
+  for x in claims.qsort (·.toString < ·.toString) do
+    let xi := (env.find? x).get!
+    let res ← liftTermElabM do
+      let mut closedBy : Option Name := none
+      let mut notes : Array String := #[]
+      for c in closures do
+        let ci := (env.find? c).get!
+        let r ← withNewMCtxDepth do
+          let xt ← freshType xi
+          let ct ← freshType ci
+          -- peel non-dependent hypotheses one at a time, testing the match at every stage (a reading
+          -- may itself be an implication)
+          let mut t := ct
+          let mut hyps : Array Expr := #[]
+          let mut hit := false
+          repeat
+            for leaf in conjuncts t do
+              if ← defEqCapped leaf xt then hit := true; break
+            unless hit do
+              if let some (l, r) := t.iff? then
+                if ← defEqCapped r xt then hit := true
+                else if ← defEqCapped l xt then hit := true
+            if hit then break
+            match t with
+            | .forallE _ d b _ =>
+              if b.hasLooseBVars then break
+              hyps := hyps.push d
+              t := b
+            | _ => break
+          let mut residual : Array Expr := #[]
+          if hit then
+            for d in hyps do
+              let mut isFrozen := false
+              for f in frozen do
+                let ft ← freshType (env.find? f).get!
+                if ← defEqCapped d ft then isFrozen := true; break
+              unless isFrozen do residual := residual.push d
+          return (hit, residual)
+        let (hit, residual) := r
+        if hit then
+          if !residual.isEmpty then
+            notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"
+          else if usesSorry env c then
+            notes := notes.push s!"SORRY {c}"
+          else
+            closedBy := some c
+            break
+      return (closedBy, notes)
+    match res with
+    | (some c, _) =>
+      nClosed := nClosed + 1
+      logInfo m!"COVERAGE closed     {x}  by {c}"
+    | (none, notes) =>
+      logInfo m!"COVERAGE NOT CLOSED {x}  {notes.toList}"
+  logInfo m!"COVERAGE {nClosed}/{claims.size} reading claims closed (statement level)"

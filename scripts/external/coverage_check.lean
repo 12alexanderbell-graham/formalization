@@ -13,7 +13,7 @@ It is CLOSED by a theorem `c` of a module whose name starts with `Closure` when
     theorem (of a module named in the command's arguments, or a theorem named there: the replay passes its
     challenge module and verified targets; with no arguments, any `ComparatorChallenges*` module; this is the
     frozen ⇒ reading direction), is the claim's statement, or a conjunction having it as a conjunct, or `F ↔ claim`/`claim ↔ F`
-    with F such a statement (compared by `isDefEq` with fresh universe metavariables, reducible
+    with F such a statement (F is checked like a peeled hypothesis; an `X ↔ claim` with X not frozen is CONDITIONAL on X) (compared by `isDefEq` with fresh universe metavariables, reducible
     transparency first, then default with a heartbeat cap), and
   * c depends on no `sorryAx`.
 Every other mention is reported: CONDITIONAL (a remaining hypothesis that is not a frozen statement: a bridge
@@ -35,7 +35,7 @@ def startsWith (m : Name) (p : String) : Bool := m.toString.startsWith p
 /-- Does `n` reach `sorryAx` through declarations of `Readings*`/`Closure*` modules (or the current file)?
 Declarations of other modules (Mathlib, the frozen challenge, the solution) are leaves: the replay checks
 their axioms separately, and a frozen theorem used directly is the frozen ⇒ reading direction. -/
-def usesSorry (env : Environment) (n : Name) : Bool := Id.run do
+def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) : Bool := Id.run do
   let mut seen : NameSet := {}
   let mut work : List Name := [n]
   while !work.isEmpty do
@@ -47,7 +47,7 @@ def usesSorry (env : Environment) (n : Name) : Bool := Id.run do
       seen := seen.insert m
       if m == ``sorryAx then return true
       let own := match modOf env m with
-        | some md => startsWith md "Readings" || startsWith md "Closure" || md == `_current
+        | some md => own? md
         | none => false
       if m != n && !own then continue
       match env.find? m with
@@ -56,6 +56,9 @@ def usesSorry (env : Environment) (n : Name) : Bool := Id.run do
       | some ci => work := ci.type.getUsedConstants.toList ++ work
       | none => pure ()
   return false
+
+def usesSorry (env : Environment) (n : Name) : Bool :=
+  usesSorryWithin env (fun md => startsWith md "Readings" || startsWith md "Closure" || md == `_current) n
 
 /-- Instantiate a constant's universe parameters with fresh metavariables. -/
 def freshType (ci : ConstantInfo) : MetaM Expr := do
@@ -139,7 +142,11 @@ elab_rules : command
       if kind == 0 then
         if usesSorry env n then claims := claims.push n
       else if kind == 1 then closures := closures.push n
-      else frozen := frozen.push n
+      -- a theorem of the challenge module that is not a verified target is frozen only if it is proved there
+      -- without `sorry` (run 2026-12-10T0028Z, annex LIV: the replay verifies the TARGETS' proofs; a sorry'd
+      -- helper statement of a challenge is not a proved statement, so a closure assuming it is CONDITIONAL)
+      else if args.contains n || !(usesSorryWithin env (fun md => args.contains md) n) then
+        frozen := frozen.push n
   logInfo m!"COVERAGE input: {claims.size} reading claims, {closures.size} closure theorems, {frozen.size} frozen/outside theorems"
   let mut nClosed := 0
   for x in claims.qsort (·.toString < ·.toString) do
@@ -149,8 +156,12 @@ elab_rules : command
       let mut notes : Array String := #[]
       for c in closures do
         let ci := (env.find? c).get!
-        let r ← withNewMCtxDepth do
-          let xt ← freshType xi
+        -- The claim's universe parameters stay RIGID (a closure must prove it at every universe, as stated);
+        -- the closure's and the frozen statements' are fresh metavariables (a universe-polymorphic theorem
+        -- may be specialised). Run 2026-12-10T0028Z (annex LIV): both sides used to get fresh metavariables,
+        -- so a closure proved only at `Type 0` closed a claim stated for every universe (control R12).
+        let attempt (rigid : Bool) : TermElabM (Bool × Array Expr) := withNewMCtxDepth do
+          let xt ← if rigid then pure xi.type else freshType xi
           let ct ← freshType ci
           -- peel non-dependent hypotheses one at a time, testing the match at every stage (a reading
           -- may itself be an implication)
@@ -163,9 +174,13 @@ elab_rules : command
             for leaf in conjuncts t do
               if ← defEqCapped leaf xt then hit := true; break
             unless hit do
+              -- `F ↔ claim` closes the claim only when F is itself a frozen statement: the other side is
+              -- recorded as a needed hypothesis and checked against the frozen ones below like any other.
+              -- Run 2026-12-10T0028Z (annex LIV): until then ANY `X ↔ claim` closed the claim (O-diluted-abc:
+              -- `ClosureD.B_iff_C : B_Stmt ↔ C_Stmt` reported as closing reader C; control R10).
               if let some (l, r) := t.iff? then
-                if ← defEqCapped r xt then hit := true
-                else if ← defEqCapped l xt then hit := true
+                if ← defEqCapped r xt then hit := true; hyps := hyps.push l
+                else if ← defEqCapped l xt then hit := true; hyps := hyps.push r
             if hit then break
             match t with
             | .forallE _ d b _ =>
@@ -182,7 +197,11 @@ elab_rules : command
                 if ← defEqCapped d ft then isFrozen := true; break
               unless isFrozen do residual := residual.push d
           return (hit, residual)
-        let (hit, residual) := r
+        let (hit, residual) ← attempt true
+        if !hit && !xi.levelParams.isEmpty then
+          let (hit', residual') ← attempt false
+          if hit' && residual'.isEmpty && !usesSorry env c then
+            notes := notes.push s!"UNIVERSE-SPECIALIZED {c} (proves the claim only at particular universes)"
         if hit then
           if !residual.isEmpty then
             notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"

@@ -21,4 +21,14 @@ def X : Prop := (∀ n : Nat, 1 * n = n) ∧ True
 theorem c9 : X := ⟨Nat.one_mul, trivial⟩
 theorem c10 : type_of% @RCtl.R8 := ⟨rfl, rfl⟩
 theorem c11 : (2 + 0 = 2 ∧ 0 + 2 = 2) ∧ True := ⟨⟨rfl, rfl⟩, trivial⟩
+/-- an equivalence with a true but NON-frozen statement: R10 must stay CONDITIONAL -/
+theorem c12 : (∀ n : Nat, n * 1 = n) ↔ ∀ n : Nat, n - n = 0 :=
+  ⟨fun _ n => Nat.sub_self n, fun _ n => Nat.mul_one n⟩
+/-- an equivalence with the frozen statement: R11 closed -/
+theorem c13 : (∀ n : Nat, n + 0 = n) ↔ ∀ n : Nat, 0 + n + 0 = n + 0 :=
+  ⟨fun _ n => by simp, fun _ n => rfl⟩
+theorem c14 : ∀ (α : Type), Nonempty (α → α) := fun _ => ⟨id⟩
+universe v
+theorem c15 : ∀ (α : Type v), Nonempty (α → α → α) := fun _ => ⟨fun a _ => a⟩
+theorem c16 (h : ∀ n : Nat, n * 2 = n + n) : ∀ n : Nat, n * 2 = n + n + 0 := fun n => h n
 end CCtl

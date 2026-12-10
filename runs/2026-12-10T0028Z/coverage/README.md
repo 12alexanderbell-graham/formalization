@@ -15,6 +15,14 @@ Run it on the NEW and on the PREVIOUS checker: the new one must close every clai
 | R7 `∀ a b, a + b + 0 = a + b` | `c7 : ∀ a, V a`, `V a := ∀ b, S (a + b)` (nested aliases) | closed |
 | R8 `Hyp 3`, `Hyp` a reading alias for a conjunction | `c10 : type_of% @R8` | closed |
 | R9 `2 + 0 = 2 ∧ 0 + 2 = 2` | `c11 : (…) ∧ True` (a middle node of the conjunction tree) | closed |
+| R10 `∀ n, n - n = 0` | `c12 : (∀ n, n * 1 = n) ↔ R10` (an equivalence with a true but NON-frozen statement) | NOT CLOSED, CONDITIONAL on the other side |
+| R11 | `c13 : Frozen.F's statement ↔ R11` | closed |
+| R12 `∀ α : Type u, …` | `c14` proves it only for `Type` | NOT CLOSED, UNIVERSE-SPECIALIZED |
+| R13 `∀ α : Type u, …` | `c15` universe-polymorphic | closed |
+| R14 | `c16` assumes `Frozen.G`, a sorry'd non-target theorem of the challenge | NOT CLOSED, CONDITIONAL |
 
-Observed: checker of run 2026-12-09T2228Z 2/9 (R2, R8); this run's first fix (acb33c2d) 5/9 (lost R8);
-final (this run) 7/9, R3 and R5 not closed.
+Observed (14 claims; `checker_2228Z.lean` and `checker_acb33c2d.lean` are the earlier checkers, kept to rerun):
+checker of run 2026-12-09T2228Z: R2, R8, and WRONGLY R10, R12, R14 (three unsound closures: any `X ↔ claim`,
+universe specialisation, a sorry'd non-target challenge theorem taken as frozen); this run's first fix (acb33c2d):
+lost R8, still wrongly R10, R12, R14; final (this run): 9/14 = R1, R2, R4, R6, R7, R8, R9, R11, R13, and none of
+R3, R5, R10, R12, R14.
