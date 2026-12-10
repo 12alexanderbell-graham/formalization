@@ -560,7 +560,13 @@ if [ -n "$READ_FILES" ]; then
   cl=$({ grep -oE "COVERAGE [0-9]+/[0-9]+ reading claims closed" coverage_lean.log 2>/dev/null || true; } | tail -1)
   x=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\1/'); y=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\2/')
   if [ "$rc_b" != 0 ] || [ "$rc_c" != 0 ]; then
-    tail -30 coverage_lean_build.log coverage_lean.log 2>/dev/null || true
+    # O-diluted-abc 48441317439: check exit 1 and `tail` of both logs printed nothing (stderr was hidden); show
+    # where we are, the files, the disk and memory, and both logs in full (run 2026-12-10T0028Z).
+    echo "coverage diagnostics: pwd $(pwd)"; ls -la coverage_lean_build.log coverage_lean.log _coverage.lean CoverageCheck.lean || true
+    df -h . | tail -1 || true; grep -E 'MemAvailable|SwapFree' /proc/meminfo || true
+    echo "--- _coverage.lean"; cat _coverage.lean || true
+    echo "--- coverage_lean_build.log"; tail -c 6000 coverage_lean_build.log || true
+    echo "--- coverage_lean.log"; tail -c 6000 coverage_lean.log || true
     COV="UNKNOWN (statement-level coverage check failed to run: build exit $rc_b, check exit $rc_c)"
   elif [ -z "$cl" ] || [ "$y" = 0 ]; then
     echo "coverage (statement level): no count printed; the check's output:"; tail -40 coverage_lean.log 2>/dev/null || true
