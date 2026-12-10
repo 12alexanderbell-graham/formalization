@@ -1,2 +1,2 @@
-Run 2026-12-10T0828Z (scheduled), lock holder from 08:31Z: both locks free since 9b83d5c9. Plan: read leanchecker of 48492894447 (O-piexp), 48495878063 (O-gausssum), replay 48500873356 (O-sidorenko), coverage-only 48500982418 (O155), the four resumed builds; update rows O9 O42 O67 O127 O155; then close more frozen-theorem corollaries (O127 rational-prime, O47, O33, O38, O44). Heartbeat 09:20Z. Remove at end.
-Now: closure writers: O44 cycles, O44 weighted, O47 Cor 1.2 (09:20Z)
+Run 2026-12-10T0828Z (scheduled), lock holder from 08:31Z: both locks free since 9b83d5c9. Plan: read leanchecker of 48492894447 (O-piexp), 48495878063 (O-gausssum), replay 48500873356 (O-sidorenko), coverage-only 48500982418 (O155), the four resumed builds; update rows O9 O42 O67 O127 O155; then close more frozen-theorem corollaries (O127 rational-prime, O47, O33, O38, O44). Heartbeat 09:32Z. Remove at end.
+Now: closure writers: O44 cycles, O44 weighted, O47 Cor 1.2 (09:32Z)
