@@ -95,6 +95,14 @@ pip install -q --break-system-packages markdown-it-py==4.2.0 cmarkgfm==2024.11.2
 # reruns that check: the check is a manual step and was not run on the last edit. Install it as the clone's
 # commit-msg hook so every commit runs it: a message with the skip token is checked as --skip (fast), any other
 # as --final (index, headline mentions, CLAIMS freshness). CHECK_COMMIT_MSG_HOOK=0 at commit time bypasses it.
+# Run 2026-12-10T0428Z (annex LIV): scripts/external/verify_build.lean (run by CI with `lean --run`) stopped compiling
+# when the toolchain moved to Lean 4.35, and the CI step that used it read the failure as "no lean" for a day, so four
+# large replays restarted from zero (run README 2026-12-10T0428Z). Elaborate every standalone `lean --run` helper here.
+echo "== standalone Lean helper scripts (must elaborate under the current toolchain)"
+for f in $(grep -l '^def main' scripts/*.lean scripts/*/*.lean 2>/dev/null); do
+  if PATH="$HOME/.elan/bin:$PATH" timeout 300 lean "$f" > /tmp/_helper_check.log 2>&1; then echo "ok $f"
+  else echo "FAIL $f (fix before relying on it):"; grep -m3 error /tmp/_helper_check.log; fi
+done
 echo "== commit-msg hook"
 cat > .git/hooks/commit-msg <<'HOOK'
 #!/usr/bin/env bash
