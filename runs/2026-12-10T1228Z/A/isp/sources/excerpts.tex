@@ -1,0 +1,15 @@
+% Excerpts, verbatim except one Lean name removed from a theorem heading, anthropics/zeta-23-lean at 6bb031d7e, isp-hilbert-spaces/paper.tex (sha256 68309d3639d3) lines 21-23 (abstract) and 27-36 (introduction, Theorem 1.1 and the sentence after it, up to the reference to the Lean section)
+\begin{abstract}
+We construct a bounded linear operator $T$ on the Hilbert space $\ell^2$ whose only closed invariant subspaces are $\{0\}$ and $\ell^2$. The operator is a norm limit of operators $\hat T_n$ on $\ell^2$ that extend nilpotent operators $T_n$ on finite-dimensional spaces $K_0 \subset K_1 \subset \cdots$, each with a cyclic vector, where $K_{n+1}$ is an orthogonal sum of copies of $K_n$, and $T_{n+1}$ is a small perturbation of $T_n$ acting in every copy; we prove that no closed invariant subspace exists other than $\{0\}$ and $\ell^2$ by contradiction.
+\end{abstract}
+
+\section{Introduction}
+
+The invariant subspace problem asks whether every bounded linear operator on a separable infinite-dimensional complex Hilbert space has a closed invariant subspace other than $\{0\}$ and the whole space. For Banach spaces the answer is negative: Enflo~\cite{Enf87} and Read~\cite{Rea84,Rea85} constructed bounded operators without non-trivial closed invariant subspaces, Read's examples including one on $\ell^1$, while on the space of Argyros and Haydon~\cite{AH11} every bounded operator has one. In the other direction, Lomonosov's theorem~\cite{Lom73} gives a non-trivial closed invariant subspace, indeed a hyperinvariant one, for every non-scalar operator that commutes with a non-zero compact operator. On Hilbert space the problem has remained open; we refer to~\cite{RR03,CP11} for its history and for the many classes of operators for which invariant subspaces are known to exist.
+
+\subsection{Result}
+\begin{theorem}\label{thm:main}
+There is a bounded operator $T$ on $\ell^2$ whose only closed invariant subspaces are $\{0\}$ and $\ell^2$.
+\end{theorem}
+
+Here $\ell^2 = \ell^2(\mathbb N, \mathbb C)$. The operator is constructed in Section~\ref{sec:construction} and has $\|T\| \le 1$; Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}, after two lemmas in Section~\ref{sec:step}. Section~\ref{sec:lean} describes a formalization in Lean~4.
