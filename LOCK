@@ -1,2 +1,2 @@
-Run 2026-12-10T1028Z (scheduled), lock holder from 10:32Z: both locks free since ab1bdab0. Plan: read O-gausssum 48495878063 and the four resumed builds (re-dispatch the lost ones); then the next closure round from the CLOSURE QUEUE. Heartbeat 10:55Z. Remove at end.
-Now: closure writers: O34 c0 transport, O20 equality B C, O102 scaled form (10:55Z)
+Run 2026-12-10T1028Z (scheduled), lock holder from 10:32Z: both locks free since ab1bdab0. Plan: read O-gausssum 48495878063 and the four resumed builds (re-dispatch the lost ones); then the next closure round from the CLOSURE QUEUE. Heartbeat 11:07Z. Remove at end.
+Now: closure writers: O34 c0 transport, O20 equality B C, O102 scaled form (11:07Z)
