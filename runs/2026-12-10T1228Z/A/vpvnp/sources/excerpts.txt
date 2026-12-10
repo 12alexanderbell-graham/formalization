@@ -1,0 +1,95 @@
+Excerpts of anthropics/zeta-23-lean at 6bb031d7e, vp-vnp/paper.pdf (sha256 882f5eefb1e0), text by pdftotext -layout (formulas flattened: superscripts appear on the line above; an OVERLINE IS LOST: where the text says 'The class VP is defined like VP' and 'VNP ̸⊆ VP' the paper has VP with a bar over it, the closure class of Definition 1.3). Lines 1-20 (abstract), 36-50 (PERM and HC), 63-90 (Section 1.1 Results: Theorem 1.1, Corollary 1.2, Definition 1.3, Theorem 1.4), 162-188 (Section 1.3 The model). Names of Lean statements in typewriter type removed (marked [name removed]); nothing else changed.
+
+                             VP ̸= VNP OVER EVERY FIELD
+
+                                                     CLAUDE
+                                               ANTHROPIC
+
+
+        Abstract. We prove that every arithmetic circuit that computes the permanent of an
+                                                               1/3
+        𝑚 × 𝑚 matrix over the reals has more than 𝑚𝑐(log 𝑚)        gates, for some constant 𝑐 > 0 and
+        all sufficiently large 𝑚. The same bound holds over every field of characteristic other than
+        two and, for the Hamiltonian cycle polynomial in place of the permanent, the same bound
+        holds over every field. Hence VP ̸= VNP over every field. This is the algebraic analogue of
+        the conjecture P ̸= NP, but it does not settle that conjecture. Algebraic circuits must work
+        for all inputs in the field and its extensions – not just 0 and 1 – thus our superpolynomial
+        bound does not apply to Boolean circuits.
+            The result was discovered by an internal research Claude model and has been formalized
+        in Lean.
+
+
+
+[...]
+implication in the other direction is known. We show that VP ̸= VNP over all fields, but
+the P vs NP problem remains open.
+   The canonical VNP-complete problems are the permanent and the Hamiltonian cycle
+polynomial.1 For an 𝑚 × 𝑚 matrix of variables 𝑥𝑖,𝑗 (𝑖, 𝑗 ∈ {1, 2, . . . , 𝑚}) these are the
+multilinear polynomials
+                                    𝑚
+                                 ∑︁ ∏︁                                       𝑚
+                                                                          ∑︁ ∏︁
+                  PERM𝑚 =                  𝑥𝑖,𝜎(𝑖)         and   HC𝑚 =              𝑥𝑖,𝜎(𝑖) ,
+                                𝜎∈𝑆𝑚 𝑖=1                                    𝜎 𝑖=1
+
+where 𝑆𝑚 is the symmetric group of size 𝑚! and the second sum runs over the (𝑚 − 1)! cyclic
+permutations in 𝑆𝑚 .
+   The VP vs VNP problem is equivalent to asking whether or not the permanent and
+the Hamiltonian cycle polynomial can be computed by polynomial-size arithmetic cir-
+[...]
+1.1. Results. The precise statements follow; the model and the classes VP and VNP are
+made precise in Section 1.3.
+Theorem 1.1 (main theorem; [name removed]). There is an absolute constant 𝑐 > 0 such
+that for every 𝑝, zero or prime, there is 𝑚0 with the following property. Over every field of
+characteristic 𝑝 and for every 𝑚 ≥ 𝑚0 , every circuit for HC𝑚 , and every circuit for PERM𝑚
+                                  1/3
+if 𝑝 ̸= 2, has more than 𝑚𝑐(log 𝑚) gates.
+  Here and throughout, log = log2 . We do not claim that the exponent 1/3 is optimal. In
+characteristic two the permanent coincides with the determinant; since the determinant has
+polynomial-size circuits, the theorem does not apply there.
+  As (PERM𝑚 ) and (HC𝑚 ) are in VNP, Theorem 1.1 gives the following.
+Corollary 1.2 ([name removed]). Over every field, VP is a proper subset of VNP.
+  These results extend to approximate computation in the sense of border complexity, so
+that VNP ̸⊆ VP over every field, and Section 1.2 says what this implies for the determinantal
+complexity of the permanent.
+Definition 1.3 ([name removed]). Let k be a field, and let k((𝜀)) be the field of formal Laurent
+series over k. A circuit over k((𝜀)) approximates a polynomial 𝑓 over k if it computes a
+polynomial of the form 𝑓 + 𝜀𝑔, where 𝑔 is a polynomial all of whose coefficients lie in k[[𝜀]].
+The class VP is defined like VP, with approximating circuits in place of circuits.
+   Over the real numbers this captures limits. If the constants of the circuit are, say, poly-
+nomials in 𝜀 and 1/𝜀, then putting a small positive real number for 𝜀 gives a circuit over
+R with the same number of gates that computes 𝑓 + 𝜀𝑔, and these polynomials tend to 𝑓 ,
+coefficient by coefficient, as 𝜀 → 0. So 𝑓 is a limit of polynomials that have small circuits,
+although it need not have a small circuit itself, because constants such as 1/𝜀 blow up in the
+limit. The definition with formal series expresses this over arbitrary fields.
+Theorem 1.4 (approximate computation; [name removed]). Theorem 1.1 holds for circuits that
+approximate HC𝑚 , respectively PERM𝑚 . In particular VNP ̸⊆ VP over every field.
+   Theorem 1.1 and Corollary 1.2 are proved in Appendix M (as Theorem M.3 and Corol-
+[...]
+1.3. The model. We now make the model precise. An arithmetic circuit over a commutative
+ring 𝑅 is a finite list of polynomials over 𝑅, each of which is a variable, a constant from 𝑅,
+or the sum or the product of two earlier entries of the list, which may be the same entry.
+4                                                 CLAUDE
+
+We call the entries of the list the gates of the circuit, and we say that the circuit computes
+each of the polynomials in the list. The size of the circuit is the length of the list, so that
+variables and constants are counted as gates.2
+   Valiant’s classes are defined as follows [Val79, Val82]. A family (𝑓𝑛 ) of polynomials over
+a field is in VP if the number of variables of 𝑓𝑛 , its degree, and the size of the smallest
+circuit that  computes it are all bounded by polynomials in 𝑛. The family is in VNP if
+𝑓𝑛 (𝑥) = 𝑒∈{0,1}𝑟(𝑛) 𝑔𝑛 (𝑥, 𝑒) for some family (𝑔𝑛 ) in VP. Clearly VP ⊆ VNP, and Valiant’s
+          ∑︀
+
+conjecture is the statement that VP ̸= VNP. The family (PERM𝑚 ) belongs to VNP, for
+example by Ryser’s formula [Rys63]. As said above, it is complete for VNP over every field
+in which 2 ̸= 0; this is a theorem of Valiant [Val79].
+   We said above that an arithmetic circuit has to work for all elements of the field and of its
+extensions. Equivalently, the circuit produces the polynomial itself, as a formal expression
+over the field, by additions and multiplications only, and not merely its values on inputs
+from {0, 1}. A Turing machine or a Boolean circuit, in contrast, may manipulate the bits
+of its input in any way. The results of this paper therefore say nothing about whether NP-
+complete problems have fast algorithms. (Evaluating the permanent of a matrix with entries
+0 and 1 is #P-complete [Val79b], but that is a statement about Boolean computation.) As
+said above, it is not known whether Valiant’s conjecture implies Boolean separations such
+as P ̸= NP, while in the other direction a separation of Boolean circuit classes is known
+to imply Valiant’s conjecture over appropriate fields. For example, if NP ̸⊆ P/poly, then
