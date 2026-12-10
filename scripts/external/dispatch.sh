@@ -17,7 +17,7 @@ set -uo pipefail
 root="$(git rev-parse --show-toplevel)"; cd "$root"
 repo="$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')"
 for i in 1 2 3; do
-  git pull -q --rebase && git push -q && break
+  git pull -q --rebase --autostash && git push -q && break  # --autostash: run 2026-12-10T1228Z, a modified status page made every pull refuse
   sleep 5
 done
 git fetch -q origin
