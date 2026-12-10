@@ -1,1 +1,2 @@
-Run 2026-12-10T1628Z (scheduled), lock holder from 16:35Z (both locks free since bc325429). Plan: A3 eth closure, A4/A5, CLOSURE QUEUE, review comparison O161/A2. Heartbeat 16:31Z. Remove at end.
+Run 2026-12-10T1628Z (scheduled), lock holder from 16:35Z (both locks free since bc325429). Plan: A3 eth closure, A4/A5, CLOSURE QUEUE, review comparison O161/A2. Heartbeat 16:48Z. Remove at end.
+Now: workers since 17:00Z: A4 readers A/B/C; A3 closure F1 (EthPad/EthBounds), F2 (reader C ETH end to end) (16:48Z)
