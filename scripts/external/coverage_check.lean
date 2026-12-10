@@ -128,13 +128,23 @@ elab_rules : command
   for a in args do
     if let some (.thmInfo _) := env.find? a then frozen := frozen.push a
   let mut closures : Array Name := #[]
+  -- theorems of OTHER challenge modules (a family's other lines verify them): a closure that assumes only such
+  -- statements is reported ELSEWHERE, never closed here; coverage_sweep.py closes it at family level when each
+  -- named theorem is a target of a line of the same family (run 2026-12-10T0028Z: O4's bounds readings on
+  -- O-plane7 assume `no_proper_five_coloring`, the target of O-plane5)
+  let mut elsewhere : Array Name := #[]
   -- only the modules that matter: Readings*, Closure*, ComparatorChallenges*, OAI* (never all of Mathlib)
   let mods := env.header.moduleNames
   for i in [0:mods.size] do
     let m := mods[i]!
     let kind := if startsWith m "Readings" then 0 else if startsWith m "Closure" then 1
       else if args.contains m || (args.isEmpty && startsWith m "ComparatorChallenges") then 2 else 3
-    if kind == 3 then continue
+    if kind == 3 then
+      if startsWith m "ComparatorChallenges" then
+        for n in env.header.moduleData[i]!.constNames do
+          if let some (.thmInfo _) := env.find? n then
+            unless n.isInternal do elsewhere := elsewhere.push n
+      continue
     for n in env.header.moduleData[i]!.constNames do
       let some ci := env.find? n | continue
       unless ci matches .thmInfo _ do continue
@@ -160,7 +170,7 @@ elab_rules : command
         -- the closure's and the frozen statements' are fresh metavariables (a universe-polymorphic theorem
         -- may be specialised). Run 2026-12-10T0028Z (annex LIV): both sides used to get fresh metavariables,
         -- so a closure proved only at `Type 0` closed a claim stated for every universe (control R12).
-        let attempt (rigid : Bool) : TermElabM (Bool × Array Expr) := withNewMCtxDepth do
+        let attempt (rigid : Bool) : TermElabM (Bool × Array Expr × Array Name) := withNewMCtxDepth do
           let xt ← if rigid then pure xi.type else freshType xi
           let ct ← freshType ci
           -- peel non-dependent hypotheses one at a time, testing the match at every stage (a reading
@@ -189,22 +199,32 @@ elab_rules : command
               t := b
             | _ => break
           let mut residual : Array Expr := #[]
+          let mut via : Array Name := #[]
           if hit then
             for d in hyps do
               let mut isFrozen := false
               for f in frozen do
                 let ft ← freshType (env.find? f).get!
                 if ← defEqCapped d ft then isFrozen := true; break
-              unless isFrozen do residual := residual.push d
-          return (hit, residual)
-        let (hit, residual) ← attempt true
+              unless isFrozen do
+                let mut other : Option Name := none
+                for f in elsewhere do
+                  let ft ← freshType (env.find? f).get!
+                  if ← defEqCapped d ft then other := some f; break
+                match other with
+                | some f => via := via.push f
+                | none => residual := residual.push d
+          return (hit, residual, via)
+        let (hit, residual, via) ← attempt true
         if !hit && !xi.levelParams.isEmpty then
-          let (hit', residual') ← attempt false
-          if hit' && residual'.isEmpty && !usesSorry env c then
+          let (hit', residual', via') ← attempt false
+          if hit' && residual'.isEmpty && via'.isEmpty && !usesSorry env c then
             notes := notes.push s!"UNIVERSE-SPECIALIZED {c} (proves the claim only at particular universes)"
         if hit then
           if !residual.isEmpty then
             notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"
+          else if !via.isEmpty then
+            unless usesSorry env c do notes := notes.push s!"ELSEWHERE {c} on {via.toList}"
           else if usesSorry env c then
             notes := notes.push s!"SORRY {c}"
           else

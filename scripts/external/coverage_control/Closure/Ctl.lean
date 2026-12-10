@@ -1,5 +1,6 @@
 import Readings.Ctl
 import ComparatorChallenges.Ctl
+import ComparatorChallenges.Other
 namespace CCtl
 def S (n : Nat) : Prop := n + 0 = n
 theorem c1 : ∀ n, S n := fun _ => rfl
@@ -31,4 +32,5 @@ theorem c14 : ∀ (α : Type), Nonempty (α → α) := fun _ => ⟨id⟩
 universe v
 theorem c15 : ∀ (α : Type v), Nonempty (α → α → α) := fun _ => ⟨fun a _ => a⟩
 theorem c16 (h : ∀ n : Nat, n * 2 = n + n) : ∀ n : Nat, n * 2 = n + n + 0 := fun n => h n
+theorem c17 (h : ∀ n : Nat, n * 3 = n + n + n) : ∀ n : Nat, n * 3 = n + n + n + 0 := fun n => h n
 end CCtl

@@ -10,7 +10,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 CHK="$(realpath "${1:-$HERE/../coverage_check.lean}")"
 T="$(mktemp -d)"; cp -r "$HERE/Readings" "$HERE/Closure" "$HERE/ComparatorChallenges" "$T/"; cp "$CHK" "$T/CoverageCheck.lean"
 cd "$T"
-for m in ComparatorChallenges/Ctl Readings/Ctl Closure/Ctl CoverageCheck; do
+for m in ComparatorChallenges/Ctl ComparatorChallenges/Other Readings/Ctl Closure/Ctl CoverageCheck; do
   LEAN_PATH=. lean -o "$m.olean" "$m.lean" > "build_${m//\//_}.log" 2>&1 || { echo "FAIL: control module $m does not build"; cat "build_${m//\//_}.log"; exit 1; }
 done
 printf 'import Readings.Ctl\nimport Closure.Ctl\nimport CoverageCheck\n#closure_coverage ComparatorChallenges.Ctl\n' > _cov.lean

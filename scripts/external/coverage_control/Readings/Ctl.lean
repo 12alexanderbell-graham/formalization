@@ -30,4 +30,6 @@ theorem R12 : ∀ (α : Type u), Nonempty (α → α) := sorry
 theorem R13 : ∀ (α : Type u), Nonempty (α → α → α) := sorry
 /-- R14: closed only by assuming a sorry'd non-target theorem of the challenge: CONDITIONAL. -/
 theorem R14 : ∀ n : Nat, n * 2 = n + n + 0 := sorry
+/-- R15: closed only by assuming the target of ANOTHER challenge module: ELSEWHERE (family level), not closed here. -/
+theorem R15 : ∀ n : Nat, n * 3 = n + n + n + 0 := sorry
 end RCtl

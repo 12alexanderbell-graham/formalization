@@ -20,6 +20,7 @@ Run it on the NEW and on the PREVIOUS checker: the new one must close every clai
 | R12 `∀ α : Type u, …` | `c14` proves it only for `Type` | NOT CLOSED, UNIVERSE-SPECIALIZED |
 | R13 `∀ α : Type u, …` | `c15` universe-polymorphic | closed |
 | R14 | `c16` assumes `Frozen.G`, a sorry'd non-target theorem of the challenge | NOT CLOSED, CONDITIONAL |
+| R15 (maintained copy only) | `c17` assumes `OtherFrozen.H`, the target of ANOTHER challenge module | NOT CLOSED, ELSEWHERE on `OtherFrozen.H` (closed at family level by `coverage_sweep.py` when H is a target of a line of the same family) |
 
 Observed (14 claims; `checker_2228Z.lean` and `checker_acb33c2d.lean` are the earlier checkers, kept to rerun):
 - checker of run 2026-12-09T2228Z: 9 "closed": R2, R8, R11, R13 rightly; R3, R10, R12, R14 WRONGLY (any `X ↔ claim`
@@ -27,3 +28,5 @@ Observed (14 claims; `checker_2228Z.lean` and `checker_acb33c2d.lean` are the ea
   `c13 : F ↔ R11` (unsound step; R1 is closed rightly by `c1`, which that checker did not see);
 - this run's first fix (acb33c2d): 11, the same four wrong ones, R8 lost;
 - final (this run): 9 = R1, R2, R4, R6, R7, R8, R9, R11, R13; none of R3, R5, R10, R12, R14.
+
+The maintained control (run in CI before every dispatch) is `scripts/external/coverage_control/` (these cases plus R15); this folder is the record of the run.
