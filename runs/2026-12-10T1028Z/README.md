@@ -44,8 +44,8 @@ O-gausssum 48526457897 replay PASSED (20 shards, 11 passed at 12:12Z). O-c0absor
 - Evaluation of run 0828Z's experiment (CLOSURE QUEUE): this run took six of its rows (O20, O34, O36, O37, O62, O102) and one DONE row's open reading (O72); five of the six leave the queue as DONE candidates once their replays pass, O62 with a named judgment link.
 
 ## Next
-- Read 48526457897 (O-gausssum, 20 shards), 48526481334 (O-mub, O-erdosap), 48535805735 (O-planarpacking), 48535770228 (O-liphilbert, leanchecker of O-c0absorb and O-mahler-eq), 48536505612 (O-ptf), 48540478713 (O-kadison, O-kadison-commutator) and the O-borsuk / O-matroid-cor dispatch named in CHANGELOG; write O20, O34, O36, O37, O102 DONE (statement level) and O72's coverage when their lines pass with leanchecker.
-- O-sunflower: re-dispatch with `LC_SHARDS=8` once 48481096914 ends.
+- Read 48526457897 (O-gausssum, 20 shards), 48526481334 (O-mub, O-erdosap), 48535805735 (O-planarpacking), 48535770228 (O-liphilbert, leanchecker of O-c0absorb and O-mahler-eq), 48536505612 (O-ptf), 48540478713 (O-kadison, O-kadison-commutator) and 48544775602 (O-borsuk, O-matroid-cor); write O20, O34, O36, O37, O102 DONE (statement level) and O72's coverage when their lines pass with leanchecker.
+- O-sunflower re-dispatched with 8 shards (48544813928; its old run 48481096914 also lost the runner in the pack step).
 - Next closure round from the CLOSURE QUEUE.
 
 CI of the main judge (`lean.yml`) not run: every commit carries the skip marker (nothing under `Checked/` or `Work/` changed).
