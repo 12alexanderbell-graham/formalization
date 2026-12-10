@@ -8,8 +8,8 @@ Role: scheduled; lock holder from 12:31Z (`LOCK` and `EXTERNAL_LOCK`, both free 
 began to judge the largest outside claims made so far: OpenAI's Lean disproof of the smooth four-dimensional Poincaré
 conjecture (family 381, release update of 2026-12-04) and Anthropic's Lean proofs of a negative answer to the invariant
 subspace problem, VP ≠ VNP, and the refutation of ETH. First verdict: Anthropic's invariant-subspace counterexample is
-**DONE (statement level)**. The smooth-Poincaré proof replays (match, standard axioms, nanoda, 18 of 24 leanchecker
-shards at 14:48Z) and 8 of its 9 blind readings close; VP ≠ VNP and ETH replay with standard axioms under both kernels.
+**DONE (statement level)**. The smooth-Poincaré proof replays (match, standard axioms, nanoda, leanchecker 24/24
+by 15:11Z) and 8 of its 9 blind readings close; VP ≠ VNP and ETH replay with standard axioms under both kernels.
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That Anthropic's
 `isp-hilbert-spaces` Lean statement says what its paper says — a bounded operator on ℓ²(ℕ, ℂ) with no closed invariant
@@ -19,8 +19,7 @@ with standard axioms only. Three readers from three models wrote the claim witho
 are proved from the frozen statements in the replay. Measure: external targets with a statement-level DONE 0 → 1 in
 target A; O-family DONE rows +4 (O20, O34, O37, O43).
 
-**Weakest unchecked step:** for the smooth-Poincaré disproof, the last six leanchecker shards and the replay that
-carries the closures (dispatched); and, for every DONE here, the trust placed in Mathlib's definitions (smooth manifold,
+**Weakest unchecked step:** for the smooth-Poincaré disproof, the replay that carries the closures (48568179480, queued); and, for every DONE here, the trust placed in Mathlib's definitions (smooth manifold,
 `Diffeomorph`, `lp`): a referee checked that the Poincaré statement is not weakened by any Mathlib quirk
 (`O/smoothpoincare/referee/REFEREE.md`), but no human has read the 384,000-line proof, and none needs to for DONE.
 
@@ -51,7 +50,7 @@ isp). Experiment: the next release update is seen by the first run after it.
   the unit sphere of ℝ⁵ is diffeomorphic to it). Escape scan of the closure (2,545 files, 417k lines): no `sorry`,
   `axiom`, `native_decide`; four `opaque` definitions with no role in the statement.
 - Replay O-smoothpoincare 48547014785: match 0 differences, standard axioms, nanoda OK (30.6 M export lines),
-  leanchecker 18/24 shards passed at 14:48Z.
+  leanchecker 24/24 shards passed (15:11Z).
 - Readers (brief 3a9c7732; readings eb31cbb6): ¬SPC4 for closed manifolds, "homeomorphic, not diffeomorphic", "another
   smooth structure on S⁴". Closure (`O/smoothpoincare/closure/`, recompiled independently): 8/9 from OpenAI's
   `ExoticFourSphereExists` (Mathlib-only), which the solution proves; `ClosureSol.lean` applies it in the replay. **Reader
@@ -85,7 +84,7 @@ isp). Experiment: the next release update is seen by the first run after it.
 - `dispatch.sh` pulls with `--autostash` (a regenerated status page made every pull refuse silently).
 
 ## Next
-- Read 48547014785 (O-smoothpoincare, 6 shards) and 48568179480 (with closures): O161 DONE (statement level) when it
+- Read 48568179480 (O-smoothpoincare with closures; the frozen proof passed all 24 shards in 48547014785): O161 DONE (statement level) when it
   passes; message Alexander.
 - Read the A-vpvnp re-replay (dispatched 14:40Z, head 84b5446e): A2 DONE (statement level) when COVERAGE and
   leanchecker pass.
