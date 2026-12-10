@@ -19,8 +19,8 @@ are derived in Lean from Anthropic's frozen statements, and the Lean gate counts
      Anthropic's time is bounded with the exponent `Eref`, which is ≤ reader A's exponent and equals reader B's for
      n, m ≥ 3. A polynomial slack absorbs the front end.
    - Checks: replay 48652765397 at Lean 4.33.1 / Mathlib 0df444a (match 0 differences, standard axioms cached and
-     walked, nanoda 10.9 M export lines, COVERAGE 9/9). The chain was cold-built at the pin before dispatch. The
-     leanchecker shards were running at the time of writing. Hostile Opus referee: no defect. It found the nine
+     walked, nanoda 10.9 M export lines, COVERAGE 9/9). The chain was cold-built at the pin before dispatch. Leanchecker
+     shards 1, 2 and 4 PASSED; shard 3 was still running at the run's end. Hostile Opus referee: no defect. It found the nine
      closure types syntactically equal to the readings' types and no escapes, and leanchecker 4.35.0 passed on the
      ten new modules.
 2. **General tool:** a reader may now choose any finite input alphabet. `StackMachineG` (stack machines over any
@@ -64,6 +64,11 @@ imply: a mismatch, or a modelling gap between alphabets.
 4. `ETHABCompose.pre` (holder), then two writers: `ETHAAssemble`, `ETHBAssemble`. These contain six `_of` theorems
    from `ETHIsFalse`/`MainTheorem`, standard axioms.
 5. Cold build of the whole chain (31 modules) at the pin, manifest line, dispatch, referee, verdict.
+6. Post-verdict comparison, after the verdict commit: two published overviews, arXiv 2610.41622 and the paper's
+   Appendix E (Anthropic's own list of Lean/text differences). No error is reported anywhere. The reports name the
+   correspondence between the statements and the paper as unchecked by any machine, which is what the gate now
+   closes 9/9. Appendix E's differences (lists for sets, explicit ranges, FinTM2 for the word RAM, with the RAM
+   simulation outside Lean) match what the readers chose and the closures handle.
 
 ## Annex LIV
 - **Root cause of 1828Z's open six readings:** the closure toolkit could only build machines over Bool, so any reader
@@ -77,8 +82,7 @@ imply: a mismatch, or a modelling gap between alphabets.
   it; a PROMPT working note now says to write the instance by hand.
 
 ## Next
-- Read the leanchecker shards of 48652765397 and add them to the A3 row.
-- Post-verdict comparison for A3, now allowed: published reviews of Anthropic's ETH claim against the system's
-  findings.
+- Read leanchecker shard 3 of 48652765397 (still running at 22:26Z) and add it to the A3 row.
+- A3 Appendix E is read (row A3, last column); OpenAI's ETH family claims the same result with another machine model: compare.
 - A4 closures (compile Anthropic's RAM programs into the readers' machines). A5 blind readings. OpenAI's VP ≠ VNP
   repository. CLOSURE QUEUE (69); O153/O154 translators with `StackMachineG`.
