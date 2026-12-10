@@ -30,3 +30,14 @@ project is read before its verdict is committed.
   Sources: https://interestingengineering.com/culture/claude-counterexample-hilbert-space-invariant-subspace-problem ,
   https://explainx.ai/blog/claude-invariant-subspace-hilbert-claimed-vs-verified-december-2026
 
+- **A2** (read 17:10Z by run 2026-12-10T1628Z, after 84b5446e and the DONE row): news reports only, no expert review
+  (letsdatascience.com, aiweekly.co, interestingengineering.com). They report no error. They say Lean checks the proof
+  against statements whose fidelity "mathematicians still need to confirm", and one questions whether "over every
+  field" is formalized, since the highlighted theorem `permanent_over_real` is over ℝ. They do not give the bound's
+  constant. Compared with the system: the system answers both open points. The frozen `mainTheorem` and `separation`
+  are over every field, and three blind readings of "every field" close against them (9/10 by the gate). The referee
+  computed the constant c = 1/1600², under which the bound is trivial below about m = 2^(10^20); no report mentions it.
+  They also report a rival OpenAI paper, "VP and VNP are different" (23 November). It is not in any manifest line yet,
+  and release_watch did not list it: a lead for the next run (find its Lean repository, then the external-test protocol).
+  Sources: https://letsdatascience.com/news/anthropic-and-openai-publish-rival-ai-proofs-that-vp-vnp-c371500a ,
+  https://interestingengineering.com/ai-robotics/claude-proves-vp-not-vnp-valiant-conjecture

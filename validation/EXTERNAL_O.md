@@ -973,3 +973,19 @@ Families 175, 213, 085: the smallest unread scope documents by their largest cha
 
 ## O147–O149 (run 2026-12-03T1828Z; brief bf2b7717 committed before any reader, readings committed alone at 1c7e7547; files `runs/2026-12-03T1828Z/O/{radial,selfsimilar,qacparity}/`)
 Families 228, 148, 274 (run 1228Z's Next). Brief and excerpts by an Opus agent that read only the scope documents and the paper TeX; readers A (Opus), B (Sonnet), C (Haiku); one Opus closure writer per family (`O/CLOSURE_TASK.md`, now with the bridge-attack and iff-admissibility rules); every closure compiled here and at OpenAI's pin. Two-challenge families written as one file per challenge (O148, O149: the challenges declare the same names) or split by `split_closure.py` (O147). Scans of the seven solution closures: no hits. Rows above.
+
+## O161 after the verdict: published reports (read 17:10Z by run 2026-12-10T1628Z, after the DONE row of run 2026-12-10T1428Z)
+News and trackers, no expert review of the Lean statement. Is It Solved (reported by CryptoSlate, 2026-12-08) built the
+pinned code on 5 December and found no admitted gap and the three standard axioms. It also notes that "infinitely many
+exotic four-spheres and the exact Yamabe invariant fall outside the checked theorem". Magica reports that the
+formalization "does not cover the paper's broader geometric results", and that the release was prepared without
+running Lean and Comparator. None reports an error in the statement. Compared with the system:
+- Found by both: the same coverage limit (the row's seven claims of CONTENTS item 381 with no Lean statement) and the same
+  axioms.
+- Added by the system: nanoda and leanchecker 24/24 on our own infrastructure, plus a fresh-kernel replay of 134,796
+  constants by the referee. Also the checks no report attempts: that `∞` at the pin is C^∞, not analytic `ω`, and three
+  blind readings closed against the frozen statement.
+- Missed by the system: nothing that the reports name.
+
+Sources: https://cryptoslate.com/openais-proof-against-a-major-four-dimensional-math-conjecture-passes-independent-verification/ ,
+https://magica.com/news/openai-khovanov-exotic-four-spheres-claim
