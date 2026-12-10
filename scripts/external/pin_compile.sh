@@ -23,3 +23,13 @@ mkdir -p "$S/$(dirname "$rel")"; rm -f "$S/$rel.lean" "$S/$rel.olean"; cp "$file
 LEAN_PATH="$S:$ART/lib/lean:$LP" timeout 1500 lean -DautoImplicit=false --root="$S" -o "$S/$rel.olean" "$S/$rel.lean" 2>&1 \
   | grep -v "declaration uses .sorry"; rc=${PIPESTATUS[0]}
 [ -f "$S/$rel.olean" ] && echo "OK $mod (lean exit $rc)" || echo "FAILED $mod (lean exit $rc)"
+# Run 2026-12-10T0228Z (annex LIV): COVERAGE="<challenge module> <target> ..." runs the statement-level count
+# (coverage_check.lean) on the module just compiled and the Readings modules it imports, in the LIBRARY environment
+# (no challenge import: the library restates the challenge's names), as replay.sh now does for such modules.
+if [ -n "${COVERAGE:-}" ] && [ -f "$S/$rel.olean" ]; then
+  cp "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/scripts/external/coverage_check.lean" "$S/CoverageCheck.lean"
+  LEAN_PATH="$S:$ART/lib/lean:$LP" lean --root="$S" -o "$S/CoverageCheck.olean" "$S/CoverageCheck.lean" > "$S/_cov_build.log" 2>&1 \
+    || echo "FAILED CoverageCheck build (log $S/_cov_build.log)"
+  { grep -E '^import Readings' "$S/$rel.lean"; echo "import $mod"; echo "import CoverageCheck"; echo "#closure_coverage $COVERAGE"; } > "$S/_coverage.lean"
+  LEAN_PATH="$S:$ART/lib/lean:$LP" lean --root="$S" "$S/_coverage.lean" 2>&1 | grep -E "COVERAGE|error" | sed 's/^.*COVERAGE/COVERAGE/'
+fi
