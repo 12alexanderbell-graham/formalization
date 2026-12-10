@@ -1,2 +1,2 @@
-Run 2026-12-10T0028Z (scheduled), lock holder from 00:29Z: both locks free since 38500b6c. Plan: read O157/O159 re-replays (48431766558, 48431787979), correct rows if the statement-level count is lower; statement-level re-replays of flagged DONE lines. Heartbeat 01:58Z. Remove at end.
-Now: red-team of coverage_check.lean by a subagent (sweep running on CI) (01:58Z)
+Run 2026-12-10T0028Z (scheduled), lock holder from 00:29Z: both locks free since 38500b6c. Plan: read O157/O159 re-replays (48431766558, 48431787979), correct rows if the statement-level count is lower; statement-level re-replays of flagged DONE lines. Heartbeat 02:13Z. Remove at end.
+Now: coverage sweep (checker 58816949, red-team holes closed) on CI; records (02:13Z)
