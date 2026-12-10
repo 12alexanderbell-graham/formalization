@@ -43,8 +43,9 @@ A/B from plan to dispatch: about 70 min.
 - CI: external.yml dispatch 48652765397 (A-eth).
 - Subagents: 7 Opus writers (tmA, tmB, strip, instance lemmas, C_thm1_strong, A assembly, B assembly) and 1 Opus
   referee. The holder wrote `StackMachineG`, `ETHABBits` and `ETHABCompose`.
-- `start_run.sh`: `scripts/nanoda/ShardMain.lean` fails to elaborate standalone ("unknown module prefix 'Export'"); not
-  used this run, not investigated.
+- `start_run.sh` reported `FAIL scripts/nanoda/ShardMain.lean` ("unknown module prefix 'Export'"). This was a false
+  alarm: the file imports lean4export's `Export` and is only compiled inside the lean4export checkout
+  (`scripts/nanoda_shard.sh`). `start_run.sh` now skips files that import `Export`.
 
 ## Bottleneck
 1828Z's Next: readers A and B (6/9 of A3), blocked by the Bool-only stack-machine framework. A yes completes A3 and

@@ -105,6 +105,9 @@ pip install -q --break-system-packages markdown-it-py==4.2.0 cmarkgfm==2024.11.2
 # large replays restarted from zero (run README 2026-12-10T0428Z). Elaborate every standalone `lean --run` helper here.
 echo "== standalone Lean helper scripts (must elaborate under the current toolchain)"
 for f in $(grep -l '^def main' scripts/*.lean scripts/*/*.lean 2>/dev/null); do
+  # Run 2026-12-10T2028Z (annex LIV): ShardMain.lean imports lean4export's `Export` and is compiled inside the
+  # lean4export checkout by scripts/nanoda_shard.sh, never standalone; checking it alone printed a false FAIL every run.
+  if grep -q '^import Export' "$f"; then echo "skip $f (imports lean4export's Export; compiled by scripts/nanoda_shard.sh)"; continue; fi
   if PATH="$HOME/.elan/bin:$PATH" timeout 300 lean "$f" > /tmp/_helper_check.log 2>&1; then echo "ok $f"
   else echo "FAIL $f (fix before relying on it):"; grep -m3 error /tmp/_helper_check.log; fi
 done
