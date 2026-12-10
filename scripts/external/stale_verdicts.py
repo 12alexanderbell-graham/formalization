@@ -18,6 +18,11 @@ How: a row is matched to its manifest lines by the challenge names in backticks 
                   holder re-reads the row and writes DONE (statement level) if nothing else is open.
   WAITING ON CI   statement complete, some matched line RUNNING/NONE: nothing to do but read later.
   RE-DISPATCH     statement complete or replay mentioned, some matched line FAILED or PARTIAL.
+  CLOSURE QUEUE   (run 2026-12-10T0828Z, annex LIV) NOT DONE, statement not complete, and every matched line
+                  PASSED: the proof side is finished and only statement-level items are open (readings not
+                  closed, or claims with no Lean statement). These are the next closure rounds (PROMPT working
+                  note "a corollary ... is a closure to write"). Why: O44 and O47 sat NOT DONE from 2026-11-27 to
+                  2026-12-10 with replays PASSED and one derivable corollary each open; no list pointed at them.
 A report, not a judge: the row's own text decides (a closed count k/k can coexist with an open coverage item).
 Called by scripts/start_run.sh. Exit 0 always.
 """
@@ -66,7 +71,7 @@ def main():
         print('stale_verdicts: input missing, skipped')
         return
     st, by_chal = read_status(a.status), read_manifest(a.manifest)
-    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': []}
+    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [], 'CLOSURE QUEUE': []}
     for line in open(a.table, encoding='utf-8'):
         if not re.match(r'^\| O\d+ \|', line):
             continue
@@ -88,8 +93,13 @@ def main():
         elif complete(verdict):
             key = 'CANDIDATE DONE' if all(s == 'PASSED' for s in stats.values()) else 'WAITING ON CI'
             out[key].append((row, detail, verdict))
+        elif verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values()):
+            out['CLOSURE QUEUE'].append((row, detail, verdict))
     for k, rows in out.items():
         print(f'{k}: {len(rows)}')
+        if k == 'CLOSURE QUEUE':
+            print('  ' + ' '.join(r for r, _, _ in rows))
+            continue
         for row, detail, verdict in rows:
             v = re.sub(r'\s+', ' ', verdict)[:140]
             print(f'  {row}: {detail} | {v}')
