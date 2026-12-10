@@ -1,4 +1,4 @@
-In progress (records written before the last replay's verdict; the final commit releases the locks).
+Finished (20:32Z; locks released at the final commit).
 
 # Run 2026-12-10T1828Z
 
@@ -7,9 +7,8 @@ Role: scheduled, lock holder from 18:31Z (both locks free since f157cbd5).
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). Anthropic's "ETH is false" project (A3):
 reader C's two counting theorems are now derived in Lean from Anthropic's frozen Main Theorem. Each derivation is a
 proved composite Turing machine (Mathlib `FinTM2`) from the reader's own input encoding to Anthropic's. With run 1628Z's
-¬ETH, all three of reader C's readings are closed (3/9 of A3's readings). Theorem 2 is counted by the Lean gate at
-Anthropic's pin (COVERAGE 2/9, replay 48632829216). Theorem 1 compiles at the pin and its replay was dispatched
-(48635718695).
+¬ETH, all three of reader C's readings are closed. The Lean gate at Anthropic's pin counts them: COVERAGE 3/9
+(replay 48635718695; Theorem 2 alone already in 48632829216, whose leanchecker shards passed 6/6).
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
 1. **A3, reader C, Theorem 2:** If Anthropic's `MainResults.mainTheorem` holds, then for every δ > 0 one machine counts
@@ -20,8 +19,8 @@ Anthropic's pin (COVERAGE 2/9, replay 48632829216). Theorem 1 compiles at the pi
      → drop 4 output bits.
    - Translator time ≤ 24000 (n+1)⁵ (`ETHC2Assemble.tr_outputs`).
    - Checks: replay 48632829216 at the pin: replay PASSED (match, standard axioms by cached lists and direct walk,
-     nanoda OK, 10.9 M lines). The Lean gate printed `COVERAGE closed ReaderETHC.reading_thm_2 by
-     ETHC2Assemble.closure_C_thm2`, 2/9. Leanchecker shards were running at the time of writing.
+     nanoda OK, 10.9 M lines), leanchecker 6/6. The Lean gate printed `COVERAGE closed ReaderETHC.reading_thm_2 by
+     ETHC2Assemble.closure_C_thm2`.
 2. **A3, reader C, Theorem 1:** If `mainTheorem` holds, ONE machine counts the solutions of every k-CNF in which all
    variables occur, for every k, within ⌈C·2^{c·expo(k,n,m)}⌉ steps, with absolute C and c. Here expo is the reader's
    own exponent with its junk cases.
@@ -30,13 +29,14 @@ Anthropic's pin (COVERAGE 2/9, replay 48632829216). Theorem 1 compiles at the pi
    - Translator time ≤ 2¹⁷ (n+m+k'+2)⁹. The proof also handles n = 0 (bounded input) and shows that Anthropic's
      exponent in the readers' form (`Eref`) is at most reader C's `expo`.
    - Checks: compiled in our toolchain (Lean 4.35.0) and cold at Anthropic's pin (Lean 4.33.1, Mathlib 0df444a).
-     `C_thm1_of` uses standard axioms only. The pin replay was pending at the time of writing.
+     `C_thm1_of` uses standard axioms only. Replay 48635718695 at the pin: PASSED, `COVERAGE closed
+     ReaderETHC.reading_thm_1 by ETHC1Assemble.C_thm1_of`, 3/9. Its leanchecker shards were running at the end of the run.
 
 **Weakest unchecked step:** A3 is NOT DONE. Readers A and B (6 of 9 readings) need front ends for their alphabets
 (6 and 4 input symbols, not Bool) and for binary n. The `StackMachine` framework handles only Bool stacks, so this
 needs a framework extension. All closures rest on the kernel and on Mathlib's `TM2OutputsInTime`.
 
-**Measure:** A3 coverage by the Lean gate 1/9 → 2/9 (3/9 compiled at the pin, replay pending). Five new proved machines
+**Measure:** A3 coverage by the Lean gate 1/9 → 3/9. Five new proved machines
 (about 3,000 lines), and two assemblies. Writer wall time per machine: 10–48 min. The single-machine plan of 1628Z was
 estimated at 1.5–2 h for Theorem 2 alone.
 
@@ -82,7 +82,7 @@ frozen counter's input conditions (n ≥ 4, m ≥ 2, all variables occur) and th
   sending it.
 
 ## Next
-- Read replay 48635718695 (Theorem 1 at the pin, expected COVERAGE 3/9) and the leanchecker shards of both A-eth runs.
+- Read the six leanchecker shards of 48635718695.
 - Readers A and B: extend `StackMachine` to a finite input alphabet, or put a front-end machine first that maps the
   6-/4-symbol word to Bool. Readers A and B give n in binary. Then compose with C's closures, with the time bounds
   re-derived from their exponents.

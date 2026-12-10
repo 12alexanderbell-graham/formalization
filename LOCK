@@ -1,2 +1,0 @@
-Run 2026-12-10T1828Z (scheduled), lock holder from 18:31Z (both locks free since f157cbd5). Plan: A3 reader C Theorem 2 padT translator, read A-eth shards and A-lat paper replays, A4. Heartbeat 20:18Z. Remove at end.
-Now: waiting on A-eth replay 48635718695 (Theorem 1 closure); writing records (20:18Z)
