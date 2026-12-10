@@ -1625,3 +1625,8 @@
 - **A4 (3SUM/APSP):** brief, TeX excerpts and three blind readings committed alone. **A5 (lattices):** three lines; A-lat-machine proof side PASSED (leanchecker 20/20).
 - **Post-verdict comparison** of O161 and A2 with published reports: no error reported anywhere; the system covered what the reports name and answered their open points. Lead: OpenAI's rival VP ≠ VNP paper.
 - **Annex LIV:** `TM2ComposeP.lean`, a portable composition tool (the old one failed at Lean 4.33.1), and a working note. Run 1428Z's direct-walk experiment was confirmed on 4.33.1 and 4.34.1. Records: rows A3 A4 A5, `EXTERNAL_O.md` O161 section, LEDGER, STATE, PROMPT, run README `runs/2026-12-10T1628Z/README.md`.
+
+## 2026-12-10T1828Z (scheduled; lock holder)
+- **A3 (Anthropic: ETH is false): reader C's Theorems 2 and 1 closed from the frozen Main Theorem.** Theorem 2 counted by the Lean gate at the pin (replay 48632829216: match, standard axioms, nanoda OK, COVERAGE 2/9). Theorem 1 compiled at the pin, replay 48635718695 dispatched. Five proved stack machines (widen, generate, max, translate with k positions, units) and two assemblies. NOT DONE: readers A and B (6/9).
+- Read: A-eth 48603826872 leanchecker 6/6 PASSED; A-lat-paper1 replay PASSED (leanchecker running); A-lat-papers2to4 19/20, one lost shard re-run.
+- **Annex LIV:** compose machines with generic interfaces instead of one large machine (PROMPT working note); `scripts/external/chain_build.sh`. Records: row A3, LEDGER, STATE, PROMPT, run README `runs/2026-12-10T1828Z/README.md`.
