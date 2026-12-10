@@ -363,6 +363,59 @@ theorem closure_B_james_enflo : type_of% @ReaderB.reading_markov_james_enflo.{0}
   rw [B_super, hasEquivalentUCNorm_iff_reflexive_finitelyRepresentable]
   exact ⟨fun h Y _ _ _ hY => h Y (B_fr.1 hY), fun h Y _ _ _ hY => h Y (B_fr.2 hY)⟩
 
+/-! ### Reader B at every universe: transport along `ULift` -/
+
+/-- Finite representability transported along a linear isometry equivalence. -/
+theorem fr_lib_congr {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
+    [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z] (e : Y ≃ₗᵢ[ℝ] Z)
+    (h : FinitelyRepresentable Z X) : FinitelyRepresentable Y X := by
+  intro E _ η hη
+  let φ := e.toLinearEquiv.submoduleMap E
+  haveI : FiniteDimensional ℝ (E.map (e.toLinearEquiv : Y →ₗ[ℝ] Z)) := LinearEquiv.finiteDimensional φ
+  obtain ⟨T, hT⟩ := h (E.map (e.toLinearEquiv : Y →ₗ[ℝ] Z)) η hη
+  refine ⟨T.comp φ.toLinearMap, fun z => ?_⟩
+  have hz : ‖φ z‖ = ‖z‖ := by
+    show ‖((φ z : E.map (e.toLinearEquiv : Y →ₗ[ℝ] Z)) : Z)‖ = ‖(z : Y)‖
+    rw [LinearEquiv.submoduleMap_apply]
+    exact e.norm_map z
+  have := hT (φ z)
+  rw [hz] at this
+  exact this
+
+/-- Reflexivity transported along a linear isometry equivalence. -/
+theorem refl_congr {Y Z : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z]
+    [NormedSpace ℝ Z] (e : Y ≃ₗᵢ[ℝ] Z) (h : CanonicallyReflexive Y) : CanonicallyReflexive Z := by
+  intro φ
+  let P : StrongDual ℝ Y →L[ℝ] StrongDual ℝ Z :=
+    (ContinuousLinearMap.compL ℝ Z Y ℝ).flip (e.symm.toContinuousLinearEquiv : Z →L[ℝ] Y)
+  obtain ⟨y, hy⟩ := h (φ.comp P)
+  refine ⟨e y, ?_⟩
+  ext g
+  rw [NormedSpace.dual_def]
+  have key := congrArg (fun F => F (g.comp (e.toContinuousLinearEquiv : Y →L[ℝ] Z))) hy
+  calc g (e y) = (NormedSpace.inclusionInDoubleDual ℝ Y y) (g.comp (e.toContinuousLinearEquiv : Y →L[ℝ] Z)) :=
+        rfl
+    _ = (φ.comp P) (g.comp (e.toContinuousLinearEquiv : Y →L[ℝ] Z)) := key
+    _ = φ g := by
+        show φ (P _) = φ g
+        congr 1
+        ext w
+        simp [P]
+
+/-- Reader B's James–Enflo characterization for `X : Type u`, every `u`: the converse direction applies reader B's
+hypothesis to `ULift.{u} Z` for each `Z : Type` the library quantifies over. -/
+theorem closure_B_james_enflo_univ : type_of% @ReaderB.reading_markov_james_enflo.{u} := by
+  intro X _ _ _
+  rw [B_super]
+  constructor
+  · intro h Y _ _ _ hY
+    exact h.canonicallyReflexive_of_finitelyRepresentable (B_fr.1 hY)
+  · intro h
+    refine hasEquivalentUCNorm_of_reflexive_finitelyRepresentable fun Z _ _ _ hZ => ?_
+    have hY : ReaderB.FinitelyRepresentable (ULift.{u} Z) X :=
+      B_fr.2 (fr_lib_congr (LinearIsometryEquiv.ulift ℝ Z) hZ)
+    exact refl_congr (LinearIsometryEquiv.ulift ℝ Z) (h (ULift.{u} Z) hY)
+
 /-! ### Reader C -/
 
 theorem C_fr {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
@@ -413,3 +466,4 @@ end TargetO.MarkovRenorm
 #print axioms TargetO.MarkovRenorm.closure_B_james_enflo
 #print axioms TargetO.MarkovRenorm.closure_C_naor
 #print axioms TargetO.MarkovRenorm.closure_C_james_enflo
+#print axioms TargetO.MarkovRenorm.closure_B_james_enflo_univ
