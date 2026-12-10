@@ -1,0 +1,9 @@
+=== #closure_coverage ComparatorChallenges.RU RUF.T
+COVERAGE input: 3 reading claims, 3 closure theorems, 2 frozen/outside theorems
+COVERAGE closed RRU.U1 by CRU.cu1
+COVERAGE closed RRU.U3 by CRU.cu3
+COVERAGE closed RRU.U4 by CRU.cu4
+COVERAGE 3/3 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RU, targets: RUF.T
+module Closure.RU: 3 declarations checked, 0 non-standard
+gate exit 0

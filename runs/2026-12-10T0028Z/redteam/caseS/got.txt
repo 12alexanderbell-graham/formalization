@@ -1,0 +1,8 @@
+=== #closure_coverage ComparatorChallenges.RS RSF.T
+COVERAGE input: 2 reading claims, 2 closure theorems, 1 frozen/outside theorems
+COVERAGE closed RRS.Q by CRS.cq
+COVERAGE closed RSF.T by CRS.cT
+COVERAGE 2/2 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RS, targets: RSF.T
+module Closure.RS: 2 declarations checked, 0 non-standard
+gate exit 0

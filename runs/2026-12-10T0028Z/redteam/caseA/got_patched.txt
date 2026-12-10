@@ -1,0 +1,30 @@
+=== #closure_coverage ComparatorChallenges.RT RTF.T
+COVERAGE input: 14 reading claims, 8 closure theorems, 2 frozen/outside theorems
+COVERAGE NOT CLOSED RRT.A1 [SORRY CRT.ca1]
+COVERAGE NOT CLOSED RRT.A2 [SORRY CRT.ca2]
+COVERAGE NOT CLOSED RRT.A3 [SORRY CRT.ca3]
+COVERAGE NOT CLOSED RRT.A4 [SORRY CRT.ca4]
+COVERAGE NOT CLOSED RRT.A5 []
+COVERAGE NOT CLOSED RRT.D2 []
+COVERAGE NOT CLOSED RRT.D3 []
+COVERAGE NOT CLOSED RRT.K []
+COVERAGE NOT CLOSED RRT.L1 [SORRY CRT.cl1]
+COVERAGE NOT CLOSED RRT.L2 [SORRY CRT.cl2]
+COVERAGE NOT CLOSED RRT.U1 [UNIVERSE-SPECIALIZED CRT.cu1 (proves the claim only at particular universes)]
+COVERAGE NOT CLOSED RRT.U2 [UNIVERSE-SPECIALIZED CRT.cu2 (proves the claim only at particular universes)]
+COVERAGE NOT CLOSED RRT.bad []
+COVERAGE NOT CLOSED _private.Readings.RT.0.RRT.D1 []
+COVERAGE 0/14 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RT, targets: RTF.T
+AXIOM DECLARED CRT.cax
+NON-STANDARD AXIOMS CRT.cl1: [sorryAx]
+NON-STANDARD AXIOMS CRT.cl2: [sorryAx]
+NON-STANDARD AXIOMS CRT.ca2: [RRT.bad]
+NON-STANDARD AXIOMS CRT.ca3: [sorryAx]
+NON-STANDARD AXIOMS CRT.op: [sorryAx]
+AXIOM DECLARED CRT.ca4._native.native_decide.ax_1_1
+NON-STANDARD AXIOMS CRT.ca1: [CRT.cax]
+AXIOM DECLARED CRT.ca5
+NON-STANDARD AXIOMS CRT.ca4: [CRT.ca4._native.native_decide.ax_1_1]
+module Closure.RT: 9 declarations checked, 10 non-standard
+gate exit 1

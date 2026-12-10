@@ -541,7 +541,10 @@ done
 if [ -n "$READ_FILES" ]; then
   cp "$HERE/coverage_check.lean" CoverageCheck.lean
   mkdir -p .lake/build/lib/lean
-  { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
+  # the challenge module is imported too (red team of run 2026-12-10T0028Z, caseS: without it, a Readings theorem
+  # carrying the target's name was taken as the frozen target; the checker now also refuses program declarations)
+  { echo "import $CHAL"
+    for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
     echo "import CoverageCheck"
     echo "#closure_coverage $CHAL ${THMS[*]}"; } > _coverage.lean
   # Run 2026-12-10T0028Z (annex LIV): O-diluted-abc (48431787979) ended this step with exit 1 and no message right
@@ -564,7 +567,8 @@ if [ -n "$READ_FILES" ]; then
     cov_logs=""; gi=0; rc_c=0
     for grp in READINGS $(for e in ${EXTRA:-}; do case "${e%%=*}" in Closure.*) echo "${e%%=*}" ;; esac; done); do
       gi=$((gi + 1))
-      { if [ "$grp" = READINGS ]; then
+      { echo "import $CHAL"
+        if [ "$grp" = READINGS ]; then
           for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) echo "import ${e%%=*}" ;; esac; done
         else echo "import $grp"; fi
         echo "import CoverageCheck"

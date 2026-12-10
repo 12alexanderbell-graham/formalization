@@ -3,7 +3,6 @@ COVERAGE NOT CLOSED RCtl.R10 [CONDITIONAL CCtl.c12 on #[∀ (n : Nat), n * 1 = n
 COVERAGE closed RCtl.R11 by CCtl.c13
 COVERAGE NOT CLOSED RCtl.R12 [UNIVERSE-SPECIALIZED CCtl.c14 (proves the claim only at particular universes)]
 COVERAGE closed RCtl.R13 by CCtl.c15
-COVERAGE NOT CLOSED RCtl.R14 [CONDITIONAL CCtl.c16 on #[∀ (n : Nat), n * 2 = n + n]]
 COVERAGE closed RCtl.R2 by CCtl.c2
 COVERAGE NOT CLOSED RCtl.R3 [CONDITIONAL CCtl.c12 on #[∀ (n : Nat), n - n = 0], CONDITIONAL CCtl.c8 on #[CCtl.Br], CONDITIONAL CCtl.c3 on #[CCtl.Br]]
 COVERAGE closed RCtl.R4 by CCtl.c9
@@ -12,5 +11,8 @@ COVERAGE closed RCtl.R6 by CCtl.c6
 COVERAGE closed RCtl.R7 by CCtl.c7
 COVERAGE closed RCtl.R8 by CCtl.c10
 COVERAGE closed RCtl.R9 by CCtl.c11
-COVERAGE 9/15 reading claims closed (statement level)
 COVERAGE NOT CLOSED RCtl.R15 [ELSEWHERE CCtl.c17 on [OtherFrozen.H]]
+COVERAGE 9/17 reading claims closed (statement level)
+COVERAGE NOT CLOSED RCtl.R14 [CONDITIONAL CCtl.c16 on #[∀ (n : Nat), n * 2 = n + n], SORRY CCtl.c19]
+COVERAGE NOT CLOSED RCtl.R16 [UNIVERSE-SPECIALIZED CCtl.c18 (proves the claim only at particular universes)]
+COVERAGE NOT CLOSED RCtl.R17 [CONDITIONAL CCtl.c16 on #[∀ (n : Nat), n * 2 = n + n], SORRY CCtl.c19]

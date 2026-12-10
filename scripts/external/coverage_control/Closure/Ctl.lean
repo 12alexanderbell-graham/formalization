@@ -33,4 +33,7 @@ universe v
 theorem c15 : ∀ (α : Type v), Nonempty (α → α → α) := fun _ => ⟨fun a _ => a⟩
 theorem c16 (h : ∀ n : Nat, n * 2 = n + n) : ∀ n : Nat, n * 2 = n + n + 0 := fun n => h n
 theorem c17 (h : ∀ n : Nat, n * 3 = n + n + n) : ∀ n : Nat, n * 3 = n + n + n + 0 := fun n => h n
+theorem c18 : type_of% @RCtl.R16.{max 1 v} :=
+  ⟨PSum PUnit.{v} PUnit.{v}, .inl ⟨⟩, .inr ⟨⟩, fun h => nomatch h⟩
+theorem c19 : ∀ n : Nat, n * 2 = n + n + 0 + 0 := fun n => Frozen.G n
 end CCtl

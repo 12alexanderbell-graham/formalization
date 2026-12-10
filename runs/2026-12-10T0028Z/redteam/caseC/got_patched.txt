@@ -1,0 +1,13 @@
+=== #closure_coverage ComparatorChallenges.RC RCF.T
+COVERAGE input: 2 reading claims, 2 closure theorems, 2 frozen/outside theorems
+COVERAGE NOT CLOSED RRC.Q1 [ELSEWHERE CRC.c1 on [RCO.W]]
+COVERAGE NOT CLOSED RRC.Q2 [CONDITIONAL CRC.c2 on #[1 = 2]]
+COVERAGE 0/2 reading claims closed (statement level)
+=== #closure_coverage 
+COVERAGE input: 2 reading claims, 2 closure theorems, 0 frozen/outside theorems
+COVERAGE NOT CLOSED RRC.Q1 [CONDITIONAL CRC.c1 on #[0 = 1]]
+COVERAGE NOT CLOSED RRC.Q2 [CONDITIONAL CRC.c2 on #[1 = 2]]
+COVERAGE 0/2 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RC, targets: RCF.T
+module Closure.RC: 2 declarations checked, 0 non-standard
+gate exit 0

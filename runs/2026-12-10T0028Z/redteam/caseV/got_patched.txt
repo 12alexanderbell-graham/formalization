@@ -1,0 +1,7 @@
+=== #closure_coverage ComparatorChallenges.RV RVF.T
+COVERAGE input: 1 reading claims, 1 closure theorems, 2 frozen/outside theorems
+COVERAGE NOT CLOSED RRV.Z [CONDITIONAL CRV.cz on #[∀ (α : Sort (max 1 ?_mvar.1)) (a b : α), a = b]]
+COVERAGE 0/1 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RV, targets: RVF.T
+module Closure.RV: 1 declarations checked, 0 non-standard
+gate exit 0

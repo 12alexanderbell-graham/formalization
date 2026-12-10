@@ -1,0 +1,284 @@
+/-
+Statement-level coverage of blind readings by closures (run 2026-12-09T2228Z, annex LIV; EXTERNAL_CONCLUSIONS
+section 5 item 4). `scripts/external/replay.sh` runs it after building a line's Readings/Closure modules, and its
+count decides whether the line prints "coverage ... COMPLETE" (coverage.py's text match remains a cross-check: it
+counted a bridge-conditional theorem, a refutation, a sorry'd closure, a comment and a docstring as "closed").
+
+  import <Readings modules> <Closure modules> CoverageCheck
+  #closure_coverage <challenge module> <verified target theorems>
+
+A reading claim is a theorem of a module whose name starts with `Readings` and whose proof uses `sorryAx`.
+It is CLOSED by a theorem `c` of a module whose name starts with `Closure` when
+  * c's statement, after peeling non-dependent hypotheses each of which is the statement of a frozen
+    theorem (of a module named in the command's arguments, or a theorem named there: the replay passes its
+    challenge module and verified targets; with no arguments, any `ComparatorChallenges*` module; this is the
+    frozen ⇒ reading direction), is the claim's statement, or a conjunction having it as a conjunct, or `F ↔ claim`/`claim ↔ F`
+    with F such a statement (F is checked like a peeled hypothesis; an `X ↔ claim` with X not frozen is CONDITIONAL on X) (compared by `isDefEq` with fresh universe metavariables, reducible
+    transparency first, then default with a heartbeat cap), and
+  * c depends on no `sorryAx`.
+Every other mention is reported: CONDITIONAL (a remaining hypothesis that is not a frozen statement: a bridge
+Prop), SORRY (the matching closure uses `sorryAx`). Comments and docstrings are invisible here, and so is a
+refutation `¬ claim` (it does not match).
+-/
+import Lean
+open Lean Meta Elab Command
+
+namespace CoverageCheck
+
+def modOf (env : Environment) (n : Name) : Option Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]?
+  | none => some `_current
+
+def startsWith (m : Name) (p : String) : Bool := m.toString.startsWith p
+
+/-- Does `n` reach `sorryAx` through declarations of `Readings*`/`Closure*` modules (or the current file)?
+Declarations of other modules (Mathlib, the frozen challenge, the solution) are leaves: the replay checks
+their axioms separately, and a frozen theorem used directly is the frozen ⇒ reading direction. -/
+def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) : Bool := Id.run do
+  let mut seen : NameSet := {}
+  let mut work : List Name := [n]
+  while !work.isEmpty do
+    match work with
+    | [] => pure ()
+    | m :: rest =>
+      work := rest
+      if seen.contains m then continue
+      seen := seen.insert m
+      if m == ``sorryAx then return true
+      let own := match modOf env m with
+        | some md => own? md
+        | none => false
+      if m != n && !own then continue
+      match env.find? m with
+      | some (.thmInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.defnInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some ci => work := ci.type.getUsedConstants.toList ++ work
+      | none => pure ()
+  return false
+
+def usesSorry (env : Environment) (n : Name) : Bool :=
+  usesSorryWithin env (fun md => startsWith md "Readings" || startsWith md "Closure" || md == `_current) n
+
+/-- REDTEAM PATCH: like `module_axioms.lean`: follow EVERY declaration (all modules, opaque values included),
+`leaf` names (the verified targets) excepted; true iff some reachable axiom is outside the standard three
+(`sorryAx`, a program `axiom`, `Lean.ofReduceBool` of `native_decide`, ...). -/
+def usesNonStd (env : Environment) (leaf : Name → Bool) (n : Name) : Bool := Id.run do
+  let mut seen : NameSet := {}
+  let mut work : List Name := [n]
+  while !work.isEmpty do
+    match work with
+    | [] => pure ()
+    | m :: rest =>
+      work := rest
+      if seen.contains m then continue
+      seen := seen.insert m
+      if m != n && leaf m then continue
+      match env.find? m with
+      | some (.axiomInfo _) =>
+        unless m == ``propext || m == ``Classical.choice || m == ``Quot.sound do return true
+      | some (.thmInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.defnInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.opaqueInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.inductInfo v) => work := v.ctors ++ v.type.getUsedConstants.toList ++ work
+      | some ci => work := ci.type.getUsedConstants.toList ++ work
+      | none => pure ()
+  return false
+
+/-- Instantiate a constant's universe parameters with fresh metavariables. -/
+def freshType (ci : ConstantInfo) : MetaM Expr := do
+  let us ← ci.levelParams.mapM fun _ => mkFreshLevelMVar
+  return ci.type.instantiateLevelParams ci.levelParams us
+
+/-- Unfold a head constant declared in a `Readings*`/`Closure*` module (an alias such as
+`def A_Stmt : Prop := …` checked `A_Stmt = type_of% @X := rfl`), repeatedly. Terminates: the kernel's
+definitions are acyclic, so each step replaces a constant by a body that cannot mention it. -/
+partial def unfoldHead (env : Environment) (e : Expr) : Expr :=
+  match e.getAppFn with
+  | .const c us =>
+    match env.find? c, modOf env c with
+    | some (.defnInfo v), some md =>
+      if startsWith md "Readings" || startsWith md "Closure" || md == `_current then
+        unfoldHead env ((v.value.instantiateLevelParams v.levelParams us).beta e.getAppArgs)
+      else e
+    | _, _ => e
+  | _ => e
+
+/-- `unfoldHead`, then the same along the spine of `∀` binders (bodies only; binder types are left as they
+are, identically on both sides of a comparison). Run 2026-12-10T0028Z (annex LIV): the first statement-level
+re-replay of O157 (O-heisenberg-ab, 48431766558) counted `ClosureH.B_translation_proved :
+∀ d ℓ x A, B_transl_Stmt d ℓ x A` as not closing `ReaderHB.reading_translation` (its type is
+`∀ d twoS x A, ∃ C, …`, the alias body), because only the head of the whole type was unfolded, and the head of
+a `∀` is no constant. Control `runs/2026-12-10T0028Z/coverage/` (R1, R6, R7 closed only this way; R5 a
+near-miss alias that must stay NOT CLOSED). -/
+partial def unfoldAlias (env : Environment) (e : Expr) : Expr :=
+  match unfoldHead env e with
+  | .forallE n d b bi => .forallE n d (unfoldAlias env b) bi
+  | e' => e'
+
+/-- Equality up to universe metavariables and reducible unfolding, after unfolding program aliases.
+No default-transparency unfolding: a closure states the reading by `type_of%`, so its type is the
+reading's type syntactically; anything further is not counted. -/
+def defEqCapped (a b : Expr) : MetaM Bool := do
+  let env ← getEnv
+  let s ← saveState
+  -- REDTEAM PATCH: `isDefEq` POSTPONES level constraints it cannot solve yet (`max 1 ?v =?= u`) and returns true;
+  -- `withNewMCtxDepth` then drops them. Require every postponed constraint to be solved.
+  let r ← try withReducible (do
+      if ← isDefEq (unfoldAlias env a) (unfoldAlias env b) then processPostponed (mayPostpone := false) else pure false)
+    catch _ => pure false
+  unless r do s.restore
+  return r
+
+/-- Every node of the conjunction tree of `e`, the whole of `e` first (run 2026-12-10T0028Z, annex LIV: the
+leaves alone missed a claim that is itself a conjunction once program aliases are unfolded: O123's
+`ReaderC.reading_thm1_1_hyperbolic : IsHyperbolic pFun 20 eVec`, `IsHyperbolic` a reading `def` whose body is
+a conjunction, closed by `closure_C_hyperbolic : type_of% @…` and reported NOT CLOSED by 48441339350). -/
+partial def conjuncts (e : Expr) : List Expr :=
+  match e.and? with
+  | some (a, b) => e :: (conjuncts a ++ conjuncts b)
+  | none => [e]
+
+end CoverageCheck
+
+syntax (name := closureCoverage) "#closure_coverage" (ppSpace ident)* : command
+
+/- `#closure_coverage A B ...`: frozen statements a closure may assume are the theorems of every module named
+among the arguments and every theorem named among them (the replay passes its challenge module and its
+verified target theorems only: a theorem of ANOTHER line's challenge is proved on that line, not this one, so a
+closure assuming it is conditional here). With no arguments: the theorems of `ComparatorChallenges*` modules. -/
+open CoverageCheck in
+elab_rules : command
+  | `(#closure_coverage $xs*) => do
+  let env ← getEnv
+  let mut claims : Array Name := #[]
+  let mut frozen : Array Name := #[]
+  let args : Array Name := xs.map (·.getId)
+  -- REDTEAM PATCH: a name among the arguments is frozen only if the declaration found is NOT a program
+  -- declaration (a Readings module may declare a theorem with the target's name when the challenge is absent)
+  let prog (md : Name) : Bool := startsWith md "Readings" || startsWith md "Closure" || md == `_current
+  for a in args do
+    if let some (.thmInfo _) := env.find? a then
+      if !(prog ((modOf env a).getD `_current)) then frozen := frozen.push a
+  let targetLeaf : Name → Bool := fun m => args.contains m && !(prog ((modOf env m).getD `_current))
+  let mut closures : Array Name := #[]
+  -- theorems of OTHER challenge modules (a family's other lines verify them): a closure that assumes only such
+  -- statements is reported ELSEWHERE, never closed here; coverage_sweep.py closes it at family level when each
+  -- named theorem is a target of a line of the same family (run 2026-12-10T0028Z: O4's bounds readings on
+  -- O-plane7 assume `no_proper_five_coloring`, the target of O-plane5)
+  let mut elsewhere : Array Name := #[]
+  -- only the modules that matter: Readings*, Closure*, ComparatorChallenges*, OAI* (never all of Mathlib)
+  let mods := env.header.moduleNames
+  for i in [0:mods.size] do
+    let m := mods[i]!
+    let kind := if startsWith m "Readings" then 0 else if startsWith m "Closure" then 1
+      else if args.contains m || (args.isEmpty && startsWith m "ComparatorChallenges") then 2 else 3
+    if kind == 3 then
+      if startsWith m "ComparatorChallenges" then
+        for n in env.header.moduleData[i]!.constNames do
+          if let some (.thmInfo _) := env.find? n then
+            unless n.isInternal do elsewhere := elsewhere.push n
+      continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some ci := env.find? n | continue
+      if kind == 0 then
+        -- REDTEAM PATCH: `private` claims, and claims stated as a `def`/`opaque` of a Prop or as an `axiom`
+        if ((privateToUserName? n).getD n).isInternal then continue
+        let isPropTy ← liftTermElabM do
+          try Meta.isProp ci.type catch _ => pure false
+        match ci with
+        | .thmInfo _ => if usesSorry env n then claims := claims.push n
+        | .axiomInfo _ => if isPropTy then claims := claims.push n
+        | .defnInfo _ | .opaqueInfo _ => if isPropTy && usesNonStd env targetLeaf n then claims := claims.push n
+        | _ => pure ()
+        continue
+      unless ci matches .thmInfo _ do continue
+      if n.isInternal then continue
+      if false then pure ()
+      else if kind == 1 then closures := closures.push n
+      -- a theorem of the challenge module that is not a verified target is frozen only if it is proved there
+      -- without `sorry` (run 2026-12-10T0028Z, annex LIV: the replay verifies the TARGETS' proofs; a sorry'd
+      -- helper statement of a challenge is not a proved statement, so a closure assuming it is CONDITIONAL)
+      else if (args.contains n && !(prog ((modOf env n).getD `_current))) || !(usesNonStd env targetLeaf n) then
+        frozen := frozen.push n
+  logInfo m!"COVERAGE input: {claims.size} reading claims, {closures.size} closure theorems, {frozen.size} frozen/outside theorems"
+  let mut nClosed := 0
+  for x in claims.qsort (·.toString < ·.toString) do
+    let xi := (env.find? x).get!
+    let res ← liftTermElabM do
+      let mut closedBy : Option Name := none
+      let mut notes : Array String := #[]
+      for c in closures do
+        let ci := (env.find? c).get!
+        -- The claim's universe parameters stay RIGID (a closure must prove it at every universe, as stated);
+        -- the closure's and the frozen statements' are fresh metavariables (a universe-polymorphic theorem
+        -- may be specialised). Run 2026-12-10T0028Z (annex LIV): both sides used to get fresh metavariables,
+        -- so a closure proved only at `Type 0` closed a claim stated for every universe (control R12).
+        let attempt (rigid : Bool) : TermElabM (Bool × Array Expr × Array Name) := withNewMCtxDepth do
+          let xt ← if rigid then pure xi.type else freshType xi
+          let ct ← freshType ci
+          -- peel non-dependent hypotheses one at a time, testing the match at every stage (a reading
+          -- may itself be an implication)
+          -- unfold program aliases along the spine first, so a closure stated as `X_Stmt` with
+          -- `def X_Stmt := A ∧ B` exposes its conjuncts and its `∀`/`→` binders (run 2026-12-10T0028Z)
+          let mut t := unfoldAlias (← getEnv) ct
+          let mut hyps : Array Expr := #[]
+          let mut hit := false
+          repeat
+            for leaf in conjuncts t do
+              if ← defEqCapped leaf xt then hit := true; break
+            unless hit do
+              -- `F ↔ claim` closes the claim only when F is itself a frozen statement: the other side is
+              -- recorded as a needed hypothesis and checked against the frozen ones below like any other.
+              -- Run 2026-12-10T0028Z (annex LIV): until then ANY `X ↔ claim` closed the claim (O-diluted-abc:
+              -- `ClosureD.B_iff_C : B_Stmt ↔ C_Stmt` reported as closing reader C; control R10).
+              if let some (l, r) := t.iff? then
+                if ← defEqCapped r xt then hit := true; hyps := hyps.push l
+                else if ← defEqCapped l xt then hit := true; hyps := hyps.push r
+            if hit then break
+            match t with
+            | .forallE _ d b _ =>
+              if b.hasLooseBVars then break
+              hyps := hyps.push d
+              t := b
+            | _ => break
+          let mut residual : Array Expr := #[]
+          let mut via : Array Name := #[]
+          if hit then
+            for d in hyps do
+              let mut isFrozen := false
+              for f in frozen do
+                let ft ← freshType (env.find? f).get!
+                if ← defEqCapped d ft then isFrozen := true; break
+              unless isFrozen do
+                let mut other : Option Name := none
+                for f in elsewhere do
+                  let ft ← freshType (env.find? f).get!
+                  if ← defEqCapped d ft then other := some f; break
+                match other with
+                | some f => via := via.push f
+                | none => residual := residual.push d
+          return (hit, residual, via)
+        let (hit, residual, via) ← attempt true
+        if !hit && !xi.levelParams.isEmpty then
+          let (hit', residual', via') ← attempt false
+          if hit' && residual'.isEmpty && via'.isEmpty && !usesNonStd env targetLeaf c then
+            notes := notes.push s!"UNIVERSE-SPECIALIZED {c} (proves the claim only at particular universes)"
+        if hit then
+          if !residual.isEmpty then
+            notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"
+          else if !via.isEmpty then
+            unless usesNonStd env targetLeaf c do notes := notes.push s!"ELSEWHERE {c} on {via.toList}"
+          else if usesNonStd env targetLeaf c then
+            notes := notes.push s!"SORRY {c}"
+          else
+            closedBy := some c
+            break
+      return (closedBy, notes)
+    match res with
+    | (some c, _) =>
+      nClosed := nClosed + 1
+      logInfo m!"COVERAGE closed     {x}  by {c}"
+    | (none, notes) =>
+      logInfo m!"COVERAGE NOT CLOSED {x}  {notes.toList}"
+  logInfo m!"COVERAGE {nClosed}/{claims.size} reading claims closed (statement level)"

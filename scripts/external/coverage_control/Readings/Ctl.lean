@@ -32,4 +32,8 @@ theorem R13 : ∀ (α : Type u), Nonempty (α → α → α) := sorry
 theorem R14 : ∀ n : Nat, n * 2 = n + n + 0 := sorry
 /-- R15: closed only by assuming the target of ANOTHER challenge module: ELSEWHERE (family level), not closed here. -/
 theorem R15 : ∀ n : Nat, n * 3 = n + n + n + 0 := sorry
+/-- R16: false at u = 0; a closure proved only at `Sort (max 1 v)`: UNIVERSE-SPECIALIZED (postponed level constraint). -/
+theorem R16 : ∃ (α : Sort u) (a b : α), a ≠ b := sorry
+/-- R17: a closure that USES a sorry'd non-target challenge theorem in its proof: SORRY. -/
+theorem R17 : ∀ n : Nat, n * 2 = n + n + 0 + 0 := sorry
 end RCtl

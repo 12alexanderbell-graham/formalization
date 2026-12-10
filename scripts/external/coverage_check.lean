@@ -35,7 +35,8 @@ def startsWith (m : Name) (p : String) : Bool := m.toString.startsWith p
 /-- Does `n` reach `sorryAx` through declarations of `Readings*`/`Closure*` modules (or the current file)?
 Declarations of other modules (Mathlib, the frozen challenge, the solution) are leaves: the replay checks
 their axioms separately, and a frozen theorem used directly is the frozen ⇒ reading direction. -/
-def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) : Bool := Id.run do
+def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) (leaf : Name → Bool := fun _ => false) :
+    Bool := Id.run do
   let mut seen : NameSet := {}
   let mut work : List Name := [n]
   while !work.isEmpty do
@@ -46,6 +47,7 @@ def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) : Bool
       if seen.contains m then continue
       seen := seen.insert m
       if m == ``sorryAx then return true
+      if m != n && leaf m then continue
       let own := match modOf env m with
         | some md => own? md
         | none => false
@@ -53,12 +55,49 @@ def usesSorryWithin (env : Environment) (own? : Name → Bool) (n : Name) : Bool
       match env.find? m with
       | some (.thmInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
       | some (.defnInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      -- red team (caseA): an opaque's value and an axiom of a program module count too (the replay's axiom
+      -- gate also catches them; this keeps the printed count right on its own)
+      | some (.opaqueInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.axiomInfo _) => return true
+      | some ci => work := ci.type.getUsedConstants.toList ++ work
+      | none => pure ()
+  return false
+
+/-- Like `module_axioms.lean`: follow EVERY declaration (all modules, opaque values and constructors included),
+`leaf` names excepted; true iff some reachable axiom is not one of the standard three. Used for the theorems of a
+challenge module that are not verified targets (red team of run 2026-12-10T0028Z, `caseC`: a non-target helper
+proved from a sorry'd theorem of ANOTHER challenge module was taken as frozen). -/
+def usesNonStd (env : Environment) (leaf : Name → Bool) (n : Name) : Bool := Id.run do
+  let mut seen : NameSet := {}
+  let mut work : List Name := [n]
+  while !work.isEmpty do
+    match work with
+    | [] => pure ()
+    | m :: rest =>
+      work := rest
+      if seen.contains m then continue
+      seen := seen.insert m
+      if m != n && leaf m then continue
+      match env.find? m with
+      | some (.axiomInfo _) =>
+        unless m == ``propext || m == ``Classical.choice || m == ``Quot.sound do return true
+      | some (.thmInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.defnInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.opaqueInfo v) => work := v.value.getUsedConstants.toList ++ v.type.getUsedConstants.toList ++ work
+      | some (.inductInfo v) => work := v.ctors ++ v.type.getUsedConstants.toList ++ work
       | some ci => work := ci.type.getUsedConstants.toList ++ work
       | none => pure ()
   return false
 
 def usesSorry (env : Environment) (n : Name) : Bool :=
   usesSorryWithin env (fun md => startsWith md "Readings" || startsWith md "Closure" || md == `_current) n
+
+/-- For closures: also walk challenge modules, the verified targets being leaves (red team of run
+2026-12-10T0028Z, caseA L1/L2: a closure that USES a sorry'd non-target helper or another line's target in its
+proof was counted closed; the replay's axiom gate stops such a line, this keeps the printed count right). -/
+def closureUsesSorry (env : Environment) (leaf : Name → Bool) (n : Name) : Bool :=
+  usesSorryWithin env (fun md => startsWith md "Readings" || startsWith md "Closure" || md == `_current
+    || startsWith md "ComparatorChallenges") n leaf
 
 /-- Instantiate a constant's universe parameters with fresh metavariables. -/
 def freshType (ci : ConstantInfo) : MetaM Expr := do
@@ -97,7 +136,14 @@ reading's type syntactically; anything further is not counted. -/
 def defEqCapped (a b : Expr) : MetaM Bool := do
   let env ← getEnv
   let s ← saveState
-  let r ← try withReducible (isDefEq (unfoldAlias env a) (unfoldAlias env b)) catch _ => pure false
+  -- `isDefEq` POSTPONES level constraints it cannot solve yet (`max 1 ?v =?= u`) and returns true, and
+  -- `withNewMCtxDepth` drops them on exit: every postponed constraint must be solved here (red team of run
+  -- 2026-12-10T0028Z, `runs/2026-12-10T0028Z/redteam/caseU`: a closure at `Sort (max 1 v)` "closed" a claim stated
+  -- for every `Sort u` and false at u = 0; control R16).
+  let r ← try withReducible (do
+      if ← isDefEq (unfoldAlias env a) (unfoldAlias env b) then processPostponed (mayPostpone := false)
+      else pure false)
+    catch _ => pure false
   unless r do s.restore
   return r
 
@@ -125,8 +171,15 @@ elab_rules : command
   let mut claims : Array Name := #[]
   let mut frozen : Array Name := #[]
   let args : Array Name := xs.map (·.getId)
+  -- a name among the arguments is frozen only if the declaration carrying it is not a program declaration (red
+  -- team of run 2026-12-10T0028Z, `caseS`: a Readings module declared a theorem with the target's name while the
+  -- challenge was not imported; replay.sh now also imports the challenge module)
+  let prog (md : Name) : Bool := startsWith md "Readings" || startsWith md "Closure" || md == `_current
+  let isProg (n : Name) : Bool := prog ((modOf env n).getD `_current)
   for a in args do
-    if let some (.thmInfo _) := env.find? a then frozen := frozen.push a
+    if let some (.thmInfo _) := env.find? a then
+      unless isProg a do frozen := frozen.push a
+  let targetLeaf : Name → Bool := fun m => args.contains m && !isProg m
   let mut closures : Array Name := #[]
   -- theorems of OTHER challenge modules (a family's other lines verify them): a closure that assumes only such
   -- statements is reported ELSEWHERE, never closed here; coverage_sweep.py closes it at family level when each
@@ -147,15 +200,25 @@ elab_rules : command
       continue
     for n in env.header.moduleData[i]!.constNames do
       let some ci := env.find? n | continue
-      unless ci matches .thmInfo _ do continue
-      if n.isInternal then continue
+      -- a `private` declaration's name is internal; judge it by its user-facing name (red team, caseA/caseN)
+      if ((privateToUserName? n).getD n).isInternal then continue
       if kind == 0 then
-        if usesSorry env n then claims := claims.push n
-      else if kind == 1 then closures := closures.push n
+        -- claims: sorry'd theorems, and (red team, caseA) Prop-valued axioms and sorry'd Prop-valued defs/opaques,
+        -- which the count used to omit, so a reading could read COMPLETE with a claim never counted
+        let isPropTy ← liftTermElabM do
+          try Meta.isProp ci.type catch _ => pure false
+        match ci with
+        | .thmInfo _ => if usesSorry env n then claims := claims.push n
+        | .axiomInfo _ => if isPropTy then claims := claims.push n
+        | .defnInfo _ | .opaqueInfo _ => if isPropTy && usesSorry env n then claims := claims.push n
+        | _ => pure ()
+        continue
+      unless ci matches .thmInfo _ do continue
+      if kind == 1 then closures := closures.push n
       -- a theorem of the challenge module that is not a verified target is frozen only if it is proved there
       -- without `sorry` (run 2026-12-10T0028Z, annex LIV: the replay verifies the TARGETS' proofs; a sorry'd
       -- helper statement of a challenge is not a proved statement, so a closure assuming it is CONDITIONAL)
-      else if args.contains n || !(usesSorryWithin env (fun md => args.contains md) n) then
+      else if (args.contains n && !isProg n) || !(usesNonStd env targetLeaf n) then
         frozen := frozen.push n
   logInfo m!"COVERAGE input: {claims.size} reading claims, {closures.size} closure theorems, {frozen.size} frozen/outside theorems"
   let mut nClosed := 0
@@ -218,14 +281,14 @@ elab_rules : command
         let (hit, residual, via) ← attempt true
         if !hit && !xi.levelParams.isEmpty then
           let (hit', residual', via') ← attempt false
-          if hit' && residual'.isEmpty && via'.isEmpty && !usesSorry env c then
+          if hit' && residual'.isEmpty && via'.isEmpty && !closureUsesSorry env targetLeaf c then
             notes := notes.push s!"UNIVERSE-SPECIALIZED {c} (proves the claim only at particular universes)"
         if hit then
           if !residual.isEmpty then
             notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"
           else if !via.isEmpty then
-            unless usesSorry env c do notes := notes.push s!"ELSEWHERE {c} on {via.toList}"
-          else if usesSorry env c then
+            unless closureUsesSorry env targetLeaf c do notes := notes.push s!"ELSEWHERE {c} on {via.toList}"
+          else if closureUsesSorry env targetLeaf c then
             notes := notes.push s!"SORRY {c}"
           else
             closedBy := some c

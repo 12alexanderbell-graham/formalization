@@ -1,0 +1,10 @@
+=== #closure_coverage ComparatorChallenges.RN RNF.T
+COVERAGE input: 4 reading claims, 3 closure theorems, 2 frozen/outside theorems
+COVERAGE NOT CLOSED RRN.N1 []
+COVERAGE NOT CLOSED RRN.N2 []
+COVERAGE NOT CLOSED RRN.N3 []
+COVERAGE NOT CLOSED RRN.N4 [CONDITIONAL CRN.c4 on #[(∀ (m : Nat), m + 0 = m) ∧ ∀ (m : Nat), m + 0 = m]]
+COVERAGE 0/4 reading claims closed (statement level)
+--- gate (module_axioms.lean) on Closure.RN, targets: RNF.T
+module Closure.RN: 3 declarations checked, 0 non-standard
+gate exit 0
