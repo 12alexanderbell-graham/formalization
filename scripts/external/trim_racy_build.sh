@@ -24,7 +24,13 @@ if command -v lean > /dev/null 2>&1 && out=$(lean --run "$HERE/verify_build.lean
   echo "trim (content check): $(echo "$out" | tail -1); dropped $n module(s); $(find "$lib" -name '*.olean' | wc -l) kept"
   exit 0
 fi
-echo "trim: content check unavailable (no lean); falling back to the time window"
+# Run 2026-12-10T0428Z (annex LIV): verify_build.lean stopped compiling under Lean 4.35 (`String.trim`, `dropRight`
+# removed), so this branch printed "no lean" while lean was present, fell back to the time window and dropped every
+# restored module of O-planarpacking again (run 48415876348: "0 kept", then the 320-minute timeout). Say which it was.
+if command -v lean > /dev/null 2>&1; then
+  echo "trim: WARNING: content check FAILED to run (lean present): $(lean --run "$HERE/verify_build.lean" "$lib" 2>&1 | head -3 | tr '\n' ' ')"
+fi
+echo "trim: content check unavailable; falling back to the time window"
 newest=$(find "$lib" -name '*.olean' -printf '%T@\n' | sort -n | tail -1)
 [ -n "$newest" ] || { echo "trim: no .olean"; exit 0; }
 cut=$(( ${newest%.*} - WIN ))
