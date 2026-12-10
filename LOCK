@@ -1,0 +1,1 @@
+Run 2026-12-10T0628Z (scheduled), lock holder from 06:31Z: both locks free since 158530c8. Plan: read leanchecker of 48478728748, 48480773148 and replay+leanchecker 48484540327 (O-vlasov, O-trihilbert), the four resumed builds (48481046102, 48481063701, 48481080116, 48481096914), update rows; then attack remaining open readings. Heartbeat 06:31Z. Remove at end.
