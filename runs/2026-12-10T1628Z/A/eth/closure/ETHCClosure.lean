@@ -1,6 +1,6 @@
 import Closure.ETHCTrans
 import Closure.ETHCBounds
-import Closure.TM2Compose
+import Closure.TM2ComposeP
 
 /-!
 # Frozen `ETHIsFalse` implies reader C's "ETH is false" (run 2026-12-10T1628Z, project eth)
