@@ -576,6 +576,22 @@ if [ -n "$READ_FILES" ]; then
       rc_g=0
       # shellcheck disable=SC2016
       lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
+      # Run 2026-12-10T0228Z (annex LIV): a closure that proves a claim from the outside LIBRARY's own theorems (PROMPT
+      # working note "A claim with no frozen statement may still be proved inside the outside library"; O155 thm:gap,
+      # O101's renormings) imports the library and so can never share an environment with the challenge, which
+      # restates the same names: every such module failed here with "environment already contains" and the line had
+      # no count. Such a module is checked in its own environment WITHOUT the challenge: the target names then resolve
+      # to the solution's theorems, whose statements the compare step above matched to the challenge's, and library
+      # theorems used in proofs are leaves whose axioms the per-declaration gate above checks.
+      if [ "$rc_g" != 0 ] && [ "$grp" != READINGS ] && grep -q "environment already contains" "coverage_lean_$gi.log"; then
+        echo "coverage environment $grp: imports the outside library (clashes with $CHAL); checked without the challenge module"
+        { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) echo "import ${e%%=*}" ;; esac; done
+          echo "import $grp"; echo "import CoverageCheck"
+          echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_$gi.lean"
+        rc_g=0
+        # shellcheck disable=SC2016
+        lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
+      fi
       if [ "$rc_g" != 0 ]; then echo "coverage environment $grp: exit $rc_g"; tail -c 3000 "coverage_lean_$gi.log" || true; rc_c=$rc_g; fi
       cov_logs="$cov_logs coverage_lean_$gi.log"
     done
