@@ -16,3 +16,17 @@ project is read before its verdict is committed.
 | A3 | `eth`: "the Exponential Time Hypothesis is false", and the Main Theorem (one machine counts k-CNF solutions in 2^{C·min{km/√log m, k²n log log n/√log n}} steps) (`comparator.json`: `MainResults.ethIsFalse`, `mainTheorem`) | **NOT DONE** (run 2026-12-10T1228Z: replay A-eth 48558652398: closure 811 modules, match 0 differences, standard axioms on both, nanoda OK (10.9 M export lines), leanchecker 4/4: **proof side PASSED**. The first dispatch failed on our tooling, not on the proof: `replay.sh` read only the top-level `srcDir`, and this project keeps its libraries under per-library `srcDir`s (`proof/maintheorem/…`); fixed (fa59cdc3). No blind reading yet: the statement fixes a machine model (Mathlib's `Turing.FinTM2` with finite alphabets, time = number of block steps, an input encoding with n in unary), so the brief must ask the readers for the model and the encoding, the place where a weaker statement could hide.) | not yet read |
 | A4 | `3sum-apsp`, end statements (`comparator-endstatement.json`) | **NOT DONE** (run 2026-12-10T1228Z: replay A-3sum-end 48555018190 PASSED: closure 364 modules, match, standard axioms on all five, nanoda OK, leanchecker 4/4. No blind reading yet; the second config (`comparator-paperstatements.json`, 125 theorems) has no line yet.) | not yet read |
 | A5 | `lattices` (three configs, 4,328 files, not submitted to Palomar by its authors) | **NOT DONE** (no line yet) | not yet read |
+
+## After the verdicts: published reports (read only after the verdict was committed)
+
+- **A1** (read 14:55Z, after 9bbf457d): two news reports, no expert review. Interesting Engineering (2026-12-02) reports the
+  Lean development "accepted by Lean's kernel" and by "two external checkers", and that it "does not say whether the formal
+  statement matches the informal claim"; explainx.ai (December 2026) notes that the kernel logs sit in Anthropic's own CI,
+  so "not independent", and that `DEVIATIONS.md` records proof-route differences from the paper. Neither reports an error in
+  the statement or proof. Compared with the system: the system found no error either; it supplies the two checks the
+  reports say are missing — an independent replay on our own infrastructure (Lean kernel and nanoda, leanchecker 4/4) and
+  a machine-checked match between the frozen statement and three blind readings of the paper. The reports also mention
+  2023 preprints of Enflo and Neville claiming the opposite (a positive answer); the system does not judge them.
+  Sources: https://interestingengineering.com/culture/claude-counterexample-hilbert-space-invariant-subspace-problem ,
+  https://explainx.ai/blog/claude-invariant-subspace-hilbert-claimed-vs-verified-december-2026
+
