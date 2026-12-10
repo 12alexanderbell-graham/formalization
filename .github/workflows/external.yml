@@ -14,6 +14,16 @@ on:
         description: 'Run only the manifest lines whose name is in this space-separated list (empty: all)'
         required: false
         default: ''
+      # Run 2026-12-10T0028Z (annex LIV): re-checking the statement-level coverage of every DONE line (about 100
+      # lines) with full replays would also re-run about 400 leanchecker shards (~300 runner-hours) whose verdicts
+      # are already on record. 'true' runs, per line, the build, the declaration comparison, the axioms and the
+      # coverage check only: job name "coverage (NAME)" (never "replay (NAME)", so replay_status.py and the
+      # verdict rows never read it as a replay), no nanoda, no leanchecker shards, and the job fails unless the
+      # statement-level coverage is COMPLETE. A full replay is unchanged and still the only replay verdict.
+      coverage_only:
+        description: "'true': build, compare, axioms and statement-level coverage only (not a replay verdict)"
+        required: false
+        default: 'false'
   push:
     paths:
       - validation/external_replays.txt
@@ -40,6 +50,7 @@ jobs:
           echo "names=$names" >> "$GITHUB_OUTPUT"
   replay:
     needs: list
+    name: ${{ github.event.inputs.coverage_only == 'true' && format('coverage ({0})', matrix.name) || format('replay ({0})', matrix.name) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -141,7 +152,9 @@ jobs:
       - name: Replay (closure build, match, axioms, leanchecker, nanoda, program closures)
         timeout-minutes: 320
         # REPLAY_BUDGET_S: this step's limit, so replay.sh can give nanoda the rest of it (run 2026-12-09T0428Z).
-        run: REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=1 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+        env:
+          COVERAGE_ONLY: ${{ github.event.inputs.coverage_only == 'true' && '1' || '0' }}
+        run: REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
       # no longer through the Actions cache. Every line saved its closure build to the cache (repository limit
       # 10 GB, least recently used evicted first); on 2026-11-27 about thirty lines evicted the judge's own lake
@@ -200,7 +213,7 @@ jobs:
   # The replay job above has already reported build, declaration comparison, axioms and nanoda.
   leanchecker:
     needs: [list, replay]
-    if: always() && needs.list.result == 'success'
+    if: always() && needs.list.result == 'success' && github.event.inputs.coverage_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:

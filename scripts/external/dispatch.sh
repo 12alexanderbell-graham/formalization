@@ -3,6 +3,7 @@
 # (run 2026-12-04T0228Z, annex LIV).
 #
 #   scripts/external/dispatch.sh O-indepsets [O-other ...]
+#   COVERAGE_ONLY=1 scripts/external/dispatch.sh O-x ...   (coverage re-check only, not a replay verdict)
 #
 # Why: run 2026-12-04T0228Z pushed a manifest change, the push was rejected (the heartbeat loop had pushed a lock
 # refresh a second earlier), the `git push -q ... | tail -1` pipeline hid the failure, and the dispatch ran at the
@@ -33,7 +34,10 @@ head=$(git rev-parse origin/main)
 # found the first's run before its own was listed). Remember the runs already at this head and print only a new one.
 before=" $(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=20" \
   --jq ".workflow_runs[] | select(.head_sha == \"$head\") | .id" | tr '\n' ' ') "
-gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" || exit 1
+# COVERAGE_ONLY=1 (run 2026-12-10T0028Z): statement-level coverage re-check only, jobs named "coverage (NAME)";
+# not a replay verdict (see external.yml, input coverage_only).
+co=false; [ "${COVERAGE_ONLY:-0}" = 1 ] && co=true
+gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \

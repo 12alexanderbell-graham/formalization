@@ -570,6 +570,15 @@ if [ -n "$READ_FILES" ]; then
 fi
 # 5. advisory scan
 python3 "$HERE/scan_escapes.py" "$WORK" "$SOL" | tail -2
+# Run 2026-12-10T0028Z (annex LIV): COVERAGE_ONLY=1 (external.yml input coverage_only) re-checks the coverage of a
+# line whose replay verdict is on record: no nanoda (the workflow passes NANODA=0), no leanchecker shards. It must
+# never read as a replay pass, and it fails unless the statement-level coverage is COMPLETE.
+if [ "${COVERAGE_ONLY:-0}" = 1 ]; then
+  echo "== COVERAGE-ONLY run (build, match, axioms, coverage; no nanoda, no leanchecker): NOT a replay verdict"
+  echo "== coverage of the blind readings by Closure.* modules: $COV"
+  [ "$COV" = COMPLETE ] || exit 1
+  exit 0
+fi
 echo "== external replay PASSED: $SOL proves $CHAL (${THMS[*]})"
 # The pass above is about the outside proof only. A DONE also needs every theorem of the blind reading
 # closed (red team, run 2026-11-26T1529Z: a sorry'd "closure" placed under a Readings.* name passed the
