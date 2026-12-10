@@ -1,0 +1,17 @@
+line	run	job	conclusion	count	open claims (checker notes)
+O-amenable	48453812054	148836653627	success	3/3	
+O-burnside	48453812054	148836653442	failure	5/14	ReaderA.reading_paper1_cor_kazhdan []; ReaderA.reading_paper2_abstract []; ReaderA.reading_paper2_thm_1_1 []; ReaderB.readingP1Corollary []; ReaderB.readingP2Abstract []; ReaderB.readingP2Theorem1_1 []; ReaderC.reading_O75_p1_cor []; ReaderC.reading_O75_p2_abstract []; ReaderC.reading_O75_p2_thm11 []
+O-cliquefree	48453812054	148836653694	success	3/3	
+O-dyadic	48453812054	148836653464	success	5/5	
+O-henon	48453812054	148836653655	success	6/6	
+O-jacobsthal	48453812054	148836653640	success	6/6	
+O-latticecov	48453812054	148836653485	success	3/3	
+O-oddkaplansky	48453830507	148836777114	success	4/4	
+O-plane5	48453830507	148836777179	failure	4/9	ReaderA.Plane5ReadingA.reading_thm_1_1_bounds []; ReaderA.Plane5ReadingA.reading_thm_1_1_bounds_graph []; ReaderA.Plane5ReadingA.reading_thm_1_1_bounds_unpacked []; ReaderB.reading_chromatic_number_bounds []; ReaderC.reading_chi_upper []
+O-plane7	48453830507	148836777206	failure	1/9	ReaderA.Plane5ReadingA.reading_thm_1_1_bounds [ELSEWHERE TargetO.Plane5Bounds.A_bounds on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderA.Plane5ReadingA.reading_thm_1_1_bounds_graph [ELSEWHERE TargetO.Plane5Bounds.A_graph on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderA.Plane5ReadingA.reading_thm_1_1_bounds_unpacked [ELSEWHERE TargetO.Plane5Bounds.A_unpacked on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderA.Plane5ReadingA.reading_thm_1_1_no_five_coloring [ELSEWHERE TargetO.Plane5.A_no_five on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderB.reading_chromatic_number_bounds [ELSEWHERE TargetO.Plane5Bounds.B_bounds on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderB.reading_plane_not_five_colorable [ELSEWHERE TargetO.Plane5.B_no_five on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderC.reading_chi_lower [ELSEWHERE TargetO.Plane5.C_chi_lower on [OAI.EuclideanFiveColor.no_proper_five_coloring]]; ReaderC.reading_no_proper_five_coloring [ELSEWHERE TargetO.Plane5.C_no_five on [OAI.EuclideanFiveColor.no_proper_five_coloring]]
+O-ptf	48453830507	148836777156	failure	3/6	ReaderA.readingNoiseSensitivity []; ReaderB.readingNoiseSensitivity []; ReaderC.reading_ptf_noise []
+O-ramsey5	48453830507	148836777187	success	6/6	
+O-siegel	48453830507	148836777129	success	4/4	
+O-sqdiff	48453830507	148836777133	success	6/6	
+O-sqrtdeg	48453830507	148836777300	success	7/7	
+O-threshold	48453830507	148836777276	failure	3/5	ReaderB.Threshold.readingThresholdSetBddBelow []; ReaderB.Threshold.readingThresholdSetNonempty []

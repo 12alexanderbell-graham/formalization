@@ -1,4 +1,4 @@
-In progress (lock held; heartbeat running).
+Finished (locks released at the end; the coverage sweep continues on CI).
 
 # Run 2026-12-10T0028Z
 
@@ -35,7 +35,10 @@ A fresh Opus subagent given only the checker and its control reproduced holes (4
 - ELSEWHERE: a closure resting only on the target of another challenge module (O4: O-plane7's bounds readings assume O-plane5's `no_proper_five_coloring`) is reported ELSEWHERE, and `coverage_sweep.py` closes it for the family when that target is a line the row names.
 - Full re-replays of this run with the intermediate checker (48441339350: O-threestate-sup/-tc, O-hypercone, O-treewidthl1, O-harmonicdim, O-coulomb, O-chobstruction; 48442032447 O-heisenberg-c; 48441317439): replay verdicts valid; their coverage counts are superseded by the sweep.
 
+## 4. First sweep results (`sweep_partial/`, read at the end of the run)
+15 DONE families read so far with the final checker: 12 COMPLETE at statement level (O4 through ELSEWHERE: 9/9, O6, O11, O13, O16, O23, O25, O28, O29, O30, O35, O87), O72 3/6 and O75 5/14 INCOMPLETE, O85 PARTIAL. Every open claim is one the row already records (O72: the noise-sensitivity corollary, "undisclosed coverage gap"; O75: paper 1's corollary and paper 2, "no frozen statement"; O85: reader B's two helper facts). No new row discrepancy so far; O157 (corrected above) is the only one this run found.
+
 ## Next
-- Read the sweep: `python3 scripts/external/coverage_sweep.py 48453812054 48453830507 --out runs/<run>/sweep`. For every INCOMPLETE family, read the row: an open claim the row presents as closed is a row correction (as O124, O157), and a DONE whose headline claim is open is a finding. UNIVERSE-SPECIALIZED notes: decide per claim whether the reading's universe generality is part of the source's claim (usually not: record, do not downgrade, unless the row says "for every universe").
+- Read the rest of the sweep: `python3 scripts/external/coverage_sweep.py 48453812054 48453830507 --out runs/<run>/sweep`. For every INCOMPLETE family, read the row: an open claim the row presents as closed is a row correction (as O124, O157), and a DONE whose headline claim is open is a finding. UNIVERSE-SPECIALIZED notes: decide per claim whether the reading's universe generality is part of the source's claim (usually not: record, do not downgrade, unless the row says "for every universe").
 - O157: expected 5/8 at statement level on the sweep (B translation now closed).
 - Previous Next items still open: the four stuck lines (O-planarpacking, O-mub, O-sunflower, O-erdosap), nanoda bump of the main judge.
