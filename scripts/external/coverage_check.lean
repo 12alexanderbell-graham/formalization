@@ -63,17 +63,30 @@ def freshType (ci : ConstantInfo) : MetaM Expr := do
   return ci.type.instantiateLevelParams ci.levelParams us
 
 /-- Unfold a head constant declared in a `Readings*`/`Closure*` module (an alias such as
-`def A_Stmt : Prop := …` checked `A_Stmt = type_of% @X := rfl`), repeatedly. -/
-partial def unfoldAlias (env : Environment) (e : Expr) : Expr :=
+`def A_Stmt : Prop := …` checked `A_Stmt = type_of% @X := rfl`), repeatedly. Terminates: the kernel's
+definitions are acyclic, so each step replaces a constant by a body that cannot mention it. -/
+partial def unfoldHead (env : Environment) (e : Expr) : Expr :=
   match e.getAppFn with
   | .const c us =>
     match env.find? c, modOf env c with
     | some (.defnInfo v), some md =>
       if startsWith md "Readings" || startsWith md "Closure" || md == `_current then
-        unfoldAlias env ((v.value.instantiateLevelParams v.levelParams us).beta e.getAppArgs)
+        unfoldHead env ((v.value.instantiateLevelParams v.levelParams us).beta e.getAppArgs)
       else e
     | _, _ => e
   | _ => e
+
+/-- `unfoldHead`, then the same along the spine of `∀` binders (bodies only; binder types are left as they
+are, identically on both sides of a comparison). Run 2026-12-10T0028Z (annex LIV): the first statement-level
+re-replay of O157 (O-heisenberg-ab, 48431766558) counted `ClosureH.B_translation_proved :
+∀ d ℓ x A, B_transl_Stmt d ℓ x A` as not closing `ReaderHB.reading_translation` (its type is
+`∀ d twoS x A, ∃ C, …`, the alias body), because only the head of the whole type was unfolded, and the head of
+a `∀` is no constant. Control `runs/2026-12-10T0028Z/coverage/` (R1, R6, R7 closed only this way; R5 a
+near-miss alias that must stay NOT CLOSED). -/
+partial def unfoldAlias (env : Environment) (e : Expr) : Expr :=
+  match unfoldHead env e with
+  | .forallE n d b bi => .forallE n d (unfoldAlias env b) bi
+  | e' => e'
 
 /-- Equality up to universe metavariables and reducible unfolding, after unfolding program aliases.
 No default-transparency unfolding: a closure states the reading by `type_of%`, so its type is the
@@ -137,7 +150,9 @@ elab_rules : command
           let ct ← freshType ci
           -- peel non-dependent hypotheses one at a time, testing the match at every stage (a reading
           -- may itself be an implication)
-          let mut t := ct
+          -- unfold program aliases along the spine first, so a closure stated as `X_Stmt` with
+          -- `def X_Stmt := A ∧ B` exposes its conjuncts and its `∀`/`→` binders (run 2026-12-10T0028Z)
+          let mut t := unfoldAlias (← getEnv) ct
           let mut hyps : Array Expr := #[]
           let mut hit := false
           repeat

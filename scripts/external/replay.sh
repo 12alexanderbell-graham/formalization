@@ -544,17 +544,28 @@ if [ -n "$READ_FILES" ]; then
   { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
     echo "import CoverageCheck"
     echo "#closure_coverage $CHAL ${THMS[*]}"; } > _coverage.lean
+  # Run 2026-12-10T0028Z (annex LIV): O-diluted-abc (48431787979) ended this step with exit 1 and no message right
+  # after the text count: under `set -euo pipefail` a `grep` that finds nothing fails its pipeline and kills the
+  # script inside an `if` body, and `tail` of a missing log does the same. Every command here now tolerates an
+  # empty or missing log, prints the exit codes and the log, and the result is UNKNOWN, never a silent exit.
+  rc_b=0; rc_c=0
   # shellcheck disable=SC2016
-  if lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean -o .lake/build/lib/lean/CoverageCheck.olean CoverageCheck.lean' > coverage_lean_build.log 2>&1 \
-     && lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean _coverage.lean' > coverage_lean.log 2>&1; then
-    grep "COVERAGE" coverage_lean.log | sed 's/^.*COVERAGE/COVERAGE/'
-    cl=$(grep -oE "COVERAGE [0-9]+/[0-9]+ reading claims closed" coverage_lean.log | tail -1)
-    x=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\1/'); y=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\2/')
-    if [ -z "$cl" ] || [ "$y" = 0 ]; then COV="UNKNOWN (statement-level check printed no count)"
-    elif [ "$x" != "$y" ]; then COV="INCOMPLETE (statement level: $x/$y)"
-    fi
-  else
-    tail -30 coverage_lean_build.log coverage_lean.log 2>/dev/null; COV="UNKNOWN (statement-level coverage check failed to run)"
+  lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean -o .lake/build/lib/lean/CoverageCheck.olean CoverageCheck.lean' > coverage_lean_build.log 2>&1 || rc_b=$?
+  if [ "$rc_b" = 0 ]; then
+    # shellcheck disable=SC2016
+    lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean _coverage.lean' > coverage_lean.log 2>&1 || rc_c=$?
+  fi
+  echo "coverage (statement level): CoverageCheck build exit $rc_b, check exit $rc_c"
+  { grep "COVERAGE" coverage_lean.log 2>/dev/null || true; } | sed 's/^.*COVERAGE/COVERAGE/'
+  cl=$({ grep -oE "COVERAGE [0-9]+/[0-9]+ reading claims closed" coverage_lean.log 2>/dev/null || true; } | tail -1)
+  x=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\1/'); y=$(echo "$cl" | sed -E 's/COVERAGE ([0-9]+)\/([0-9]+).*/\2/')
+  if [ "$rc_b" != 0 ] || [ "$rc_c" != 0 ]; then
+    tail -30 coverage_lean_build.log coverage_lean.log 2>/dev/null || true
+    COV="UNKNOWN (statement-level coverage check failed to run: build exit $rc_b, check exit $rc_c)"
+  elif [ -z "$cl" ] || [ "$y" = 0 ]; then
+    echo "coverage (statement level): no count printed; the check's output:"; tail -40 coverage_lean.log 2>/dev/null || true
+    COV="UNKNOWN (statement-level check printed no count)"
+  elif [ "$x" != "$y" ]; then COV="INCOMPLETE (statement level: $x/$y)"
   fi
 fi
 # 5. advisory scan
