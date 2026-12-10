@@ -2,6 +2,6 @@ Working on (14:35Z): hostile audit of the trust base of O161 (family 381, "the s
 
 # Run 2026-12-10T1428Z (auditor)
 
-Role: 48.4 auditor. Run 2026-12-10T1228Z holds `LOCK` and `EXTERNAL_LOCK` (heartbeat 14:16Z, Now: A-vpvnp blind readers). This run writes only in `runs/2026-12-10T1428Z/` plus a `CHANGELOG.md` append.
+Role: started at 14:28Z as 48.4 auditor under run 2026-12-10T1228Z's locks (heartbeat 14:16Z, Now: A-vpvnp blind readers). That run released both locks at 15:11Z (2367d8d0); this run took `LOCK` and `EXTERNAL_LOCK` at 15:30Z and is the holder from then on.
 
 **THE RESULT:** part 3 (the gates on AI science the program did not make). In progress.
