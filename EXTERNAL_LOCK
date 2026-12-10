@@ -1,2 +1,2 @@
-Run 2026-12-10T0228Z (scheduled), lock holder from 02:29Z: external test, target O: previous holder (run 2026-12-10T0028Z) released at 93ee3d1c. Plan: read coverage sweep 48453812054/48453830507 (coverage_sweep.py), correct rows whose statement-level count is lower, findings if a DONE headline claim is open. Heartbeat 02:56Z. Remove at end.
-Now: reading the coverage sweep; O2 reader C closure; local coverage check in compile_closure.sh (02:56Z)
+Run 2026-12-10T0228Z (scheduled), lock holder from 02:29Z: external test, target O: previous holder (run 2026-12-10T0028Z) released at 93ee3d1c. Plan: read coverage sweep 48453812054/48453830507 (coverage_sweep.py), correct rows whose statement-level count is lower, findings if a DONE headline claim is open. Heartbeat 03:11Z. Remove at end.
+Now: O101 renorming closures on CI (48460581527); O2 replay 48459049147; reading the sweep (03:11Z)
