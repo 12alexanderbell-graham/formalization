@@ -69,6 +69,15 @@ if os.path.exists(lt):
     head = re.split(r'^\[', open(lt, encoding='utf-8').read(), maxsplit=1, flags=re.M)[0]
     sd = re.search(r'^srcDir\s*=\s*"([^"]+)"', head, flags=re.M)
     if sd: roots.append(os.path.join(src, sd.group(1)))
+    # Run 2026-12-10T1228Z (annex LIV): every `[[lean_lib]]` may have its own srcDir. Anthropic's eth project keeps
+    # its libraries in proof/<lib>/ (CountedRoute, NamesInOrder, Wrap, ...); with only the top-level srcDir read,
+    # those roots were taken for packages: "BLOCKER: closure needs packages not found" (run 48555018190, A-eth).
+    for sd in re.findall(r'^srcDir\s*=\s*"([^"]+)"', open(lt, encoding='utf-8').read(), flags=re.M):
+        if os.path.join(src, sd) not in roots: roots.append(os.path.join(src, sd))
+ll = os.path.join(src, 'lakefile.lean')
+if os.path.exists(ll):
+    for sd in re.findall(r'srcDir\s*:=\s*"([^"]+)"', open(ll, encoding='utf-8').read()):
+        if os.path.join(src, sd) not in roots: roots.append(os.path.join(src, sd))
 def go(m):
     if m in seen: return
     cands = [os.path.join(r, m.replace('.', '/') + '.lean') for r in roots]
