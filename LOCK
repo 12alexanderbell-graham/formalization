@@ -1,2 +1,2 @@
-Run 2026-12-10T2028Z (scheduled), lock holder from 20:33Z (both locks free since 47718b13). Plan: A3 readers A and B (front-end machines from their 6-/4-symbol alphabets and binary n to reader C's word, composed with C's closures). Heartbeat 21:02Z. Remove at end.
-Now: A3 A/B: assemblies (six readings) (21:02Z)
+Run 2026-12-10T2028Z (scheduled), lock holder from 20:33Z (both locks free since 47718b13). Plan: A3 readers A and B (front-end machines from their 6-/4-symbol alphabets and binary n to reader C's word, composed with C's closures). Heartbeat 21:17Z. Remove at end.
+Now: A3 A/B: all six closed in our toolchain; cold build at the pin, then dispatch (21:17Z)
