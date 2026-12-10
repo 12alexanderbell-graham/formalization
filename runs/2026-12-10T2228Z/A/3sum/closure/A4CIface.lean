@@ -41,7 +41,7 @@ Anthropic's input does). -/
 theorem solve (sh : Shape) (P : List EndStatement.Instr) (W n : ℕ) (hW : 2 ≤ W) (hN : NamesOK W P)
     (hfix : sh.fix = true → sh.L n = 2 * (n * n))
     (hsz : n + 2 + sh.L n + sh.M n + n * n < 2 ^ (W - 1))
-    (cells : ℕ → ℤ) (inp : List Int) (hlen : inp.length = sh.L n)
+    (cells : ℕ → ℤ) (hpres : sh.fix = true → ∀ i < n * n, cells i = 0 ∨ cells i = 1) (inp : List Int) (hlen : inp.length = sh.L n)
     (hinp : ∀ i < sh.L n, inp.getD i 0 = fixCells sh n cells i)
     (t : ℕ) (v : Bool) (m' : Int → BitVec W)
     (hex : EndStatement.exec P t 0 (EndStatement.loadWords W ((n : Int) :: inp)) = some (v, m')) :

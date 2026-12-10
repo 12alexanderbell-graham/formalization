@@ -147,6 +147,6 @@ def expectedOut (sh : Shape) (W n : ℕ) (v : Bool) (m' : Int → BitVec W) : Li
 
 /-- A generous bound on the steps outside the body. -/
 def overhead (sh : Shape) (n : ℕ) : ℕ :=
-  20 * (sh.L n + sh.M n + n * n) + 40 * (sh.e + (sh.out.map Prod.snd).getD 0) + 100
+  20 * (sh.L n + sh.M n + (if sh.fix then n * n else 0)) + 40 * (sh.e + (sh.out.map Prod.snd).getD 0) + 100
 
 end A4C
