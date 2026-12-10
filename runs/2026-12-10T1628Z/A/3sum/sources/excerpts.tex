@@ -1,0 +1,90 @@
+% Verbatim LaTeX excerpts of arXiv:2610.06783v1 (Alman, Vassilevska Williams), e-print fetched 2026-12-10 by run 2026-12-10T1628Z.
+% Numbering in v1: Theorem 2 = thm:intro2; Theorem 19 = thm:zwt; Theorem 21 = thm:knownred; Theorem 22 = thm:3sumapsp; Corollary 39 = cor:kclique.
+%% ---- abstract (main file, line 50)
+We give the first polynomial improvements over the textbook algorithms for $3$SUM and All-Pairs Shortest Paths (APSP): we show how to deterministically solve $3$SUM on $n$ integers of polynomial size in  $O(n^{1.9992})$ time and APSP on directed $n$-vertex graphs with polynomially bounded integer weights in $O(n^{2.9995})$ time. This refutes the $3$SUM and APSP hypotheses of fine-grained complexity theory. Using known reductions, we also refute the real-valued versions of the $3$SUM and APSP hypotheses, the Exact Triangle hypothesis, the Zero-Weight $k$-Clique hypotheses, and the three rectangular hinted Online Matrix--Vector conjectures of van den Brand, Nanongkai, and Saranurak, and we give polynomial speedups for a variety of other problems. 
+%% ---- 01-intro.tex lines 5-13 (problem list, excerpt)
+\begin{itemize}
+\item \textbf{$3$SUM}: Given $n$ numbers, decide whether three of them sum to $0$. 
+This is a classical problem with a long history, and it is central to computational geometry (see~\cite{GO95}). Despite many decades of research, the $O(n^2)$-time algorithm taught in algorithms classes has only been sped up by polylogarithmic factors~\cite{BDP08,GP18,Cha20}.
+
+
+\item \textbf{All-Pairs Shortest Paths} (APSP): Given an edge-weighted graph on $n$ vertices with no negative cycles, compute the shortest-path distance between every pair of vertices. 
+Classical algorithms such as Johnson's~\cite{Joh77} and Floyd and Warshall's~\cite{Flo62,War62} solve APSP in $O(n^3)$ time. After a long line of work~\cite{Fre76,Tak92,Dob90,Han04,Tak04,Tak05,Zwi06,Cha08,Han08,Cha10,HT16}, the fastest known algorithm~\cite{Wil18} only shaves a subpolynomial, $2^{\Omega(\sqrt{\log n})}$ factor off the cubic running time.
+ 
+\item \textbf{Directed Unweighted APSP}: The version of APSP in $n$-vertex directed unweighted graphs. The fastest known algorithm, by Zwick~\cite{Zwi02}, runs in $O(n^{2.5275})$ time with the current bounds for rectangular matrix multiplication~\cite{ADVXXZ25}, and beyond improvements to the matrix multiplication bounds, it has not been improved for more than two decades. If the exponent $\omega$ of matrix multiplication is $2$, the best known running time for this problem~\cite{AGM97,Zwi02} is still only $\tilde{O}(n^{2.5})$.
+%% ---- 01-intro.tex lines 37-44
+Fine-grained complexity took three of the problems from our list above and postulated that the state-of-the-art algorithms cannot be beaten: in the word RAM model of computation with $O(\log n)$-bit words, APSP with polynomially bounded integer weights requires $n^{3-o(1)}$ time (the ``APSP hypothesis''~\cite{RZ04,VW10,VW18,AV14}), $3$SUM on $n$ integers of polynomial size requires $n^{2-o(1)}$ time (the ``$3$SUM hypothesis''~\cite{GO95,Pat10}), and there is no $\varepsilon>0$ such that CNF-SAT on $n$ variables and $O(n)$ clauses can be solved in $(2-\varepsilon)^n$ time (the ``Strong Exponential Time Hypothesis,'' SETH~\cite{IP01,IPZ01,CIP10}).
+
+Through fine-grained reductions, FGC built a web of relations among problems, and within it, classes of problems that are equivalent to each other (see the surveys~\cite{Vas18,Bri19}). For a large variety of problems for which no improved running times had been obtained in decades, FGC pointed to reasons: they are 3SUM-hard, APSP-hard, SETH-hard, or worse. In other words, to improve the known algorithms, one knew which obstacle needed to be overcome.
+
+
+For instance, many problems are known to be equivalent to APSP under fine-grained reductions. Either all of the following problems are solvable in \emph{truly subcubic} time, meaning in $O(n^{3-\varepsilon})$ time for some constant $\varepsilon>0$ (\emph{truly subquadratic} is defined similarly), or none of them is: the $(\min,+)$-product $A\star B$ of two $n\times n$ matrices $A$ and $B$ (defined by $(A\star B)[i,j]=\min_k(A[i,k]+B[k,j])$)~\cite{FM71,AHU74}\footnote{The equivalence between APSP and $(\min,+)$-product is extremely tight: the running times are the same up to constant factors~\cite{FM71,AHU74}.}, Negative Triangle and Second Shortest Simple Path~\cite{VW10,VW18}, Graph Radius~\cite{AGV15,AGV23}, Tree Edit Distance~\cite{BGMW20,NPSVXY25}, and many other problems~\cite{VW10,VW18,RV11,AGV15,AGV23}, more of which are listed below, after Figure~\ref{fig:web}. Perhaps surprisingly, it is also known~\cite{CVX21} that solving APSP in truly subcubic time would give a polynomially faster algorithm for directed unweighted APSP as well, and the corresponding hypotheses are in fact equivalent~\cite{Fis26} (albeit conditionally\footnote{The equivalence in~\cite{Fis26} requires both $\omega=2$ and the resolution of a conjecture in combinatorics.}), even though the longstanding running times of the two problems are different: $\approx n^3$ for APSP and $\approx n^{2.5}$ for directed unweighted APSP (if $\omega=2$).
+
+Similar reductions and equivalences are also known for $3$SUM: all nontrivial 3-linear degeneracy tests are equivalent to $3$SUM~\cite{DGS20}, and many other problems are 3SUM-hard (e.g., many problems in computational geometry~\cite{GO95,BH01,SEO03,AH08}, and some string problems~\cite{ACLL14,AVWW14,KPP16}). 
+%% ---- 01-intro.tex line 48
+Both $3$SUM and APSP reduce to the Exact Triangle problem (given a tripartite graph with integer edge weights, is there a triangle whose three weights sum to zero?)~\cite{VW13,VW10,VW18}. Through Exact Triangle, both reduce to online Set Disjointness (from the list above), and even to its offline version, in which the query pairs are given in advance together with the sets~\cite{VX20a,CX24}; for $3$SUM, direct reductions are also known~\cite{Pat10,KPP16,JX23,ABF23}. In graph terms, offline Set Disjointness is the All-Edges Sparse Triangle problem: given a graph with $m$ edges, decide for every edge whether it lies in a triangle.
+%% ---- 01-intro.tex lines 108-129 (Theorem 2)
+\begin{theorem}[Theorems~\ref{thm:zwt}, \ref{thm:3sumapsp}, and~\ref{thm:real}]\label{thm:intro2}
+On a word RAM with $O(\log n)$-bit words, deterministic algorithms solve the following problems, where all numbers in the input are integers of absolute value $n^{O(1)}$:
+\begin{itemize}
+\item Exact Triangle on $n$-vertex graphs in $O(n^{2.9983})$ time,
+\item APSP on directed $n$-vertex graphs with no negative cycles in $O(n^{2.9995})$ time,
+\item the $(\min,+)$-product of two $n\times n$ matrices in $O(n^{2.9995})$ time, and
+\item $3$SUM on $n$ numbers in $O(n^{1.9992})$ time.
+\end{itemize}
+In the real RAM in which the only operations allowed on real numbers are comparisons, additions, and subtractions, Las Vegas algorithms solve the following problems on real inputs:
+\begin{itemize}
+\item $3$SUM on $n$ numbers in $O(n^{1.998})$ expected time,
+\item APSP in $O(n^{2.998})$ expected time,
+\item the $(\min,+)$-product in $O(n^{2.998})$ expected time, and
+\item Exact Triangle in $O(n^{2.998})$ expected time.
+\end{itemize}
+\end{theorem}
+
+
+
+Lower bounds are known for the above problems in some restricted models of computation: over the $(\min,+)$ semiring, straight-line programs need $n^3$ operations~\cite{Ker70} and path-comparison algorithms need $\Omega(n^3)$ time~\cite{KKP93}, and 3-linear decision trees for $3$SUM need depth $\Omega(n^2)$~\cite{Eri99,AC05}.
+
+Our algorithms are not in these restricted models, since the known reductions remove the weights (by hashing, or by Fredman's trick for real inputs), and we then count triangles in unweighted graphs using integer matrix multiplication. 
+%% ---- 02-matrix.tex line 3 (model)
+We now present our main new algorithm, for computing a subset of the output entries of a thin matrix product. We call such a matrix product \emph{thin} since the input matrices are highly rectangular. We work in the standard word RAM model with $O(\log N)$-bit words, and thus count operations on $O(\log N)$-bit integers.
+%% ---- 03-reduction.tex line 100 (Exact Triangle)
+An instance of \defn{Exact Triangle} (also called Zero-Weight Triangle, and sometimes ``Love Triangle''~\cite{GP18}) consists of a complete tripartite graph on vertex parts $A,B,C$ of $n$ vertices each, and an integer weight $w(e)$ on every edge, with $|w(e)|\le n^\nu$ for some constant $\nu\ge1$. Let $S(a,b,c):=w(a,b)+w(b,c)+w(a,c)$. A \defn{zero triangle} is a triangle $(a,b,c)\in A\times B\times C$ with $S(a,b,c)=0$, and the task is to decide whether one exists. As is standard, an instance on an arbitrary $n$-vertex graph reduces to this form by taking three copies of the vertex set and giving every missing edge the weight $3n^\nu+1$, which lies in no zero triangle (this replaces $\nu$ by $\nu+1$), and the search version, which asks the algorithm to find a zero triangle if one exists, is equivalent to the decision version via a simple self-reduction (the reduction below finds one anyway).
+%% ---- 03-reduction.tex lines 129-134 (Theorem 19)
+\subsection{Exact Triangle in truly subcubic time}\label{sec:zwt}
+
+\begin{theorem}[Exact Triangle]\label{thm:zwt}
+Let $\varepsilon':=0.00175$ and $\varepsilon_T:=0.0017$. For every constant $\nu\ge1$, Exact Triangle on $n$ vertices per part with integer weights of absolute value at most $n^\nu$ can be solved by a deterministic algorithm in $O(n^{3-1/648}\log^2n)$ time using Theorem~\ref{thm:main} (via Corollary~\ref{fact:lopmain}), and in $O(n^{3-\varepsilon'}\log n)\leq O(n^{3-\varepsilon_T})$ time using Corollary~\ref{cor:zt} (via Corollary~\ref{fact:lop}).
+\end{theorem}
+\begin{proof}
+%% ---- 03-reduction.tex lines 145-163 (Theorems 21, 22)
+
+\subsection{3SUM and APSP reduce to Exact Triangle}\label{sec:3sumapsp}
+
+The reductions here are known and deterministic. We recall them in the form we use, and then apply Theorem~\ref{thm:zwt}, with its bound $O(n^{3-\varepsilon'}\log n)$, $\varepsilon'=0.00175$, when it uses Corollary~\ref{cor:zt}. 
+
+\begin{theorem}[Known reductions]\label{thm:knownred}
+For every constant $\nu$:
+\begin{enumerate}
+\item[(a)] \textup{($3$SUM)} $3$SUM on $n$ integers of absolute value at most $n^\nu$ reduces deterministically, in $n^{3/2+o(1)}$ time, to $n^{1/2+o(1)}$ instances of Exact Triangle on $n^{1/2+o(1)}$ vertices per part with weights of absolute value $n^{O(1)}$~\cite{CH20,VW13}.
+\item[(b)] \textup{($(\min,+)$-product and APSP)} If a deterministic algorithm solves Exact Triangle on $s$ vertices per part with weights of absolute value at most $cU$, for a suitable constant $c$, in time $T(s)$ with $T(s)/s$ nondecreasing, then the $(\min,+)$-product of two $n\times n$ integer matrices with entries of absolute value at most $U$ can be computed deterministically in $O(n^2T(n^{1/3})\log^2U)$ time, and APSP on directed $n$-vertex graphs with integer weights of absolute value at most $n^\nu$ and no negative cycles in $O(n^2T(n^{1/3})\log^3n)$ time~\cite{VW10,VW18,VW13}.
+\end{enumerate}
+\end{theorem}
+
+
+
+Using the above known reductions we solve both $3$SUM and APSP polynomially faster:
+\begin{theorem}[$3$SUM and APSP]\label{thm:3sumapsp}
+Let $\nu$ be a constant. Using Theorem~\ref{thm:main} (through Theorem~\ref{thm:zwt}), deterministic algorithms solve $3$SUM on $n$ integers of absolute value at most $n^\nu$ in $n^{2-1/1296+o(1)}\leq O(n^{1.99923})$ time, and the $(\min,+)$-product of two $n\times n$ integer matrices with entries of absolute value at most $n^\nu$, as well as APSP on directed $n$-vertex graphs with integer weights of absolute value at most $n^\nu$ and no negative cycles, in $\tilde O(n^{3-1/1944})\leq O(n^{2.99949})$ time. Using Corollary~\ref{cor:zt} instead, the times are $n^{2-\varepsilon'/2+o(1)}\leq O(n^{1.9992})$ and $\tilde O(n^{3-\varepsilon'/3})\leq O(n^{2.99942})$.
+\end{theorem}
+%% ---- 05-other.tex lines 178-185 (Corollary 39)
+\subsection{Zero-Weight, Min-Weight, and Max-Weight \texorpdfstring{$k$}{k}-Clique}\label{sec:kclique}
+
+The classical reduction of Ne\v{s}et\v{r}il and Poljak~\cite{NP85} from $k$-Clique to triangle detection turns the weighted $k$-Clique problems into Exact Triangle instances with $n^{\lfloor k/3\rfloor}$ vertices per part (after fixing $k-3\lfloor k/3\rfloor$ vertices when $3\nmid k$), so Theorem~\ref{thm:zwt} gives:
+\begin{corollary}[Weighted $k$-Clique]\label{cor:kclique}
+Let $k\ge3$ and $\nu\ge1$ be constants. Given a complete $k$-partite graph with parts of $n$ vertices and integer edge weights of absolute value at most $n^\nu$, deterministic algorithms decide in $O(n^{k-\varepsilon_T\lfloor k/3\rfloor})$ time whether some $k$-clique, with one vertex in each part, has total edge weight zero, and find a $k$-clique of minimum, or of maximum, total edge weight.
+\end{corollary}
+\begin{proof}
+We apply the classical reduction from $k$-Clique to triangle detection of Ne\v{s}et\v{r}il and Poljak~\cite{NP85}. When $k$ is divisible by $3$, the reduction is simple. Split the $k$ parts into three groups of $k/3$ parts each, and build a tripartite graph $H$ whose vertices in the $i$th part (for $i=1,2,3$) are the $k/3$-cliques of the original graph with one vertex in each part of the $i$th group, with an edge between two such cliques when together they form a $2k/3$-clique. Since the original graph is complete $k$-partite, every choice of one vertex from each part of a group is a $k/3$-clique, and any two such cliques from different groups form a $2k/3$-clique, so $H$ is simply the complete tripartite graph with $n^{k/3}$ vertices per part. The triangles of $H$ correspond bijectively to the $k$-cliques of the original graph with one vertex in each part.
+%% ---- 05-other.tex line 194
+Consequently, the Zero-Weight, Min-Weight, and Max-Weight $k$-Clique hypotheses~\cite{AL13,LVW18,BDT16} with polynomially bounded weights are refuted, also on general graphs, by the standard reduction to the complete $k$-partite form.
