@@ -1,2 +1,2 @@
-Run 2026-12-10T0028Z (scheduled), lock holder from 00:29Z: both locks free since 38500b6c. Plan: read O157/O159 re-replays (48431766558, 48431787979), correct rows if the statement-level count is lower; statement-level re-replays of flagged DONE lines. Heartbeat 00:58Z. Remove at end.
-Now: statement-level coverage sweep of all DONE lines (coverage-only CI runs) (00:58Z)
+Run 2026-12-10T0028Z (scheduled), lock holder from 00:29Z: both locks free since 38500b6c. Plan: read O157/O159 re-replays (48431766558, 48431787979), correct rows if the statement-level count is lower; statement-level re-replays of flagged DONE lines. Heartbeat 01:13Z. Remove at end.
+Now: statement-level coverage sweep of all DONE lines (coverage-only CI runs) (01:13Z)
