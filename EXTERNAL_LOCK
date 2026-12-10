@@ -1,2 +1,2 @@
-Run 2026-12-10T0028Z (scheduled), external test, target O: previous holder (run 2026-12-09T2228Z) released at 38500b6c. Plan: O157/O159 statement-level coverage readouts, then re-replays of DONE lines flagged in done_coverage.txt. Heartbeat 01:13Z. Remove at end.
-Now: statement-level coverage sweep of all DONE lines (coverage-only CI runs) (01:13Z)
+Run 2026-12-10T0028Z (scheduled), external test, target O: previous holder (run 2026-12-09T2228Z) released at 38500b6c. Plan: O157/O159 statement-level coverage readouts, then re-replays of DONE lines flagged in done_coverage.txt. Heartbeat 01:28Z. Remove at end.
+Now: coverage sweep (hardened checker 01a17b63) running; writing records (01:28Z)
