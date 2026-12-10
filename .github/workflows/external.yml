@@ -24,6 +24,15 @@ on:
         description: "'true': build, compare, axioms and statement-level coverage only (not a replay verdict)"
         required: false
         default: 'false'
+      # Run 2026-12-10T1028Z (annex LIV): O-gausssum at OpenAI's pin 3344da5 has a 3,595-module closure; with four
+      # shards each holds 900 modules, about 2.5 h of leanchecker at two processes, and run 48495878063 lost all four
+      # (first attempt stopped at 42 min after 234 modules, second attempt stopped at 110 min). The shard count was
+      # fixed at 4 for every line. A dispatch for a large closure now asks for more shards (n modules / n shards
+      # should stay under about 200, which the first attempt finishes in its 42 minutes); small lines keep 4.
+      lc_shards:
+        description: 'Number of leanchecker shards per line (1-32; default 4)'
+        required: false
+        default: '4'
   push:
     paths:
       - validation/external_replays.txt
@@ -39,6 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       names: ${{ steps.m.outputs.names }}
+      shards: ${{ steps.m.outputs.shards }}
+      nshards: ${{ steps.m.outputs.nshards }}
     steps:
       - uses: actions/checkout@v5
       # Run 2026-12-03T0028Z (annex LIV): one manifest, one path per module name, every extra file present.
@@ -58,6 +69,12 @@ jobs:
         run: |
           names=$(grep -v '^#' validation/external_replays.txt | grep -v '^\s*$' | cut -d'|' -f1 | sed 's/ *$//' | ONLY="${{ github.event.inputs.only }}" python3 -c "import json,os,sys; o=os.environ.get('ONLY','').split(); print(json.dumps([l.strip() for l in sys.stdin if l.strip() and (not o or l.strip() in o)]))")
           echo "names=$names" >> "$GITHUB_OUTPUT"
+          n="${{ github.event.inputs.lc_shards }}"; n="${n:-4}"
+          case "$n" in ''|*[!0-9]*) echo "lc_shards '$n' is not a number"; exit 1;; esac
+          [ "$n" -ge 1 ] && [ "$n" -le 32 ] || { echo "lc_shards $n outside 1-32"; exit 1; }
+          echo "nshards=$n" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "import json; print(json.dumps(list(range(1, $n + 1))))")" >> "$GITHUB_OUTPUT"
+          echo "leanchecker shards per line: $n"
   replay:
     needs: list
     name: ${{ github.event.inputs.coverage_only == 'true' && format('coverage ({0})', matrix.name) || format('replay ({0})', matrix.name) }}
@@ -202,8 +219,17 @@ jobs:
             done < extra_requires.txt
           fi
           echo "hand-off: .lake/build${pk:+ and}$pk"
-          tar -cf ../ext-build.tar .lake/build $pk
+          # Run 2026-12-10T1028Z (annex LIV): O-gausssum's hand-off tar was 26.8 GB (run 48495878063), and the
+          # replay jobs of O-mub (48481080116) and O-erdosap (48481063701) finished their replay step, then lost the
+          # runner in this step with no log: the tar copied a build of that size next to itself on a disk that also
+          # held the 8 GB swap file. Nothing after this step reads the build, so the swap file is released first
+          # and tar moves the files into the archive (--remove-files) instead of copying them; df is logged
+          # before and after so a further loss here can be located.
+          echo "disk before packing: $(df -h . | awk 'NR==2{print $4" free of "$2}'); build $(du -sh .lake/build | cut -f1)"
+          sudo swapoff /extra-swap 2>/dev/null && sudo rm -f /extra-swap && echo "swap file released" || true
+          tar --remove-files -cf ../ext-build.tar .lake/build $pk
           ls -la ../ext-build.tar
+          echo "disk after packing: $(df -h . | awk 'NR==2{print $4" free of "$2}')"
       - name: Hand the build to the leanchecker shards of this run (artifact, two days)
         if: always()
         continue-on-error: true
@@ -231,7 +257,7 @@ jobs:
       max-parallel: 8
       matrix:
         name: ${{ fromJSON(needs.list.outputs.names) }}
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(needs.list.outputs.shards) }}
     steps:
       - uses: actions/checkout@v5
       # Swap as in the replay job, and two leanchecker processes at a time instead of nproc: shard 4 of T1 in
@@ -273,7 +299,8 @@ jobs:
         if: steps.art.outcome == 'success'
         run: |
           mkdir -p work
-          if [ -f handoff/ext-build.tar ]; then tar -xf handoff/ext-build.tar -C work && echo "unpacked: $(tar -tf handoff/ext-build.tar | grep -c '' ) entries"
+          # Run 2026-12-10T1028Z: the archive (up to 27 GB) is deleted once unpacked, so the shard's disk holds one copy.
+          if [ -f handoff/ext-build.tar ]; then tar -xf handoff/ext-build.tar -C work && echo "unpacked: $(tar -tf handoff/ext-build.tar | grep -c '' ) entries" && rm -f handoff/ext-build.tar && echo "disk after unpacking: $(df -h . | awk 'NR==2{print $4}') free"
           else mkdir -p work/.lake/build && cp -a handoff/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
       - name: Restore the replay job's build (cache; only when this run has no artifact)
         id: restore
@@ -289,7 +316,7 @@ jobs:
       # The first attempt is now stopped at 42 min (a stopped step keeps its log, with the memory lines below, so
       # the hang can be located), and a second attempt runs in the same job (same build, same modules, same
       # check: a genuine leanchecker rejection fails both attempts and the job). Nothing is skipped.
-      - name: leanchecker on shard ${{ matrix.shard }} of 4
+      - name: leanchecker on shard ${{ matrix.shard }} of ${{ needs.list.outputs.nshards }}
         id: lc
         timeout-minutes: 42
         continue-on-error: true
@@ -297,8 +324,8 @@ jobs:
           echo "build artifact: ${{ steps.art.outcome }}; cache fallback: exact key hit = '${{ steps.restore.outputs.cache-hit }}', key = '${{ steps.restore.outputs.cache-matched-key }}'"
           du -sh work/.lake/build 2>/dev/null || echo "no build directory restored: this shard rebuilds the closure"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
-          LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
-      - name: leanchecker on shard ${{ matrix.shard }} of 4, second attempt (only when the first did not pass)
+          LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+      - name: leanchecker on shard ${{ matrix.shard }} of ${{ needs.list.outputs.nshards }}, second attempt (only when the first did not pass)
         if: steps.lc.outcome != 'success'
         # Run 2026-12-05T0028Z (annex LIV): second attempts that ran two leanchecker processes lost their runner under
         # swap thrash (run 47330185594: O-erdosap shard 1, monitor "swap used MB 10579", two leanchecker processes of
@@ -314,4 +341,4 @@ jobs:
           pkill -9 -f 'lc_batch' || true; pkill -9 -x xargs || true; pkill -9 -x leanchecker || true; sleep 3
           echo "leanchecker processes left: $(ps -C leanchecker -o pid= | wc -l)"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
-          LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/4 EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
