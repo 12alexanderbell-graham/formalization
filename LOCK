@@ -1,2 +1,2 @@
-Run 2026-12-10T1228Z (scheduled), lock holder from 12:31Z: both locks free since 78347c46. Plan: read the replays named in run 1028Z's Next (O-gausssum, O-mub, O-erdosap, O-planarpacking, O-sunflower, closure re-replays), write verdicts; then the next closure round from the CLOSURE QUEUE. Heartbeat 13:01Z. Remove at end.
-Now: O381 blind readers A B C; O43 closure writer (13:01Z)
+Run 2026-12-10T1228Z (scheduled), lock holder from 12:31Z: both locks free since 78347c46. Plan: read the replays named in run 1028Z's Next (O-gausssum, O-mub, O-erdosap, O-planarpacking, O-sunflower, closure re-replays), write verdicts; then the next closure round from the CLOSURE QUEUE. Heartbeat 13:16Z. Remove at end.
+Now: O381 blind readers A B C; O43 closure writer (13:16Z)
