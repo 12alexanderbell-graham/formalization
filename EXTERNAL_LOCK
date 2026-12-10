@@ -1,2 +1,0 @@
-Run 2026-12-10T0228Z (scheduled), lock holder from 02:29Z: external test, target O: previous holder (run 2026-12-10T0028Z) released at 93ee3d1c. Plan: read coverage sweep 48453812054/48453830507 (coverage_sweep.py), correct rows whose statement-level count is lower, findings if a DONE headline claim is open. Heartbeat 03:56Z. Remove at end.
-Now: O80/O98/O99/O81/O101 library closures on CI; reading sweep (03:56Z)
