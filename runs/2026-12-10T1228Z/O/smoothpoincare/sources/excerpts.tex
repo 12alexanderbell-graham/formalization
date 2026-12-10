@@ -1,0 +1,102 @@
+% Excerpts, verbatim, openai/math at 231fff3d84657fd4e36282e32c099d048bbe6b68: CONTENTS.md family-381 paragraph (sha256 360b11828cb5); Exotic-four-spheres-detected-by-Khovanov-homology/build/X-head.tex lines 1-52 (sha256 e7101d3c97ab); The-exact-Yamabe-invariant-of-an-exotic-four-sphere/build/main.tex lines 39-48 (abstract; sha256 e7b501717599) and E-introduction.tex lines 1-30 (sha256 556bcbe2574c)
+
+%%%% CONTENTS.md, family 381
+<a name="family-381"></a>**381. Exotic four-spheres and the smooth Poincaré conjecture.** The smooth four-dimensional Poincaré conjecture is false. Khovanov homology detects exotic four-spheres that require both one- and three-handles in every handle decomposition. It also detects a smoothly knotted two-sphere in standard $`S^4`$ with infinite cyclic knot group. Nonabelian monopole degrees give infinitely many pairwise nondiffeomorphic smoothings of $`S^4`$ with Yamabe invariant at most $`-8\sqrt{2}\,\pi`$. One has invariant exactly $`-8\sqrt{2}\,\pi`$, attained by no conformal class. This sphere generates a free cyclic submonoid of the connected-sum monoid of oriented smooth homotopy four-spheres. The full monoid is not finitely generated. In one infinite family, sums with no index in common are nondiffeomorphic unless both are empty, even when repetitions are allowed and orientations are forgotten.
+
+%%%% X-head.tex lines 1-52
+\section{Skein lasagna modules and the smooth sphere problem}
+
+The smooth four-dimensional Poincar\'e conjecture asserts that every
+closed smooth manifold homotopy equivalent to $S^4$ is diffeomorphic
+to $S^4$. We disprove it using closed surfaces. Although every
+oriented surface in a homotopy four-sphere represents zero in
+integral homology, its class under local relations from Khovanov
+homology can detect the smooth structure.
+
+These relations define the ordinary $\mathfrak{gl}_2$ skein
+lasagna module of Morrison, Walker and Wedrich \cite{MWW}. A
+generator is a framed oriented surface, possibly with portions
+inside disjoint four-balls replaced by link homology classes on
+their boundaries. A relation allows any portion in a ball to be
+replaced by its evaluation there. On standard $S^4$ the whole
+configuration misses a point and so lies in a four-ball.
+Evaluating it there leaves a scalar multiple of the empty surface.
+On the homotopy spheres we construct, parallel copies of a single
+torus already give an infinite-dimensional span.
+
+Our construction uses two knots $K_0,K_1$. Each enters through the
+exterior of two parallel strands of a long knot, crossed with a
+circle. We call such a piece a \emph{knot bar}. For every choice of
+knots the resulting closed manifold $X(K_0,K_1)$ is a homotopy
+sphere (Proposition~\ref{prop:knot-bar-fillings}). We refer to the
+constructed family as \emph{knot-bar spheres}. To detect the
+surfaces we use satellite knots $K(p)$ with $(2,p)$ torus knot
+companions. Proposition~\ref{prop:prime-selection} supplies the
+sequence of prime pairs used to define
+\[
+              X_i=X(K(p_{i1}),K(p_{i2})),\qquad i\ge1 .
+\]
+In choosing these pairs we impose all the finite prime exclusions
+of the construction and of the skein calculation.
+
+\begin{theorem}\label{X:headline}
+Let $X_i$ be any member of this sequence.
+\begin{enumerate}
+\item There is a normally framed oriented torus in $X_i$ such that
+the surfaces consisting of $j$ pairs of parallel copies,
+one of each orientation in every pair, give linearly independent
+classes for $j\ge0$ in the ordinary rational $\mathfrak{gl}_2$
+skein lasagna module of $X_i$.
+\item For every oriented smooth homotopy four-sphere $S$, the
+manifold $X_i\# S$ is homeomorphic to $S^4$ and is not diffeomorphic
+to it. Every handle decomposition of $X_i\# S$ contains both
+a one-handle and a three-handle. These conclusions hold in
+particular for $X_i$ itself.
+\item Deleting the interior of a coordinate ball from any sphere
+in (2) gives an exotic compact four-ball which admits no smooth
+embedding in standard $S^4$.
+\end{enumerate}
+
+%%%% Yamabe paper, main.tex lines 39-48 (abstract)
+\begin{abstract}
+We construct a smooth homotopy four-sphere with Yamabe invariant
+$-8\sqrt{2}\,\pi$. Every conformal class has strictly smaller Yamabe
+constant. The sign distinguishes this sphere from the standard one,
+disproving the smooth four-dimensional Poincaré conjecture.
+For the upper bound we prove that a nonabelian monopole degree
+is nonzero modulo three and rule out equality in the resulting
+scalar curvature estimate by a holonomy argument. For the lower
+bound we construct metrics that agree on exhausting compact
+sets with a complete K\"ahler--Einstein metric on an open surface.
+
+%%%% Yamabe paper, E-introduction.tex lines 1-30
+\section{Introduction}\label{sec:introduction}
+
+For a smooth closed manifold $X$, the Yamabe constant $Y(X,[g])$
+of a conformal class is the infimum of total scalar curvature among
+unit-volume metrics in the class. The smooth Yamabe invariant
+$Y(X)$ is the supremum of these constants
+\cite{KobayashiYamabe,SchoenVariational}.
+
+The standard four-sphere has Yamabe invariant $8\sqrt{6}\,\pi$, the
+largest possible value in dimension four. We compute the invariant
+for another smooth structure on the same topological manifold.
+
+\begin{theorem}\label{thm:main}
+There is a smooth homotopy four-sphere $X$ with
+\[
+                       Y(X)=-8\sqrt{2}\,\pi .
+\]
+For every smooth metric $g$ on $X$, its conformal class satisfies
+$Y(X,[g])<-8\sqrt{2}\,\pi$.
+\end{theorem}
+
+By Freedman's theorem $X$ is homeomorphic to $S^4$ \cite{Freedman}.
+The sign of the invariant distinguishes the two smooth structures,
+giving a negative answer to the smooth four-dimensional Poincaré
+conjecture. On $X$ the infimum within each conformal class is
+attained by the Yamabe theorem
+\cite{Yamabe,Trudinger,Aubin,Schoen,LeeParker}, but the supremum
+over classes is unattained.
+
+We obtain the two bounds from the negative part
