@@ -51,3 +51,11 @@ program first frees scratch cells.
   loop (m·m·2^j = A − offset, O(n) steps); n = 0 by `jlt` against a zeroed scratch cell. Outputs land on cells
   1 + (i n + j), over the scratch: write from the top down, registers in cells 0 and 1, then cell 1 by
   `load 1 1` with its own value's address.
+
+## Reader B, started this run (00:00Z)
+`closureB/A4BProg.lean` (compiler, as designed above; register cells 2–15 after the bootstrap; exit registers in
+{0,1,2,3,6,7,8,9}, never output cells) passed its `#eval` tests (`closureB/A4BTest.lean`: n = 0, n = 1, n = 20 with
+saved and unsaved input cells, (min,+) output with sign extension, APSP with the fix pass and the group layout).
+Stubs `closureB/A4BIface.lean`, checked at the extremes before briefing (3SUM overhead O(n + log n); masked tests on
+0/1 flags; inputs of any size, since the mask reduces mod 2^W). Not covered by this compiler: reader B's clique
+input holds only the blocks p < q (Anthropic's holds all k²), so Corollary 39 needs a layout-expanding copy loop.
