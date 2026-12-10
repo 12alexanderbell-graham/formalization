@@ -39,35 +39,35 @@ def kindOf : ConstantInfo → String
 /-- Axioms reached from `root` by walking every type and value directly (run 2026-12-10T1428Z, annex LIV).
 `collectAxioms` (Lean ≥ 4.3x) does not walk imported bodies: it reads per-module axiom lists that each module's
 own build wrote into its .olean (`exportedAxiomsExt`), so the axiom line of an outside replay rested on data the
-outside build produced. This walk reads the bodies themselves (private level: theorem bodies of `module` files are
-visible) and also reports constants it cannot find (a missing body is a failure, not a pass). -/
+outside build produced. This walk reads the bodies themselves (the import is at the private level, so theorem bodies of `module` files are
+visible; no `setExporting`, which older toolchains lack) and also reports constants it cannot find (a missing body is a failure, not a pass). -/
 def walkAxioms (env : Environment) (root : Name) : Array Name × Array Name × Nat := Id.run do
-  let env := env.setExporting false
   let mut seen : NameSet := {}
-  let mut work : Array Name := #[root]
+  let mut work : List Name := [root]
   let mut axs : Array Name := #[]
   let mut missing : Array Name := #[]
-  while h : work.size > 0 do
-    let c := work.back
-    work := work.pop
-    if seen.contains c then continue
-    seen := seen.insert c
-    match env.find? c with
-    | none => missing := missing.push c
-    | some ci =>
-      let mut es : Array Expr := #[ci.type]
-      match ci with
-      | .axiomInfo _ => axs := axs.push c
-      | .thmInfo v => es := es.push v.value
-      | .defnInfo v => es := es.push v.value
-      | .opaqueInfo v => es := es.push v.value
-      | .inductInfo v => work := work ++ v.ctors.toArray ++ v.all.toArray
-      | .ctorInfo v => work := work.push v.induct
-      | .recInfo v => work := work ++ v.all.toArray
-      | .quotInfo _ => pure ()
-      for e in es do
-        for d in e.getUsedConstants do
-          unless seen.contains d do work := work.push d
+  -- the loop shape of module_axioms.lean, which already runs under every outside toolchain
+  while !work.isEmpty do
+    match work with
+    | [] => pure ()
+    | c :: rest =>
+      work := rest
+      if seen.contains c then continue
+      seen := seen.insert c
+      match env.find? c with
+      | none => missing := missing.push c
+      | some ci =>
+        let mut deps := ci.type.getUsedConstants.toList
+        match ci with
+        | .axiomInfo _ => axs := axs.push c
+        | .thmInfo v => deps := deps ++ v.value.getUsedConstants.toList
+        | .defnInfo v => deps := deps ++ v.value.getUsedConstants.toList
+        | .opaqueInfo v => deps := deps ++ v.value.getUsedConstants.toList
+        | .inductInfo v => deps := deps ++ v.ctors ++ v.all
+        | .ctorInfo v => deps := v.induct :: deps
+        | .recInfo v => deps := deps ++ v.all
+        | .quotInfo _ => pure ()
+        work := deps ++ work
   return (axs, missing, seen.size)
 
 def checkWalk (env : Environment) (c : Name) (cached : Array Name) : IO Nat := do
@@ -75,12 +75,13 @@ def checkWalk (env : Environment) (c : Name) (cached : Array Name) : IO Nat := d
   let std := [``propext, ``Classical.choice, ``Quot.sound]
   let extra := axs.toList.filter fun a => !std.contains a
   IO.println s!"'{c}' axioms by direct walk ({n} constants): {axs.toList}"
+  let a := axs.toList
+  let b := cached.toList
   let mut bad := 0
   if extra.length != 0 then IO.println s!"NON-STANDARD AXIOMS (walk) {c}: {extra}"; bad := bad + 1
   if missing.size != 0 then IO.println s!"MISSING CONSTANTS (walk) {c}: {missing.toList.take 10}"; bad := bad + 1
-  let a := axs.toList.mergeSort (fun x y => Name.quickLt x y || x == y)
-  let b := cached.toList.mergeSort (fun x y => Name.quickLt x y || x == y)
-  if a != b then IO.println s!"AXIOM LISTS DIFFER {c}: walk {a}, collectAxioms {b}"; bad := bad + 1
+  -- set comparison (no sort: this file runs under every outside project's toolchain)
+  if axs.any (fun x => !cached.contains x) || cached.any (fun x => !axs.contains x) then IO.println s!"AXIOM LISTS DIFFER {c}: walk {a}, collectAxioms {b}"; bad := bad + 1
   return bad
 
 unsafe def main (args : List String) : IO UInt32 := do
