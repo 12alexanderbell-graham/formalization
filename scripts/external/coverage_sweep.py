@@ -32,12 +32,17 @@ import time
 REPO = '12alexanderbell-graham/formalization'
 
 
-def gh(path, raw=False):
+def gh(path, raw=False, soft=False):
     for attempt in range(5):
         out = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
         if out.returncode == 0:
             return out.stdout if raw else json.loads(out.stdout)
         time.sleep(3 * (attempt + 1))
+    # Run 2026-12-10T0228Z (annex LIV): one job log that GitHub answered 404 (148836656124) ended the whole sweep;
+    # a missing log now leaves that line UNKNOWN (never closed) and the rest is read.
+    if soft:
+        print(f'WARNING: gh api {path}: {out.stderr.strip()[:200]} (line left UNKNOWN)', file=sys.stderr)
+        return ''
     sys.exit(f'FAIL: gh api {path}: {out.stderr.strip()[:200]}')
 
 
@@ -88,7 +93,7 @@ def main():
                 best[k] = (j['completed_at'] or '', run, j['id'], j['conclusion'])
     res = {}
     for line, (_, run, jid, concl) in sorted(best.items()):
-        log = gh(f'repos/{REPO}/actions/jobs/{jid}/logs', raw=True)
+        log = gh(f'repos/{REPO}/actions/jobs/{jid}/logs', raw=True, soft=True)
         count, claims = parse(log)
         res[line] = (run, jid, concl, count, claims)
     os.makedirs(a.out, exist_ok=True)
