@@ -98,9 +98,13 @@ def defEqCapped (a b : Expr) : MetaM Bool := do
   unless r do s.restore
   return r
 
+/-- Every node of the conjunction tree of `e`, the whole of `e` first (run 2026-12-10T0028Z, annex LIV: the
+leaves alone missed a claim that is itself a conjunction once program aliases are unfolded: O123's
+`ReaderC.reading_thm1_1_hyperbolic : IsHyperbolic pFun 20 eVec`, `IsHyperbolic` a reading `def` whose body is
+a conjunction, closed by `closure_C_hyperbolic : type_of% @…` and reported NOT CLOSED by 48441339350). -/
 partial def conjuncts (e : Expr) : List Expr :=
   match e.and? with
-  | some (a, b) => conjuncts a ++ conjuncts b
+  | some (a, b) => e :: (conjuncts a ++ conjuncts b)
   | none => [e]
 
 end CoverageCheck

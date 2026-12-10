@@ -19,4 +19,6 @@ theorem c8 : W := fun hb => hb.elim
 /-- an alias conjunction: closes R4 only if conjuncts are split after unfolding -/
 def X : Prop := (∀ n : Nat, 1 * n = n) ∧ True
 theorem c9 : X := ⟨Nat.one_mul, trivial⟩
+theorem c10 : type_of% @RCtl.R8 := ⟨rfl, rfl⟩
+theorem c11 : (2 + 0 = 2 ∧ 0 + 2 = 2) ∧ True := ⟨⟨rfl, rfl⟩, trivial⟩
 end CCtl

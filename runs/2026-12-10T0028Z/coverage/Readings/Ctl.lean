@@ -14,4 +14,9 @@ theorem R5 : ∀ n : Nat, n ≤ n + 1 := sorry
 theorem R6 {m : Nat} : k + m = m + k := sorry
 /-- R7: alias whose body is itself an alias under a binder (nested). -/
 theorem R7 : ∀ a b : Nat, a + b + 0 = a + b := sorry
+/-- R8: a claim stated through a reading alias whose body is a conjunction (O123 pattern). -/
+def Hyp (n : Nat) : Prop := n + 0 = n ∧ 0 + n = n
+theorem R8 : Hyp 3 := sorry
+/-- R9: a claim that is a middle node of a closure's conjunction tree. -/
+theorem R9 : (2 + 0 = 2 ∧ 0 + 2 = 2) := sorry
 end RCtl
