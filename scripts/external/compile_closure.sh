@@ -82,7 +82,16 @@ sym2warn() { # file
   grep -nE "map Sym2\.mk([^ ]|$)|map Sym2\.mk[[:space:]]*\)|Sym2\.mk[[:space:]]*\([^()]*,[^()]*\)" "$1" \
     | head -5 | sed "s|^|WARNING ($1): Sym2.mk is curried in this Mathlib; a pair argument or 'map Sym2.mk' gives functions, not unordered edges: |" || true
 }
-for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}"; sym2warn "${a#*=}" ;; *.lean) smoothwarn "$a"; sym2warn "$a" ;; esac; done
+# Run 2026-12-10T1228Z (annex LIV): a structure bound by `∃ c : ChartedSpace E S, …` (or `fun`/`let`) is a LOCAL
+# INSTANCE in the rest of the statement, so every later `S` in it uses c, not the type's standard instance. O381
+# reader A wrote "∃ c, … IsEmpty (S4With c ≃ₘ S4)" meaning the standard S⁴ on the right; the target S4 elaborated
+# with c, the identity is a diffeomorphism and the reading is false (proved: A_reading_other_structure_false). Readers
+# B (explicit `stdCharts`) and C (a type synonym) avoided it. Warn; the reader checks every later use of that type.
+capwarn() { # file
+  grep -nE "(∃|fun|let)[[:space:]]*\(?[[:alnum:]_']+[[:space:]]*:[[:space:]]*(ChartedSpace|TopologicalSpace|MeasurableSpace|UniformSpace|MetricSpace|NormedAddCommGroup|NormedSpace|InnerProductSpace|Module|Algebra|Group|AddGroup|Ring|CommRing|Field|PartialOrder|LinearOrder|Fintype|DecidableEq|IsManifold)[[:space:](]" "$1" \
+    | head -5 | sed "s|^|WARNING ($1): an instance bound here becomes a local instance for the rest of the statement; a later bare use of the same type then means THIS structure, not the standard one: |" || true
+}
+for a in "$@"; do case "$a" in --) ;; *=*) smoothwarn "${a#*=}"; sym2warn "${a#*=}"; capwarn "${a#*=}" ;; *.lean) smoothwarn "$a"; sym2warn "$a"; capwarn "$a" ;; esac; done
 # Run 2026-12-04T2228Z (annex LIV): modules were built in argument order, so a `Closure.X=path` that imports a
 # challenge failed ("object file ... TriangleFace.olean does not exist") when the challenge name came after it on
 # the command line. Challenges import only Mathlib: build every bare challenge name first, then the `Mod=path`
