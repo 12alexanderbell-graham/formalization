@@ -24,3 +24,30 @@ Modules (at the pin, Lean 4.33.1 / Mathlib 0df444a, `/home/claude/pin-eth`; buil
 Readers A and B (memory-only machines with the input in memory, no registers) need a bootstrap that frees
 scratch cells first (reader A: cell 0 holds n; square it in place, double past L, store cell 1 there, and so
 on; recover n by a counting loop). Next run.
+
+## Result of this run (reader C)
+Five closures compiled, cold-built at the pin; referee: no defect; replay 48673250721 dispatched. Two interface errors
+of the holder's stubs were caught by the writers, each with a proof (see the run README, Annex LIV): the fix loop
+tests the wrapped presence word (repaired by `hpres`), and an `overhead` with an n² term for every shape could not
+meet 3SUM's exponent 1.9992 (repaired: n² only with the fix pass).
+
+## Readers A and B: design for the next run (holder's analysis, not yet built)
+Both readers put the input in memory and have no registers: every scratch value lives in a memory cell named by a
+program constant, and for large n every such cell is an input cell. Neither reading is false for that reason; a
+program first frees scratch cells.
+- **Reader B** (`[0, n] ++ input` from cell 0; cell 0 is free): `jeq 1 0` tests n = 0 first (answer "no"/nothing).
+  Otherwise cell 0 := n·n (`op mul 0 1 1`), doubled j times (2^j > k² + 8) to A > every input and output cell; save
+  cells 2…15 at A…A+13 (`store 0 2`, `const 2 1`, `op add 0 0 2`, `store 0 3`, …). Cells 3…15 are now registers.
+  Reader word w = 2W (c = 2c', c' ≥ b); compute H = 2^W at run time (count the bits of n, double); Anthropic's
+  cell u lives at reader cell H + u; every add/sub/mul is reduced by `band` with H − 1; bltz by `jlt` against H/2.
+  Copy the input (from A… for cells 2…15) reduced mod 2^W into H + 1 + i. Outputs (B's cells 2 + 2n² + …,
+  two's complement in 2W bits: sign-extend) are written last with only cells 0 and 1 as registers when n ≤ 2 would
+  overlap the scratch: stage value at X², next destination at X² + X, loop `mul 1 0 0; jeq 0 1 end; load 1 1;
+  store 0 1; mul 1 0 0; add 1 1 0; load 0 1; jmp` (X² = Y² + Y has no solution with X, Y ≥ 1). B's clique input
+  holds only the blocks p < q (Anthropic's: all k², zeros allowed); B's 3SUM asks i < j < k (equivalent).
+  B requires correctness at every n, so `c` must make the names and sizes fit for all n (W ≥ c).
+- **Reader A** (`n` in cell 0, input from cell 1; no free cell): `mul 0 0 0` then doublings (cell 0 = 2^j n² > L),
+  `store 0 1` saves cell 1 there, `const 1 1`, `add 0 0 1`, `store 0 2`, … frees cells 1…S; recover n by a counting
+  loop (m·m·2^j = A − offset, O(n) steps); n = 0 by `jlt` against a zeroed scratch cell. Outputs land on cells
+  1 + (i n + j), over the scratch: write from the top down, registers in cells 0 and 1, then cell 1 by
+  `load 1 1` with its own value's address.
