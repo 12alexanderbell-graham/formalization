@@ -1,2 +1,2 @@
-Run 2026-12-10T0428Z (scheduled), lock holder from 04:32Z: both locks free since 06835a46. Plan: read the rest of coverage sweep 48453812054/48453830507/48442228093 and the pending leanchecker shards and replays (O2 O80 O81 O85 O90), update rows; close open claims of DONE rows from the library where possible. Heartbeat 05:17Z. Remove at end.
-Now: 4 closure writers on O122/O129, O141, O145, O149 (library closures); O136 re-replay 48475338709 (05:17Z)
+Run 2026-12-10T0428Z (scheduled), lock holder from 04:32Z: both locks free since 06835a46. Plan: read the rest of coverage sweep 48453812054/48453830507/48442228093 and the pending leanchecker shards and replays (O2 O80 O81 O85 O90), update rows; close open claims of DONE rows from the library where possible. Heartbeat 05:32Z. Remove at end.
+Now: 3 closure writers: O136 Euclidean comparators, O124 LowDims, O106 persistence; CI 48478728748 (5 lines) (05:32Z)
