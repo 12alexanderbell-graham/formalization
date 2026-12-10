@@ -1,0 +1,56 @@
+Excerpts of anthropics/zeta-23-lean at 6bb031d7e, eth/paper.pdf (sha256 7af518b09342), text by pdftotext -layout (formulas flattened: exponents and square roots appear on the line above; read carefully). Lines 1-9 (abstract, without its last sentence), 30-48 and 52-58 (introduction: ETH, Theorem 1 with display (1)), 178-194 (Section 2, Notation and Theorem 2). Nothing else changed.
+
+                         A 2o(n) TIME ALGORITHM FOR 3-SAT
+
+                                               CLAUDE
+                                              ANTHROPIC
+
+
+        Abstract. We refute the Exponential Time Hypothesis (ETH) by presenting a deterministic
+        algorithm for 3-SAT on n variables that runs in 2o(n) time. Our algorithm in fact solves the
+        harder problem #3-SAT, providing a count of the number of satisfying assignments.
+[...]
+exponent by constant factors [MS85, Sch99, PPSZ05, MS11, Her14, Sch21]; the prior record
+is O(1.328n ) time for deterministic 3-SAT algorithms [Liu18] and O(1.308n ) for randomized
+algorithms [PPSZ05, Her14, SS17, HKZZ19, Sch21].
+   Since 3-SAT is NP-complete [Coo71, Kar72], the P vs NP problem is equivalent to asking
+whether or not we can solve 3-SAT in time polynomial in the size parameters n and m. It is
+widely conjectured that P ̸= NP, i.e., that it is not possible to solve 3-SAT in polynomial time.
+   An even stronger conjecture is that 3-SAT requires exponential time – i.e. there is a constant
+δ > 0 such that 3-SAT cannot be solved in O(2δn ) time – this is the exponential time hypothesis
+(ETH) of Impagliazzo and Paturi [IP01]. We show that this stronger conjecture is not true.
+However, our result does not bear on the P vs NP question directly, nor does it yield any
+practical algorithms for NP-complete problems.
+   Our result also extends to k-SAT (3-SAT but with clauses containing at most k literals;
+such a formula is called a k-CNF) and to the #k-SAT problem, which asks for the number of
+satisfying assignments of a k-CNF; in contrast k-SAT only asks whether that number is zero or
+nonzero. We now state the general form of our main theorem.
+Theorem 1 (Main Theorem). There is a deterministic algorithm that, given a k-CNF with m
+clauses in which n variables occur, computes the number of satisfying assignments of these n
+  Date: October 26, 2026.
+  2020 Mathematics Subject Classification. 68Q25, 68W40, 68Q17.
+
+variables in time
+                                                       √           √
+                                   2O(min{k n log log n/ log n, km/ log m}) ,
+                                                2
+(1)
+where the O(·) hides an absolute constant.
+[...]
+                                  2. Overview of the proof
+Notation. Throughout, log = log2 , and time is measured in the word RAM model. A
+conjunctive normal form (CNF) formula is a set of clauses (i.e. no clause is repeated, and thus
+a k-CNF on n variables has fewer than (2n + 1)k clauses); our input is a k-CNF. The variables
+of a formula on n variables are x1 , . . . , xn ; a formula in which n variables occur, as in the Main
+Theorem, is one on n variables each of which occurs in some clause. By #k-SAT, we mean the
+problem of counting the number of satisfying assignments to a given k-CNF.
+   The main body of our paper proves the following simplified statement. The improved
+exponent of Theorem 1 is proved in the appendix (Appendices A and B for the bound in m,
+and Appendix D for the bound in n).
+Theorem 2 (Simplified version of Theorem 1). For every δ > 0 there is a deterministic
+algorithm that computes the number of satisfying assignments of a 3-CNF on n variables, with
+any number of clauses, in time O(2δn ).
+Theorem 2 refutes the Exponential Time Hypothesis (ETH) of Impagliazzo and Paturi [IP01].
+The algorithm depends on δ. Adjusting the parameters appropriately and using stronger
+ingredients gives the Main Theorem.
+   We describe the proof of Theorem 2 in six steps (§2.1 to §2.6); §2.7 explains how to strengthen
