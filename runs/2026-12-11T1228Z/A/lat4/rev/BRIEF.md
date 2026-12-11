@@ -105,3 +105,38 @@ bits of `r`, ignores (and pops away) whatever follows, and halts in time linear 
 the output with its first bit on top, so write to a temporary stack and move it over at the end, or push in the
 right order. Every stack other than the output stack must be empty at the halt (`StackMachine.computable`).
 Expected size: 250-500 lines.
+
+## Round 2 (after W1-W3 finished, all proved)
+
+Shared: `RevDefs2.lean` (`View k n`, `readerStr`, `StrFP k`, `StrCoinsFP k`); stub `RevAssembly.lean`. Anthropic's
+proof modules in the import closure of `QL.Consistency.Turing.Promise` (1003 modules, incl. `QL.Close.Short.FP`, the
+`Poly` library it uses, `QL.Consistency.Turing.Basic` with `fp_iff_turing`) are now built in the outside clone and may
+be imported. Another Anthropic module may be built with
+`cd /home/claude/outside/z23/lattices && nice -n 19 lake build <Module>` (one at a time; it can take long).
+
+### W5: `advA_ppt` (file `RevAssembly.lean`, module `Rev4.RevAssembly`; replace the `sorry`)
+Statement as in the stub: given `StrFP k`, `StrCoinsFP k` and a polynomial-time reader-A adversary, the frozen
+adversary `Bridge4.advA (outProb Adv noOracle · true)` is `PPTInParameter`. Route: `QL.ppt_iff_turing.2` with
+`g := simOut Adv P ∘ tau ∘ g₁` (`g₁` from `QL.fp_iff_turing.1 h2`; compose `TM2ComputableInPolyTime`s with
+`TM2Compose.Poly'.compPoly` from `Rev4.Compose`), `f ⟨n, v⟩ r := detAcc Adv (readerStr v) (P.eval |readerStr v|) r`,
+law by `coin_law` with `L = polyIn c (unary n, v) ≥ P.eval |readerStr v|`. That needs a `c`: `|readerStr v|` is
+polynomial in `|bitsOf (unary n, v)|` because the `TM2` machine of `QL.fp_iff_turing.1 h1` writes `true :: bitsOf
+(readerStr v)` in polynomial time and a machine's output is at most a constant times its time longer than nothing
+(`TM2Compose.output_length_le` in `Rev4.Compose`), and `|s| ≤ |bitsOf s|` for a list of bits. Mind that
+`PolyTime Adv` gives `haltsWithin` at `P.eval x.length` for reader A's `Polynomial ℕ`; `polyIn c x = (|bitsOf x| +
+1)^c`. Expected size: 150-350 lines.
+
+### W4: `StrFP` and `StrCoinsFP` for constant `k` (file `StrFP.lean`, module `Rev4.StrFP`)
+```
+theorem strFP_const (k : ℕ) : StrFP (fun _ => k)
+theorem strCoinsFP_const (k : ℕ) : StrCoinsFP (fun _ => k)
+```
+Plain words: from Anthropic's string of `1^n` and a view of Regev's scheme, a polynomial-time program writes reader
+A's string of the view (numbers in reader A's self-delimited binary, `ReaderLat4A.encNat`; the view's entries as their
+representatives `ZMod.val`). Route: Anthropic's `Poly` library (`QL.Poly.exists_fp`/`Poly.fp` in
+`proof/QL/Close/Short/FP.lean`: `Poly (.given x) f → FP x f`; combinators in `proof/QL/Poly/**`, e.g. `Poly.given`,
+`Poly.head`, tuples in `QL/Poly/Given/Tuple.lean`; look for existing `Poly` proofs about `Nat.bits`, lists, `List.ofFn`,
+`ZMod.val`, appends, maps, and the `poly` tactic). Or `QL.fp_iff_turing.2` with a stack machine of your own if that is
+shorter. First find how Anthropic proves `FP`/`Poly` of similar encoding functions (grep `Poly (.given` in
+`proof/QL`), report the plan in your first compile of a small lemma, then build up. If one of the two is out of reach
+in the time, prove the other and report exactly what blocks.
