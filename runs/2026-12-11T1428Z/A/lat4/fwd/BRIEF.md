@@ -70,3 +70,34 @@ Writers:
   `PaperDefs/P04.lean` (DecidesWith, SolvesGapSVP, PolynomialOnBases), `PaperDefs/Common/Programs.lean` (Runs, Halts,
   Outputs, Obeys, asOracle), `proof/QLStatement/Base/Model/Turing.lean` (Tests, Runs, Obeys, law),
   `proof/QLStatement/P04/Turing.lean` (TuringHalts).
+
+## Round 2 (Corollary 8.3 for reader A)
+
+Same common rules as above (time limit ~75 minutes each).
+- **W4 `Fwd4.Ptc`: `fp_nat_of_ptc`, `fp_rat_of_ptc`** (stub `PtcIface.lean`). Reader A's `PolyTimeComputable`
+  (a `POTM` that, given `encNat n` on its input tape, halts within `P(n)` steps on every path with the value's encoding
+  on its work tape, `outputsWithin`) gives Anthropic's `QL.FP QL.unary _` (`PaperDefs/Common/Programs.lean:136`).
+  Route: Anthropic's `QL.fp_iff_turing` (`proof/QL/Consistency/Turing/Basic.lean:89`; built:
+  `QL.Consistency.Turing.Basic`) reduces `FP` to a Mathlib `TM2` machine (`TM2.PolyTimeStr`, polynomial on every
+  string) that writes `true :: bitsOf (q n)` from `bitsOf (unary n)`. Pieces: (i) `unary n`'s string → `encNat n`;
+  (ii) simulate reader A's machine (deterministic output: take the all-`false` coins, all paths give the same output)
+  and leave its work-tape content; (iii) `encNat v` / `encRat r` → Anthropic's `bitsOf v` / `bitsOf r`; compose
+  (`Rev4.Compose`'s `TM2Compose.Poly'.compPoly`, `runs/2026-12-04T0028Z/tm2/Compose.lean`). Run 1228Z's
+  `runs/2026-12-11T1228Z/A/lat4/rev/Sim*.lean` simulates a reader-A `POTM` by a Bool `StackMachine` (acceptance only):
+  adapt it to keep the work tape (or reuse its pieces). `Rev4.StrFP.lean` shows Anthropic's `Poly` combinators
+  (`poly_encNat` etc.), which may give (i) and the encodings more cheaply than hand-built machines (e.g. `FP unary
+  (fun n => encNat n)` by `Poly`, then a TM2 machine only for (ii)+(iii), and an `FP` composition lemma if Anthropic
+  has one: search `proof/QL/Close/Short/`, `proof/QL/Poly/`). Rev4 modules are compiled in `/home/claude/lat-work`.
+- **W5 `Fwd4.Cor83`: `cor83_A`** (stub `Cor83Iface.lean`). From `hmod` (the exact type of Anthropic's
+  `moduli_turing`: `TuringModuli`, `proof/QLStatement/P04/Turing.lean:47`; `Admissible`, `dim`, `growing` in
+  `proof/QLStatement/P04/Text/Moduli.lean:97-110`), `anth_to_potm_gapq` (`Compose4.lean`, compiled), `hN`, `hR`.
+  Choose `C` from `hmod`; given `q' m' β β2`: frozen numbers `q n := max (q' n) 1` (NeZero for all `n`; equal to
+  `q' n` eventually), `m'`, `b := β2`; `FP unary (fun n => (q n, m' n, β2 n))` from `hN`/`hR` and Anthropic's `Poly`
+  pairing (`FP.poly`, `Poly.mk`, `Poly.fp`; `max` by a `Poly` combinator or `hN` applied to `fun n => max (q' n) 1`
+  is NOT available, reader A computes `q'`, so use `Poly`). Then `TuringHalts` → `anth_to_potm_gapq` → `M'`. For large
+  `n`: `Admissible` from reader A's conditions (`√(β2 n) = β n` since `β n > 0`; `dim c₀ n = (kOf c₀ n * n + 3) * n`
+  by `Bridge4.largestExponent_A`); the frozen test from reader A's `O`: run 0428Z's `Thm12.lean` does exactly this for
+  Theorem 1.2 (`obeysT`: `Kof (ocomp O f)` obeys the frozen test's class; `good_of_lweAdvantage` with `Bridge4.lwe_A`,
+  `runs/2026-12-11T0228Z/A/lat4/bridge/Bridge4Lwe.lean:253`); `GapAnswered` + `Bridge4.lambda1_A` → reader A's
+  `correctProb`, as in `Cor14aA.lean` (this run). If a reading condition does not give `Admissible` (e.g. a `≤` vs `<`),
+  stop and report it with the Lean evidence.
