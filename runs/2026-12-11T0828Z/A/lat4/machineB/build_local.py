@@ -33,7 +33,7 @@ for m in order:
         continue
     shutil.copy(SRC[m], lean)
     if os.path.exists(olean): os.remove(olean)
-    p = subprocess.run(['lean', '-DautoImplicit=false', f'--root={W}', '-o', olean, lean], env=env,
+    p = subprocess.run(['flock', '/tmp/lat-compile-slot1', 'lean', '-DautoImplicit=false', f'--root={W}', '-o', olean, lean], env=env,
                        capture_output=True, text=True)
     out = '\n'.join(l for l in (p.stdout + p.stderr).splitlines() if 'deprecated' not in l)
     open(f'{W}/{rel}.log', 'w').write(p.stdout + p.stderr)

@@ -1,4 +1,7 @@
-import Machine4.BIface
+import Machine4.NtmBtm
+import Machine4.BtmOtm
+import Machine4.QueryXdB
+import Machine4.InpB7
 import Machine4.Fold
 import Machine4.StageA
 import Machine4.Query
@@ -6,13 +9,15 @@ import Machine4.Input
 
 /-!
 # A5 paper 4: Anthropic's oracle Turing machine as reader B's `OracleTM`, with reader B's encodings
-(composition of the chain from the stubs of `BIface.lean`; run 2026-12-11T0828Z)
+(composition of the chain; run 2026-12-11T0828Z)
 
 `stageA'`, `ztm_query'` (with `queryXdB`), `ztm_input'` (with `inputXdB`, `Spec.computes_length'`), `ztm_to_ntm`,
 `ntm_to_btm`, `btm_to_otm`. Reader B's machine `M'` reads reader B's word `w` and asks reader B's oracle `O` on reader
 B's encoding of the samples; within any fuel `T ≥ a (τ + |w| + 1)^E` it halts on every branch and accepts with the
 probability that Anthropic's machine, run on `g (bEnc w)` with the oracle `Kof (ocomp (oA O) f)`, outputs the string
-of `true`. The stubs are replaced by the writers' primed theorems in `BCompose2.lean` (same proof).
+of `true`.
+The stubs of `BIface.lean` are replaced by the writers' primed theorems (`ntm_to_btm'`, `btm_to_otm'`, `queryXdB'`,
+`inputXdB'`), each checked against its stub's type by `rfl` in a local-only `…Chk` module.
 -/
 
 noncomputable section
@@ -48,15 +53,15 @@ theorem anth_to_otmB_enc {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k 
               (((M.law τ (g (bEnc w)) (Kof (ocomp (oA O) f))).map (·.1)) (some (QL.bitsOf true))).toReal ∧
             (((M.law τ (g (bEnc w)) (Kof (ocomp (oA O) f))).map (·.1)) (some (QL.bitsOf false))).toReal ≤
               ReaderLat4B.pAcc M' w O.acc T false := by
-  obtain ⟨KF, QF, ΔF, _, _, _, _, _, TF, qF, embF, hembF, kF0, kF1, f, af, df, hF, hf⟩ := queryXdB
-  obtain ⟨KG, QG, ΔG, _, _, _, _, _, TG, qG, embG, hembG, kG0, kG1, g, ag, dg, hG, hg⟩ := inputXdB
+  obtain ⟨KF, QF, ΔF, _, _, _, _, _, TF, qF, embF, hembF, kF0, kF1, f, af, df, hF, hf⟩ := queryXdB'
+  obtain ⟨KG, QG, ΔG, _, _, _, _, _, TG, qG, embG, hembG, kG0, kG1, g, ag, dg, hG, hg⟩ := inputXdB'
   obtain ⟨cg, hcg⟩ := Spec.computes_length' hembG hG
   obtain ⟨Γ, _, Z, a₀, hA⟩ := stageA' M
   obtain ⟨Γ1, _, Z1, b1, h1⟩ := ztm_query' Z TF qF embF hembF kF0 kF1 f af df hF
   obtain ⟨Γ2, _, Z2, b2, h2⟩ := ztm_input' Z1 TG qG embG hembG kG0 kG1 g ag dg hG
   obtain ⟨Γ3, _, Z3, a1, h3⟩ := ztm_to_ntm Z2
-  obtain ⟨Γ4, _, B4, a4, h4⟩ := ntm_to_btm Z3
-  obtain ⟨P, a5, h5⟩ := btm_to_otm B4
+  obtain ⟨Γ4, _, B4, a4, h4⟩ := ntm_to_btm' Z3
+  obtain ⟨P, a5, h5⟩ := btm_to_otm' B4
   -- the constants
   set e := dg + 1
   set A0 := a₀ * (cg * 3 ^ e + 1) ^ 2
@@ -119,12 +124,12 @@ theorem anth_to_otmB_enc {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k 
     have hw1 : w.length + 1 ≤ t ^ e2 := (show w.length + 1 ≤ t by omega).trans (le_tpow t1 e2ge)
     have : N3 + w.length + 1 ≤ (A3 + 1) * t ^ e2 := by nlinarith
     calc T4 ≤ a4 * ((A3 + 1) ^ 2 * t ^ (e2 * 2)) := Nat.mul_le_mul_left _ (pow_b this 2)
-      _ = A4 * t ^ e4 := by ring
+      _ = A4 * t ^ e4 := (Nat.mul_assoc _ _ _).symm
   have s6 : a5 * (T4 + 1) ^ 2 ≤ T := by
     refine le_trans ?_ hTle
     calc a5 * (T4 + 1) ^ 2 ≤ a5 * ((A4 + 1) ^ 2 * t ^ (e4 * 2)) :=
           Nat.mul_le_mul_left _ (pow_b (add_one_b t1 s5) 2)
-      _ = a5 * (A4 + 1) ^ 2 * t ^ (e4 * 2) := by ring
+      _ = a5 * (A4 + 1) ^ 2 * t ^ (e4 * 2) := (Nat.mul_assoc _ _ _).symm
   obtain ⟨hRun, hp5⟩ := h5 w T4 hB4 T s6
   have eq : ∀ (O : ReaderLat4B.StatelessOracle) (out : Bool),
       ReaderLat4B.pAcc P w O.acc T out = Z.outProb (ocomp (oA O) f) (g x) out := fun O out =>
