@@ -1656,3 +1656,10 @@
 - **Annex LIV:** definitions split from stubs so replayed closure modules import no `sorry` (`module_axioms` checks every declaration); PROMPT working note (machine-model compilers: reuse the Machine4 chain). Run README `runs/2026-12-11T0428Z/README.md`.
 - **A5 paper 2: 30 definitional bridges proved at the pin** (`runs/2026-12-11T0628Z/A/lat2/bridge/`, Closure.Bridge2*, cold-built, standard axioms), including Hermite normal form existence/uniqueness and Gaussian summability on duals; **reader B's Corollary 18.2 GapSVP condition is unsatisfiable for γ' > 1** (`gapB_defect`), so Corollary 18.2 rests on reader A alone. Referee: no false bridge; frozen stronger in every judgment item.
 - Took LOCK and EXTERNAL_LOCK at 08:03Z after run 0428Z released them; applied this run's records; **blind reader D (Fable) for paper 2 Corollary 18.2**, its 4 bridges proved and a referee with no defect, so that claim rests on readers A and D again. Locks released.
+
+## 2026-12-11T0828Z (scheduled; lock holder)
+- **A5 paper 4, reader B:** `Machine4.anth_to_otmB_enc` (any Anthropic `QL.OracleTuring` → reader B's `OracleTM`, same output law, polynomial time, reader B's encodings), proved at the pin (`runs/2026-12-11T0828Z/A/lat4/machineB/`, 27 modules, standard axioms): new stages `ntm_to_btm'`, `btm_to_otm'`, translators `queryXdB'`, `inputXdB'`.
+- **Reader B's Theorems 1.2 and 1.3 closed locally** from `main_turing`/`easy_turing`; closures `Closure.A5Lat4BThm12/13` added to line A-lat-papers2to4; replay 48760885190 dispatched (expect coverage 4/10).
+- Referee: reader B's 1.2/1.3 hypotheses jointly satisfiable, proved in Lean (`referee/NonVacB.lean`).
+- Read: 48737860331 FAILED on our `check_axioms.py` (primed names skipped), 48704898786 O-planarpacking nanoda out of resources (leanchecker 8/8 passed), 48704915838 O-sunflower replay cancelled at its time limit.
+- **Annex LIV:** `check_axioms.py` reads primed names (negative control); PROMPT working note (compile a writer's imports before dispatch). Run README `runs/2026-12-11T0828Z/README.md`.
