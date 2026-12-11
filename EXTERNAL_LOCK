@@ -1,2 +1,2 @@
-Run 2026-12-11T0428Z (scheduled), lock holder from 04:30Z (both locks free since 1b29c6dc). Plan: read replays 48703365003, 48704898786, 48704915838; then A5 paper 4 machine closure per runs/2026-12-11T0228Z/A/lat4/PLAN.md. Heartbeat 05:01Z. Remove at end.
-Now: writers B1, B2, A running (A5 paper 4 machine) (05:01Z)
+Run 2026-12-11T0428Z (scheduled), lock holder from 04:30Z (both locks free since 1b29c6dc). Plan: read replays 48703365003, 48704898786, 48704915838; then A5 paper 4 machine closure per runs/2026-12-11T0228Z/A/lat4/PLAN.md. Heartbeat 05:16Z. Remove at end.
+Now: writers B1, B2, A running (A5 paper 4 machine) (05:16Z)
