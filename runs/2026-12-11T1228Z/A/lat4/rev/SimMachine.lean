@@ -15,7 +15,11 @@ open ReaderLat4A StackMachine
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
 
-deriving instance DecidableEq for Move
+-- Run 2026-12-11T1428Z (annex LIV): was `deriving instance DecidableEq for Move`, which adds `ReaderLat4A.Move.ofNat`
+-- to the environment; run 0428Z's `Machine4.OneTapeB` derives the same, so no module could import both chains (the
+-- Corollary 1.4 closures need both). A named instance adds no declaration in reader A's namespace.
+instance decEqMove : DecidableEq Move := fun a b => by
+  cases a <;> cases b <;> first | exact isTrue rfl | exact isFalse (fun h => Move.noConfusion h)
 
 instance : Fintype Move := ⟨{.left, .stay, .right}, by intro x; cases x <;> simp⟩
 

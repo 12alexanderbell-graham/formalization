@@ -65,6 +65,30 @@ def main():
                     errs.append(f'line {n} ({name}): {e.split("=", 1)[0]} imports {m.group(1)}, '
                                 f'neither the challenge nor listed as @{m.group(1)}')
                     given.add(m.group(1))
+        # Run 2026-12-11T1428Z (annex LIV): Machine4.OneTapeB (run 0428Z) and Rev4.SimMachine (run 1228Z) both said
+        # `deriving instance DecidableEq for Move` for reader A's `Move`; each adds `ReaderLat4A.Move.ofNat`, so the
+        # Corollary 1.4 closure, which imports both chains, failed with "environment already contains" (found locally
+        # before the replay did). The same `deriving instance … for T` in two extra files of one line is a clash for
+        # any module that imports both: write a named instance instead.
+        der = {}
+        for e in extra.split():
+            if e.startswith('@') or '=' not in e:
+                continue
+            fp = os.path.join(root, e.split('=', 1)[1])
+            if not os.path.isfile(fp):
+                continue
+            for ln in open(fp, encoding='utf-8'):
+                m = re.match(r'\s*deriving\s+instance\s+(.+?)\s+for\s+(.+?)\s*$', ln)
+                if not m:
+                    continue
+                for cls in m.group(1).split(','):
+                    for ty in m.group(2).split(','):
+                        key = (cls.strip(), ty.strip())
+                        if key in der and der[key] != e.split('=', 1)[0]:
+                            errs.append(f'line {n} ({name}): `deriving instance {key[0]} for {key[1]}` in both '
+                                        f'{der[key]} and {e.split("=", 1)[0]}: an importer of both fails; use a named '
+                                        f'instance')
+                        der.setdefault(key, e.split('=', 1)[0])
     if errs:
         print('\n'.join(errs))
         print(f'check_manifest: {len(errs)} problem(s)')

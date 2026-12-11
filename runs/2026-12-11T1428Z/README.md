@@ -1,13 +1,11 @@
-Now: records written; replay 48814183103 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) closure) running.
+Now: records written; replay 48818586935 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) and (b) closures) running; 48814183103 (the (a) closure only) and 48818586935 cancelled (they would fail on an import clash, fixed; see What we did).
 
 # Run 2026-12-11T1428Z
 
 Role: scheduled, lock holder from 14:30Z (LOCK and EXTERNAL_LOCK free since a938ea63).
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). **A5 (Anthropic's `lattices`), paper 4:
-blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** For (a) the
-whole chain is in the replay manifest; for (b) the chain is proved and the closure is written. Both are at Anthropic's
-pin, with standard axioms. A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
+blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** Both chains are proved at Anthropic's pin with standard axioms. Both closures are in the replay manifest (48818586935). A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
 Corollary 8.3 are open.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
@@ -41,7 +39,7 @@ Corollary 8.3 are open.
    `advA_ppt` covers Corollary 1.4 (b).
 
 **Weakest unchecked step:** the replay has not run yet.
-- The closure for (a) is in the manifest (replay 48814183103).
+- The closures for (a) and (b) are in the manifest (replay 48818586935).
 - It applies Anthropic's `exists_tests` to our copy of its type, and that application is checked only when the
   closure is built.
 - A hostile referee found that the first closure term did not elaborate. The binder `told` was matched to the
@@ -67,7 +65,7 @@ the chain holds.
   - 48772794568: A-lat-paper1 and A-lat-papers2to4 PASSED in full (leanchecker 4/4 each).
   - 48793051719: A-lat-papers2to4 replay PASSED with the Rev4 modules, COVERAGE 4/31 (as expected); its leanchecker
     shards were still running.
-  - 48814183103 was dispatched.
+  - Dispatched 48814183103 (the (a) closure), then 48818586935 (the (a) and (b) closures); both cancelled after the local check found an import clash; re-dispatched after the fix.
 - Machine: 2 cores, 7 GB. Subagents: 3 Opus writers and 1 Opus referee.
 
 ## Bottleneck
@@ -81,9 +79,9 @@ The answer is yes, by a clock. The machine model makes the clock necessary (Anth
 off at τ, but the Turing machine that `exists_tests` produces does not know τ). The clock is not a weakening.
 
 ## Next
-1. Read 48814183103: expect match, standard axioms, `A5Lat4ACor14a.closure_A_cor_1_4a` built, COVERAGE 5/31.
-2. Add `Fwd4.StrFPb`, `Fwd4.Cor14bA`, `Closure.A5Lat4ACor14b` to A-lat-papers2to4 once `StrFPb` compiles locally (log
-   below), then dispatch.
+1. Read 48818586935: expect match, standard axioms, both closures built, COVERAGE 6/31.
+2. If a closure fails to elaborate, compile `A/lat4/fwd/ClosureCheck.lean` locally against Anthropic's
+   `QL.Consistency.Turing.Oracle`/`.Promise` (it checks every hypothesis but the frozen corollaries) and fix.
 3. Corollary 8.3 for reader A, with the same forward chain. The frozen `HardInDimension` has an oracle (an LWE test)
    and an `FP unary` parameter hypothesis, so it also needs reader A's `PolyTimeComputable` turned into frozen
    `FP unary` (the `sim` route of run 1228Z with a deterministic machine and `fp_iff_turing.2`). Run 0428Z's
