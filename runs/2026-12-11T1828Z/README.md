@@ -54,6 +54,41 @@ term of the reading's own type (`type_of%`), so there is no statement of ours to
 8.3): replay PASSED, **COVERAGE 7/31**, leanchecker shard 4 passed, shard 1 failed on infrastructure (GitHub answered
 HTTP 403 to `lake update`'s clones, both attempts) and shard 2 was lost (no log); 48860309566 re-runs every shard.
 
+## Second round: A5, the decoder claim of paper 3 (reader A)
+
+Theorem C of paper 3 needs no quantum machine, so it was the next reading closable without the quantum model. Brief
+and stubs committed first (`A/lat3/C3/BRIEF.md`, `Iface.lean`); three Opus writers and a fork for the assembly, in
+parallel.
+
+**Result: no closure, and the reason is a meaning gap in both blind readings.** Writer X3 showed its stub false (an
+argument, not Lean): readers A and B write `t` in binary and each truncated `b_i` as an unpadded integer, so their
+input can be exponentially shorter than `t`, while the frozen decoder is `FP` in an input that carries at least `t`
+bits per `b_i` (`Enc (ZMod (2^t))` writes the modulus). A frozen decoder polynomial in `t` and not in `log t` satisfies
+the frozen statement, so the readers' time bound does not follow from it by a black-box use. A referee given only the
+source text and the readings (`A/lat3/C3/REFEREE.md`): **Translation error of both readers**: the paper's bit length
+of a number is that of its binary encoding (excerpt lines 315-316), so a `t`-digit `b_i` costs about `t` bits; the
+readers' claim is stronger than the paper's, though plausibly still true for the paper's algorithm (it needs only
+about `log(8N max|z|)` leading digits). Two readers sharing one encoding default (unpadded binary) is the failure mode
+of "two independent readers" this round exposes: independence of models does not give independence of encoding habits.
+
+Proved (standard axioms, at the pin, local; `A/lat3/C3/`):
+- `C3.machine_of_polyTimeStr` (X1, 1,220 lines, 27 min): any polynomial-time Mathlib `TM2` string function is computed
+  by a classical reader-A paper-3 stack machine, polynomial `TimeBound` on every input, `successProb = 1` on the right
+  output. Generic: the classical half of every paper-3 reader-A closure.
+- `C3.polyTimeStr_of_fp` (X2, 111 lines, 3 min): an `FP` function of a bit string is `PolyTimeStr` (prefix-code encoder
+  and decoder transducers around `QL.fp_iff_turing`). Generic.
+- `C3.fp_readerC_short` (X3, 426 lines, 16 min): reader A's string parsed in Anthropic's `Poly` into the frozen decoder,
+  correct on `inputC …` with `t ≤ |x|`.
+- `C3.thmC_A (hC : Theorem_C) (h : ParserHyp)`: frozen Theorem C + the false parser hypothesis ⟹ reader A's Theorem C
+  (fork, 20 min): the probability glue (`failA_eq`, `failA_mono`, `failC_A`, `decodeExact_outC`, constant `max |C| 1`)
+  is done, so the only open link is the time measure.
+
+Not in the manifest (they close no reading). Blocker line added to `validation/EXTERNAL_BLOCKERS.md`.
+
+**Annex LIV:** the build scripts (`b4_build.py`, `c3_build.py`) reported OK for a module with `sorry` and no `#print
+axioms` (writer X1's report); they now report `SORRY` with the count (negative control: a one-line `sorry` module gives
+`SORRY … 1 sorry warnings`).
+
 ## Annex LIV
 - `scripts/external/replay.sh`: `lake update` is retried three times (90 s, 180 s apart) before `FAIL: lake update`;
   cause: shard 1 of 48826315115 lost to two HTTP 403s from GitHub within a minute. Experiment in LEDGER: count `FAIL:
@@ -80,5 +115,7 @@ and an `ask` (always answered `false` without an oracle) costs at most the symbo
 ## Next
 1. Read 48860309566 (expect COVERAGE 9/31: `ReaderLat4B.reading_cor_1_4a`/`_1_4b` closed by
    `A5Lat4BCor14a.closure_B_cor_1_4a`/`A5Lat4BCor14b.closure_B_cor_1_4b`) and its leanchecker shards.
-2. Papers 1-3: the quantum machine (readers' quantum Turing/stack machines against Anthropic's circuit-writing programs
+2. Paper 3 Theorem C: a fresh blind reader (both readings are Translation errors in the time measure), or a closure
+   of the readers' stronger claim by the digit-discarding argument; the machine side is done (`C3.machine_of_polyTimeStr`).
+3. Papers 1-3: the quantum machine (readers' quantum Turing/stack machines against Anthropic's circuit-writing programs
    with coherent calls); paper 3's gate sets are done for both readers (runs 1028Z, 1628Z).

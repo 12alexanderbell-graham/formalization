@@ -49,6 +49,9 @@ for m in order:
     rebuilt.add(m)
     ax = [l for l in out.splitlines() if 'depends on axioms' in l]
     bad = [l for l in ax if 'sorryAx' in l or not re.search(r'\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]|does not depend', l)]
-    print(f'{"OK" if p.returncode == 0 else "FAIL"} {m}  ({len(ax)} axioms lines, {len(bad)} non-standard or sorry)', flush=True)
+    # Run 1828Z (annex LIV, writer X1's report): a module with `sorry` but no `#print axioms` used to print OK.
+    nsorry = out.count("declaration uses 'sorry'") + out.count('declaration uses `sorry`')
+    tag = 'FAIL' if p.returncode != 0 else ('SORRY' if nsorry else 'OK')
+    print(f'{tag} {m}  ({len(ax)} axioms lines, {len(bad)} non-standard or sorry, {nsorry} sorry warnings)', flush=True)
     if p.returncode != 0:
         print('\n'.join(l for l in out.splitlines() if 'error' in l or l.startswith(' '))[:4000]); sys.exit(1)
