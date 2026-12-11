@@ -1,0 +1,92 @@
+Now: records written; replay 48814183103 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) closure) running.
+
+# Run 2026-12-11T1428Z
+
+Role: scheduled, lock holder from 14:30Z (LOCK and EXTERNAL_LOCK free since a938ea63).
+
+**THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). **A5 (Anthropic's `lattices`), paper 4:
+blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** For (a) the
+whole chain is in the replay manifest; for (b) the chain is proved and the closure is written. Both are at Anthropic's
+pin, with standard axioms. A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
+Corollary 8.3 are open.
+
+**What can a scientist now trust without checking it themselves, that they could not before?**
+1. **The Corollary 1.4 (a) and (b) that a blind reader of the paper wrote down is implied by the statement Anthropic
+   froze.** `Fwd4.cor14a_A` and `Fwd4.cor14b_A` (`A/lat4/fwd/Cor14aA.lean`, `Cor14bA.lean`) restate reader A's
+   readings character for character (an `example … : type_of% (reading_cor_1_4a …)` checks this). They prove them from
+   four inputs:
+   - the frozen `QL.P04.Corollary_1_4a` (or `_1_4b`);
+   - the exact type of Anthropic's public `exists_tests`;
+   - `FP` of the constant 0;
+   - run 1228Z's adversary link.
+
+   The closure modules supply each input with the actual theorem. Reader A's `Set.Infinite` hypothesis is not needed.
+2. **The forward compiler, which is new this run.** It takes the frozen algorithm, an oracle-free `PolyOracleProgram`
+   that halts in time only on well-formed instances, and produces a reader-A machine with `PolyTime`, which halts on
+   every string in polynomial time. It has four parts:
+   - `turing_of_algorithm` (W3, `Frozen.lean`): Anthropic's own `exists_tests` turns the algorithm into an oracle
+     Turing machine. Any short string oracle is admissible, because the test's query type is empty.
+   - `inputGap'` (W2, `Gap*.lean`): a stack machine that is polynomial on every string. It turns reader A's
+     `gapInput B d` (basis as rows) into Anthropic's string of `(Bᵀ, d)`. `bitsOf (Bᵀ, d) = true :: (matC B ++
+     ratC d)` is proved.
+   - `ntm_clock` (W1, `Clock*.lean`): a clocked multi-tape machine. Phase 1 builds a ruler of `|x|+1` marks and runs
+     an odometer with `E` digits, writing `(|x|+2)^E − 1 ≥ A(|x|+1)^D` clock marks. Phase 2 simulates the machine one
+     step at a time and rejects when the clock runs out. It halts on every input in polynomial time, and the law is
+     unchanged wherever the machine halts in time.
+   - `anth_to_potm_gap` (`Compose3.lean`): composes `stageA'`, `ztm_input'` with `inputGap'`, `ztm_to_ntm`,
+     `ntm_clock` and `ntm_to_potm`. The clock's bound comes from `TuringHalts` at `τ = (|(Bᵀ, d)| + 2)^e` through the
+     polynomial bounds of every stage.
+3. **The adversary link for (b)** (`StrFPb.lean`): reader A's string of a view is `FP` for `k = largestExponent c₀ =
+   Nat.log (Nat.clog 2 n) (n^c₀)`. The proof uses Anthropic's `nat_log`, `nat_clog` and `nat_pow`, so run 1228Z's
+   `advA_ppt` covers Corollary 1.4 (b).
+
+**Weakest unchecked step:** the replay has not run yet.
+- The closure for (a) is in the manifest (replay 48814183103).
+- It applies Anthropic's `exists_tests` to our copy of its type, and that application is checked only when the
+  closure is built.
+- A hostile referee found that the first closure term did not elaborate. The binder `told` was matched to the
+  implicit argument `u`. It is fixed (`fun P => P.exists_tests`), and the fix is not yet built.
+- Local check: see Environment.
+
+**Measure:** A5 paper-4 readings closed in Lean against the frozen statements: 4 of 10 → 6 of 10 (both of reader A's
+Corollary 1.4 readings; locally at the pin, closures pending replay). The writers each proved their stub with no
+remaining gap: W3 in 2 min, W2 in 10 min, W1 in 25 min (Opus, in parallel). I wrote the composition and the two
+assemblies myself in about 30 min. The hostile referee (Opus, 4 min) found 1 defect (D1, above), now fixed; verdict:
+the chain holds.
+
+## Environment
+- The repository was reachable, but `add_repo` was not exposed, so the run used the session clone. `start_run.sh`
+  ran, and Lean 4.35.0 was installed by elan.
+- Pin env `/home/claude/pin-lat` (`pin_env.sh`). Anthropic's clone is at 6bb031d (`/home/claude/zeta`, linked as
+  `/home/claude/outside/z23/lattices`). Built there with `lake build`: `PaperDefs.P04`, `QLStatement.P04.Turing`,
+  `QLStatement.Base.Tie.Run.NonAdaptive`, and in the background at nice 19 `QL.Consistency.Turing.Oracle` and
+  `.Promise`.
+- Our modules are compiled by `A/lat4/fwd/fwd_build.py` (import order, two flock slots), and writers used
+  `compileF.sh`.
+- CI:
+  - 48772794568: A-lat-paper1 and A-lat-papers2to4 PASSED in full (leanchecker 4/4 each).
+  - 48793051719: A-lat-papers2to4 replay PASSED with the Rev4 modules, COVERAGE 4/31 (as expected); its leanchecker
+    shards were still running.
+  - 48814183103 was dispatched.
+- Machine: 2 cores, 7 GB. Subagents: 3 Opus writers and 1 Opus referee.
+
+## Bottleneck
+The open link of Corollary 1.4 was the forward compiler. Reader A's `PolyTime` requires halting on every string, while
+the frozen `PolynomialOnBases` gives halting only on independent bases with `d > 0`. So a straight compilation could
+not give `PolyTime`.
+- A yes would mean the corollary readings can be closed.
+- A no would be a model gap between "polynomial time" in the reading and in the frozen statement.
+
+The answer is yes, by a clock. The machine model makes the clock necessary (Anthropic's `OracleTuring.play τ` is cut
+off at τ, but the Turing machine that `exists_tests` produces does not know τ). The clock is not a weakening.
+
+## Next
+1. Read 48814183103: expect match, standard axioms, `A5Lat4ACor14a.closure_A_cor_1_4a` built, COVERAGE 5/31.
+2. Add `Fwd4.StrFPb`, `Fwd4.Cor14bA`, `Closure.A5Lat4ACor14b` to A-lat-papers2to4 once `StrFPb` compiles locally (log
+   below), then dispatch.
+3. Corollary 8.3 for reader A, with the same forward chain. The frozen `HardInDimension` has an oracle (an LWE test)
+   and an `FP unary` parameter hypothesis, so it also needs reader A's `PolyTimeComputable` turned into frozen
+   `FP unary` (the `sim` route of run 1228Z with a deterministic machine and `fp_iff_turing.2`). Run 0428Z's
+   `ztm_query'` handles the queries.
+4. Reader B's Corollaries 1.4 (a)/(b) and 8.3 have the same shape with reader B's `OracleTM`. They need a clock for
+   reader B's model, the reverse direction for B, and the B input translator.

@@ -34,7 +34,7 @@ theorem poly_readerStr' {Γ : Ctx} {k : Γ.ι → ℕ} {N : Γ.ι → ℕ} {v : 
 
 theorem poly_largest {Γ : Ctx} {N : Γ.ι → ℕ} (c₀ : ℕ) (hN : PolyU Γ N) :
     Poly Γ fun i => QL.P04.largestExponent c₀ (N i) :=
-  ((QL.Poly.const 2).nat_clog hN.toPoly).nat_log (hN.toPoly.nat_pow (PolyU.const c₀))
+  ((QL.Poly.const 2).nat_clog hN.toPoly).nat_log (hN.toPoly.nat_pow (QL.Poly.const (QL.UnaryNumber.mk c₀)))
 
 theorem strFP_largest (c₀ : ℕ) : StrFP (QL.P04.largestExponent c₀) := by
   have input := Poly.given (x := fun p : (Σ n, View (QL.P04.largestExponent c₀) n) => (unary p.1, p.2))
