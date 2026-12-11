@@ -83,6 +83,16 @@ Proved (standard axioms, at the pin, local; `A/lat3/C3/`):
   (fork, 20 min): the probability glue (`failA_eq`, `failA_mono`, `failC_A`, `decodeExact_outC`, constant `max |C| 1`)
   is done, so the only open link is the time measure.
 
+**Readers D and E of Theorem C** (briefs committed first, `A/lat3/readerD/`, `A/lat3/readerE/`). Reader D (Fable)
+made its machine an `opaque exec : List Bool → List Bool → List Bool × ℕ` with `opaque` encodings and two `axiom`
+injectivities (`readerD/reading.lean:43-71`): the claim then speaks of an unspecified evaluator, so no frozen statement
+can imply it (nothing is known about `exec`); defective by model hygiene, recorded, not closed. Reader E (Opus, brief
+with the added rules "no `opaque`/`axiom`; quote the paper's bit-length convention") was stopped by the environment's
+safety classifier while writing its file and declined to retry, as instructed by that stop; its partial file was not
+kept and no further reader was started this run. Its reported design (a single-tape Turing machine of its own, each
+`b_i` as exactly `t` digits, time polynomial in the paper's bit length, quoting paper p. 12) is in its report only.
+So Theorem C still has no weight-bearing reading.
+
 Not in the manifest (they close no reading). Blocker line added to `validation/EXTERNAL_BLOCKERS.md`.
 
 **Annex LIV:** the build scripts (`b4_build.py`, `c3_build.py`) reported OK for a module with `sorry` and no `#print
