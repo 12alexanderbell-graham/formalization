@@ -156,6 +156,36 @@ def full_replay_errors() -> list[str]:
             "`only: <line>`, or set CHECK_COMMIT_MSG_FULL_REPLAY=1 if a full re-replay is meant."]
 
 
+def auditor_notice(text: str) -> None:
+    """Run 2026-12-11T1628Z (annex LIV): an auditor run (48.4) read the LOCK at 16:28Z, took the holder's STATE next
+    step (reader A's Corollary 8.3), and dispatched two writers at 16:44Z; the holder had been doing that step since
+    before 16:33Z and wrote "auditors please not redo it" into its LOCK now-line at 16:40Z. The auditor's 16:42Z pull
+    brought that line in, but nothing showed it. Every "(auditor)" commit now fetches origin and prints the holder's
+    LOCK now-line and its last hour of commits (heartbeats excluded) on stderr. It never blocks a commit."""
+    if "(auditor)" not in text:
+        return
+    def git(*a: str) -> str:
+        try:
+            return subprocess.run(["git", *a], capture_output=True, text=True, timeout=30).stdout
+        except Exception:
+            return ""
+    git("fetch", "-q", "origin", "main")
+    lock = git("show", "origin/main:LOCK")
+    out = sys.stderr
+    if not lock.strip():
+        print("AUDITOR NOTICE: origin/main has no LOCK (the holder released it: re-read 48.4)", file=out)
+        return
+    now = [l for l in lock.splitlines() if l.startswith("Now:")]
+    holder = re.search(r"Run (20\d\d-\d\d-\d\dT\d{4}Z)", lock)
+    print("AUDITOR NOTICE: LOCK " + (now[0] if now else "(no Now: line)"), file=out)
+    if holder:
+        log = git("log", "origin/main", "--since=60.minutes", "--format=%h %ad %s", "--date=format:%H:%M",
+                  f"--grep=Run {holder.group(1)}")
+        for l in log.splitlines():
+            if "heartbeat" not in l:
+                print("AUDITOR NOTICE: holder commit " + l[:200], file=out)
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--selftest"]:
         return selftest()
@@ -165,6 +195,7 @@ def main(argv: list[str]) -> int:
     with open(argv[2], encoding="utf-8") as f:
         text = f.read()
     errs = check(argv[1][2:], text)
+    auditor_notice(text)
     if argv[1] == "--final" and os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += index_errors()
         errs += mention_errors()
