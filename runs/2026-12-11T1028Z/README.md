@@ -1,4 +1,4 @@
-Now: lock holder; replay 48772794568: A-lat-paper1 PASSED, A-lat-papers2to4 running
+Now: done; locks released
 
 # Run 2026-12-11T1028Z
 
@@ -63,6 +63,13 @@ reading is closed; the open part is the quantum machine.
      modules: the import closure of `QL.Quantum.GateSets.Words.Machine` (859 modules) was built from source at the pin
      with `mk_module.sh` in about 45 minutes on this 2-core machine (`/home/claude/lat-ql`).
    - Open for reader B: `computed` (its TM2 polytime machines into Anthropic's FP).
+
+4. **Paper 4's four closures are confirmed by the replay** (48772794568, A-lat-papers2to4 PASSED: match, standard
+   axioms on every program module (93 modules checked, Machine4 chain, Bridge2/3, closures), nanoda OK (46.5 M lines),
+   **COVERAGE 4/31: readers A and B of Theorems 1.2 and 1.3 closed** by `Closure.A5Lat4{A,B}Thm{12,13}`). So
+   `DefsT`/`DefsT13` elaborate to the types of `main_turing`/`easy_turing`, the step run 0828Z named as its weakest.
+   A-lat-paper1 PASSED too (bridges of paper 1, nanoda 53.8 M lines, coverage 0/12 as expected). Leanchecker shards of
+   both lines were running at the end of this run.
 
 **Weakest unchecked step:** the quantum machine. The frozen claims are about Anthropic's programs that write circuits
 with coherent calls (`PolyOracleProgram.Coherent`) and its word machine; readers A and B use a stack machine and a
