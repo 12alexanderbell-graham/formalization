@@ -47,7 +47,7 @@ Q 40, I 28, F 22, G 51, T 23, T13 9). Two hostile Opus referees reviewed the wor
   `start_run.sh` installed Lean 4.35.0.
 - Pin environment `/home/claude/pin-lat` (`pin_env.sh`). The import closures of `QLStatement.Base.Model.Turing`,
   `QLStatement.P04.Turing` (156 modules) and the bridges were compiled in `/home/claude/lat-work`, in this container
-  only. Fresh cold build of the whole Machine4 chain: `/home/claude/lat-verify2`.
+  only. Fresh cold build of the whole Machine4 chain, the stub checks (`StubCheck`, `StubCheck13`) and Theorem 1.3: `/home/claude/lat-verify2`, all OK, standard axioms.
 - CI: 48703365003 PASSED in full. 48704898786 (O-planarpacking) and 48704915838 (O-sunflower) were still running
   at 07:30Z.
 - Machine: 2 cores, 7 GB. Subagents: 10 Opus writers and 2 Opus referees.
@@ -100,7 +100,7 @@ A's 1.2 and 1.3, is yes.
   modules, and stubs and `type_of%` checks in `Iface*`/`StubCheck*`.
 
 ## Next
-- Read the A-lat-papers2to4 replay with the closures (dispatched at the end of this run; expect COVERAGE 2/10).
+- Read the A-lat-papers2to4 replay with the closures: **run 48737860331** (dispatched 07:45Z at 8f6f3955, 8 leanchecker shards; expect COVERAGE 2/10).
   If `Closure.A5Lat4AThm12/13` fails to elaborate, `DefsT`/`DefsT13` do not match `main_turing`/`easy_turing`: fix
   the copy.
 - Reader B, Theorems 1.2 and 1.3: the same chain targeting reader B's `OracleTM` over `Sym` with `pOut`. Only the last
