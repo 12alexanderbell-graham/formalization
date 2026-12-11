@@ -26,7 +26,7 @@ theorem anth_to_potm {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k Q) :
   obtain ⟨Γ, _, Z, a₀, hA⟩ := stageA' M
   obtain ⟨Γ', _, N₁, a₁, h₁⟩ := ztm_to_ntm Z
   obtain ⟨P, a₂, h₂⟩ := ntm_to_potm N₁
-  refine ⟨P, a₂ * (a₁ * a₀ + 1) ^ 2, fun xs τ hH => ?_⟩
+  refine ⟨P, a₂ * (a₁ * a₀ + a₁ + 1) ^ 2, fun xs τ hH => ?_⟩
   obtain ⟨hO, hT⟩ := hA xs τ hH
   have eq : ∀ O out, outProb P O xs out = Z.outProb O xs out := fun O out =>
     ((h₂ xs).1 O out).trans ((h₁ xs).1 O out)
@@ -36,12 +36,12 @@ theorem anth_to_potm {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k Q) :
   set t := τ + xs.length + 1 with ht
   have t1 : 1 ≤ t := by omega
   have h2 : t ^ 2 ≤ t ^ 4 := Nat.pow_le_pow_right t1 (by norm_num)
-  have : a₁ * (a₀ * t ^ 2) + 1 ≤ (a₁ * a₀ + 1) * t ^ 2 := by
+  have : a₁ * (a₀ * t ^ 2 + 1) + 1 ≤ (a₁ * a₀ + a₁ + 1) * t ^ 2 := by
     have : 1 ≤ t ^ 2 := Nat.one_le_pow _ _ t1
     nlinarith
-  calc a₂ * (a₁ * (a₀ * t ^ 2) + 1) ^ 2 ≤ a₂ * ((a₁ * a₀ + 1) * t ^ 2) ^ 2 :=
+  calc a₂ * (a₁ * (a₀ * t ^ 2 + 1) + 1) ^ 2 ≤ a₂ * ((a₁ * a₀ + a₁ + 1) * t ^ 2) ^ 2 :=
         Nat.mul_le_mul_left _ (Nat.pow_le_pow_left this 2)
-    _ = a₂ * (a₁ * a₀ + 1) ^ 2 * t ^ 4 := by ring
+    _ = a₂ * (a₁ * a₀ + a₁ + 1) ^ 2 * t ^ 4 := by ring
 
 #print axioms anth_to_potm
 
