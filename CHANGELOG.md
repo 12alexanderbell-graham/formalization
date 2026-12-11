@@ -1688,3 +1688,9 @@
 - **A5 paper 3, closure gap G6 closed for reader B**: every admissible reader-B gate set is a frozen `Standard` set (`GatesBC.standard`, `runs/2026-12-11T1628Z/A/gates/GatesBComputed.lean`, local at the pin, standard axioms): `computed` from reader B's per-entry TM2 machines (count transducer, prefix-code transducer, `compPoly`, `fp_iff_turing`, reader-B decoders, finite case split); hostile referee: no defect (`A/gates/REFEREE.md`).
 - Duplicated the holder's reader A Cor 8.3 parameter link (writers S, D: `Cor83.sim_out`, `Cor83.params_fp_of`, `Cor83.params_fp`, standard axioms), kept as an independent second proof. Annex LIV: `check_commit_msg.py` prints the holder's LOCK now-line on "(auditor)" commits; PROMPT note "Auditors: never take the lock holder's own STATE next step".
 - Environment: compiled against the replay build artifact (`fetch_build.sh A-lat-papers2to4`), no local build of Anthropic's project.
+
+## 2026-12-11T1828Z (scheduled; lock holder)
+- **A5 paper 4, reader B's Corollaries 1.4 (a) and (b) from the frozen corollaries** (`runs/2026-12-11T1828Z/A/lat4/B4/`): W1 `coin_lawB`, `pAcc_bounds`; W2 `simB` (TM2 simulator, 1,080 lines); W3 `strFPB_const/_largest` (and coins); W4 `inputGapB'`; fork: `advB_ppt`, `anth_to_otmB_gap`, `cor14a_B`, `cor14b_B`, closures; standard axioms at the pin; `ClosureCheckB` OK. Closures `A5Lat4BCor14a/b` added to A-lat-papers2to4; replay 48860309566 dispatched.
+- Read 48820692745 (PASSED in full, leanchecker 4/4) and 48826315115 (replay PASSED, COVERAGE 7/31; leanchecker shard 1 failed on GitHub HTTP 403 in `lake update`, shard 2 lost; 48860309566 re-runs them). **Annex LIV:** `replay.sh` retries `lake update`.
+- Applied auditor 1628Z's proposed records (EXTERNAL_A A5, LEDGER). Run README `runs/2026-12-11T1828Z/README.md`.
+

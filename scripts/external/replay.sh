@@ -221,8 +221,19 @@ PY2
 } > lakefile.toml
 # A failing `lake update` used to end the job with no message (set -e; O-qrh run 45959143968, after the
 # outside packages were added): print its log and name the step.
-[ -d .lake/packages/mathlib ] || lake update > lake_update.log 2>&1 || {
-  tail -60 lake_update.log; echo "FAIL: lake update (outside packages: $(cut -f1 extra_requires.txt 2>/dev/null | tr '\n' ' '))"; exit 1; }
+# Run 2026-12-11T1828Z (annex LIV): leanchecker shards 1 of 48826315115 failed both attempts on GitHub answering
+# HTTP 403 to the clones of `lake update` (plausible, then mathlib4, 18:29Z-18:30Z), an infrastructure failure that
+# cost the whole shard. Retry up to three times, 90 s and 180 s apart, before failing.
+if [ ! -d .lake/packages/mathlib ]; then
+  lu_ok=0
+  for lu_try in 1 2 3; do
+    if lake update > lake_update.log 2>&1; then lu_ok=1; break; fi
+    echo "lake update attempt $lu_try failed: $(grep -m1 -E 'error|fatal' lake_update.log)"
+    [ $lu_try -lt 3 ] && sleep $((90 * lu_try))
+  done
+  [ $lu_ok = 1 ] || {
+    tail -60 lake_update.log; echo "FAIL: lake update (outside packages: $(cut -f1 extra_requires.txt 2>/dev/null | tr '\n' ' '))"; exit 1; }
+fi
 # Outside projects may patch their dependencies after resolution (OpenAI's release: lakefile `post_update`
 # applies patches/<package>-lean4341.patch to each git dependency; without them three rellich-kondrachov
 # modules fail to elaborate, O-qrh run 45966290931). Apply the same patches, recorded by hash. A patch changes
