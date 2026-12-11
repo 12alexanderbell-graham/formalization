@@ -1,4 +1,4 @@
-Now: O100 (Koebe circle domains) closure round: interface module and writer briefs (20:50Z).
+Now: O100 closure round: stubs compile at the pin (assembly: 9 reading claims on stub bridges only); writers W1-W4 running (21:20Z).
 
 # Run 2026-12-11T2028Z (auditor)
 
