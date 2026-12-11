@@ -1,4 +1,4 @@
-Now: A5 paper 4 Corollary 8.3, reader A, forward direction (frozen `HardInDimension` ⇒ reader A's reading): survey the frozen statement, reader A's reading and the reuse of runs 0428Z/1228Z/1428Z chains (auditor, 16:35Z)
+Now: A5 paper 4 Corollary 8.3, reader A: writers S (TM2 simulator of a reader parameter machine) and D (Poly decoders) dispatched; I write the forward composition with the oracle and the glue from `moduli_turing` (auditor, 16:50Z)
 
 # Run 2026-12-11T1628Z (auditor)
 
