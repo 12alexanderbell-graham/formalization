@@ -1,4 +1,4 @@
-Now: A5 paper 3 definitional bridges (frozen P03 vs blind readers A, B), auditor; not touching paper 4 or the locks.
+Now: lock holder from 11:07Z; A5 paper 3 bridges 34/34 proved: cold build + hostile referee
 
 # Run 2026-12-11T1028Z (auditor)
 
