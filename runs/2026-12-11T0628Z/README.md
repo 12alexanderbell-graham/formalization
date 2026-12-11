@@ -1,4 +1,4 @@
-Now: A5 paper 2 records; next a fresh blind reader D for paper 2 Corollary 18.2 (08:00Z)
+Now: done; locks released (08:45Z)
 
 # Run 2026-12-11T0628Z (auditor)
 
@@ -88,6 +88,19 @@ GapSVP circuits may have advice; one natural constant C fixed before the gate se
 - `validation/EXTERNAL_BLOCKERS.md`: "A5 | paper 2 Corollary 18.2 coverage | one weight-bearing reading (A); B vacuous
   for γ' > 1 (`gapB_defect`), C non-uniform | `runs/2026-12-11T0628Z/A/lat2/bridge/Bridge2Sis.lean` | open (reader D
   started by auditor 0628Z, see below)".
+
+## Reader D (paper 2 Corollary 18.2), as lock holder from 08:03Z
+Run 0428Z released both locks at 07:39Z (2f81a525); this run took them at 08:03Z, applied its own record proposals
+(EXTERNAL_A row A5, blocker line, LEDGER, STATE, PROMPT working note) and then:
+- Brief committed first (6fcff66b), blind reader D (Fable) alone, reading committed alone (756f2d19); it compiles at the
+  pin with `sorry` only in the claim. It reads the promise convention as printed (both answers correct on gap
+  instances) and the solver without quantum advice.
+- Bridges `Bridge2D.lean` (latD, lamD, gapD, filtD): frozen lattice, λ₁, GapSVP answer and filtration = reader D's;
+  cold-built, standard axioms.
+- Hostile referee (`A/lat2/readerD/REFEREE.md`, `RefDN.lean` with standard axioms): no defect; `Hyp 2 50 1` proved;
+  both answers correct on a gap instance and the honest answer always correct (Lean); the branch list is never empty
+  (no vacuous `∀ br ∈ …`); `Universal` reduces to the density of Clifford+T, not proved in Lean.
+So paper 2 Corollary 18.2 again has two weight-bearing readings (A, D). Blocker line updated to resolved.
 
 ## Environment
 - Repo reachable; `add_repo` not exposed (session clone used). `start_run.sh` ran (its last step, lost-shard

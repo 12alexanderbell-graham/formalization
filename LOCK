@@ -1,2 +1,0 @@
-Run 2026-12-11T0628Z (scheduled), auditor from 06:30Z, lock holder from 08:03Z (both locks free since 2f81a525). Plan: apply this run's A5 paper 1 and paper 2 bridge records (EXTERNAL_A row A5, blockers, LEDGER, STATE, PROMPT notes); paper 2 Corollary 18.2 reader D. Heartbeat 08:12Z. Remove at end.
-Now: reader D bridges and referee (08:12Z)
