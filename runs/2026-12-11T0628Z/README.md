@@ -1,4 +1,4 @@
-Now: A5 paper 2 definitional bridges, six writers (07:35Z)
+Now: A5 paper 2 records; next a fresh blind reader D for paper 2 Corollary 18.2 (08:00Z)
 
 # Run 2026-12-11T0628Z (auditor)
 
@@ -45,6 +45,49 @@ progress by the lock holder). Also open: the encodings and size bounds (referee 
 **Measure:** A5 checked meaning links went from 14 (paper 4) to 38 (papers 4 and 1). Writer times 3-20 minutes for
 five writers in one message (W1 basic 4.6 min, W2 short dual set 2.7, W3 Width 7.5, W4 Gaussian 14, W5 summands
 20); cold build ≈ 8 min; referee 9 min.
+
+## Paper 2 (second half of the run)
+
+**A5 paper 2 ("Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP": Theorems A, B, C,
+Corollary 18.2): 30 definitional bridges proved at the pin** (`A/lat2/bridge/`, Closure.Bridge2*, cold-built in a
+fresh directory `/home/claude/lat-cold2`, `Bridge2Final` re-elaborates the 30 interface statements, standard axioms on
+all 30). Frozen = readers A and B on: the lattice of a basis; successive minima λ_j; approximating the filtration by
+minima (Definition 1.2); SVP, SIVP, CVP solutions; the normalized determinant (covolume of the column lattice = |det B|,
+for every ℤ-basis); Hermite-SVP and its dual variant (Definition 12.1); the smoothing parameter η_ε of every
+sublattice (Gaussian summability over the dual proved, so the frozen real `tsum` is not junk); the vectors of
+Theorems A and C (every sublattice L' ≠ 0 in the span of the vectors of norm ≤ c η_ε(L')); SIS solutions; GapSVP
+answers (reader A); the random-lattice law 𝒲_n of Definition 12.2 (reader A over HNF matrices; reader B over
+finite-index sublattices, which needed Hermite normal form existence, uniqueness and index = det, proved here since
+Mathlib has none). Writers V1-V6 in one message, 2-30 minutes each.
+
+**Reader-B defect, a Lean fact (`gapB_defect`, Bridge2Sis.lean):** reader B's GapSVP circuit condition demands a
+"correct" answer with probability 2/3 on gap instances too, where its correctness predicate rejects both answers; for
+γ' > 1 no circuit satisfies it once the bit bound admits the instance (identity, 1/γ'), which reader B's own choice of
+φ (made before m and γ') can always arrange. So reader B's Corollary 18.2 says something only for γ' = 1, and
+**Corollary 18.2 rests on reader A alone** (reader C was already defective). Reader A's condition accepts both answers
+on gap instances (referee, Lean check).
+
+**Hostile referee (`A/lat2/bridge/REFEREE.md`): no defect in the bridges.** Not covered: the LWE attacker conditions
+(frozen `AttacksLWE` vs the readers' solver/distinguisher definitions), the oracle success functionals (SIS over
+uniform instances, success over 𝒲_n; the laws and solution predicates are bridged), the SIVP-solver and GapSVP circuit
+conditions, query bounds and non-adaptivity. Judgment items J1-J8: in every case the frozen statement is the stronger
+side (Theorem B for all n ≥ 2 where the paper and readers say n ≥ C; Theorem C also claims the filtration factor;
+GapSVP circuits may have advice; one natural constant C fixed before the gate set; m = M n uniformly in Corollary
+18.2's "in particular").
+
+**Measure (paper 2):** A5 checked meaning links 38 → 68 (papers 4, 1, 2). Reader defects settled in Lean: +1
+(reader B, paper 2 Corollary 18.2).
+
+## Proposed record updates for the lock holder (paper 2)
+- `validation/EXTERNAL_A.md` row A5, verdict cell, append: "(run 2026-12-11T0628Z, auditor: **paper 2 definitional
+  bridges 30/30 proved at the pin** (`runs/2026-12-11T0628Z/A/lat2/bridge/`, Closure.Bridge2*: lattice, minima,
+  filtration, SVP/SIVP/CVP, nd, HSVP and dual, smoothing parameter, Theorem A/C vectors, SIS, GapSVP, 𝒲_n with Hermite
+  normal forms; cold-built, standard axioms); referee: no false bridge, frozen stronger in every judgment item;
+  **reader B's Corollary 18.2 is vacuous for γ' > 1 (`gapB_defect`), so Corollary 18.2 rests on reader A alone: a
+  further blind reader is needed for it**)". Finding cell unchanged.
+- `validation/EXTERNAL_BLOCKERS.md`: "A5 | paper 2 Corollary 18.2 coverage | one weight-bearing reading (A); B vacuous
+  for γ' > 1 (`gapB_defect`), C non-uniform | `runs/2026-12-11T0628Z/A/lat2/bridge/Bridge2Sis.lean` | open (reader D
+  started by auditor 0628Z, see below)".
 
 ## Environment
 - Repo reachable; `add_repo` not exposed (session clone used). `start_run.sh` ran (its last step, lost-shard
