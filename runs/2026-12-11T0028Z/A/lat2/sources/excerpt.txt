@@ -1,0 +1,655 @@
+Approximate search SVP reduces to SIS and SIVP
+and, quantumly, to LWE and GapSVP
+Anthropic
+November 2026
+
+Abstract
+The worst-case to average-case reductions of Ajtai to the short integer solution
+problem (SIS) and of Regev to learning with errors (LWE) are extended to Gaussian
+widths below the smoothing parameter. The search versions of the shortest and closest
+√
+vector problems (SVP, CVP) in ranks n and n − 1, respectively, within a factor Õ(β √n),
+reduce classically to SIS with n rows, norm bound β ≤ poly(n) and modulus q ≥ Õ(β n).
+Search SVP within Õ(n/α) reduces
+√ quantumly to search and decision LWE in dimension
+n with noise rate α and αq ≥ 2 n, the parameters of Regev’s theorem. This answers a
+question of Lyubashevsky and Micciancio for SIS-based primitives and, quantumly, for
+encryption; reductions from approximate search SVP were known for special lattices,
+such as those with λ2 ≥ poly(n) λ1 . For encryption based on search CVP, see the
+companion paper A converse of the dual attack, and a quantum equivalence of SIVP
+and LWE at small noise rates.
+In rank n, search SVP within Õ(n3/2 ) γ 2 reduces classically to the shortest independent vectors problem (SIVP) within γ in rank n, and search SVP within Õ(n3/2 ) γ
+quantumly
+to its decision version GapSVP within γ ≤ nc in rank Oc (n). SIVP within
+√
+O( n g) and search SVP within Õ(n3/2 ) g 2 reduce classically to Hermite-SVP within g
+on random integer lattices of rank n. Numbers of columns and samples are polynomial,
+success probabilities and advantages inverse polynomial, and quantum reductions receive
+the given algorithm as a circuit.
+
+1
+
+Part 1
+
+The smoothing filtration and reductions to SIS
+1
+
+Introduction to Part 1
+
+1.1
+
+Problems, oracles and solvers
+
+Unless the contrary is stated, we consider only oracles of the following kind. An oracle is a
+randomized algorithm, classical or quantum, whose running time is not restricted and which
+is stateless: each query is answered by a new and independent run (for stateful oracles see
+Remark 8.6). A query counts as one step of the running time, and an answer is read only
+up to the maximal bit length (Section 2.1) of a solution; here and in all rules of this kind,
+the maximal bit length may be replaced by an upper bound for it that is polynomial in
+the bit lengths of the instance and of the parameters of the problem. For a search problem
+with a distribution on its instances, the success probability of an oracle is the probability
+that its answer to a random instance is a solution.
+Definition 1.1 (SIS). Let n, m ≥ 1 and q ≥ 2 be integers and β ≥ 1. An instance of
+SISn,m,q,β is a matrix A ∈ Zn×m
+, and a solution of it is a vector z ∈ Zm \ {0} with Az = 0
+q
+n
+in Zq and ∥z∥ ≤ β. Random instances are uniformly distributed on Zn×m
+.
+q
+For A ∈ Zn×m
+let Λ⊥ (A) = {z ∈ Zm : Az = 0}; the solutions of the instance A are
+q
+the nonzero vectors of this lattice of norm at most β. A lattice that contains qZm and is
+contained in Zm , such as Λ⊥ (A), is called a q-ary lattice.
+The following worst-case problems concern a lattice L of rank n that is given by a basis,
+with an approximation factor γ ≥ 1; all but the last one are search problems. We write
+λi for the successive minima. Such a problem is in rank n if the bases of its instances
+are nonsingular matrices in Qn×n ; thus only lattices of full rank are instances, whereas
+in [Mic08] a lattice of rank n may lie in a space of larger dimension.
+• The shortest vector problem SVPγ asks for a vector v ∈ L \ {0} with ∥v∥ ≤ γλ1 (L).
+• The shortest independent vectors problem SIVPγ asks for n linearly independent
+vectors of L of norm at most γλn (L), and the successive minima problem SMPγ [BN07,
+Mic08] for linearly independent vi ∈ L with ∥vi ∥ ≤ γλi (L) for all i.
+• The subspace avoiding problem SAPγ [BN07] asks, for a linear subspace S ̸⊇ L that
+is given by rational generators, for a vector of L \ S whose norm is at most γ times
+that of a shortest one.
+• The closest vector problem CVPγ asks, for a given rational vector t, for a vector v ∈ L
+with ∥v − t∥ ≤ γ minx∈L ∥x − t∥.
+• The decision version GapSVPγ of the shortest vector problem asks, for a given
+rational number d > 0, for the answer yes if λ1 (L) ≤ d, and no if λ1 (L) > γd; if
+d < λ1 (L) ≤ γd, both answers are correct.
+A solution of SIVPγ is also called a solution of SIVP within γ, and likewise for the other
+problems. The case γ = 1 is the exact problem, which the name without a factor usually
+denotes [Pei16, Definition 2.2.1]; here the name without a factor denotes the family of
+the approximation problems. A solver for one of these problems, or for another search
+problem, is an oracle such that, for every instance, its answer is a solution, or for GapSVPγ
+13
+
+a correct answer, with probability at least 23 ; for LWE the word refers to the δ-solvers of
+Definition 20.1, whose success probability is taken over random instances. An algorithm
+that queries a solver for a problem with approximation factor γ is given a rational upper
+bound for γ, unless it can compute one from its input; in the rule for reading answers, this
+bound may take the place of γ.
+Definition 1.2 (Filtration by minima). The sublattices L ∩ span{x ∈ L : ∥x∥ ≤ r}, r > 0,
+of a lattice L of rank n form its filtration by minima [Che18, Section 2]. Linearly independent
+vectors v1 , . . . , vn of L approximate the filtration by minima of L within γ ≥ 1 if every x ∈ L
+is a linear combination, with real coefficients, of those vi whose norm is at most γ∥x∥.
+Such vectors give solutions of SVPγ , SIVPγ , SMPγ and SAPγ . As the vectors of L of
+norm at most λi (L) span a space of dimension at least i, at least i of the vj have norm at
+most γλi (L); so the vi , ordered by nondecreasing norm, form a solution of SMPγ , hence of
+SIVPγ , and the first of them is a solution of SVPγ . A shortest vector x of L \ S is a linear
+combination of vectors vi of norm at most γ∥x∥, one of which is not in S; so a shortest
+vi ∈
+/ S solves SAPγ .
+2 2
+For s > 0 let ρs (x) = e−π∥x∥ /s . For ε > 0, the smoothing parameter ηε (Λ) of a lattice
+Λ ̸= {0} is the least s for which the sum of ρ1/s (w) over the nonzero vectors w of the
+dual latticepis at most ε [MR07]. For a lattice of rank one it is ηε (Zx) = ηε (Z)∥x∥, where
+ηε (Z) = O( log(2/ε)) for ε < 1.
+The algorithms of our theorems use uniform random bits. We describe them with
+real numbers and with exact samples from uniform, Bernoulli and continuous Gaussian
+distributions and from discrete Gaussians whose widths satisfy the condition of Fact 2.3(e);
+the appendices replace these by rational numbers and random bits. An assertion holds
+except with probability p if it holds with probability at least 1 − p.
+
+1.2
+
+Results
+
+Theorem A (Reduction from approximate search SVP and CVP to SIS). There is an
+absolute constant C with the following property. Let n ≥ 2, m ≥ 1 and q√≥ 2 be integers,
+let β ≥ 1 with β 2 ∈ Z, let δ ∈ (0, 1] be rational, suppose that q ≥ Cβ n log n, and let
+ε = (δ/(nm))C . There are two classical probabilistic algorithms that are given n, m, q, β 2 , δ
+and access to an oracle for SISn,m,q,β with success probability at least δ, and for which each
+of the following holds with probability at least 1 − 2−n .
+(a) Given a nonsingular matrix B ∈ Qn×n , the first algorithm finds linearly independent
+vectors v1 , . . . , vn of the lattice L = BZn such that
+√
+
+L′ ⊆ span vi : ∥vi ∥ ≤ Cβ n ηε (L′ )
+for every sublattice L′ ̸= {0} of L.
+Moreover,
+these vectors approximate the filtration by minima of L within
+p
+Cβ n log(nm/δ).
+(b) Given a nonsingular matrix B0 ∈ Q(n−1)×(n−1) and a vector t ∈ Qn−1 ,
+the second algorithm
+finds a vector v of the lattice L0 = B0 Zn−1 with
+p
+∥v − t∥ ≤ Cβ n log(nmβ/δ) minx∈L0 ∥x − t∥.
+For every oracle, the first algorithm runs in time polynomial in the bit length of its input, m
+and 1/δ, and the second one in time polynomial in the bit length of its input, m, 1/δ and β.
+Part (a) is proved in Section 7, and part (b) in Section 8. For L′ = Zx, part (a) says
+√
+that x is a linear combination of vectors vi of norm at most γ∥x∥, with γ = Cβ n ηε (Z).
+14
+
+√
+CVP within 2 n γ for targets at a distance of at least λn /4 from the lattice [TWL15,
+Corollary 4.3].
+The reduction of [Cai01] is from worst-case problems, among them a version of CVP, to
+approximate CVP on random instances. By Kannan’s embedding and a recursion on pro√
+jected lattices, CVP within n γ 2 reduces to SVPγ [DH11, Theorem 2]. For approximation
+factors close to 1, a reduction from CVP to SAP that relies on a lifting technique of Kannan
+is stated in [BN07, Theorem 5].
+
+2
+
+Lattices and Gaussian masses
+
+2.1
+
+Lattices
+
+Vectors are columns; ∥·∥ is the Euclidean norm of a vector and the operator norm of a linear
+map, ∥·∥F the Frobenius norm, and the trace norm of a self-adjoint linear map is the sum
+of the absolute values of its eigenvalues; πW is the orthogonal projection onto a subspace W .
+We write log = log2 and ln = loge . The letter C denotes a positive constant, which may be
+different at each occurrence, except within a statement that asserts the existence of such
+a constant C; it is absolute unless a dependence on parameters is stated. A statement in
+which C occurs, and which does not assert the existence of such a constant, is claimed for
+suitable values of the constants that these occurrences denote; in particular, a hypothesis
+such as n ≥ C means that n is at least a suitable constant. We write poly(n) for a quantity
+that is at most a polynomial in n, and likewise for other arguments, and Õ(f ) for a quantity
+that is at most f times a polynomial in log f and the logarithm of the rank or dimension;
+a condition such as x ≥ poly(n) or x ≥ Õ(f ) means that x is at least a suitable quantity
+of the respective form. A subscript, as in Oc (f ), means that the implied constant may
+depend on c. Where our results are stated with Õ, the parameter m of SIS or LWE and the
+reciprocal of the lower bound δ for the success probability or the advantage are assumed to
+be at most polynomial in n. An expression such as 1/2J or δ/8n has the whole product
+after the slash as its denominator. The letter ε, also with indices and accents, denotes
+bounds for Gaussian masses, as in ηε , and ϵ denotes small numbers in general; e1 , e2 , . . .
+are the standard basis vectors. The bit length of a rational number, vector or matrix, or of
+a list of these, is the number of bits of its binary encoding. The statistical distance of two
+probability distributions P and P ′ is the supremum of |P (X ) − P ′ (X )| over all events X ; it
+agrees with the statistical distance of [MR07, Definition 2.1] and is half of that of [Reg09,
+Section 2].
+A lattice X of rank n = rk X is the set BZn for a basis B, a matrix with linearly
+independent columns b1 , . . . , bn in a Euclidean space; {0} is a lattice of rank 0. The
+sublattices of a lattice are its subgroups, of any rank. A lattice is rational if it lies in some
+Qm . We write det X = det(B T B)1/2 , nd(X) = (det X)1/n for the normalized determinant,
+λi (X) for the successive minima, X ∗ = {w ∈ span X : ⟨w, X⟩ ⊆ Z} for the dual lattice, and
+b∗1 , . . . , b∗n for the dual basis, the columns of B(B T B)−1 . The Gram–Schmidt vector b̃i is
+the component of bi orthogonal to b1 , . . . , bi−1 , and ∥B̃∥ = maxi ∥b̃i ∥; for the empty basis
+of {0} we set ∥B̃∥ = 0 and det{0} = 1. The basis B is Siegel-reduced if it is size-reduced,
+that is, |⟨bi , b̃j ⟩| ≤ 12 ∥b̃j ∥2 for j < i, and ∥b̃i ∥2 ≤ 2∥b̃i+1 ∥2 for i < n (Siegel’s condition with
+the constant 12 ); every LLL-reduced basis in the sense of [LLL82] is Siegel-reduced, by size
+reduction and Lovász’s condition [LLL82, (1.5)].
+A sublattice X1 of X is primitive if X1 = X ∩span X1 ; then every basis of X1 extends to a
+basis of X. The quotient lattice, or quotient, X/X1 by a primitive sublattice is the orthogonal
+projection of X onto the orthogonal complement of X1 , a lattice of rank rk X − rk X1 and
+19
+
+determinant det X/ det X1 . A block, or subquotient, of X is a lattice X2 /X1 for primitive
+sublattices X1 ⊆ X2 . For primitive sublattices X1 ⊆ X and W ⊆ X ∗ , with orthogonal
+complements taken in span X,
+(X/X1 )∗ = X ∗ ∩ X1⊥ ,
+
+πspan X1 (X ∗ ) = X1∗ ,
+
+(X ∩ W ⊥ )∗ = X ∗ /W ;
+
+(2.1)
+
+the first two equalities follow by choosing a basis of X that extends one of X1 , and the third
+follows from the first one, applied to X ∗ and W , by passing to the dual lattices. Hence
+det(X ∩ W ⊥ ) = det X det W .
+For Euclidean spaces V and E let V ⊗ E be the space of linear maps from E to V , with
+the inner product ⟨Y, Y ′ ⟩ = tr(Y T Y ′ ), and let v ⊗ x = vxT . For lattices Λ ⊂ V and Π ⊂ E,
+the lattice Λ ⊗ Π is generated by the maps v ⊗ x with v ∈ Λ and x ∈ Π.
+Fact 2.1 (Bases). Let X be a lattice of rank n with span V and a basis B. All computations
+are for rational inputs, and take polynomial time.
+(a) LLL reduction. If B is Siegel-reduced, then ∥b̃i ∥ ≤ 2(j−i)/2 ∥b̃j ∥ for i ≤ j, ∥bi ∥ ≤
+√
+n ∥B̃∥ and 2−(n−i)/2 ∥b̃i ∥ ≤ λi (X) ≤ maxl≤i ∥bl ∥ ≤ 2(i−1)/2 ∥b̃i ∥. The algorithm
+of [LLL82] computes from B an LLL-reduced, hence Siegel-reduced, basis B ′ of X with
+∥B̃ ′ ∥ ≤ ∥B̃∥.
+(b) Bases from linearly independent vectors. From B and linearly independent u1 , . . . , un ∈
+X one can compute a basis B ′ of X with ∥b̃′j ∥ ≤ ∥ũj ∥ ≤ ∥uj ∥ for all j [MG02,
+Lemma 7.1], as stated in [GPV08, Lemma 2.1].
+(c) Intersection with a subspace. From B and generators of a subspace S one can compute
+a basis of X whose first rk(X ∩ S) vectors form a basis of X ∩ S [Mic08, Lemma 1].
+(d) Nearest plane algorithm. Every t ∈ V can be written uniquely as NPB (t) + i xi b̃i
+with NPB (t) ∈ X and xi ∈ [− 12 , 21 ), and one can compute NPB (t) and the xi from B
+and t; NPB (t + x) = NPB (t) + x for x ∈ X; and NPB (t) = 0 if ∥t∥ < 12 mini ∥b̃i ∥. If
+B is Siegel-reduced, then ∥t − NPB (t)∥ ≤ 2n/2 minx∈X ∥t − x∥.
+√
+(e) Minkowski’s first theorem and transference. If n ≥ 1, then λ1 (X) ≤ n nd(X) and
+1 ≤ λ1 (X ∗ ) λn (X) ≤ n.
+P
+
+(f) Gram–Schmidt norms. det X = i ∥b̃i ∥, and λi (X) ≥ minj≥i ∥b̃j ∥ for all i. An
+injective linear map multiplies Gram–Schmidt norms by at most its norm.
+Q
+
+(g) Dual bases. If n ≥ 1, then λ1 (X) ≥ 1/ maxj ∥b∗j ∥ and b∗n = b̃n /∥b̃n ∥2 ; the reversed
+dual basis b∗n , . . . , b∗1 has Gram–Schmidt norms 1/∥b̃n ∥, . . . , 1/∥b̃1 ∥.
+(h) Blocks. If {0} = X0 ⊂ · · · ⊂ Xj = X are primitive sublattices, then bases of all
+Xi /Xi−1 , lifted to Xi and concatenated, form a basis of X with the same Gram–Schmidt
+norms.
+In (a), the bound for the running time and the inequality ∥B̃ ′ ∥ ≤ ∥B̃∥ follow from [LLL82,
+Proposition (1.26), with its proof, and Remark (1.38)]; the bounds for λi (X) follow from (f)
+P
+and from ∥bl ∥2 ≤ ∥b̃l ∥2 + 14 j<l ∥b̃j ∥2 ≤ 2l−1 ∥b̃l ∥2 . The last bound of (d) is proved in the
+same way as [Bab86, Theorem 3.1]. In the second claim of (e), the upper bound is the case
+i = n of [Ban93, Theorem 2.1], and the lower bound is elementary; both bounds are stated
+in [Reg09, Lemma 2.3]. Parts (f) to (h) are elementary.
+
+20
+
+Part 2
+
+Random lattices and
+dimension-preserving reductions
+12
+
+Introduction to Part 2
+
+In this part the oracle is queried on random integer lattices of the same rank n as the input
+lattice. The main results are a dimension-preserving worst-case to average-case reduction
+from approximate SIVP to Hermite-SVP on the distribution Wn of Definition 12.2, and a
+reduction from approximate search SVP to approximate SIVP. Throughout this part we
+assume n ≥ C; for the reductions in ranks n ≥ 2 this is no restriction, up to an increase
+of the constants, since in a fixed rank the worst-case problems can be solved exactly in
+polynomial time [Kan87], [MV10, Section 2, Corollary 3.3], [Mic08, Theorems 2 and 3,
+Corollary 5].
+
+12.1
+
+Results
+
+Definition 12.1 (Hermite-SVP). Hermite-SVP with approximation factor g, for short
+HSVPg [GN08], asks for a nonzero vector of a lattice Λ of norm at most g nd(Λ). The
+problem HSVP±
+g asks for a nonzero vector of Λ of norm at most g nd(Λ), or a nonzero
+vector of Λ∗ of norm at most g/ nd(Λ), together with a bit that specifies which of the two
+lattices is meant.
+Definition 12.2 (Random integer lattices). Let S = 214n and ω(τ ) = max{0, 1 − |log τ |}
+for τ > 0. The distribution Wn assigns to each sublattice L of Zn of finite index m a
+probability proportional to m−n ω(m/S n ); in particular, 12 S n < m < 2S n on its support.
+As an instance, L is given by its Hermite normal form (Section 13.2). A problem on Wn
+has this distribution on its instances.
+Let L be drawn from Wn , and let Y ′ be a Haar-random lattice, that is, a lattice drawn
+from the SLn (R)-invariant probability measure [Sie45] on the space of lattices of determinant
+1 in Rn . There are a random matrix T , independent of L, with ∥T − Id∥ ≤ 2−5n except
+n
+with probability e−3 , and a random number τ ∈ ( 12 , 2), independent of Y ′ , such that the
+distributions of T −1 S −1 L and τ 1/n Y ′ are within statistical distance 2−4n (Proposition 13.5).
+One can sample from Wn by rejection sampling with acceptance probability greater than
+0.17 (Remark 14.3). An efficient sampler for lattices whose distribution is statistically close
+to that of Haar-random lattices is credited to an unpublished manuscript of Ajtai in [AEN,
+Section 3.1], where other classes of random integer lattices are also described.
+Theorem B (Dimension-preserving reductions). There is an absolute constant C with
+the following property. Let n ≥ C be an integer, and let g > 0, γ ≥ 1 and δ ∈ [22−n , 1]
+be rational. There are three classical probabilistic algorithms with the following properties.
+They are given these numbers, a basis B ∈ Qn×n of a lattice L of rank n and access to an
+oracle; they run in time polynomial in the bit length of their input and in 1/δ, and each of
+the following holds with probability at least 1 − 2−n .
+(a) With an oracle for HSVP±
+on Wn with success probability at least δ, the first algorithm
+√ g
+solves SIVP within C n g on L.
+
+55
+
+(b) With a solver for SIVPγ in rank n, the second
+√ algorithm finds vectors that approximate
+the filtration by minima of L within Cn3/2 log n γ 2 . In particular it solves SVP within
+this factor.
+(c) With an oracle for HSVPg on Wn with success probability at least δ, the third
+p algorithm
+3/2
+finds vectors that approximate the filtration by minima of L within Cn
+log(n/δ) g 2 .
+The first algorithm makes O(n2 /δ) non-adaptive queries.
+Part (a) is proved in Section 16, and parts (b) and (c) in Section 17, as consequences
+of Theorem 17.2, in which the oracle returns primal–dual pairs (Definition 17.1). For
+oracles that solve HSVPg on all lattices see [Lov86, SD16a] and Section 12.3. The result
+closest to part (a) is [dBDPMW20, Theorem 4.5], for Hermite-SVP on ideal lattices, under
+the extended Riemann hypothesis. Earlier reductions from SVP to SIVPγ in special
+cases [Ajt96, Cai03, Mic08, TWL15] and the relation of part (b) to open questions in the
+literature are discussed in Section 12.3.
+As a partial converse to part (a), with probability at least 1 − 2−n over a lattice L
+√
+drawn from Wn , every vector of a solution of SIVPγ for L solves HSVP within O( n) γ
+(Lemma 13.7); together with part (a), this gives a random self-reduction of approximate
+SIVP, from the worst case to the distribution Wn , with a multiplicative loss of O(n) in
+the approximation factor (Corollary 16.4). Moreover, CVP within Õ(n7/2 ) γ 4 in rank n
+reduces to SIVPγ in rank n + 1, and the problems SVP, SIVP, SMP, SAP and CVP reduce
+to each other with approximation factors poly(n, γ) and a change of the rank by at most
+one (Corollary 17.5). The oracles may be stateful, in the sense of Remark 8.6. Indeed, every
+run of the query procedure (Algorithm 14.1) makes at most one query, to the given oracle
+or to one that is constructed from it; and the properties in Proposition 14.7 and the lower
+bounds for the success probabilities of the constructed oracles hold in every state of the
+given oracle. For the oracle that is constructed in the proof of part (c), the lower bound
+follows from part (a) for stateful oracles.
+
+12.2
+
+Informal outline
+
+The query procedure. Informally, the query procedure (Algorithm 14.1) is the analogue
+of one step of Ajtai’s iteration for an oracle on lattices of rank n. For a lattice M and
+a number σ > 0, it draws a matrix U1 from a discrete Gaussian distribution with center
+√
+σ Id and width σ/(10 n) (a distortion), a random sublattice M ′ of M of index about
+|det U1 |/ det M (a sparsification), and a matrix Ũ near U1 whose columns lie in S −1 M ′ (a
+randomized rounding). The oracle receives the lattice L ⊆ Zn with SL∗ = Ũ −1 M ′ , and a
+short vector u of L∗ is mapped to the short vector S Ũ u of M ′ ⊆ M . Theorem 14.4 gives,
+up to a factor close to 1, the joint distribution of the query L and of the matrix Ũ on the
+set where ∥Ũ /σ − Id∥ ≤ 0.9, for every lattice M and every σ. Conditioned on the query L
+and on the event ∥Ũ /σ − Id∥ ≤ 0.9, the matrix Ũ /σ has approximately a discrete Gaussian
+distribution with center Id on the lattice σ −1 M ⊗ S −1 L of all matrices that map SL∗ into
+σ −1 M , conditioned on the same inequality. For an eligible lattice L (Definition 13.6), the
+probability that the query is L and ∥Ũ /σ − Id∥ ≤ 0.9 is approximately proportional to
+Wn (L) times the product of the determinant of σ −1 M ⊗ S −1 L and the Gaussian mass,
+√
+under ρr with r = 1/(10 n), of the points of operator norm at most 0.9 in the translate of
+this lattice by −Id.
+Large values of σ. If σ is large, the product of the determinant and the Gaussian mass
+2
+equals rn , up to a factor close to 1, for every typical lattice L (Definition 13.6); so, for such
+56
+
+Part 3
+
+Quantum reduction from approximate
+search SVP to LWE
+18
+
+Introduction to Part 3
+
+18.1
+
+Results
+
+An instance of LWEk,m,q,α consists of m samples (ai , ⟨ai , s⟩/q + ei mod 1) with uniform
+vectors ai ∈ Zkq , a uniform secret s ∈ Zkq and continuous Gaussian errors ei of width α, that
+√
+is, of standard deviation α/ 2π; the number k is the dimension, q the modulus and α the
+noise rate. A δ-solver finds the secret with probability at least δ; a δ-distinguisher has
+advantage at least δ: its acceptance probabilities on an instance and on m uniform samples
+differ by at least δ. Both are circuits, which may take a quantum advice state, one copy for
+each run (Section 19.1 and Definition 20.1).
+Theorem C (Quantum reduction from approximate search SVP to LWE). There are an
+absolute constant C and a quantum algorithm with the following property. Let n, k ≥ 2,
+m ≥ 1 and q ≥ 2 be integers with n ≤ k, let α ∈ (0, 1) and δ ∈ (0, 1] be rational, suppose
+C
+√
+that αq ≥ 2 n, and let ε = δ/(nm ln(2/α)) . Given k, m, q, α, δ, a δ-solver or a δdistinguisher for LWEk,m,q,α as a circuit, copies of its advice, and a basis of a lattice L ⊂ Qn
+of rank n, the algorithm finds, with probability at least 1 − 2−n , linearly independent vectors
+v1 , . . . , vn ∈ L such that
+L′ ⊆ span vi : ∥vi ∥ ≤ (Cn/α) ηε (L′ )
+
+for every sublattice L′ ̸= {0} of L.
+
+
+
+Its running time and the number of copies are polynomial in m/δ, log q, the size of the
+circuit and the bit lengths of the basis, of α and of δ.
+The proof is given in Section 22.2. The algorithm runs the circuit; in the quantum step
+(Theorem 19.6) it also applies the unitary circuit obtained by removing the measurements,
+and the inverse of this unitary circuit, each at most once to each copy of the advice
+(Lemma 19.4 and Algorithm 19.5). As ηε (Zx) = ηε (Z)∥x∥,
+the vi approximate
+the filtration
+p
+
+by minima of L (Definition 1.2) within γ = O n log(nm ln(2/α)/δ)/α ; so they give
+solutions of search SVP, of SIVP and of the successive minima problem within this factor.
+√
+The approximation factor Õ(n/α) and the condition αq ≥ 2 n are those of Regev’s
+theorem for GapSVP and SIVP [Reg09, Theorem 1.1], in which the inequality is strict and
+the numbers ⟨ai , s⟩/q + ei are rounded to multiples of 1/q; the form without rounding is used
+in [Reg09, Theorem 3.1]. Regev’s theorem concerns search LWE for every modulus with
+√
+αq > 2 n; it is extended to decision LWE in [PRSD17, Corollary 5.2]. For a negligible ε,
+the case L′ = L follows from the reductions from discrete Gaussian sampling to LWE [Reg09,
+Theorem 3.1], [PRSD17, Theorem 5.1] by [Reg09, Lemma 3.17]. For the unique shortest
+vector problem see Section 18.3. A worst-case to average-case reduction from approximate
+search SVP is asked for in [Pei09, Section 1.3] and [LM09, Section 1.2]; the reduction of
+Theorem C is quantum, as is Regev’s. The approximation factors that are known for
+reductions from GapSVP alone to√search LWE, O(n/α) [Reg09, Section 3.3] and, by a
+classical reduction if q ≥ 2n/2 , n/(α log n) [Pei09, Theorem 3.1], are smaller by logarithmic
+√
+factors; the second factor is also obtained by a quantum reduction if αq > 2 n [CDLP13,
+Theorem 5.5, Remark 5.6]. For decision LWE, a quantum reduction from GapSVP with
+76
+
+a trade-off between the approximation factor and the running time is given in [ABB+ 23,
+Theorem 5.5].
+The proof of Theorem C shows that the vectors vi approximate the smoothing filtration
+(L(s) )s>0 of L, relative to ε, within Cn/α (Definitions 3.4 and 3.8). For a given s > 0, the
+algorithm of the following theorem finds a sublattice that lies between two terms of this
+filtration.
+Theorem 18.1 (A sublattice between two terms of the smoothing filtration). There are
+an absolute constant C ′ and a quantum algorithm with the following property. Under the
+hypotheses of Theorem C, let n ≥ C ′ ln(nm ln(2/α)/δ), and let smoothness (Definition 3.1)
+be relative to the number ε of that theorem. Given the input of the algorithm of Theorem C
+and a rational number s > 0, the algorithm finds, with probability at least 1−2−n , a primitive
+sublattice Ls of L and rk Ls linearly independent vectors of Ls of norm at most (C ′ n/α) s
+such that
+√
+L(s) ⊆ Ls ⊆ L(s′ )
+for s′ = C ′ n s/α.
+Its running time and the number of copies are polynomial in m/δ, log q, the size of the
+circuit and the bit lengths of the basis, of α, of δ and of s.
+The proof is given in Section 22.2. If q ≥ 2n/2 and the distinguisher is classical, such a
+sublattice Ls can be found by a classical algorithm (Proposition 23.1); the quantum step is
+then used only to solve Problem 23.2. The question whether Ls = L corresponds, up to the
+value of ε, to the smoothing parameter problem GapSPP [CDLP13, Definition 2.3]; within
+√
+O( n/α), with a negligible ε for the yes and an inverse-polynomial ε for the no instances,
+√
+this problem was known to reduce to search LWE with αq > 2 n, by a quantum reduction
+and, if q ≥ 2n/2 , by a classical one [CDLP13, Theorem 5.5].
+A solver for GapSVPγ ′ yields a distinguisher for LWE (Lemma 23.3); hence Theorem C
+gives a quantum search-to-decision reduction for approximate SVP. A search-to-decision
+reduction for approximate SVP is asked for in [Reg04, Section 4.1], [LM09, Section 1.2] and,
+in the same rank, in [Ben23, Open Problem 4.5]; ours is quantum, and it increases the rank,
+by a factor that depends only on c if γ ′ ≤ nc .
+Corollary 18.2 (A quantum search-to-decision reduction for approximate SVP). There
+are a polynomial ϕ and a quantum algorithm with the following property. Let n ≥ 2 and
+m ≥ max{n, 50} be integers, and let γ ′ ≥ 1 be rational with γ ′ ≤ 1.1m and (7 γ ′ m3/2 )n/m ≤
+√
+0.2 m. Given m, γ ′ , a solver for GapSVPγ ′ in rank m + 1 (Section 1.1) as a circuit for
+the instances of bit length at most ϕ(m + b0 ), where b0 is the bit length of γ ′ , and a basis of
+a lattice L ⊂ Qn of rank n, the algorithm finds with probability
+at least 1 − 2−n vectors that
+√
+approximate the filtration by minima of L within O(n m log m γ ′ ), in time polynomial in m,
+the size of the circuit and the bit lengths of γ ′ and of the basis. In particular, if √
+γ ′ ≤ nc for
+3/2
+a constant c, one can take m = Oc (n), and the approximation factor is Oc (n
+log n γ ′ ).
+The proof is given in Section 23.2. A classical dimension-preserving polynomial-time
+reduction from search SVP within a constant factor to GapSVPγ ′ is known for γ ′ ≤
+1 + O(log n/n) [SD16b, Theorem 1.1]; for every constant γ ′ , a classical randomized reduction
+to GapSVPγ ′ in ranks that are polynomial in the bit length of the instance follows from
+NP-hardness (Section 1.4). A quantum reduction from approximate SIVP to GapSVPγ ′ , for
+polynomially bounded γ ′ and with a polynomial loss in the approximation factor, is known;
+it passes through bounded distance decoding [LM09, Section 1.2], [Sim22, Problem 8].
+Together with Theorem B(b), it gives a quantum reduction from approximate search SVP
+in rank n to GapSVPγ ′ in ranks up to n + 1 [LM09, Theorems 4.1 and 6.1], with an
+approximation factor that is quadratic in γ ′ instead of linear.
+77
+
+LWE with errors in superposition [CH26, Theorem 1]. Theorem C has the approximation
+√
+factor Õ(n/α) under the condition αq ≥ 2 n, and it also applies to decision LWE with an
+arbitrary modulus and to solvers with quantum advice, if polynomially many copies of the
+advice are given (for this requirement see [BBK22, Section 1]).
+Variants of SVP. The γ-unique shortest vector problem, that is, exact search SVP
+for lattices of rank n with λ2 > γλ1 , was known to reduce quantumly to search LWE
+√
+in dimension n with αq > 2 n and 1/α ≤ poly(n), for a suitable γ ≤ poly(n), via
+bounded distance decoding [LM09, Theorem 5.1], [Reg09, Theorem 3.1, Lemma 3.4], [Pei09,
+Proposition 3.2]. A quantum reduction to succinct LWE from superlattice SVP, a variant
+of SVP with a short basis of a related superlattice as a hint, is stated in [AAC+ 26].
+Decision LWE. Search-to-decision reductions for LWE, which extend theorems for solvers
+to distinguishers, are known
+• for polynomially bounded prime moduli [Reg09, Lemma 4.4],
+• for moduli with polynomially bounded prime factors, at a loss in the noise rate that
+depends on the small prime factors [MP12, Theorem 3.1],
+• from search LWE whose modulus is the least power of two that is at least q to decision
+√
+LWE with modulus q, for every q ≥ 25, at a loss of Õ( n) in the noise rate [BLP+ 13,
+Theorem 2.17, Corollary 3.3],
+• for prime moduli of arbitrary size and discrete Gaussian errors, with the same dimension, number of samples and noise rate, in time polynomial in n, m, log q, 1/α and
+the reciprocal of the advantage [BTV26, Theorem 1.1, Corollary 4.4].
+Here, as in [PRSD17], no such reduction is needed; the estimation of Γ replaces the guided
+random walk of [PRSD17, Section 4].
+Samples derived from a given matrix. On samples whose vectors ai are derived from
+a given matrix, a solver either finds the secret or yields an algorithm that distinguishes
+these vectors from uniform ones; this is used in [KF15, Section 5.2] for LWE, with a uniform
+matrix, and in [AGN+ 26, Theorem 1.1] for LPN, with an arbitrary one. In these works the
+second case is one of two alternatives in the conclusion; here it yields a nearly orthogonal
+vector (Proposition 21.12).
+
+19
+
+Circuits, decoders and the quantum step
+
+Regev’s quantum step [Reg09, Lemma 3.14], the quantum part of the iterative step, produces
+discrete Gaussian samples over X from an oracle for bounded distance decoding on X ∗ ,
+under the promise that λ1 (X ∗ ) exceeds twice the decoding radius. Here the oracle is replaced
+by an arbitrary circuit, and the promise by a lower bound for its success probability on
+Gaussian error vectors, a probability that can be estimated.
+
+19.1
+
+Circuits
+
+A circuit is a quantum circuit: a sequence of gates and of measurements of single qubits. The
+gates are taken from a fixed finite gate set that contains the Hadamard, NOT, controlledNOT and Toffoli gates and the inverse of each of its gates, and that is universal: on some
+80
+
+fixed number of qubits, at least two, every unitary operator is, up to a global phase, a limit
+of products of gates of the gate set. We assume that the entries of the matrices of these
+gates can be computed with additive error at most 2−j in time polynomial in j. The size of
+a circuit is the number of its qubits, gates and measurements. An input register holds a
+bit string and is used only as a control, and a measured qubit is afterward used only as
+a control. A circuit with quantum advice is a circuit together with a state of some of its
+qubits, its quantum advice (advice for short); the advice may be empty. Classical advice,
+a bit string, can be written into the circuit by NOT gates; so a circuit without quantum
+advice may depend on classical advice. In a run, the input is written into the input register,
+the advice qubits are prepared in a fresh copy of the advice and all other qubits in the state
+|0⟩; then the circuit is applied, and the output of the run consists of the outcomes of the
+measurements of a fixed list of qubits, the output register; the qubits of this list that the
+circuit does not measure are measured at the end of the run, and these measurements do
+not count in the size of the circuit. The copies of the advice are given in a product state,
+so that the outputs of distinct runs are independent. A quantum algorithm is a classical
+algorithm that may generate circuits, run them on fresh qubits and on the copies of an
+advice state that it is given, if any, and read the outcomes. In its running time, preparing a
+qubit counts as one step, and so does reading, writing or applying a gate or a measurement.
+A reduction may also apply, as part of a larger circuit, a circuit without measurements
+that implements an algorithm, and the inverse of this circuit.
+Definition 19.1 (Unitary implementation, call). A unitary implementation of a classical or
+quantum algorithm, for inputs of bit length at most b, is a circuit V without measurements
+or advice that uses its input register only as a control and whose output register, when
+measured, has the distribution of the output of the algorithm, for every such input; |V|
+is its number of gates. A coherent call to an algorithm is one application of a unitary
+implementation of the algorithm or of the inverse of this implementation; a reduction that
+makes such calls uses the algorithm coherently. A call to an algorithm is a run of it or a
+coherent call to it.
+For a circuit D without quantum advice, let D◦ be the unitary circuit obtained from
+D by removing its measurements; the outcomes of D have the joint distribution of the
+outcomes of a measurement of the same qubits at the end of D◦ , which is therefore a unitary
+implementation of D.
+Fact 19.2 (Composition). Suppose that, in every run on an input of bit length at most
+b, an algorithm that is given no advice takes at most t0 steps, where t0 ≥ b, among them
+calls to a subroutine on inputs of bit length at most b′ . Let V ′ be a unitary implementation
+of the subroutine for inputs of bit length at most b′ ; if the algorithm uses the subroutine
+coherently, let it be the implementation that the algorithm applies. Here a call counts as
+one step, each coherent call acts on a register with as many qubits as V ′ , the preparation of
+such a register in the state |0⟩ counts as one step, and in such a register the other steps act
+only on the qubits that correspond to the first t0 qubits of the input register or of the output
+register of V ′ ; likewise, only the first t0 bits of the output of a run of the subroutine are read.
+From b, t0 and V ′ one can compute a unitary implementation of the algorithm for inputs of
+bit length at most b with poly(t0 ) (1 + |V ′ |) gates, in time quasi-linear in poly(t0 ) (1 + b′′ ),
+where b′′ is the size of V ′ . If the calls occur at j steps that do not depend on the run, and
+the set of those steps at which the inverse of V ′ is applied does not depend on the run either,
+then this unitary implementation can be chosen so that it contains j copies of V ′ or of its
+inverse; the computation is then also given these steps and this set, unless, for all sequences
+of outcomes, including those of probability zero, these steps and this set are the same and
+the algorithm takes at most t0 steps.
+81
+
+most 0.1816 (Fact 2.3(b)).√By Theorem 19.6(b) for N = 1, the probability in question is at
+least 1 − 0.72 − 0.1816 − 0.009 − 2−16 ≥ 0.15. As long as fewer than i vectors are kept,
+each run adds a vector with conditional probability at least 0.15 given the earlier runs; use
+the Chernoff bound.
+
+20
+
+LWE and conditional second moments
+
+We define LWE and the second-moment difference Γ , identify each pair in the input of a
+distinguisher with the coset of a Gaussian sample modulo a lattice, and derive the properties
+of Γ that are used in the next section (Proposition 20.9).
+
+20.1
+
+LWE
+
+Definition 20.1 (LWE, solver, distinguisher). Let k, m ≥ 1 and q ≥ 2 be integers and
+ς > 0.
+(a) An instance of LWEk,m,q,ς with secret s ∈ Zkq consists of m independent samples
+(ai , bi ) ∈ Zkq × R/Z, in which the vector ai is uniform and bi = ⟨ai , s⟩/q + ei mod 1
+with an error ei ∼ νς that is independent of ai ; the number k is the dimension, q the
+modulus and ς the noise rate. Uniform samples are independent uniform elements
+(ai , bi ) of Zkq × R/Z. The numbers bi ∈ [0, 1) are truncated to a fixed number of binary
+digits; this truncation is omitted from the notation.
+(b) Let α ∈ (0, 1) and δ ∈ (0, 1]. A δ-solver for LWEk,m,q,α is a circuit with quantum
+advice whose output on an instance with a uniform secret is this secret with probability
+at least δ. A δ-distinguisher for LWEk,m,q,α is a circuit with quantum advice, with one
+output bit, whose advantage, the absolute difference of its acceptance probabilities on
+such an instance and on m uniform samples, is at least δ. A solver or distinguisher that
+is given to one of our algorithms may read any number of binary digits of the numbers
+bi ; this number and a bit that indicates whether the circuit is a solver or a distinguisher
+are given to the algorithm together with the circuit. A solver or distinguisher that is
+constructed by one of our algorithms reads ⌈log(Cm/α)⌉ binary digits, for an absolute
+constant C that may depend on the construction; if it is constructed from one that
+reads more digits, it reads the same number as that one.
+(c) For a circuit T with quantum advice that has one output bit and whose input consists
+of m elements of Zkq × R/Z, let aT (ς) be the probability that it accepts an instance
+of LWEk,m,q,ς with a uniform secret, and aT (∞) the probability that it accepts m
+uniform samples.
+This is the form of LWE with continuous Gaussian errors modulo 1, as in [Reg09,
+Theo√
+rem 3.1] and [BLP+ 13, Definition 2.11]; the errors have standard deviation ς/ 2π. In the
+form of [Reg09, Theorem 1.1] the numbers bi are rounded to multiples of 1/q; an algorithm
+for that form is applied to the present form by rounding the numbers bi [Reg09, Lemma 4.3].
+Rounded errors are used in [Ant26a, Corollary 5.2, Corollary 12.1]. Discrete Gaussian
+errors [Pei16, Section 4.2.1] are not covered by Definition 20.1.
+Lemma 20.2 (Acceptance probabilities). Let T be a circuit with quantum advice that has
+one output bit and whose input consists of m elements of Zkq × R/Z. Then |aT (ς) − aT (ς ′ )| ≤
+√
+2
+m |ln(ς/ς ′ )| for all ς, ς ′ > 0, and |aT (ς) − aT (∞)| ≤ 1.01 m e−πς for ς ≥ 1.
+For one sample, a bound similar to the first inequality is given in [Reg09, Claim 2.2].
+86
+
+
