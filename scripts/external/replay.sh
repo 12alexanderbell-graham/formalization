@@ -489,9 +489,15 @@ CFG
   # and then lost nanoda to the fixed 45-minute timeout (exit 124, run 48233261443) with 13 GB free, while the step had
   # about three hours of its 320 minutes left. With REPLAY_BUDGET_S (the workflow step's limit, set by external.yml)
   # and no explicit NANODA_TIMEOUT, nanoda gets what remains of the step minus 15 minutes for coverage, never below 2700.
+  # Run 2026-12-11T0228Z (annex LIV): O-planarpacking (run 48535805735) built, matched and passed leanchecker 8/8,
+  # then upstream nanoda sat at a constant 4.1 GB for 17,287 s (all of the step's remaining time) and timed out, so
+  # the let-fvar fallback below found "-15 s" left and never ran: giving upstream ALL the time made the fallback
+  # unreachable on exactly the stalls it exists for. Upstream now gets NANODA_UPSTREAM_SHARE percent (default 67;
+  # dispatch input nanoda_share) of the remaining time; the fallback keeps the rest. Largest upstream pass on record:
+  # O-mub, 138.7 M export lines in about 9,400 s of a 15,997 s remainder (59%), so 67% keeps it.
   if [ -z "${NANODA_TIMEOUT:-}" ] && [ -n "${REPLAY_BUDGET_S:-}" ]; then
-    NANODA_TIMEOUT=$(( REPLAY_BUDGET_S - SECONDS - 900 )); [ "$NANODA_TIMEOUT" -ge 2700 ] || NANODA_TIMEOUT=2700
-    echo "nanoda timeout: ${NANODA_TIMEOUT} s (step budget ${REPLAY_BUDGET_S} s, ${SECONDS} s used)"
+    NANODA_TIMEOUT=$(( (REPLAY_BUDGET_S - SECONDS - 900) * ${NANODA_UPSTREAM_SHARE:-67} / 100 )); [ "$NANODA_TIMEOUT" -ge 2700 ] || NANODA_TIMEOUT=2700
+    echo "nanoda timeout: ${NANODA_TIMEOUT} s (upstream share ${NANODA_UPSTREAM_SHARE:-67}% of the step budget ${REPLAY_BUDGET_S} s minus ${SECONDS} s used and 900 s for coverage)"
   fi
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" \
     "$NAN/target/release/nanoda_bin" nanoda.json > nanoda.log 2>&1 || nan_rc=$?

@@ -5,6 +5,7 @@
 #   scripts/external/dispatch.sh O-indepsets [O-other ...]
 #   COVERAGE_ONLY=1 scripts/external/dispatch.sh O-x ...   (coverage re-check only, not a replay verdict)
 #   LC_SHARDS=20 scripts/external/dispatch.sh O-x ...      (more leanchecker shards for a large closure)
+#   NANODA_SHARE=30 scripts/external/dispatch.sh O-x ...   (upstream nanoda's share of the step; the let-fvar fallback gets the rest)
 #
 # Why: run 2026-12-04T0228Z pushed a manifest change, the push was rejected (the heartbeat loop had pushed a lock
 # refresh a second earlier), the `git push -q ... | tail -1` pipeline hid the failure, and the dispatch ran at the
@@ -41,7 +42,7 @@ co=false; [ "${COVERAGE_ONLY:-0}" = 1 ] && co=true
 # LC_SHARDS=n (run 2026-12-10T1028Z): leanchecker shards per line (default 4); for a closure of M modules choose
 # n >= M/200 (O-gausssum, 3,595 modules: 4 shards of 900 all timed out in run 48495878063; use 20).
 ls_=${LC_SHARDS:-4}
-gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" || exit 1
+gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \

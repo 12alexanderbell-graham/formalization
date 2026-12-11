@@ -33,6 +33,12 @@ on:
         description: 'Number of leanchecker shards per line (1-32; default 4)'
         required: false
         default: '4'
+      # Run 2026-12-11T0228Z (annex LIV): see replay.sh, NANODA_UPSTREAM_SHARE. A line whose upstream nanoda is known to
+      # stall (O-planarpacking) is re-dispatched with a small share so the let-fvar fallback gets most of the step.
+      nanoda_share:
+        description: 'Percent of the remaining replay step time for upstream nanoda before the let-fvar fallback (10-90; default 67)'
+        required: false
+        default: '67'
   push:
     paths:
       - validation/external_replays.txt
@@ -181,6 +187,7 @@ jobs:
         # REPLAY_BUDGET_S: this step's limit, so replay.sh can give nanoda the rest of it (run 2026-12-09T0428Z).
         env:
           COVERAGE_ONLY: ${{ github.event.inputs.coverage_only == 'true' && '1' || '0' }}
+          NANODA_UPSTREAM_SHARE: ${{ github.event.inputs.nanoda_share || '67' }}
         run: REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
       # no longer through the Actions cache. Every line saved its closure build to the cache (repository limit
