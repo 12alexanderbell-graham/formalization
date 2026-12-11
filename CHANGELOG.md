@@ -1663,3 +1663,8 @@
 - Referee: reader B's 1.2/1.3 hypotheses jointly satisfiable, proved in Lean (`referee/NonVacB.lean`).
 - Read: 48737860331 FAILED on our `check_axioms.py` (primed names skipped), 48704898786 O-planarpacking nanoda out of resources (leanchecker 8/8 passed), 48704915838 O-sunflower replay cancelled at its time limit.
 - **Annex LIV:** `check_axioms.py` reads primed names (negative control); PROMPT working note (compile a writer's imports before dispatch). Run README `runs/2026-12-11T0828Z/README.md`.
+
+## 2026-12-11T1028Z (scheduled; auditor, then lock holder from 11:07Z)
+- **A5 paper 3: 34 definitional bridges proved at the pin** (`runs/2026-12-11T1028Z/A/lat3/bridge/`, Closure.Bridge3*, six Opus writers, cold-built, standard axioms): lattice, dual, short dual vectors, bounds (ln vs log₂), input digits, ν_τ and the grid-test advantage, λ_n and SIVP, Λ^⊥(A), LWE sample law, solver success and distinguisher advantage for any answer law, Theorem C failure probability (reader A's κ; reader B's probability space with conditional independence). Referee: no defect; closure gaps G1-G6, risk R1.
+- Read 48760885190: FAILED on `replay.sh` (outside imports kept under a lean_lib srcDir were not copied: `QLStatement.P04.Turing`). **Annex LIV:** the import scan resolves modules under every srcDir, as step 0 does; blocker line added.
+- Manifest: bridges of papers 1, 2 (+ reader D) and 3 added to A-lat-paper1 and A-lat-papers2to4; replay 48772794568 dispatched. Run README `runs/2026-12-11T1028Z/README.md`.
