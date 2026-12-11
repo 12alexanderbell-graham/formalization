@@ -1,0 +1,614 @@
+Galactic quasi-polynomial quantum algorithms
+for integral and module lattices
+Anthropic
+November 2026
+
+Abstract
+We give quasi-polynomial-time quantum algorithms for several
+√ lattice problems.
+The main tool samples discrete Gaussians, at widths down to O( m), on the dual of
+any integral lattice of rank m. With this sampler and the method behind it we find
+an orthonormal basis of any rotation of Zm , decompose lattices into indecomposable
+orthogonal summands, and approximate shortest vectors in ideals of cyclotomic fields
+within polynomial factors.
+For module lattices of polylogarithmic rank over power-of-two cyclotomic rings, we
+approximate SVP, SIVP and CVP within a factor linear in the dimension. In this
+setting we also solve random instances of search Module-LWE with short secret and
+error, for suitable moduli of polynomial size, and for NTRU lattices modulo q with a
+√
+key of norm below q we find the densest rank-one submodule, which contains the key.
+The algorithms are galactic: the bounds on their running times are asymptotic, and
+the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.
+
+1
+
+Overview
+Summary of results
+The algorithms in the following list are quantum algorithms whose expected running time
+is quasi-polynomial in the rank over Z and polynomial in the input length. Terms and
+notation are as in the subsection Results in detail below; C denotes an absolute constant.
+• Lattices over Z. The algorithms solve the search version of the lattice isomorphism
+problem (LIP) for Zm (Theorem 1.1) and for Barnes–Wall lattices of rank 4j over Z
+(Theorem 31.7), decompose lattices with rational Gram matrices into indecomposable
+orthogonal summands (Theorem 31.1), and approximately sample discrete Gaussians
+√
+of width at least C m on duals of integral lattices of rank m (Corollary 1.5).
+• Module lattices. For module lattices of rank k ≤ logO(1) n over Z[x]/(xn + 1), n a
+power of two, the algorithms compute the canonical filtration (Corollary 9.9) and solve
+the shortest vector, shortest independent vectors and closest vector problems (SVP,
+SIVP, CVP) with approximation factors O(kn) (Theorem B). On these lattices, for all
+sufficiently large n, they solve the worst-case problem that Langlois and Stehlé [LS15]
+reduce to the search version of module learning with errors (Module-LWE), with the
+approximation factor that corresponds to any noise rate at which polynomially many
+samples can determine the secret (Proposition 13.5). In rank two they compute the
+densest rank-one submodule if it is denser than the lattice, as in module unique-SVP
+(Theorem D(b)); for an NTRU lattice over this ring modulo q (Definition 13.7) with a
+√
+key of norm below q, this submodule contains the key (Corollary 13.8).
+• Module-LWE, Module-SIS and module-LIP. Over the same ring the algorithms solve
+random instances of search Module-LWE of rank d ≤ logO(1) n with d samples
+and independent secret and error coefficients in [−σ, σ], σ ≥ 1, modulo primes q
+with Cdσ 2 n ≤ q ≤ 2n , for all sufficiently large n (Theorem 9.1 and the remark
+after it). They solve the module short integer solution problem (Module-SIS)
+with
+√
+k ≤ logO(1) n columns and sufficiently large moduli within a factor O( kn) of the
+bound in Minkowski’s first theorem (Theorem D(a)). For integral lattices of rank
+m over Z that are modules of rank at most log2 m over this ring, they compute
+isometries that are linear over the ring, as in the module lattice isomorphism problem
+(module-LIP; Theorem 31.5).
+• Ideals. For ideals of degree-n number fields that are Galois over a totally real subfield,
+the algorithms approximate SVP and SIVP in the canonical embedding within factors
+nO(1) times the root discriminant (Theorem 26.3(b)); the root discriminant of a
+cyclotomic field is at most its degree (Section 26.3).
+Limitations are listed at the end of this overview.
+
+Organization
+• Part 1 gives algorithms that compute an orthonormal basis of a lattice isometric
+to Zm (Theorem 1.1) and, for an integral lattice of rank m, compute m linearly
+independent dual vectors of norm O(m), compute the lattice point at distance less
+than 12 from a target if there is one, and sample from discrete Gaussians on the dual
+lattice (Theorem 1.4 and Corollary 1.5).
+
+3
+
+• Part 2 states Theorem A, on the computation of the canonical filtration of a module
+lattice over a power-of-two cyclotomic ring, and applies it to decoding, approximate
+SVP, SIVP and CVP, discrete Gaussian sampling, search Module-LWE, Module-SIS,
+NTRU lattices and the worst-case problem in the reduction of [LS15]. Theorems A
+to D are stated in Sections 9.4, 11.2, 12.4 and 13.5, respectively.
+• Part 3 proves Theorem A, the existence of certificates (Corollary 24.8) and bounds
+for the maximal slopes of Weyl modules (Theorem 25.1).
+• Part 4 gives algorithms that compute all points of an integral lattice within distance 1
+of a target (Theorem 26.1) and short vectors in fractional ideals of the rings of integers
+of number fields that are Galois over a totally real subfield (Theorem 26.3).
+• Part 5 gives algorithms for orthogonal decompositions and isometries, and, for the
+problems of Parts 1 and 4, bounds for the numbers of steps that are asymptotically
+smaller than those of these parts on inputs of polynomial bit length (Table 31.1).
+Sections 2 to 5 treat the pair J ⊆ J ♯ of an integral lattice and its dual, and Sections 32
+to 37 treat arbitrary pairs N ⊆ L of lattices of the same rank; the corresponding
+statements are listed in Table 31.2.
+The introduction to each of these parts contains a statement or summary of its main results,
+an informal outline of the proofs and a discussion of related work. An index of notation
+begins on page 269.
+
+Results in detail
+Tables 1 and 2 list the main results with their hypotheses and bounds; the following
+paragraphs fix the terms and notation.
+Conventions. The inputs have at most β bits, where β ≥ 2; C denotes a positive absolute
+constant, which may be different at each occurrence, log = log2 , ln is the natural logarithm,
+and the algorithms in the tables are quantum algorithms, whose steps are their bit operations,
+quantum gates and measurements (Definition A.8). A bound is quasi-polynomial in m if
+O(1)
+m . Apart from ideals, the lattices in the inputs of these algorithms
+it is at most 2log
+have rational inner products and are given by Gram matrices of bases (Definition 1.2
+and Appendix A.1); a Euclidean lattice, that is, a discrete subgroup of a Euclidean space
+that spans this space, may have arbitrary real inner products (Appendix A.2). The norm of
+a vector is its Euclidean length. A lattice is integral if all its inner products are integers; it
+need not be given as a sublattice of Zm , nor be isometric to one. An integral form on a
+lattice is a positive definite symmetric bilinear form that takes integer values on the lattice
+(Definition 1.2). For a power of two N let ON be the ring of integers of the maximal real
+subfield of the 4N -th cyclotomic field (Definition 15.1); an integral form on a lattice over
+ON (Definition 10.3) is a symmetric bilinear form with values in ON that is totally positive
+definite, that is, positive definite at every real place (Definition 15.8). The width of a discrete
+Gaussian is the number s in exp(−π∥y∥2 /s2 ) (Appendix A.2). A full-rank set in a lattice of
+rank m consists of m linearly independent vectors of the lattice, and its norm is the largest
+norm of these vectors (Definition 1.2); rdK is the root discriminant of a number field K.
+The bounds in Parts 1 and 4 are stated in terms of T (m, β) = m4 log m+4 log log 4m β CT , where
+CT is a fixed absolute constant; see (1.1). Some letters, such as J, N , h, k, m, n, s, σ and
+η, have different meanings in different parts; each is used here as in the part concerned (see
+the index of notation).
+4
+
+Module lattices. In the literature, module lattices are lattices that correspond to finitely
+generated modules over the ring of integers of a number field [LS15, Section 1]. Here, except
+in references to the literature and in the name of the module lattice isomorphism problem,
+the term is restricted to the power-of-two cyclotomic rings Z[x]/(xn + 1). For a power
+of two n, a module lattice of ring degree n and rank k is a Euclidean lattice of rank kn
+over Z, with rational inner products, that is a module over Z[x]/(xn + 1) on which x acts
+as an isometry (Definition 9.3); the finitely generated submodules over this ring of the
+spaces (Q[x]/(xn + 1))ℓ , with n−1/2 times the norm induced by the canonical embedding,
+are module lattices in this sense (Section 9.2). A sublattice W of a lattice X is primitive
+if it is the intersection of X with a subspace; then the quotient X/W is the orthogonal
+projection of X along the span of W . A primitive sublattice that is a submodule is called a
+saturated submodule; a submodule of rank one of a module lattice has rank n over Z.
+Canonical filtrations. For a lattice X of rank r ≥ 1 over Z let nd(X) = (det X)1/r be
+its normalized determinant, ndmin (X) its minimum normalized determinant, that is, the
+minimum of nd over the nonzero sublattices of X (both as in [Dad19, Definition 2.2]), and
+ηdet (X) the maximum of nd over the nonzero quotients of X by primitive sublattices; the
+lattice X is semistable if ndmin (X) = nd(X). The canonical filtration of a Euclidean lattice
+X, due to Stuhler and Grayson (Theorem 10.1 and Section 9.8), is the analogue of the
+Harder–Narasimhan filtration of a vector bundle. Its first nonzero term is the destabilizing
+sublattice (the universal destabilizing subobject of [And09, Definition 3.3.1]), the largest of
+the nonzero sublattices at which nd attains its minimum, and is equal to X if and only if
+X is semistable; for consecutive terms Xi−1 ⊊ Xi the quotient Xi /Xi−1 is the destabilizing
+sublattice of X/Xi−1 (Definition 9.3). Semistability and the canonical filtration of a module
+lattice are those of the underlying Euclidean lattice; the terms are saturated submodules
+(Theorem 10.1). For module lattices of bounded rank the canonical filtration has a certificate
+of polynomial bit length, that is, a string with which a deterministic algorithm verifies the
+filtration in polynomial time (Theorem A and Corollary 24.8). The existence of certificates
+is proved in two ways, by the analysis of the algorithm of Theorem A (Section 24.4) and by
+Theorem 25.1 (Section 25.6).
+Decoding radii. In bounded distance decoding the radius is usually given as a multiple
+αλ1 of the first minimum λ1 of the lattice [LM09, Definition 2]. Here the radii 12 and 1 for
+integral lattices are absolute, and correspond to α = 1/(2λ1 ) and α = 1/λ1 ; the bounds
+√
+O(m) for the norms of dual vectors and C m for the width are absolute as well, and not
+relative to the successive minima or the smoothing parameter (Remark 1.6).√The radii for
+a module lattice Λ are multiples of ndmin (Λ), where ndmin (Λ) ≤ λ1 (Λ) ≤ kn ndmin (Λ)
+(Corollary 11.4(c)). List decoding up to distance ϱ is the computation of all lattice points
+within distance ϱ of a target (compare [GP17]); there is at most one such point if ϱ < 12 λ1 .
+Module-LWE. Module-LWE is considered over Z[x]/(xn + 1), in its search version, with
+a given number of samples and with a short secret: given a matrix A and the vector
+As + e modulo q, compute the secret s and the error e, which have small integer coefficients
+(Definition 12.1; compare [LS15, Definition 4.6]); for arbitrary secrets see Theorem C(b).
+The distributions of the coefficients of s and of e may differ. In Theorem C the condition
+(Small ratio) is on the ratio σ/q, where σ is a weighted geometric mean of upper bounds σs
+and σe , with σs ≤ σe , for the root mean squares of the coefficients of s and of e, respectively
+(Definition 12.8). For Gaussian errors and equal bounds this ratio is, up to the rounding of
+
+5
+
+Part 1
+
+Rotations of Zm and Gaussian sampling
+on duals of integral lattices
+1
+
+Introduction to Part 1
+
+1.1
+
+Main results
+
+Let Λ be a lattice that is isometric to Zm , or, for short, a rotation of Zm , given by the Gram
+matrix G of an arbitrary basis. The problem of computing an orthonormal basis of Λ is
+the search version of the lattice isomorphism problem for Zm (ZLIP); it is polynomial-time
+equivalent to ZSVP, the problem of computing one shortest nonzero vector of Λ [BGPSD23,
+Section 2.3.1]. The security of several proposed cryptographic schemes requires that this
+problem be hard [BGPSD23, DPPvW22]; the signature scheme of [DvW22, Section 6] can
+be instantiated with the orthogonal sum of gZn and (g + 1)Zn , for a positive integer g
+[DvW22, Section 8.2], which is not a rotation of Z2n ; orthogonal decompositions of such
+lattices are treated in Theorem 31.1. The signature scheme Hawk of [DPPvW22] was
+withdrawn in July 2026 from the NIST standardization process for additional signature
+schemes, after the classical key-recovery attack of [SW26], which uses the module structure
+and reduces key recovery in ring degree n, that is, for a lattice of rank 2n, to polynomially
+many instances of the shortest vector problem (SVP) in rank at most n/2 + 1; see [GHH26,
+Section 13.2].
+The known algorithms for ZSVP take exponential time. The bounds for classical
+algorithms are 2m/2+o(m) [BGPSD23]; 2m/4+o(m) and 20.2043 m+o(m) , by the reduction of
+[Duc24] together with [Hha26] and [HKKL26], respectively; and, heuristically, 20.146 m+o(m)
+([DPPvW22, Section 4.2]; see [Duc24, Section 1]). On a quantum computer with quantum
+random access to classical memory the bound is 20.1235 m+o(m) , by the reduction of [Duc24]
+together with [HKKL26, Theorem 1.10]; see also Section 1.4.
+We write log = log2 , and ln for the natural logarithm. The letter C denotes a positive
+absolute constant, which may be different at each occurrence; constants with an index are
+fixed; and poly(x, y, . . . ) denotes a quantity that is bounded by a polynomial in x, y, . . .
+whose degree and coefficients are absolute constants; the polynomial may be different
+at each occurrence. The steps of an algorithm are its bit operations, quantum gates
+and measurements; see Definition A.8 for steps, the number of qubits and Las Vegas
+algorithms. The representation of lattices and vectors, the notation for Gaussian masses
+and the conventions on quantum circuits are fixed in Appendix A; the quantum step [Reg09,
+Lemma 3.14] of Regev’s reduction from worst-case lattice problems to LWE is treated in
+Appendix B. Running times are stated in terms of the function
+T (m, β) = m 4 log m+4 log log 4m β CT ,
+
+(1.1)
+
+where β ≥ 2 is an upper bound for the bit length of the input, and CT is a fixed absolute
+constant, which is chosen in Sections 7.3 and 26.1. Bounds that are smaller for all sufficiently
+large m, if β is bounded by a fixed polynomial in m, are proved in Part 5 (Table 31.1).
+Theorem 1.1 (Rotations of Zm ). There is a Las Vegas quantum algorithm that, given the
+Gram matrix G ∈ Zm×m , of at most β bits, of a basis of a lattice isometric to Zm , computes
+a matrix U ∈ GLm (Z) such that U T GU is the identity matrix. Its expected number of steps
+and its number of qubits are at most T (m, β).
+14
+
+The proof of Theorem 1.1 uses samples from discrete Gaussians on the duals of the
+integral lattices that arise from Λ by multiplying the form by positive integers.
+Definition 1.2 (Lattices). A positive definite quadratic space over Q is a finite-dimensional
+Q-vector space with a positive definite symmetric bilinear form b with values in Q. The
+norm of a vector y is its length ∥y∥ = b(y, y)1/2 , and not the number b(y, y), which is
+often called the norm in the literature on integral lattices. A lattice is a finitely generated
+subgroup Λ of a positive definite quadratic space ΛQ over Q such that Λ spans ΛQ ; we put
+ΛR = ΛQ ⊗ R. This notion is narrower than the usual one, that of a discrete subgroup of a
+Euclidean space, with arbitrary real inner products, for which we use the term Euclidean
+lattice (Appendix A.2): the lattices in the present sense are the Euclidean lattices with
+rational inner products.
+• The rank of Λ is dim ΛQ , and its Gram determinant is the determinant of the Gram
+matrix of a basis. The dual of Λ is Λ♯ = {y ∈ ΛQ : b(y, Λ) ⊆ Z}.
+• Λ is integral, and b is an integral form on Λ, if b(Λ, Λ) ⊆ Z, that is, Λ ⊆ Λ♯ ; and Λ is
+unimodular if Λ = Λ♯ . Thus an integral form in this sense is positive definite, and its
+Gram matrix on a basis of Λ has integer entries.
+• An isometry Λ → Λ′ of lattices is an isomorphism of groups that preserves the inner
+products; an isometry of Λ is an isometry Λ → Λ.
+• By ⊥ we denote orthogonal sums. An orthogonal summand of Λ is a subgroup P with
+Λ = P ⊥ (Λ ∩ P ⊥ ); it is a unimodular summand if it is a unimodular lattice. A lattice
+Λ ̸= 0 is indecomposable if its only orthogonal summands are 0 and Λ.
+• A full-rank set in Λ is a family of dim ΛQ linearly independent vectors of Λ; the norm
+of the family is the largest norm of its members.
+Definition 1.3 (Discrete Gaussians). Let Λ be a lattice with form b, let Σ be a positive
+definite operator on ΛR that is symmetric with respect to b, and let c ∈ ΛR . The discrete
+Gaussian DΛ♯ ,√Σ,c is the probability distribution on Λ♯ with
+DΛ♯ ,√Σ,c (y) ∝ exp −π b(y − c, Σ−1 (y − c)) .
+
+
+If Σ = s2 is a scalar, with s > 0, then s is the width of this distribution, which is denoted
+by DΛ♯ ,s,c , and by DΛ♯ ,s if c = 0 (Appendix A.2).
+For a symmetric operator A ≥ 0 we denote by Tr A its trace and by ∥A∥ its largest
+eigenvalue.
+Theorem 1.4 (Integral lattices). Let b be a positive definite integral form on a lattice Λ of
+rank m ≥ 1, given by its Gram matrix on a basis, and let 0 < ε ≤ 12 be a rational number.
+In each part let β ≥ 2 bound the bit length of the input, and put T = T (m, β). In parts (b),
+(c) and (d) the input contains a full-rank set (χi ) in Λ♯ of norm at most 12 m.
+(a) (Short dual vectors) There is a Las Vegas quantum algorithm that computes a full-rank
+set in Λ♯ of norm at most 12 m. Its expected number of steps and its number of qubits
+are at most T .
+(b) (Decoding up to distance 12 ) There is a quantum algorithm that, given t ∈ ΛQ and ε,
+returns, in at most T steps, a point v ∈ Λ with ∥v − t∥ < 12 or ‘none’. If such a point
+exists, it is unique, and it is returned with probability at least 1 − ε.
+15
+
+(c) (Gaussian sampling) Let Σ be a positive definite operator on ΛR that is symmetric
+with respect to b and has a rational matrix, let c ∈ ΛQ , and suppose that
+1/2
+
+(Tr Σ−1 )1/2 + 4 ln(8/ε) ∥Σ−1 ∥
+
+≤ (2π)1/2 .
+
+(Width)
+
+There is a quantum algorithm that, given Σ, c and ε, returns, in at most T steps
+and with at most T qubits, an element of Λ♯ whose distribution is within statistical
+distance ε of DΛ♯ ,√Σ,c .
+(d) (Unimodular summands) There is a quantum algorithm that, given ε, returns, in at
+most T steps and with at most T qubits, a list of pairwise orthogonal unimodular
+summands of Λ. With probability at least 1 − ε the list consists of all indecomposable
+unimodular summands of Λ.
+Every lattice with rational inner products becomes integral when its form is multiplied
+by a suitable positive integer. The bounds in Theorem 1.4 depend on this scaling: the norm
+12 m, the distance 12 and condition (Width) refer to the integral form b, and are not relative
+to the successive minima or to the smoothing parameter (Remark 1.6).
+The inputs of the algorithms of parts (b) to (d) contain a full-rank set of the kind that
+the algorithm of part (a) computes, and that algorithm uses those of parts (b) and (c). It
+starts from the basis of Λ♯ that is dual to the given basis of Λ, and it applies the algorithms
+of parts (b) and (c) only to multiples ab of b, with a positive integer a, for which the full-rank
+set in Λ♯ that is already known, divided by a, is a full-rank set in the dual of Λ with respect
+to ab whose norm with respect to ab is at most 12 m (Section 1.2 and Propositions 7.4
+and 7.5).
+If u ∈ Λ has norm one, then Zu is an indecomposable unimodular summand of Λ
+(Proposition 2.3(d)). Therefore Theorem 1.1 follows from parts (a) and (d) of Theorem 1.4.
+Corollary 1.5 (Gaussian sampler). There are quantum algorithms A0 and A1 with the
+following properties. Let b be a positive definite integral form on a lattice Λ of rank m ≥ 1
+with basis (ei ), and let Σ, c and ε be as in Theorem 1.4(c); suppose that (Width) holds.
+(a) Given the Gram matrix of b, of at most β bits, A0 computes an advice string χ of
+poly(β) bits. The expected number of steps and the number of qubits are at most
+T (m, β).
+(b) Given the Gram matrix, Σ, c and ε, of at most β bits in total, and the output χ of
+A0 , the algorithm A1 returns, in at most T (m, β) steps and with at most T (m, β)
+qubits, an element y of Λ♯ , represented by the integers b(y, ei ), which have poly(β)
+bits. Conditionally on χ and on all previous executions of A1 , the distribution of y is
+within statistical distance ε of DΛ♯ ,√Σ,c .
+Theorems 1.1 and 1.4 and Corollary 1.5 are proved in Section 7.3.
+Remark 1.6 (Comparison with known bounds; scope). Let Λ be integral.
+(a) The nonzero vectors of Λ have norm at least 1. Hence the point in Theorem 1.4(b) is
+unique, and by Banaszczyk’s transference theorem [Ban93, Theorem 2.1], as stated
+in [Reg09, Lemma 2.3], the lattice Λ♯ contains a full-rank set of norm at most m;
+by [RSD26, Corollary 1.2] together with
+[Reg09, Lemma 2.5 and Corollary 3.16] it
+
+contains one of norm O (m ln 2m)1/2 . The bound in Theorem 1.4(a) is larger than
+these bounds by the factor 12 and by a factor of the order of (m/ ln 2m)1/2 , respectively.
+Let λ1 (Λ) be the first minimum of Λ, that is, the least norm of a nonzero vector,
+16
+
+and λm (Λ♯ ) the m-th successive minimum of Λ♯ , that is, the least norm of a full-rank
+set. In α-bounded distance decoding [LLM06] the radius is α λ1 (Λ); the radius 12
+in Theorem 1.4(b) is absolute, like the radius d in the problem CVPL,d of [Reg09,
+Section 2], and corresponds to α = 1/(2λ1 (Λ)), which is 12 if Λ contains a vector of
+norm one, and less than 12 otherwise. Decoding up to distance 12 concerns points at
+distance less than 12 : the inequality is strict, as in [LM09, Definition 2], whereas in
+CVPL,d the distance may be equal to d. For the shortest independent vectors problem
+(SIVP) on Λ♯ , Theorem 1.4(a) yields the approximation factor 12 m/λm (Λ♯ ), which is
+at least C −1 (m/ ln 2m)1/2 and is not bounded above in terms of m.
+ √
+√
+(b) For Σ = s2 condition (Width) reads s ≥
+m + (4 ln(8/ε))1/2 / 2π, and the right√
+hand side is (2π)−1/2 +o(1) m if ln(1/ε) = o(m). Klein’s sampler ([Kle00], [GPV08,
+Theorem 4.1]), applied to the basis of Λ♯ that the algorithm of Lemma A.1 computes
+from the full-rank set in Theorem 1.4(a), yields, √
+up to negligible statistical distance,
+samples from discrete Gaussians of width m ω( log m) on Λ♯ . The smoothing parameter ηε (Λ♯ ) of Λ♯ , that is, the least ς > 0 with ρ1/ς (Λ \ 0) ≤ ε in the notation of
+
+Appendix A.2, is O (log(m/ε))1/2 by [RSD26, Corollary 1.2] and because the nonzero
+√
+vectors of Λ have norm at least 1; the widths between this bound and (2π)−1/2 m
+are not treated in Theorem 1.4.
+(c) For every positive integer a the form ab is integral, and, in terms of b, Theorem 1.4 for
+√
+√
+ab yields a full-rank set in Λ♯ of norm at most 12 m a, the decoding radius 1/(2 a),
+√
+and a lower bound for the width that is larger by the factor a. Hence, among the
+integral forms that are multiples of a given form, the theorem gives the best bounds
+for the primitive one, whose Gram matrix has entries with greatest common divisor 1.
+′
+If Λ is given as a sublattice of Zm with the standard inner product, for some m′ ≥ m,
+as the q-ary lattices of LWE and SIS are, then m linearly independent vectors among
+′
+the orthogonal projections to ΛQ of the standard basis vectors of Zm form a full-rank
+set in Λ♯ of norm at most 1, and a point of Λ at distance less than 12 from a point t, if
+there is one, is obtained by rounding the coordinates of t. In this case the classical
+polynomial-time sampler of [BLP+ 13, Lemma 2.3] (in the version for quadratic forms
+of [DvW22, Lemma 2.9]), applied to the basis of Λ♯ that the algorithm of Lemma A.1
+computes from this full-rank set, samples from DΛ♯ ,s,c for all s ≥ (ln(2m + 4)/π)1/2 ,
+hence for all s for which Σ = s2 satisfies (Width). Moreover, the indecomposable
+′
+unimodular summands of Λ are the lattices Ze for the standard basis vectors e of Zm
+′
+that lie in Λ: a unimodular lattice P that is contained in the integral lattice Zm is an
+′
+′
+orthogonal summand of Zm , because the orthogonal projection onto PQ maps Zm
+′
+into P ♯ = P ; and every orthogonal summand of Zm is generated by standard basis
+′
+vectors (Proposition 2.3(c) and (d) for J = Zm ).
+
+1.2
+
+Informal outline of the proof
+
+Class states
+Let J be an integral lattice of rank r, and let u ∈ J be a vector of norm one. The reflection
+y 7→ y − 2 b(y, u) u is an isometry h of J with
+(h − 1)J ♯ ⊆ 2J.
+The isometries h of J with this property, that is, those that act trivially on J ♯ /2J, form an
+elementary abelian 2-group, which is determined in Proposition 2.3. By Minkowski’s lemma
+(Proposition 2.1), an isometry h of J ♯ with (h − 1)J ♯ ⊆ 4J ♯ is the identity. If two bases of
+17
+
+Appendices
+A
+
+Lattices, Gaussian masses and quantum circuits
+
+This appendix contains the representation of lattices (Appendix A.1), bounds for Gaussian
+masses (Appendix A.2), the conventions on quantum circuits (Appendix A.3) and the
+preparation of Gaussian states (Appendix A.4). All numbers in the inputs and outputs of
+algorithms are rational.
+
+A.1
+
+Bases
+
+A lattice is given by the Gram matrix of its form b on a basis; vectors are given by
+coordinates, and other lattices in the same space by bases. Duals, sums, intersections,
+kernels of homomorphisms and Hermite and Smith normal forms can be computed in
+polynomial time [Sto00, p. 71 and Propositions 6.3, 6.6 and 8.10]. By ṽi we denote the
+Gram–Schmidt vectors of a family (vi ). A basis (ei ) is size-reduced if |b(ei , ẽj )| ≤ 12 b(ẽj , ẽj )
+for all j < i.
+Lemma A.1 (Basis from a full-rank set). There is a polynomial-time algorithm that, given
+the Gram matrix of a basis of a lattice L and a full-rank set (vi ) in L, of at most β bits in
+total, computes a basis (ei ) of L with ∥ẽi ∥ ≤ ∥ṽi ∥ for all i. This basis is size-reduced, and
+its Gram matrix has poly(β) bits.
+Proof. Using Hermite normal forms, one computes a basis (ei ) of L such that e1 , . . . , ei
+is a basis of L ∩ (Qv1 + · · · + Qvi ) for every i. Modulo Qv1 + · · · + Qvi−1 the vector vi is
+a nonzero integral multiple of ei ; so ṽi is the same multiple of ẽi . One then applies size
+reduction to this basis, an operation that does not change the ẽi ; the Gram matrix of the
+size-reduced basis has poly(β) bits, as ∥ei ∥2 ≤ i maxj ∥vj ∥2 and the denominators of its
+entries divide the common denominator of the given Gram matrix.
+For lattices that are given by bases the first assertion of Lemma A.1 is [GPV08, Lemma 2.1],
+where it is attributed to Micciancio and Goldwasser.
+
+A.2
+
+Gaussian masses
+
+Notation
+• A Euclidean lattice is a discrete subgroup L of a Euclidean space LR over R that spans
+LR ; the inner product ⟨·, ·⟩ need not be rational on L, and every lattice in the sense of
+Definition 1.2 is a Euclidean lattice. The dual lattice of L is L∗ = {y ∈ LR : ⟨y, L⟩ ⊆ Z},
+its determinant (covolume) is det L, and for L ̸= 0 its first minimum λ1 (L) is the least
+norm of a nonzero vector of L.
+• For s > 0 let ρs (y) = exp(−π∥y∥2 /s2 ) be the Gaussian function of width s, and for
+P
+countable Z ⊆ LR let ρs (Z) = y∈Z ρs (y) be the Gaussian mass of Z.
+• The discrete Gaussian DL,s,c of width s and center c ∈ LR is the distribution on L with
+probabilities proportional to ρs (y − c); and DL,s = DL,s,0 (compare Definition 1.3).
+In this subsection L is a Euclidean lattice of rank m; in Section 7 its inner product may
+differ from the integral form b.
+
+247
+
+Proof. Let e be a unit vector that is orthogonal to the subspace, and B the operator that
+multiplies e by 2−1/2 and fixes the vectors orthogonal to e. As ∥B −1 y∥2 = ∥y∥2 + ⟨y, e⟩2 ,
+the expectation of exp(−π⟨y, e⟩2 /ς 2 ) is ρς (B −1 M )/ρς (M ). The probability that y lies in
+the subspace is at most this expectation. By (Poisson), ρς (M ) ≥ ς r / det M and
+ρς (B −1 M ) = 2−1/2 ς r (det M )−1 ρS ′ (M ∗ )
+
+for the form S ′ (z, z) = ς 2 ∥Bz∥2 .
+
+Hence the ratio ρς (B −1 M )/ρς (M ) is at most 2−1/2 1 + ρS ′ (M ∗ \ 0) .
+For the inner product
+Tr(S ′−1 b) = (r + 1)/ς 2 and ∥S ′−1 b∥ = 2/ς 2 ,
+√ b of MR we have
+√
+1/2
+≤ r + 5. Hence Lemma A.5, for M ∗ , S ′ ,
+and for x = 4 we have r + 1 + (2x · 2)
+λ0 = λ1 (M ∗ ) and x = 4, gives ρS ′ (M ∗ \ 0) ≤ 2 e−4 ; and 2−1/2 (1 + 2 e−4 ) ≤ 43 .
+
+
+Lemma A.7 is [Reg09, Lemma 3.15] with a hypothesis on λ1 (M ∗ ) in place of the hypothesis
+on the smoothing parameter (Definition 11.3), and with a different constant; compare
+Lemma A.6(b). The lemma of [Reg09] goes back to Micciancio and Regev (conference
+version of [MR07]; see [Reg09, Section 3.3]).
+
+A.3
+
+Quantum circuits
+
+Definition A.8 (Circuits, algorithms, steps). We fix a finite set of gates with algebraic
+entries, closed under inverses, that contains the NOT, Hadamard, controlled Hadamard,
+controlled-NOT and Toffoli gates and the gate diag(1, 1, 1, e2πi/16 ) and is universal in the
+following sense: for every n ≥ 1 the gates of the set, applied to n qubits, generate a subgroup
+of the unitary group of (C2 )⊗n whose image in the projective unitary group is dense.
+• A circuit is a finite sequence of gates from this set and of measurements of single
+qubits in the computational basis; these gates and measurements are its elementary
+operations. It may have an input register, which contains a bit string and is used
+only as a control. It may have an output register; the output of the circuit is then
+the outcome of a measurement of this register in the computational basis at the end.
+All qubits outside the input register start in the state |0⟩, and a measured qubit is
+afterward used only as a control. The size of a circuit is its number of elementary
+operations; a circuit without measurements is unitary; and C ◦ is the unitary circuit
+obtained from a circuit C by omitting the measurements.
+• A quantum algorithm is a classical randomized algorithm on a random access machine
+that may construct circuits, execute them on fresh qubits and use the outcomes. A
+quantum algorithm is Las Vegas if it terminates with probability one and its output
+is always correct. The steps of a quantum algorithm are its bit operations, including
+those for the construction of the circuits, and the elementary operations of these
+circuits; its number of qubits is the largest number of qubits of these circuits.
+• Let β be an integer, and let a list of rational numbers of at most β bits each be given;
+the integer β and these numbers are called parameters. A uniform family of circuits
+assigns to every choice of the parameters a circuit that reads its input, of at most β
+bits, from its input register, and whose elementary operations are computed one after
+the other, in poly(β) steps each, by a fixed algorithm that is given the parameters. A
+uniform circuit with given parameters is the circuit that a uniform family of circuits
+assigns to these parameters; in a statement on uniform circuits the family does not
+depend on the values of the parameters.
+In contrast to a polynomial-time uniform family in the usual sense, which has one circuit
+for each input length, a uniform family of circuits is indexed by the parameters, and the
+250
+
+size of its circuits need not be polynomial in β. Quantum random access to classical or
+quantum memory is not among the elementary operations. As measured qubits are used
+only as controls, the outcomes of the measurements of C, together with the output of C,
+have the same joint distribution as the outcomes of a measurement of the same qubits and
+of the output register at the end of C ◦ (principle of deferred measurement).
+The bounds for quantum algorithms also hold, with other absolute constants, if the set
+of gates is replaced by the set that consists of the NOT, Hadamard, controlled-NOT and
+Toffoli gates and the gates diag(1, i) and diag(1, e2πi/8 ). In fact, the inverses of these six
+gates and the controlled Hadamard gate are products of a bounded number of them; the
+proof of Fact A.10 applies to them; and the gate diag(1, 1, 1, e2πi/16 ), which is used only in
+the quantum Fourier transform of Definition 37.4, can be replaced by a phase shift (see the
+paragraph after the proof of Theorem 37.13). Conversely, each of the six gates is a product
+of a bounded number of gates of the set fixed in Definition A.8, applied to its qubits and
+one further qubit.
+Convention A.9 (Circuits).
+• (Independence) Every execution of an algorithm uses fresh random bits and fresh qubits.
+Hence every bound for the probability of an event in one execution holds conditionally
+on the results of all preceding computations. To condition on an execution means to
+condition on its input, its random bits and the outcomes of its measurements.
+• (Superposition) The sequence of elementary operations of a uniform circuit C does
+not depend on its input, so that the circuit C ◦ and its inverse can be applied to
+superpositions of inputs. Accordingly, a list in a uniform circuit has a fixed number of
+entries of fixed length, some of which may be empty, and case distinctions are carried
+out by operations that are controlled by the contents of registers. A list is sorted if its
+entries are in the lexicographic order of the bit strings that represent them.
+• (Classical computations) Except in Lemma 13.1, every function of the input or of
+the outcomes that is used in the description of a circuit is computed by this circuit
+(Fact A.10(a)) into qubits used only as controls, and uncomputed afterward. The
+functions that occur are computed by deterministic algorithms in time polynomial
+in the bit length of the input: Hermite and Smith normal forms [Sto00] and the
+other computations with lattices listed in Appendix A.1, Gram–Schmidt vectors,
+size reduction, remainders, products and inverses of matrices, echelon forms over F2 ,
+approximations of exp, of sin, of square roots and of angles, comparisons of rational
+numbers, tests of integrality, and lexicographic sorting of bit strings.
+• (Distances) Distances between vectors of a Hilbert space are taken in its norm, and
+distances between operators in the operator norm on the subspace on which the ancilla
+qubits are in the state |0⟩; distances between distributions are statistical distances.
+States, and operators that are approximated by circuits, are compared up to a global
+phase, that is, a scalar of absolute value one; ancilla qubits that begin and end in the
+state |0⟩ are omitted.
+• (Registers) Registers for integers have polynomially many qubits, and this number is
+chosen such that all integers in the supports of the prepared states are represented.
+P
+A vector such as z∈Zm αz |z⟩ lies in the Hilbert space with basis (|z⟩)z∈Zm , and the
+Hilbert space of a register is identified with the subspace spanned by the |z⟩ that are
+represented in it.
+
+251
+
+• (Input) A circuit takes objects as input if it depends on them only by reading them
+from its input register or, as part of a larger circuit, from qubits that the larger circuit
+has computed.
+Fact A.10 (Reversible computation, by the method of [Ben73]; rotations [vMW12, Theorem 4.3]).
+(a) A function F on bit strings of a fixed length that a deterministic algorithm computes
+in time T , where T is at least this length and the bit length of a description of the
+algorithm, can be computed by a unitary circuit of size poly(T ) that maps |t⟩|0⟩|0⟩
+to |t⟩|F (t)⟩|0⟩. If F is a bijection and F −1 can be computed in time T as well, by
+an algorithm whose description has at most T bits, there is a unitary circuit of size
+poly(T ) that maps |t⟩|0⟩ to |F (t)⟩|0⟩. These circuits depend only on the algorithms,
+on the length of the bit string t and on T , and they can be constructed from these data
+in time poly(T ).
+(b) A rotation of a qubit, or a phase shift, by the angle 2πk/2j , where the integer 0 ≤ k < 2j
+is contained in a register, can be carried out within ε by a unitary circuit of size
+poly(j, log(1/ε)). This circuit can be constructed from j and ⌈log(1/ε)⌉ in time
+poly(j, log(1/ε)).
+(c) If two unit vectors are within ε of each other, the outcome distributions of any
+measurement on them are within statistical distance ε of each other.
+Proof. In (a) the second assertion follows from the first: compute F (t) into a second register,
+apply the inverse of the circuit that computes t = F −1 (F (t)) from F (t), and exchange the
+contents of the two registers. In (b) the operation is the identity if j = 0, and for j ≥ 1 it
+is a product of j rotations or phase shifts by fixed angles, each controlled by one bit of k;
+each of them has the form U XU −1 X, where X is a NOT gate that is controlled by this
+bit and U acts on the target qubit of X. For a rotation, U ∈ SO(2) is the rotation of the
+qubit by half the angle. For a phase shift by the angle α, U is the operator diag(eiα , 1)
+on an ancilla qubit in the state |0⟩; if the phase shift is applied to the state |1⟩ of a qubit,
+this qubit is a second control of X. The operator U is approximated within ε/(2j), up
+to a global phase, by a circuit on one qubit of size poly(log(j/ε)), by the Solovay–Kitaev
+theorem in the form of [vMW12, Theorem 4.3], and U −1 by the inverse circuit; so each of
+the j factors is approximated within ε/j. In (c), for unit vectors Φ and Ψ the statistical
+distance is at most (1 − |⟨Φ, Ψ⟩|2 )1/2 ≤ (2 − 2 Re⟨Φ, Ψ⟩)1/2 = ∥Φ − Ψ∥.
+
+A.4
+
+Gaussian states
+
+Lemma A.11 (Gaussian states). Let (ei ) be a basis of a lattice L of rank m ≥ 1 in a
+Euclidean space, with rational Gram matrix, and let ẽi be its Gram–Schmidt vectors. Let
+2
+0 < ε ≤ 12 , and let a, s > 0 be numbers with rational squares such that e−πa ≤ 1/(24m) and
+s ≥ a∥ẽi ∥ for all i; let the Gram matrix, a2 , s2 and ε have at most β bits in total. Then
+there is a unitary circuit that takes the Gram matrix and s2 as input, maps |0⟩ to within
+2
+5m e−πa + ε of
+X
+1/2
+P
+DL,s i zi ei
+|z⟩ ⊗ |0⟩,
+m
+z∈Z
+
+and can be constructed from m, β, ε and a2 in poly(β, a2 , log(1/ε)) steps.
+The circuit is a quantum analogue of Klein’s sampler [Kle00, GPV08], as in [Bra18,
+Lemma 2.15] and [LMZ23, Section 5.2.1]; the state of the register of each coordinate
+is prepared by the method of [GR02]. See also [dBF25, Section 6], where the numbers of
+252
+
+
