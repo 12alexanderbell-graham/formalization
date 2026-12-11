@@ -1,0 +1,586 @@
+Public-key encryption from GapSVP within Õ(n), classically:
+an adaptive reduction to decision LWE
+in dimension kn with exponential modulus
+Anthropic
+November 2026
+
+Abstract
+We give two classical reductions from GapSVP in rank n to decision LWE in
+dimension kn, k ≤ nO(1) , with noise rate α ≥ n−O(1) and modulus q ≥ 2n/2 /α, for
+the approximation factor Õ(k n α−1/k ) in place of Õ(n/α); the case k = 1 is due to
+Peikert for search LWE and to Peikert, Regev and Stephens-Davidowitz for decision
+LWE with an arbitrary modulus. Our reductions run in time nO(k) and nO(1) (log n)O(k) ,
+times a polynomial in the input length. Consequently, Regev’s encryption scheme with
+modulus 2n in dimension kn, with suitable parameters and negligible decryption error,
+is IND-CPA secure against classical probabilistic polynomial-time algorithms, unless
+such an algorithm solves GapSVP in infinitely many ranks n within n1+1/k+o(1) for
+fixed k, or within n (log n)3/2+δ for δ > 0 and suitable k = Θ(log n/ log log n). For
+public-key encryption, published polynomial-time reductions from GapSVP achieve
+the factors Õ(n2 ) classically and Õ(n1.5 ) quantumly; finding reductions to LWE with
+smaller factors is part of an open problem stated by Bennett. Combined with the
+reductions of Brakerski, Langlois, Peikert, Regev and Stehlé, the second reduction shows
+2
+that, for c, δ > 0, decision LWE in a suitable dimension n′ = Θ(n
+√ log n/ log′log n),
+−c
+with efficiently computable noise rate n ≤ β < 1 and modulus 2 nn′ /β ≤ q ≤ 2n ,
+including polynomial moduli, is classically at least as hard as√GapSVP in rank n
+within n (log n)3/2+δ . The first reduction also applies, within Õ(k n α−1/k ), to the gap
+problem for the minimum of det(U )1/ rk U over sublattices U ̸= 0 of a lattice.
+
+1
+
+Introduction
+
+1.1
+
+Main results
+
+By published polynomial-time reductions, public-key encryption can be based on the
+hardness of GapSVP within an approximation factor Õ(n1.5 ) for quantum algorithms
+[Reg09], and within Õ(n2 ) for classical ones [Pei09]; here Õ hides factors (log n)O(1) . In
+these papers, GapSVP in rank n within Õ(n/α) is reduced to the search version of learning
+√
+with errors (LWE) in dimension n with modulus q at noise rate α, for αq > 2 n [Reg09,
+Theorem 1.1] and for q ≥ 2n/2 [Pei09, Section 1.1], respectively; both reductions extend to
+the decision version, without algebraic restrictions on the modulus [PRSD17, Section 1.1].
+The encryption schemes require α ≈ n−1/2 for the polynomial moduli of [Reg09], and
+α ≈ n−1 for the exponential moduli of [Pei09]. Finding reductions to LWE with smaller
+approximation factors is part of [Ben23, Open Problem 4.1].
+Definition 1.1. (a) Let nd(U ) = det(U )1/ rk U be the normalized determinant of a lattice
+U ̸= 0, where det(U ) is the volume of (span U )/U , the square root of the determinant
+of the Gram matrix of a basis. Let the minimum normalized determinant ndmin (L)
+1
+
+be the minimum of nd(U ) over the sublattices U ̸= 0, of all ranks, of a lattice L; it is
+denoted by τ (L) in [Dad19, Definition 2.2].
+(b) For γ ≥ 1, GapSVP in rank n within γ, that is, with approximation factor γ,
+is the promise problem GapSVPγ , restricted to lattices of full rank as in [MR07,
+Definition 2.2]: given a basis of a lattice L ⊂ Qn of rank n and a rational number
+d > 0 such that λ1 (L) ≤ d or λ1 (L) > γd, decide which of the two holds; here λ1 (L)
+is the first minimum of L, the least Euclidean norm of a nonzero vector of L. A
+probabilistic algorithm solves this problem if its answer is correct with probability at
+least 23 for every such input.
+(c) LWEn′ ,m,q,α is the average-case decision version of LWE with rounded Gaussian errors,
+′
+that is, the problem of distinguishing m pairs (a, ⟨a, s⟩ + e) ∈ Znq × Zq from m
+′
+independent uniform pairs. Here s ∈ Znq is common to all pairs; s, the vectors a
+and the errors e are independent, s and the vectors a are uniform, and each error
+is the integer nearest to a continuous
+Gaussian of width αq, that is, with density
+
+proportional to exp −πx2 /(αq)2 ; modulo q, the errors have the distribution Ψ̄α of
+[Reg09, Section 2]. The pairs (a, ⟨a, s⟩ + e) are LWE samples with secret s; the former
+term also applies to such pairs if the secret is fixed or if the errors have another
+distribution. The number n′ is the dimension, q the modulus and α the noise rate.
+(d) A stateless oracle accepts or rejects each query with a probability that depends on
+the query only; given the query, the answer is independent of the earlier answers and
+of all other random choices. Its advantage on LWEn′ ,m,q,α is the absolute difference of
+the probabilities with which it accepts m LWE samples as above and m uniform pairs.
+A probabilistic algorithm that is run with fresh randomness on each query is a stateless
+√
+oracle. By Minkowski’s first theorem, λ1 (L)/ n ≤ ndmin (L) ≤ λ1 (L) for lattices of rank n;
+on ndmin , see Section 2.2.
+Theorem 1.2. For every c ≥ 1 there are a number C and a probabilistic algorithm with
+the following property. Let n ≥ 3, q ≥ 2 and k, m, p ≥ 1 be integers, and
+√ 0 < α < 1 with
+rational α2 , such that k, m, p, 1/α ≤ nc and αq ≥ 2n/2 ; put T0 = ln n + k ln ln n. Given
+these numbers, a basis of a lattice L ⊂ Qn of rank n, a rational d > 0 and a stateless oracle
+with advantage at least 1/p on LWEkn,m,q,α , the algorithm decides, with probability at least
+2
+3 , whether
+√
+λ1 (L) ≤ d
+or
+λ1 (L) > C k n T0 (T0 /α)1/k d,
+in time n (ln n)k
+
+C
+
+, times a polynomial in the bit length of the input.
+
+Theorem 1.3. For every c ≥ 1 there are a number C and a probabilistic algorithm
+√ with
+the following property. Let the numbers be as in Theorem 1.2, but with T0 = ln n + k ln n.
+Given the same input and the same oracle, the algorithm decides, with probability at least 23 ,
+whether
+√
+ndmin (L) ≤ d
+or
+ndmin (L) > C kn T0 (T0 /α)1/k d,
+in time nCk , times a polynomial in the bit length of the input.
+Theorem 1.3 is proved by the first reduction (Section 6), and Theorem 1.2 by the second reduction (Section 7). Theorem 1.3 implies Theorem 1.2 for bounded k. For all k, Theorem 1.3
+and the inequalities between λ1 and ndmin above give the assertion of Theorem 1.2 with the
+number T0 and the running time of Theorem 1.3. The second reduction decides whether
+√
+λ1 (L) ≤ d or ndmin (L) > γd (Theorem 7.15), for a number γ such that n γ is at most
+2
+
+the approximation factor of Theorem 1.2; the promise ndmin (L) ≤ d is sufficient in place of
+λ1 (L) ≤ d if ndmin is multiplicative on tensor products of lattices, a question of Bost [BC13,
+Problem 1.3 and paragraph 1.7] (Remark 7.17). For k = 1, the approximation factors
+are those of the reductions to search LWE in [Pei09, CDLP13], up to logarithmic factors.
+Up to logarithmic factors, the case k = 1 of Theorem 1.2 is due to [Pei09] and [PRSD17,
+Section 1.1]; for suitable moduli with polynomially bounded prime factors, including powers
+of 2, it follows from [Pei09] and the search-to-decision reductions of [Pei09, Lemma 3.6] and
+[MP12, Theorem 3.1]. For discrete Gaussian errors, see [ABB+ 23, Theorems 5.2 and 5.3],
+where smaller moduli are also allowed, with a trade-off between the modulus and the running
+time. The problem in Theorem 1.3 is a gap version of the densest sublattice problem of
+[Dad19, Definition 4.1], a search problem, which asks for a sublattice U ̸= 0 of L with
+nd(U ) ≤ γ ndmin (L); for some γ = O(log n), such a sublattice is found by a probabilistic
+algorithm in time 2O(n) [Dad19, Theorem 2.3]. If 0 < ε ≤ 12 and ln(1/ε) ≤ (log n)O(1) ,
+then ndmin (L) is the reciprocal of the smoothing parameter ηε of the dual lattice, up to
+a factor (log n)O(1) (for ε = 12 , see [RSD24, Section 1]); so Theorem 1.3 also applies to
+the approximation of this parameter (Corollary 8.4). Up to logarithmic factors, the case
+k = 1 of Corollary 8.4, for search LWE and with the conditions on ε that are stated at
+the end of Section 8.3, is due to [CDLP13, Theorem 5.5]. If λ1 (L) ≤ d in Theorem 1.2, or
+ndmin (L) ≤ d in Theorem 1.3, the output is correct with probability at least 23 for every
+stateless oracle, without a hypothesis on its advantage; this is part (a) of Theorem 7.15 and
+of Theorem 6.3, respectively, which hold for general parameters (Remark 7.16).
+Corollary 1.4 (Encryption). Let c ≥ 1. For n ≥ 4 let q = 2n , let k = k(n) ≥ 1 be
+√
+an integer, m = (kn + 1) n + 2n and α = 1/(8 ⌈log2 n⌉ m), and consider the scheme of
+[Reg09, Section 5] in dimension kn with these parameters (Definition 8.1). Suppose that
+a probabilistic polynomial-time adversary has advantage at least n−c against its IND-CPA
+security, for infinitely many n. Then there are a number C and a probabilistic polynomialtime algorithm that solves the following problem for all but finitely many of these n.
+(a) If k does not depend on n: GapSVP in rank n within C n1+1/k (ln n)1+2/k .
+(b) If k is the largest integer with ⌈log2 n⌉k ≤ nc0 , for an integer c0 ≥ 1: GapSVP in
+rank n within C n (ln n)3/2+1/c0 .
+The number C depends on c and on k or c0 only.
+The proof is in Section 8.1. For large n, the probability of a decryption error is at most
+2
+2 e−π⌈log2 n⌉ , in both parts (Lemma 8.2(a)). For k ≥ 3, the first approximation factor is below
+the factor Õ(n1.5 ) of the quantum reduction; in the second part, k = Θ(log n/ log log n),
+and the factor is that for collision-resistant hash functions [MR07], up to logarithmic
+factors. Under hardness against classical algorithms of time 2εn , with a constant ε > 0, the
+factor Õ(n) for encryption is achieved in [ABB+ 23, Theorem 5.3]. Table 1.1 collects the
+approximation factors for encryption; see also Section 1.3. Together with the reductions of
+[BLP+ 13], Theorem 1.2 gives the following statement, which includes polynomial moduli
+(Corollary 8.3). Let c, δ > 0. There is a dimension n′ = Θ(n2 log n/√
+log log n), which depends
+on n, c and δ, with the following property. Let n−c ≤ β < 1 and 2 nn′ /β ≤ q ′ ≤ 2n , where
+β 2 and q ′ can be computed from n in polynomial time. Then decision LWE with rounded
+Gaussian errors in dimension n′ , with noise rate β and modulus q ′ , is at least as hard as
+GapSVP in rank n within n (log n)3/2+δ . The reduction is carried out by a probabilistic
+polynomial-time oracle Turing machine.
+Remark 1.5 (The reverse Minkowski theorem). The proofs use the reverse Minkowski
+theorem (Fact 2.3) for lattices of rank at most n2 , in Lemmas 3.9 and 4.6. A reverse
+3
+
+Source
+
+Reduction
+
+Dimension
+
+Modulus
+
+Factor
+
+[Reg09]
+[Pei09]
+Corollary 1.4(a)
+Corollary 1.4(b)
+
+quantum
+classical
+classical
+classical
+
+n
+n
+kn, k fixed
+
+n log n
+Θ log
+log n
+
+polynomial
+exponential
+2n
+2n
+
+Õ(n1.5 )
+Õ(n2 )
+C n1+1/k (ln n)1+2/k
+C n (ln n)3/2+1/c0
+
+Table 1.1: Approximation factors of polynomial-time reductions from GapSVP in rank n to breaking
+the IND-CPA security of public-key encryption. In the last two rows, C depends on k or c0 and on
+the exponent c in the lower bound n−c for the advantage of the adversary.
+
+√
+Minkowski theorem with a bound of the order log r in place of 10 (ln r + 2), for lattices of
+rank r, is proved in [LRR26, Theorem 1.7]; as noted in [LRR26, p. 3], such a bound also
+follows from the method of [RSD24] and recent bounds for the mean
+√ width of convex bodies
+[Biz26, PP26]. With such a bound, ln n could be replaced by ln n in the number T0 of
+Theorems 1.2 and 1.3, and the exponent 32 + 1/c0 of Corollary 1.4 by 1 + 1/c0 .
+Limitations. For polynomial moduli,
+the dimension n′ is n2+o(1) , as in [BLP+ 13], and the
+√
+width of the errors is at least 2 nn′ = (n′ )3/4+o(1) ; in Theorems 1.2 and 1.3, the modulus
+is exponential because the discrete Gaussian samples are drawn with an LLL-reduced basis.
+In Corollary 1.4, public keys have about k 2 n4 bits. Stateful oracles and search problems on
+lattices, such as the shortest independent vectors problem, are not treated; for quantum
+reductions from such problems to LWE see [Ant26a, Theorem B] and [Ant26b, Theorem C].
+
+1.2
+
+Outline of the proof
+
+√
+We argue informally, and omit constant and logarithmic factors and powers of k, as well as
+small errors in distributions and probabilities. Let d = 1, Λ = L and K = Λ∗ , and let γ be
+the approximation factor of Theorem 1.3. The two cases of Theorem 1.3 are ndmin (Λ) ≤ 1
+and ndmin (Λ) > γ.
+The case k = 1
+For k = 1, our reduction is close to those of [Pei09, CDLP13], which use an oracle for
+search LWE; for decision oracles, see [PRSD17, Lemma 5.4]. The reduction of [Pei09] runs
+the Goldreich–Goldwasser protocol [GG00], and that of [CDLP13] the Gaussian Goldreich–
+Goldwasser protocol [CDLP13, Algorithm 1]; in both, an algorithm for bounded distance
+decoding, which uses the oracle for search LWE, takes the place of the prover ([Pei09,
+Section 1.3.2], [CDLP13, Section 1.1]). Our reduction chooses x ∈ Rn , draws a Gaussian
+vector X ∈ Rn of width 1 with mean x, and gives the oracle pairs
+y0 mod qK, ⟨X + v, y0 ⟩ + noise mod q ,
+
+
+y0 ∼ DK,σ0 ,
+
+with one uniformly random v ∈ Λ/qΛ; here DK,σ0 is the discrete Gaussian distribution
+of width σ0 on K. Up to normalization, these are the pairs (12) in the proof of [Reg09,
+Lemma 3.11], for the target vector X + v, which is there assumed to be close to Λ. As
+⟨v, y0 ⟩ ∈ Z for v ∈ Λ, the distribution of the pairs depends on X modulo Λ only.
+• If ndmin (Λ) ≤ 1, the class of X modulo Λ is uniformly distributed along a certain
+subspace. Hence the acceptance probability of the oracle does not change if a vector
+of this subspace is added to x.
+
+4
+
+exists for LWE”. Our reductions use their oracle adaptively, and the widths decrease from
+block to block within one sample; the reductions are not iterative in this sense, because the
+oracle is not used to find short vectors.
+Moduli and dimensions. For polynomial moduli, [Pei09, Theorem 3.1] gives a classical
+reduction from a variant of GapSVP with an additional promise. By the reductions of
+[LM09], the factor Õ(n2 ) for GapSVP is also achieved by the encryption scheme of [Reg04],
+which is based on the unique shortest vector problem; see [Pei09, Section 1.2.1 and Figure 1].
+In [BLP+ 13], the modulus is traded for the dimension, while the noise rate grows by
+about the square root of the dimension, and polynomial moduli are achieved classically in
+dimension n2 . In Corollary 8.3, this growth changes the approximation factor by a power of
+log n only. The quadratic loss in the dimension is discussed in [BLP+ 13, Section 1]; it is
+also present in the reduction of [ALV24, Theorem 3] from bounded distance decoding to
+search LWE in dimension 5n2 . For prime moduli, including exponentially large ones, the
+recent search-to-decision reduction for LWE of [BTV26] preserves the number of samples.
+√
+By [JC25, Section 1.2], encryption can be based on the hardness of GapSVP within Õ( n)
+for quantum algorithms of time 2o(n) , with LWE at noise rates (log n)−O(1) .
+Hybrid arguments and estimation. In [BLP+ 13, Lemma 4.9], as in [GKPV10], the oracle is
+run on inputs in which a uniform matrix is replaced by LWE samples of a smaller dimension;
+an oracle that distinguishes the two kinds of inputs solves a variant of LWE in that dimension.
+Acceptance probabilities of a decision oracle are estimated in [PRSD17], as functions of
+the noise rate, also at noise rates for which no advantage is assumed; the queries there
+are LWE samples, and bounded distance decoding is reduced to the oracle hidden center
+problem [PRSD17, Definition 4.3 and proof of Lemma 5.4]. The addition of Gaussian noise
+to LWE samples, in search of a noise rate near which the acceptance probability decreases
+noticeably, is described in [PRSD17, Section 1.3] as a first attempt; the reduction there
+increases the errors multiplicatively instead. The noise adjustment of Section 5 also adds
+noise, until additional noise changes the acceptance probability. A similar alternation of
+noise additions and lattice reduction with removals, with stored gradients as in Section 7, is
+used in [Ant26a, Section 8].
+Complexity upper bounds for
+p GapSVP. There is a constant c > 0 such that the√promise
+problem GapSVP within c n/ log n lies in coAM [GG00], and GapSVP within c n lies in
+coNP [AR05].
+
+1.4
+
+Model and organization
+
+In Theorems 1.2 and 1.3, an algorithm is a probabilistic oracle Turing machine. In Sections 3
+to 7 and in the proof of Corollary 8.3, the algorithms are described with real numbers and
+exact Gaussian samples, and Appendix A shows that rational approximations are sufficient.
+Section 2 collects facts on lattices, Gaussians and Wishart matrices. Section 3 defines
+the hybrid distributions, the distinguisher and the parameters; Table 3.1 lists the standing symbols. Section 4 proves the two invariance properties, and Section 5 treats the
+noise adjustment. Theorem 1.3 is proved in Section 6.2, and Theorem 1.2 in Section 7.4.
+Corollaries 1.4, 8.3 and 8.4 are proved in Section 8.
+
+2
+
+Preliminaries
+
+2.1
+
+Gaussians and lattices
+
+Vectors are columns, ∥·∥ is the Euclidean norm of a vector and the operator norm of a
+matrix, and ∥·∥F is the Frobenius norm. Positive semidefinite operators on a Euclidean
+7
+
+space V are symmetric by definition; Σ ⪯ Σ′ means that Σ′ − Σ is positive semidefinite.
+This is the Loewner order; inequalities between operators that are expressed in words refer
+to it. The compression of a positive semidefinite operator Σ to a subspace V ′ is the operator
+prV ′ Σ|V ′ on V ′ , where prV ′ is the orthogonal projection.
+For a positive definite operator Σ let ρ√Σ (x) = exp(−π x⊤ Σ−1 x). The Gaussian
+distribution D√Σ of squared width Σ has density det(Σ)−1/2 ρ√Σ ; its covariance is Σ/(2π),
+and for a positive semidefinite operator Σ that is not definite, D√Σ is the centered Gaussian
+distribution with this covariance. A continuous Gaussian (briefly, a Gaussian) of squared
+width Σ and with mean c is a random vector with distribution c + D√Σ ; it has width s if
+Σ = s2 I. A Gaussian that is specified by a width or a squared width, without a mean, has
+mean 0. A Gaussian matrix of width 1 has independent
+entries that are Gaussians of width
+√
+1. If Σ = s2 I, we write s in place of the index Σ, here and below, as in ρs [MR07, GPV08].
+If Σ ⪰ Σ1 , a vector with distribution D√Σ is the sum of independent vectors with
+distributions D√Σ1 and D√Σ−Σ1 . The statistical distance of two distributions is half their
+L1 distance.
+For a closed subgroup K of V that is the sum of a lattice and a subspace, and spans V,
+and for a positive definite operator Σ on V, let DK,√Σ be the probability distribution on K
+whose density with respect to the Haar measure is proportional to ρ√Σ ; its squared width is
+Σ. If K is a lattice, this is the discrete Gaussian distribution on K of squared width Σ and
+with center 0. For a center c, the function ρ√Σ is replaced by y 7→ ρ√Σ (y − c); the center is
+0 unless another one is given. The dual L∗ of a lattice L consists of the vectors w ∈ span L
+with ⟨w, v⟩ ∈ Z for all v ∈ L, and a sublattice
+U of L is primitive if U = L ∩ span U . For a
+√
+lattice L of full rank in V, we write Σ ≥ ηε (L) if
+X
+w∈L∗ \{0}
+
+exp(−π w⊤ Σw) ≤ ε;
+
+for Σ = s2 I this means that s is at least the smoothing parameter ηε (L) of [MR07].
+√
+Fact 2.1 ([MR07, Lemma 4.1], [Reg09, Claim 3.8]). Let Σ ≥ ηε (L). For every c ∈ V,
+P
+1/2 / det L with |ϑ| ≤ ε. The class modulo L of a vector
+√
+w∈L ρ Σ (w + c) = (1 + ϑ) det(Σ)
+with distribution c + D√Σ is within statistical distance 12 ε of the uniform distribution on
+V/L.
+In these references, Σ = s2 I; the map Σ−1/2 reduces the general case to Σ = I.
+Fact 2.2 ([BLP+ 13, Lemma 2.3]). There is a probabilistic polynomial-time algorithm that,
+given
+p a basis of a lattice L of rank r whose Gram–Schmidt vectors have norms at most
+1/ ln(2r + 4)/π, returns a sample from DL,1 .
+This algorithm computes with real numbers and draws exact samples from continuous
+Gaussian distributions, and the polynomial bound holds for its expected running time
+[BLP+ 13, Section 5]; for Turing machines, see Appendix A.4.
+A basis with Gram–Schmidt norms β1 , . . . , βr is Siegel-reduced (briefly, reduced) if it
+is size-reduced, that is, its Gram–Schmidt coefficients are at most 12 in absolute value,
+2
+and if it satisfies Siegel’s condition with the constant 12 : βi+1
+≥ 12 βi2 for all i < r. Every
+3
+LLL-reduced basis, with the parameter 4 , is reduced in this sense. Reduced bases can be
+computed in polynomial time, with respect to any Euclidean norm for which the given basis
+has a rational Gram matrix [LLL82, Proposition 1.26, Remark 1.38]. The reversed dual
+basis has Gram–Schmidt norms 1/βr , . . . , 1/β1 .
+
+8
+
+8.1
+
+Regev’s encryption scheme
+
+Definition 8.1 (Regev’s scheme and IND-CPA adversaries). Let n′ , m ≥ 1 and q ≥ 2 be
+integers, and α > 0. The scheme of [Reg09, Section 5] in dimension n′ , with the parameters
+m, q and α, is the following.
+′
+
+• The secret key is a uniform vector s ∈ Znq .
+• The public key consists of m LWE samples (ai , bi ) = (ai , ⟨ai , s⟩ + rd(ei )), as in the
+problem LWEn′ ,m,q,α ; here the ei are independent continuous Gaussians of width αq.
+• An encryption of a bit µ is the ciphertext
+random subset S of {1, . . . , m}.
+
+i∈S ai , µ⌊q/2⌋ +
+
+P
+
+P
+
+i∈S bi
+
+
+
+for a uniformly
+
+• A pair (a, b) is decrypted to 0 if b − ⟨a, s⟩ is closer to 0 than to ⌊q/2⌋ modulo q, and
+to 1 otherwise.
+An adversary is a probabilistic algorithm that accepts or rejects pairs consisting of a public
+key and a ciphertext. Its advantage (in the sense of IND-CPA security) is the absolute
+difference of the probabilities, for µ = 0 and for µ = 1, with which it accepts a random
+public key together with an encryption of µ under this key.
+This is the notion used in the proof of [Reg09, Lemma 5.4]; the messages are single bits. If
+acceptance and rejection are read as the guesses 1 and 0 of a uniformly random bit µ, the
+advantage is twice the absolute difference of 12 and the probability that the guess is correct.
+The next lemma is the analysis of [Reg09, Section 5] for our parameters; its proof follows
+those of [Reg09, Lemmas 5.1 and 5.4].
+Lemma 8.2 (From an adversary to an oracle). Let k ≥ 1 and n ≥ 2 be integers, l = ⌈log2 n⌉,
+√
+let q be an integer, m = ⌈(kn + 1) log2 q⌉ + 2n and α = 1/(8l m); suppose that q ≥ 8m.
+Consider the scheme for n′ = kn, m, q and α.
+(a) For each bit µ, an encryption of µ is decrypted to µ, except with probability at most
+2
+2 e−πl .
+(b) Let 1 ≤ p ≤ 2n−2 , and consider an adversary with advantage at least 1/p. The
+following procedure is a stateless oracle with advantage at least 1/(4p) on LWEkn,m,q,α :
+regard the m pairs as a public key, encrypt a uniformly random bit µ, run the adversary
+on the key and the ciphertext, and accept if and only if either it accepts and µ = 1, or
+it rejects and µ = 0.
+Proof. (a) For an encryption (a, b) of µ we have b − ⟨a, s⟩ = µ⌊q/2⌋ + z with z = i∈S rd(ei ).
+√
+P
+Given S, the number i∈S ei is a Gaussian of width at most αq m = q/(8l); so its absolute
+2
+3
+value is less than q/8, except with probability at most 2 e−πl . Then |z| < q/8 + m/2 ≤ 16
+q,
+and hence 2|z| < ⌊q/2⌋. Modulo q, the number µ⌊q/2⌋ + z is at distance |z| from µ⌊q/2⌋,
+and at distance at least ⌊q/2⌋ − |z| > |z| from (1 − µ)⌊q/2⌋.
+(b) Let pµ be the probability that the adversary accepts a public key together with an
+encryption of µ. On the m LWE samples of the problem LWEkn,m,q,α , which are distributed
+as a public key, the procedure accepts with probability 12 p1 + 12 (1 − p0 ), which differs
+from 12 by 12 |p1 − p0 | ≥ 1/(2p). Let the m pairs be uniform. By a special case of the
+leftover hash lemma [Reg09, Claim 5.3], for the group Zkn+1
+, the expectation over the
+q
+P
+pairs of the statistical distance of i∈S (ai , bi ) from the uniform distribution is at most
+(q kn+1 /2m )1/2 ≤ 2−n . Thus, for both values of µ, the pairs together with the ciphertext are
+within statistical distance 2−n of the pairs together with an independent uniform element;
+hence the procedure accepts with a probability that differs from 12 by at most 2−n . Its
+advantage is at least 1/(2p) − 2−n ≥ 1/(4p).
+P
+
+36
+
+Proof of Corollary 1.4. The constants C in this proof depend on c and on k or c0 only. We
+may suppose that c is an integer, and that n is so large that αq ≥ 2n/2 , q ≥ 8m and
+nc ≤ 2n−2 . We apply Theorem 1.2, with ⌈4nc ⌉ in place of p, to the oracle of Lemma 8.2;
+here k, m, 1/α and ⌈4nc ⌉ are bounded by a power of n.
+In part (a), k is fixed; so T0 ≤ C ln n and 1/α ≤ Cn ln n. In part (b), let l = ⌈log2 n⌉;
+then (ln n)k ≤ lk ≤ nc0 , and the running time is polynomial in n. As k ≤ c0 (log2 n)/ log2 l,
+we have k ln ln n ≤ C ln n, T0 ≤ C ln n and T0 /α ≤ Cn(ln n)3 . As lk+1
+> nc0√
+, we have
+√
+1/k
+(1/c
+)(1+1/k)
+1/k
+1/k
+1/c
+0
+0
+n
+≤l
+, and l
+is bounded; so (T0 /α)
+≤ C(ln n)
+, and k ≤ C ln n.
+By Lemma 8.2, part (a) of Corollary 1.4 also follows from Theorem 1.3. A public key
+consists of m = kn2 + 3n pairs of (kn + 1) n bits each, about k 2 n4 bits in all.
+
+8.2
+
+Polynomial moduli
+
+The reductions of [BLP+ 13] are described with real numbers and exact Gaussian samples.
+The algorithm of Corollary 8.3 runs the Turing machine of Theorem 1.2; each query of
+this machine is answered by means of random maps, which do not depend on the lattice,
+and of calls to the given oracle. In these maps, rational approximations are sufficient, by
+Lemma A.5. Up to a division by the modulus, the LWE samples in [BLP+ 13, Section 2.3] are
+pairs whose noise is not rounded; the reductions of that paper that we use are transformation
+reductions: they apply a random map to their input, and run the given algorithm on the
+result.
+Corollary 8.3 (Polynomial moduli). Let c > 0 and c′ ≥ 0 be real numbers and c0 ≥ 1 an
+integer. For n ≥ 4 let k be the largest integer with ⌈log2 n⌉k ≤ nc0 , and let n′ = (kn + 3) n;
+′
+for all sufficiently large n, let q ′ ≤ 2n and√m′ ≤ nc be positive integers and β a number
+with rational β 2 , n−c ≤ β < 1 and βq ′ ≥ 2 nn′ , such that q ′ , m′ and β 2 can be computed
+from n in polynomial time. There is a probabilistic polynomial-time oracle Turing machine
+′
+that, for all sufficiently large n and for every stateless oracle with advantage at least n−c
+on LWEn′ ,m′ ,q′ ,β , solves GapSVP in rank n within
+C n (ln n)3/2+(1+c)/c0 ,
+with a constant C that depends on c, c′ and c0 only.
+√
+′
+Proof. Let q = 2n , α = β/ 20n′ , and let p = n⌈c ⌉ . Let m∗ be the number of Definition 3.5
+for m′ in place of m, and m = n′ +m∗ . We may suppose that n is large; so αq ≥ 2n/2 ≥ 16 m2 .
+The oracles. Consider the distinguisher of Definition 3.5 for the given oracle, and with kn + 3,
+′
+m′ , q ′ , β in place of k, m, q, α. Samples (a, ⟨a, s⟩ + e) with a fixed vector s ∈ Zn , uniform
+′
+a ∈ Znq′ and Gaussians e of width β ′ q ′ , for a number 0 < β ′ ≤ β, arise from samples with
+distribution Rkn+3 (β ′2 q ′2 ) by multiplication by an element of U; so, by Lemma 3.6 and its
+proof, the distinguisher accepts them with probability at least 78 , and uniform samples with
+probability at most 18 . For i = 1, 2, 3, the oracle Oi , given m pairs in Zkn
+q × Zq , proceeds
+as follows, with real numbers and exact samples, and rejects if the random map in step 2
+aborts.
+1. Add independent uniform elements of [− 21 , 12 ) to their last entries.
+2. Apply the random map of the i-th reduction of [BLP+ 13, Theorem 4.1], for m samples,
+the dimensions kn and n′ , the modulus q, the noise rate α and the parameters
+ε = δ = 2−n there.
+
+37
+
+A
+
+Implementation on Turing machines
+
+In Sections 3 to 7, the algorithms compute with real numbers and draw exact Gaussian
+samples, as in [Reg09, Pei09]; so do the oracles Oi in the proof of Corollary 8.3. In this
+appendix, a machine is a probabilistic oracle Turing machine with a tape of independent
+uniform random bits and a tape for queries; a call to the oracle is one step. Integers are
+written in binary and rational numbers as fractions, and α is given by the rational number
+α2 ; the bit length of the input is its number of bits.
+Proposition A.1 (Implementation). There are probabilistic oracle Turing machines, in
+place of Algorithms 6.2 and 7.14, for which the assertions of Theorems 6.3 and 7.15 hold
+for L ⊂ Qn and rational d, and whose running time is polynomial in m∗ , 1/ε and the bit
+length of the input.
+Let n∗ be the sum of m∗ , 1/ε and the bit length of the input. By (Large rank) and the
+definition of ε, the numbers n, k, R, M , 1/θ1 and, in Section 7, h and W are at most a
+power of n∗ . The numbers r∗ , M , ε, T , s, α̂, g, J, h, W and the condition (Large rank),
+for integers C1 and C2 , are determined by comparisons of rational numbers, as ε is a power
+of 2; for instance, g is the least power of 2 with g 2k α̂2 n ≥ (8T s)2 , and M the least one
+with 4M ≥ (16/α2 )C1 nk . The widths are products of q and powers of 2, and F 2 = 9q 2 T 2 /n.
+The precision ν is the value at n∗ of a fixed polynomial of sufficiently large degree.
+
+A.1
+
+Rational linear algebra
+
+Sums, products, inverses and determinants of rational matrices can be computed in polynomial time [Sch86, Section 3.3], and so can the LDL⊤ decompositions A = U ⊤ diag(δl ) U
+of positive definite matrices, with upper unitriangular U ; here δl is the square of the l-th
+Gram–Schmidt norm of the standard basis with respect to the norm c 7→ (c⊤ Ac)1/2 . Replacing δl by the square of a rational number, one gets a rational matrix E = U ⊤ diag(rl )
+such that EE ⊤ approximates A from below, up to a relative error of at most 2−ν . The
+conditions A ⪰ 0 and A ≻ 0 can be decided exactly, by Gaussian elimination.
+A symmetric matrix A of size r is diagonalized approximately by Jacobi’s method: the
+Jacobi rotation that annihilates an off-diagonal entry of largest absolute value multiplies
+the sum of the squares of the off-diagonal entries by at most 1 − 2/(r(r − 1)); so O(r2 (ν +
+ln(1 + ∥A∥))) rotations are sufficient, and if the rotations and the matrices are rounded to
+multiples of 2−2ν , the total error is of the order of the sum of the rounding errors, because
+orthogonal maps preserve norms. This gives an approximately orthogonal matrix V such
+that V ⊤ AV is diagonal up to errors of at most 2−ν/8 , if ln(1 + ∥A∥) is at most a power of
+n∗ . It provides approximations of the eigenvalues, of the positive semidefinite square root
+(because ∥S − S ′ ∥2 ≤ ∥S 2 − S ′2 ∥ for positive semidefinite matrices S and S ′ ), and of the
+positive part, which is the closest positive semidefinite matrix in the Frobenius norm and is
+therefore a 1-Lipschitz function of the matrix in this norm.
+A reduced basis with respect to a rational positive definite quadratic form can be
+computed in polynomial time [LLL82, Proposition 1.26, Remark 1.38]. Let b1 , . . . , bf be
+P
+such a basis, with Gram–Schmidt norms βi . Then, as is well known, ∥bi ∥2 ≤ βi2 + 14 l<i βl2 ≤
+2i−1 βi2 ; and for linearly independent vectors x1 , . . . , xf of the lattice,
+∥bi ∥ ≤ 2(f −1)/2 maxj ∥xj ∥,
+
+(A.1)
+
+because some xj is not contained in the span of b1 , . . . , bi−1 , so that ∥xj ∥ ≥ minl≥i βl ≥
+2−(f −i)/2 βi .
+40
+
+
