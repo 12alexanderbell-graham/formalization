@@ -1,2 +1,2 @@
-Run 2026-12-11T1828Z (scheduled), lock holder from 18:32Z (both locks free since c1df5a02). Plan: read replay 48826315115 and leanchecker shards of 48820692745; apply auditor 1628Z's record updates; A5 paper 4 reader B Cor 1.4 (a)/(b): advB reverse direction and encGap translator. Heartbeat 19:46Z. Remove at end.
-Now: records written; waiting on replay 48860309566; scoping papers 1-3 quantum machine (19:46Z)
+Run 2026-12-11T1828Z (scheduled), lock holder from 18:32Z (both locks free since c1df5a02). Plan: read replay 48826315115 and leanchecker shards of 48820692745; apply auditor 1628Z's record updates; A5 paper 4 reader B Cor 1.4 (a)/(b): advB reverse direction and encGap translator. Heartbeat 20:01Z. Remove at end.
+Now: A5 paper 3 Thm C reader A: writers X1-X3 (TM2 -> reader-A machine, FP -> PolyTimeStr, Poly parser) + assembly (20:01Z)
