@@ -44,6 +44,7 @@ theorem anth_to_potm_enc {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k 
         g (thmInput n q k m p a2 B d0) =
           QL.bitsOf (((n, q, k, m, p, a2) : ℕ × ℕ × ℕ × ℕ × ℕ × ℚ),
             (Matrix.of fun i j => B j i : QL.RatMatrix n n), d0)) ∧
+      (∃ cg eg : ℕ, ∀ s : List Bool, (g s).length ≤ cg * (s.length + 1) ^ eg) ∧
       ∀ (x : List Bool) (τ : ℕ),
         ¬ (M.party τ (g x)).CanReturn (fun _ (s : List Bool) => s.length ≤ QL.OracleTuring.testBits) none →
         (∀ O : StatelessOracle,
@@ -68,7 +69,7 @@ theorem anth_to_potm_enc {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k 
   set e1 := e0 * (df + 2)
   set A2 := b2 * (A1 + 1) ^ (dg + 1)
   set e2 := e1 * (dg + 1)
-  refine ⟨f, g, P, a2 * (a1 * (A2 + 1) + 1) ^ 2, e2 * 2, hf, hg, fun x τ hH => ?_⟩
+  refine ⟨f, g, P, a2 * (a1 * (A2 + 1) + 1) ^ 2, e2 * 2, hf, hg, ⟨cg, dg + 1, hcg⟩, fun x τ hH => ?_⟩
   obtain ⟨hO, hT0⟩ := hA (g x) τ hH
   have eq : ∀ O out, outProb P O x out = Z.outProb (ocomp O f) (g x) out := fun O out =>
     ((h4 x).1 O out).trans (((h3 x).1 O out).trans (((h2 x).1 O out).trans ((h1 (g x)).1 O out)))
