@@ -10,7 +10,7 @@ for d, pre in [(f'{R}/2026-12-11T0228Z/A/lat4/bridge', 'Closure.'), (f'{R}/2026-
                (f'{R}/2026-12-11T0828Z/A/lat4/machineB', 'Machine4.')]:
     for fn in sorted(os.listdir(d)):
         if fn.endswith('.lean'): SRC[pre + fn[:-5]] = f'{d}/{fn}'
-W = '/home/claude/lat-work'; LAT = '/home/claude/outside/z23/lattices'
+W = os.environ.get('LATW', '/home/claude/lat-work'); LAT = '/home/claude/outside/z23/lattices'
 env = dict(os.environ, PATH=os.path.expanduser('~/.elan/bin') + ':' + os.environ['PATH'])
 LP = subprocess.run(['lake', 'env', 'printenv', 'LEAN_PATH'], cwd=LAT, env=env, capture_output=True, text=True).stdout.strip()
 env['PATH'] = os.path.expanduser('~/.elan/toolchains/leanprover--lean4---v4.34.1/bin') + ':' + env['PATH']
