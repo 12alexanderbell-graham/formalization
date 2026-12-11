@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = {'Readings.Lat4A': f'{R}/2026-12-11T0028Z/A/lat4/A/reading.lean',
        'Readings.Lat4B': f'{R}/2026-12-11T0028Z/A/lat4/B/reading.lean',
        'Closure.Bridge4Defs': f'{R}/2026-12-11T0228Z/A/lat4/bridge/Bridge4Defs.lean',
+       'Closure.Bridge4Gauss': f'{R}/2026-12-11T0228Z/A/lat4/bridge/Bridge4Gauss.lean',
+       'Closure.Bridge4Regev': f'{R}/2026-12-11T0228Z/A/lat4/bridge/Bridge4Regev.lean',
+       'Closure.Bridge4Lambda': f'{R}/2026-12-11T0228Z/A/lat4/bridge/Bridge4Lambda.lean',
        'Rev4.StackMachine': f'{R}/2026-12-04T0228Z/tm2/StackMachine.lean',
        'Rev4.Compose': f'{R}/2026-12-04T0028Z/tm2/Compose.lean'}
 for fn in sorted(os.listdir(HERE)):
