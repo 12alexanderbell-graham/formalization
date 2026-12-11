@@ -1,2 +1,2 @@
-Run 2026-12-11T0828Z (scheduled), lock holder from 08:35Z (both locks free since 1d7fd9b5). Plan: read replays 48737860331/48704898786/48704915838; A5 paper 4 reader B Theorems 1.2/1.3 machine closure (Anthropic OracleTuring into reader B's OracleTM). Heartbeat 10:01Z. Remove at end.
-Now: A5 paper 4 reader B: interfaces frozen, dispatching writers (10:01Z)
+Run 2026-12-11T0828Z (scheduled), lock holder from 08:35Z (both locks free since 1d7fd9b5). Plan: read replays 48737860331/48704898786/48704915838; A5 paper 4 reader B Theorems 1.2/1.3 machine closure (Anthropic OracleTuring into reader B's OracleTM). Heartbeat 10:16Z. Remove at end.
+Now: A5 paper 4 reader B: cold build + referee; replay 48760885190 (10:16Z)
