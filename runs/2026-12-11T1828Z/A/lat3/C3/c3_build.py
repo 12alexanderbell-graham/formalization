@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Compile A5 paper-3 Theorem C modules (run 2026-12-11T1828Z, module prefix `C3.`, this folder) and every
+module they import from earlier runs, against Anthropic's lattices build at the pin (/home/claude/outside/z23/lattices,
+.lake/packages linked to the pin env), into $LATW (default /home/claude/lat-work).
+The map module -> file of earlier runs is read from the manifest line A-lat-papers2to4 (validation/external_replays.txt),
+so this script builds exactly what the replay builds. Usage: b4_build.py [Module ...] (default: every B4 module).
+Import order, unchanged modules skipped, two compile slots (flock). Adapted from run 1428Z's fwd_build.py."""
+import os, re, subprocess, sys, shutil, filecmp
+REPO = '/home/claude/formalization'
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = {}
+for line in open(f'{REPO}/validation/external_replays.txt'):
+    if line.startswith('A-lat-papers2to4 '):
+        for tok in line.split('|')[7].split():
+            if '=' in tok:
+                m, p = tok.split('=', 1); SRC[m] = f'{REPO}/{p}'
+for fn in sorted(os.listdir(HERE)):
+    if fn.endswith('.lean'): SRC['C3.' + fn[:-5]] = f'{HERE}/{fn}'
+W = os.environ.get('LATW', '/home/claude/lat-work'); LAT = '/home/claude/outside/z23/lattices'
+env = dict(os.environ, PATH=os.path.expanduser('~/.elan/bin') + ':' + os.environ['PATH'])
+LP = subprocess.run(['lake', 'env', 'printenv', 'LEAN_PATH'], cwd=LAT, env=env, capture_output=True, text=True).stdout.strip()
+os.makedirs(W, exist_ok=True); open(f'{W}/.leanpath', 'w').write(LP)
+env['PATH'] = os.path.expanduser('~/.elan/toolchains/leanprover--lean4---v4.34.1/bin') + ':' + env['PATH']
+env['LEAN_PATH'] = W + ':' + LP
+def imports(m): return [x for x in re.findall(r'^import\s+(\S+)', open(SRC[m]).read(), re.M) if x in SRC]
+order, seen = [], set()
+def visit(m):
+    if m in seen: return
+    seen.add(m)
+    for i in imports(m): visit(i)
+    order.append(m)
+targets = sys.argv[1:] or sorted(k for k in SRC if k.startswith('C3.') and not k.endswith('Iface'))
+for t in targets: visit(t)
+rebuilt = set(); fail = False
+for m in order:
+    rel = m.replace('.', '/'); lean = f'{W}/{rel}.lean'; olean = f'{W}/{rel}.olean'
+    os.makedirs(os.path.dirname(lean), exist_ok=True)
+    if os.path.exists(olean) and os.path.exists(lean) and filecmp.cmp(SRC[m], lean, shallow=False) \
+            and not (set(imports(m)) & rebuilt):
+        continue
+    shutil.copy(SRC[m], lean)
+    if os.path.exists(olean): os.remove(olean)
+    cmd = ['lean', '-DautoImplicit=false', f'--root={W}', '-o', olean, lean]
+    p = subprocess.run(['flock', '-n', '-E', '200', '/tmp/lat-compile-slot1'] + cmd, env=env, capture_output=True, text=True)
+    if p.returncode == 200:
+        p = subprocess.run(['flock', '/tmp/lat-compile-slot2'] + cmd, env=env, capture_output=True, text=True)
+    out = '\n'.join(l for l in (p.stdout + p.stderr).splitlines() if 'deprecated' not in l)
+    open(f'{W}/{rel}.log', 'w').write(p.stdout + p.stderr)
+    rebuilt.add(m)
+    ax = [l for l in out.splitlines() if 'depends on axioms' in l]
+    bad = [l for l in ax if 'sorryAx' in l or not re.search(r'\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]|does not depend', l)]
+    print(f'{"OK" if p.returncode == 0 else "FAIL"} {m}  ({len(ax)} axioms lines, {len(bad)} non-standard or sorry)', flush=True)
+    if p.returncode != 0:
+        print('\n'.join(l for l in out.splitlines() if 'error' in l or l.startswith(' '))[:4000]); sys.exit(1)
