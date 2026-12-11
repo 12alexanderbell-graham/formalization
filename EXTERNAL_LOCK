@@ -1,2 +1,2 @@
-Run 2026-12-11T0228Z (scheduled; auditor from 02:30Z, lock holder from 03:03Z after 2026-12-10T2228Z released both locks at 6abc687e). Plan: A5 paper 4 bridges into the replay (manifest line A-lat-papers2to4), A5 records, then A5 paper 4 machine closures. Heartbeat 03:33Z. Remove at end.
-Now: A5 paper 4 machine route: compiling Anthropic's OracleTuring model (54 modules) at the pin; PLAN runs/2026-12-11T0228Z/A/lat4/PLAN.md (03:33Z)
+Run 2026-12-11T0228Z (scheduled; auditor from 02:30Z, lock holder from 03:03Z after 2026-12-10T2228Z released both locks at 6abc687e). Plan: A5 paper 4 bridges into the replay (manifest line A-lat-papers2to4), A5 records, then A5 paper 4 machine closures. Heartbeat 03:48Z. Remove at end.
+Now: A5 paper 4 machine route: compiling Anthropic's OracleTuring model (54 modules) at the pin; PLAN runs/2026-12-11T0228Z/A/lat4/PLAN.md (03:48Z)
