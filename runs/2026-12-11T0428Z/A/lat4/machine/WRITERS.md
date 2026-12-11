@@ -62,3 +62,31 @@ Writers:
   4. Start: copy the input tape onto tape 0 (input from cell 0), return the head; Anthropic's tape 0 holds `xs`.
   5. Halt (`verdict true`): accept iff `string (T 0)` is `[true,false,false]` (read at most 4 cells), else reject.
   6. Time: `a (τ + |xs| + 1)²`.
+
+## Round 2 (translators; stubs in `IfaceC.lean`, frozen before the writers start)
+
+Same common rules. Import `Machine4.IfaceC` for `Spec`, `Spec.Computes`, `ocomp` (compiled in `/home/claude/lat-work`),
+prove your theorem under the name `<stub name>'` with exactly the stub's type, and end with
+`example : type_of% @<stub>' = type_of% @<stub> := rfl` and `#print axioms <stub>'`. Four writers share the machine.
+- **Q `Machine4.Query`: `ztm_query`.** M' keeps M's query tape on a work tape of its own (a two-way ZTM tape plus a
+  left-end mark to emulate the clamp at cell 0), holds T's stacks on further work tapes (a stack = a tape whose top
+  is under the head: pop = read, blank, move right; push a constant list = move left and write, one cell per step),
+  and at each `query` state of M: copies `tapeContent` of M's query tape onto stack k₀ (first letter on top), runs T
+  to `done`, writes the letters of stack k₁ onto the real query tape from cell 0 followed by a blank, asks, and clears
+  T's stacks; every other step of M is one step of M'. Time: a query string has length ≤ N.
+- **I `Machine4.Input`: `ztm_input` and `Spec.computes_length`.** M' first copies the input tape onto stack k₀, runs T,
+  moves stack k₁ onto a work tape that then plays M's input tape (read-only, cells 0…, blank beyond, a left-end mark
+  for the clamp at cell 0), then simulates M step for step.
+- **F `Machine4.QueryXd`: `queryXd`.** Read `PaperDefs/Common/Encodings.lean` (`BinaryTree`, `prefixCode`, `Enc` of
+  ℕ, ℤ, `ZMod`, pairs, lists, `∀ i, β i` as the list of the pairs `⟨i, f i⟩`, `Matrix`) and reader A's `encNat`,
+  `selfDelim`, `encSample`, `encSamples`. `bitsOf S` is the prefix code of `(rows, b)`; f must output, for each i,
+  the values of row i then of b_i, each as `encNat (ZMod.val _)` (Anthropic writes a `ZMod q` element as
+  `(q, (sign, |val|))`, so f drops q, the sign bit and the indices). Define f as a Lean function on strings (e.g. by
+  a parser), prove the equation on `bitsOf S` first (pure list reasoning), then build the stack machine and prove
+  `Computes` (any polynomial: e.g. move b's list to a second stack, then interleave).
+- **G `Machine4.InputXd`: `inputXd`.** The reverse direction for the input: parse reader A's self-delimited stream
+  (`encNat` ×5, `encRat`, `encBasis` row by row, `encRat`) and write Anthropic's `bitsOf` of
+  `((n,q,k,m,p,a²), Bᵀ, d)` (`Enc ℚ` = (num, den), `Enc ℤ` = (sign, |·|), the matrix = list over rows i of
+  `⟨i, list over j of ⟨j, entry⟩⟩`, indices as `Enc ℕ`). Note the transpose: row i of Anthropic's matrix is column i
+  of reader A's basis. Define g by a parser, prove the equation, then the stack machine (transpose with a counter
+  stack; polynomial time, any degree).
