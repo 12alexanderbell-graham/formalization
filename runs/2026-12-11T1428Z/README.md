@@ -104,5 +104,16 @@ off at τ, but the Turing machine that `exists_tests` produces does not know τ)
    `QL.Consistency.Turing.Oracle`/`.Promise` (it checks every hypothesis but the frozen corollaries) and fix.
 3. Read 48826315115 (+ `A5Lat4ACor83.closure_A_cor_8_3`, expect COVERAGE 7/31). It builds Anthropic's
    `QL.Consistency.Turing.Papers`, which this run did not build locally.
-4. Reader B's Corollaries 1.4 (a)/(b) and 8.3 have the same shape with reader B's `OracleTM`. They need a clock for
-   reader B's model, the reverse direction for B, and the B input translator.
+4. Reader B's Corollaries 1.4 (a) and (b). Reader B's `GapSolverAt` asks for running time only on well-formed
+   instances (`det ≠ 0`, `d > 0`), so no clock is needed. They need two things:
+   - the reverse direction for reader B's `PPTAdversary`, `advB` into a frozen `PPTInParameter` (reader B's
+     two-way `OracleTM` simulated by `TM2`, then `StrFP` of `encRegev`), as run 1228Z did for reader A;
+   - run 0828Z's `anth_to_otmB_enc` with a translator from `encGap [n] [d] B` (reader B's columns are the basis, so no
+     transpose).
+
+   **Reader B's Corollary 8.3 misreads the dimension.** The reading has `n′ = (k + 3) n` (`(kmax c₀ n + 3) * n`,
+   `runs/2026-12-11T0028Z/A/lat4/B/reading.lean:347` ff.). The paper prints `n′ = (kn + 3) n` (paper 4, Corollary 8.3,
+   page text "let n′ = (kn + 3) n"; again in Section 1.1, "n′ = (kn + 3) n = Θ(n² log n/ log log n)"), and the frozen
+   `dim c₀ n = (growing c₀ n * n + 3) * n` and reader A both have that. Under the protocol this is a Translation error
+   of a single reader, settled by the source: Corollary 8.3 rests on reader A, now closed. Reader B's 8.3 reading is
+   not expected to close.
