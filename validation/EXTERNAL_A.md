@@ -41,3 +41,18 @@ project is read before its verdict is committed.
   and release_watch did not list it: a lead for the next run (find its Lean repository, then the external-test protocol).
   Sources: https://letsdatascience.com/news/anthropic-and-openai-publish-rival-ai-proofs-that-vp-vnp-c371500a ,
   https://interestingengineering.com/ai-robotics/claude-proves-vp-not-vnp-valiant-conjecture
+
+- **A4** (read 02:55Z by run 2026-12-10T2228Z, after aa728bb7, the DONE row): no expert review, no error reported.
+  explainx.ai says "a Lean formalization is reported" and that independent verification is absent ("Not that we could
+  find"). It warns that "subtle differences in the computational model, such as word size" can make "a formal theorem
+  weaker than the claim in the abstract", but it could not check whether that happens here. The kingy.ai breakthrough
+  tracker lists the result as "Provisional · Formalization-backed", "Peer reviewed: No", with no errors. It notes that
+  an independent follow-up (arXiv 2610.42012) reproduces and simplifies the route. Compared with the system: the system
+  found no error either, and it answers the question the reports leave open. Anthropic's frozen word-RAM statements
+  imply the five end statements on three independently chosen machine models, with different word sizes, registers or
+  none, and different layouts. This holds at every n, including n = 0, for the memory-only readers. The reports do not
+  mention the frozen model's generous points (`EndStatement.lean` NOTE: cells named in the program need not be
+  word-addressable; b is chosen after κ). The closures show that neither point helps: each reader's machine, where every
+  address is a word, simulates Anthropic's with a constant-factor overhead. Sources:
+  https://explainx.ai/blog/claude-3sum-apsp-claim-algorithm-lean-what-is-verified-2026 ,
+  https://kingy.ai/mathematics-science-breakthrough-tracker/records/cs-3sum-apsp-polynomial-improvements-2026/
