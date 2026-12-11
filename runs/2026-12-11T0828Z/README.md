@@ -49,8 +49,9 @@ are proved satisfiable in Lean, so A5 has 1 non-vacuity check (0 before).
   compiling the closure module by module.
 - Our modules were built with `A/lat4/machineB/build_local.py` (import order, skip unchanged) into
   `/home/claude/lat-work`. Writers compiled with `compileB.sh`, which holds two `flock` slots, and there was no
-  out-of-memory. A cold rebuild of everything in a fresh directory, `/home/claude/lat-cold`, was run at the end; see
-  its line below.
+  out-of-memory. A cold rebuild in a fresh directory (`/home/claude/lat-cold`, `LATW=… build_local.py`) built
+  all 58 modules (readings, bridges, run 0428Z's chain, this run's chain, glue, the stub checks): exit 0 each; standard
+  axioms on `anth_to_otmB_enc`, `thm12B_of_main'`, `thm13B_of_easy'`.
 - CI:
   - 48737860331 (A-lat-papers2to4 with reader A's closures) FAILED at `Machine4.QueryXd`'s axiom check. This was
     our tool's fault, now fixed (below); the proof is not at fault.
