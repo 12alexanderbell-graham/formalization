@@ -1,4 +1,4 @@
-import Machine4.IfaceC
+import Machine4.DefsC
 
 /-!
 # Writer G, part A: generic lemmas on `Spec` stack machines (run 2026-12-11T0428Z)

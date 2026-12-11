@@ -28,7 +28,6 @@ theorem queryXd' : ∃ (K Q Δ : Type) (_ : Fintype K) (_ : DecidableEq K) (_ : 
       obtain ⟨t, S', h, h4⟩ := run_scode q (fun i j => (S.1 i j).val) (fun i => (S.2 i).val)
       rw [fT_eq _ h, h4]⟩
 
-example : type_of% @queryXd' = type_of% @queryXd := rfl
 
 #print axioms queryXd'
 

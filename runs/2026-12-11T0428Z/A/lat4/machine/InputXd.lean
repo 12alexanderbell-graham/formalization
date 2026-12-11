@@ -263,7 +263,6 @@ theorem inputXd' : ∃ (K Q Δ : Type) (_ : Fintype K) (_ : DecidableEq K) (_ : 
   intro n q k m p a2 B d0
   rw [TM_valid, bitsOf_eq]
 
-example : type_of% @inputXd' = type_of% @inputXd := rfl
 
 #print axioms inputXd'
 

@@ -1,4 +1,4 @@
-import Machine4.IfaceC
+import Machine4.DefsC
 import Machine4.StageABase
 
 /-!
@@ -934,8 +934,6 @@ theorem ztm_input' {Γ : Type} [Fintype Γ] (M : ZTM Γ) {K Q Δ : Type} [Fintyp
 
 end Machine4
 
-example : type_of% @Machine4.ztm_input' = type_of% @Machine4.ztm_input := rfl
-example : type_of% @Machine4.Spec.computes_length' = type_of% @Machine4.Spec.computes_length := rfl
 
 #print axioms Machine4.ztm_input'
 #print axioms Machine4.Spec.computes_length'

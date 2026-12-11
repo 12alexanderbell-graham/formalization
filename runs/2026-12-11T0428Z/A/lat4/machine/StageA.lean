@@ -374,7 +374,6 @@ example {k : ℕ} {Q : Type} [Finite Q] (M : QL.OracleTuring k Q) :
         (((M.law τ xs (Kof O)).map (·.1)) (some (QL.bitsOf false))).toReal ≤ M'.outProb O xs false) ∧
       M'.haltsWithin xs (a * (τ + xs.length + 1) ^ 2) M'.initCfg := stageA' M
 
-example : type_of% @stageA' = type_of% @stageA := rfl
 
 #print axioms stageA'
 

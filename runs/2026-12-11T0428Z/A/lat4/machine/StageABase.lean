@@ -1,4 +1,4 @@
-import Machine4.IfaceA
+import Machine4.DefsA
 
 /-!
 # Writer A, stage A: generic lemmas (run 2026-12-11T0428Z)

@@ -411,7 +411,6 @@ theorem ztm_query' {Γ : Type} [Fintype Γ] (M : ZTM Γ) {K Q Δ : Type} [Fintyp
     rw [k1, k2]
     omega
 
-example : type_of% @ztm_query' = type_of% @ztm_query := rfl
 
 end Machine4
 

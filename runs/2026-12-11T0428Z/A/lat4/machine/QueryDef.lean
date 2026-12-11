@@ -1,4 +1,4 @@
-import Machine4.IfaceC
+import Machine4.DefsC
 
 /-!
 # Writer Q, part 1: the machine `MM` and its generic lemmas (run 2026-12-11T0428Z)
