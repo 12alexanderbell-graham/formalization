@@ -47,6 +47,20 @@ reading is closed; the open part is the quantum machine.
    the matrix conventions. R1 (machine side): frozen Theorem A's P-form time bound has an extra (log |D|)^e factor (a
    disclosed departure); a closure must take the readers' time bound from the R-form.
 
+3. **The readers' gate sets are the frozen kind, except for computability** (closure gap G6, `A/gates/`, local at the
+   pin, cold-built, standard axioms):
+   - Reader A's fixed set {H, X, CNOT, Toffoli, T, T†} is a frozen `QL.GateSet` (`GatesA.readerAGates`) whose six
+     matrices are exactly reader A's `gateMat` under "qubit j = bit j" (`mat_eq`, per gate), and Anthropic's
+     `Crypto.Gate` matrices (T† the adjoint of T); it satisfies the `basic` and `inverse` fields of `Standard` and the
+     hypothesis H, T, CNOT of Anthropic's kernel-checked `universalOn_of_has` (`has_htc`).
+   - Every admissible gate set of reader B is a frozen `QL.GateSet` (`GatesB.toFrozen`) with `basic`, `inverse` and
+     **`universal`** proved: reader B's "ζ U in the closure of the monoid of embedded gates on r qubits" is the frozen
+     `UniversalOn r` (embedded gate = frozen `Placed.operator`; monoid closure = circuits; closure in the matrix
+     topology = entrywise ε). No convention mismatch (bit order, `mat g y x`, embedding).
+   - Open: `computed` (an FP program for the entries: for reader A from Anthropic's `computed_of_polyC`, replay-built
+     proof modules; for reader B from its TM2 polytime machines), and reader A's `universal` assembled from
+     `universalOn_of_has` (same modules).
+
 **Weakest unchecked step:** the quantum machine. The frozen claims are about Anthropic's programs that write circuits
 with coherent calls (`PolyOracleProgram.Coherent`) and its word machine; readers A and B use a stack machine and a
 Turing machine with quantum instructions. No simulation between them exists yet (as for papers 1 and 2).
@@ -94,6 +108,8 @@ alone; a no is a meaning gap (a finding). Answer: yes for every object bridged.
 4. `Bridge3Final.lean` (generated from the Iface text) and a cold build of all 20 modules: exit 0, 34 standard lines.
 5. Hostile Opus referee: no defect; gaps G1-G6, risk R1 (above, `REFEREE.md`).
 6. Took both locks (free); replay tool fix; manifest; dispatch; records.
+7. G6: one writer each for reader A's gate set (`GatesA.lean`, 6 min) and reader B's admissible sets (`GatesB.lean`, 7 min);
+   briefs committed before each writer (d5de6107, 0bc2f0d6); both cold-built in `/home/claude/lat-cold3`, standard axioms.
 
 ## Ever-improving (annex LIV)
 - Experiment: the replay's import scan now resolves modules exactly as step 0 does (root plus every srcDir). Check:
