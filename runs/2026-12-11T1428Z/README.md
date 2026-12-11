@@ -1,11 +1,11 @@
-Now: records written; replay 48818586935 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) and (b) closures) running; 48814183103 (the (a) closure only) and 48818586935 cancelled (they would fail on an import clash, fixed; see What we did).
+Now: records written; replay 48820692745 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) and (b) closures) running; earlier dispatches 48814183103, 48818586935, 48820318326 cancelled (they would fail on an import clash, fixed; see Environment).
 
 # Run 2026-12-11T1428Z
 
 Role: scheduled, lock holder from 14:30Z (LOCK and EXTERNAL_LOCK free since a938ea63).
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). **A5 (Anthropic's `lattices`), paper 4:
-blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** Both chains are proved at Anthropic's pin with standard axioms. Both closures are in the replay manifest (48818586935). A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
+blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** Both chains are proved at Anthropic's pin with standard axioms. Both closures are in the replay manifest (48820692745). A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
 Corollary 8.3 are open.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
@@ -39,12 +39,14 @@ Corollary 8.3 are open.
    `advA_ppt` covers Corollary 1.4 (b).
 
 **Weakest unchecked step:** the replay has not run yet.
-- The closures for (a) and (b) are in the manifest (replay 48818586935).
+- The closures for (a) and (b) are in the manifest (replay 48820692745).
 - It applies Anthropic's `exists_tests` to our copy of its type, and that application is checked only when the
   closure is built.
 - A hostile referee found that the first closure term did not elaborate. The binder `told` was matched to the
   implicit argument `u`. It is fixed (`fun P => P.exists_tests`), and the fix is not yet built.
-- Local check: see Environment.
+- Local check: `ClosureCheck.lean` compiled at the pin (exists_tests elaborates against our copy, `(QL.Poly.const 0).fp`,
+  `advA_ppt_const k : AdvPPT k`, `advA_ppt _ (strFP_largest c₀) (strCoinsFP_largest c₀) : AdvPPTb c₀`). Not checked
+  locally: the frozen `corollary_1_4a`/`_1_4b` (Anthropic's whole `QL.Papers.P04`) and the closures themselves.
 
 **Measure:** A5 paper-4 readings closed in Lean against the frozen statements: 4 of 10 → 6 of 10 (both of reader A's
 Corollary 1.4 readings; locally at the pin, closures pending replay). The writers each proved their stub with no
@@ -65,7 +67,15 @@ the chain holds.
   - 48772794568: A-lat-paper1 and A-lat-papers2to4 PASSED in full (leanchecker 4/4 each).
   - 48793051719: A-lat-papers2to4 replay PASSED with the Rev4 modules, COVERAGE 4/31 (as expected); its leanchecker
     shards were still running.
-  - Dispatched 48814183103 (the (a) closure), then 48818586935 (the (a) and (b) closures); both cancelled after the local check found an import clash; re-dispatched after the fix.
+  - Dispatched 48814183103 (the (a) closure), 48818586935 (the (a) and (b) closures) and 48820318326 (a dispatch at a
+    head without the fix: the commit hook had refused my commit); all three cancelled. The local check
+    `A/lat4/fwd/ClosureCheck.lean` (every hypothesis of the two assemblies but the frozen corollaries, against Anthropic's
+    `QL.Consistency.Turing.Oracle`/`.Promise`, built locally ≈ 45 min at nice 19) found that the closures could not
+    import both chains: run 0428Z's `Machine4.OneTapeB` and run 1228Z's `Rev4.SimMachine` both said `deriving instance
+    DecidableEq for Move`, each adding `ReaderLat4A.Move.ofNat`. Fixed in `Rev4.SimMachine` (named instance; the Rev4
+    chain rebuilt, all OK) and, as an annex LIV gate, `check_manifest.py` now flags the same `deriving instance` in two
+    extra files of one line (negative control: the old file fails it). ClosureCheck then compiled. Re-dispatched:
+    48820692745.
 - Machine: 2 cores, 7 GB. Subagents: 3 Opus writers and 1 Opus referee.
 
 ## Bottleneck
@@ -79,7 +89,7 @@ The answer is yes, by a clock. The machine model makes the clock necessary (Anth
 off at τ, but the Turing machine that `exists_tests` produces does not know τ). The clock is not a weakening.
 
 ## Next
-1. Read 48818586935: expect match, standard axioms, both closures built, COVERAGE 6/31.
+1. Read 48820692745: expect match, standard axioms, both closures built, COVERAGE 6/31.
 2. If a closure fails to elaborate, compile `A/lat4/fwd/ClosureCheck.lean` locally against Anthropic's
    `QL.Consistency.Turing.Oracle`/`.Promise` (it checks every hypothesis but the frozen corollaries) and fix.
 3. Corollary 8.3 for reader A, with the same forward chain. The frozen `HardInDimension` has an oracle (an LWE test)
