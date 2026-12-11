@@ -1,4 +1,4 @@
-import Bridge4.Defs
+import Closure.Bridge4Defs
 
 /-! # A5 paper 4: definitional bridges between Anthropic's frozen definitions and readers A and B (statements)
 

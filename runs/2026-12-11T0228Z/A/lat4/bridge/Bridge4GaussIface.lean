@@ -1,4 +1,4 @@
-import Bridge4.Defs
+import Closure.Bridge4Defs
 
 /-! Stub (development only): the rounded Gaussian error law of the frozen LWE, modulo `q`, against the readers'
 weights. Proved in `Bridge4.Gauss` with the same statements. -/
