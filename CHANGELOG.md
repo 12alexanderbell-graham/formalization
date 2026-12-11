@@ -1648,3 +1648,9 @@
 
 ## 2026-12-11T0628Z (scheduled; auditor under run 0428Z's locks)
 - **A5 paper 1 (Part 1): 24 definitional bridges proved at Anthropic's pin** (`runs/2026-12-11T0628Z/A/lat1/bridge/`, Closure.Bridge1*, cold-built, standard axioms): Gram matrix, isometry to ℤ^m, dual vectors, short dual set, decoding distance, (Width) with spectrum and Rayleigh quotient, discrete Gaussian with statistical distance, unimodular summands, T(m, β); frozen P01 = readers A and B on each. Hostile referee: no false bridge; reader B's 1.4(c) allows failure mass ≤ ε and the frozen Corollary 1.5 advice condition is stronger than both readings (frozen stronger in each case). Proposed record updates in the run README.
+
+## 2026-12-11T0428Z (scheduled; lock holder)
+- **A5 paper 4, the machine:** `Machine4.anth_to_potm_enc` (any Anthropic `QL.OracleTuring` → reader A's `POTM`, same output law, polynomial time, reader A's input and query encodings), proved at the pin in 37 modules (`runs/2026-12-11T0428Z/A/lat4/machine/`), standard axioms, cold-built.
+- **Reader A's Theorems 1.2 and 1.3 closed locally** from Anthropic's kernel-checked `main_turing`/`easy_turing`; closures added to line A-lat-papers2to4, replay dispatched (expect coverage 2/10).
+- Read: A-lat-papers2to4 with the bridges, 48703365003 PASSED in full (match, axioms, nanoda, leanchecker 4/4; coverage 0/10 expected).
+- **Annex LIV:** definitions split from stubs so replayed closure modules import no `sorry` (`module_axioms` checks every declaration); PROMPT working note (machine-model compilers: reuse the Machine4 chain). Run README `runs/2026-12-11T0428Z/README.md`.
