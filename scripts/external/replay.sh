@@ -42,10 +42,23 @@ EXTRA="${_EX# }"
 # closure (O101's `OAI.Analysis.MarkovType.ClassicalRenorming`) failed the build ("no such file": only the solution's
 # closure is copied), unless the manifest line also named it as `@Module`. The program files' own imports now decide:
 # every imported module that exists in the outside source tree is copied and built like an `@Module`.
+# Run 2026-12-11T1028Z (annex LIV): this check looked only at the project root, so a closure importing a module kept
+# under a `[[lean_lib]]` srcDir (Anthropic's `QLStatement.P04.Turing` is proof/QLStatement/P04/Turing.lean) was not
+# copied unless the solution's closure happened to contain it: replay 48760885190 (A-lat-papers2to4) failed with
+# "Machine4/DefsT.lean: bad import 'QLStatement.P04.Turing'". Look under every srcDir too, as step 0 does.
+SRC_ROOTS="$SRC"
+for sd in $( { sed -nE 's/^[[:space:]]*srcDir[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$SRC/lakefile.toml" 2>/dev/null;
+               sed -nE 's/.*srcDir[[:space:]]*:=[[:space:]]*"([^"]+)".*/\1/p' "$SRC/lakefile.lean" 2>/dev/null; } | sort -u); do
+  SRC_ROOTS="$SRC_ROOTS $SRC/$sd"
+done
 for e in ${EXTRA:-}; do
   f="${e#*=}"; [ -f "$OLDPWD_SRC/$f" ] && f="$OLDPWD_SRC/$f"; [ -f "$f" ] || continue
   for m in $(sed -nE 's/^[[:space:]]*import[[:space:]]+([A-Za-z0-9_.]+).*/\1/p' "$f"); do
-    [ -f "$SRC/${m//.//}.lean" ] && case " $OUTSIDE_MODS " in *" $m "*) ;; *) OUTSIDE_MODS="$OUTSIDE_MODS $m" ;; esac
+    for r in $SRC_ROOTS; do
+      if [ -f "$r/${m//.//}.lean" ]; then
+        case " $OUTSIDE_MODS " in *" $m "*) ;; *) OUTSIDE_MODS="$OUTSIDE_MODS $m" ;; esac; break
+      fi
+    done
   done
 done
 HERE=$(cd "$(dirname "$0")" && pwd)
