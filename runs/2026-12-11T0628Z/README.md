@@ -1,4 +1,4 @@
-Now: records for paper 1 bridges done; next A5 paper 2 definitional bridges (07:10Z)
+Now: A5 paper 2 definitional bridges, six writers (07:35Z)
 
 # Run 2026-12-11T0628Z (auditor)
 
