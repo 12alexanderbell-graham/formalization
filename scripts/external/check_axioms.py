@@ -9,8 +9,11 @@ import re
 import sys
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 txt = open(sys.argv[1], encoding='utf-8').read()
-found = re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]", txt, flags=re.S)
-none = re.findall(r"'([^']+)' does not depend on any axioms", txt)
+# Names may contain primes (`Machine4.queryXd'` prints as 'Machine4.queryXd''): the name runs to the last quote before
+# " depends"/" does not depend" on its line (run 2026-12-11T0828Z, annex LIV: with [^']+ a primed name's list was skipped,
+# and replay 48737860331 failed on module Machine4.QueryXd, whose only declaration is primed, with "0 lists checked").
+found = re.findall(r"'([^'\n][^\n]*?)' depends on axioms: \[(.*?)\]", txt, flags=re.S)
+none = re.findall(r"'([^'\n][^\n]*?)' does not depend on any axioms", txt)
 bad = []
 for name, lst in found:
     ax = {a.strip() for a in lst.replace('\n', ' ').split(',') if a.strip()}
