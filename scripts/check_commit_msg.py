@@ -186,6 +186,22 @@ def auditor_notice(text: str) -> None:
                 print("AUDITOR NOTICE: holder commit " + l[:200], file=out)
 
 
+def conflict_marker_errors() -> list[str]:
+    """Run 2026-12-11T1828Z (annex LIV): a `git pull --rebase --autostash` whose stash re-application conflicted left
+    `<<<<<<< Updated upstream` / `>>>>>>> Stashed changes` in CHANGELOG.md, and the release commit pushed them (a
+    concurrent auditor had appended to the same file). Refuse any commit that stages a line starting with a conflict
+    marker."""
+    diff = subprocess.run(["git", "diff", "--cached", "-U0", "--no-color"], capture_output=True, text=True).stdout
+    bad, cur = [], None
+    for line in diff.splitlines():
+        if line.startswith("+++ "):
+            cur = line[6:] if line.startswith("+++ b/") else line[4:]
+        elif line.startswith("+") and line[1:].startswith(("<<<<<<< ", ">>>>>>> ", "=======")) and \
+                (line[1:8] != "=======" or line[1:].strip() == "======="):
+            bad.append(f"conflict marker staged in {cur}: {line[1:60]}")
+    return bad
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--selftest"]:
         return selftest()
@@ -195,6 +211,8 @@ def main(argv: list[str]) -> int:
     with open(argv[2], encoding="utf-8") as f:
         text = f.read()
     errs = check(argv[1][2:], text)
+    if os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
+        errs += conflict_marker_errors()
     auditor_notice(text)
     if argv[1] == "--final" and os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += index_errors()

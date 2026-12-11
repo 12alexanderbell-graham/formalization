@@ -100,6 +100,9 @@ axioms` (writer X1's report); they now report `SORRY` with the count (negative c
 `SORRY … 1 sorry warnings`).
 
 ## Annex LIV
+- `scripts/check_commit_msg.py` refuses a commit that stages a conflict-marker line (cause: this run's release
+  commit pushed `<<<<<<< Updated upstream` into CHANGELOG.md after an autostash conflict with auditor 2028Z's append;
+  fixed in 02e026dd; positive and negative controls run).
 - `scripts/external/replay.sh`: `lake update` is retried three times (90 s, 180 s apart) before `FAIL: lake update`;
   cause: shard 1 of 48826315115 lost to two HTTP 403s from GitHub within a minute. Experiment in LEDGER: count `FAIL:
   lake update` in the next week of replays.
