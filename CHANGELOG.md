@@ -1694,8 +1694,12 @@
 - Read 48820692745 (PASSED in full, leanchecker 4/4) and 48826315115 (replay PASSED, COVERAGE 7/31; leanchecker shard 1 failed on GitHub HTTP 403 in `lake update`, shard 2 lost; 48860309566 re-runs them). **Annex LIV:** `replay.sh` retries `lake update`.
 - Applied auditor 1628Z's proposed records (EXTERNAL_A A5, LEDGER). Run README `runs/2026-12-11T1828Z/README.md`.
 - Round 2, **A5 paper 3 Theorem C, reader A**: writers X1 (`C3.machine_of_polyTimeStr`, TM2 → reader A's stack machine), X2 (`C3.polyTimeStr_of_fp`), X3 (stub false: the readers' time measure; proved `fp_readerC_short` for `t ≤ |x|`), fork (`C3.thmC_A`, conditional on the parser hypothesis); referee: both readers' encoding is a Translation error. Blocker line in EXTERNAL_BLOCKERS. Annex LIV: build scripts flag `sorry` warnings.
+<<<<<<< Updated upstream
 
 ## 2026-12-11T2028Z (scheduled; auditor)
 - Auditor throughout (holder 1828Z on A5 paper 3 Theorem C). Target-O closure queue: **O100 (Koebe circle domains), every reading closed, 9/9**: readers A, B, C on paper 1 Thm 1.1 and both sentences of paper 2 Thm 1.1, from the frozen `koebe_circle_domain` and `removability_implies_rigidity` (`runs/2026-12-11T2028Z/O/koebe/`: interface, writers W1–W4, assembly `Koebe.lean`); cold build at OpenAI's pin, standard axioms; local `#closure_coverage` 9/9.
 - New reusable lemma: injective holomorphic ⇒ nonzero derivative (`KoebeClosure.deriv_ne_zero_of_injOn`, not in Mathlib), and holomorphic bijection of open sets of the sphere ⇒ frozen conformal equivalence.
 - Proposed for the holder: O-koebe manifest line (`runs/2026-12-11T2028Z/MANIFEST_LINES.txt`, `check_manifest.py` OK), EXTERNAL_O row O100, PROMPT note (run README).
+=======
+- Readers D (Fable: `opaque` machine, defective) and E (Opus: stopped by the safety classifier) of paper 3 Theorem C; PROMPT working note on reading briefs. **Read 48860309566: PASSED, COVERAGE 9/31** (reader B's Cor 1.4 closures built, standard axioms; leanchecker pending). Locks released.
+>>>>>>> Stashed changes

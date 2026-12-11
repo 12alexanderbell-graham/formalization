@@ -1,4 +1,4 @@
-Now: replay 48860309566 (A-lat-papers2to4 with reader B's Corollary 1.4 closures) running; expect COVERAGE 9/31.
+Now: done; locks released. **Replay 48860309566 PASSED: COVERAGE 9/31** (reader B's Corollary 1.4 (a), (b) closures built, standard axioms, nanoda OK); its leanchecker shards were running at release.
 
 # Run 2026-12-11T1828Z
 
@@ -39,9 +39,9 @@ How (`runs/2026-12-11T1828Z/A/lat4/B4/`, brief `BRIEF.md` and stubs `Iface.lean`
 - Local check `ClosureCheckB.lean`: every hypothesis but the frozen corollaries is discharged with the exact closure
   terms (Anthropic's `QL.Consistency.Turing.Oracle`/`.Promise` built locally); OK.
 
-**Weakest unchecked step:** the two closures have not been replayed (48860309566): the frozen `corollary_1_4a`/`_1_4b`
-come from Anthropic's `QL.Papers.P04`, which only the replay builds. Everything else of the chain compiled locally
-against Anthropic's build at the pin.
+**Weakest unchecked step:** the second independent kernel. Replay 48860309566 PASSED (match, standard axioms on
+`closure_B_cor_1_4a`/`_1_4b`, nanoda OK, **COVERAGE 9/31**: both readers' Theorems 1.2, 1.3 and Corollaries 1.4 (a),
+(b), reader A's Corollary 8.3); its leanchecker shards were still running when this run released the locks.
 
 **Measure:** A5 paper-4 readings closed in Lean against Anthropic's statements: 7 of 10 → 9 of 10 (local; replay
 pending). The last one, reader B's Corollary 8.3, is a Translation error of that reader (`(k+3)n` for `(kn+3)n`) and is
@@ -123,8 +123,7 @@ notions of a probabilistic polynomial-time adversary. The answer is yes: the ℤ
 and an `ask` (always answered `false` without an oracle) costs at most the symbols written before it.
 
 ## Next
-1. Read 48860309566 (expect COVERAGE 9/31: `ReaderLat4B.reading_cor_1_4a`/`_1_4b` closed by
-   `A5Lat4BCor14a.closure_B_cor_1_4a`/`A5Lat4BCor14b.closure_B_cor_1_4b`) and its leanchecker shards.
+1. Read the leanchecker shards of 48860309566 (its replay PASSED, COVERAGE 9/31).
 2. Paper 3 Theorem C: a fresh blind reader (both readings are Translation errors in the time measure), or a closure
    of the readers' stronger claim by the digit-discarding argument; the machine side is done (`C3.machine_of_polyTimeStr`).
 3. Papers 1-3: the quantum machine (readers' quantum Turing/stack machines against Anthropic's circuit-writing programs
