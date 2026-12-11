@@ -4,9 +4,10 @@ Role: scheduled, lock holder from 22:30Z (both locks free since e7d59d84).
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). In A4 (Anthropic's 3SUM/APSP
 project, Alman and Vassilevska Williams), all five of reader C's blind readings now follow in Lean from Anthropic's
-frozen claims. Anthropic's word-RAM programs are compiled into the reader's own word RAM, and the simulation is
-proved. A4 stays **NOT DONE**: readers A and B are open, and the replay with the closures was still running at the
-run's end.
+frozen claims, counted by the Lean gate at Anthropic's pin (replay 48673250721: match, axioms, nanoda, leanchecker
+4/4, COVERAGE 5/15). Four of reader B's five readings are also closed locally, and their replay (48685026769) was
+running at the run's end. In both closures Anthropic's word-RAM programs are compiled into the reader's own word RAM,
+and the simulation is proved. A4 stays **NOT DONE**: reader A (0/5) and reader B's Corollary 39 are open.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
 1. **A4, reader C (5/5):** Anthropic's frozen `Theorem_19`, `Theorem_22_3SUM`, `Theorem_22_MinPlus`,
@@ -17,16 +18,26 @@ run's end.
      Mathlib 0df444a). Every closure lemma uses standard axioms only.
    - Hostile Opus referee: no defect. The five closure types are `==` to the readings' types at the Expr level,
      there are no escapes, and no reading's proof is used. `sorryAx` enters only through the local challenge stubs.
-   - Replay with the closures: line A-3sum-end, run 48673250721, still running at the run's end.
-2. **General tool:** a compiler from Anthropic's word RAM to a register word RAM, with its simulation proof
+   - Replay with the closures: line A-3sum-end, run 48673250721 PASSED. Match 0 differences, standard axioms (direct
+     walk), nanoda OK (10.7 M export lines), leanchecker 4/4, `COVERAGE closed` for all five reader-C claims.
+2. **A4, reader B (4/5 closed locally):** Theorem 19, 3SUM, (min,+) and APSP. Reader B's machine has only memory,
+   with the input in it, so the compiled program does more before it starts:
+   - it tests n = 0;
+   - it moves cells 2–15 past every input and output cell, which frees scratch cells;
+   - it computes W at run time, relocates Anthropic's memory to cells 2^W + u, and masks every result to W bits;
+   - it sign-extends the outputs using only cells that are never output cells.
+   Seven modules, 3,252 lines, cold-built at the pin, standard axioms. Hostile Opus referee: no defect. Second
+   replay 48685026769 dispatched. Corollary 39 is open: reader B lists only the blocks p < q, while Anthropic's input
+   holds all k² blocks.
+3. **General tool:** a compiler from Anthropic's word RAM to a register word RAM, with its simulation proof
    (`A4CProg.prog`, `A4CCore.core`, `A4CFrame.solve`). It costs at most 10 steps per step plus O(input + output)
    for setup and exits. Any reading whose machine has registers can reuse it. Readers A and B need a front end that
    frees scratch cells; its design is in `A/3sum/PLAN.md`.
 
-**Weakest unchecked step:** readers A and B of A4 (memory-only RAMs, 10 of 15 readings unclosed), and the replay of
-the new closures, which no one has seen pass yet.
+**Weakest unchecked step:** reader A of A4 (0/5: no free cell at the start, so the bootstrap must square n in place),
+reader B's Corollary 39, and the replay of reader B's closures.
 
-**Measure:** A4 readings closed locally: 0/15 → 5/15. Other records read: A3 leanchecker 4/4 (shard 3 lost its
+**Measure:** A4 readings closed by the Lean gate: 0/15 → 5/15; closed locally: 9/15. Other records read: A3 leanchecker 4/4 (shard 3 lost its
 runner and passed on re-run); A5 paper lines PASSED (proof side of all three A5 lines). Writer wall time: core
 17 min, frame 6 min to a counterexample, then 40 min; time lemmas 4 min; glues 8 min each, plus 1–2 min to
 adapt. Referee 9 min.
@@ -61,6 +72,10 @@ other machine models. A no would be a mismatch between Anthropic's word RAM and 
 5. Records: rows A3 (leanchecker 4/4), A4, A5 (paper lines PASSED).
 
 ## Annex LIV
+- **The stub check of the first round was too narrow:** reader B's round had two more false stubs, both found by
+  the writers with Lean proofs: `core` failed at W = 2 and W = 3, where Anthropic's region 2^W + u overlaps the
+  scratch cells; and `solve` admitted g = 0 output groups, whose loop no overhead term paid for. The working note
+  now says to try the smallest word size and the degenerate (zero) parameters too, not only the smallest exponent.
 - **Root cause of the two stub errors:** the holder wrote interface statements without instantiating them at the
   extremes: a test on a wrapped word against a spec on the integer, and a bound sized for exponents ≥ 2. The brief
   line "if a statement is false, stop and reply with the counterexample" caught both, within minutes. PROMPT working
@@ -73,6 +88,8 @@ other machine models. A no would be a mismatch between Anthropic's word RAM and 
 ## Next
 - Read replay 48673250721 (A-3sum-end with the closures): match, axioms, nanoda, COVERAGE (expected 5/15), and
   leanchecker; re-run lost shards with `rerun_lost.sh`.
-- A4 readers A and B: bootstrap front ends (design in `runs/2026-12-10T2228Z/A/3sum/PLAN.md`), then the closures.
+- Read replay 48685026769 (reader B's closures; expected COVERAGE 9/15).
+- A4 reader A (design in `runs/2026-12-10T2228Z/A/3sum/PLAN.md`; reuse `A4BCore`'s block lemmas), and reader B's
+  Corollary 39 (a copy loop that expands the p < q blocks to all k², zeros elsewhere).
 - A5 blind readings (the proof side of all three lines PASSED); OpenAI's ETH family vs A3; OpenAI's VP ≠ VNP
   repository; CLOSURE QUEUE (69); O153/O154 with `StackMachineG`.
