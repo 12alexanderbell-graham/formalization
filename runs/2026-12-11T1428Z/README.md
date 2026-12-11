@@ -1,4 +1,4 @@
-Now: records written; replays 48820692745 (Cor 1.4 (a), (b) closures) and 48826315115 (+ Cor 8.3 closure) running; earlier dispatches 48814183103, 48818586935, 48820318326 cancelled (they would fail on an import clash, fixed; see Environment).
+Now: done; locks released. Replay 48820692745 PASSED (Cor 1.4 (a), (b) closures built, COVERAGE 6/31; leanchecker shards running); 48826315115 (+ Cor 8.3 closure) running; earlier dispatches 48814183103, 48818586935, 48820318326 cancelled (they would fail on an import clash, fixed; see Environment).
 
 # Run 2026-12-11T1428Z
 
@@ -47,7 +47,12 @@ Corollary 8.3 are open.
    Nat.log (Nat.clog 2 n) (n^c₀)`. The proof uses Anthropic's `nat_log`, `nat_clog` and `nat_pow`, so run 1228Z's
    `advA_ppt` covers Corollary 1.4 (b).
 
-**Weakest unchecked step:** the replay has not run yet.
+**Weakest unchecked step:** Corollary 8.3's closure has not been replayed yet (48826315115). It builds Anthropic's
+`moduli_turing` against our copy of its type, which a referee witness checked only against a verbatim stand-in. **The
+Corollary 1.4 closures are replay-confirmed** (48820692745: match, standard axioms on both closures, nanoda OK, COVERAGE
+6/31: `ReaderLat4A.reading_cor_1_4a` and `_1_4b` closed). Their leanchecker shards were still running.
+
+Earlier state, kept for the record:
 - The closures for (a) and (b) are in the manifest (replay 48820692745).
 - It applies Anthropic's `exists_tests` to our copy of its type, and that application is checked only when the
   closure is built.
@@ -99,7 +104,7 @@ The answer is yes, by a clock. The machine model makes the clock necessary (Anth
 off at τ, but the Turing machine that `exists_tests` produces does not know τ). The clock is not a weakening.
 
 ## Next
-1. Read 48820692745: expect match, standard axioms, both closures built, COVERAGE 6/31.
+1. Read the leanchecker shards of 48820692745 (the replay itself PASSED, COVERAGE 6/31).
 2. If a closure fails to elaborate, compile `A/lat4/fwd/ClosureCheck.lean` locally against Anthropic's
    `QL.Consistency.Turing.Oracle`/`.Promise` (it checks every hypothesis but the frozen corollaries) and fix.
 3. Read 48826315115 (+ `A5Lat4ACor83.closure_A_cor_8_3`, expect COVERAGE 7/31). It builds Anthropic's
