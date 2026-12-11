@@ -1,4 +1,4 @@
-Now: lock holder; replay 48772794568 running (A-lat-papers2to4 with the replay.sh srcDir fix, A-lat-paper1 with the bridges)
+Now: lock holder; replay 48772794568: A-lat-paper1 PASSED, A-lat-papers2to4 running
 
 # Run 2026-12-11T1028Z
 
@@ -57,9 +57,12 @@ reading is closed; the open part is the quantum machine.
      **`universal`** proved: reader B's "ζ U in the closure of the monoid of embedded gates on r qubits" is the frozen
      `UniversalOn r` (embedded gate = frozen `Placed.operator`; monoid closure = circuits; closure in the matrix
      topology = entrywise ε). No convention mismatch (bit order, `mat g y x`, embedding).
-   - Open: `computed` (an FP program for the entries: for reader A from Anthropic's `computed_of_polyC`, replay-built
-     proof modules; for reader B from its TM2 polytime machines), and reader A's `universal` assembled from
-     `universalOn_of_has` (same modules).
+   - **Reader A's set is `Standard`** (`GatesA.readerAGates_standard`, `A/gates/GatesAStd.lean`, standard axioms):
+     `universal` from Anthropic's `universalOn_of_has`, `computed` from `computed_of_polyC` (each entry is `PolyC`,
+     re-proved since Anthropic's own lemma is private to its module). Compiled locally against Anthropic's proof
+     modules: the import closure of `QL.Quantum.GateSets.Words.Machine` (859 modules) was built from source at the pin
+     with `mk_module.sh` in about 45 minutes on this 2-core machine (`/home/claude/lat-ql`).
+   - Open for reader B: `computed` (its TM2 polytime machines into Anthropic's FP).
 
 **Weakest unchecked step:** the quantum machine. The frozen claims are about Anthropic's programs that write circuits
 with coherent calls (`PolyOracleProgram.Coherent`) and its word machine; readers A and B use a stack machine and a
@@ -67,7 +70,7 @@ Turing machine with quantum instructions. No simulation between them exists yet 
 
 **Measure:** A5 checked meaning links 68 → 102 (papers 4, 1, 2, 3: 14 + 24 + 30 + 34). Six Opus writers in one
 message: W3 SIVP 6 min, W5 LWE-B 9, W2 grid 10, W1 basic 13, W6 conditional law 14, W4 LWE-A + Theorem C 20; cold
-build ≈ 5 min; referee 13 min. Bridges in a kernel replay: 0 → 92 of 102 (papers 1-3 added to the manifest, below;
+build ≈ 5 min; referee 13 min. Bridges in a kernel replay: 0 → 92 of 102 (paper 1's 24: **48772794568 A-lat-paper1 PASSED**: match, standard axioms, every Bridge1 module checked, nanoda OK (53.8 M lines), coverage 0/12 as expected; leanchecker shards pending) (papers 1-3 added to the manifest, below;
 paper 4's 14 were already there).
 
 ## Replay infrastructure (annex LIV)
@@ -91,6 +94,9 @@ paper 4's 14 were already there).
   `PaperDefs.P03` (10 modules) and readings A, B compiled with `mk_module.sh` into `/home/claude/lat-work` (seconds
   each); cold rebuild in `/home/claude/lat-cold3`. Machine: 2 cores, 7 GB; six writers shared it through
   `A/lat3/bridge/compile3.sh` (two compiles at a time), no out-of-memory.
+- Anthropic's proof modules: the import closure of `QL.Quantum.GateSets.Words.Machine` (859 modules, roots `.` and `proof/`)
+  built from source with `mk_module.sh` in topological order into `/home/claude/lat-ql` (script
+  `/tmp/claude-0/s/qlbuild.sh`, 11:46Z-12:43Z, all exit 0).
 - CI: 48760885190 read (FAILED, tool, above); 48772794568 dispatched.
 
 ## Bottleneck
