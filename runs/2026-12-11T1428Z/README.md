@@ -1,11 +1,13 @@
-Now: records written; replay 48820692745 (A-lat-papers2to4 with the Fwd4 modules and the Cor 1.4 (a) and (b) closures) running; earlier dispatches 48814183103, 48818586935, 48820318326 cancelled (they would fail on an import clash, fixed; see Environment).
+Now: records written; replays 48820692745 (Cor 1.4 (a), (b) closures) and 48826315115 (+ Cor 8.3 closure) running; earlier dispatches 48814183103, 48818586935, 48820318326 cancelled (they would fail on an import clash, fixed; see Environment).
 
 # Run 2026-12-11T1428Z
 
 Role: scheduled, lock holder from 14:30Z (LOCK and EXTERNAL_LOCK free since a938ea63).
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make). **A5 (Anthropic's `lattices`), paper 4:
-blind reader A's Corollaries 1.4 (a) and 1.4 (b) now follow in Lean from Anthropic's frozen statements.** Both chains are proved at Anthropic's pin with standard axioms. Both closures are in the replay manifest (48820692745). A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
+all of blind reader A's readings now follow in Lean from Anthropic's statements: Corollaries 1.4 (a) and (b) from the
+frozen corollaries, Corollary 8.3 from Anthropic's kernel-checked `moduli_turing`** (Theorems 1.2 and 1.3 were closed in
+run 0428Z). Both chains are proved at Anthropic's pin with standard axioms. Both closures are in the replay manifest (48820692745). A5 stays **NOT DONE**: the replay has to count the closures, and reader B's corollaries and
 Corollary 8.3 are open.
 
 **What can a scientist now trust without checking it themselves, that they could not before?**
@@ -34,6 +36,13 @@ Corollary 8.3 are open.
    - `anth_to_potm_gap` (`Compose3.lean`): composes `stageA'`, `ztm_input'` with `inputGap'`, `ztm_to_ntm`,
      `ntm_clock` and `ntm_to_potm`. The clock's bound comes from `TuringHalts` at `τ = (|(Bᵀ, d)| + 2)^e` through the
      polynomial bounds of every stage.
+4. **Corollary 8.3 for reader A** (round 2): `Fwd4.cor83_A` (W5, `Cor83*.lean`) from the type of Anthropic's
+   `moduli_turing` (`Defs83.lean`). It uses `anth_to_potm_gapq` (`Compose4.lean`: `Compose3` plus run 0428Z's query
+   stage, so reader A's oracle is asked reader A's encoding of the samples) and `fp_nat_of_ptc`/`fp_rat_of_ptc` (W4,
+   `Ptc*.lean`). These turn reader A's "computed from `n` in polynomial time" into Anthropic's `FP unary`, through a
+   clocked output simulator of reader A's machine and `fp_iff_turing`. Every one of reader A's conditions gives the
+   frozen `Admissible` with the same strictness. A second hostile referee found no defect, with a Lean witness that the
+   closure term elaborates against a verbatim stand-in for `moduli_turing`.
 3. **The adversary link for (b)** (`StrFPb.lean`): reader A's string of a view is `FP` for `k = largestExponent c₀ =
    Nat.log (Nat.clog 2 n) (n^c₀)`. The proof uses Anthropic's `nat_log`, `nat_clog` and `nat_pow`, so run 1228Z's
    `advA_ppt` covers Corollary 1.4 (b).
@@ -48,8 +57,9 @@ Corollary 8.3 are open.
   `advA_ppt_const k : AdvPPT k`, `advA_ppt _ (strFP_largest c₀) (strCoinsFP_largest c₀) : AdvPPTb c₀`). Not checked
   locally: the frozen `corollary_1_4a`/`_1_4b` (Anthropic's whole `QL.Papers.P04`) and the closures themselves.
 
-**Measure:** A5 paper-4 readings closed in Lean against the frozen statements: 4 of 10 → 6 of 10 (both of reader A's
-Corollary 1.4 readings; locally at the pin, closures pending replay). The writers each proved their stub with no
+**Measure:** A5 paper-4 readings closed in Lean against Anthropic's statements went from 4 of 10 to 7 of 10. All five
+of reader A's readings are now closed; reader B has 2 of 5. This holds locally at the pin, and the closures are
+pending replay. Round 2 took W5 4 min and W4 17 min, and the referee 4 min. The writers each proved their stub with no
 remaining gap: W3 in 2 min, W2 in 10 min, W1 in 25 min (Opus, in parallel). I wrote the composition and the two
 assemblies myself in about 30 min. The hostile referee (Opus, 4 min) found 1 defect (D1, above), now fixed; verdict:
 the chain holds.
@@ -92,9 +102,7 @@ off at τ, but the Turing machine that `exists_tests` produces does not know τ)
 1. Read 48820692745: expect match, standard axioms, both closures built, COVERAGE 6/31.
 2. If a closure fails to elaborate, compile `A/lat4/fwd/ClosureCheck.lean` locally against Anthropic's
    `QL.Consistency.Turing.Oracle`/`.Promise` (it checks every hypothesis but the frozen corollaries) and fix.
-3. Corollary 8.3 for reader A, with the same forward chain. The frozen `HardInDimension` has an oracle (an LWE test)
-   and an `FP unary` parameter hypothesis, so it also needs reader A's `PolyTimeComputable` turned into frozen
-   `FP unary` (the `sim` route of run 1228Z with a deterministic machine and `fp_iff_turing.2`). Run 0428Z's
-   `ztm_query'` handles the queries.
+3. Read 48826315115 (+ `A5Lat4ACor83.closure_A_cor_8_3`, expect COVERAGE 7/31). It builds Anthropic's
+   `QL.Consistency.Turing.Papers`, which this run did not build locally.
 4. Reader B's Corollaries 1.4 (a)/(b) and 8.3 have the same shape with reader B's `OracleTM`. They need a clock for
    reader B's model, the reverse direction for B, and the B input translator.
