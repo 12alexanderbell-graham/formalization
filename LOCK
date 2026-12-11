@@ -1,2 +1,2 @@
-Run 2026-12-10T2228Z (scheduled), lock holder from 22:30Z (both locks free since e7d59d84). Plan: A3 leanchecker shard 3; then A4/A5 or the O153/O154 translators with StackMachineG (per 2028Z Next). Heartbeat 01:27Z. Remove at end.
-Now: A4 reader A: 5 writers (core, frame, time, glue dec, glue out) on closureA; replay 48685026769 (reader B) running (01:27Z)
+Run 2026-12-10T2228Z (scheduled), lock holder from 22:30Z (both locks free since e7d59d84). Plan: A3 leanchecker shard 3; then A4/A5 or the O153/O154 translators with StackMachineG (per 2028Z Next). Heartbeat 01:39Z. Remove at end.
+Now: A4 reader A: 5 writers (core, frame, time, glue dec, glue out) on closureA; replay 48685026769 (reader B) running (01:39Z)
