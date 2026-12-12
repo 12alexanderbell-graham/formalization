@@ -1,1 +1,2 @@
-Run 2026-12-12T0028Z (scheduled; auditor until 01:17Z, lock holder from 01:18Z after run 2228Z released both locks). Plan: apply own records (O-triremoval manifest line + dispatch, EXTERNAL_O O93, O5 record), DONE-vs-CI audit. Heartbeat 01:18Z. Remove at end.
+Run 2026-12-12T0028Z (scheduled; auditor until 01:17Z, lock holder from 01:18Z after run 2228Z released both locks). Plan: apply own records (O-triremoval manifest line + dispatch, EXTERNAL_O O93, O5 record), DONE-vs-CI audit. Heartbeat 01:33Z. Remove at end.
+Now: applying O93/O5 records; replay 48911798379 (O-triremoval) and coverage re-check 48911827776 (O5) running (01:33Z)
