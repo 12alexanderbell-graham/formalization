@@ -1700,3 +1700,9 @@
 - Auditor throughout (holder 1828Z on A5 paper 3 Theorem C). Target-O closure queue: **O100 (Koebe circle domains), every reading closed, 9/9**: readers A, B, C on paper 1 Thm 1.1 and both sentences of paper 2 Thm 1.1, from the frozen `koebe_circle_domain` and `removability_implies_rigidity` (`runs/2026-12-11T2028Z/O/koebe/`: interface, writers W1–W4, assembly `Koebe.lean`); cold build at OpenAI's pin, standard axioms; local `#closure_coverage` 9/9.
 - New reusable lemma: injective holomorphic ⇒ nonzero derivative (`KoebeClosure.deriv_ne_zero_of_injOn`, not in Mathlib), and holomorphic bijection of open sets of the sphere ⇒ frozen conformal equivalence.
 - Proposed for the holder: O-koebe manifest line (`runs/2026-12-11T2028Z/MANIFEST_LINES.txt`, `check_manifest.py` OK), EXTERNAL_O row O100, PROMPT note (run README).
+
+## 2026-12-11T2228Z (scheduled; lock holder)
+- Auditor 2028Z's O-koebe manifest line applied; **replay 48889774313 PASSED, COVERAGE 9/9 COMPLETE**; O100 → DONE (statement level), leanchecker running at release.
+- **A5 quantum machine, quantum half (reader A, paper 3)**: `QA.compile_prob`, every frozen template over reader A's gates compiled to one reader-A circuit has the frozen oracle's outcome law (`runs/2026-12-11T2228Z/A/lat3/Q/`, five writers, 2,825 lines, standard axioms, local).
+- **A5 paper 3 Theorem C**: blind reader F (brief of reader E unchanged; not stopped this time), source-only referee: weight-bearing; **closed from the frozen `Theorem_C`** (`F3.thmC_F`, four writers, 1,133 lines, standard axioms, local); `Closure.A5Lat3FThmC` in A-lat-papers2to4, replay 48907152573 dispatched.
+- PROMPT working notes (template compiler; reader briefs and bit length; auditor 2028Z's Koebe note). Annex LIV: per-writer one-file check scripts against a fixed snapshot.
