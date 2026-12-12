@@ -35,6 +35,18 @@ def visit(m):
     order.append(m)
 targets = sys.argv[1:] or sorted(k for k in SRC if k.startswith('G3.') and k != 'G3.ClosureThmCG')
 for t in targets: visit(t)
+# Run 2026-12-12T0428Z (annex LIV): a background build started before the writers' dispatch copied writer I's
+# half-written Inv.lean into lat-work, failed on it, and never printed its DONE marker; three writers then waited or
+# compiled around it. With COMMITTED=1 every module of this folder is built from its committed blob (git HEAD), so a
+# build that overlaps the writers always sees the stubs, never a draft.
+if os.environ.get('COMMITTED') == '1':
+    import tempfile
+    snap = tempfile.mkdtemp(prefix='g3commit')
+    for m in order:
+        if os.path.dirname(SRC[m]) == HERE:
+            rel = os.path.relpath(SRC[m], REPO)
+            blob = subprocess.run(['git', 'show', f'HEAD:{rel}'], cwd=REPO, capture_output=True, text=True, check=True).stdout
+            SRC[m] = os.path.join(snap, os.path.basename(SRC[m])); open(SRC[m], 'w').write(blob)
 rebuilt = set(); fail = False
 for m in order:
     rel = m.replace('.', '/'); lean = f'{W}/{rel}.lean'; olean = f'{W}/{rel}.olean'
