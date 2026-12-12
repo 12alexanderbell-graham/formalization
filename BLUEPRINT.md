@@ -680,3 +680,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O93 triangle removal: reader edge sets ↔ frozen graphs (run 2026-12-12T0028Z)
 - `runs/2026-12-12T0028Z/O/triremoval/`: `TriCore.lean` (`gr`, `gr_sdiff`, `mem_triangles_gr`, `card_gr`, `step_map_gr`, `evolve_succ'`, `sum_map_toReal`, `expect_eq_of_map`), `ClosureA.lean` (`lastLawA_succ`, `expect_A`), `ClosureB.lean` (`B_integral`: Bochner integral against a PMF on ℕ pushed from a finite type), `ClosureC.lean` (`tsum_list_split`, `ex_*`, `key`, `C_expect_eq`); closures `A_/B_/C_{L2,prob,expect}`.
+
+## O90 principal values, O152 information degradation, O123 det X ∣ p (run 2026-12-12T0228Z)
+- `runs/2026-12-12T0228Z/O/trihilbert/`: `ClosurePVDense.lean` (`pv_one_var`, `pv_core`, odd-kernel cancellation, `pv_dense`, `btrunc_uniform_bound`), `ClosurePVLimit.lean` (`ae_tendsto`: Banach principle, `T_lin`, `cheb`), `ClosurePVJoint.lean` (`Bpv`, `pv_tendsto`, `pv_Lp`, `closure_A/B/C_pv`), `ClosurePVScalar.lean` (`lam_eq`, `spv`, `closure_A/C_spv`).
+- `runs/2026-12-12T0228Z/O/threestate/`: `LimitCore.lean` (`Ext` leaf-extension kernel, `ext_mass`, `lik_ext`, `Gn_succ_le`, `advE_antitone`, `limitExists_general`), `ClosureLimit.lean` (six limit closures, readers A, B, C).
+- `runs/2026-12-12T0228Z/O/hypercone/ClosureDetX.lean` (`detX_divides`, `pPoly_isHomogeneous`, `closure_B_cor12_exists_homogeneous`).

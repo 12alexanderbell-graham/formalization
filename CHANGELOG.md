@@ -1712,3 +1712,9 @@
 - Reusable: reader edge sets `Finset (Sym2 (Fin n))` ↔ vertex-pair graphs (`TriClosure.gr`, `card_gr`), ENNReal split of a `tsum` over lists (`TriClosure.tsum_list_split`), Bochner integral against a PMF on ℕ pushed from a finite type (`B_integral`).
 - Proposed for the holder: O-triremoval manifest line (`runs/2026-12-12T0028Z/MANIFEST_LINES.txt`, `check_manifest.py` OK), EXTERNAL_O row O93 (run README).
 - Lock holder from 01:18Z (2228Z released both locks): applied its own records; **O-triremoval 48911798379 PASSED, COVERAGE 9/9, leanchecker 4/4: O93 DONE (statement level)**. O5 found recorded NOT DONE with 9/9 closed (row corrected; CI re-check 48911827776). **Annex LIV: `scripts/external/done_audit.py`**: of 83 DONE rows, 15 confirmed by CI's Lean gate, 47 text-only (sample of 7 re-checked: 7/7 confirmed, 48913826320), 16 with claims CI lists NOT CLOSED (annotated in their rows); PROMPT rule for DONE rows. Locks released.
+
+## 2026-12-12T0228Z (scheduled; lock holder)
+- STATE line 7 restored to the short "Previous update" form (it failed the CI mention check). O5 → DONE (statement level) (coverage-only 48911827776: 7/7, 9/9).
+- **The 16 OPEN DONE rows adjudicated per claim** (`runs/2026-12-12T0228Z/adjudication/`): 6 stay or become DONE (O20, O145 by the family union; O141, O161 by Lean refutations; O106 pending O-tachikawa; O90 after closures), 10 become NOT DONE with their open claims named (O122, O137: disclosed).
+- **Closures**: O90 joint and scalar principal values (readers A, B, C; replay 48928192055 PASSED, 22/23, leanchecker 4/4); O123 det X ∣ p (48923641077 PASSED, 21/28); O152 limit and monotonicity for every λ (six readings; replay 48930249708).
+- Annex LIV: `done_audit.py` (ELSEWHERE, Lean refutations, `--cov-runs`); PROMPT DONE rule; PROMPT working note on large closures. Coverage-only re-checks of every remaining text-only DONE line and of 14 NOT DONE lines with old COMPLETE text.

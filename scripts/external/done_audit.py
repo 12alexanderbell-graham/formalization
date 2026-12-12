@@ -113,13 +113,19 @@ def coverage_only_runs(runs, cache):
         fn = os.path.join(cache, f'cov_{run}.json')
         if not os.path.exists(fn):
             js = gh(f'repos/{REPO}/actions/runs/{run}/jobs?per_page=100')
-            got = {}
+            got, pending = {}, False
             for j in (json.loads(js).get('jobs', []) if js else []):
+                pending = pending or j.get('status') != 'completed'
                 m = re.match(r'coverage \((.+)\)$', j['name'])
                 if m and j.get('status') == 'completed':
                     log = gh(f'repos/{REPO}/actions/jobs/{j["id"]}/logs') or ''
                     got[m.group(1)] = '\n'.join(re.sub(r'^\S+Z ', '', l) for l in log.splitlines()
                                                 if re.search(r'COVERAGE \d+/\d+|COVERAGE (closed|NOT CLOSED)', l))
+            if pending:  # a run still in progress is read again next time, not cached half-read
+                for k, v in got.items():
+                    if v:
+                        extra[k] = extra.get(k, '') + '\n' + v
+                continue
             json.dump(got, open(fn, 'w'))
         for k, v in json.load(open(fn)).items():
             if v:
