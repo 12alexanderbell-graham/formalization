@@ -46,6 +46,16 @@ Theorem C there is one weight-bearing reading (F); the next reader of another mo
   Writers 3–56 min in parallel. `Closure.A5Lat3FThmC.closure_F_thm_C := F3.thmC_F QL.P03.theorem_C` added to the
   A-lat-papers2to4 line with its modules (Readings.Lat3F, F3.*, the C3 modules it uses).
 
+- **Reader G** (Sonnet, blind, same brief with letter changed, committed first; reading committed alone): a second
+  reading from another model. It encodes each truncated `b_i` as a **rational in lowest terms**, the paper's own
+  bit-length convention for rationals (p. 12), so the number `d` of digits is **not in its input** when the `b_i` end in
+  zeros. The frozen `secret` is promised correct only with `p = d` digits and may depend on `p`, so a black-box closure
+  would have to guess `d` (the largest denominator exponent is `d` except with probability about `2^(-N)`, and the
+  bound `ε + 2^(-N/8)` leaves no room for it). Not attempted in Lean this run; blocker line in EXTERNAL_BLOCKERS. This
+  is the Underspecified point reader F's referee named (trailing zeros), now with a reading that takes the other side:
+  whether "truncated to at least log(CN/α) binary digits" puts `d` in the input is a question the paper's text leaves
+  open.
+
 ### 2. A5 quantum machine, first half: the template compiler (reader A, papers 2–3)
 
 The frozen quantum claims speak of programs that write templates (gates, coherent calls of `C°`/`(C°)ᴴ` on chosen
