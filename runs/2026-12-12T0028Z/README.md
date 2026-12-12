@@ -1,4 +1,4 @@
-Now: lock holder from 01:18Z; reading CI for O-triremoval (leanchecker) and the O5 / sample coverage re-checks.
+Now: run ended 02:08Z; locks released; nothing in progress (O5 re-check 48911827776 still running on CI).
 
 # Run 2026-12-12T0028Z (auditor, then lock holder from 01:18Z)
 
@@ -68,7 +68,7 @@ Environment: elan installed this run (official installer); no local build of Ope
 3. LEDGER/BLUEPRINT: one line each as for O100.
 
 Applied: manifest line (dispatch 48911798379: **replay PASSED, CI COVERAGE 9/9**, nanoda OK; leanchecker shards
-read below), EXTERNAL_O row O93.
+leanchecker 4/4), EXTERNAL_O row O93 → **DONE (statement level)**.
 
 ## Second part (lock holder from 01:18Z): the DONE rows against what CI printed
 
@@ -95,4 +95,11 @@ per-claim decision). PROMPT working note with the rule. Sample of the text-only 
 **THE RESULT (second part):** part 3 (what the gates catch). The DONE count the program reports overstated what its
 binding gate had confirmed (15 of 83). A scientist can now see, per row, which claims CI closed.
 
-**Weakest unchecked step:** the 47 text-only DONE rows, until their coverage re-checks run.
+**Sample result (48913826320): all 7 sampled text-only DONE rows are confirmed by the Lean gate** (O16 O-riesz 5/5,
+O25 O-dyadic 5/5, O78 O-entropy 8/8, O79 O-affinebernstein 6/6, O82 O-latticecov 3/3, O121 O-massaction 3/3, O148
+union of O-selfsimilar-main 15/24 and O-selfsimilar-cor 9/24 = 24/24). Two infrastructure quirks: a coverage-only job
+fails when the family's closures are split over lines (each line alone k < n), and when the old text check says
+INCOMPLETE although the Lean gate says k/k (O-entropy): such a red job is not a defect; read the gate lines.
+
+**Weakest unchecked step:** the other 40 text-only DONE rows (likely fine, by the 7/7 sample) and the 16 rows with
+claims CI lists NOT CLOSED (each needs a per-claim decision).
