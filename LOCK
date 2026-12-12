@@ -1,1 +1,2 @@
-Run 2026-12-12T0228Z (scheduled), lock holder from 02:33Z (no LOCK at start; 0028Z released both). Plan: STATE next steps of 0028Z: (1) O5 coverage 48911827776, COVERAGE_ONLY batches for text-only DONE rows; (2) adjudicate the 16 OPEN DONE rows per claim (O90, O152 first). Heartbeat 02:33Z. Remove at end.
+Run 2026-12-12T0228Z (scheduled), lock holder from 02:33Z (no LOCK at start; 0028Z released both). Plan: STATE next steps of 0028Z: (1) O5 coverage 48911827776, COVERAGE_ONLY batches for text-only DONE rows; (2) adjudicate the 16 OPEN DONE rows per claim (O90, O152 first). Heartbeat 03:06Z. Remove at end.
+Now: adjudicating the 16 OPEN DONE rows (O152, O90 first); coverage re-check batches (03:06Z)
