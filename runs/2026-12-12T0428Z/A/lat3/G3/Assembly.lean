@@ -38,8 +38,13 @@ theorem failA_mono {k N q t : ℕ} (α : ℝ) (s : Fin k → Fin q)
     (f g : (Fin N → Fin k → Fin q) → (Fin N → Fin (2 ^ t)) → (Fin N → Fin N → ℤ) → ℝ≥0∞)
     (h : ∀ a j z, f a j z ≤ g a j z) : Bridge3.failA k N q t α s κ f ≤ Bridge3.failA k N q t α s κ g := by
   unfold Bridge3.failA
-  gcongr with a _ j _
-  exact ENNReal.tsum_le_tsum fun z => mul_le_mul_left' (h a j z) _
+  gcongr with a _ j _ z
+  exact h a j z
+
+theorem rows_samplesG {k N q t : ℕ} (P : ℕ) (a : Fin N → Fin k → Fin q) (b : Fin N → ℚ) (j : Fin N → Fin (2 ^ t)) :
+    (samplesG P (rowsG a) b).1 = (Bridge3.toSamplesC a j).1 := by
+  ext i r
+  rfl
 
 theorem thmC_G (hC : QL.P03.Theorem_C_detailed) : type_of% @ReaderLat3G.reading_thm_C := by
   obtain ⟨C, C', ⟨M, hfp⟩, hfinds, -⟩ := hC
@@ -49,7 +54,7 @@ theorem thmC_G (hC : QL.P03.Theorem_C_detailed) : type_of% @ReaderLat3G.reading_
   obtain ⟨hC'pos, hconst⟩ := C3.thmC_const C
   refine ⟨max |C| 1, hC'pos, F, C3.polyTimeStr_of_fp F hFfp, ?_⟩
   intro N k q α γ ε hN hk hkN hq hqk hlogq hα hγ hε hε1 hbound d hd s κ hκ
-  haveI : NeZero q := ⟨by omega⟩
+  have : NeZero q := ⟨by omega⟩
   have hN1 : 1 ≤ N := by
     rcases Nat.eq_zero_or_pos N with h0 | h0
     · subst h0
@@ -95,7 +100,9 @@ theorem thmC_G (hC : QL.P03.Theorem_C_detailed) : type_of% @ReaderLat3G.reading_
         simp only [fracVec, Bridge3.toSamplesC]
         rw [ZMod.val_natCast, Nat.mod_eq_of_lt (j i).isLt]
         push_cast; rfl
-      have hinv := inversion_congr M _ (Bridge3.toSamplesC a j) (zQ z) rfl hfrac
+      have hinv := inversion_congr M (samplesG (ReaderLat3G.encInput k N q (rowsG a)
+          (fun i => ((j i : ℕ) : ℚ) / 2 ^ d) z).length (rowsG a) (fun i => ((j i : ℕ) : ℚ) / 2 ^ d))
+        (Bridge3.toSamplesC a j) (zQ z) (rows_samplesG _ a _ j) hfrac
       rw [if_pos]
       rw [hF]
       show encSecretZ (M.inversion _ (zQ z)) = _
@@ -112,13 +119,13 @@ theorem thmC_G (hC : QL.P03.Theorem_C_detailed) : type_of% @ReaderLat3G.reading_
           if g (Bridge3.toSamplesC a j, fun i l => (z i l : ℚ)) = Bridge3.toZMod s then 0 else 1) :=
         failA_mono α s κ' _ _ hpt
     _ = ENNReal.ofReal (1 - ((lweTorusAt N q d α (Bridge3.toZMod s)).bind fun x =>
-          (Bridge3.ZofA κ' x.1ᵀ).map fun z => g (x, z)).prob {Bridge3.toZMod s}) :=
+          (Bridge3.ZofA κ' (Matrix.transpose x.1)).map fun z => g (x, z)).prob {Bridge3.toZMod s}) :=
         (Bridge3Final.failC_A α hα s κ' g).symm
     _ ≤ ENNReal.ofReal (ε + (2 : ℝ) ^ (-(N : ℝ) / 8)) := by
         apply ENNReal.ofReal_le_ofReal
         rw [e2]
         have : 1 - (ε + (2 : ℝ) ^ (-N / 8 : ℝ)) ≤ ((lweTorusAt N q d α (Bridge3.toZMod s)).bind fun x =>
-            (Bridge3.ZofA κ' x.1ᵀ).map fun z => g (x, z)).prob {Bridge3.toZMod s} := hfr
+            (Bridge3.ZofA κ' (Matrix.transpose x.1)).map fun z => g (x, z)).prob {Bridge3.toZMod s} := hfr
         linarith
 
 end G3
