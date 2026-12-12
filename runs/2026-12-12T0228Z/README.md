@@ -1,9 +1,9 @@
-Now: writing records; waiting on CI (O-threestate-tc replay 48930249708, coverage-only batches).
+Now: run ended about 04:45Z; locks released; coverage-only batches 48923661707, 48928233493 still running on CI.
 
 # Run 2026-12-12T0228Z (lock holder)
 
 **THE RESULT:** part 3 (the system on major AI science it did not make), target O: the program's own DONE verdicts
-checked claim by claim against CI's Lean coverage gate, and eleven open reading claims closed in Lean (O90's five
+checked claim by claim against CI's Lean coverage gate, and twelve open reading claims closed in Lean (O90's five
 principal values, O152's six limit claims, O123's degree-16 quotient).
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That a target-O row
@@ -39,10 +39,10 @@ openai/math at 3344da59 (docs, challenges) in /home/claude/ext/oai. 2 cores, 7 G
 | O145 | 35/35 (O-percolation-z3 coverage-only) | none | DONE confirmed |
 | O141 | 17/20 | 3 reader C readings refuted in Lean | DONE |
 | O161 | 8/9 | reader A refuted in Lean | DONE |
-| O106 | 11 Tachikawa claims closed ELSEWHERE | O-tachikawa leanchecker shard lost twice (re-run) | DONE pending O-tachikawa |
+| O106 | 11 Tachikawa claims closed ELSEWHERE | none (O-tachikawa 48921843669 leanchecker 4/4 after a lost shard was re-run) | DONE |
 | O90 | 17/23 → **22/23** (this run's closures, 48928192055) | reader C refuted | **DONE** |
 | O123 | 20/28 → **21/28** (48923641077) | Cor 1.2, degree-16 abstract (undisclosed) | NOT DONE |
-| O152 | 0/22 → 6 limit claims closed this run (replay 48930249708 running) | non-reconstruction (disclosed) | NOT DONE |
+| O152 | 0/22 → **6/22** (this run's closures, 48930249708) | 16 readings needing non-reconstruction (disclosed, scope 229) | NOT DONE: the remaining gap is the disclosed one |
 | O101 | 12/13 | combined uniformly convex and smooth renorming (undisclosed) | NOT DONE |
 | O127 | 13/17 | rational moment, power cancellation (undisclosed) | NOT DONE |
 | O134 | 11/13 | excluded planar minor, needs Robertson–Seymour (undisclosed) | NOT DONE |
@@ -76,7 +76,12 @@ openai/math at 3344da59 (docs, challenges) in /home/claude/ext/oai. 2 cores, 7 G
 ## Measure
 
 DONE rows whose every claim is closed on CI or refuted in Lean: 15 of 83 at 0028Z's audit; this run: O5, O20, O145,
-O141, O161, O90 added (O106 pending its line), 10 rows moved to NOT DONE with named claims. Closures: 6 reading
-claims closed on CI (O90 5, O123 1) and 6 more for O152 on replay 48930249708.
+O141, O161, O90, O106 added, 10 rows moved to NOT DONE with named claims. Closures: 6 reading
+claims closed on CI (O90 5, O123 1) and 6 for O152 (48930249708 PASSED, 6/22): 12 in all.
 
 ## End
+
+O-threestate-tc 48930249708: replay PASSED (match, standard axioms, nanoda, COVERAGE 6/22), leanchecker queued at release.
+O-tachikawa 48921843669: leanchecker 4/4 after `rerun-failed-jobs` (shard 1 lost its runner, no log): O106 DONE.
+Coverage-only batches: 48920738350 complete, 48923661707 and 48928233493 running; interim family counts in
+`audit/done_audit_interim.txt` (not yet a verdict: the next run reruns `done_audit.py --cov-runs` with all of them).
