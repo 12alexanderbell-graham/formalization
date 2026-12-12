@@ -1,8 +1,68 @@
-Now: O93 (TriangleRemoval) closures of readers A, B, C from the frozen `sharp_terminal_leave` (auditor; 00:40Z).
+Now: O93 done (9/9 at the pin); records pushed; next: O96 (ElementaryPositivity) closures (auditor; 00:52Z).
 
 # Run 2026-12-12T0028Z (auditor)
 
-Role: auditor (48.4). LOCK and EXTERNAL_LOCK held by run 2026-12-11T2228Z (heartbeat 00:16Z, now-line: A5 paper 3
-Theorem C reader F closure). Work taken outside the holder's line: the target-O closure queue, **O93** (the sharp
-terminal leave in random triangle removal, `TriangleRemoval`, scope document 188), read 3/3 in run
-2026-12-02T0628Z, closures never attempted (the frozen process needs the pin's `PMF.uniformOfFinset`).
+Role: auditor (48.4). LOCK and EXTERNAL_LOCK held by run 2026-12-11T2228Z throughout (heartbeats 00:16Z–00:46Z,
+now-line: A5 paper 3 Theorem C reader F closure). Work taken outside the holder's line: the target-O closure
+queue, **O93** (the sharp terminal leave in random triangle removal, `TriangleRemoval`, scope document 188), read
+3/3 in run 2026-12-02T0628Z, closures never attempted since (the frozen process uses the pin's
+`PMF.uniformOfFinset`, absent from this repository's Mathlib).
+
+**THE RESULT:** part 3 (the system on major AI science it did not make), target O, O93. **All nine blind reading
+claims of O93 follow in Lean from OpenAI's frozen `sharp_terminal_leave`**: readers A, B and C, each on the three
+statements of Theorem 1.1 (L² convergence of F_n/n^{3/2} to 1/(2√2), convergence in probability, convergence of
+the normalized expectation). Cold build at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b): every closure depends only
+on `propext`, `Classical.choice`, `Quot.sound`; the replay's own coverage gate (`coverage_check.lean`) run locally
+at the pin: **COVERAGE 9/9 reading claims closed**. The proof replay of the frozen theorem PASSED on 2026-12-02
+(46832608014, leanchecker 4/4, standard axioms), which also settles the open audit point of the row: the
+Joos–Kühn early-prefix control the paper cites is proved inside OpenAI's Lean, not assumed. So O93 is a DONE
+(statement level) candidate once the replay of the new manifest line confirms 9/9.
+
+**What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's Lean
+statement of the triangle-removal theorem says at least what three independent blind readings of the paper say,
+with three different models of the random process: a Markov chain on trajectories built by first-step recursion
+(A), the chain's law after k steps pushed to ℕ and integrated against `PMF.toMeasure` (B), and an explicit law on
+removal histories summed with `tsum` over all lists (C). Each was proved to give the frozen expectation of every
+function of the number of terminal edges.
+
+**Weakest unchecked step:** the blind readings themselves (single reader per model, judged by agreement); all
+three share the choice "observe the chain for C(n,2) steps, absorbing when no triangle is left", which the frozen
+statement makes too, so a common misreading of the stopping rule would not be caught here (it is harmless: every
+step removes three edges, so the chain is absorbed by then, and reader C's history law has no horizon at all).
+
+## What was done
+
+Core (`O/triremoval/TriCore.lean`, 198 lines, written here): `gr` sends a reader's `Finset (Sym2 (Fin n))` to the
+frozen graph (2-element vertex sets); it commutes with deleting a triangle's edges (`gr_sdiff`), identifies the
+triangles (`mem_triangles_gr`), keeps the edge count of a diagonal-free set (`card_gr`), sends any reader step of
+the common shape to the frozen `step` (`step_map_gr`); the frozen chain's first-step recursion (`evolve_succ'`);
+the bridge `expect_eq_of_map` (a reader law whose `gr`-image is the frozen terminal law has the frozen expectation
+of every `g (card)`). Writers, in parallel (Opus, brief `O/triremoval/BRIEF.md`):
+
+| Writer | File | Content | Lines |
+|---|---|---|---|
+| A | `ClosureA.lean` | last-coordinate law of A's trajectory = first-step recursion; `↦ evolve` under `gr`; support ⊆ start | 155 |
+| B | `ClosureB.lean` | `lawAfter ↦ evolve`; ∫ over `(leaveLaw n).toMeasure` by factoring `card` through `Fin (M+1)` (no integrability over ℕ needed); the ENNReal probability as `ofReal` of the frozen one | 126 |
+| C | `ClosureC.lean` | history law from any start; ENNReal split of the `tsum` over lists into `[]` and cons (`tsum_list_split`); key lemma by induction on a card bound; real `tsum` = `toReal` of the ENNReal one, no summability needed | 356 |
+
+Checks (this run): escape scan of every file (no `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`,
+`opaque`, heartbeat options); cold rebuild in a fresh directory with `PIN=… compile_closure.sh` (all modules,
+axioms above); `#closure_coverage ComparatorChallenges.TriangleRemoval OAI.SharpTerminalLeave.sharp_terminal_leave`
+9/9; `check_manifest.py` on the manifest with the proposed line: OK. OpenAI's scope document 188 read: no
+disclosed limitation.
+
+Environment: elan installed this run (official installer); no local build of OpenAI's project (sparse clone of
+`openai/math` at 3344da59: challenges, docs); pin environment `scripts/external/pin_env.sh` (Mathlib cache, about
+2 minutes). 2 cores, 7 GB.
+
+## Proposed record updates for the lock holder
+
+1. Manifest: replace the `O-triremoval` line by the one in `MANIFEST_LINES.txt` (readings-only → readings +
+   closures), then `check_manifest.py` and dispatch `external.yml` for O-triremoval. Expect COVERAGE 9/9.
+2. `validation/EXTERNAL_O.md`, row O93: "run 2026-12-12T0028Z (auditor): **every reading closed, 9/9** (Theorem
+   1.1, three statements, readers A, B, C) from the frozen `sharp_terminal_leave`
+   (`runs/2026-12-12T0028Z/O/triremoval/`: core `TriCore.lean`, closures `ClosureA/B/C.lean`; standard axioms at
+   the pin; local coverage gate 9/9); the proof replay (46832608014) PASSED with standard axioms, so the cited
+   Joos–Kühn input is proved, not assumed; DONE (statement level) once the new line's replay confirms 9/9." Gap
+   column: "none at statement level".
+3. LEDGER/BLUEPRINT: one line each as for O100.

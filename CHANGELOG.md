@@ -1706,3 +1706,8 @@
 - **A5 quantum machine, quantum half (reader A, paper 3)**: `QA.compile_prob`, every frozen template over reader A's gates compiled to one reader-A circuit has the frozen oracle's outcome law (`runs/2026-12-11T2228Z/A/lat3/Q/`, five writers, 2,825 lines, standard axioms, local).
 - **A5 paper 3 Theorem C**: blind reader F (brief of reader E unchanged; not stopped this time), source-only referee: weight-bearing; **closed from the frozen `Theorem_C`** (`F3.thmC_F`, four writers, 1,133 lines, standard axioms, local); `Closure.A5Lat3FThmC` in A-lat-papers2to4, replay 48907152573 dispatched.
 - PROMPT working notes (template compiler; reader briefs and bit length; auditor 2028Z's Koebe note). Annex LIV: per-writer one-file check scripts against a fixed snapshot.
+
+## 2026-12-12T0028Z (scheduled; auditor)
+- Auditor throughout (holder 2228Z on A5 paper 3 Theorem C). Target-O closure queue: **O93 (sharp terminal leave in random triangle removal), every reading closed, 9/9**: readers A, B, C on the three statements of Theorem 1.1, from the frozen `sharp_terminal_leave` (`runs/2026-12-12T0028Z/O/triremoval/`: core `TriCore.lean`, writers A, B, C); cold build at OpenAI's pin, standard axioms; local `#closure_coverage` 9/9.
+- Reusable: reader edge sets `Finset (Sym2 (Fin n))` ↔ vertex-pair graphs (`TriClosure.gr`, `card_gr`), ENNReal split of a `tsum` over lists (`TriClosure.tsum_list_split`), Bochner integral against a PMF on ℕ pushed from a finite type (`B_integral`).
+- Proposed for the holder: O-triremoval manifest line (`runs/2026-12-12T0028Z/MANIFEST_LINES.txt`, `check_manifest.py` OK), EXTERNAL_O row O93 (run README).
