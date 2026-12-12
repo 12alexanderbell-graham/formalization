@@ -2,7 +2,7 @@
 """Audit the hand-written target-O verdicts against what CI printed (run 2026-12-12T0028Z, annex LIV).
 
   python3 scripts/external/replay_status.py --out /tmp/claude-0/STATUS_recent.md --runs 80   # newer replays
-  python3 scripts/external/done_audit.py --recent /tmp/claude-0/STATUS_recent.md [--cache DIR] > out.txt
+  python3 scripts/external/done_audit.py --recent /tmp/claude-0/STATUS_recent.md [--cache DIR] > out.txt   (finds every coverage-only run itself)
 
 Why: stale_verdicts.py skips DONE rows, and PROMPT says a DONE row must not lean on anything weaker than the Lean
 coverage gate; on 2026-12-12 only 15 of 83 DONE rows had every reading claim closed by the gate on CI (47 rested on
@@ -17,12 +17,17 @@ lines the replay printed: the Lean gate ("COVERAGE k/n reading claims closed", c
 2026-12-09T2228Z) and the older text match ("coverage of the blind readings ...: COMPLETE|INCOMPLETE ...").
 Also records whether the line has readings at all (field 8 has a Readings.* module).
 
-Report per row: verdict head, lines, status, coverage as CI printed it. Flags:
-  DONE-BUT-CI   the row says DONE but some matched line is not PASSED, has no readings, or its latest replay
-                printed no complete coverage (k < n, INCOMPLETE, or no coverage line at all)
-  NOTDONE-BUT-CI the row says NOT DONE, every matched line is PASSED with readings and printed complete
-                coverage (a candidate understated verdict, like O5 on 2026-12-12: hand-check the row's other
-                open items, e.g. claims with no Lean statement, before calling it DONE)
+Report per row: verdict head, lines, status, coverage as CI printed it. Flags (family level, run 2026-12-12T0628Z):
+  DONE-OPEN      the row says DONE and the FAMILY union lists claims STILL OPEN (not closed on any line, not closed
+                 ELSEWHERE, not refuted in Lean): the row needs a per-claim record or a closure
+  DONE-NOGATE    the row says DONE and no line of the family printed a Lean gate line (pre-gate text verdict only):
+                 needs a COVERAGE_ONLY re-check (dispatch.sh) before the row can stand
+  DONE-NOTPASSED the row says DONE but some matched line's latest replay is not PASSED
+  NOTDONE-BUT-CI the row says NOT DONE, every matched line is PASSED and the FAMILY union has no claim STILL OPEN
+                 (a candidate understated verdict, like O5 on 2026-12-12: hand-check the row's other open items,
+                 e.g. claims with no Lean statement, before calling it DONE)
+Until run 2026-12-12T0628Z the DONE flag was per line (a line without readings, or a line whose own k < n although
+the family union was complete, flagged the row): 19 of 0428Z's 32 DONE-BUT-CI rows were complete at family level.
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -96,8 +101,11 @@ def coverage(run, line, cache):
                     txt = txt or 'NO COVERAGE LINE'
         open(fn, 'w').write(txt or 'NO REPLAY JOB')
     txt = open(fn).read().strip()
-    if line in COV_EXTRA:  # a coverage-only re-check replaces the replay's gate lines for this line
-        txt = COV_EXTRA[line].strip()
+    # A coverage-only re-check replaces the replay's gate lines for this line when it is newer than the replay
+    # (run 2026-12-12T0628Z: run ids increase with time; a full replay after the re-check is the newer record).
+    newer = [t for rid, t in COV_EXTRA.get(line, []) if int(rid) > int(run) and t.strip()]
+    if newer:
+        txt = newer[-1].strip()
     return txt
 
 
@@ -109,7 +117,7 @@ def coverage_only_runs(runs, cache):
     this script (it reads `replay (<line>)` jobs of the status page's runs), so the 0028Z sample and this run's batches
     had to be read by hand. `--cov-runs ID ...` adds each such job's gate lines to its line (newest last)."""
     extra = {}
-    for run in runs:
+    for run in sorted(set(runs), key=int):
         fn = os.path.join(cache, f'cov_{run}.json')
         if not os.path.exists(fn):
             js = gh(f'repos/{REPO}/actions/runs/{run}/jobs?per_page=100')
@@ -124,13 +132,42 @@ def coverage_only_runs(runs, cache):
             if pending:  # a run still in progress is read again next time, not cached half-read
                 for k, v in got.items():
                     if v:
-                        extra[k] = extra.get(k, '') + '\n' + v
+                        extra.setdefault(k, []).append((run, v))
                 continue
             json.dump(got, open(fn, 'w'))
         for k, v in json.load(open(fn)).items():
             if v:
-                extra[k] = extra.get(k, '') + '\n' + v
+                extra.setdefault(k, []).append((run, v))
     return extra
+
+
+def discover_cov_runs(cache, since='2026-12-10T00:00:00Z'):
+    """Run 2026-12-12T0628Z (annex LIV): `--cov-runs` was a hand-kept list of run ids passed from run to run; run
+    0628Z reran the audit with the four ids its predecessor's README named and lost the gate lines of every earlier
+    coverage-only batch (O5, O16, O20, O145, ... fell back to the pre-gate text). Find every external.yml run since
+    the COVERAGE_ONLY mode existed (2026-12-10) that has a `coverage (<line>)` job; completed runs' job lists are
+    cached."""
+    out, page = [], 1
+    while True:
+        js = gh(f'repos/{REPO}/actions/workflows/external.yml/runs?per_page=100&page={page}')
+        wr = json.loads(js).get('workflow_runs', []) if js else []
+        if not wr:
+            break
+        for r in wr:
+            if r['created_at'] < since:
+                return out
+            fn = os.path.join(cache, f'jobs_{r["id"]}.json')
+            if os.path.exists(fn):
+                names = json.load(open(fn))
+            else:
+                jj = gh(f'repos/{REPO}/actions/runs/{r["id"]}/jobs?per_page=100')
+                names = [j['name'] for j in json.loads(jj).get('jobs', [])] if jj else []
+                if r['status'] == 'completed':
+                    json.dump(names, open(fn, 'w'))
+            if any(n.startswith('coverage (') for n in names):
+                out.append(str(r['id']))
+        page += 1
+    return out
 
 
 def complete_cov(c):
@@ -145,17 +182,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default='/tmp/claude-0/covaudit')
     ap.add_argument('--recent', default=None)
-    ap.add_argument('--cov-runs', nargs='*', default=[])
+    ap.add_argument('--cov-runs', nargs='*', default=[])  # extra ids; every coverage-only run is found by default
+    ap.add_argument('--no-discover', action='store_true')
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
-    COV_EXTRA.update(coverage_only_runs(a.cov_runs, a.cache))
+    cov_runs = a.cov_runs + ([] if a.no_discover else discover_cov_runs(a.cache))
+    print(f'coverage-only runs read: {" ".join(sorted(set(cov_runs), key=int))}')
+    COV_EXTRA.update(coverage_only_runs(cov_runs, a.cache))
     st = read_status('validation/EXTERNAL_REPLAY_STATUS.md')
     if a.recent:  # newer completed replays (replay_status.py --runs N into a scratch file) override the page
         for k, v in read_status(a.recent).items():
             if v[0] != 'NONE' and v[1]:
                 st[k] = v
     by_chal, readings = read_manifest('validation/external_replays.txt')
-    flags = {'DONE-BUT-CI': [], 'NOTDONE-BUT-CI': []}
+    flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'NOTDONE-BUT-CI': []}
     names = {}  # every challenge named on any line of the row's number (the index table names more)
     for row in open('validation/EXTERNAL_O.md', encoding='utf-8'):
         m = re.match(r'^\| (O\d+)[ |]', row)
@@ -166,6 +206,8 @@ def main():
             continue
         f = row.split(' | ')
         rid, fam, verdict = f[0].strip('| '), f[1], f[2]
+        if 'DONE' not in verdict:  # the index-gate table reuses row numbers (`| O9 | ... | 017 | ...`): not a verdict row
+            continue
         chals = [c for c in names.get(rid, set()) | set(re.findall(r'`([A-Za-z0-9_]+)`', fam)) if c in by_chal]
         lines = sorted({ln for c in chals for ln in by_chal[c]})
         if not lines:
@@ -179,6 +221,8 @@ def main():
             ok = s == 'PASSED' and readings.get(ln) and complete_cov(c)
             allok = allok and bool(ok)
             info.append(f'{ln} {s} run={run} readings={readings.get(ln)} cov=[{c.replace(chr(10), " / ")}]')
+        allpassed = all(st.get(ln, ('NONE', None))[0] == 'PASSED' for ln in lines)
+        still = None  # None: no Lean gate line on any line of the family
         claims, closed, elsewhere = set(), set(), {}
         for ln in lines:
             s0, run = st.get(ln, ('NONE', None))
@@ -198,6 +242,7 @@ def main():
             els = {x for x in opn if x in elsewhere}
             ref = {x for x in opn - els if x.split('.')[-1] in {r.split('.')[-1] for r in refuted} and
                    any(r == x or r.endswith('.' + x) or x.endswith('.' + r) for r in refuted)}
+            still = opn - els - ref
             info.append(f'FAMILY Lean gate (union over lines) {len(closed)}/{len(claims)}; open: {" ".join(sorted(opn))}')
             if els:
                 info.append(f'  closed ELSEWHERE (frozen target of another family line; that line must be PASSED): '
@@ -212,11 +257,16 @@ def main():
         print(f'{rid} | {head}')
         for i in info:
             print('    ' + i)
-        if done and not allok:
-            flags['DONE-BUT-CI'].append(rid)
-        if not done and allok:
+        if done and still:
+            flags['DONE-OPEN'].append(rid)
+        if done and still is None:
+            flags['DONE-NOGATE'].append(rid)
+        if done and not allpassed:
+            flags['DONE-NOTPASSED'].append(rid)
+        if not done and allpassed and (still is not None and not still or still is None and allok):
             flags['NOTDONE-BUT-CI'].append(rid)
     for k, v in flags.items():
+        v = list(dict.fromkeys(v))  # a row number listed twice in EXTERNAL_O.md is one row
         print(f'{k}: {len(v)}: {" ".join(v)}')
 
 
