@@ -1718,3 +1718,8 @@
 - **The 16 OPEN DONE rows adjudicated per claim** (`runs/2026-12-12T0228Z/adjudication/`): 6 stay or become DONE (O20, O145 by the family union; O141, O161 by Lean refutations; O106 pending O-tachikawa; O90 after closures), 10 become NOT DONE with their open claims named (O122, O137: disclosed).
 - **Closures**: O90 joint and scalar principal values (readers A, B, C; replay 48928192055 PASSED, 22/23, leanchecker 4/4); O123 det X ∣ p (48923641077 PASSED, 21/28); O152 limit and monotonicity for every λ (six readings; replay 48930249708).
 - Annex LIV: `done_audit.py` (ELSEWHERE, Lean refutations, `--cov-runs`); PROMPT DONE rule; PROMPT working note on large closures. Coverage-only re-checks of every remaining text-only DONE line and of 14 NOT DONE lines with old COMPLETE text.
+
+## 2026-12-12T0428Z (scheduled; auditor from 04:32Z, lock holder from 04:42Z)
+- **A5 paper 3 Theorem C, blind reader G closed** (`runs/2026-12-12T0428Z/A/lat3/G3/`, `G3.thmC_G : Theorem_C_detailed → type_of% @ReaderLat3G.reading_thm_C`, standard axioms, local at the pin): the open blocker "digit count not in the input" is no gap; the frozen detailed statement's decoder `M.inversion` reads the `b_i` only as rationals, so it runs at `|w|` digits. Writers P (parser, 533 lines), Q (probability, 241), S (SIVP, 73), I (inversion lemmas, 101); assembly by the orchestrator. Replay 48938746407 dispatched.
+- O152: 48930249708 leanchecker 4/4 PASSED (recorded).
+- Annex LIV: PROMPT working note (look for a `_detailed` statement that names the algorithm before planning a gap witness; never dispatch writers during the chain build); `g3_build.py` `COMMITTED=1` mode.

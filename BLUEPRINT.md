@@ -685,3 +685,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-12T0228Z/O/trihilbert/`: `ClosurePVDense.lean` (`pv_one_var`, `pv_core`, odd-kernel cancellation, `pv_dense`, `btrunc_uniform_bound`), `ClosurePVLimit.lean` (`ae_tendsto`: Banach principle, `T_lin`, `cheb`), `ClosurePVJoint.lean` (`Bpv`, `pv_tendsto`, `pv_Lp`, `closure_A/B/C_pv`), `ClosurePVScalar.lean` (`lam_eq`, `spv`, `closure_A/C_spv`).
 - `runs/2026-12-12T0228Z/O/threestate/`: `LimitCore.lean` (`Ext` leaf-extension kernel, `ext_mass`, `lik_ext`, `Gn_succ_le`, `advE_antitone`, `limitExists_general`), `ClosureLimit.lean` (six limit closures, readers A, B, C).
 - `runs/2026-12-12T0228Z/O/hypercone/ClosureDetX.lean` (`detX_divides`, `pPoly_isHomogeneous`, `closure_B_cor12_exists_homogeneous`).
+
+## A5 paper 3 Theorem C, reader G (run 2026-12-12T0428Z)
+- `runs/2026-12-12T0428Z/A/lat3/G3/`: `Defs.lean` (`rowsG`, `samplesG`, `zQ`, `encSecretZ`), `Inv.lean` (`inversion_congr`, `fracVec_samplesG`, `den_dvd_two_pow_length`), `Parse.lean` (`fp_readerG`), `Prob.lean` (`failProb_eq`: reader G's failure probability as `Bridge3.failA`), `Sivp.lean` (`sivp_G`), `Assembly.lean` (`thmC_G`), `ClosureThmCG.lean` (`A5Lat3GThmC.closure_G_thm_C`); build `g3_build.py` (`COMMITTED=1`), `qcheck.sh`.
+
