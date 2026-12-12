@@ -1,4 +1,4 @@
-Now: done; records written; replay 48938746407 running.
+Now: done; locks released; replay 48938746407 running.
 
 # Run 2026-12-12T0428Z
 
@@ -46,6 +46,9 @@ that module was still running at the end; `G3.thmC_G` itself was checked locally
 - Manifest: reader G's modules and `Closure.A5Lat3GThmC := G3.thmC_G QL.P03.theorem_C_detailed` added to
   A-lat-papers2to4 (check_manifest OK); replay 48938746407 dispatched.
 - O152: 48930249708 (O-threestate-tc) leanchecker 4/4 PASSED, recorded in EXTERNAL_O.
+- Run 0228Z's step (2), first half: `replay_status.py --runs 80` and `done_audit.py` with its coverage runs, output in
+  `audit/done_audit.txt`: DONE-BUT-CI 32 rows (six of them adjudicated by 0228Z), NOTDONE-BUT-CI 15 rows; the per-row
+  reading is STATE's next step (2).
 
 ## Annex LIV
 
