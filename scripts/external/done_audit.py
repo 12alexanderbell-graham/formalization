@@ -95,7 +95,36 @@ def coverage(run, line, cache):
                                     if re.search(r'COVERAGE \d+/\d+|COVERAGE (closed|NOT CLOSED)|coverage of the blind readings', l))
                     txt = txt or 'NO COVERAGE LINE'
         open(fn, 'w').write(txt or 'NO REPLAY JOB')
-    return open(fn).read().strip()
+    txt = open(fn).read().strip()
+    if line in COV_EXTRA:  # a coverage-only re-check replaces the replay's gate lines for this line
+        txt = COV_EXTRA[line].strip()
+    return txt
+
+
+COV_EXTRA = {}
+
+
+def coverage_only_runs(runs, cache):
+    """Run 2026-12-12T0228Z (annex LIV): COVERAGE_ONLY=1 dispatches (jobs named `coverage (<line>)`) were invisible to
+    this script (it reads `replay (<line>)` jobs of the status page's runs), so the 0028Z sample and this run's batches
+    had to be read by hand. `--cov-runs ID ...` adds each such job's gate lines to its line (newest last)."""
+    extra = {}
+    for run in runs:
+        fn = os.path.join(cache, f'cov_{run}.json')
+        if not os.path.exists(fn):
+            js = gh(f'repos/{REPO}/actions/runs/{run}/jobs?per_page=100')
+            got = {}
+            for j in (json.loads(js).get('jobs', []) if js else []):
+                m = re.match(r'coverage \((.+)\)$', j['name'])
+                if m and j.get('status') == 'completed':
+                    log = gh(f'repos/{REPO}/actions/jobs/{j["id"]}/logs') or ''
+                    got[m.group(1)] = '\n'.join(re.sub(r'^\S+Z ', '', l) for l in log.splitlines()
+                                                if re.search(r'COVERAGE \d+/\d+|COVERAGE (closed|NOT CLOSED)', l))
+            json.dump(got, open(fn, 'w'))
+        for k, v in json.load(open(fn)).items():
+            if v:
+                extra[k] = extra.get(k, '') + '\n' + v
+    return extra
 
 
 def complete_cov(c):
@@ -110,8 +139,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default='/tmp/claude-0/covaudit')
     ap.add_argument('--recent', default=None)
+    ap.add_argument('--cov-runs', nargs='*', default=[])
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
+    COV_EXTRA.update(coverage_only_runs(a.cov_runs, a.cache))
     st = read_status('validation/EXTERNAL_REPLAY_STATUS.md')
     if a.recent:  # newer completed replays (replay_status.py --runs N into a scratch file) override the page
         for k, v in read_status(a.recent).items():
