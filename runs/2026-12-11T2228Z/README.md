@@ -1,4 +1,4 @@
-Now: see the last section (Status at release).
+Now: done; locks released. Replay 48907152573 (reader F's Theorem C closure) and O-koebe's leanchecker running.
 
 # Run 2026-12-11T2228Z
 
@@ -18,9 +18,12 @@ model and input encoding, is implied by the statement Anthropic froze and proved
 had failed (A and B: compressed encoding, a Translation error; C: defective; D: undefined machine); reader F's was
 judged weight-bearing by a source-only referee before its closure was attempted.
 
-**Weakest unchecked step:** the second kernel. The closure (`Closure.A5Lat3FThmC`) is built and checked locally at
-the pin with Lean's kernel; the replay that re-checks it with nanoda and leanchecker is in the Status section. For
-Theorem C there is one weight-bearing reading (F); the next reader of another model would make it two.
+**Weakest unchecked step:** the second kernel. The closure (`Closure.A5Lat3FThmC.closure_F_thm_C := F3.thmC_F
+QL.P03.theorem_C`) is built locally at the pin against Anthropic's own proof (`QL.Papers.P03Ranks`, 6,342 jobs) with
+standard axioms; the replay that re-checks it with nanoda and leanchecker is in the Status section. Theorem C now has two weight-bearing readings (F, G), and they differ on one point the paper leaves open: reader G
+gives the algorithm only the `b_i` as numbers, not the digit count, which its referee says is the stronger and
+literal claim (Def. 3.1(a)); the frozen statement hands the decoder the digit count, so reader G's reading may not
+follow from it. That is the next question.
 
 ## What we did
 
@@ -54,7 +57,10 @@ Theorem C there is one weight-bearing reading (F); the next reader of another mo
   bound `ε + 2^(-N/8)` leaves no room for it). Not attempted in Lean this run; blocker line in EXTERNAL_BLOCKERS. This
   is the Underspecified point reader F's referee named (trailing zeros), now with a reading that takes the other side:
   whether "truncated to at least log(CN/α) binary digits" puts `d` in the input is a question the paper's text leaves
-  open.
+  open. Its source-only referee (`readerG/REFEREE.md`): the paper gives only the `b_i` as numbers (Def. 3.1(a), p. 19:
+  "this truncation is omitted from the notation"), the stronger reading; its verdict "defective" rested on a claim that
+  the reading does not elaborate, which is false at the pin (checked by compiling; note appended to the referee file).
+  So reader G is weight-bearing too.
 
 ### 2. A5 quantum machine, first half: the template compiler (reader A, papers 2–3)
 
@@ -92,9 +98,9 @@ accounting (reader A's `runCost` charges `D.size + 1` per call; the frozen bound
 ## Measure
 
 A5 readings closed in Lean against Anthropic's statements: 9 of 31 → **10 of 32** (reader F added and closed; local,
-replay pending). Theorem C: weight-bearing readings 0 → 1. Quantum machine: 0 → 1 of its two halves (the quantum half;
+replay pending). Theorem C: weight-bearing readings 0 → 2 (F closed; G open). Quantum machine: 0 → 1 of its two halves (the quantum half;
 the classical interaction half remains). Writers: 5 (template compiler, 6–23 min) + 4 (Theorem C, 3–56 min) + reader F
-(6 min) + referee (3 min), in two parallel rounds.
+(6 min) + referee (3 min), in two parallel rounds; then reader G (Sonnet, 4 min) and its referee (8 min).
 
 ## Annex LIV
 
@@ -116,4 +122,7 @@ the classical interaction half remains). Writers: 5 (template compiler, 6–23 m
 
 ## Status at release
 
-(filled in at release)
+- Released both locks at about 01:10Z. Running: replay **48907152573** (A-lat-papers2to4 with reader F's closure;
+  expected COVERAGE 10/32; then leanchecker shards), O-koebe leanchecker shards of **48889774313**.
+- `Closure.A5Lat3FThmC` compiled locally against Anthropic's `QL.Papers.P03Ranks`: standard axioms.
+- Reader G's closure not attempted (see blocker line); next run: STATE.md, exact next step.
