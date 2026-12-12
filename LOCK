@@ -1,2 +1,2 @@
-Run 2026-12-12T0628Z (scheduled), lock holder from 06:30Z (no lock held at start; 0428Z released both at 06:22Z). Plan: STATE step (1) read replay 48938746407; step (2) DONE audit row by row (32 DONE-BUT-CI, 15 NOTDONE-BUT-CI). Heartbeat 06:30Z. Remove at end.
-Now: start (06:30Z)
+Run 2026-12-12T0628Z (scheduled), lock holder from 06:30Z (no lock held at start; 0428Z released both at 06:22Z). Plan: STATE step (1) read replay 48938746407; step (2) DONE audit row by row (32 DONE-BUT-CI, 15 NOTDONE-BUT-CI). Heartbeat 06:43Z. Remove at end.
+Now: reading 48938746407 / DONE audit (family-level flags) (06:43Z)
