@@ -48,7 +48,31 @@ def read_manifest(path):
             continue
         by_chal.setdefault(f[5].split('.')[-1], []).append(f[0])
         readings[f[0]] = len(f) > 7 and 'Readings.' in f[7]
+        TARGETS[f[0]] = f[6].split() if len(f) > 6 else []
+        CLOSURES[f[0]] = re.findall(r'Closure\.[A-Za-z0-9_.]+=(\S+)', f[7]) if len(f) > 7 else []
     return by_chal, readings
+
+
+# Run 2026-12-12T0228Z (annex LIV): the per-claim adjudication of the 16 OPEN rows found two kinds of NOT CLOSED
+# claims this script counted as open although the record settles them mechanically: (1) ELSEWHERE notes (a closure
+# from the frozen target of another line of the family; coverage_sweep.py already closes these at family level,
+# O106's 11 Tachikawa claims), (2) readings refuted in Lean by a closure theorem `¬ type_of% @Reader.claim` on a
+# family line (O90 reader C, O141 reader C, O161 reader A). Both are now reported per claim; a refuted reading is a
+# reader error, not a gap, but only the Lean refutation (compiled on a PASSED line) counts, never prose.
+TARGETS, CLOSURES = {}, {}
+
+
+def refuted_claims(lines):
+    out = {}
+    for ln in lines:
+        for path in CLOSURES.get(ln, []):
+            try:
+                txt = open(path, encoding='utf-8').read()
+            except OSError:
+                continue
+            for m in re.finditer(r'theorem\s+(\S+)\s*:\s*¬\s*\(?\s*type_of%\s*@([A-Za-z0-9_.]+)\s*\)?\s*:=', txt):
+                out.setdefault(m.group(2), f'{m.group(1)} ({path}, line {ln})')
+    return out
 
 
 def gh(path):
@@ -118,16 +142,35 @@ def main():
             ok = s == 'PASSED' and readings.get(ln) and complete_cov(c)
             allok = allok and bool(ok)
             info.append(f'{ln} {s} run={run} readings={readings.get(ln)} cov=[{c.replace(chr(10), " / ")}]')
-        claims, closed = set(), set()
+        claims, closed, elsewhere = set(), set(), {}
         for ln in lines:
             s0, run = st.get(ln, ('NONE', None))
             c = coverage(run, ln, a.cache) if run else ''
             for m in re.finditer(r'COVERAGE closed\s+(\S+)', c):
                 claims.add(m.group(1)); closed.add(m.group(1))
-            for m in re.finditer(r'COVERAGE NOT CLOSED\s+(\S+)', c):
+            for m in re.finditer(r'COVERAGE NOT CLOSED\s+(\S+)([^\n]*)', c):
                 claims.add(m.group(1))
+                for cl, lst in re.findall(r'ELSEWHERE (\S+) on \[([^\]]*)\]', m.group(2)):
+                    need = [x.strip() for x in lst.split(',') if x.strip()]
+                    via = [next((l2 for l2 in lines if x in TARGETS.get(l2, [])), None) for x in need]
+                    if need and all(via):
+                        elsewhere.setdefault(m.group(1), f'{cl} via {",".join(sorted(set(via)))}')
         if claims:
-            info.append(f'FAMILY Lean gate (union over lines) {len(closed)}/{len(claims)}; open: {" ".join(sorted(claims - closed))}')
+            refuted = refuted_claims(lines)
+            opn = claims - closed
+            els = {x for x in opn if x in elsewhere}
+            ref = {x for x in opn - els if x.split('.')[-1] in {r.split('.')[-1] for r in refuted} and
+                   any(r == x or r.endswith('.' + x) or x.endswith('.' + r) for r in refuted)}
+            info.append(f'FAMILY Lean gate (union over lines) {len(closed)}/{len(claims)}; open: {" ".join(sorted(opn))}')
+            if els:
+                info.append(f'  closed ELSEWHERE (frozen target of another family line; that line must be PASSED): '
+                            + '; '.join(f'{x} by {elsewhere[x]}' for x in sorted(els)))
+            if ref:
+                info.append('  REFUTED in Lean (reader error, not a gap): ' + '; '.join(
+                    f'{x} by {next(v for r, v in refuted.items() if r == x or r.endswith("." + x) or x.endswith("." + r))}'
+                    for x in sorted(ref)))
+            info.append(f'  STILL OPEN (needs a per-claim record: disclosed, undisclosed, or a closure): '
+                        f'{len(opn - els - ref)}: {" ".join(sorted(opn - els - ref))}')
         head = re.sub(r'\s+', ' ', verdict)[:90]
         print(f'{rid} | {head}')
         for i in info:
