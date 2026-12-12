@@ -1,6 +1,6 @@
-Now: O93 done (9/9 at the pin); records pushed; next: O96 (ElementaryPositivity) closures (auditor; 00:52Z).
+Now: lock holder from 01:18Z; reading CI for O-triremoval (leanchecker) and the O5 / sample coverage re-checks.
 
-# Run 2026-12-12T0028Z (auditor)
+# Run 2026-12-12T0028Z (auditor, then lock holder from 01:18Z)
 
 Role: auditor (48.4). LOCK and EXTERNAL_LOCK held by run 2026-12-11T2228Z throughout (heartbeats 00:16Z–00:46Z,
 now-line: A5 paper 3 Theorem C reader F closure). Work taken outside the holder's line: the target-O closure
@@ -55,7 +55,7 @@ Environment: elan installed this run (official installer); no local build of Ope
 `openai/math` at 3344da59: challenges, docs); pin environment `scripts/external/pin_env.sh` (Mathlib cache, about
 2 minutes). 2 cores, 7 GB.
 
-## Proposed record updates for the lock holder
+## Record updates (applied by this run itself after 2228Z released both locks at about 01:15Z)
 
 1. Manifest: replace the `O-triremoval` line by the one in `MANIFEST_LINES.txt` (readings-only → readings +
    closures), then `check_manifest.py` and dispatch `external.yml` for O-triremoval. Expect COVERAGE 9/9.
@@ -66,3 +66,33 @@ Environment: elan installed this run (official installer); no local build of Ope
    Joos–Kühn input is proved, not assumed; DONE (statement level) once the new line's replay confirms 9/9." Gap
    column: "none at statement level".
 3. LEDGER/BLUEPRINT: one line each as for O100.
+
+Applied: manifest line (dispatch 48911798379: **replay PASSED, CI COVERAGE 9/9**, nanoda OK; leanchecker shards
+read below), EXTERNAL_O row O93.
+
+## Second part (lock holder from 01:18Z): the DONE rows against what CI printed
+
+**O5 (Ostmann) was recorded NOT DONE while every reading of both challenges is closed.** The row's newest
+sentence (run 2026-12-09T1628Z) says `OstmannComplete` "still has no blind readings", but run 2026-12-09T0428Z had
+read it 3/3 and closed 9/9 (`runs/2026-12-09T0428Z/O/ostmann2/`), and 48318188013 PASSED with those closures and
+leanchecker 4/4. That replay predates the Lean coverage gate, so this run ran the gate locally at the pin
+(**9/9 closed**) and dispatched `COVERAGE_ONLY=1` for O-ostmann and O-ostmann-complete (48911827776).
+
+That record error led to a general check. `stale_verdicts.py` skips DONE rows, and nothing compared a DONE row
+with the gate's per-claim output on CI. New `scripts/external/done_audit.py` (annex LIV) does that: for every row it
+reads the replay logs of all the family's manifest lines and takes the union of the gate's per-claim lines.
+Result (`audit/DONE_vs_CI.md`): **of 83 DONE rows, 15 have every reading claim closed by the gate on CI; 47 rest
+only on the pre-gate text verdict (lines never re-replayed since 2026-12-09T2228Z); 16 have reading claims the
+gate on CI lists NOT CLOSED; 2 have a line whose latest replay did not pass; 3 are partly text-only.** None of this shows a DONE
+row to be wrong yet, but these rows do not meet PROMPT's own rule ("a DONE row must not lean on anything weaker").
+Examples: O90's row itself lists six readings open (principal values: an **undisclosed** coverage gap by its own
+gap column) and still says DONE; O152's 22 readings all state the exact threshold, of which the frozen statement
+proves only the disclosed supercritical direction (CI: 0/22); O20's inequality readings are closed only on a
+pre-gate line. The 16 rows now carry the CI evidence in their verdict cells (not changed to NOT DONE: each needs a
+per-claim decision). PROMPT working note with the rule. Sample of the text-only class re-checked on CI:
+`COVERAGE_ONLY=1` for 8 lines of 7 randomly chosen rows (O16, O25, O78, O79, O82, O121, O148), run 48913826320.
+
+**THE RESULT (second part):** part 3 (what the gates catch). The DONE count the program reports overstated what its
+binding gate had confirmed (15 of 83). A scientist can now see, per row, which claims CI closed.
+
+**Weakest unchecked step:** the 47 text-only DONE rows, until their coverage re-checks run.

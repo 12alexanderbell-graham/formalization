@@ -677,3 +677,6 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## A3 readers A and B: reader alphabets in front of reader C's closures (run 2026-12-10T2028Z)
 - `runs/2026-12-10T2028Z/A/eth/closure/`: `StackMachineG.lean` (`Spec`, `tm`, `outputs`, `idTM`), `ETHABBits.lean` (`bitsFixed_eq`), `ETHStrip.lean` (`stripTM_outputs`), `ETHAFront.lean` (`tmA_outputs`), `ETHBFront.lean` (`tmB_outputs`), `ETHABInst.lean`, `ETHC1Strong.lean` (`C_thm1_strong`), `ETHABCompose.lean` (`pre`, `pre_outputs`), `ETHAAssemble.lean` (`closure_A_eth`, `closure_A_thm2`, `closure_A_thm1`), `ETHBAssemble.lean` (`closure_B_*`); plan `runs/2026-12-10T2028Z/A/eth/PLAN.md`.
+
+## O93 triangle removal: reader edge sets ↔ frozen graphs (run 2026-12-12T0028Z)
+- `runs/2026-12-12T0028Z/O/triremoval/`: `TriCore.lean` (`gr`, `gr_sdiff`, `mem_triangles_gr`, `card_gr`, `step_map_gr`, `evolve_succ'`, `sum_map_toReal`, `expect_eq_of_map`), `ClosureA.lean` (`lastLawA_succ`, `expect_A`), `ClosureB.lean` (`B_integral`: Bochner integral against a PMF on ℕ pushed from a finite type), `ClosureC.lean` (`tsum_list_split`, `ex_*`, `key`, `C_expect_eq`); closures `A_/B_/C_{L2,prob,expect}`.
