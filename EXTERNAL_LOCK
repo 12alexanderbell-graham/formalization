@@ -1,2 +1,2 @@
-Run 2026-12-12T0228Z (scheduled), lock holder from 02:33Z. Plan: as LOCK (DONE rows against CI: O5, text-only coverage batches, the 16 OPEN rows). Heartbeat 03:06Z. Remove at end.
-Now: adjudicating the 16 OPEN DONE rows (O152, O90 first); coverage re-check batches (03:06Z)
+Run 2026-12-12T0228Z (scheduled), lock holder from 02:33Z. Plan: as LOCK (DONE rows against CI: O5, text-only coverage batches, the 16 OPEN rows). Heartbeat 03:31Z. Remove at end.
+Now: adjudicating the 16 OPEN DONE rows (O152, O90 first); coverage re-check batches (03:31Z)
