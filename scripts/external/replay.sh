@@ -641,6 +641,26 @@ if [ -n "$READ_FILES" ]; then
         # shellcheck disable=SC2016
         lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
       fi
+      # Run 2026-12-12T0628Z (annex LIV): the Readings modules of a line can clash with each other too (O-cooklevin,
+      # O-coloring-a: `Readings.ugames` and `Readings.indepsets` both declare `ReaderB.encLit`), so the READINGS
+      # environment failed and the line had no count although its replay PASSED (coverage-only batch 48923661707: O105's
+      # four closed claims never reached the gate). Then: one environment per Readings module (logs coverage_lean_R*.log;
+      # coverage_merge.py refuses a claim name reported by two of them, since names would then be ambiguous).
+      if [ "$rc_g" != 0 ] && [ "$grp" = READINGS ] && grep -q "environment already contains" "coverage_lean_$gi.log"; then
+        echo "coverage environment READINGS: the Readings modules cannot be imported together; one environment per Readings module"
+        rc_g=0; ri=0
+        for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*)
+          ri=$((ri + 1))
+          { echo "import $CHAL"; echo "import ${e%%=*}"; echo "import CoverageCheck"
+            echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_R$ri.lean"
+          rc_r=0
+          # shellcheck disable=SC2016
+          lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_R$ri.lean" > "coverage_lean_R$ri.log" 2>&1 || rc_r=$?
+          if [ "$rc_r" != 0 ]; then echo "coverage environment ${e%%=*}: exit $rc_r"; tail -c 3000 "coverage_lean_R$ri.log" || true; rc_c=$rc_r; fi
+          cov_logs="$cov_logs coverage_lean_R$ri.log" ;;
+        esac; done
+        continue
+      fi
       if [ "$rc_g" != 0 ]; then echo "coverage environment $grp: exit $rc_g"; tail -c 3000 "coverage_lean_$gi.log" || true; rc_c=$rc_g; fi
       cov_logs="$cov_logs coverage_lean_$gi.log"
     done

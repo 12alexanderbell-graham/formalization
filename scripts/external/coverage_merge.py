@@ -17,6 +17,17 @@ import re
 import sys
 
 claims, closed, notes = [], {}, {}
+# Run 2026-12-12T0628Z (annex LIV): replay.sh may split the Readings modules over several environments
+# (coverage_lean_R<k>.log, when they cannot be imported together). A claim is identified by its name only, so a
+# name reported by two such environments would merge two different statements: refuse.
+seen_r = {}
+for path in sys.argv[1:]:
+    if re.search(r'coverage_lean_R\d+\.log$', path):
+        for x in set(re.findall(r'COVERAGE (?:closed|NOT CLOSED)\s+(\S+)', open(path, encoding='utf-8', errors='replace').read())):
+            if x in seen_r:
+                print(f'coverage_merge: claim name {x} is reported by two Readings environments ({seen_r[x]}, {path}): ambiguous')
+                sys.exit(1)
+            seen_r[x] = path
 for path in sys.argv[1:]:
     txt = open(path, encoding='utf-8', errors='replace').read()
     if not re.search(r'COVERAGE \d+/\d+ reading claims closed', txt):
