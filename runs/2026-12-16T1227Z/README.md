@@ -73,10 +73,20 @@ reading of the frozen definition, not on Lean. And all new closures are local on
    change chart (`PLAN_BC.md` steps 2-4: density of algebraic points in an overlap, and Chen concatenation with
    a detour δδ⁻¹). Reader C needs the same with its Chen order and list-of-equations encoding.
 
+7. **O175 Chen lemmas** (`O/curveperiods/closure/Chen.lean`, 201 lines; briefs `WRITER_BRIEF_CHEN.md`,
+   `WRITER_BRIEF_CHEN2.md`; two Opus writer rounds, 3 and 2 min; recompiled here, standard axioms): for the frozen
+   recursion with a base point, `J_concat`/`J_concat_ii` (Chen's concatenation, letters continuous or interval
+   integrable), `J_affine` (a sub-path reparametrized to [0,1] has the same iterated integrals), `J_reflect_zero`
+   (a detour δδ⁻¹ contributes 0 to every nonempty word). Left for F_B ≤ frozen F: an algebraic point in each chart
+   overlap with a path to it inside the overlap (algebraic points are dense in the ℂ-points of a curve over ℚ̄:
+   needs "isolated solutions of a ℚ̄-system are algebraic"), and the assembly (compactness of [0,1] to cut the path
+   into one-chart pieces, gluing detours, piecewise C¹ of the glued paths). Measure: 4 lemmas toward 10 claims.
+
 ## Defects of ours this run
 - None found in the work. The doomed-shard and swap limits were found by reading logs, not by a new failure.
 
 ## Measure
-Reading claims closed in Lean this run (frozen ⇒ reading, locally, gate-checked): 4 of 15 on a new row. Rows
+Reading claims closed in Lean this run (frozen ⇒ reading, locally, gate-checked): 4 of 15 on a new row; toward
+the other ten, the chart, single-chart and Chen lemmas (items 5-7), all standard axioms. Rows
 opened: 1 (O175). Tool defects fixed: 1 (fixed swap on runners that need more than RAM + 12 GB), plus watchdog
 diagnostics.

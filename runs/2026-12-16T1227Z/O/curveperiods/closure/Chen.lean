@@ -101,4 +101,101 @@ theorem J_affine (a b : ℝ) (w : List (ℝ → ℂ)) :
   congr 1
   ring
 
+/-! ## Versions under interval integrability of the letters
+
+For a piecewise `C¹` path the letters are bounded and piecewise continuous, not continuous; the
+hypothesis below (`IntervalIntegrable` on every interval) covers them. -/
+
+/-- `J_cont` with interval-integrable (rather than continuous) letters. -/
+theorem J_cont_ii (a : ℝ) (w : List (ℝ → ℂ))
+    (hw : ∀ φ ∈ w, ∀ x y : ℝ, IntervalIntegrable φ MeasureTheory.volume x y) :
+    Continuous (J a w) := by
+  induction w with
+  | nil => exact continuous_const
+  | cons φ l ih =>
+    have hφ := hw φ (List.mem_cons_self ..)
+    have hl : Continuous (J a l) := ih (fun ψ hψ => hw ψ (List.mem_cons_of_mem _ hψ))
+    have : (J a (φ :: l)) = fun t => ∫ s in a..t, φ s * J a l s := rfl
+    rw [this]
+    exact intervalIntegral.continuous_primitive
+      (fun x y => (hφ x y).mul_continuousOn hl.continuousOn) a
+
+/-- `J_concat` with interval-integrable (rather than continuous) letters. -/
+theorem J_concat_ii (a b c : ℝ) (w : List (ℝ → ℂ))
+    (hw : ∀ φ ∈ w, ∀ x y : ℝ, IntervalIntegrable φ MeasureTheory.volume x y) :
+    J a w c = ∑ k ∈ Finset.range (w.length + 1), J b (w.take k) c * J a (w.drop k) b := by
+  induction w generalizing c with
+  | nil => simp
+  | cons φ l ih =>
+    have hφ := hw φ (List.mem_cons_self ..)
+    have hl' : ∀ ψ ∈ l, ∀ x y : ℝ, IntervalIntegrable ψ MeasureTheory.volume x y :=
+      fun ψ hψ => hw ψ (List.mem_cons_of_mem _ hψ)
+    have hl : Continuous (J a l) := J_cont_ii a l hl'
+    have ih' : ∀ s, J a l s =
+        ∑ k ∈ Finset.range (l.length + 1), J b (l.take k) s * J a (l.drop k) b :=
+      fun s => ih s hl'
+    have hi : ∀ x y : ℝ, IntervalIntegrable (fun s => φ s * J a l s) MeasureTheory.volume x y :=
+      fun x y => (hφ x y).mul_continuousOn hl.continuousOn
+    rw [J_cons, ← intervalIntegral.integral_add_adjacent_intervals (hi a b) (hi b c)]
+    rw [List.length_cons, Finset.sum_range_succ']
+    simp only [List.take_succ_cons, List.drop_succ_cons, List.take_zero, List.drop_zero, J_nil,
+      one_mul]
+    rw [add_comm]
+    congr 1
+    simp_rw [ih', Finset.mul_sum]
+    rw [intervalIntegral.integral_finsetSum]
+    · refine Finset.sum_congr rfl fun k _ => ?_
+      rw [J_cons, ← intervalIntegral.integral_mul_const]
+      congr 1
+      funext s
+      ring
+    · intro k _
+      have hk : Continuous (J b (l.take k)) :=
+        J_cont_ii b _ (fun ψ hψ => hl' ψ (List.mem_of_mem_take hψ))
+      exact (hφ _ _).mul_continuousOn (hk.mul continuous_const).continuousOn
+
+/-! ## Reflection: a detour `δ δ⁻¹` cancels -/
+
+/-- If every letter is odd about `b` (as for the letters of a path with `ρ (2b - s) = ρ s`), then
+`J a w` is even about `b`. -/
+theorem J_reflect (a b : ℝ) (w : List (ℝ → ℂ))
+    (hw : ∀ φ ∈ w, ∀ x y : ℝ, IntervalIntegrable φ MeasureTheory.volume x y)
+    (hodd : ∀ φ ∈ w, ∀ s, φ (2 * b - s) = - φ s) :
+    ∀ t, J a w (2 * b - t) = J a w t := by
+  induction w with
+  | nil => intro t; rfl
+  | cons φ l ih =>
+    intro t
+    have hφ := hw φ (List.mem_cons_self ..)
+    have hφo := hodd φ (List.mem_cons_self ..)
+    have hl' : ∀ ψ ∈ l, ∀ x y : ℝ, IntervalIntegrable ψ MeasureTheory.volume x y :=
+      fun ψ hψ => hw ψ (List.mem_cons_of_mem _ hψ)
+    have ih' := ih hl' (fun ψ hψ => hodd ψ (List.mem_cons_of_mem _ hψ))
+    have hl : Continuous (J a l) := J_cont_ii a l hl'
+    set g : ℝ → ℂ := fun s => φ s * J a l s with hg
+    have hi : ∀ x y : ℝ, IntervalIntegrable g MeasureTheory.volume x y :=
+      fun x y => (hφ x y).mul_continuousOn hl.continuousOn
+    have hgo : ∀ s, g (2 * b - s) = - g s := by
+      intro s
+      simp only [hg, hφo, ih']
+      ring
+    have hI : (∫ s in t..2 * b - t, g s) = 0 := by
+      have h1 := intervalIntegral.integral_comp_sub_left (a := t) (b := 2 * b - t) g (2 * b)
+      simp only [hgo, intervalIntegral.integral_neg, sub_sub_cancel] at h1
+      have := congrArg (fun z : ℂ => z / 2) (show (2 : ℂ) * (∫ s in t..2 * b - t, g s) = 0 by
+        linear_combination -h1)
+      simpa using this
+    rw [← sub_eq_zero, J_cons, J_cons]
+    rw [intervalIntegral.integral_interval_sub_left (hi a _) (hi a t)]
+    exact hI
+
+/-- Corollary: for a nonempty word of letters odd about `b`, `J a w (2b - a) = 0`. -/
+theorem J_reflect_zero (a b : ℝ) (w : List (ℝ → ℂ))
+    (hw : ∀ φ ∈ w, ∀ x y : ℝ, IntervalIntegrable φ MeasureTheory.volume x y)
+    (hodd : ∀ φ ∈ w, ∀ s, φ (2 * b - s) = - φ s) (hne : w ≠ []) :
+    J a w (2 * b - a) = 0 := by
+  rw [J_reflect a b w hw hodd a]
+  obtain ⟨φ, l, rfl⟩ := List.exists_cons_of_ne_nil hne
+  rw [J_cons, intervalIntegral.integral_same]
+
 end TargetO.CurveChen

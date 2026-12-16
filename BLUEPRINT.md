@@ -710,4 +710,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `.../closure/SubspaceA.lean`: `iterRev_eq`, `F_le` (copy: the two challenges declare the same names), `norm_eq_intSupNorm`, `subint_closes_A`.
 - `.../closure/Chart.lean`: `minor`, `chartIdeal`, `Chart`, `jacobiMatrix_eq`, `jacobiMatrix_det` (minor²), `chartPresentation` (a `SubmersivePresentation`), `chart_smooth`, `chart_rank` (rankAtStalk Ω = 1).
 - `.../closure/SingleChartB.lean`: `exists_lift`/`liftP` (ℂ-polynomials with algebraic coefficients come from ℚ̄), `differentiableAt_of_notMem`, `sorted_pieces`, `homAt`/`c` (the chart point (γ s, 1/minor) clamped to [0,1]), `c_contDiffOn`, `c_alg`, `integrand_eq`, `iterInt_eq`, `period_mem_of_chart`.
+- `.../closure/Chen.lean`: `J` (the frozen recursion with base point a), `J_cont`, `J_cont_ii`, `J_concat`, `J_concat_ii` (Chen), `reparam`, `J_affine_gen`, `J_affine`, `J_reflect`, `J_reflect_zero` (detours cancel).
 - Open: `F_B ≤ curvePeriodField`, `F_C ≤ curvePeriodField` (Jacobian criterion); reader A's projective subspace (local degree e·f).
