@@ -188,7 +188,13 @@ jobs:
         env:
           COVERAGE_ONLY: ${{ github.event.inputs.coverage_only == 'true' && '1' || '0' }}
           NANODA_UPSTREAM_SHARE: ${{ github.event.inputs.nanoda_share || '67' }}
-        run: REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+        # Run 2026-12-16T1827Z (annex LIV): the step's shell and every process it starts run in a memory cgroup capped
+        # 2.5 GB below RAM (scripts/external/build_cgroup.sh), so a module that outgrows RAM swaps its own pages and not
+        # the runner agent's: O-fourexp lost its runner three times with 20 GB of swap and every build-side guard.
+        run: |
+          bash scripts/external/build_cgroup_test.sh
+          export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"
+          REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
       # no longer through the Actions cache. Every line saved its closure build to the cache (repository limit
       # 10 GB, least recently used evicted first); on 2026-11-27 about thirty lines evicted the judge's own lake
@@ -370,6 +376,7 @@ jobs:
           echo "build artifact: ${{ steps.art.outcome }}; cache fallback: exact key hit = '${{ steps.restore.outputs.cache-hit }}', key = '${{ steps.restore.outputs.cache-matched-key }}'"
           du -sh work/.lake/build 2>/dev/null || echo "no build directory restored: this shard rebuilds the closure"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
+          export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"   # run 2026-12-16T1827Z: see the replay step
           LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       - name: leanchecker on shard ${{ matrix.shard }} of ${{ needs.list.outputs.nshards }}, second attempt (only when the first did not pass)
         if: steps.lc.outcome != 'success'
@@ -390,4 +397,5 @@ jobs:
           # Run 2026-12-16T1627Z (annex LIV): modules that failed in the first attempt go straight to the single-module
           # retry, which gets 90 minutes here instead of 30 (O-tracelower shard 2: one module, alone, timed out three
           # times at 1800 s under swap; replay.sh LC_RETRY_TIMEOUT). A rejection still fails; only the time limit grows.
+          export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"   # run 2026-12-16T1827Z: see the replay step
           LC_RETRY_TIMEOUT=5400 LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS

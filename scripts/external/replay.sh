@@ -287,6 +287,23 @@ lake exe cache get > cache.log 2>&1 || true
 # naming the batches that were running. A killed batch is retried one module at a time as before, and a
 # module that still fails (kernel error, timeout 124 or kill 137) fails the judge: nothing is passed that
 # leanchecker did not finish.
+# Run 2026-12-16T1827Z (annex LIV): memory headroom for the watchdogs below. With REPLAY_CGROUP set (the workflow puts
+# the step into a memory cgroup capped below RAM, scripts/external/build_cgroup.sh), the headroom is the smaller of the
+# machine's MemAvailable and the cgroup's memory.max minus its anonymous memory (file pages are reclaimable), so the
+# pause and kill thresholds act at the cap, not only when the whole machine is short.
+mem_avail_mb() {
+  local m c mx an
+  m=$(awk '/^MemAvailable:/{print int($2 / 1024)}' "${MEMINFO:-/proc/meminfo}" 2>/dev/null) || m=999999
+  [ -n "$m" ] || m=999999
+  c=${REPLAY_CGROUP:-}
+  if [ -n "$c" ] && [ -r "$c/memory.max" ] && [ -r "$c/memory.stat" ]; then
+    mx=$(cat "$c/memory.max" 2>/dev/null); an=$(awk '$1 == "anon" {print $2}' "$c/memory.stat" 2>/dev/null)
+    if [ "$mx" != max ] && [ -n "$mx" ] && [ -n "$an" ]; then
+      c=$(( (mx - an) / 1048576 )); [ "$c" -lt "$m" ] && m=$c
+    fi
+  fi
+  echo "$m"
+}
 lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout (LC_RUN_TIMEOUT if set, else LC_TIMEOUT)
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$0" lake env leanchecker "$@"' "${LC_RUN_TIMEOUT:-$LC_TIMEOUT}" "$@"
 }
@@ -341,7 +358,7 @@ run_leanchecker() {
     local n=0 avail pid
     while sleep 10; do
       n=$((n + 1))
-      avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
+      avail=$(mem_avail_mb) || avail=999999
       if [ $((n % 30)) = 0 ]; then
         echo "leanchecker heartbeat: MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
       fi
@@ -411,7 +428,7 @@ build_watchdog() {
   trap 'for q in $(cat build_watchdog_paused.txt 2>/dev/null); do kill -CONT "$q" 2>/dev/null; done; exit 0' TERM INT
   while sleep 10; do
     n=$((n + 1))
-    avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
+    avail=$(mem_avail_mb) || avail=999999
     # running = lean processes not stopped (state T), largest RSS first; paused = the ones this watchdog stopped
     # (gate scripts waiting for a slot are bash processes named lean whose arguments name .lean_gate: not counted)
     running=$(ps -C lean -o pid=,rss=,stat=,args= --sort=-rss 2>/dev/null | awk '$3 !~ /^[TZ]/ && $0 !~ /[.]lean_gate[/]/ {print $1}') || running=""
@@ -617,7 +634,7 @@ CFG
   # service), under `timeout` (NANODA_TIMEOUT seconds, default 2700) and with a memory heartbeat and watchdog
   # (kills them below NANODA_MIN_AVAIL_MB, default 1000): a hang or a thrash becomes a named FAIL with a log. The
   # pass condition is unchanged (nanoda must accept the export).
-  ( n=0; while sleep 10; do n=$((n + 1)); avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo)
+  ( n=0; while sleep 10; do n=$((n + 1)); avail=$(mem_avail_mb)
       [ $((n % 12)) = 0 ] && echo "nanoda heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"
       if [ "${avail:-999999}" -lt "${NANODA_MIN_AVAIL_MB:-1000}" ]; then
         echo "nanoda watchdog: MemAvailable ${avail} MB < ${NANODA_MIN_AVAIL_MB:-1000} MB: killing nanoda_bin and lean4export"
@@ -661,7 +678,7 @@ CFG
       (cd "$NANL" && git checkout -q "$NANODA_REV" && git apply --whitespace=nowarn "$HERE/nanoda_letfv.patch" && cargo build --release -q) \
         && echo "$(sha256sum "$HERE/nanoda_letfv.patch" | cut -c1-64)$NANODA_REV" > "$NANL/.patch_sha"
     fi
-    ( while sleep 10; do avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo)
+    ( while sleep 10; do avail=$(mem_avail_mb)
         if [ "${avail:-999999}" -lt "${NANODA_MIN_AVAIL_MB:-1000}" ]; then echo "nanoda watchdog: MemAvailable ${avail} MB: killing nanoda_bin"; pkill -9 -f nanoda_bin || true; fi; done ) &
     NAN_WD=$!
     FB_T=${NANODA_TIMEOUT:-2700}
