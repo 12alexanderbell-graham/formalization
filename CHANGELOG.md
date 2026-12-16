@@ -1754,3 +1754,7 @@
 - O171 Gross–Kuz'min closed for readers A, B, C in both directions (rationality of local-norm logs through OpenAI's `Arith.Place` modules); O-padiclog coverage-only 49767138775.
 - Round 8, new row O174 (ERH paper Corollary `r:divisors`, `HeckeArtin`): Artin 3/3 at every universe; Hecke C closed, B at `Type` only, A conditional on the ray-class dictionary; O-heckeartin coverage-only 49773085405.
 - Annex LIV: `done_audit.py` per-row claim map (`validation/ROW_CLAIMS.txt`), control old vs new (DONE-OPEN 5 → 1, closed counts unchanged). O-flt coverage-only 49768212891 (O163's gate line).
+
+## 2026-12-16T1027Z (scheduled; lock holder from 10:29Z)
+- Annex LIV: leanchecker shards stop in their first step unless their replay job built the closure (`replay.sh` marker `.lake/build/.closure_built`, `ext-status-<line>` artifact; 4a210089). Doomed shards of four O-schanuel/O-fourexp runs had held most runners for ten hours; cancelling them was refused by the environment. Blocker line added.
+- O174 Hecke reader B closed at every universe (`Closure.HAHeckeUniv`: adèle transport along a field isomorphism) and reader A closed at every universe (`Closure.HARayClass`: ray-class ↔ idèle-class dictionary, weak approximation). Coverage gate locally 9/9; O-heckeartin coverage-only 49786553423.

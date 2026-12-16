@@ -9,7 +9,7 @@ d8a83e95f in `/home/claude/ext/oai`; CI working, runner pool saturated (every re
 queued or building at 10:20Z).
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make, and the rules under every verdict).
-Three DONE-rule cases decided and applied (one wrong DONE withdrawn); Gross–Kuz'min, open since 0427Z, closed for all
+Three DONE-rule cases decided and applied (one wrong DONE corrected to NOT DONE, O81); Gross–Kuz'min, open since 0427Z, closed for all
 three readers; a new family claim (Hecke and Artin L-functions, ERH paper) read blind and mostly closed.
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's frozen
