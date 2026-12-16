@@ -1,2 +1,2 @@
-Run 2026-12-16T0827Z (scheduled), lock holder from 08:29Z (no lock held at start; 0627Z released both at its end). Plan: STATE 0627Z next steps: read the queued CI (O-schanuel, O-fourexp, round-3 leanchecker, O-padiclog, O-padicschanuel, O-schdiff, O-cfourexp, A5, O-tracelower); write the verdicts they support; policy call O46/O53/O59/O81; then O171 or family 382/383 readings. Heartbeat 09:43Z. Remove at end.
-Now: round 7 closures (O46 sieve, O59 heights) (09:43Z)
+Run 2026-12-16T0827Z (scheduled), lock holder from 08:29Z (no lock held at start; 0627Z released both at its end). Plan: STATE 0627Z next steps: read the queued CI (O-schanuel, O-fourexp, round-3 leanchecker, O-padiclog, O-padicschanuel, O-schdiff, O-cfourexp, A5, O-tracelower); write the verdicts they support; policy call O46/O53/O59/O81; then O171 or family 382/383 readings. Heartbeat 09:58Z. Remove at end.
+Now: round 8 closures (HeckeArtin) (09:58Z)
