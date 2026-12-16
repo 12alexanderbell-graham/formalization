@@ -287,8 +287,8 @@ lake exe cache get > cache.log 2>&1 || true
 # naming the batches that were running. A killed batch is retried one module at a time as before, and a
 # module that still fails (kernel error, timeout 124 or kill 137) fails the judge: nothing is passed that
 # leanchecker did not finish.
-lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout
-  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$LC_TIMEOUT" lake env leanchecker "$@"' _ "$@"
+lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout (LC_RUN_TIMEOUT if set, else LC_TIMEOUT)
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$0" lake env leanchecker "$@"' "${LC_RUN_TIMEOUT:-$LC_TIMEOUT}" "$@"
 }
 run_leanchecker() {
   LC_BATCH=${LC_BATCH:-2}
@@ -312,9 +312,19 @@ run_leanchecker() {
     ALL_MODS=$(printf '%s\n' $ALL_MODS | grep -vxF -f lc_passed_mods.txt || true)
     echo "leanchecker: resuming: $((before - $(printf '%s\n' $ALL_MODS | grep -c . || true))) of $before modules passed in the first attempt; checking the other $(printf '%s\n' $ALL_MODS | grep -c . || true)"
     cat lc_passed_mods.txt > lc_passed_first_attempt.txt
+    # Run 2026-12-16T1627Z (annex LIV): O-tracelower shard 2 (job 153316309601) lost `OAI.Probability.TraceReconstruction`
+    # three times to the 1800 s timeout (first-attempt retry, second-attempt batch, second-attempt retry), each time
+    # alone at 12-14 GB with 10-11 GB of swap, never rejected: the second attempt spent half its 110 minutes repeating
+    # the batch that had already failed. Modules that failed in the first attempt now go straight to the one-at-a-time
+    # retry, which runs under LC_RETRY_TIMEOUT (the workflow's second attempt sets it longer). Same check, same
+    # command; only the time limit of a module that runs alone changes. A module that still fails fails the judge.
+    LC_PREV_FAILED=$(printf '%s\n' $ALL_MODS | grep -xF -f lc_failed_mods.txt || true)
+    ALL_MODS=$(printf '%s\n' $ALL_MODS | grep -vxF -f lc_failed_mods.txt || true)
+    [ -z "$LC_PREV_FAILED" ] || echo "leanchecker: straight to the single-module retry (failed in the first attempt): $(echo $LC_PREV_FAILED)"
   fi
   LC_TOTAL=$(printf '%s\n' $ALL_MODS | grep -c . || true)
   mkdir -p lc_logs lc_running; : > lc_failed_batches.txt; : > lc_done.txt; rm -f lc_running/*
+  LC_RETRY_LIST="${LC_PREV_FAILED:-}"
   lc_batch() {
     local log="lc_logs/$1.log" t0=$SECONDS rc=0
     echo "$*" > "lc_running/$1"
@@ -356,10 +366,10 @@ run_leanchecker() {
   lc_watchdog & LC_WD=$!
   [ "$LC_TOTAL" = 0 ] || printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _ || true
   LC_FAIL=0; LC_RETRIED=0
-  for m in $(cat lc_failed_batches.txt); do
+  for m in $(cat lc_failed_batches.txt) $LC_RETRY_LIST; do
     LC_RETRIED=$((LC_RETRIED + 1))
     echo "$m" > "lc_running/$m"
-    rc=0; lc_run "$m" > "lc_logs/retry_$m.log" 2>&1 || rc=$?
+    rc=0; LC_RUN_TIMEOUT=${LC_RETRY_TIMEOUT:-$LC_TIMEOUT} lc_run "$m" > "lc_logs/retry_$m.log" 2>&1 || rc=$?
     rm -f "lc_running/$m"
     if [ "$rc" != 0 ]; then
       echo "FAIL module: $m (exit $rc$( [ "$rc" = 124 ] && echo ', timeout')$( [ "$rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"

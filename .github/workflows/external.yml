@@ -387,4 +387,7 @@ jobs:
           pkill -9 -f 'lc_batch' || true; pkill -9 -x xargs || true; pkill -9 -x leanchecker || true; sleep 3
           echo "leanchecker processes left: $(ps -C leanchecker -o pid= | wc -l)"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
-          LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          # Run 2026-12-16T1627Z (annex LIV): modules that failed in the first attempt go straight to the single-module
+          # retry, which gets 90 minutes here instead of 30 (O-tracelower shard 2: one module, alone, timed out three
+          # times at 1800 s under swap; replay.sh LC_RETRY_TIMEOUT). A rejection still fails; only the time limit grows.
+          LC_RETRY_TIMEOUT=5400 LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
