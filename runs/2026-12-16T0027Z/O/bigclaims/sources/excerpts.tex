@@ -1,0 +1,172 @@
+% Verbatim excerpts from github.com/openai/math at d8a83e95f2784780115951f4e26343f0de305676. Files (sha256 prefix) and line ranges:
+%   CONTENTS.md (5199e83374be) lines 9326-9326: index paragraph, family 382
+%   CONTENTS.md (5199e83374be) lines 9405-9405: index paragraph, family 383
+%   CONTENTS.md (5199e83374be) lines 9439-9439: index paragraph, family 384
+%   CONTENTS.md (5199e83374be) lines 9455-9455: index paragraph, family 385
+%   lean/docs/382.md (261dd4017a88) lines 14-24: scope section (prose only), family 382
+%   lean/docs/383.md (feb4ff8d2f2a) lines 9-17: scope section (prose only), family 383
+%   lean/docs/384.md (6767a0a01636) lines 7-11: scope section (prose only), family 384
+%   lean/docs/385.md (20a1564b9ba4) lines 10-14: scope section (prose only), family 385
+%   preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex (186ac2dc0717) lines 103-121: Beal paper: abstract and Theorem thm:beal
+%   preprints/The-abc-conjecture-December-11-2026/build/main.tex (107a60261f60) lines 114-141: abc paper: introduction and Main Theorem thm:abc
+%   preprints/Schanuels-conjecture-December-11-2026/build/main.tex (218a8c9d38e1) lines 150-166: Schanuel paper: Theorem sc
+%   preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex (7231eac3da04) lines 85-121: ERH paper: definition of zeta_K, Theorem r:main, Corollary r:divisors
+
+%%%%% CONTENTS.md lines 9326-9326 (index paragraph, family 382)
+<a name="family-382"></a>**382. Arithmetic tensor geometry, periods and transcendence.** Proves Schanuel’s conjecture over ℂ and its <i>p</i>-adic analogue for every prime. In particular, <i>e</i> and π are algebraically independent. The complex case also implies the four exponentials conjecture. The first-order theory of the real exponential field is decidable, answering Tarski’s question. The numbers π, ζ(3), ζ(5), … are algebraically independent, and Zagier’s dimension formula holds for multiple zeta values. The Mumford–Tate conjecture holds for abelian varieties and 1-motives over finitely generated subfields of ℂ. The conjectures of Leopoldt and Gross–Kuz’min hold for every number field and every prime. ([Lean](lean/docs/382.md))
+
+%%%%% CONTENTS.md lines 9405-9405 (index paragraph, family 383)
+<a name="family-383"></a>**383. Diophantine problems.** Proves the <i>abc</i> conjecture over every number field and an effective form of Vojta’s truncated height conjecture. For coprime positive integers with <i>a</i> + <i>b</i> = <i>c</i>, the least constant <i>K</i><sub>ε</sub> in <i>c</i> ≤ <i>K</i><sub>ε</sub> rad(<i>abc</i>)<sup>1+ε</sup> is computable for rational ε &gt; 0. The papers also prove Lang’s geometric conjecture and strong Bombieri–Lang over finitely generated fields of characteristic zero. On smooth projective curves of genus at least two, the number of rational points is bounded in terms of the genus and the number field alone. A third paper proves effective Zilber–Pink for complex mixed Shimura varieties. ([Lean](lean/docs/383.md))
+
+%%%%% CONTENTS.md lines 9439-9439 (index paragraph, family 384)
+<a name="family-384"></a>**384. The extended Riemann hypothesis for Dedekind zeta functions.** Proves the Riemann hypothesis and extends it to every number field. Every zero of a Dedekind zeta function in the strip 0 &lt; Re <i>s</i> &lt; 1 has real part 1/2. The same holds for Dirichlet <i>L</i>-functions and for finite-order Hecke <i>L</i>-functions over any number field. ([Lean](lean/docs/384.md))
+
+%%%%% CONTENTS.md lines 9455-9455 (index paragraph, family 385)
+<a name="family-385"></a>**385. Beal’s conjecture and powerful progressions.** Proves Beal’s conjecture. If $`x^i+y^j=z^k`$ in positive integers with $`i,j,k\ge 3`$, then the three bases have a common prime divisor. Equal exponents give Fermat’s Last Theorem. The papers also solve the positive Nagell–Ljunggren equation and the signed rational Catalan equation. A positive integer is powerful if every prime divisor occurs at least twice. The Erdős–Mollin–Walsh conjecture follows from the stronger result that no three powerful integers form an arithmetic progression of step one or two. The proofs use height inequalities from arithmetic tensor geometry. ([Lean](lean/docs/385.md))
+
+%%%%% lean/docs/382.md lines 14-24 (scope section (prose only), family 382)
+## Scope
+
+Lean proves Schanuel’s conjecture over $\mathbb C$ and, for every prime $p$, on the open disk of convergence of the $p$-adic exponential. The transcendence degree over $\mathbb Q$ of a finite tuple together with its exponentials is at least the rational rank of the tuple. That rank equals the dimension of the span of the differentials $dz-d(\exp z)/\exp z$. In particular, the complex conjecture gives algebraic independence of $e$ and $\pi$.
+
+Lean proves the four exponentials conjecture in its complex, strong complex, and $p$-adic forms. Rationally independent logarithms of nonzero algebraic numbers are algebraically independent over the algebraic numbers, for both complex and normalized $p$-adic logarithms. For every number field and every prime, Lean proves Leopoldt’s regulator rank formula and the Gross–Kuz’min formula for local norms of $p$-units.
+
+The numbers $\pi,\zeta(3),\zeta(5),\ldots$ are jointly algebraically independent over $\overline{\mathbb Q}$. Multiple zeta values indexed by words in $2$ and $3$, including the empty word, form a basis over both $\mathbb Q$ and $\overline{\mathbb Q}$, in each weight and across all weights. The dimension in weight $w$ is the coefficient of $t^w$ in $1/(1-t^2-t^3)$.
+
+Let $F$ be the field generated over $\overline{\mathbb Q}$ by iterated integrals along paths with algebraic endpoints on smooth affine curves over $\overline{\mathbb Q}$. Every irrational real element of $F$ has irrationality exponent two. For a transcendental real $x$ in $F$, including $x=\pi$, the minimum of $|P(x)|$ over nonzero integer polynomials of degree at most $d\ge1$ and coefficient height at most $H$ is $H^{-d+o(1)}$. The least simultaneous error in approximating $qx,\ldots,qx^d$ by integers with $1\le q\le H$ is $H^{-1/d+o(1)}$. Lean also proves the subspace theorem with coefficients in $F$ at the infinite places and algebraic coefficients at the selected finite places.
+
+The Comparator statements do not cover the papers’ general tensor bounds, adelic comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford–Tate conjecture for abelian varieties. They also do not state decidability of the real exponential field, Gross’s leading-term formula, or the $p$-adic exponential graph’s local dimension formula.
+
+%%%%% lean/docs/383.md lines 9-17 (scope section (prose only), family 383)
+## Scope
+
+For every real $\varepsilon>0$, Lean gives an explicit bound $c\le K_\varepsilon\mathrm{rad}(abc)^{1+\varepsilon}$ for coprime positive integers with $a+b=c$. The least possible $K_\varepsilon$ is attained below an explicit cutoff. For rational $\varepsilon=p/q>0$, primitive recursive functions list all maximizing triples and compute both $K_\varepsilon^q$ exactly and $K_\varepsilon$ to any precision. Lean also proves $abc$ over every number field, a higher-dimensional version outside an exceptional hypersurface, and computability of the smallest closed exceptional locus in the four-term case for rational radical coefficient greater than one.
+
+Lean proves Vojta’s truncated height inequality for points of bounded degree on smooth proper integral varieties over number fields with a normal crossings boundary. Each prime of contact outside the excluded set counts once, and the logarithmic root discriminant has coefficient one. From a finite encoding, an algorithm computes a proper closed exceptional set and an additive constant; in positive dimension the constant can instead be prescribed. A relative inequality allows the base number field to vary.
+
+Lean proves Lang’s geometric conjecture: on a projective variety of general type over an algebraically closed field of characteristic zero, the positive-dimensional subvarieties not of general type have proper closed union. For projective pairs of log general type, Lean bounds an ample height outside the geometric exceptional locus. There are only finitely many rational points there over each finitely generated field of characteristic zero when the boundary is empty, and only finitely many integral sections there over finitely generated rings. The finiteness statement does not give a bound for curves in terms of the genus and number field alone.
+
+For a fixed projective immersion of a complex mixed Shimura variety, a computable function of the degree of an irreducible locally closed subvariety bounds the sum of the degrees of all its optimal subvarieties. On a connected canonical model with immersion over $\overline{\mathbb Q}$, an algorithm lists the optima of a locally closed input over $\overline{\mathbb Q}$, even a reducible one, with their defects and special closures.
+
+%%%%% lean/docs/384.md lines 7-11 (scope section (prose only), family 384)
+## Scope
+
+For every number field $K$, every zero of the analytic continuation of $\zeta_K(s)$ in $0<\mathrm{Re}(s)<1$ has real part $1/2$. Lean also proves the classical Riemann hypothesis and the generalized Riemann hypothesis for primitive Dirichlet characters.
+
+For finite-order Hecke characters over number fields, Lean constructs meromorphic continuations of their $L$-functions. They are holomorphic throughout the open critical strip, and every zero there lies on the critical line. For finite-dimensional complex representations of finite Galois groups over number fields, the Artin $L$-functions have meromorphic continuations whose zeros and poles in the open strip all lie on the critical line. Both statements allow any finite set of Euler factors to be omitted.
+
+%%%%% lean/docs/385.md lines 10-14 (scope section (prose only), family 385)
+## Scope
+
+Lean proves Beal’s conjecture: if $x^i+y^j=z^k$ in positive integers with $i,j,k\ge 3$, then $x,y,z$ have a common prime divisor. For equal exponents, reducing to coprime bases gives Fermat’s Last Theorem: $x^n+y^n=z^n$ has no positive integer solutions for any integer $n\ge 3$.
+
+The Lean proof of Beal’s conjecture differs from the proof in the first paper, and the formalization does not cover the main results of the other three papers.
+
+%%%%% preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex lines 103-121 (Beal paper: abstract and Theorem thm:beal)
+\begin{abstract}
+We prove Beal's conjecture. If \(x^i+y^j=z^k\) in positive integers
+with \(i,j,k\ge3\), then \(x,y,z\) have a common prime divisor.
+The case of equal exponents gives a new proof of Fermat's Last
+Theorem. We also solve the Nagell--Ljunggren equation in positive
+integers and the signed Catalan equation over the rationals.
+Two signed powers of nonzero rationals with integer exponents
+at least two, not both two, can sum to one only as \(9-8=1\),
+up to interchanging the terms.
+\end{abstract}
+\section{Introduction}
+
+\begin{theorem}[Beal's conjecture]\label{thm:beal}
+If \(x,y,z\) are positive integers and
+\[
+ x^i+y^j=z^k,\qquad i,j,k\in\Z,\quad i,j,k\ge3,
+\]
+then some prime divides all three of \(x,y,z\).
+\end{theorem}
+
+%%%%% preprints/The-abc-conjecture-December-11-2026/build/main.tex lines 114-141 (abc paper: introduction and Main Theorem thm:abc)
+\makeatother
+
+\section{Introduction}\label{sec:intro}
+How large can three coprime positive integers satisfying $a+b=c$
+be if we know only the primes dividing their product?
+Write $\rad(m)=\prod_{p\mid m}p$ for the product of the distinct prime
+divisors of a positive integer $m$. The $abc$ conjecture of
+Masser and Oesterl\'e \cite{MasserABC},
+\cite[Section~I.3, Conjecture~3]{Oesterle} asks for a bound
+$c\le K_\eps\rad(abc)^{1+\eps}$ for every $\eps>0$.
+We give an explicit threshold for $c$ beyond which
+$c\le\rad(abc)^{1+\eps}$. Put $\tow_0(t)=t$ and
+$\tow_{j+1}(t)=2^{\tow_j(t)}$ for $j\ge0$.
+
+\begin{mainthm}[Effective $abc$]\label{thm:abc}
+Let $\eps>0$ be real and put $N=1+\lceil 1/\eps\rceil$.
+For all coprime positive integers $a,b,c$ with $a+b=c$,
+\begin{equation}\label{eq:explicit}
+ c\le\max\big\{\tow_6(10^{15}N),\,\rad(abc)^{1+\eps}\big\}.
+\end{equation}
+In particular $c\le K_\eps\rad(abc)^{1+\eps}$ with
+$K_\eps=\tow_6(10^{15}N)$. For rational $\eps>0$ the least
+possible $K_\eps$ is computable.
+\end{mainthm}
+
+Our direct proof of the classical conjecture rules out long lists
+of triples with $c\ge\rad(abc)^{1+\eps}$ at widely separated heights.
+It bounds the number of dyadic intervals for $\log c/\log 2$
+
+%%%%% preprints/Schanuels-conjecture-December-11-2026/build/main.tex lines 150-166 (Schanuel paper: Theorem sc)
+
+We prove the complex conjecture in the following equivalent form.
+Write $\operatorname{rk}_{\Q}z$ for the
+dimension of the rational span of the entries of a tuple $z$.
+
+\begin{theorem}[Schanuel's conjecture]\label{sc}
+For any $z=(z_1,\dots,z_m)\in\C^m$,
+\[
+    \td_{\Q}\Q(z_1,\dots,z_m,e^{z_1},\dots,e^{z_m})
+       \ \ge\ \operatorname{rk}_{\Q} z .
+\]
+\end{theorem}
+
+For rationally independent $z_j$ the lower bound is $m$.
+Conversely, applying this case to a basis chosen from the $z_j$
+gives the stated inequality.
+
+
+%%%%% preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex lines 85-121 (ERH paper: definition of zeta_K, Theorem r:main, Corollary r:divisors)
+\section{Introduction}\label{r:intro}
+
+In this paper, we prove the \emph{Extended Riemann Hypothesis} (ERH) for every
+number field $K$.
+
+Write $\mathcal O_K$ for the ring of integers of $K$ and
+$N\mathfrak a=|\mathcal O_K/\mathfrak a|$ for the norm of a nonzero
+integral ideal $\mathfrak a$. The Dedekind zeta function of
+$K$~\cite[Supplement~XI]{Dedekind} is given by
+\[
+ \zeta_K(s)=\sum_{\mathfrak a\ne 0}(N\mathfrak a)^{-s}
+   =\prod_{\mathfrak p}\bigl(1-(N\mathfrak p)^{-s}\bigr)^{-1}
+ \qquad (\Re s>1),
+\]
+where the sum runs over nonzero integral ideals and the product over
+nonzero prime ideals. Hecke~\cite{HeckeZeta} proved that $\zeta_K$
+extends meromorphically to the plane with just one pole, a simple
+pole at $s=1$.
+
+\begin{theorem}[Extended Riemann hypothesis]\label{r:main}
+For every number field $K$, every zero of $\zeta_K(s)$ in the strip
+$0<\Re s<1$ lies on the line $\Re s=1/2$.
+\end{theorem}
+
+For $K=\Q$, the Dedekind zeta function is the Riemann zeta
+function $\zeta(s)$. In particular, our argument gives a new proof
+of the \emph{Riemann Hypothesis} (RH)~\cite{Riemann}.
+
+\begin{corollary}\label{r:divisors}
+In the strip $0<\Re s<1$, all zeros of finite-order Hecke $L$-functions
+and all zeros and poles of Artin $L$-functions over any number field
+lie on $\Re s=1/2$.
+\end{corollary}
+
+For a fixed Galois extension $K/k$, the hypothesis for $\zeta_K$
+alone suffices to locate the zeros and poles of all Artin $L$-functions
+of $K/k$ (Proposition~\ref{a:orders}). Our argument does not exclude poles
