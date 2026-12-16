@@ -1,2 +1,2 @@
-Run 2026-12-16T0027Z (scheduled), lock holder from 00:35Z (taken over: holder 2026-12-12T0628Z died after 06:58Z on 2026-12-12, no README; no run since). Plan (external test, records): recover 0628Z's results into the records; read replay 48938746407 (A5 reader G); OpenAI release moved (families 382-385, Dec 12 and 14): triage. Heartbeat 02:16Z. Remove at end.
-Now: recovering 0628Z records; triage OpenAI release 382-385 (02:16Z)
+Run 2026-12-16T0027Z (scheduled), lock holder from 00:35Z (taken over: holder 2026-12-12T0628Z died after 06:58Z on 2026-12-12, no README; no run since). Plan (external test, records): recover 0628Z's results into the records; read replay 48938746407 (A5 reader G); OpenAI release moved (families 382-385, Dec 12 and 14): triage. Heartbeat 02:31Z. Remove at end.
+Now: recovering 0628Z records; triage OpenAI release 382-385 (02:31Z)
