@@ -1,0 +1,60 @@
+% Excerpt of the clone root (openai/math d8a83e9): preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex sha256 7231eac3da04b6f8 lines 85-122; preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex sha256 7231eac3da04b6f8 lines 11456-11474; verbatim.
+% --- preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex lines 85-122
+\section{Introduction}\label{r:intro}
+
+In this paper, we prove the \emph{Extended Riemann Hypothesis} (ERH) for every
+number field $K$.
+
+Write $\mathcal O_K$ for the ring of integers of $K$ and
+$N\mathfrak a=|\mathcal O_K/\mathfrak a|$ for the norm of a nonzero
+integral ideal $\mathfrak a$. The Dedekind zeta function of
+$K$~\cite[Supplement~XI]{Dedekind} is given by
+\[
+ \zeta_K(s)=\sum_{\mathfrak a\ne 0}(N\mathfrak a)^{-s}
+   =\prod_{\mathfrak p}\bigl(1-(N\mathfrak p)^{-s}\bigr)^{-1}
+ \qquad (\Re s>1),
+\]
+where the sum runs over nonzero integral ideals and the product over
+nonzero prime ideals. Hecke~\cite{HeckeZeta} proved that $\zeta_K$
+extends meromorphically to the plane with just one pole, a simple
+pole at $s=1$.
+
+\begin{theorem}[Extended Riemann hypothesis]\label{r:main}
+For every number field $K$, every zero of $\zeta_K(s)$ in the strip
+$0<\Re s<1$ lies on the line $\Re s=1/2$.
+\end{theorem}
+
+For $K=\Q$, the Dedekind zeta function is the Riemann zeta
+function $\zeta(s)$. In particular, our argument gives a new proof
+of the \emph{Riemann Hypothesis} (RH)~\cite{Riemann}.
+
+\begin{corollary}\label{r:divisors}
+In the strip $0<\Re s<1$, all zeros of finite-order Hecke $L$-functions
+and all zeros and poles of Artin $L$-functions over any number field
+lie on $\Re s=1/2$.
+\end{corollary}
+
+For a fixed Galois extension $K/k$, the hypothesis for $\zeta_K$
+alone suffices to locate the zeros and poles of all Artin $L$-functions
+of $K/k$ (Proposition~\ref{a:orders}). Our argument does not exclude poles
+on the critical line.
+% --- preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex lines 11456-11474
+\begin{proof}[Proof of Corollary~\ref{r:divisors}]
+By class field theory a finite-order Hecke character over $k$ is
+realized by a character of a finite abelian extension $K/k$.
+Writing $G=\operatorname{Gal}(K/k)$, we have the factorization
+\[
+ \zeta_K(s)=\prod_{\chi\in\widehat G}L(s,\chi)
+\]
+into primitive Hecke $L$-functions, all holomorphic in the open strip
+\cite[Chapters VI--VII]{Neukirch}. Thus every strip zero of a factor is a
+zero of $\zeta_K$. Omitting finitely many Euler factors can add zeros only
+on $\Re s=0$. For any finite-dimensional complex representation of a
+finite Galois group, Brauer induction \cite{Brauer} and Artin formalism
+express its $L$-function as a product of such Hecke functions over
+intermediate fields with integral exponents. Negative exponents can give
+poles at zeros of the factors. By Theorem~\ref{r:main}, the strip
+zeros of the Hecke factors lie on the critical line; any strip zero
+or pole of the Artin $L$-function must therefore lie there too.
+\end{proof}
+
