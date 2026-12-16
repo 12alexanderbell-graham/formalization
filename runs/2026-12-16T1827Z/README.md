@@ -1,4 +1,4 @@
-Now: done; lock released at the end of the run; O-curvesub replay 49882705609 (all O175 closures) and the cgroup test dispatches 49873516608, 49873542897 running.
+Now: done; lock released at the end of the run; O175 DONE from CI (20:10Z); cgroup test 49873516608 still running (alive at 87 min).
 
 # Run 2026-12-16T1827Z (scheduled)
 
@@ -19,10 +19,9 @@ OpenAI's pin with standard axioms; and that the third reading, which lets a plac
 Lean counterexample, so the frozen statement's one-system-per-place form is the right one. Also: OpenAI's five
 classical-constants statements (O170) replayed on two kernels with all 27 reading claims closed.
 
-**Weakest unchecked step:** the second kernel (leanchecker) on this run's O175 closures: CI's replay 49882705609
-passed (match, standard axioms, nanoda; the Lean gate closes A and B claim 5, the refutation of C claim 5 compiles on
-the line), its four leanchecker shards were still running at 19:50Z. Whether the memory cgroup keeps the large
-transcendence replays' runners alive is not known yet.
+**Weakest unchecked step:** fidelity of the readings themselves beyond three blind readers (O175 is now DONE on CI:
+both lines PASSED with leanchecker 4/4). Infrastructure: whether the memory cgroup keeps the large transcendence
+replays' runners alive is not settled; 49873516608 was alive at 87 min, past where O-fourexp died before.
 
 ## What we did
 1. **CI**: O170 DONE (statement level): 49720849012 completed, leanchecker 12/12 on O-zetavals and O-piapprox too,
@@ -51,7 +50,7 @@ transcendence replays' runners alive is not known yet.
    before calling something missing, and try refuting a claim judged not derivable.
 
 ## Not done / next
-Read 49882705609 (O-curvesub: match, axioms, nanoda, COVERAGE expected 15 closed or refuted on the subspace challenge
-with O-curveapprox's) and 49854497427's shards → O175 row. Read 49873516608: did the three replays keep their runners
+O175 DONE (statement level) at 20:10Z. O119: O-tracelower PASSED with leanchecker 4/4; its index item (uniform decoder
+upper bounds) needs the coverage-policy decision. Read 49873516608: did the three replays keep their runners
 (look for `build_cgroup:` and `replay heartbeat` lines, and for a FAIL that names a module instead of a lost runner)?
 Family 383 Lang's geometric conjecture readings (O167) and O81's undisclosed corollary are untouched.
