@@ -1,0 +1,48 @@
+% Excerpt of preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/build (openai/math d8a83e9): sections/introduction.tex sha256 379065fa1a94dd7d lines 1-33; sections/conclusion.tex sha256 e7c58b78bde7bae7 lines 15-26; verbatim.
+% --- sections/introduction.tex lines 1-33
+\section{Introduction}
+\label{sec:introduction}
+
+Borsuk's partition problem asks whether every bounded set of positive
+diameter in $\mathbb R^d$ can be covered by $d+1$ subsets of strictly
+smaller diameter. For a bounded set $Y$ of positive diameter, write $b(Y)$ for the least
+number of such subsets needed to cover $Y$. Covers and partitions give
+the same number: overlaps may be removed without increasing diameters.
+We prove that $b(Y)>10$ for a compact set in $\mathbb R^9$.
+
+Let $\operatorname{Sym}_4(\mathbb R)$ be the space of real symmetric
+$4\times4$ matrices, with Frobenius norm
+$\|A\|_F^2=\operatorname{tr}(A^2)$. Its trace-one affine hyperplane is
+a nine-dimensional Euclidean space. For a unit vector $u\in\mathbb R^4$,
+the matrix $uu^{\mathsf T}$ is the orthogonal projector onto the line
+spanned by $u$.
+
+\begin{theorem}\label{thm:main}
+The compact set
+\[
+ X=\{uu^{\mathsf T}:u\in\mathbb R^4,\ \|u\|=1\}
+ \subset\{A\in\operatorname{Sym}_4(\mathbb R):\operatorname{tr}A=1\},
+\]
+with the Frobenius metric, has diameter $\sqrt2$ and cannot be covered
+by ten subsets of diameter strictly less than $\sqrt2$.
+\end{theorem}
+
+Thus Borsuk's assertion fails in dimension nine. The theorem does not
+determine the smallest dimension in which it fails
+or the exact value of $b(X)$. Its witness is the full compact projector
+image of real projective three-space. Corollary~\ref{cor:higher-dimensions}
+extends the construction to compact counterexamples in every dimension
+$d\geq9$.
+% --- sections/conclusion.tex lines 15-26
+The spherical geometry of this witness also gives counterexamples in
+all higher dimensions. We use the familiar construction of adjoining
+points at diameter distance; see
+\cite[Lemma~9]{HinrichsRichter2003} and
+\cite[proof of Corollary~1]{Bondarenko2014}. The following Gram-matrix
+description adds all the new points at once.
+
+\begin{corollary}\label{cor:higher-dimensions}
+For every integer $d\geq9$, there is a compact subset of $\mathbb R^d$
+of diameter $\sqrt2$ that cannot be covered by $d+1$ subsets of
+strictly smaller diameter.
+\end{corollary}
