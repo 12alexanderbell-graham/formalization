@@ -392,6 +392,8 @@ run_leanchecker() {
 # BUILD_MIN_SWAP_FREE_MB, default 1500): first the largest PAUSED one (if any), else the running one (the old
 # behaviour, which the retry in guarded_build covers). Nothing is skipped: every module is
 # still built and checked; only the order in which Lake's processes run changes.
+# Run 2026-12-16T1227Z (annex LIV): heartbeat and kill lines name the module (the .lean argument of the process)
+# instead of the last argument (always --json), so a module too large for the runner can be named from the log.
 build_watchdog() {
   local n=0 avail pid running paused swapfree
   : > build_watchdog_paused.txt
@@ -406,7 +408,7 @@ build_watchdog() {
     paused=$(for q in $(cat build_watchdog_paused.txt 2>/dev/null); do [ -d "/proc/$q" ] && echo "$q"; done)
     printf '%s\n' $paused > build_watchdog_paused.txt
     if [ $((n % 12)) = 0 ]; then
-      echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,stat=,args= --sort=-rss 2>/dev/null | head -4 | awk '{printf "%d MB %s %s; ", $1 / 1024, $2, $NF}') paused: $(echo $paused | wc -w)"
+      echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,stat=,args= --sort=-rss 2>/dev/null | head -4 | awk '{m = $NF; for (i = 3; i <= NF; i++) if ($i ~ /[.]lean$/) { m = $i; n = split(m, a, "/"); m = (n > 2 ? a[n-2] "/" : "") (n > 1 ? a[n-1] "/" : "") a[n] }; printf "%d MB %s %s; ", $1 / 1024, $2, m}') paused: $(echo $paused | wc -w)"
     fi
     if [ "$avail" -lt "${BUILD_MIN_AVAIL_MB:-1000}" ]; then
       # from the first pressure on, Lake may start only one new lean process at a time (see setup_lean_gate)
@@ -435,7 +437,7 @@ build_watchdog() {
       [ -n "$paused" ] && pid=$(for q in $paused; do echo "$q $(ps -o rss= -p "$q" 2>/dev/null || echo 0)"; done | sort -k2 -n -r | awk 'NR == 1 {print $1}')
       [ -n "$pid" ] || pid=$(echo $running | cut -d' ' -f1)
       if [ -n "$pid" ]; then
-        echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: killing lean pid $pid ($(ps -o rss=,args= -p "$pid" 2>/dev/null | awk '{printf "%d MB %s", $1 / 1024, $NF}'))"
+        echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: killing lean pid $pid ($(ps -o rss=,args= -p "$pid" 2>/dev/null | awk '{m = $NF; for (i = 2; i <= NF; i++) if ($i ~ /[.]lean$/) { m = $i; n = split(m, a, "/"); m = (n > 2 ? a[n-2] "/" : "") (n > 1 ? a[n-1] "/" : "") a[n] }; printf "%d MB %s", $1 / 1024, m}'))"
         echo "$pid" >> build_watchdog_kills.txt
         kill -9 "$pid" 2>/dev/null || true
         kill -CONT "$pid" 2>/dev/null || true   # a stopped process dies on SIGKILL too; CONT is harmless
