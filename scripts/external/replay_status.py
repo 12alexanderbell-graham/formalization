@@ -57,14 +57,22 @@ def log_reason(job_id):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='validation/EXTERNAL_REPLAY_STATUS.md')
-    ap.add_argument('--runs', type=int, default=300)
+    # Run 2026-12-16T0627Z (auditor proposal, annex LIV): the default was 300 runs. external.yml had 348 runs on
+    # 2026-12-16; with 300, the 48 oldest fell out of the window, and every line whose last full PASSED was among them
+    # while a newer run left it PARTIAL (the push-triggered re-replay 47140047303, leanchecker never ran) read
+    # PARTIAL: 27 lines PASSED on the 2026-12-12 page (S-egyptian, O-catalan's family O-qrh-*, O-ostmann, ...) turned
+    # PARTIAL with no new CI event, and the page then fed done_audit.py and stale_verdicts.py. A status read from a
+    # truncated record is not the CI record. Default 0 = every run; a smaller window is printed in the page header.
+    ap.add_argument('--runs', type=int, default=0)
     a = ap.parse_args()
     root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
     names = [l.split(' | ')[0].strip() for l in open(os.path.join(root, 'validation/external_replays.txt'))
              if l.strip() and not l.startswith('#')]
     runs = []
     page = 1
-    while len(runs) < a.runs:
+    total = (api(f'repos/{REPO}/actions/workflows/external.yml/runs?per_page=1') or {}).get('total_count', 0)
+    want = total if a.runs <= 0 else min(a.runs, total)
+    while len(runs) < want:
         d = api(f'repos/{REPO}/actions/workflows/external.yml/runs?per_page=100&page={page}')
         if not d or not d['workflow_runs']:
             break
@@ -155,6 +163,8 @@ def main():
                 'succeeded. A verdict also needs its statement closures (`validation/EXTERNAL_*.md`).\n\n')
         f.write(f"Manifest lines: {len(names)}. " + ', '.join(f'{k} {count[k]}' for k in
                 ('PASSED', 'RUNNING', 'PARTIAL', 'FAILED', 'NONE')) + '.')
+        f.write(f" Runs read: {len(runs)} of {total}" + (" (every run)." if len(runs) >= total else
+                " (TRUNCATED: older runs not read; a line can read PARTIAL/NONE here though it PASSED earlier)."))
         if in_progress:
             f.write(f" Runs in progress when generated: {', '.join(map(str, in_progress))}.")
         f.write('\n\n| line | status | latest completed replay | leanchecker shards | failure |\n|---|---|---|---|---|\n')

@@ -67,6 +67,20 @@ mkdir -p "$WORK"; WORK=$(cd "$WORK" && pwd)
 TOOLCHAIN=$(cat "$SRC/lean-toolchain")
 MATHLIB_REV=$(python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print([p['rev'] for p in m['packages'] if p['name']=='mathlib'][0])" "$SRC/lake-manifest.json")
 echo "== external replay: $SOL / $CHAL; toolchain $TOOLCHAIN; mathlib $MATHLIB_REV"
+# Run 2026-12-16T0627Z (annex LIV; gate written by auditor run 2026-12-16T0228Z, `runs/2026-12-16T0228Z/pin/`): every
+# judge below runs inside the outside project's toolchain and Mathlib, and Lake checks out any commit the upstream URL
+# serves (fork pull-request heads included), so a modified `FermatLastTheorem` or `riemannZeta` would pass compare,
+# closures and both kernels. Provenance first: official toolchain, Mathlib rev on upstream master (or off it by
+# `lean-toolchain` only). Could-not-check fails too (a gate that cannot look must not pass). Leanchecker shards
+# (LC_SHARD) skip it: their run's replay job checked the same pinned source.
+if [ -z "${LC_SHARD:-}" ] && [ "${PIN_CHECK:-1}" = 1 ]; then
+  pin_rc=0; bash "$HERE/mathlib_pin_check.sh" "$SRC" || pin_rc=$?   # (set -e: capture, do not exit here)
+  case $pin_rc in
+    0) ;;
+    1) echo "FAIL: pin provenance (toolchain or Mathlib rev is not upstream; see the PIN CHECK lines above)"; exit 1 ;;
+    *) echo "FAIL: pin provenance could not be checked (exit $pin_rc; network?)"; exit 1 ;;
+  esac
+fi
 
 # 0. closure and its outside packages
 # shellcheck disable=SC2086

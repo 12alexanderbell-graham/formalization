@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Fake `gh` for the rerun_lost.sh control (run 2026-12-16T0627Z). CASE=gone|live selects whether run 900's
+# ext-build-L-x artifact is unexpired. Only the calls rerun_lost.sh makes are answered.
+args="$*"
+case "$args" in
+  *"workflows/external.yml/runs"*) echo "900 completed/failure" ;;
+  *"runs/900/jobs"*) printf '1\treplay (L-x)\tsuccess\t0\n2\tleanchecker (L-x, 1)\tsuccess\t0\n3\tleanchecker (L-x, 2)\tfailure\t2\n' ;;
+  *"runs/900/artifacts"*) [ "$CASE" = live ] && echo "ext-build-L-x" ;;
+  *"jobs/3/logs"*) echo "runner lost" ;;
+  *"-X POST"*) echo "POST $args" >&2 ;;
+  *) echo "unexpected gh call: $args" >&2; exit 1 ;;
+esac

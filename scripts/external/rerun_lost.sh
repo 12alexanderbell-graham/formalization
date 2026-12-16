@@ -32,8 +32,18 @@ while read -r r st; do
   for l in $(echo "$jobs" | cut -f2 | lines_of); do case "$newer" in *" $l "*) ;; *) sup=0 ;; esac; done
   [ "$sup" = 1 ] && { echo "superseded $r: $(echo "$jobs" | cut -f2 | tr '\n' ';')"; continue; }
   ok=1; gone=""
+  # Run 2026-12-16T0627Z (auditor proposal, annex LIV): check the run's build artifacts BEFORE re-running a lost
+  # shard. The check below only caught the second re-run (a shard whose re-run already said "Artifact not found").
+  # A-lat-papers2to4 shard 2 of 48938746407 lost its runner on 2026-12-12 and was re-run on 2026-12-16, two days
+  # after its `ext-build-A-lat-papers2to4` artifact (retention two days) had expired: the shard rebuilt 3,026
+  # modules inside the 42-minute leanchecker step, timed out, failed again in the resumed build, and cost 2 h 19 min
+  # of runner time and one more run before anyone could see that no re-run could pass. Unexpired artifacts of the run:
+  live=" $(gh api "repos/$repo/actions/runs/$r/artifacts?per_page=100" </dev/null 2>/dev/null \
+    --jq '.artifacts[] | select(.expired == false) | .name' | tr '\n' ' ') "
   while IFS=$'\t' read -r jid name lost; do
     case "$name" in leanchecker*) [ "$lost" -gt 0 ] || ok=0 ;; *) ok=0 ;; esac
+    case "$name" in leanchecker*) l=$(echo "$name" | lines_of)
+      case "$live" in *" ext-build-$l "*) ;; *) ok=0; gone="$gone $l" ;; esac ;; esac
     # Run 2026-12-09T0028Z (annex LIV): a lost shard re-run after the line's build artifact expired (two days) and
     # its cache entry was evicted fails with "Artifact not found" and an empty cache key (O-minuncut-capxc shard 4,
     # 47481310220, re-run on 2026-12-09); re-running it again can never pass. Name such lines for a fresh dispatch. (grep without -q: under pipefail
@@ -41,13 +51,13 @@ while read -r r st; do
     case "$name" in leanchecker*) if [ "$lost" -eq 0 ] && gh api "repos/$repo/actions/jobs/$jid/logs" </dev/null 2>/dev/null \
         | grep "Artifact not found for name: ext-build-" >/dev/null; then gone="$gone $(echo "$name" | lines_of)"; fi ;; esac
   done <<< "$jobs"
-  [ -n "$gone" ] && echo "RE-DISPATCH $r (build artifact and cache gone; re-running cannot pass): scripts/external/dispatch.sh$(echo $gone | tr ' ' '\n' | sort -u | sed 's/^/ /' | tr -d '\n')"
+  [ -n "$gone" ] && echo "RE-DISPATCH $r (build artifact gone or expired; re-running cannot pass): scripts/external/dispatch.sh$(echo $gone | tr ' ' '\n' | sort -u | sed 's/^/ /' | tr -d '\n')"
   names=$(echo "$jobs" | cut -f2 | tr '\n' ';')
   if [ "$ok" = 1 ]; then
     if [ "$DRY" = "--dry" ]; then echo "would re-run $r: $names"
     else gh api -X POST "repos/$repo/actions/runs/$r/rerun-failed-jobs" >/dev/null && echo "re-run $r (lost shards): $names" \
       || echo "could not re-run $r: $names"; fi
-  else
+  elif [ -z "$gone" ]; then
     echo "left alone $r (a failure that is not a lost shard): $names"
   fi
 done <<< "$runs"

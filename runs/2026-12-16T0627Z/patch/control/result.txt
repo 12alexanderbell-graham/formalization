@@ -1,0 +1,4 @@
+CASE=gone scripts/external/rerun_lost.sh: would re-run 900: leanchecker (L-x, 2); 
+CASE=gone runs/2026-12-16T0627Z/patch/rerun_lost.sh: RE-DISPATCH 900 (build artifact gone or expired; re-running cannot pass): scripts/external/dispatch.sh L-x 
+CASE=live scripts/external/rerun_lost.sh: would re-run 900: leanchecker (L-x, 2); 
+CASE=live runs/2026-12-16T0627Z/patch/rerun_lost.sh: would re-run 900: leanchecker (L-x, 2); 

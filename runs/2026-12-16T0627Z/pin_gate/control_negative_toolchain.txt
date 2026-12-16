@@ -1,0 +1,7 @@
+== external replay: Sol.X / Chal.Y; toolchain someone/lean4:v4.34.1; mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+FAIL toolchain: 'someone/lean4:v4.34.1' is not an official leanprover/lean4 release
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK FAILED: <scratch>/ctl_tc
+FAIL: pin provenance (toolchain or Mathlib rev is not upstream; see the PIN CHECK lines above)
