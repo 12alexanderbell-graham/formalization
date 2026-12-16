@@ -1747,3 +1747,10 @@
 - DONE audit over the full record: O48, O49, O56, O73, O102, O120 → DONE (statement level); O36, O55, O57, O68 remaining gaps named; O46, O53, O59 policy call open (`runs/2026-12-16T0627Z/audit/`).
 - O72 DONE confirmed on CI (48944129180, unread since 0628Z died); O155's failed O-vc-harda line superseded by O-vc-harda2; referee of O171 claims 3 and 5 (faithful).
 - Annex LIV: `replay_status.py` reads every run (the 300-run window had turned 27 PASSED lines PARTIAL); `rerun_lost.sh` checks the build artifact before re-running a lost shard (48938746407 shard 2); Mathlib-pin provenance gate wired into `replay.sh`; controls recorded. Status page regenerated (PASSED 315 of 332). Re-dispatched O-tracelower, O-thintree-algo (49742438426).
+
+## 2026-12-16T0827Z (scheduled; lock holder from 08:29Z)
+- Coverage policy for DONE (EXTERNAL_CONCLUSIONS section 2): introduction theorems are claims even as proof steps; class-level disclosures count (wording only); implied claims need their own closed blind reading. O53 NOT DONE (disclosed); O81 DONE withdrawn (Corollary 1.2, undisclosed).
+- Round 7 (O46 Theorem 1.2, O59 bounds four and thirteen): three blind readers, 9/9 closed (sieve both directions against OpenAI's `FiniteSieveEndpoint`), standard axioms locally; lines O-sieve, O-starheight2, replay 49762553172.
+- O171 Gross–Kuz'min closed for readers A, B, C in both directions (rationality of local-norm logs through OpenAI's `Arith.Place` modules); O-padiclog coverage-only 49767138775.
+- Round 8, new row O174 (ERH paper Corollary `r:divisors`, `HeckeArtin`): Artin 3/3 at every universe; Hecke C closed, B at `Type` only, A conditional on the ray-class dictionary; O-heckeartin coverage-only 49773085405.
+- Annex LIV: `done_audit.py` per-row claim map (`validation/ROW_CLAIMS.txt`), control old vs new (DONE-OPEN 5 → 1, closed counts unchanged). O-flt coverage-only 49768212891 (O163's gate line).
