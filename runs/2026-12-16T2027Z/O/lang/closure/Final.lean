@@ -10,7 +10,7 @@ Built and axiom-checked on CI only (the library's closure is too large for the s
 -/
 
 namespace Closure.LangFinal
-open OAI.NumberTheory.Vojta
+open CategoryTheory AlgebraicGeometry OAI.NumberTheory.Vojta
 
 theorem final_A : type_of% @Readings.LangPinned.pinned_A :=
   Closure.Lang.closure_A geometric_and_arithmetic_setup
