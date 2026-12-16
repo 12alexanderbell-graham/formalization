@@ -23,6 +23,11 @@ How: a row is matched to its manifest lines by the challenge names in backticks 
                   closed, or claims with no Lean statement). These are the next closure rounds (PROMPT working
                   note "a corollary ... is a closure to write"). Why: O44 and O47 sat NOT DONE from 2026-11-27 to
                   2026-12-10 with replays PASSED and one derivable corollary each open; no list pointed at them.
+  SETTLED, DISCLOSED GAP ONLY   (run 2026-12-16T2227Z, annex LIV) closure-queue rows whose verdict opens with
+                  "**NOT DONE: ... the remaining gap is the disclosed one**": every open claim is one the scope document
+                  says is not formalized, so no closure can change them. Printed on one line, apart from the queue.
+                  Why: seven such rows (O40, O107, O122, O137, O152, and O41/O67 before their rows said so) were
+                  listed in CLOSURE QUEUE every run, so the actionable rows were mixed with final ones.
 A report, not a judge: the row's own text decides (a closed count k/k can coexist with an open coverage item).
 Called by scripts/start_run.sh. Exit 0 always.
 """
@@ -71,7 +76,8 @@ def main():
         print('stale_verdicts: input missing, skipped')
         return
     st, by_chal = read_status(a.status), read_manifest(a.manifest)
-    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [], 'CLOSURE QUEUE': []}
+    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [], 'CLOSURE QUEUE': [],
+           'SETTLED, DISCLOSED GAP ONLY': []}
     for line in open(a.table, encoding='utf-8'):
         if not re.match(r'^\| O\d+ \|', line):
             continue
@@ -94,10 +100,12 @@ def main():
             key = 'CANDIDATE DONE' if all(s == 'PASSED' for s in stats.values()) else 'WAITING ON CI'
             out[key].append((row, detail, verdict))
         elif verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values()):
-            out['CLOSURE QUEUE'].append((row, detail, verdict))
+            head = verdict[2:].split('**', 1)[0]  # the bold verdict phrase
+            key = 'SETTLED, DISCLOSED GAP ONLY' if 'the remaining gap is the disclosed one' in head else 'CLOSURE QUEUE'
+            out[key].append((row, detail, verdict))
     for k, rows in out.items():
         print(f'{k}: {len(rows)}')
-        if k == 'CLOSURE QUEUE':
+        if k in ('CLOSURE QUEUE', 'SETTLED, DISCLOSED GAP ONLY'):
             print('  ' + ' '.join(r for r, _, _ in rows))
             continue
         for row, detail, verdict in rows:
