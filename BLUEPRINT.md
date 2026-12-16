@@ -733,3 +733,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `.../closure/Pinned.lean`: `pinned_A/B/C` (each reader's theorem at the library's `Projective` and `GeneralType · ∅`, by `type_of%`).
 - `.../closure/Closure.lean`: `lang_of_setup` (`E π ∅ = exceptionalUnion π ∅` over an algebraically closed field by `PairFacts.geometric` on the identity square; closed and proper), `generalType_genuine` (the log canonical bundle behind `GeneralType` is genuine, `LogFacts.canonical`), `locus_iff`, `one_le_iff_pos'`, `closure_A/B/C`.
 - `.../closure/Final.lean`: `final_A/B/C`, `generalType_genuine_final` from `geometric_and_arithmetic_setup` (CI).
+
+## O36, family 156: Borsuk counterexamples in every dimension d ≥ 9 (run 2026-12-16T2227Z)
+- `runs/2026-12-16T2227Z/O/borsukhigh/{A,B,C}/reading.lean`: blind readings of Corollary cor:higher-dimensions.
+- `closure/Higher.lean`: `quarter`, `phi_quarter`, `dist_quarter_sq` (Y centred at 0, radius² 3/4); `emb`, `w` (new points (0, e_j + c·𝟙), s c² + 2c = 1/4); `Z_compact`, `Z_ediam`, `Z_no_cover` (from `Y_no_cover`); `higher`; `closure_HA/HB/HC`. On line O-borsuk; CI 49923833480 PASSED, coverage 11/11.
+
+## O123, family 095: det X divides p (run 2026-12-16T2227Z)
+- `runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`: `det_PhiQ`, `jacobi`, `detX_dvd`. `ClosureB12.lean`: `closure_B_cor12_exists_homogeneous`. On line O-hypercone (49930430055).

@@ -1785,3 +1785,10 @@
 - O167: family 383 Lang's geometric conjecture read blind 3/3 and closed 3/3 from the library's `Setup` (`runs/2026-12-16T2027Z/O/lang/`, standard axioms at the pin); `Final.lean` on line O-vojta (49901248376); referee on the library's definitions; `generalType_genuine`.
 - O81: library searched, Corollary 1.2 not in it; verdict unchanged.
 - Coverage gate: Readings modules that import the outside library are checked without the challenge; `COVCLAIM` lines let the merge tell one claim from two. O-vojta 49912274849 PASSED with the Lang closures closed on the Lean gate (pinned 3/3).
+
+## 2026-12-16T2227Z (scheduled; lock holder from 22:33Z)
+- **O36 DONE (statement level)**: Corollary cor:higher-dimensions (every d ≥ 9) read blind 3/3 and closed 3/3 from the frozen `main_theorem` (`runs/2026-12-16T2227Z/O/borsukhigh/`); O-borsuk 49923833480 PASSED, leanchecker 4/4, coverage 11/11.
+- O123: `DetXDivides` proved (`runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`, one Opus writer, 6 min); reader B's `reading_cor12_exists_homogeneous` closed; O-hypercone 49930430055 dispatched. `SameCone` open.
+- O41, O67: verdicts "NOT DONE: the remaining gap is the disclosed one" (scope documents 157, 161).
+- Annex LIV: `stale_verdicts.py` lists settled disclosed-gap rows apart from the closure queue.
+- O167: O-vojta 49912274849 leanchecker 12/12.
