@@ -37,6 +37,23 @@ theorem lang_of_setup (hS : Setup) {k : Type} [Field k] [IsAlgClosed k] [CharZer
   rw [← hE]
   exact ⟨PFa.closed, PFa.ne_univ⟩
 
+/-- Referee point (`REFEREE_DEFINITIONS.md`): `logCanonicalBundle` is `Classical.epsilon`, junk without a witness.
+Under `Setup` it is a genuine log canonical bundle on every resolution that `GeneralType` quantifies over
+(`LogFacts.canonical`), so `GeneralType π D` says: some resolution's `K_V + Δ`, a real line bundle with the
+universal property, is big. -/
+theorem generalType_genuine (hS : Setup) {k : Type} [Field k] [CharZero k] {X : Scheme.{0}}
+    (π : X ⟶ sp k) (D : Set X) (hg : GeneralType π D) :
+    ∃ (V : Scheme.{0}) (f : V ⟶ X), Resolution π D f ∧
+      IsLogCanonicalBundle (f ≫ π) (vanishing (f ⁻¹' D)) (logK π D f) ∧
+      IsLine (logK π D f) ∧ Big (f ≫ π) (logK π D f) := by
+  obtain ⟨V, f, hr, hb⟩ := hg
+  obtain ⟨hint, hsm, hpr, hbir, hsnc⟩ := hr
+  have PF := hS.projective (f ≫ π) hpr
+  have : IsProper (f ≫ π) := PF.proper
+  have LF := (hS.variety (f ≫ π)).log hsm
+  have hc := LF.canonical _ (LF.snc _ hsnc)
+  exact ⟨V, f, ⟨hint, hsm, hpr, hbir, hsnc⟩, (hc.2 _).mpr ⟨Iso.refl _⟩, hc.1, hb⟩
+
 theorem locus_iff {k : Type} [Field k] {X : Scheme.{0}} (π : X ⟶ sp k) (x : X) :
     x ∈ exceptionalUnion π ∅ ↔ ∃ (Y : Scheme.{0}) (i : Y ⟶ X), IsIntegral Y ∧ IsClosedImmersion i ∧
       0 < topologicalKrullDim Y ∧ ¬ GeneralType (i ≫ π) ∅ ∧ x ∈ Set.range i := by
@@ -113,3 +130,4 @@ end Closure.Lang
 #print axioms Closure.Lang.closure_A
 #print axioms Closure.Lang.closure_B
 #print axioms Closure.Lang.closure_C
+#print axioms Closure.Lang.generalType_genuine
