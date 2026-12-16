@@ -711,4 +711,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `.../closure/Chart.lean`: `minor`, `chartIdeal`, `Chart`, `jacobiMatrix_eq`, `jacobiMatrix_det` (minor²), `chartPresentation` (a `SubmersivePresentation`), `chart_smooth`, `chart_rank` (rankAtStalk Ω = 1).
 - `.../closure/SingleChartB.lean`: `exists_lift`/`liftP` (ℂ-polynomials with algebraic coefficients come from ℚ̄), `differentiableAt_of_notMem`, `sorted_pieces`, `homAt`/`c` (the chart point (γ s, 1/minor) clamped to [0,1]), `c_contDiffOn`, `c_alg`, `integrand_eq`, `iterInt_eq`, `period_mem_of_chart`.
 - `.../closure/Chen.lean`: `J` (the frozen recursion with base point a), `J_cont`, `J_cont_ii`, `J_concat`, `J_concat_ii` (Chen), `reparam`, `J_affine_gen`, `J_affine`, `J_reflect`, `J_reflect_zero` (detours cancel).
+- `runs/2026-12-16T1427Z/O/curveperiods/closure/AlgPoint.lean`: `derivation_aeval` (chain rule for a derivation through `aeval`), `isAlgebraic_of_jacobian_ne_zero` (nonsingular solutions of a square system over K are algebraic over K).
+- `.../closure/Local.lean`: `minorAt`, `continuous_minorAt`, `isAlgebraic_of_minor`, `exists_local_graph` (inverse function theorem), `exists_local_param` (identity theorem), `exists_alg_path` (C¹ path inside reader B's curve to a nearby algebraic point).
+- `.../closure/Cover.lean`: `exists_minor` (rank N−1 ⇒ nonzero (N−1)-minor leaving out one column), `exists_partition` (Lebesgue partition of [0,1]).
+- `.../closure/Words.lean`: `conv` (product of word series), `conv_assoc`, `telescope`, `telescope_one`, `S`, `S_chen`, `S_cuts`, `S_reflect`.
+- `.../closure/PathsBase.lean`, `PathsConc.lean`: `ell` (letters truncated to [0,1]), `ell_ii`, `iterInt_eq_S`, `restr`, `S_restr`, `const`, `S_const`, `rev`, `conc3`, `S_conc3`, `S_rev_cancel`.
+- `.../closure/AssemblyB.lean`: `period_mem`, `F_le` (reader B's F ≤ frozen F); `AssemblyBSub.lean`, `SingleChartBSub.lean`: copies against `CurvePeriodSubspace`.
+- `.../closure/ApproxB.lean`: `irr_closes_B`, `poly_closes_B`, `sim_closes_B`; `SubspaceB.lean`: `subint_closes_B` (conditional on `abv_eq_norm_embedding`).
 - Open: `F_B ≤ curvePeriodField`, `F_C ≤ curvePeriodField` (Jacobian criterion); reader A's projective subspace (local degree e·f).
