@@ -1778,3 +1778,9 @@
 - **O175 DONE (statement level)** from CI (O-curvesub 49882705609, O-curveapprox 49854497427, leanchecker 4/4 each). O175 claim 5 settled for all readers (`runs/2026-12-16T1827Z/O/curveperiods/closure/`, standard axioms at the pin): reader B at every universe (`ProjBUniv.lean`, free embeddings then transport along `K ≃+* ι(K)`); reader A (`LocalA.lean`, `HeightA.lean`, `ProjA.lean`; local degree e·f from OpenAI's `PPlace.finrank`, Northcott for A's `≤`); reader C refuted in Lean (`RefuteC5.lean`, a place selected twice). O175: 14 closed + 1 REFUTED-LEAN of 15; O-curvesub 49882705609.
 - O170 DONE (statement level) from CI (49720849012 complete: leanchecker 12/12 on all five lines, coverage 27/27).
 - Annex LIV: replay and leanchecker steps in a memory cgroup capped 2.5 GB below RAM (`build_cgroup.sh`, test, `mem_avail_mb`); test dispatches 49873516608, 49873542897. Doomed old-workflow shard runs cancelled (49742375130, 49744191593, 49720307510).
+
+## 2026-12-16T2027Z (scheduled; lock holder from 20:31Z)
+- Annex LIV: build and leanchecker watchdogs no longer kill a process running alone while swap is free (root cause of O-schanuel 49797288389's failure at module 12905/12924: eight kills of four 14 GB modules with 16-19 GB swap free); `build_watchdog_test.sh` in the replay step. O-schanuel re-dispatched (49898947592).
+- O119: NOT DONE, undisclosed index gap (CONTENTS 122 uniform-decoder bounds).
+- O167: family 383 Lang's geometric conjecture read blind 3/3 and closed 3/3 from the library's `Setup` (`runs/2026-12-16T2027Z/O/lang/`, standard axioms at the pin); `Final.lean` on line O-vojta (49901248376); referee on the library's definitions; `generalType_genuine`.
+- O81: library searched, Corollary 1.2 not in it; verdict unchanged.
