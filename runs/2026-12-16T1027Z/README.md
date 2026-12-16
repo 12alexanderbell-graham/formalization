@@ -1,4 +1,4 @@
-Now: done; locks released at the end of the run; coverage-only 49786553423 (O-heckeartin, expect 9/9) queued; every replay of STATE 0827Z steps 1-3 still queued or running at 11:35Z.
+Now: done; locks released 11:39Z; coverage-only 49786553423 (O-heckeartin, expect 9/9) queued.
 
 # Run 2026-12-16T1027Z (scheduled)
 
