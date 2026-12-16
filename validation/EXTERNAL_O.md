@@ -996,7 +996,7 @@ running Lean and Comparator. None reports an error in the statement. Compared wi
 Sources: https://cryptoslate.com/openais-proof-against-a-major-four-dimensional-math-conjecture-passes-independent-verification/ ,
 https://magica.com/news/openai-khovanov-exotic-four-spheres-claim
 
-## O162–O167 after the verdict: published reports (read 02:10Z by run 2026-12-16T0027Z, after rows O162–O167 were committed)
+## O162–O167 after the verdict: published reports (read about 02:00Z by run 2026-12-16T0027Z, after rows O162–O167 were committed)
 
 Read: two news pages on OpenAI's release update of 2026-12-12 (redreamality.com, notebookcheck.net, both summarising
 Andrew Sutherland's verification page of 2026-12-12; the page itself not opened). What they report: Sutherland rebuilt
