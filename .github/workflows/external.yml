@@ -191,8 +191,12 @@ jobs:
         # Run 2026-12-16T1827Z (annex LIV): the step's shell and every process it starts run in a memory cgroup capped
         # 2.5 GB below RAM (scripts/external/build_cgroup.sh), so a module that outgrows RAM swaps its own pages and not
         # the runner agent's: O-fourexp lost its runner three times with 20 GB of swap and every build-side guard.
+        # Run 2026-12-16T2027Z (annex LIV): the build watchdog no longer kills a lean process running alone while swap
+        # is free (O-schanuel 49797288389 lost eight kills of four 14 GB modules at module 12905 of 12924 with 16-19 GB
+        # of swap free); scripts/external/build_watchdog_test.sh checks both sides of that rule before every replay.
         run: |
           bash scripts/external/build_cgroup_test.sh
+          bash scripts/external/build_watchdog_test.sh
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"
           REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,

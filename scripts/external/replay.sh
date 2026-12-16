@@ -454,10 +454,22 @@ build_watchdog() {
         echo "replay watchdog: MemAvailable ${avail} MB, no lean running: resumed lean pid $pid ($(echo $paused | wc -w) were paused)"
         sleep 20; continue
       fi
-      # paused processes are what the kernel swaps out first; kill one only when swap itself is nearly full
+      # paused processes are what the kernel swaps out first; kill one only when swap itself is nearly full.
+      # Run 2026-12-16T2027Z (annex LIV): the same holds for a lean process running ALONE. The test used to be
+      # `[ -n "$paused" ] && swap free`, so a lone process was killed at the first pressure whatever the swap:
+      # O-schanuel 49797288389 reached module 12905 of 12924 and then lost eight kills of four modules that need
+      # 14.1-14.5 GB each (PPOmegaAction, PPProjective, MixedLog, Fiber), every one alone, with 16-19 GB of the
+      # 20 GB swap free; the same run's ChartModel (14.3 GB) finished at the same pressure because a paused
+      # neighbour happened to exist. Under the memory cgroup (build_cgroup.sh) the headroom reads near zero at
+      # the cap by design, so every module above the cap would be killed. Now: alone or not, swap first; kill
+      # only when free swap is below BUILD_MIN_SWAP_FREE_MB.
       swapfree=$(free -m | awk '/^Swap:/{print $4}') || swapfree=0
-      if [ -n "$paused" ] && [ "${swapfree:-0}" -gt "${BUILD_MIN_SWAP_FREE_MB:-1500}" ]; then
-        [ $((n % 6)) = 0 ] && echo "replay watchdog: MemAvailable ${avail} MB, swap free ${swapfree} MB: $(echo $paused | wc -w) paused, one running; waiting for the kernel to swap the paused ones out"
+      if [ "${swapfree:-0}" -gt "${BUILD_MIN_SWAP_FREE_MB:-1500}" ]; then
+        if [ -n "$paused" ]; then
+          [ $((n % 6)) = 0 ] && echo "replay watchdog: MemAvailable ${avail} MB, swap free ${swapfree} MB: $(echo $paused | wc -w) paused, one running; waiting for the kernel to swap the paused ones out"
+        else
+          [ $((n % 6)) = 0 ] && echo "replay watchdog: MemAvailable ${avail} MB, swap free ${swapfree} MB: one lean running alone ($(ps -o rss=,args= -p "$(echo $running | cut -d' ' -f1)" 2>/dev/null | awk '{m = $NF; for (i = 2; i <= NF; i++) if ($i ~ /[.]lean$/) { m = $i; n = split(m, a, "/"); m = (n > 2 ? a[n-2] "/" : "") (n > 1 ? a[n-1] "/" : "") a[n] }; printf "%d MB %s", $1 / 1024, m}')); letting it swap, no kill"
+        fi
         continue
       fi
       pid=""
