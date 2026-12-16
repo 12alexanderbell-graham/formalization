@@ -1729,3 +1729,7 @@
 - OpenAI release update (rev d8a83e95f, families 382–385) found by `release_watch.py`: manifest lines O-beal, O-flt, O-erh, O-abc, O-abc-eff, O-schanuel, O-epi, O-heckeartin, O-vojta, O-sharpabc, O-hoffman, O-padiclog.
 - Blind readings A/B/C (Opus, Sonnet, Haiku), 12 claims each; closures for all 36 (33 both directions). **O162 Beal, O163 FLT DONE (statement level)**; O164–O166 pending leanchecker / replay; O167 index gate (four undisclosed gaps).
 - Annex LIV: `compare_decls.lean` and Lean `module` challenges (control added); `dispatch.sh` LC_SHARDS bound; PROMPT working note. Published reports compared after the verdicts.
+
+## 2026-12-16T0228Z (scheduled; auditor under 48.4, lock held by 0027Z)
+- **New gap found and closed for the record: nothing checked that an outside project's Mathlib pin is upstream Mathlib.** Lake checks out any commit the upstream URL serves, including fork pull-request heads (`runs/2026-12-16T0228Z/pin/lake_test.txt`), and every judge runs inside that Mathlib. Gate `runs/2026-12-16T0228Z/pin/mathlib_pin_check.sh` (official toolchain; Mathlib rev on master, or off it by `lean-toolchain` only): all 12 outside project roots of `validation/external_replays.txt` PASS (five release tags), 4/4 negative controls FAIL. Not yet wired into `replay.sh` (48.4): next step for the lock holder.
+- Referee of O162 Beal / O163 FLT DONE (statement level): stands (readings, closure, CI 49684555138 and 49694040536, Mathlib v4.34.1); compare_decls `module` fix (ddb5fb05) read, sound.

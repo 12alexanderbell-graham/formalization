@@ -1,0 +1,132 @@
+# mathlib_pin_check.sh on every outside project root of validation/external_replays.txt (run 2026-12-16T0228Z), then four negative controls
+Wed Dec 16 02:33:29 UTC 2026
+
+### https://github.com/anthropics/zeta-23-lean.git @ 11b6c7e3c927df2658f513b6b68ea7f8929c62c5, root zeta23
+toolchain: leanprover/lean4:v4.33.0-rc2 (official release)
+mathlib: 51e6992efd06126df61a496bebf8f49482a4e129 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib ok: 51e6992efd06126df61a496bebf8f49482a4e129 is on upstream master
+PIN CHECK PASSED: <clone>/zeta23
+exit 0
+
+### https://github.com/anthropics/zeta-23-lean.git @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b, root 3sum-apsp
+toolchain: leanprover/lean4:v4.33.1 (official release)
+mathlib: 0df444a360eaa60ab8c11dca51a86af692955474 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 is off master: 1 commit(s) beyond merge-base db584cd6d46c92f209a44c0f1c829460d327499d; tags at it: v4.33.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master db584cd6d46c92f209a44c0f1c829460d327499d)
+PIN CHECK PASSED: <clone>/3sum-apsp
+exit 0
+
+### https://github.com/anthropics/zeta-23-lean.git @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b, root eth
+toolchain: leanprover/lean4:v4.33.1 (official release)
+mathlib: 0df444a360eaa60ab8c11dca51a86af692955474 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 is off master: 1 commit(s) beyond merge-base db584cd6d46c92f209a44c0f1c829460d327499d; tags at it: v4.33.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master db584cd6d46c92f209a44c0f1c829460d327499d)
+PIN CHECK PASSED: <clone>/eth
+exit 0
+
+### https://github.com/anthropics/zeta-23-lean.git @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b, root isp-hilbert-spaces
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK PASSED: <clone>/isp-hilbert-spaces
+exit 0
+
+### https://github.com/anthropics/zeta-23-lean.git @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b, root lattices
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK PASSED: <clone>/lattices
+exit 0
+
+### https://github.com/anthropics/zeta-23-lean.git @ 6bb031d7ecd6f25331359cd20e5d4333f389da9b, root vp-vnp
+toolchain: leanprover/lean4:v4.33.1 (official release)
+mathlib: 0df444a360eaa60ab8c11dca51a86af692955474 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 is off master: 1 commit(s) beyond merge-base db584cd6d46c92f209a44c0f1c829460d327499d; tags at it: v4.33.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master db584cd6d46c92f209a44c0f1c829460d327499d)
+PIN CHECK PASSED: <clone>/vp-vnp
+exit 0
+
+### https://github.com/lsernau/grh-lean.git @ 72fead102f663d5c7a407964a13dc0cf9d977207, root grh
+toolchain: leanprover/lean4:v4.35.0 (official release)
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib ok: 56a005855ea17e0b0958f73ec801ae140b0a1679 is on upstream master
+PIN CHECK PASSED: <clone>/grh
+exit 0
+
+### https://github.com/lsernau/grh-lean.git @ 72fead102f663d5c7a407964a13dc0cf9d977207, root grh-compact
+toolchain: leanprover/lean4:v4.35.0 (official release)
+mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679 (manifest url https://github.com/leanprover-community/mathlib4; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib ok: 56a005855ea17e0b0958f73ec801ae140b0a1679 is on upstream master
+PIN CHECK PASSED: <clone>/grh-compact
+exit 0
+
+### https://github.com/openai/NavierStokesAndEuler.git @ f9e8bc5b38b6e212696e8a30e3e91517af887bbd, root .
+toolchain: leanprover/lean4:v4.34.0-rc2 (official release)
+mathlib: 85e3a25e006c35636f0e53b0e9296caca2685bc0 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib ok: 85e3a25e006c35636f0e53b0e9296caca2685bc0 is on upstream master
+PIN CHECK PASSED: <clone>
+exit 0
+
+### https://github.com/openai/math.git @ 231fff3d84657fd4e36282e32c099d048bbe6b68, root lean
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK PASSED: <clone>/lean
+exit 0
+
+### https://github.com/openai/math.git @ 3344da59991ed94f9ba711217b29c1d760badfa6, root lean
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK PASSED: <clone>/lean
+exit 0
+
+### https://github.com/openai/math.git @ d8a83e95f2784780115951f4e26343f0de305676, root lean
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK PASSED: <clone>/lean
+exit 0
+
+### NEGATIVE CONTROL ctl_prhead (synthetic manifest; must FAIL)
+leanprover/lean4:v4.34.1
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: 8bc3a36965d26098896782efa186d183d4bc3f1c (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib 8bc3a36965d26098896782efa186d183d4bc3f1c is off master: 1 commit(s) beyond merge-base 28abb374316851c5ad0d846fde4dd78a8d818faf; tags at it: none
+FAIL mathlib: off-master commits change 1 file(s), e.g.:
+  Mathlib/Data/PFunctor/Univariate/Basic.lean
+PIN CHECK FAILED: ctl_prhead
+exit 1
+
+### NEGATIVE CONTROL ctl_branch (synthetic manifest; must FAIL)
+leanprover/lean4:v4.34.1
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: 11b885ec0d4502dc0b678c836980e72533ff282c (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib 11b885ec0d4502dc0b678c836980e72533ff282c is off master: 2 commit(s) beyond merge-base 42b0c74178bcb5056ce9955d53e76ad6c35a2be6; tags at it: none
+FAIL mathlib: off-master commits change 2 file(s), e.g.:
+  MathlibTest/NoDevToolProofs.lean
+  MathlibTest/NoDevToolProofs/Check.lean
+PIN CHECK FAILED: ctl_branch
+exit 1
+
+### NEGATIVE CONTROL ctl_toolchain (synthetic manifest; must FAIL)
+someone/lean4:v4.34.1
+FAIL toolchain: 'someone/lean4:v4.34.1' is not an official leanprover/lean4 release
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 is off master: 1 commit(s) beyond merge-base 5ed2965256430c3649e86755f9576b54eca72435; tags at it: v4.34.1 
+mathlib ok: off-master commits change only lean-toolchain (a toolchain point release of master 5ed2965256430c3649e86755f9576b54eca72435)
+PIN CHECK FAILED: ctl_toolchain
+exit 1
+
+### NEGATIVE CONTROL ctl_unknown (synthetic manifest; must FAIL)
+leanprover/lean4:v4.34.1
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: 0123456789abcdef0123456789abcdef01234567 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+FAIL mathlib: 0123456789abcdef0123456789abcdef01234567 cannot be fetched from https://github.com/leanprover-community/mathlib4.git
+PIN CHECK FAILED: ctl_unknown
+exit 1

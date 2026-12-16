@@ -1,0 +1,43 @@
+# Lake test (run 2026-12-16T0228Z): does Lake check out a rev that is on no master history?
+# Project: lean-toolchain leanprover/lean4:v4.35.0, lakefile.toml requiring batteries (leanprover-community) at the rev; command: lake update
+
+## case branch
+name = "t"
+[[require]]
+name = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "40991bea336375625f41f7d5429c616df07cf7c1"
+-- lake update output:
+info: t: no previous manifest, creating one from scratch
+info: batteries: materializing new dependency
+info: batteries: fetching revision '40991bea336375625f41f7d5429c616df07cf7c1' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision '40991bea336375625f41f7d5429c616df07cf7c1'
+info: toolchain not updated; already up-to-date
+warning: batteries: ignoring missing manifest:
+  /tmp/claude-0/lk_branch/.lake/packages/batteries/lake-manifest.json
+-- checked-out HEAD of .lake/packages/batteries: 40991bea336375625f41f7d5429c616df07cf7c1
+
+## case pr
+name = "t"
+[[require]]
+name = "batteries"
+git = "https://github.com/leanprover-community/batteries"
+rev = "fffbd0f7040f0d875403986c18c9362d416c0cd8"
+-- lake update output:
+info: t: no previous manifest, creating one from scratch
+info: batteries: materializing new dependency
+info: batteries: fetching revision 'fffbd0f7040f0d875403986c18c9362d416c0cd8' from https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'fffbd0f7040f0d875403986c18c9362d416c0cd8'
+warning: toolchain not updated; multiple toolchain candidates:
+  leanprover/lean4:v4.35.0
+    from t
+  leanprover/lean4:nightly-2023-07-01
+    from batteries
+warning: batteries: ignoring missing manifest:
+  /tmp/claude-0/lk_pr/.lake/packages/batteries/lake-manifest.json
+error: /tmp/claude-0/lk_pr/.lake/packages/batteries/lakefile.lean:5:12: unexpected token ':='; expected command
+error: /tmp/claude-0/lk_pr/.lake/packages/batteries/lakefile.lean: package configuration has errors
+-- checked-out HEAD of .lake/packages/batteries: fffbd0f7040f0d875403986c18c9362d416c0cd8
+
+## refs at the PR-case rev (git ls-remote of batteries):
+fffbd0f7040f0d875403986c18c9362d416c0cd8	refs/pull/174/head
