@@ -1,0 +1,121 @@
+% Verbatim excerpts from github.com/openai/math at d8a83e95f2784780115951f4e26343f0de305676. Files (sha256 prefix) and line ranges:
+%   CONTENTS.md (5199e83374be) lines 9326-9326: index paragraph, family 382
+%   lean/docs/382.md (261dd4017a88) lines 14-24: scope section (prose only), family 382
+%   lean/docs/382.md (261dd4017a88) lines 28-30: comparator links table header
+%   lean/docs/382.md (261dd4017a88) lines 34-36: comparator links: rows for e^beta and pi, e+pi and e pi, e^e, 2^e
+%   lean/docs/382.md (261dd4017a88) lines 48-48: comparator links: row for odd zeta values
+%   lean/docs/382.md (261dd4017a88) lines 51-51: comparator links: row for pi approximation
+%   preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex (8926d8010bab) lines 113-118: odd zeta paper: Theorem thm:headline
+%   preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex (8926d8010bab) lines 185-217: odd zeta paper: irrationality and linear independence
+%   preprints/Schanuels-conjecture-December-11-2026/build/main.tex (218a8c9d38e1) lines 227-260: Schanuel paper: five constants, e and e^e
+
+%%%%% CONTENTS.md lines 9326-9326 (index paragraph, family 382)
+<a name="family-382"></a>**382. Arithmetic tensor geometry, periods and transcendence.** Proves Schanuel’s conjecture over ℂ and its <i>p</i>-adic analogue for every prime. In particular, <i>e</i> and π are algebraically independent. The complex case also implies the four exponentials conjecture. The first-order theory of the real exponential field is decidable, answering Tarski’s question. The numbers π, ζ(3), ζ(5), … are algebraically independent, and Zagier’s dimension formula holds for multiple zeta values. The Mumford–Tate conjecture holds for abelian varieties and 1-motives over finitely generated subfields of ℂ. The conjectures of Leopoldt and Gross–Kuz’min hold for every number field and every prime. ([Lean](lean/docs/382.md))
+
+%%%%% lean/docs/382.md lines 14-24 (scope section (prose only), family 382)
+## Scope
+
+Lean proves Schanuel’s conjecture over $\mathbb C$ and, for every prime $p$, on the open disk of convergence of the $p$-adic exponential. The transcendence degree over $\mathbb Q$ of a finite tuple together with its exponentials is at least the rational rank of the tuple. That rank equals the dimension of the span of the differentials $dz-d(\exp z)/\exp z$. In particular, the complex conjecture gives algebraic independence of $e$ and $\pi$.
+
+Lean proves the four exponentials conjecture in its complex, strong complex, and $p$-adic forms. Rationally independent logarithms of nonzero algebraic numbers are algebraically independent over the algebraic numbers, for both complex and normalized $p$-adic logarithms. For every number field and every prime, Lean proves Leopoldt’s regulator rank formula and the Gross–Kuz’min formula for local norms of $p$-units.
+
+The numbers $\pi,\zeta(3),\zeta(5),\ldots$ are jointly algebraically independent over $\overline{\mathbb Q}$. Multiple zeta values indexed by words in $2$ and $3$, including the empty word, form a basis over both $\mathbb Q$ and $\overline{\mathbb Q}$, in each weight and across all weights. The dimension in weight $w$ is the coefficient of $t^w$ in $1/(1-t^2-t^3)$.
+
+Let $F$ be the field generated over $\overline{\mathbb Q}$ by iterated integrals along paths with algebraic endpoints on smooth affine curves over $\overline{\mathbb Q}$. Every irrational real element of $F$ has irrationality exponent two. For a transcendental real $x$ in $F$, including $x=\pi$, the minimum of $|P(x)|$ over nonzero integer polynomials of degree at most $d\ge1$ and coefficient height at most $H$ is $H^{-d+o(1)}$. The least simultaneous error in approximating $qx,\ldots,qx^d$ by integers with $1\le q\le H$ is $H^{-1/d+o(1)}$. Lean also proves the subspace theorem with coefficients in $F$ at the infinite places and algebraic coefficients at the selected finite places.
+
+The Comparator statements do not cover the papers’ general tensor bounds, adelic comparison of Hodge filtrations, monodromy theorem for period relations, or the Mumford–Tate conjecture for abelian varieties. They also do not state decidability of the real exponential field, Gross’s leading-term formula, or the $p$-adic exponential graph’s local dimension formula.
+
+%%%%% lean/docs/382.md lines 28-30 (comparator links table header)
+| Result | Comparator statement |
+| --- | --- |
+| Complex Schanuel conjecture | [Schanuel.lean](../ComparatorChallenges/Schanuel.lean#L40-L41) |
+
+%%%%% lean/docs/382.md lines 34-36 (comparator links: rows for e^beta and pi, e+pi and e pi, e^e, 2^e)
+| Algebraic independence of $e^\beta$ and $\pi$ for nonzero algebraic $\beta$, and of $e+\pi$ and $e\pi$ | [AlgebraicIndependenceExpPi.lean](../ComparatorChallenges/AlgebraicIndependenceExpPi.lean#L12-L17) |
+| Transcendence of $e^e$ | [TranscendentalExpExp.lean](../ComparatorChallenges/TranscendentalExpExp.lean#L31) |
+| Transcendence of $2^e$ and all nontrivial integer-power products of $e^e$ and $2^e$ | [ExponentialPowers.lean](../ComparatorChallenges/ExponentialPowers.lean#L9-L13) |
+
+%%%%% lean/docs/382.md lines 48-48 (comparator links: row for odd zeta values)
+| Irrationality of every odd zeta value from $\zeta(3)$ onward and transcendence of $\zeta(3)$ | [RiemannZetaValues.lean](../ComparatorChallenges/RiemannZetaValues.lean#L37-L64) |
+
+%%%%% lean/docs/382.md lines 51-51 (comparator links: row for pi approximation)
+| Sharp approximation bounds for integer polynomials at $\pi$ and simultaneous rational approximations to its powers | [PiPolynomialApproximation.lean](../ComparatorChallenges/PiPolynomialApproximation.lean#L13-L28) |
+
+%%%%% preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex lines 113-118 (odd zeta paper: Theorem thm:headline)
+The product of the resulting polynomials has rational coefficients,
+is nonzero and vanishes wherever the original polynomial vanishes.
+
+\begin{theorem}\label{thm:headline}
+The numbers \(\pi,\zeta(3),\zeta(5),\zeta(7),\ldots\)
+are algebraically independent over \(\overline{\Q}\).
+
+%%%%% preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex lines 185-217 (odd zeta paper: irrationality and linear independence)
+\subsection{Irrationality and linear independence}
+Apéry proved that \(\zeta(3)\) is irrational~\cite{Apery}.
+The work of Rivoal and Ball--Rivoal
+\cite[Theorem~1]{Rivoal}, \cite[Theorem~1]{BallRivoal}
+showed that infinitely many odd zeta values are irrational.
+They bounded the dimension of the rational span of
+\(1,\zeta(3),\zeta(5),\ldots,\zeta(s)\) from below by a constant
+times \(\log s\) for large odd \(s\). Fischler improved this
+lower bound to a constant times \(\sqrt{s/\log s}\)
+\cite[Theorem~1]{Fischler}.
+
+Such bounds leave open which individual values are irrational.
+Zudilin proved that at least one of \(\zeta(5),\zeta(7),\zeta(9)\)
+and \(\zeta(11)\) is irrational
+\cite{Zudilin}, \cite[Theorem~3]{ZudilinProof}.
+For sufficiently large odd \(s\), at least
+\(2.78\sqrt{s\log\log s/\log s}\) of the values
+\(\zeta(3),\zeta(5),\ldots,\zeta(s)\) are
+irrational~\cite[Theorem~1.1]{FLSZ}.
+Two preprints report proofs that \(\zeta(5)\) is irrational
+\cite[Theorem~1.1]{Fauzan}, \cite[Theorem~3.1]{Davidson}.
+For a comparison of the two arguments see~\cite[\S3.2]{Davidson}.
+
+Lai combines the Hankel determinant method
+of~\cite{Fauzan} with simultaneous approximations by Zudilin and by
+Dauguet and Zudilin to obtain rational linear independence
+of \(1,\zeta(3),\zeta(4)\)~\cite[Theorem~1.6 and the following paragraph]{LaiTriple}.
+Leibtag et al.\ report a different proof~\cite[Theorem~1]{LBK}.
+A Lean formalization of the linear independence of
+\(1,\zeta(2),\zeta(3)\) over \(\Q\) is reported in~\cite{QTang}.
+Theorem~\ref{thm:headline} gives linear independence over
+\(\overline{\Q}\) of all distinct monomials in \(\pi\) and the
+odd zeta values.
+
+%%%%% preprints/Schanuels-conjecture-December-11-2026/build/main.tex lines 227-260 (Schanuel paper: five constants, e and e^e)
+\begin{corollary}[Algebraic independence of five constants]\label{five}
+The numbers $e,\pi,\log\pi,e^\pi,\pi^e$ are algebraically independent
+over $\Q$. Here $\log\pi$ is real and $\pi^e=\exp(e\log\pi)$.
+\end{corollary}
+\begin{proof}
+Start with $1,i\pi$. Their exponentials are $e,-1$, so the bound
+gives independence of $e,\pi$. Thus $\log\pi$ is irrational,
+since $\log\pi=a/b$ with $a,b\in\Z$ and $b>0$ would give
+$\pi^b=e^a$. It follows that $1,i\pi,\log\pi$ have rational rank three.
+The arguments and exponentials for this triple generate
+$\Q(i,\pi,e,\log\pi)$ after adjoining $i$. Since $i$ is algebraic
+and the bound for the triple is three, $\log\pi$ is transcendental
+over $\Q(e,\pi)$.
+
+Now use the five arguments
+\[
+                       1,\ i\pi,\ \pi,\ \log\pi,\ e\log\pi .
+\]
+The imaginary part separates $i\pi$, and the four real entries
+are distinct monomials in the algebraically independent numbers
+$e,\pi,\log\pi$. Thus the five arguments are rationally independent. Their
+exponentials are $e,-1,e^\pi,\pi,\pi^e$. Together the arguments
+and exponentials generate the field of the five constants after
+adjoining $i$. Theorem~\ref{sc} gives transcendence degree at
+least five, unchanged by adjoining $i$.
+\end{proof}
+
+The arguments $i\pi,\log 2,\pi\log 2$ are linearly independent
+over $\Q$: taking imaginary parts removes $i\pi$, and dividing
+a relation among the other two by $\log 2$ gives a relation
+between $1$ and the irrational number $\pi$. Theorem~\ref{sc}
+therefore gives algebraic independence of $\pi,\log 2,2^\pi$
+over $\Q$. Applying it to $1,e$ gives
+algebraic independence of $e,e^e$ over $\Q$.
