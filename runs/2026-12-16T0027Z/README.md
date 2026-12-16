@@ -1,3 +1,5 @@
+Now: done; locks released 02:50Z; replays 49698109589, 49685731874, 49695099007, 49703429020, 49703447838 running.
+
 # Run 2026-12-16T0027Z
 
 Role: lock holder from 00:35Z (scheduled). Took over LOCK and EXTERNAL_LOCK from run 2026-12-12T0628Z, which died after
@@ -43,8 +45,16 @@ Schanuel (49685731874); and the blind readings themselves: three same-vendor mod
 Reading claims closed in Lean this run: 36 of 36 (12 claims × 3 readers; frozen ⇒ reading), 33 of them also in the
 converse direction (not the explicit abc bound); DONE rows +2 (O162, O163); undisclosed index gaps found: 4.
 
+## Round 2 (02:15Z–02:40Z)
+Family 382's next statements (π and odd zeta values over Q̄ and ℚ, Hoffman basis and per-weight bases, Zagier, four
+exponentials and its strong form, logarithms, π with prime logarithms): new brief and excerpts committed, three blind
+readers, readings committed alone, two closure writers: every reading closed in both directions (`O/zeta/closure/`),
+except that the readers' Zagier readings meet the frozen `zagier_conjecture` only through OpenAI's private
+`multiZeta_eq` (its MZVs use the reversed index order); they also follow from the frozen Hoffman basis outright. Rows
+O168, O169; replays 49703429020, 49703447838.
+
 ## Replays
 49684555138 (O-beal, O-flt PASSED with leanchecker 16/16 each; O-abc, O-erh failed on our tool; cancelled after);
 49694040536 (all five with closures: PASSED match/axioms/nanoda/coverage; cancelled before leanchecker to free runners);
 49698109589 (O-erh, O-abc, O-abc-eff, leanchecker 12 shards); 49697265895 (O-erh coverage of ERHSol);
-49685731874 (O-schanuel); 49695099007 (O-epi with closures; O-heckeartin, O-vojta, O-sharpabc, O-hoffman, O-padiclog).
+49685731874 (O-schanuel; dispatched before the compare fix, so expect a compare FAIL and re-dispatch); 49695099007 (O-epi with closures PASSED, coverage 3/3; O-heckeartin, O-sharpabc, O-hoffman, O-padiclog PASSED match/axioms/nanoda; O-vojta running); 49703429020, 49703447838 (round 2).
