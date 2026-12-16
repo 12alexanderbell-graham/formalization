@@ -221,6 +221,11 @@ elab_rules : command
       else if (args.contains n && !isProg n) || !(usesNonStd env targetLeaf n) then
         frozen := frozen.push n
   logInfo m!"COVERAGE input: {claims.size} reading claims, {closures.size} closure theorems, {frozen.size} frozen/outside theorems"
+  -- Run 2026-12-16T2027Z (annex LIV): the module each claim is declared in, so coverage_merge.py can tell one claim
+  -- seen from two environments (a Readings module importing another, O167 `Readings.LangPinned`) from two different
+  -- claims with one name (O-cooklevin's clash); the prefix is not "COVERAGE", so no count parser reads it.
+  for x in claims do
+    logInfo m!"COVCLAIM {x} {(modOf env x).getD `unknown}"
   let mut nClosed := 0
   for x in claims.qsort (·.toString < ·.toString) do
     let xi := (env.find? x).get!

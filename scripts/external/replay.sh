@@ -811,6 +811,18 @@ if [ -n "$READ_FILES" ]; then
           rc_r=0
           # shellcheck disable=SC2016
           lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_R$ri.lean" > "coverage_lean_R$ri.log" 2>&1 || rc_r=$?
+          # Run 2026-12-16T2027Z (annex LIV): a Readings module that imports the outside library (a reading whose
+          # brief-fixed parameters are pinned to the library's definitions, O167 `Readings.LangPinned`, line O-vojta
+          # 49901248376) clashes with the challenge module exactly as a library-importing Closure module does, and the
+          # line had no count. Same rule as for Closure modules above: its own environment without the challenge.
+          if [ "$rc_r" != 0 ] && grep -q "environment already contains" "coverage_lean_R$ri.log"; then
+            echo "coverage environment ${e%%=*}: imports the outside library (clashes with $CHAL); checked without the challenge module"
+            { echo "import ${e%%=*}"; echo "import CoverageCheck"
+              echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_R$ri.lean"
+            rc_r=0
+            # shellcheck disable=SC2016
+            lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_R$ri.lean" > "coverage_lean_R$ri.log" 2>&1 || rc_r=$?
+          fi
           if [ "$rc_r" != 0 ]; then echo "coverage environment ${e%%=*}: exit $rc_r"; tail -c 3000 "coverage_lean_R$ri.log" || true; rc_c=$rc_r; fi
           cov_logs="$cov_logs coverage_lean_R$ri.log" ;;
         esac; done
