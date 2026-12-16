@@ -1,0 +1,16 @@
+'TargetO.HAArtin.artin_closes_A' std
+'TargetO.HAArtin.artin_closes_B' std
+'TargetO.HAArtin.artin_exists_closes_B' std
+'TargetO.HAArtin.artin_closes_C' std
+'TargetO.HAArtinUniv.frozen_univ' std
+'TargetO.HAHecke.B.hecke_closes_B' std
+'TargetO.HAHecke.B.hecke_omit_closes_B' std
+'TargetO.HAHecke.B.hecke_exists_closes_B' std
+'TargetO.HAHecke.C.hecke_closes_C' std
+'TargetO.HAHecke.A.hecke_closes_A_of_bridge' std
+'TargetO.HAHecke.B.smallModel_of_type' std
+'TargetO.HAHecke.B.hecke_closes_B_of_small' std
+'TargetO.HAHecke.B.hecke_omit_closes_B_of_small' std
+'TargetO.HAHecke.B.hecke_exists_closes_B_of_small' std
+'TargetO.HAHecke.A.bridgeU_of_bridge' std
+'TargetO.HAHecke.A.hecke_closes_A_of_bridgeU' std
