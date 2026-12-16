@@ -65,6 +65,14 @@ reading of the frozen definition, not on Lean. And all new closures are local on
    presentation with Jacobian determinant minor², a unit), so `Algebra.Smooth` and `rankAtStalk Ω = 1` at every
    prime: step "Chart" of `PLAN_BC.md`, the frozen-side witness for any path that stays where one minor is nonzero.
 
+6. **O175 single-chart lemma for reader B** (`O/curveperiods/closure/SingleChartB.lean`, 354 lines; brief
+   `closure/WRITER_BRIEF_SINGLECHART.md`; Opus writer, 6 min; recompiled here, standard axioms): `period_mem_of_chart`:
+   every period of reader B along a path on which one (n×n) Jacobian minor of n of the equations stays nonzero lies
+   in the frozen `curvePeriodField` (coefficients lifted to ℚ̄, the chart of item 5 as A, the path clamped to [0,1],
+   B's vector `deriv γ` = the coordinate derivatives off the finite break set). Left for F_B ≤ frozen F: paths that
+   change chart (`PLAN_BC.md` steps 2-4: density of algebraic points in an overlap, and Chen concatenation with
+   a detour δδ⁻¹). Reader C needs the same with its Chen order and list-of-equations encoding.
+
 ## Defects of ours this run
 - None found in the work. The doomed-shard and swap limits were found by reading logs, not by a new failure.
 
