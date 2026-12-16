@@ -1784,3 +1784,4 @@
 - O119: NOT DONE, undisclosed index gap (CONTENTS 122 uniform-decoder bounds).
 - O167: family 383 Lang's geometric conjecture read blind 3/3 and closed 3/3 from the library's `Setup` (`runs/2026-12-16T2027Z/O/lang/`, standard axioms at the pin); `Final.lean` on line O-vojta (49901248376); referee on the library's definitions; `generalType_genuine`.
 - O81: library searched, Corollary 1.2 not in it; verdict unchanged.
+- Coverage gate: Readings modules that import the outside library are checked without the challenge; `COVCLAIM` lines let the merge tell one claim from two. O-vojta 49912274849 PASSED with the Lang closures closed on the Lean gate (pinned 3/3).
