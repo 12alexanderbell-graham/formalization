@@ -59,6 +59,12 @@ reading of the frozen definition, not on Lean. And all new closures are local on
    sentence, the table row and the n = 2 case (abc over number fields of bounded degree, which Theorem B's
    F = XY(X+Y) case gives). Not yet read blind.
 
+5. **O175 chart lemma** (`O/curveperiods/closure/Chart.lean`, 169 lines; brief `closure/WRITER_BRIEF_CHART.md`; Opus
+   writer, 4 min; recompiled here, standard axioms): for n polynomials f in n + 2 variables over any field, not
+   involving y, the quotient by (f, y·minor − 1) is standard smooth of relative dimension one (a submersive
+   presentation with Jacobian determinant minor², a unit), so `Algebra.Smooth` and `rankAtStalk Ω = 1` at every
+   prime: step "Chart" of `PLAN_BC.md`, the frozen-side witness for any path that stays where one minor is nonzero.
+
 ## Defects of ours this run
 - None found in the work. The doomed-shard and swap limits were found by reading logs, not by a new failure.
 

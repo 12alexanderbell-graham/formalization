@@ -708,4 +708,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O175 curve periods (run 2026-12-16T1227Z)
 - `runs/2026-12-16T1227Z/O/curveperiods/closure/ApproxA.lean`: `iterRev_eq` (reader A's reversed-word recursion = the frozen `iteratedIntegral` of singleton letters), `F_le` (reader A's F ≤ frozen `curvePeriodField`), `key` (for irrational x and every μ: infinitely many reduced rationals with |x − r| < den^(−μ) ⇔ frequently in n some m with x ≠ m/n, |x − m/n| < n^(−μ)), `finite_den_lt`, `irr_closes_A`, `poly_closes_A`, `sim_closes_A`.
 - `.../closure/SubspaceA.lean`: `iterRev_eq`, `F_le` (copy: the two challenges declare the same names), `norm_eq_intSupNorm`, `subint_closes_A`.
+- `.../closure/Chart.lean`: `minor`, `chartIdeal`, `Chart`, `jacobiMatrix_eq`, `jacobiMatrix_det` (minor²), `chartPresentation` (a `SubmersivePresentation`), `chart_smooth`, `chart_rank` (rankAtStalk Ω = 1).
 - Open: `F_B ≤ curvePeriodField`, `F_C ≤ curvePeriodField` (Jacobian criterion); reader A's projective subspace (local degree e·f).
