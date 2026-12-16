@@ -367,22 +367,62 @@ run_leanchecker() {
 # leanchecker: a watchdog prints MemAvailable, swap and the largest lean processes every two minutes, and kills the
 # largest lean process when MemAvailable falls below BUILD_MIN_AVAIL_MB (default 1000), so a thrash becomes a named
 # failure with a log; a build that failed after such a kill is retried once (Lake resumes from what is built).
+# Run 2026-12-16T0427Z (annex LIV): O-schanuel (run 49685731874, 5,985 modules) failed "FAIL: build" after 3 h 48 min
+# and 17 watchdog kills: OpenAI's transcendence modules need 5-14 GB each, Lake elaborates four at once on the 16 GB
+# runner, and killing the largest only made Lake start it again next to the same neighbours (the retry was killed
+# 8 times in 6 minutes). O-vojta and O-cfourexp lost their runners the same night. Killing throws away the work of
+# the process that was furthest along. Now the watchdog first PAUSES (SIGSTOP) every running lean process but the
+# largest, so the largest finishes alone while the paused ones' pages go to swap; paused processes are resumed one
+# at a time when MemAvailable is back above BUILD_RESUME_AVAIL_MB (default 4000) or no lean process is running. It
+# kills only when a single running lean process is short of memory and swap is nearly full (free swap below
+# BUILD_MIN_SWAP_FREE_MB, default 1500): first the largest PAUSED one (if any), else the running one (the old
+# behaviour, which the retry in guarded_build covers). Nothing is skipped: every module is
+# still built and checked; only the order in which Lake's processes run changes.
 build_watchdog() {
-  local n=0 avail pid
+  local n=0 avail pid running paused swapfree
+  : > build_watchdog_paused.txt
+  # never leave a paused process behind: Lake would wait for it forever
+  trap 'for q in $(cat build_watchdog_paused.txt 2>/dev/null); do kill -CONT "$q" 2>/dev/null; done; exit 0' TERM INT
   while sleep 10; do
     n=$((n + 1))
     avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
+    # running = lean processes not stopped (state T), largest RSS first; paused = the ones this watchdog stopped
+    running=$(ps -C lean -o pid=,rss=,stat= --sort=-rss 2>/dev/null | awk '$3 !~ /^T/ {print $1}') || running=""
+    paused=$(for q in $(cat build_watchdog_paused.txt 2>/dev/null); do [ -d "/proc/$q" ] && echo "$q"; done)
+    printf '%s\n' $paused > build_watchdog_paused.txt
     if [ $((n % 12)) = 0 ]; then
-      echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,args= --sort=-rss 2>/dev/null | head -3 | awk '{printf "%d MB %s; ", $1 / 1024, $NF}')"
+      echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,stat=,args= --sort=-rss 2>/dev/null | head -4 | awk '{printf "%d MB %s %s; ", $1 / 1024, $2, $NF}') paused: $(echo $paused | wc -w)"
     fi
     if [ "$avail" -lt "${BUILD_MIN_AVAIL_MB:-1000}" ]; then
-      pid=$(ps -C lean -o pid=,rss= --sort=-rss 2>/dev/null | awk 'NR == 1 {print $1}') || pid=""
+      if [ "$(echo $running | wc -w)" -gt 1 ]; then
+        for pid in $(echo $running | cut -d' ' -f2-); do
+          kill -STOP "$pid" 2>/dev/null && echo "$pid" >> build_watchdog_paused.txt
+        done
+        echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: paused lean $(echo $running | cut -d' ' -f2-) so that $(echo $running | cut -d' ' -f1) runs alone"
+        sleep 5; continue
+      fi
+      # paused processes are what the kernel swaps out first; kill one only when swap itself is nearly full
+      swapfree=$(free -m | awk '/^Swap:/{print $4}') || swapfree=0
+      if [ -n "$paused" ] && [ "${swapfree:-0}" -gt "${BUILD_MIN_SWAP_FREE_MB:-1500}" ]; then
+        [ $((n % 6)) = 0 ] && echo "replay watchdog: MemAvailable ${avail} MB, swap free ${swapfree} MB: $(echo $paused | wc -w) paused, one running; waiting for the kernel to swap the paused ones out"
+        continue
+      fi
+      pid=""
+      [ -n "$paused" ] && pid=$(for q in $paused; do echo "$q $(ps -o rss= -p "$q" 2>/dev/null || echo 0)"; done | sort -k2 -n -r | awk 'NR == 1 {print $1}')
+      [ -n "$pid" ] || pid=$(echo $running | cut -d' ' -f1)
       if [ -n "$pid" ]; then
         echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: killing lean pid $pid ($(ps -o rss=,args= -p "$pid" 2>/dev/null | awk '{printf "%d MB %s", $1 / 1024, $NF}'))"
         echo "$pid" >> build_watchdog_kills.txt
         kill -9 "$pid" 2>/dev/null || true
+        kill -CONT "$pid" 2>/dev/null || true   # a stopped process dies on SIGKILL too; CONT is harmless
         sleep 5
       fi
+    elif [ -n "$paused" ] && { [ "$avail" -gt "${BUILD_RESUME_AVAIL_MB:-4000}" ] || [ -z "$running" ]; }; then
+      pid=$(echo $paused | cut -d' ' -f1)
+      kill -CONT "$pid" 2>/dev/null || true
+      grep -v "^$pid\$" build_watchdog_paused.txt > build_watchdog_paused.tmp || true; mv build_watchdog_paused.tmp build_watchdog_paused.txt
+      echo "replay watchdog: MemAvailable ${avail} MB: resumed lean pid $pid ($(echo $paused | wc -w) were paused)"
+      sleep 20   # let it page back in before judging memory again
     fi
   done
 }
