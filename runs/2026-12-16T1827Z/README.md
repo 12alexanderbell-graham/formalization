@@ -19,8 +19,10 @@ OpenAI's pin with standard axioms; and that the third reading, which lets a plac
 Lean counterexample, so the frozen statement's one-system-per-place form is the right one. Also: OpenAI's five
 classical-constants statements (O170) replayed on two kernels with all 27 reading claims closed.
 
-**Weakest unchecked step:** the O175 closures of this run are checked locally at the pin; CI's replay 49882705609 is
-running. Whether the memory cgroup keeps the large transcendence replays' runners alive is not known yet.
+**Weakest unchecked step:** the second kernel (leanchecker) on this run's O175 closures: CI's replay 49882705609
+passed (match, standard axioms, nanoda; the Lean gate closes A and B claim 5, the refutation of C claim 5 compiles on
+the line), its four leanchecker shards were still running at 19:50Z. Whether the memory cgroup keeps the large
+transcendence replays' runners alive is not known yet.
 
 ## What we did
 1. **CI**: O170 DONE (statement level): 49720849012 completed, leanchecker 12/12 on O-zetavals and O-piapprox too,
