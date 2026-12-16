@@ -76,7 +76,7 @@ def read_row_claims(path='validation/ROW_CLAIMS.txt'):
     for line in open(path, encoding='utf-8'):
         if line.startswith('#') or not line.strip():
             continue
-        f = [x.strip() for x in line.rstrip('\n').split('|')]
+        f = [x.strip() for x in line.rstrip('\n').split('|', 2)]  # the filter regex may contain '|'
         if len(f) < 3:
             continue
         rx = f[2]

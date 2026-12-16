@@ -6,13 +6,13 @@
 #         claim filter: a regex matched (re.search) against the claim's last name component; a leading ! keeps
 #         the claims that do NOT match. Empty fields: no extra lines / every claim.
 # A row absent here keeps the old behaviour. Never use the filter to drop a claim of the row itself: a claim the
-# row owns and has not closed must stay visible (write the row's own claims positively where they are known).
-O162 |  | ^reading_beal$
-O163 |  | ^reading_flt$
-O164 |  | ^reading_(erh|rh|grh)$
+# row owns and has not closed must stay visible (write the row's own claims positively, as name prefixes without a closing $: readers suffix names, e.g. reading_hoffman_basis_rat; a first version with $ silently dropped 4 of O168's 18 claims, caught by comparing the closed counts with the unfiltered audit).
+O162 |  | ^reading_beal
+O163 |  | ^reading_flt
+O164 |  | ^reading_(erh|rh|grh)
 O165 |  | ^reading_abc_
-O166 |  | ^reading_(schanuel|schanuel_classical|e_pi)$
-O168 |  | ^reading_(hoffman_basis|hoffman_weight|pi_oddzeta|pi_oddzeta_rat|zagier|zagier_rec)$
-O169 |  | ^reading_(four_exp|strong_four_exp|logs_indep|pi_log_primes|pi_log_primes_rat)$
+O166 |  | ^reading_(schanuel|e_pi)
+O168 |  | ^reading_(hoffman_basis|hoffman_weight|pi_oddzeta|zagier)
+O169 |  | ^reading_(four_exp|strong_four_exp|logs_indep|pi_log_primes)
 O46 | O-sieve | !^reading_height_(four|thirteen)$
 O59 |  | !^reading_sieve$
