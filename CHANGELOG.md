@@ -1740,3 +1740,8 @@
 - Round 3 (O170): five untargeted family-382 challenges (e^β and π, e+π and eπ, e^e, 2^e, odd zeta values, π approximation): blind readings, 27/27 closed both directions, on CI; replays PASSED match/axioms/nanoda; leanchecker queued.
 - Round 4 (O171): p-adic logarithms, Leopoldt, Gross–Kuz'min: blind readings; log bridge; 6 of 8 claims closed (4 both directions); Gross–Kuz'min open; number-field measure has no Lean statement.
 - Annex LIV: replay lean gate and pause watchdog (memory-heavy closures); `make_excerpt.py` refuses cut statements, multi-source mode.
+
+## 2026-12-16T0627Z (scheduled; auditor 06:28Z-06:50Z, lock holder from 06:50Z)
+- Round 5 (family 382, `PadicSchanuel`, O172): brief, three blind readers, all 9 readings closed (6 both directions), standard axioms, local at the pin; manifest line O-padicschanuel, replay 49742375130.
+- O72 DONE confirmed on CI (48944129180, unread since 0628Z died); O155's failed O-vc-harda line superseded by O-vc-harda2; referee of O171 claims 3 and 5 (faithful).
+- Annex LIV: `replay_status.py` reads every run (the 300-run window had turned 27 PASSED lines PARTIAL); `rerun_lost.sh` checks the build artifact before re-running a lost shard (48938746407 shard 2); Mathlib-pin provenance gate wired into `replay.sh`; controls recorded. Status page regenerated (PASSED 315 of 332). Re-dispatched O-tracelower, O-thintree-algo (49742438426).

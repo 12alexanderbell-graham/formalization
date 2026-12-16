@@ -689,3 +689,6 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## A5 paper 3 Theorem C, reader G (run 2026-12-12T0428Z)
 - `runs/2026-12-12T0428Z/A/lat3/G3/`: `Defs.lean` (`rowsG`, `samplesG`, `zQ`, `encSecretZ`), `Inv.lean` (`inversion_congr`, `fracVec_samplesG`, `den_dvd_two_pow_length`), `Parse.lean` (`fp_readerG`), `Prob.lean` (`failProb_eq`: reader G's failure probability as `Bridge3.failA`), `Sivp.lean` (`sivp_G`), `Assembly.lean` (`thmC_G`), `ClosureThmCG.lean` (`A5Lat3GThmC.closure_G_thm_C`); build `g3_build.py` (`COMMITTED=1`), `qcheck.sh`.
 
+
+## O172 p-adic Schanuel (run 2026-12-16T0627Z)
+- `runs/2026-12-16T0627Z/O/padicschanuel/closure/Closure.lean`: `exp_eq_tsum` (Mathlib's `NormedSpace.exp` on ℂ_p is the tsum of z^j/j! at every point), `exp_eq_A/B/C`, `memD_A/B/C`, `field_A/B/C`, `omega_A/B/C`; `algIndep_of_trdeg` (in a field Ω of characteristic 0: K = ℚ(S ∪ range e), S algebraic over ℚ, n ≤ trdeg_ℚ K ⇒ e : Fin n → Ω algebraically independent; via `IntermediateField.lift_injective`, `isAlgebraic_adjoin`, `isAlgebraic_adjoin_iff_top`, `isTranscendenceBasis_of_lift_le_trdeg_of_finite`), reusable for any 'algebraic inputs drop out of a trdeg bound' closure; closures `trdeg_closes/of_*`, `rank_closes/of_*`, `lindemann_closes_*`.
