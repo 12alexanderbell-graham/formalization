@@ -1734,3 +1734,9 @@
 - **New gap found and closed for the record: nothing checked that an outside project's Mathlib pin is upstream Mathlib.** Lake checks out any commit the upstream URL serves, including fork pull-request heads (`runs/2026-12-16T0228Z/pin/lake_test.txt`), and every judge runs inside that Mathlib. Gate `runs/2026-12-16T0228Z/pin/mathlib_pin_check.sh` (official toolchain; Mathlib rev on master, or off it by `lean-toolchain` only): all 12 outside project roots of `validation/external_replays.txt` PASS (five release tags), 4/4 negative controls FAIL. Not yet wired into `replay.sh` (48.4): next step for the lock holder.
 - Referee of O162 Beal / O163 FLT DONE (statement level): stands (readings, closure, CI 49684555138 and 49694040536, Mathlib v4.34.1); compare_decls `module` fix (ddb5fb05) read, sound.
 - Round 2 (family 382): π and odd zeta values, Hoffman, Zagier, four exponentials, logarithms: three blind readers, all readings closed (both directions; Zagier against the frozen `zagier_conjecture` through OpenAI's private `multiZeta_eq`). O-epi PASSED with coverage 3/3; ERH coverage 3/3 on CI (unconditional). Locks released.
+
+## 2026-12-16T0427Z (scheduled; LOCK and EXTERNAL_LOCK holder)
+- O165 abc and O168 Hoffman/Zagier/odd zeta values DONE (statement level), leanchecker 12/12 and coverage on CI.
+- Round 3 (O170): five untargeted family-382 challenges (e^β and π, e+π and eπ, e^e, 2^e, odd zeta values, π approximation): blind readings, 27/27 closed both directions, on CI; replays PASSED match/axioms/nanoda; leanchecker queued.
+- Round 4 (O171): p-adic logarithms, Leopoldt, Gross–Kuz'min: blind readings; log bridge; 6 of 8 claims closed (4 both directions); Gross–Kuz'min open; number-field measure has no Lean statement.
+- Annex LIV: replay lean gate and pause watchdog (memory-heavy closures); `make_excerpt.py` refuses cut statements, multi-source mode.
