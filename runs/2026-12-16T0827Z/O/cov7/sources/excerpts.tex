@@ -1,0 +1,87 @@
+% Excerpt of the clone root (openai/math d8a83e9): preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/build/main.tex sha256 6e645c478f8679d5 lines 54-60; preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/build/main.tex sha256 6e645c478f8679d5 lines 108-125; preprints/Generalized-Star-Height-at-Most-Four-September-25-2026/build/sections/01-introduction.tex sha256 f92c7434f0d2257e lines 1-27; preprints/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026/build/sections/introduction.tex sha256 283a888341aa33d6 lines 10-39; verbatim.
+% --- preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/build/main.tex lines 54-60
+A Gaussian prime is an irreducible element of $\Z[i]$.
+We identify $a+bi$ with $(a,b)\in\Z^2$, write $N(a+bi)=a^2+b^2$,
+and use the Euclidean norm $|z|=\sqrt{N(z)}$.
+For a finite real $D$, let $G_D$ have all Gaussian primes as vertices,
+with an edge between distinct $z,w$ if $|z-w|\le D$.
+The Gaussian moat problem asks whether some $G_D$ contains an infinite
+path with no repeated vertex. Large gaps along a line do not settle the
+% --- preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/build/main.tex lines 108-125
+\subsection{A finite obstruction and the route to its proof}
+For a rational prime $p\equiv1\pmod4$, choose conjugate Gaussian prime
+factors $\pi_p,\overline{\pi_p}$, each of norm $p$.
+For a finite set $\mathcal P$ of such rational primes, put
+\[
+\mathcal A(\mathcal P)=\{z\in\Z[i]:
+ z\not\equiv0\pmod{\pi_p},\quad
+ z\not\equiv0\pmod{\overline{\pi_p}}\quad(p\in\mathcal P)\}.
+\]
+Changing the chosen associates does not change this set. It is periodic
+under translations by $Q\Z^2$, where $Q=\prod_{p\in\mathcal P}p$.
+
+\begin{theorem}[Finite sieve obstruction]\label{thm:sieve}
+For every $D\ge1$ there is a finite set $\mathcal P_D$ of rational
+primes congruent to $1$ modulo $4$ such that $\mathcal A(\mathcal P_D)$
+contains no infinite sequence of distinct points with successive distances
+at most $D$. The set $\mathcal P_D$ depends only on $D$.
+\end{theorem}
+% --- preprints/Generalized-Star-Height-at-Most-Four-September-25-2026/build/sections/01-introduction.tex lines 1-27
+\section{Introduction}\label{sec:introduction}
+
+How deeply must Kleene stars be nested to describe a regular language when
+complement is also available? The answer depends on the permitted
+operations. In this paper an expression over a fixed finite alphabet
+$\Sigma$ starts from $0$, $1$, and the letters of $\Sigma$, denoting
+$\varnothing$, $\{\eps\}$, and the corresponding singleton languages.
+It uses union, concatenation, complement in $\Sigma^*$, and Kleene star.
+Its height is given by
+\[
+\begin{aligned}
+ \sht(0)=\sht(1)=\sht(a)&=0,\\
+ \sht(P\cup Q)=\sht(PQ)&=\max\{\sht(P),\sht(Q)\},\\
+ \sht(\neg P)&=\sht(P),&
+ \sht(P^*)&=1+\sht(P).
+\end{aligned}
+\]
+The \emph{generalized star height} $h_\Sigma(L)$ is the minimum height of
+an expression defining $L\subseteq\Sigma^*$. Finite Boolean operations
+preserve any common height bound. Finite languages have height zero, as
+does $\Sigma^*=\neg0$. The complement operation keeps the height of its
+operand; it does not remove stars already nested in that operand.
+
+\begin{theorem}\label{thm:main}
+For every finite alphabet $\Sigma$ and every regular language
+$L\subseteq\Sigma^*$, one has $h_\Sigma(L)\le4$.
+\end{theorem}
+% --- preprints/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026/build/sections/introduction.tex lines 10-39
+
+A generalized regular expression over a finite alphabet \(\Sigma\) is formed
+from \(0,1\), and the letters of \(\Sigma\), using union, concatenation,
+complement, and Kleene star. The constants denote the empty language and
+\(\{\epsilon\}\), and a letter denotes its singleton language. Every
+complement is relative to the same \(\Sigma^*\). Define the height by
+\[
+\begin{aligned}
+ \sht(0)=\sht(1)=\sht(a)&=0,\\
+ \sht(P+Q)=\sht(PQ)&=\max\{\sht(P),\sht(Q)\},\\
+ \sht(\neg P)&=\sht(P),&
+ \sht(P^*)&=\sht(P)+1.
+\end{aligned}
+\]
+For a regular language \(L\subseteq\Sigma^*\), let \(h_\Sigma(L)\) be the
+minimum of these heights among expressions denoting \(L\). Here regular
+means accepted by a deterministic finite automaton (DFA), with a finite
+state set, letter transitions, an initial state, and accepting states.
+There is no restriction on expression length. The uniform-boundedness question asks
+whether one integer bounds \(h_\Sigma(L)\) for every finite \(\Sigma\) and
+every regular \(L\) over it. These conventions agree with the standard
+Boolean expression model in \cite[\S1]{PST1992}.
+
+\begin{theorem}\label{thm:main}
+For every finite alphabet \(\Sigma\) and every regular language
+\(L\subseteq\Sigma^*\),
+\[
+                         h_\Sigma(L)\le 13.
+\]
+\end{theorem}
