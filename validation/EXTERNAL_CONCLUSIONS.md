@@ -30,6 +30,21 @@ proved. It trusts Lean, Mathlib and the two checkers themselves (two of the thre
 And it covers only what the reader wrote: a restriction the paper makes quietly (one harmonic in T0) or a remark
 nobody formalized (T2's rate) is reported as NOT DONE, not certified.
 
+**Coverage policy (run 2026-12-16T0827Z; decides the three cases the 0627Z adjudication left open, O46, O53, O59,
+and O81).** The claims a DONE must cover are the paper's title and abstract claims, every numbered statement of its
+introduction (what `excerpt_gap.py` lists), the release index's headline and the scope document's sentences.
+(a) A numbered theorem of the introduction is a claim even when the paper uses it as a step of the proof (O46's
+Theorem 1.2): it is stated as a result, and a reader of the paper cannot be expected to separate route from result.
+If the outside library states it, it is read blind and closed against the library statement (O85's route);
+otherwise the row is NOT DONE and names it. (b) A disclosure that names a class of statements without naming the
+statement ("the additional representation corollaries are not included", O53) counts when the paper's statements
+of that class are exactly the ones left out; a disclosure only changes the wording, to "NOT DONE: the remaining gap
+is the disclosed one". (c) A claim implied by a closed claim (O59's bounds four and thirteen from the proved three)
+is covered only when its own blind reading is closed in Lean; an adjudicator's judgment that the papers' definitions
+agree is one reader, unchecked. Lemmas and propositions of the body are proof, not claims. Applied: O46 and O59 read
+and closed in round 7 (replay 49762553172 pending), O53 NOT DONE (disclosed), O81 DONE → NOT DONE (Corollary 1.2,
+undisclosed; its DONE had contradicted the program's own rule).
+
 ## 3. Our own tool failures today, and whether any could have produced a false DONE
 
 | failure | effect | could it give a false DONE? |

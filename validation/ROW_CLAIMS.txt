@@ -1,0 +1,18 @@
+# Per-row claim map for scripts/external/done_audit.py (run 2026-12-16T0827Z, annex LIV; auditor 0627Z's proposal).
+# Why: since 2026-12-16 one blind-readings file often holds several rows' claims (bigclaims: O162-O166; round 2:
+# O168/O169; round 7: O46/O59), and done_audit.py took every claim of every line matched to a row as that row's, so
+# DONE rows showed the sibling rows' claims as STILL OPEN (DONE-OPEN on O162 O164 O165 O168, a tool artifact).
+# Format: row | extra manifest lines (space separated; lines whose challenge name the row does not mention) |
+#         claim filter: a regex matched (re.search) against the claim's last name component; a leading ! keeps
+#         the claims that do NOT match. Empty fields: no extra lines / every claim.
+# A row absent here keeps the old behaviour. Never use the filter to drop a claim of the row itself: a claim the
+# row owns and has not closed must stay visible (write the row's own claims positively where they are known).
+O162 |  | ^reading_beal$
+O163 |  | ^reading_flt$
+O164 |  | ^reading_(erh|rh|grh)$
+O165 |  | ^reading_abc_
+O166 |  | ^reading_(schanuel|schanuel_classical|e_pi)$
+O168 |  | ^reading_(hoffman_basis|hoffman_weight|pi_oddzeta|pi_oddzeta_rat|zagier|zagier_rec)$
+O169 |  | ^reading_(four_exp|strong_four_exp|logs_indep|pi_log_primes|pi_log_primes_rat)$
+O46 | O-sieve | !^reading_height_(four|thirteen)$
+O59 |  | !^reading_sieve$

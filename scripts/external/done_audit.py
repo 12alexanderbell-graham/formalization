@@ -67,6 +67,29 @@ def read_manifest(path):
 TARGETS, CLOSURES = {}, {}
 
 
+def read_row_claims(path='validation/ROW_CLAIMS.txt'):
+    """Run 2026-12-16T0827Z (annex LIV): per-row claim map (see the file's header). Returns {row: (extra lines, filter)}
+    where filter(claim) says whether a claim belongs to the row."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        f = [x.strip() for x in line.rstrip('\n').split('|')]
+        if len(f) < 3:
+            continue
+        rx = f[2]
+        neg = rx.startswith('!')
+        pat = re.compile(rx[1:] if neg else rx) if rx else None
+        def keep(claim, pat=pat, neg=neg):
+            if pat is None:
+                return True
+            return bool(pat.search(claim.split('.')[-1])) != neg
+        out[f[0]] = (f[1].split(), keep)
+    return out
+
+
 def refuted_claims(lines):
     out = {}
     for ln in lines:
@@ -110,6 +133,7 @@ def coverage(run, line, cache):
 
 
 COV_EXTRA = {}
+ROWMAP = {}
 
 
 def coverage_only_runs(runs, cache):
@@ -195,6 +219,8 @@ def main():
             if v[0] != 'NONE' and v[1]:
                 st[k] = v
     by_chal, readings = read_manifest('validation/external_replays.txt')
+    ROWMAP.update(read_row_claims())
+    print(f'per-row claim map: {len(ROWMAP)} rows (validation/ROW_CLAIMS.txt)')
     flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'NOTDONE-BUT-CI': []}
     names = {}  # every challenge named on any line of the row's number (the index table names more)
     for row in open('validation/EXTERNAL_O.md', encoding='utf-8'):
@@ -209,7 +235,8 @@ def main():
         if 'DONE' not in verdict:  # the index-gate table reuses row numbers (`| O9 | ... | 017 | ...`): not a verdict row
             continue
         chals = [c for c in names.get(rid, set()) | set(re.findall(r'`([A-Za-z0-9_]+)`', fam)) if c in by_chal]
-        lines = sorted({ln for c in chals for ln in by_chal[c]})
+        extra, keep = ROWMAP.get(rid, ([], lambda c: True))
+        lines = sorted({ln for c in chals for ln in by_chal[c]} | set(extra))
         if not lines:
             continue
         done = verdict.startswith('**DONE')
@@ -228,8 +255,12 @@ def main():
             s0, run = st.get(ln, ('NONE', None))
             c = coverage(run, ln, a.cache) if run else ''
             for m in re.finditer(r'COVERAGE closed\s+(\S+)', c):
+                if not keep(m.group(1)):
+                    continue
                 claims.add(m.group(1)); closed.add(m.group(1))
             for m in re.finditer(r'COVERAGE NOT CLOSED\s+(\S+)([^\n]*)', c):
+                if not keep(m.group(1)):
+                    continue
                 claims.add(m.group(1))
                 for cl, lst in re.findall(r'ELSEWHERE (\S+) on \[([^\]]*)\]', m.group(2)):
                     need = [x.strip() for x in lst.split(',') if x.strip()]
