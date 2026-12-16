@@ -995,3 +995,25 @@ running Lean and Comparator. None reports an error in the statement. Compared wi
 
 Sources: https://cryptoslate.com/openais-proof-against-a-major-four-dimensional-math-conjecture-passes-independent-verification/ ,
 https://magica.com/news/openai-khovanov-exotic-four-spheres-claim
+
+## O162–O167 after the verdict: published reports (read 02:10Z by run 2026-12-16T0027Z, after rows O162–O167 were committed)
+
+Read: two news pages on OpenAI's release update of 2026-12-12 (redreamality.com, notebookcheck.net, both summarising
+Andrew Sutherland's verification page of 2026-12-12; the page itself not opened). What they report: Sutherland rebuilt
+the abc files (commit 0a7d702, 1,189 modules) on several kernels (Lean kernel, lean4lean, lake comparator, the standalone
+Comparator, two others); ClassicalABC, EffectiveABC and SharpHigherABC passed; **MinimalFourTermException fails
+Comparator as published** (identical statements, a challenge proof term that differs from the solution's); and,
+quoted, whether the statements "say what the papers claim is a separate question, not settled by these checks"; no
+paper-versus-Lean comparison is on record.
+
+Comparison, per row: **kernel checks**: same outcome where both ran (abc: our match, axioms, nanoda agree; our
+leanchecker pending). **What the system found that they did not report**: the paper-versus-Lean question itself, for
+Beal, FLT, RH, GRH, ERH, three abc forms, the explicit abc bound, Schanuel (two forms) and e, π, each by three blind
+readers closed in Lean in both directions (except explicit abc, one direction); that the frozen ERH never asserts a
+continuation exists and is non-vacuous only through OpenAI's library theorem (proved, O164); that the index's "Dirichlet
+L-functions" is not weaker than the primitive Lean statement (proved); and the index-gate gaps of O167 (Nagell–Ljunggren
+and signed Catalan with no Lean, Lang's geometric conjecture claimed as Lean-proved with no comparator statement,
+Mumford–Tate for 1-motives, strong Bombieri–Lang vacuous without a properness statement). **What they found that the
+system did not**: the MinimalFourTermException Comparator failure (the program has no line for it; our compare tool
+checks only statements of non-target challenge theorems, so it would likely accept it: that is by design, the
+difference is a proof term, not a statement). Part-3 evidence.
