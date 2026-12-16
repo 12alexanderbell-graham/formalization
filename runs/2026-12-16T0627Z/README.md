@@ -55,8 +55,11 @@ leanchecker shards); O-padiclog, the five round-3 lines and O-schanuel/O-fourexp
 ## DONE audit (STATE 0427Z step 8)
 Over the regenerated status page (`audit/done_audit.txt`, `audit/NOTE.md`): DONE-OPEN on O162, O164, O165, O168 is a
 tool artifact (one readings file shared by several rows; the open claims are sibling rows'); O163's gate line is in a
-cancelled run; O155's failed line is superseded; 13 NOT DONE rows have every line PASSED and full coverage and wait for
-adjudication (next lock holder). Defect of ours: the first audit output was lost to `git pull --autostash` (NOTE).
+cancelled run; O155's failed line is superseded; 13 NOT DONE rows had every line PASSED and full coverage: adjudicated by three
+read-only Opus subagents (`audit/rows/`, brief `audit/rows/BRIEF.md`; scope quotes spot-checked): **O48, O49, O56, O73,
+O102, O120 written DONE (statement level)** (their only stated reason was a replay that has since PASSED); O36, O55,
+O57, O68 stay NOT DONE with the remaining undisclosed claim named; O46, O53, O59 are DONE candidates pending a policy
+call (STATE step 8). Defect of ours: the first audit output was lost to `git pull --autostash` (NOTE).
 
 ## Controls
 - `rerun_lost.sh`: fake `gh` (`patch/control/gh`): a lost shard whose run has no live `ext-build-*` artifact: old
@@ -70,5 +73,5 @@ adjudication (next lock holder). Defect of ours: the first audit output was lost
   the first wiring exited inside the gate without printing replay.sh's FAIL line; fixed (`|| pin_rc=$?`).
 
 ## Measure
-Reading claims closed in Lean this run: 15 of 15 (O172 9, O173 6; 12 both directions). CI defects fixed: 3 (status window, late
+DONE rows +6 (O48 O49 O56 O73 O102 O120, from the CI record). Reading claims closed in Lean this run: 15 of 15 (O172 9, O173 6; 12 both directions). CI defects fixed: 3 (status window, late
 re-run, pin provenance unwired). Lines whose generated status was wrong before the fix: 28.
