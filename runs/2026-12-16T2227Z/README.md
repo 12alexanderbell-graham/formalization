@@ -1,4 +1,4 @@
-Now: done; lock released at the end of the run. O36 DONE on CI (O-borsuk 49923833480, coverage 11/11, leanchecker 4/4); O-hypercone 49930430055 (O123 `DetXDivides`) and O-schanuel 49898947592 still running at the end.
+Now: done; lock released at the end of the run. O36 DONE on CI (O-borsuk 49923833480, coverage 11/11, leanchecker 4/4); O-hypercone 49930430055 PASSED (coverage 21/28, unchanged: O123's `DetXDivides` work this run duplicated run 0228Z's); O-schanuel 49898947592 still running at the end.
 
 # Run 2026-12-16T2227Z (scheduled)
 
@@ -18,7 +18,7 @@ no longer mixes those final rows with the actionable ones.
 **What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's
 announced extension "compact counterexamples to Borsuk's assertion in every dimension d ≥ 9" follows, by a
 kernel-checked proof with standard axioms, from the nine-dimensional theorem OpenAI's Lean proves, as each of three
-independent blind readers of the corollary states it. On CI: O-borsuk 49923833480 PASSED (match, standard axioms, nanoda, leanchecker 4/4) with COVERAGE 11/11, so O36 is DONE (statement level). Also: that the degree-20 polynomial OpenAI's Lean proves hyperbolic is divisible by det X (a kernel-checked polynomial identity), so the paper's degree-16 quotient exists as a polynomial; whether it has the same cone (what the abstract's degree-16 claim needs) is still unchecked.
+independent blind readers of the corollary states it. On CI: O-borsuk 49923833480 PASSED (match, standard axioms, nanoda, leanchecker 4/4) with COVERAGE 11/11, so O36 is DONE (statement level).
 
 **Weakest unchecked step:** the readers' statements are judgment (three models agreeing, not a proof that the
 words mean them); here the three readings differ only in `Metric.diam` vs `ediam` vs a hand-written supremum, all
@@ -39,10 +39,13 @@ yes and proved it equivalent in prose; the closure covers the stronger, ambient 
    documents 157 and 161.
 3. **Annex LIV, `stale_verdicts.py`**: closure-queue rows whose verdict is "the remaining gap is the disclosed one"
    are listed apart (SETTLED, DISCLOSED GAP ONLY: O40 O41 O67 O107 O122 O137 O152); the queue is 13 actionable rows.
-4. **O123, `DetXDivides`** (`runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`, one Opus writer, 6 minutes, plan from the 0228Z
-   adjudication; recompiled here, standard axioms): det X divides p. `ClosureB12.lean` closes reader B's
-   `reading_cor12_exists_homogeneous` unconditionally (sorryAx locally only through the frozen `main_result`, as every
-   closure of this line). Line O-hypercone extended, dispatched 49930430055. `SameCone` is still open, so O123 stays NOT DONE.
+4. **O123, `DetXDivides`: duplicate work.** One Opus writer proved det X ∣ p (`runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`,
+   standard axioms, 6 minutes) and `ClosureB12.lean` closed reader B's `reading_cor12_exists_homogeneous`, but run
+   2026-12-12T0228Z had already closed that claim (`ClosureDetX.lean`, on line O-hypercone; the O123 row says so). I planned
+   from the 0228Z adjudication's "next work" line and read the row only to its first 400 characters. O-hypercone
+   49930430055 PASSED (match, axioms, nanoda; coverage 21/28, unchanged: the gate credits the earlier closure). The new
+   modules stay on the line as a second, independent proof of the identity (no gain in coverage). Root cause fixed:
+   `scripts/external/who_closes.sh <claim>` lists every manifest closure that states a claim; run it before planning one.
 5. **O167**: O-vojta 49912274849 leanchecker 12/12 PASSED (recorded in the row).
 
 ## CI read this run
@@ -54,7 +57,7 @@ yes and proved it equivalent in prose; the closure covers the stronger, ambient 
   keeps runners alive. Logs are only readable once the job ends.
 
 ## Not done / next
-STATE.md "Exact next step": read O-hypercone 49930430055 and record the closed claim in the O123 row; O-schanuel
+STATE.md "Exact next step": O-hypercone 49930430055 leanchecker shards (record in the O123 row); O-schanuel
 49898947592 and 49873516608 (watchdog fix, cgroup); then the closure queue (O123 `SameCone`, O62 B/C Corollary 1.3, O52
 reader C), O167 `GeneralType` non-vacuity, coverage-gate convention for brief-fixed parameters. Annex LIV experiment to
 check: the next `start_run.sh` prints SETTLED, DISCLOSED GAP ONLY apart from the CLOSURE QUEUE.

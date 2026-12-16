@@ -738,5 +738,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-16T2227Z/O/borsukhigh/{A,B,C}/reading.lean`: blind readings of Corollary cor:higher-dimensions.
 - `closure/Higher.lean`: `quarter`, `phi_quarter`, `dist_quarter_sq` (Y centred at 0, radius² 3/4); `emb`, `w` (new points (0, e_j + c·𝟙), s c² + 2c = 1/4); `Z_compact`, `Z_ediam`, `Z_no_cover` (from `Y_no_cover`); `higher`; `closure_HA/HB/HC`. On line O-borsuk; CI 49923833480 PASSED, coverage 11/11.
 
-## O123, family 095: det X divides p (run 2026-12-16T2227Z)
+## O123, family 095: det X divides p, a second proof (run 2026-12-16T2227Z; the first is `runs/2026-12-12T0228Z/O/hypercone/ClosureDetX.lean`)
 - `runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`: `det_PhiQ`, `jacobi`, `detX_dvd`. `ClosureB12.lean`: `closure_B_cor12_exists_homogeneous`. On line O-hypercone (49930430055).

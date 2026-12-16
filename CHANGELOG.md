@@ -1788,7 +1788,7 @@
 
 ## 2026-12-16T2227Z (scheduled; lock holder from 22:33Z)
 - **O36 DONE (statement level)**: Corollary cor:higher-dimensions (every d ≥ 9) read blind 3/3 and closed 3/3 from the frozen `main_theorem` (`runs/2026-12-16T2227Z/O/borsukhigh/`); O-borsuk 49923833480 PASSED, leanchecker 4/4, coverage 11/11.
-- O123: `DetXDivides` proved (`runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`, one Opus writer, 6 min); reader B's `reading_cor12_exists_homogeneous` closed; O-hypercone 49930430055 dispatched. `SameCone` open.
+- O123: `DetXDivides` proved a second time (`runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`): duplicate of run 2026-12-12T0228Z's `ClosureDetX.lean`; O-hypercone 49930430055 PASSED, coverage 21/28 unchanged. Annex LIV: `scripts/external/who_closes.sh <claim>` lists every manifest closure stating a claim.
 - O41, O67: verdicts "NOT DONE: the remaining gap is the disclosed one" (scope documents 157, 161).
 - Annex LIV: `stale_verdicts.py` lists settled disclosed-gap rows apart from the closure queue.
 - O167: O-vojta 49912274849 leanchecker 12/12.
