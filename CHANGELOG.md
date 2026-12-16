@@ -1758,3 +1758,8 @@
 ## 2026-12-16T1027Z (scheduled; lock holder from 10:29Z)
 - Annex LIV: leanchecker shards stop in their first step unless their replay job built the closure (`replay.sh` marker `.lake/build/.closure_built`, `ext-status-<line>` artifact; 4a210089). Doomed shards of four O-schanuel/O-fourexp runs had held most runners for ten hours; cancelling them was refused by the environment. Blocker line added.
 - O174 Hecke reader B closed at every universe (`Closure.HAHeckeUniv`: adèle transport along a field isomorphism) and reader A closed at every universe (`Closure.HARayClass`: ray-class ↔ idèle-class dictionary, weak approximation). Coverage gate locally 9/9; O-heckeartin coverage-only 49786553423.
+
+## 2026-12-16T1227Z (scheduled; lock holder from 12:29Z)
+- Annex LIV: replay and leanchecker jobs get a swap file sized by free disk (20 GB; `scripts/external/add_swap.sh`); the build watchdog names the module of each lean process (fbc10c31). O-schanuel/O-fourexp re-dispatched (49797288389). Cancelling the doomed shard runs refused again by the environment.
+- Round 9, new row O175 (family 382 curve periods, `CurvePeriodApproximation`, `CurvePeriodSubspace`): brief, three blind readers, reader A closed on claims 1-4 (`F_le`, irrationality exponent, polynomial and simultaneous approximation, integer subspace), standard axioms, coverage 4/15 at the pin; lines O-curveapprox, O-curvesub (49801887461). Readers B, C wait on the Jacobian criterion (blocker line).
+- SharpHigherABC lead: no paper states it; its docstring's "Theorem B" is the abc paper's moving-binary-forms theorem.

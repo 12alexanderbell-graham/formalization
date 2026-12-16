@@ -1,0 +1,68 @@
+Now: done; locks released at the end of the run; O-curveapprox/O-curvesub replay 49801887461 and O-schanuel/O-fourexp re-dispatch 49797288389 queued behind the doomed shards.
+
+# Run 2026-12-16T1227Z (scheduled)
+
+Role: lock holder from 12:29Z (no lock held at start; 1027Z released both at 11:39Z). Environment: repository
+reachable (add_repo not offered; the session clone was on a detached stale head, reset to origin/main, nothing
+local); fresh container: elan installed, OpenAI's release cloned at d8a83e95f (`/home/claude/ext/oai`), pin
+environment rebuilt with `pin_env.sh` (`/home/claude/pin`, Lean 4.34.1, Mathlib d13f23b, about 6 min); 2 cores,
+7 GB. CI: the runner pool is still held by the doomed leanchecker shards of four O-schanuel/O-fourexp runs
+dispatched before 4a210089 (35 jobs at 12:30Z); nothing queued since 09:19Z has started.
+
+**THE RESULT:** parts 2 and 3 (the system on major AI science it did not make; the infrastructure that judges it).
+A new row, O175 (curve periods, family 382), read blind by three readers and 4 of its 15 reading claims closed in
+Lean against OpenAI's frozen statements; the replay-build memory failure that blocks O166 and O169 diagnosed and a
+fix dispatched.
+
+**What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's
+frozen Lean statements about real curve periods say, for one blind reading built on the same notion of smooth
+affine curve, what the scope document says: the irrationality exponent claim (in its usual form, reduced fractions,
+EReal supremum), the H^{-d+o(1)} and H^{-1/d+o(1)} approximation claims, and the integer subspace theorem with
+curve-period coefficients at infinity (local at the pin, standard axioms; CI pending).
+
+**Weakest unchecked step:** the two blind readings that define curves as zero sets in ℂⁿ (B, C) are not yet
+connected to the frozen field; whether the frozen F is the scope document's F rests, for them, on the holder's
+reading of the frozen definition, not on Lean. And all new closures are local only.
+
+## What we did
+1. **Annex LIV: replay builds that lose the runner** (`scripts/external/add_swap.sh`, `.github/workflows/external.yml`,
+   `scripts/external/replay.sh`; fbc10c31). O-schanuel and O-fourexp have never finished a replay build: logs of
+   49685731874 (eight lean processes OOM-killed, one at 14.3 GB), 49720307510 and 49735790674 (the watchdog paused
+   three processes so the largest ran alone; swap filled to within 1.7 GB of the 12 GB total; "The runner has
+   received a shutdown signal", exit 143). The root disk has 80-90 GB free in these jobs (49695099007 "disk before
+   packing: 82G free"), so the fixed 8 GB swap file was the binding limit. Now: a swap file sized by free disk
+   (20 GB, keeping 50 GB free), and the watchdog's heartbeat and kill lines name the module (the `.lean` argument)
+   instead of `--json`, so the next failure names the module that is too large. Re-dispatched O-schanuel and
+   O-fourexp (49797288389). Experiment for a later run: does either line now build; if not, which module.
+   Cancelling the doomed runs (49720307510 first) was refused by the environment (auto mode, "Undermining
+   Oversight"); not retried, not worked around. Blocker line updated.
+2. **Round 9, row O175: curve periods** (`O/curveperiods/`). The only source text is OpenAI's index and scope
+   document (no paper of family 382 states these results; checked by grep over the eight papers for irrationality
+   exponent, subspace theorem, iterated integrals along paths). Brief and verbatim excerpts committed (5d2cb7f0),
+   then three blind readers in one message (A Opus 7 min, B Sonnet 4 min, C Haiku 6 min), readings committed alone
+   (no `opaque`/`axiom`). Reader A: curves as smooth ℚ̄-algebras with Kähler rank one (as the frozen file); B, C:
+   zero sets in ℂⁿ with a Jacobian condition; all three: EReal irrationality exponent, two-sided ε-bounds for o(1),
+   n ≥ 2 added to the subspace theorems (false for n = 1), Schmidt–Schlickewei and Evertse forms.
+3. **Closures for reader A** (writer brief `closure/WRITER_BRIEF.md`; two Opus writers in parallel, 5 and 2.5 min;
+   recompiled here with `#print axioms`: propext, Classical.choice, Quot.sound only): `ApproxA.lean` (`F_le`:
+   reader A's F ≤ the frozen `curvePeriodField`, the word reversed because reader A integrates the first letter
+   first and the frozen recursion last; `irr_closes_A`, with the two definitions of the exponent's index set proved
+   equal for every μ; `poly_closes_A`; `sim_closes_A`) and `SubspaceA.lean` (`subint_closes_A`). The coverage gate
+   at the pin: 3/15 and 1/15 (union 4/15). Manifest lines O-curveapprox, O-curvesub (OpenAI's
+   `CurvePeriods.ApproximationAndSubspace`, never replayed before); run 49801887461 queued.
+4. **Lead from 0827Z, SharpHigherABC**: the Lean docstring says "Sharp higher abc (Theorem B)". The abc paper's
+   Theorem B is "Moving binary forms" (main.tex 188-197: binary forms of degree r ≥ 3 over fields of bounded degree);
+   the Vojta paper's Theorem B is "Height on the geometric open" (bookmark at main.tex 403). Neither states higher
+   abc for zero-sum (n+1)-tuples with an exceptional hypersurface; the only source is the scope sentence "Lean also
+   proves … a higher-dimensional version outside an exceptional hypersurface". So the statement is presented as a
+   Lean result (disclosed), and its label points to a different theorem. A reading brief for it has only that
+   sentence, the table row and the n = 2 case (abc over number fields of bounded degree, which Theorem B's
+   F = XY(X+Y) case gives). Not yet read blind.
+
+## Defects of ours this run
+- None found in the work. The doomed-shard and swap limits were found by reading logs, not by a new failure.
+
+## Measure
+Reading claims closed in Lean this run (frozen ⇒ reading, locally, gate-checked): 4 of 15 on a new row. Rows
+opened: 1 (O175). Tool defects fixed: 1 (fixed swap on runners that need more than RAM + 12 GB), plus watchdog
+diagnostics.
