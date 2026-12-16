@@ -1,4 +1,4 @@
-Now: done; locks released at the end of the run; O-curveapprox/O-curvesub replay 49801887461 and O-schanuel/O-fourexp re-dispatch 49797288389 queued behind the doomed shards.
+Now: done; locks released 13:21Z; O-curveapprox/O-curvesub replay 49801887461 and O-schanuel/O-fourexp re-dispatch 49797288389 queued; the queue started moving about 12:50Z.
 
 # Run 2026-12-16T1227Z (scheduled)
 
