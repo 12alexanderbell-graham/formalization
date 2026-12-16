@@ -369,7 +369,15 @@ run_leanchecker() {
       # retry (where swap is allowed, since nothing else competes for RAM).
       swap=$(free -m | awk '/^Swap:/{print $3}') || swap=0
       nlc=$(ps -C leanchecker -o pid= 2>/dev/null | wc -l) || nlc=0
-      if [ "$avail" -lt "$LC_MIN_AVAIL_MB" ] || { [ "$nlc" -gt 1 ] && [ "${swap:-0}" -gt "$LC_MAX_SWAP_MB" ]; }; then
+      # Run 2026-12-16T2027Z (annex LIV): a leanchecker process running ALONE (the one-at-a-time retry, or the last
+      # batch) is no longer killed for low MemAvailable while swap is free: the retry exists to let it swap, but this
+      # watchdog kept running through the retries and killed it at the first pressure, and under the memory cgroup
+      # (build_cgroup.sh) the headroom reads near zero at the cap by design. The build watchdog had the same flaw
+      # (O-schanuel 49797288389); test: scripts/external/build_watchdog_test.sh.
+      swapfree=$(free -m | awk '/^Swap:/{print $4}') || swapfree=0
+      lowmem=0
+      if [ "$avail" -lt "$LC_MIN_AVAIL_MB" ] && { [ "$nlc" -gt 1 ] || [ "${swapfree:-0}" -le "${LC_MIN_SWAP_FREE_MB:-1500}" ]; }; then lowmem=1; fi
+      if [ "$lowmem" = 1 ] || { [ "$nlc" -gt 1 ] && [ "${swap:-0}" -gt "$LC_MAX_SWAP_MB" ]; }; then
         pid=$(ps -C leanchecker -o pid=,rss= --sort=-rss 2>/dev/null | awk 'NR == 1 {print $1}') || pid=""
         if [ -n "$pid" ]; then
           echo "leanchecker watchdog: MemAvailable ${avail} MB (min ${LC_MIN_AVAIL_MB}), swap used ${swap} MB with ${nlc} leanchecker processes (max ${LC_MAX_SWAP_MB} when parallel): killing pid $pid (rss $(ps -o rss= -p "$pid" 2>/dev/null) kB); running: $(cat lc_running/* 2>/dev/null | tr '\n' ';')"
