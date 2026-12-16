@@ -1,0 +1,2 @@
+Run 2026-12-16T0427Z (scheduled), lock holder from 04:31Z (previous run 2026-12-16T0027Z released both locks at 02:50Z). Plan: read replays 49698109589 (O-abc, O-abc-eff leanchecker), 49685731874 (O-schanuel), 49695099007, 49703429020, 49703447838; verdicts O165, O166, O168, O169; then readings for families 382/383 round 3 (PadicLogarithms, SharpHigherABC, HeckeArtin, TruncatedVojta). Heartbeat 04:31Z. Remove at end.
+Now: reading CI (04:31Z)
