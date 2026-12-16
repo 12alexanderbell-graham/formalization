@@ -3,6 +3,7 @@ import Readings.BigA
 import Readings.BigB
 import Readings.BigC
 import ComparatorChallenges.ExtendedRiemannHypothesis
+import Closure.BigERHHyp
 
 /-!
 # Closure ERH (run 2026-12-16T0027Z, families 382–385)
@@ -24,6 +25,7 @@ Readers' `reading_erh` (A, B, C) against OpenAI's frozen
 namespace TargetO.BigERH
 
 open NumberField Filter Topology
+open TargetO.BigERHHyp (CriticalLineExists)
 
 universe u
 
@@ -134,15 +136,8 @@ theorem exists_small (K : Type u) [Field K] [NumberField K] :
 
 end transport
 
-/-- The exact type of OpenAI's library theorem
-`OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine`
-(OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean, line 16), copied verbatim. It is used
-only for what the frozen statement does not give: the existence of a continuation. -/
-def CriticalLineExists : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K],
-    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧
-      (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
-      (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)
+-- `CriticalLineExists` lives in `Closure.BigERHHyp` (Mathlib only), so that `Closure.BigERHSol` can prove it
+-- from OpenAI's library without importing the challenge (same declaration names).
 
 theorem exists_g (H : CriticalLineExists) (K : Type u) [Field K] [NumberField K] :
     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧

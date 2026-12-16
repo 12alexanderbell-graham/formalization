@@ -1,0 +1,7 @@
+name = "cdtest"
+[[lean_lib]]
+name = "Chal"
+[[lean_lib]]
+name = "ChalBad"
+[[lean_lib]]
+name = "Sol"

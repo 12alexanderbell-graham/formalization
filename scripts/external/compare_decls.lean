@@ -136,7 +136,17 @@ unsafe def main (args : List String) : IO UInt32 := do
       match envS.find? c with
       | none => IO.println s!"MISSING in solution: {c}"; bad := bad + 1
       | some si =>
-        if kindOf ci != kindOf si then
+        -- Run 2026-12-16T0027Z (annex LIV): challenges written as Lean `module`s (OpenAI's release update of
+        -- 2026-12-12: ClassicalABC, ExtendedRiemannHypothesis, Schanuel, ...) export every theorem to the public
+        -- .olean this tool reads as an `axiom` (the proof lives in the private part). Replays 49684555138
+        -- (O-abc, O-erh) failed `KIND differs (axiom vs theorem)` on exactly the target theorems and one
+        -- auxiliary `_proof_1`, a defect of ours, not of the proofs. A challenge axiom matched by a solution
+        -- THEOREM of identical universes and type is sound to accept: the solution proves what the challenge
+        -- assumes (and the targets' axioms are checked below). Every other kind mismatch still fails.
+        let exportedThm := kindOf ci == "axiom" && kindOf si == "theorem"
+        if exportedThm then
+          IO.println s!"EXPORTED AS AXIOM by the challenge's module, a theorem in the solution (type compared): {c}"
+        if kindOf ci != kindOf si && !exportedThm then
           IO.println s!"KIND differs: {c} ({kindOf ci} vs {kindOf si})"; bad := bad + 1
         else if ci.levelParams != si.levelParams then
           IO.println s!"UNIVERSES differ: {c}"; bad := bad + 1
