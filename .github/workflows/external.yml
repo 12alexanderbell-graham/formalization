@@ -213,6 +213,25 @@ jobs:
           sleep 3
           if pgrep -a -x lean || pgrep -a -x lake; then echo "WARNING: build processes still running"
           else echo "no build process left"; [ -d work/.lake/build ] && date -u > work/.lake/build/.quiescent; fi
+      # Run 2026-12-16T1027Z (annex LIV): tell the leanchecker shards whether this replay built the closure
+      # (replay.sh writes .lake/build/.closure_built after the build). Written before packing (the tar moves the
+      # build away) and uploaded on its own, small, so it exists even if packing loses the runner.
+      - name: Record whether this replay built the closure (read by the leanchecker shards)
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p ext-status
+          if [ -f work/.lake/build/.closure_built ]; then echo built > ext-status/build; else echo "not built" > ext-status/build; fi
+          echo "closure build of this replay: $(cat ext-status/build)"
+      - name: Hand the build status to the leanchecker shards (artifact, two days)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ext-status-${{ matrix.name }}
+          path: ext-status/build
+          retention-days: 2
+          if-no-files-found: ignore
       - name: Pack the build and the outside packages' builds for the shards
         if: always()
         continue-on-error: true
@@ -267,6 +286,26 @@ jobs:
         shard: ${{ fromJSON(needs.list.outputs.shards) }}
     steps:
       - uses: actions/checkout@v5
+      # Run 2026-12-16T1027Z (annex LIV): a shard runs only when this run's replay job built the closure. Without
+      # that, every shard rebuilt it, OOM-failed twice (32 of 32 shards of 49685731874, 40-110 min each) and the
+      # doomed shards of four O-schanuel / O-fourexp runs held the runners for ten hours. A shard stopped here is
+      # not a leanchecker result: its line is FAILED by its replay job already, and the fix is a re-dispatch of the
+      # line (the replay resumes from its build artifact), not a re-run of the shard.
+      - name: Replay job's closure build status (artifact of this run)
+        id: bstat
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ext-status-${{ matrix.name }}
+          path: ext-status
+      - name: Stop unless the replay job built the closure
+        run: |
+          s="$(cat ext-status/build 2>/dev/null || echo 'no status (the replay job lost its runner before reporting)')"
+          echo "replay job's closure build: $s (status artifact: ${{ steps.bstat.outcome }})"
+          if [ "$s" != built ]; then
+            echo "SKIPPED, not a leanchecker result: the replay job did not build the closure, so this shard would rebuild it and run out of memory; re-dispatch the line instead"
+            exit 1
+          fi
       # Swap as in the replay job, and two leanchecker processes at a time instead of nproc: shard 4 of T1 in
       # run 45912270532 lost its runner after 47 min with no log (shards 1-3 passed in 5-8 min), so a shard
       # runs with more memory headroom, and says whether it restored the build or had to rebuild.

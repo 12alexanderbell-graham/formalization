@@ -527,7 +527,15 @@ fi
 # three failing modules of an outside package, its errors being thousands of lines above the tail.
 : > build_watchdog_kills.txt
 build_watchdog & BUILD_WD=$!
+# Run 2026-12-16T1027Z (annex LIV): the leanchecker shards ran after every replay job, also when its closure build
+# had failed (O-schanuel 49685731874, 49720307510, 49735692389; O-fourexp 49703447838): each of up to 32 shards
+# then rebuilt the closure the 320-minute replay step could not, was OOM-killed (exit 137) in both attempts after
+# 40-110 min, and the shards held most of the 20 runners for ten hours while twelve dispatches queued. This marker
+# says the closure built in THIS replay (removed first, so one left in a resumed earlier build never counts);
+# external.yml hands it to the shards, which stop at once without it.
+rm -f .lake/build/.closure_built
 guarded_build build.log "$SOL" "$CHAL" || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
+mkdir -p .lake/build && date -u > .lake/build/.closure_built
 lake env lean --run "$HERE/compare_decls.lean" "$CHAL" "$SOL" "${THMS[@]}" > compare.log 2>&1 || {
   grep -v '^  •' compare.log | tail -40; echo "FAIL: compare"; exit 1; }
 grep -v '^  •' compare.log
