@@ -42,6 +42,9 @@ co=false; [ "${COVERAGE_ONLY:-0}" = 1 ] && co=true
 # LC_SHARDS=n (run 2026-12-10T1028Z): leanchecker shards per line (default 4); for a closure of M modules choose
 # n >= M/200 (O-gausssum, 3,595 modules: 4 shards of 900 all timed out in run 48495878063; use 20).
 ls_=${LC_SHARDS:-4}
+# Run 2026-12-16T0027Z (annex LIV): LC_SHARDS=40 was accepted here and the workflow's list job then failed
+# ("lc_shards 40 outside 1-32", run 49684578297) after the dispatch had already been reported. Refuse before dispatch.
+if ! [ "$ls_" -ge 1 ] 2>/dev/null || [ "$ls_" -gt 32 ]; then echo "REFUSED: LC_SHARDS=$ls_ outside 1-32 (external.yml limit)"; exit 1; fi
 gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" || exit 1
 for i in $(seq 1 12); do
   sleep 5
