@@ -9,13 +9,15 @@ session; the session clone was already in place, reset to origin/main); local Le
 (and 3344da59 as a worktree for O72); CI working, runner pool saturated by queued leanchecker shards all run.
 
 **THE RESULT:** parts 2 and 3 (the system on major AI science it did not make, and the trust machinery under every
-verdict). One more of OpenAI's December challenges is read blind and closed; three defects in the program's own CI
+verdict). Two more of OpenAI's December challenges are read blind and closed (15 reading claims, 12 in both directions); three defects in the program's own CI
 bookkeeping found, fixed with controls; the Mathlib-provenance gate is now part of every replay.
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That OpenAI's Lean
 statement of the full p-adic Schanuel theorem (trdeg ≥ rational rank on the disc, and the rank of the exponential
-discrepancies) says what the paper says: three blind readings proved equivalent to it, and the p-adic
-Lindemann–Weierstrass consequence derived from it (locally at the pin; CI replay 49742375130 queued). That no future
+discrepancies), and of the complex differential-independence theorem (rank of the exponential differentials,
+realization of additive maps by derivations), say what the papers say: three blind readings each proved
+equivalent to them, and the p-adic Lindemann–Weierstrass consequence derived (locally at the pin; CI replays
+49742375130 and 49744191593 queued). That no future
 replay can pass inside a modified Mathlib or toolchain (the gate fails the replay before any judge runs). And that the
 generated replay-status page is again the whole CI record (315 PASSED lines, not the 287 a truncated read showed).
 
@@ -39,11 +41,15 @@ leanchecker shards); O-padiclog, the five round-3 lines and O-schanuel/O-fourexp
    `O/padicschanuel/closure/Closure.lean`: trdeg and discrepancy rank both directions for A, B, C; Lindemann–Weierstrass
    frozen ⇒ reading for A, B, C. 15 theorems, standard axioms (`closure/axioms.txt`), escape scan clean. Manifest line
    O-padicschanuel, replay 49742375130 (LC_SHARDS 12).
-4. **Referee of O171 claims 3 and 5** against the full source (`referee/O171_claims3_5.md`, STATE 0427Z step 4):
+4. **Round 6 (family 382, `SchanuelDiscrepancies`, row O173).** Same protocol (brief 07:22Z, readings committed alone);
+   closures `O/schanueldiff/closure/Closure.lean`: both claims, both directions, A, B, C (12 theorems, standard
+   axioms, `closure/axioms.txt`); bridges: `rank_reindex` (any finite index type from `Fin n`), `derOfFun` (reader A's
+   additive Leibniz functions are ℚ-derivations). Manifest line O-schdiff, replay 49744191593.
+5. **Referee of O171 claims 3 and 5** against the full source (`referee/O171_claims3_5.md`, STATE 0427Z step 4):
    faithful; claim 5 holds as written given the rationality of local-norm logarithms (true; the open closure item).
-5. STATE 0427Z steps (1)-(3), (5): every run still queued or running at 07:20Z (49735692389, 49735790674 queued;
+6. STATE 0427Z steps (1)-(3), (5): every run still queued or running at 07:20Z (49735692389, 49735790674 queued;
    49720849012 leanchecker queued; 49731724298 coverage queued; 49719076325 O-cfourexp and 49719108941 A5 running).
-6. Re-dispatched O-tracelower and O-thintree-algo (49742438426): PARTIAL since 2026-12-09 (O-tracelower shard 2:
+7. Re-dispatched O-tracelower and O-thintree-algo (49742438426): PARTIAL since 2026-12-09 (O-tracelower shard 2:
    leanchecker on `OAI.Probability.TraceReconstruction` killed by the memory watchdog; the watchdog changed since).
 
 ## Controls
@@ -58,5 +64,5 @@ leanchecker shards); O-padiclog, the five round-3 lines and O-schanuel/O-fourexp
   the first wiring exited inside the gate without printing replay.sh's FAIL line; fixed (`|| pin_rc=$?`).
 
 ## Measure
-Reading claims closed in Lean this run: 9 of 9 (O172; 6 both directions). CI defects fixed: 3 (status window, late
+Reading claims closed in Lean this run: 15 of 15 (O172 9, O173 6; 12 both directions). CI defects fixed: 3 (status window, late
 re-run, pin provenance unwired). Lines whose generated status was wrong before the fix: 28.

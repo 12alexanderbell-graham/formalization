@@ -692,3 +692,6 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O172 p-adic Schanuel (run 2026-12-16T0627Z)
 - `runs/2026-12-16T0627Z/O/padicschanuel/closure/Closure.lean`: `exp_eq_tsum` (Mathlib's `NormedSpace.exp` on ℂ_p is the tsum of z^j/j! at every point), `exp_eq_A/B/C`, `memD_A/B/C`, `field_A/B/C`, `omega_A/B/C`; `algIndep_of_trdeg` (in a field Ω of characteristic 0: K = ℚ(S ∪ range e), S algebraic over ℚ, n ≤ trdeg_ℚ K ⇒ e : Fin n → Ω algebraically independent; via `IntermediateField.lift_injective`, `isAlgebraic_adjoin`, `isAlgebraic_adjoin_iff_top`, `isTranscendenceBasis_of_lift_le_trdeg_of_finite`), reusable for any 'algebraic inputs drop out of a trdeg bound' closure; closures `trdeg_closes/of_*`, `rank_closes/of_*`, `lindemann_closes_*`.
+
+## O173 complex differential independence (run 2026-12-16T0627Z)
+- `runs/2026-12-16T0627Z/O/schanueldiff/closure/Closure.lean`: `rank_reindex` (a statement over every finite index type from its `Fin n` case, by `Finite.exists_equiv_fin` and `Surjective.range_comp`), `derOfFun` (an additive Leibniz function `ℂ → ℂ` as a `Derivation ℚ ℂ ℂ`, via `map_rat_smul`), closures `rank_closes/of_*`, `realization_closes/of_*`.
