@@ -1,4 +1,4 @@
-Now: records; DONE audit over the full CI record running.
+Now: done; locks released; replays 49742375130 (O-padicschanuel), 49744191593 (O-schdiff), 49742438426 queued.
 
 # Run 2026-12-16T0627Z (scheduled; auditor 06:28Z-06:50Z, then lock holder)
 
@@ -51,6 +51,12 @@ leanchecker shards); O-padiclog, the five round-3 lines and O-schanuel/O-fourexp
    49720849012 leanchecker queued; 49731724298 coverage queued; 49719076325 O-cfourexp and 49719108941 A5 running).
 7. Re-dispatched O-tracelower and O-thintree-algo (49742438426): PARTIAL since 2026-12-09 (O-tracelower shard 2:
    leanchecker on `OAI.Probability.TraceReconstruction` killed by the memory watchdog; the watchdog changed since).
+
+## DONE audit (STATE 0427Z step 8)
+Over the regenerated status page (`audit/done_audit.txt`, `audit/NOTE.md`): DONE-OPEN on O162, O164, O165, O168 is a
+tool artifact (one readings file shared by several rows; the open claims are sibling rows'); O163's gate line is in a
+cancelled run; O155's failed line is superseded; 13 NOT DONE rows have every line PASSED and full coverage and wait for
+adjudication (next lock holder). Defect of ours: the first audit output was lost to `git pull --autostash` (NOTE).
 
 ## Controls
 - `rerun_lost.sh`: fake `gh` (`patch/control/gh`): a lost shard whose run has no live `ext-build-*` artifact: old
