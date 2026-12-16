@@ -1,4 +1,4 @@
-Now: done; locks released at the end of this record's commit series; replays 49762553172 (O-sieve, O-starheight2), coverage-only 49767138775 (O-padiclog), 49773085405 (O-heckeartin), 49768212891 (O-flt) queued.
+Now: done; locks released 10:27Z; replays 49762553172 (O-sieve, O-starheight2), coverage-only 49767138775 (O-padiclog), 49773085405 (O-heckeartin), 49768212891 (O-flt) queued.
 
 # Run 2026-12-16T0827Z (scheduled)
 
