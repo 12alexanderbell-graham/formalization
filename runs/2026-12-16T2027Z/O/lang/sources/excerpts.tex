@@ -1,0 +1,70 @@
+% preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex at openai/math d8a83e95f, sha256 prefix b507d86018d62f14, lines 144-163, 372-388, 6753-6782 (verbatim)
+\begin{abstract}
+We prove an effective form of Vojta's truncated height conjecture
+over number fields. For points of bounded degree we compute both a
+proper exceptional set and an additive constant. Each nonexcluded prime of
+contact with the boundary counts once, and the logarithmic root
+discriminant has coefficient one. On the three-marked line we
+obtain effective $abc$ and give an explicit bound for integer
+triples.
+
+We also prove Lang's geometric conjecture. On a projective variety
+of general type over an algebraically closed field of characteristic
+zero, the union of positive-dimensional subvarieties that fail to be
+of general type is a proper closed subset. For projective pairs of
+log general type we bound an ample
+height in terms of the truncated count and discriminant outside a
+single geometric exceptional locus.
+We deduce strong Bombieri--Lang over finitely generated fields of
+characteristic zero and finiteness of integral points off the same
+locus over finitely generated rings.
+\end{abstract}
+% ...
+characteristic zero and let $D\subsetneq X$ be any closed subset.
+For an integral closed subvariety $Y\subset X_{\ol K}$ not contained in $D$,
+take a projective resolution $f\colon V\to Y\hookrightarrow X_{\ol K}$
+such that $\Delta=(f^{-1}D)_{\red}$ is a simple normal crossings
+divisor \cite[Part~I, Main Theorems~I and~II(N), pp.~132
+and~176--177]{Hironaka}, \cite[Theorems~27 and~26]{Kollar}.
+We call $Y$ \emph{of log general type relative to $D$} if $K_V+\Delta$
+is big. The condition is independent of the resolution, as we verify
+in the proof of Theorem~\ref{thm:geometric-bound}.
+For $D=\varnothing$ it gives the usual notion of general type.
+
+Write $E(X,D)$ for the union of $D$ and all such $Y$ of positive
+dimension that fail this condition. We call $(X,D)$ a pair of log
+general type if $X_{\ol K}$ itself satisfies the condition. In this
+case Theorem~\ref{thm:geometric-bound} below
+shows that $E(X,D)$ is proper and closed and that its formation
+commutes with extension of algebraically closed fields. We use the
+% ...
+\section{A uniform bound for log canonical divisors}\label{sec:geometric-bound}
+
+To apply Theorem~\ref{thm:vojta} successively on subvarieties we need
+a lower bound for their log canonical classes in terms of the
+\emph{same} positive multiple of an ample class. We will prove such
+a bound on the complement of the union $E(X,D)$ defined in the
+Introduction. For $X$ of general type and $D=\varnothing$, the
+assertion that this union is itself closed and proper is Lang's
+geometric conjecture
+\cite{Lang86}, in the formulation of Caporaso, Harris and Mazur
+\cite[Section~1.1.1, Geometric Lang Conjecture]{CHM}.
+
+Work over an algebraically closed field $k$ of characteristic zero.
+Let $f\colon V\to X$ be a morphism from a smooth integral projective
+variety and suppose $f(V)\not\subset D$. A \emph{marking} for $f$ is a
+reduced simple normal crossings divisor $S$ containing the support of
+$f^{-1}D$. In particular, on a resolution of a subvariety we can take
+exactly the reduced inverse boundary after principalization.
+
+\begin{theorem}\label{thm:geometric-bound}
+Let $X$ be integral and projective over $k$, let $D\subsetneq X$ be
+closed, and let $H$ be ample on $X$. Suppose that $(X,D)$ is of log
+general type. Then $E(X,D)$ is proper and closed. For every
+algebraically closed extension $K/k$ one has
+$E(X_K,D_K)=E(X,D)_K$ with the reduced structures.
+
+There is a rational $b>0$ such that over all these fields every
+marked morphism $f\colon(V,S)\to(X_K,D_K)$ generically finite onto a
+positive-dimensional image meeting $X_K\setminus E(X,D)_K$ satisfies
+\begin{equation}\label{geo:class}
