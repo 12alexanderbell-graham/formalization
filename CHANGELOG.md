@@ -1723,3 +1723,9 @@
 - **A5 paper 3 Theorem C, blind reader G closed** (`runs/2026-12-12T0428Z/A/lat3/G3/`, `G3.thmC_G : Theorem_C_detailed → type_of% @ReaderLat3G.reading_thm_C`, standard axioms, local at the pin): the open blocker "digit count not in the input" is no gap; the frozen detailed statement's decoder `M.inversion` reads the `b_i` only as rationals, so it runs at `|w|` digits. Writers P (parser, 533 lines), Q (probability, 241), S (SIVP, 73), I (inversion lemmas, 101); assembly by the orchestrator. Replay 48938746407 dispatched.
 - O152: 48930249708 leanchecker 4/4 PASSED (recorded).
 - Annex LIV: PROMPT working note (look for a `_detailed` statement that names the algorithm before planning a gap witness; never dispatch writers during the chain build); `g3_build.py` `COMMITTED=1` mode.
+
+## 2026-12-16T0027Z (scheduled; lock holder from 00:35Z, took over from dead run 2026-12-12T0628Z)
+- Recovered 0628Z: adjudications applied (O44 DONE stands; O75 O105 O118 O125 O135 O140 O146 → NOT DONE).
+- OpenAI release update (rev d8a83e95f, families 382–385) found by `release_watch.py`: manifest lines O-beal, O-flt, O-erh, O-abc, O-abc-eff, O-schanuel, O-epi, O-heckeartin, O-vojta, O-sharpabc, O-hoffman, O-padiclog.
+- Blind readings A/B/C (Opus, Sonnet, Haiku), 12 claims each; closures for all 36 (33 both directions). **O162 Beal, O163 FLT DONE (statement level)**; O164–O166 pending leanchecker / replay; O167 index gate (four undisclosed gaps).
+- Annex LIV: `compare_decls.lean` and Lean `module` challenges (control added); `dispatch.sh` LC_SHARDS bound; PROMPT working note. Published reports compared after the verdicts.
