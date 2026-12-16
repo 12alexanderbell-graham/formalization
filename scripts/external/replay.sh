@@ -387,19 +387,29 @@ build_watchdog() {
     n=$((n + 1))
     avail=$(awk '/^MemAvailable:/{print int($2 / 1024)}' /proc/meminfo) || avail=999999
     # running = lean processes not stopped (state T), largest RSS first; paused = the ones this watchdog stopped
-    running=$(ps -C lean -o pid=,rss=,stat= --sort=-rss 2>/dev/null | awk '$3 !~ /^T/ {print $1}') || running=""
+    # (gate scripts waiting for a slot are bash processes named lean whose arguments name .lean_gate: not counted)
+    running=$(ps -C lean -o pid=,rss=,stat=,args= --sort=-rss 2>/dev/null | awk '$3 !~ /^[TZ]/ && $0 !~ /[.]lean_gate[/]/ {print $1}') || running=""
     paused=$(for q in $(cat build_watchdog_paused.txt 2>/dev/null); do [ -d "/proc/$q" ] && echo "$q"; done)
     printf '%s\n' $paused > build_watchdog_paused.txt
     if [ $((n % 12)) = 0 ]; then
       echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,stat=,args= --sort=-rss 2>/dev/null | head -4 | awk '{printf "%d MB %s %s; ", $1 / 1024, $2, $NF}') paused: $(echo $paused | wc -w)"
     fi
     if [ "$avail" -lt "${BUILD_MIN_AVAIL_MB:-1000}" ]; then
+      # from the first pressure on, Lake may start only one new lean process at a time (see setup_lean_gate)
+      [ -f .lean_gate/slots_max ] && [ "$(cat .lean_gate/slots_max)" != 1 ] && { echo 1 > .lean_gate/slots_max; echo "replay watchdog: lean gate lowered to one slot"; }
       if [ "$(echo $running | wc -w)" -gt 1 ]; then
         for pid in $(echo $running | cut -d' ' -f2-); do
           kill -STOP "$pid" 2>/dev/null && echo "$pid" >> build_watchdog_paused.txt
         done
         echo "replay watchdog: MemAvailable ${avail} MB < ${BUILD_MIN_AVAIL_MB:-1000} MB: paused lean $(echo $running | cut -d' ' -f2-) so that $(echo $running | cut -d' ' -f1) runs alone"
         sleep 5; continue
+      fi
+      # nothing running (the largest finished, or Lake is waiting on a paused process): resume one, even under pressure
+      if [ -z "$running" ] && [ -n "$paused" ]; then
+        pid=$(echo $paused | cut -d' ' -f1); kill -CONT "$pid" 2>/dev/null || true
+        grep -v "^$pid\$" build_watchdog_paused.txt > build_watchdog_paused.tmp || true; mv build_watchdog_paused.tmp build_watchdog_paused.txt
+        echo "replay watchdog: MemAvailable ${avail} MB, no lean running: resumed lean pid $pid ($(echo $paused | wc -w) were paused)"
+        sleep 20; continue
       fi
       # paused processes are what the kernel swaps out first; kill one only when swap itself is nearly full
       swapfree=$(free -m | awk '/^Swap:/{print $4}') || swapfree=0
@@ -426,11 +436,45 @@ build_watchdog() {
     fi
   done
 }
-guarded_build() { # log target... : lake build, retried once when the watchdog killed a lean process
+# Run 2026-12-16T0427Z, continued: pausing was not enough. The re-dispatched O-schanuel (49720307510) paused three
+# processes, then killed one when swap filled, and Lake at once started the next module (pid 3657) next to the 10 GB
+# one; the runner was lost 16 minutes in. Lake has no job-count option and ignores taskset (tested: still nproc
+# processes), but it takes the compiler from `$LEAN --print-prefix` when LAKE_OVERRIDE_LEAN=true. setup_lean_gate
+# makes a copy of the toolchain prefix whose bin/lean waits for one of .lean_gate/slots_max slot locks (default
+# nproc, so an unpressured build is unchanged) and then execs the real lean holding the lock. The watchdog lowers
+# the slots to one at the first memory pressure, and the retry after a kill runs with one slot. Tested locally
+# (4 independent modules: 2 at a time without the gate's limit, 1 at a time with slots_max = 1, same result).
+setup_lean_gate() {
+  local realp g
+  realp=$(lean --print-prefix 2>/dev/null) || { echo "replay: lean gate not set up (no lean --print-prefix)"; return 0; }
+  g="$PWD/.lean_gate"; rm -rf "$g"; mkdir -p "$g/bin" "$g/slots"
+  for e in "$realp"/*; do [ "$(basename "$e")" = bin ] || ln -s "$e" "$g/"; done
+  for b in "$realp"/bin/*; do [ "$(basename "$b")" = lean ] || ln -s "$b" "$g/bin/"; done
+  echo "${BUILD_SLOTS:-$(nproc)}" > "$g/slots_max"
+  cat > "$g/bin/lean" <<GATE
+#!/usr/bin/env bash
+[ "\$1" = "--print-prefix" ] && { echo "$g"; exit 0; }
+while :; do
+  max=\$(cat "$g/slots_max" 2>/dev/null || echo 1)
+  for i in \$(seq 1 "\$max"); do
+    exec {fd}>"$g/slots/\$i"
+    if flock -n "\$fd"; then exec "$realp/bin/lean" "\$@"; fi
+    exec {fd}>&-
+  done
+  sleep 2
+done
+GATE
+  chmod +x "$g/bin/lean"
+  export LAKE_OVERRIDE_LEAN=true LEAN="$g/bin/lean"
+  echo "replay: lean gate set up ($(cat "$g/slots_max") slots; the watchdog lowers it to 1 under memory pressure)"
+}
+guarded_build() { # log target... : lake build, retried once (with one lean slot) when the watchdog killed a lean process
   local log=$1; shift
+  [ -n "${LEAN:-}" ] || setup_lean_gate
   lake build "$@" > "$log" 2>&1 && return 0
   if [ -s build_watchdog_kills.txt ]; then
-    echo "replay: build of $* failed after a watchdog kill; retrying once (Lake resumes)"; : > build_watchdog_kills.txt
+    echo "replay: build of $* failed after a watchdog kill; retrying once with one lean slot (Lake resumes)"; : > build_watchdog_kills.txt
+    [ -f .lean_gate/slots_max ] && echo 1 > .lean_gate/slots_max
     lake build "$@" > "$log" 2>&1 && return 0
   fi
   return 1
