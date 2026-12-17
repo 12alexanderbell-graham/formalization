@@ -76,6 +76,10 @@ python3 scripts/external/lacks_queue.py | tail -1 || true
 # Run 2026-12-17T2027Z (annex LIV): O51's blocker was fixed generally on 2026-12-04 and its row sat NOT DONE for 13 days.
 echo "== NOT DONE rows whose blocker line says FIXED (re-try queue)"
 python3 scripts/external/fixed_blockers.py | tail -8 || true
+# Run 2026-12-17T2227Z (annex LIV): run 2026-12-17T2227Z rebuilt a finite-alphabet stack machine that run 2026-12-10T2028Z
+# had built (`StackMachineG`); 2,400+ Lean files under runs/ had no catalogue. Regenerate it and print the count.
+echo "== general Lean tools (validation/TOOLS.md; search before building: tool_index.py <word> ...)"
+python3 scripts/external/tool_index.py | tail -1 || true
 # Run 2026-12-10T1228Z (annex LIV): OpenAI's release added family 381 (a Lean disproof of the smooth 4-D Poincaré
 # conjecture) on 2026-12-04 and Anthropic's formal-math repository five new projects; every run cloned the pinned
 # revision and none saw them for six days. MOVED = new commits past every pin; UNTARGETED = Lean projects with no line.

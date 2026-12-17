@@ -18,6 +18,12 @@ that alphabet, because `TM2ComputableInPolyTime` asks for an equivalence `tm.Γ 
   `TM2ComputableInPolyTime (id : List α → _) (id : List β → _) (runT δ fin q₀)`, time linear.
 * `reencode`: a machine for `g` on codes, with `g (ea a) = eb (f a)`, is a machine for `f`
   under the encodings `ea`, `eb` (same machine, same time bound).
+
+**Overlap, found after this file was written:** run 2026-12-10T2028Z's `StackMachineG` (one finite alphabet for every
+stack) with `ETHABCompose.pre` (`idTM α` in front, mapping the reader's letters into a larger alphabet) already gave
+machines whose input alphabet is a reader's; it had closed A3 readers A and B. This file's dependent alphabets let input
+and output alphabets differ without a common superset, and `machine`/`reencode` package the letter-to-letter case;
+either route closes O51 A and B. `scripts/external/tool_index.py` now lists every general tool so this is not repeated.
 -/
 
 open Turing
