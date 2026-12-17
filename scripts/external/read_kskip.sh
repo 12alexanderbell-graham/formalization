@@ -29,6 +29,12 @@ for run in "$@"; do
     echo "   result: ${fin:0:220}"
     [ "$fb" = 0 ] || echo "   let-fvar fallback ran ($fb)"
     bad=""
+    # Run 2026-12-17T1027Z (annex LIV): the shards of a run start only after every replay job of the run has finished,
+    # so a line read early has no shard job at all; the loop below then found nothing wrong and the line read
+    # PASSED-NANODA-ONLY with leanchecker never run (O-fourexp, O-cfourexp, O-padicschanuel at 10:40Z; a shard of
+    # O-fourexp failed later). No shard job is not a pass.
+    nsh=$(echo "$jobs" | awk -F'\t' -v l="leanchecker ($line, " 'index($2, l) == 1' | wc -l)
+    [ "$nsh" -gt 0 ] || bad="$bad no-leanchecker-shard-job-yet(shards start after every replay job of the run)"
     for sid in $(echo "$jobs" | awk -F'\t' -v l="leanchecker ($line, " 'index($2, l) == 1 {print $1}'); do
       sc=$(echo "$jobs" | awk -F'\t' -v i="$sid" '$1 == i {print $3 "/" $4}')
       lo=$(gh api "repos/$repo/actions/jobs/$sid/logs" 2>/dev/null | grep -o 'left out (Lean kernel skipped, nanoda only): .*' | head -1 | sed 's/.*: //' | tr ' ' '\n' | sort -u)
@@ -42,7 +48,7 @@ for run in "$@"; do
       *) v="FAILED" ;;
     esac
     if [ "$fb" != 0 ] && [ "$(echo "$log" | grep -c '^kernel_skip_control: ok' || true)" -lt 2 ]; then v="$v, BUT the let-fvar fallback ran without its control: re-dispatch"; fi
-    [ -z "$bad" ] || v="$v; shards:$bad"
+    [ -z "$bad" ] || v="NOT PASSED (replay job: $v); shards:$bad"
     echo "   VERDICT $line: $v"
   done
 done
