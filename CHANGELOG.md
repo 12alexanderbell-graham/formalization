@@ -1843,6 +1843,7 @@
 
 ## 2026-12-17T1627Z (scheduled; lock holder from 16:31Z)
 - O140: three undisclosed claims (well-posedness readers A and B, extension independence reader A) closed outright at OpenAI's pin (`runs/2026-12-17T1627Z/O/elasticity/WellPosedA.lean`, `WellPosedB.lean`); O-elasticity replay 50107719003 dispatched.
+- O83: the `Opens` mfderiv bridge (blocker since 2026-12-02) proved; readers A, B, C Theorem A closed at OpenAI's pin (`runs/2026-12-17T1627Z/O/isometric/`); O-isometric replay 50114137096 dispatched.
 - O105 coverage-only re-check 50107855531 dispatched (the adjudication's own next step, never run).
 - Annex LIV: 51 closure-queue rows had no per-claim Lean gate; coverage-only batch 50108226397 (63 lines); `done_audit.py` flag NOTDONE-NOGATE; `who_closes.sh` backtick bug fixed.
 - Leanchecker second attempts of 1427Z still mostly queued; not read.

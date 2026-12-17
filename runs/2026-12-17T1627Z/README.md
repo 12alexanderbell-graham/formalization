@@ -1,7 +1,9 @@
-Now: O140 (OpenAI's global uniqueness for smooth isotropic elasticity) had three claims of the paper that no Lean
-statement covered and the scope document did not disclose (the forward problem is well posed; the traction pairing
-does not depend on the extension). All three are now closed outright in Lean from OpenAI's frozen definitions, compiled at
-OpenAI's pin here; the replay that makes it a verdict is queued.
+Now: two OpenAI families moved from "open" to "closed in Lean, replay queued". O140 (global uniqueness in smooth
+isotropic elasticity) had three claims of the paper that no Lean statement covered and the scope document did not
+disclose (the forward problem is well posed; the traction pairing does not depend on the extension): all three are
+closed outright from OpenAI's frozen definitions. O83 (a smooth metric with no local isometric immersion) had no
+reading closed since 2026-12-02 because of a missing manifold-calculus bridge: the bridge is proved and all three
+readers' Theorem A follow from OpenAI's statement. Both compiled at OpenAI's pin here; the replays are queued.
 
 # Run 2026-12-17T1627Z (scheduled)
 
@@ -13,12 +15,15 @@ in `/home/claude/pin`; 2 cores, 7 GB. CI read through `gh api`. Auto mode refuse
 
 **THE RESULT:** part 2/3 (the trust system on AI science it did not produce): on O140 the system found three
 undisclosed coverage gaps on 2026-12-12; this run shows each of them is a consequence of OpenAI's own frozen
-definitions (true and derivable), so the gap is in what OpenAI stated, not in what holds.
+definitions (true and derivable), so the gap is in what OpenAI stated, not in what holds. On O83 a
+"not in Mathlib" blocker that had stopped every reading for two weeks was a 40-line bridge, and all three readings now follow
+from OpenAI's statement.
 
 **What can a scientist now trust without checking it themselves, that they could not before?** That the elasticity
 paper's well-posedness sentence (for every boundary datum there is a unique weak solution) and its claim that the
-traction pairing does not depend on the extension hold, in two independent blind readings of the paper, with
-standard axioms only (locally at OpenAI's pin; the CI replay is pending).
+traction pairing does not depend on the extension hold, in two independent blind readings of the paper; and that
+OpenAI's Lean statement of the isometric-immersion theorem says what three independent blind readings of the paper
+say. Standard axioms only, locally at OpenAI's pin; the CI replays are pending.
 
 **Weakest unchecked step:** O140's remaining three claims are reader C's readings, classed REFUTED-TEXT by the
 2026-12-12 adjudication from a Lean fact (`gap_C_const_not_mem_H1`) plus the paper's text, not by a Lean refutation;
@@ -49,31 +54,47 @@ program-wide unchanged: 252 declarations of the kernel-heavy transcendence modul
    Manifest line O-elasticity gains both modules; replay **50107719003** dispatched (queued behind the leanchecker
    shards). If it PASSES with COVERAGE 7/10, O140 is DONE (statement level): the other three claims are reader C's
    readings, REFUTED-TEXT in the adjudication.
-2. **O105**: the adjudication's own next step, `COVERAGE_ONLY=1 dispatch.sh O-cooklevin O-cooklevin-bin O-coloring-a
+2. **O83 (isometric immersion), blocker fixed and closed 3/3.** The row said "closures blocked": OpenAI states Theorem A
+   with `ContMDiff`/`mfderiv` on the open square as an `Opens` subtype, the readers with `fderiv` on ℝ², and the bridge
+   was missing from Mathlib and could not be checked at OpenAI's pin then (the pin environment script came six hours
+   later). `runs/2026-12-17T1627Z/O/isometric/OpensBridge.lean` (`Closure.IsometricBridge`): `mfderiv_restrict` (the
+   `mfderiv` of `fun y : U => f y` is `fderiv f` for `f` `C^∞` on the open `U`; from `MDifferentiableAt.mfderiv` and
+   `chartAt_subtype_val_symm_eventuallyEq`), `contMDiff_restrict`, `ext_smooth`, and `frozen_fderiv` (the frozen
+   theorem restated with `fderiv` on the square); standard axioms. `Closure.lean` (`Closure.Isometric`): one generic
+   transport along a linear change of coordinates, then `closure_A_reading_theoremA`, `closure_B_readingTheoremA`,
+   `closure_C_reading_theorem_A` (both sentences each; reader C's target `Fin 3 → ℝ` with the dot product); they rest
+   only on the frozen theorem's `sorry`, which the replay replaces. About 40 minutes. Manifest line O-isometric gains
+   both modules; replay **50114137096**. The row's remaining item: the corollary on the metric's Taylor jet at the origin (no Lean statement, scope
+   document 334 silent; undisclosed, minor).
+3. **O105**: the adjudication's own next step, `COVERAGE_ONLY=1 dispatch.sh O-cooklevin O-cooklevin-bin O-coloring-a
    O-coloring-b`, had never been run; dispatched as **50107855531**.
-3. **Closure-queue rows that the per-claim gate never saw (annex LIV).** Of the 68 CLOSURE QUEUE rows, 51 had no
+4. **Closure-queue rows that the per-claim gate never saw (annex LIV).** Of the 68 CLOSURE QUEUE rows, 51 had no
    per-claim Lean gate line on any of their lines in the latest audit (`runs/2026-12-12T0628Z/audit/done_audit.txt`):
    their latest replays predate the gate, and the 2026-12-12 coverage sweeps re-checked DONE rows only. Their "open"
    items are hand-written and two weeks old. Dispatched one coverage-only batch over the 63 lines with readings of
    those families: **50108226397** (queued). `done_audit.py` now flags such rows (`NOTDONE-NOGATE`) and prints the
    dispatch command, so no audit misses them again.
-4. `who_closes.sh`: its message held `_of` in backticks inside double quotes, so bash ran `_of` as a command and
-   printed an empty name on every hit; fixed. Its hits are by claim name across families (O-brenier also has a
-   `ReaderB.readingExistsUnique`): the printed manifest line must be checked.
+5. `who_closes.sh`: its message held `_of` in backticks inside double quotes, so bash ran `_of` as a command and
+   showed an empty name on every hit; fixed. Its hits are by claim name across families (O-brenier also has a
+   `ReaderB.readingExistsUnique`): the manifest line it names must be checked.
 
 ## Measure
-O140's Lean coverage: 4/10 on CI → 7/10 expected (all three UNDISCLOSED claims closed; CI pending). Closure-queue rows
+O140's Lean coverage: 4/10 on CI → 7/10 expected (all three UNDISCLOSED claims closed; CI pending). O83: 0/3 → 3/3
+expected; one "not in Mathlib" blocker of EXTERNAL_BLOCKERS fixed. Closure-queue rows
 with a per-claim gate result: 17/68 → up to 68/68 once 50108226397 finishes.
 
 ## Next
 1. Read 50107719003 (O-elasticity): replay PASSED, COVERAGE 7/10, the two new modules with 0 non-standard axioms, then
    leanchecker; if so write O140 DONE (statement level) and message Alexander only if the protocol asks (a DONE on a
    coverage closure is not a finding).
-2. Read 50107855531 (O105 coverage) and 50108226397 (51 rows): run `done_audit.py` (it finds coverage-only runs
+2. Read 50114137096 (O-isometric): replay PASSED, COVERAGE 3/3, the two modules with 0 non-standard axioms beyond the
+   replaced frozen `sorry`; then write O83's verdict (NOT DONE only on the undisclosed flat-jet corollary, unless the
+   scope document or index says otherwise: run `family_map.py` for the family first).
+3. Read 50107855531 (O105 coverage) and 50108226397 (51 rows): run `done_audit.py` (it finds coverage-only runs
    itself), then per row: closed by the gate → re-check the row's other items; open claims → classify
    (disclosed/undisclosed/refuted/closable) as the 2026-12-12 adjudications did.
-3. STATE's step (1), unchanged: the leanchecker second attempts 50088862016, 50088880776, 50088900527.
-4. Lead, not checked: O125's reader B reading of Corollary 1.2 was judged "not CLOSABLE" because building the
+4. STATE's step (1), unchanged: the leanchecker second attempts 50088862016, 50088880776, 50088900527.
+5. Lead, not checked: O125's reader B reading of Corollary 1.2 was judged "not CLOSABLE" because building the
    harmonic replacement needs existence for the weak Dirichlet problem (Lax–Milgram plus Poincaré), "not in Mathlib";
    the elasticity files now in this repository prove both for the vector case on any bounded domain, and the scalar
    case is simpler. Readers A and C (CLOSABLE, est. 1,500-2,500 lines each) need scaling and gluing of `H¹` functions.
