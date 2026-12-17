@@ -454,9 +454,230 @@ theorem closure_B_cor12_not_spectrahedral : type_of% @ReaderB.reading_cor12_not_
 theorem closure_A_cor_1_2 : type_of% @ReaderA.reading_cor_1_2 :=
   closure_A_cor_1_2_of detX_divides sameCone
 
+/-! ### 7. The abstract (readers A and B): transport along `Idx ≃ Fin 23` -/
+
+section TransportA
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem restrictLine_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e x : κ → ℝ) :
+    ReaderA.restrictLine (MvPolynomial.rename σ q) e x = ReaderA.restrictLine q (e ∘ σ) (x ∘ σ) := by
+  rw [ReaderA.restrictLine, ReaderA.restrictLine, MvPolynomial.aeval_rename]
+  rfl
+
+theorem mem_hypCone_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e x : κ → ℝ) :
+    x ∈ ReaderA.hypCone (MvPolynomial.rename σ q) e ↔ x ∘ σ ∈ ReaderA.hypCone q (e ∘ σ) := by
+  show (∀ t, _ → _) ↔ (∀ t, _ → _)
+  rw [restrictLine_rename]
+
+theorem isHyperbolicA_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e : ι → ℝ)
+    (h : ReaderA.IsHyperbolic q e) : ReaderA.IsHyperbolic (MvPolynomial.rename σ q) (e ∘ σ.symm) := by
+  obtain ⟨d, hd, hhom, he, hroots⟩ := h
+  have hee : (e ∘ σ.symm) ∘ σ = e := by funext i; simp
+  refine ⟨d, hd, hhom.rename_isHomogeneous, ?_, fun x z hz => ?_⟩
+  · rw [MvPolynomial.eval_rename, hee]; exact he
+  · rw [restrictLine_rename, hee] at hz; exact hroots _ z hz
+
+theorem notSpecA_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e : ι → ℝ)
+    (h : ¬ ReaderA.IsSpectrahedral (ReaderA.hypCone q e)) :
+    ¬ ReaderA.IsSpectrahedral (ReaderA.hypCone (MvPolynomial.rename σ q) (e ∘ σ.symm)) := by
+  rintro ⟨N, hN, A, hA, hK⟩
+  apply h
+  refine ⟨N, hN, fun j => A (σ j), fun j => hA _, ?_⟩
+  ext x
+  have hee : (e ∘ σ.symm) ∘ σ = e := by funext i; simp
+  have hx : (x ∘ σ.symm) ∘ σ = x := by funext i; simp
+  have h1 := mem_hypCone_rename σ q (e ∘ σ.symm) (x ∘ σ.symm)
+  rw [hee, hx, hK] at h1
+  rw [← h1, Set.mem_setOf_eq, Set.mem_setOf_eq]
+  have hsum : ∑ i, (x ∘ σ.symm) i • A i = ∑ j, x j • A (σ j) := by
+    rw [← Equiv.sum_comp σ]; simp
+  rw [hsum]
+
+end TransportA
+
+theorem card_idxA : Fintype.card ReaderA.Idx = 23 := by decide
+
+/-- Reader A, the abstract: closed (Corollary 1.2 moved to `Fin 23`). -/
+theorem closure_A_abstract : type_of% @ReaderA.reading_abstract := by
+  obtain ⟨q, -, hhom, hhyp, -, -, hns⟩ := closure_A_cor_1_2
+  let σ : ReaderA.Idx ≃ Fin 23 := Fintype.equivFinOfCardEq card_idxA
+  exact ⟨MvPolynomial.rename σ q, hhom.rename_isHomogeneous, ReaderA.ePt ∘ σ.symm,
+    isHyperbolicA_rename σ q _ hhyp, notSpecA_rename σ q _ hns⟩
+
+section TransportB
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+theorem rootPoly_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e x : κ → ℝ) :
+    ReaderB.rootPoly (MvPolynomial.rename σ q) e x = ReaderB.rootPoly q (e ∘ σ) (x ∘ σ) := by
+  rw [ReaderB.rootPoly, ReaderB.rootPoly, MvPolynomial.aeval_rename]
+  rfl
+
+theorem isHyperbolicB_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (d : ℕ) (e : ι → ℝ)
+    (h : ReaderB.IsHyperbolic q d e) :
+    ReaderB.IsHyperbolic (MvPolynomial.rename σ q) d (e ∘ σ.symm) := by
+  obtain ⟨hd, hhom, he, hs⟩ := h
+  have hee : (e ∘ σ.symm) ∘ σ = e := by funext i; simp
+  refine ⟨hd, hhom.rename_isHomogeneous, ?_, fun x => ?_⟩
+  · rw [MvPolynomial.eval_rename, hee]; exact he
+  · rw [rootPoly_rename, hee]; exact hs _
+
+theorem notSpecB_rename (σ : ι ≃ κ) (q : MvPolynomial ι ℝ) (e : ι → ℝ)
+    (h : ∀ N : ℕ, 1 ≤ N → ∀ L : (ι → ℝ) →ₗ[ℝ] Matrix (Fin N) (Fin N) ℝ,
+      (∀ x, (L x).IsSymm) → ReaderB.closedCone q e ≠ {x | (L x).PosSemidef}) :
+    ¬ ReaderB.IsSpectrahedral (ReaderB.closedCone (MvPolynomial.rename σ q) (e ∘ σ.symm)) := by
+  rintro ⟨N, hN, L, hL, hK⟩
+  refine h N hN (L ∘ₗ LinearMap.funLeft ℝ ℝ σ.symm) (fun x => hL _) ?_
+  ext x
+  have hee : (e ∘ σ.symm) ∘ σ = e := by funext i; simp
+  have hx : (x ∘ σ.symm) ∘ σ = x := by funext i; simp
+  have h1 : x ∘ σ.symm ∈ ReaderB.closedCone (MvPolynomial.rename σ q) (e ∘ σ.symm) ↔
+      x ∈ ReaderB.closedCone q e := by
+    show (∀ t ∈ _, _) ↔ (∀ t ∈ _, _)
+    rw [rootPoly_rename, hee, hx]
+  rw [← h1, hK]
+  rfl
+
+end TransportB
+
+theorem card_amb : Fintype.card ReaderB.Amb = 23 := by decide
+
+/-- Reader B, the abstract: closed. -/
+theorem closure_B_abstract : type_of% @ReaderB.reading_abstract := by
+  obtain ⟨Q, hQ, -⟩ := closure_B_cor12_exists_homogeneous
+  let σ : ReaderB.Amb ≃ Fin 23 := Fintype.equivFinOfCardEq card_amb
+  exact ⟨MvPolynomial.rename σ Q, ReaderB.eAmb ∘ σ.symm,
+    isHyperbolicB_rename σ Q 16 _ (closure_B_cor12_hyperbolic Q hQ),
+    notSpecB_rename σ Q _ (closure_B_cor12_not_spectrahedral Q hQ)⟩
+
+/-! ### 8. Reader C: Corollary 1.2 and the abstract on `VS = Sym⁴ × Sym⁴ × ℝ³` -/
+
+/-- Reader C's point in reader A's coordinates. -/
+def wA (v : ReaderC.VS) : ReaderA.Idx → ℝ := coordinates (SC v) ∘ eA.symm
+
+theorem wA_lin (t : ℝ) (v w : ReaderC.VS) : wA (t • v - w) = fun i => t * wA v i - wA w i := by
+  funext i
+  show coordL (SC (t • v - w)) (eA.symm i) = _
+  rw [SC_sub, SC_smul, map_sub, map_smul]
+  rfl
+
+theorem wA_eVec : wA ReaderC.eVec = ReaderA.ePt := by
+  funext i
+  show coordinates basePoint (eA.symm i) = _
+  rw [← ePt_comp, Equiv.apply_symm_apply]
+
+theorem wA_line (t : ℝ) (v : ReaderC.VS) :
+    wA (t • ReaderC.eVec - v) = fun i => ReaderA.ePt i * t - wA v i := by
+  rw [wA_lin, wA_eVec]; funext i; ring
+
+theorem eval_pPoly_wA (v : ReaderC.VS) : MvPolynomial.eval (wA v) ReaderA.pPoly = ReaderC.pFun v := by
+  rw [pPoly_eq, MvPolynomial.eval_rename, pFun_eq]
+  refine congrArg (fun f => MvPolynomial.eval f polynomial) (funext fun i => ?_)
+  simp [wA]
+
+theorem Xof_wA (v : ReaderC.VS) : ReaderB.Xof (wA v) = (v.1 : Mat 4 ℝ) := by
+  have h : ReaderB.Xof (wA v) = symmetricCoordinates (fun ij => (v.1 : Mat 4 ℝ) ij.1.1 ij.1.2) := rfl
+  rw [h, symmetricCoordinates_of_symm _ v.1.2]
+
+/-- The quotient `q` (any polynomial with `p = det X · q`; it is unique). -/
+noncomputable def qA : MvPolynomial ReaderA.Idx ℝ := Classical.choose detX_divides
+
+theorem hqA : ReaderA.pPoly = ReaderA.detX * qA := Classical.choose_spec detX_divides
+
+/-- Reader C's `q`: `q` at the coordinates of the point. -/
+noncomputable def qC (v : ReaderC.VS) : ℝ := MvPolynomial.eval (wA v) qA
+
+theorem qC_extends (v : ReaderC.VS) (hv : (v.1 : Mat 4 ℝ).det ≠ 0) :
+    qC v = ReaderC.pFun v / (v.1 : Mat 4 ℝ).det := by
+  rw [← eval_pPoly_wA, hqA, map_mul, eval_detX, Xof_wA]
+  unfold qC
+  field_simp
+
+theorem qC_homogeneous : ReaderC.IsHomogeneousOfDegree qC 16 := by
+  intro c v
+  have : wA (c • v) = c • wA v := by
+    funext i
+    show coordL (SC (c • v)) (eA.symm i) = c * coordL (SC v) (eA.symm i)
+    rw [SC_smul, map_smul]
+    rfl
+  unfold qC
+  rw [this]
+  exact eval_smul_of_isHomogeneous (quotient_props qA hqA).1 c _
+
+theorem qC_polynomial_in_23 : ReaderC.IsPolynomialFunctionIn 23 qC := by
+  refine ⟨vsCoord.trans (LinearEquiv.funCongrLeft ℝ ℝ eF.symm),
+    MvPolynomial.rename (eF ∘ eA.symm) qA, fun v => ?_⟩
+  rw [MvPolynomial.eval_rename]
+  unfold qC
+  refine congrArg (fun f => MvPolynomial.eval f qA) (funext fun i => ?_)
+  show coordinates (SC v) (eA.symm i) = coordinates (SC v) (eF.symm (eF (eA.symm i)))
+  rw [Equiv.symm_apply_apply]
+
+theorem qC_eVec : qC ReaderC.eVec = 1 := by
+  unfold qC; rw [wA_eVec]; exact (quotient_props qA hqA).2.1
+
+theorem qC_line (v : ReaderC.VS) (t : ℝ) :
+    (ReaderA.restrictLine qA ReaderA.ePt (wA v)).eval t = qC (t • ReaderC.eVec - v) := by
+  rw [eval_restrictLine]; unfold qC; rw [wA_line]
+
+theorem pFun_line' (v : ReaderC.VS) (t : ℝ) :
+    (ReaderA.restrictLine ReaderA.pPoly ReaderA.ePt (wA v)).eval t =
+      ReaderC.pFun (t • ReaderC.eVec - v) := by
+  rw [eval_restrictLine, ← eval_pPoly_wA, wA_line]
+
+theorem qC_hyperbolic : ReaderC.IsHyperbolic qC 16 ReaderC.eVec := by
+  refine ⟨by norm_num, qC_homogeneous, ⟨23, qC_polynomial_in_23⟩, by rw [qC_eVec]; exact one_ne_zero,
+    fun v => ⟨ReaderA.restrictLine qA ReaderA.ePt (wA v), qC_line v, fun z hz => ?_⟩⟩
+  rw [Polynomial.eval_map, ← Polynomial.aeval_def] at hz
+  exact quotient_hyperbolic qA hqA (wA v) z hz
+
+/-- Reader C's cone through a real-rooted polynomial on reader A's coordinates. -/
+theorem mem_HypCone_iff' (g : ReaderC.VS → ℝ) (f : MvPolynomial ReaderA.Idx ℝ) (v : ReaderC.VS)
+    (hg : ∀ t, (ReaderA.restrictLine f ReaderA.ePt (wA v)).eval t = g (t • ReaderC.eVec - v))
+    (hreal : ∀ z : ℂ, Polynomial.aeval z (ReaderA.restrictLine f ReaderA.ePt (wA v)) = 0 →
+      z.im = 0) :
+    v ∈ ReaderC.HypCone g ReaderC.eVec ↔ wA v ∈ ReaderA.hypCone f ReaderA.ePt := by
+  constructor
+  · rintro ⟨U, hU, hroots⟩ t ht
+    have hUe : U = ReaderA.restrictLine f ReaderA.ePt (wA v) :=
+      Polynomial.funext fun t => by rw [hU t, hg]
+    subst hUe
+    have := hroots (algebraMap ℝ ℂ t) (by
+      rw [Polynomial.eval_map, ← Polynomial.aeval_def,
+        Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval, ht, map_zero])
+    simpa using this
+  · intro h
+    refine ⟨ReaderA.restrictLine f ReaderA.ePt (wA v), hg, fun z hz => ?_⟩
+    rw [Polynomial.eval_map, ← Polynomial.aeval_def] at hz
+    have him := hreal z hz
+    have hz' : z = algebraMap ℝ ℂ z.re := Complex.ext (by simp) (by simp [him])
+    rw [hz', Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval] at hz
+    exact h z.re ((algebraMap ℝ ℂ).injective (by rw [hz, map_zero]))
+
+theorem HypCone_qC : ReaderC.HypCone qC ReaderC.eVec = ReaderC.HypCone ReaderC.pFun ReaderC.eVec := by
+  ext v
+  rw [mem_HypCone_iff' qC qA v (qC_line v) (quotient_hyperbolic qA hqA (wA v)),
+    mem_HypCone_iff' ReaderC.pFun ReaderA.pPoly v (pFun_line' v)
+      (fun z hz => by rw [restrictA] at hz; exact lineP_real _ z hz),
+    sameCone qA hqA]
+  rfl
+
+/-- Reader C, Corollary 1.2: closed. -/
+theorem closure_C_cor1_2 : type_of% @ReaderC.reading_cor1_2 :=
+  ⟨qC, qC_extends, qC_homogeneous, qC_hyperbolic, qC_eVec, HypCone_qC,
+    by rw [HypCone_qC]; exact closure_C_not_spectrahedral_cone⟩
+
+/-- Reader C, the abstract: closed. -/
+theorem closure_C_abstract : type_of% @ReaderC.reading_abstract :=
+  ⟨qC, qC_polynomial_in_23, qC_homogeneous, ReaderC.eVec, qC_hyperbolic,
+    by rw [HypCone_qC]; exact closure_C_not_spectrahedral_cone⟩
+
 end HyperbolicSameCone
 
 #print axioms HyperbolicSameCone.sameCone
 #print axioms HyperbolicSameCone.closure_B_cor12_same_cone
 #print axioms HyperbolicSameCone.closure_B_cor12_not_spectrahedral
 #print axioms HyperbolicSameCone.closure_A_cor_1_2
+#print axioms HyperbolicSameCone.closure_A_abstract
+#print axioms HyperbolicSameCone.closure_B_abstract
+#print axioms HyperbolicSameCone.closure_C_cor1_2
+#print axioms HyperbolicSameCone.closure_C_abstract
