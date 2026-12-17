@@ -31,7 +31,8 @@ FIELD = re.compile(r"(?m)^  ([^\s:]+)\s*:")
 def main(files):
     heads = {l.strip().split(".")[-1] for l in (ROOT / "scripts/trust/headlines.txt").read_text().splitlines()
              if l.strip() and not l.startswith("#")}
-    records = "\n".join((ROOT / f).read_text(encoding="utf-8") for f in ("STATE.md", "FINDINGS.md"))
+    # run 2026-12-17T1027Z (annex LIV): STATE_HISTORY.md holds STATE.md's older content, moved verbatim
+    records = "\n".join((ROOT / f).read_text(encoding="utf-8") for f in ("STATE.md", "STATE_HISTORY.md", "FINDINGS.md"))
     cited = set(re.findall(r"`([^`\s]+)`", records))
     problems = []
     for f in files:
@@ -54,7 +55,7 @@ def main(files):
             full = f"{ns}.{n}" if ns else n
             hits = sorted(c for c in cited if full == c or full.endswith("." + c))
             if hits:
-                problems.append(f"{f}: theorem {full} is cited in STATE.md/FINDINGS.md as {hits} "
+                problems.append(f"{f}: theorem {full} is cited in STATE.md/STATE_HISTORY.md/FINDINGS.md as {hits} "
                                 f"(StatementDeps: a cited Checked theorem must be a headline; cite a file path, or rename)")
     for x in problems:
         print(x)

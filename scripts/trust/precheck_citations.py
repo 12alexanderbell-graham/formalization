@@ -46,7 +46,9 @@ heads = [l.strip() for l in open('scripts/trust/headlines.txt', encoding='utf-8'
          if l.strip() and not l.startswith('#')]
 def is_head(t):
     return any(t == h or t.endswith('.' + h) or h.endswith('.' + t.split('.')[-1]) and (t == h or h.endswith('.' + t) or t.endswith('.' + h)) for h in heads)
-text = open('STATE.md', encoding='utf-8').read() + '\n' + open('FINDINGS.md', encoding='utf-8').read()
+# run 2026-12-17T1027Z (annex LIV): STATE_HISTORY.md holds STATE.md's older content, moved verbatim (as StatementDeps)
+text = (open('STATE.md', encoding='utf-8').read() + '\n' + open('FINDINGS.md', encoding='utf-8').read() + '\n'
+        + open('STATE_HISTORY.md', encoding='utf-8').read())
 toks = [t for i, t in enumerate(text.split('`')) if i % 2 == 1 and t and ' ' not in t]
 bad = set()
 for t in toks:
@@ -96,7 +98,7 @@ bad -= PURE
 # theorem there is a checked blind-reading agreement or a blocking error; run 1828Z's generated Printed lines cite them)
 bad = {n for n in bad if not n.startswith('Checked.Trust.Transcriptions.')}
 for n in sorted(bad):
-    print(f'suspected: STATE.md/FINDINGS.md cite {n}, which is not in scripts/trust/headlines.txt')
+    print(f'suspected: STATE.md/STATE_HISTORY.md/FINDINGS.md cite {n}, which is not in scripts/trust/headlines.txt')
 print(f'precheck_citations: {len(bad)} suspected')
 # Records commits also break the status-line rule (check_status_lines S1-S3 reads STATE.md against CLAIMS.md):
 # 1727c31 (run 2026-11-11T2228Z) put 'global' into a STATE status line and turned the checked job's trust step

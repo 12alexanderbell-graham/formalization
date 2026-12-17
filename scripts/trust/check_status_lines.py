@@ -23,6 +23,9 @@ S2 (run 2026-11-07T1428Z, after judging blind red team R d05 on main — not bli
     citations were genuine. Since blind red team S d04 (read, not blind): also precise…, non-… ("radial or
     non-radial"), arbitrary, generic, independent.
 
+Files: STATE.md and, since run 2026-12-17T1027Z (annex LIV), STATE_HISTORY.md (STATE.md's older content, moved there
+verbatim); errors name the file and its line.
+
 Limits: a deny-list (a claim-changing word outside NARROW still passes); words outside the bold status (a bullet can still say "CI green" falsely: the CI run ID it cites is the
 evidence a reader can follow), other files (README.md, run records), statuses other than PROVED.
 """
@@ -32,6 +35,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# run 2026-12-17T1027Z (annex LIV): STATE.md's older content moved verbatim to STATE_HISTORY.md; both are read
+FILES = ("STATE.md", "STATE_HISTORY.md")
 
 NARROW = re.compile(r"(?i)^(?:unique\w*|exactly|only|sole\w*|none|nothing|settle\w*|solved|resolved|regardless|"
                     r"whatever|whichever|irrespective\w*|or-not|sharp\w*|optimal\w*|best|tight\w*|global\w*|"
@@ -60,7 +65,9 @@ def main():
     heads = {l.strip() for l in (ROOT / "scripts/trust/headlines.txt").read_text(encoding="utf-8").splitlines()
              if l.strip() and not l.startswith("#")}
     errors = []
-    for i, line in enumerate((ROOT / "STATE.md").read_text(encoding="utf-8").splitlines(), 1):
+    lines = [(f, i, line) for f in FILES
+             for i, line in enumerate((ROOT / f).read_text(encoding="utf-8").splitlines(), 1)]
+    for f, i, line in lines:
         # any leading bold status that claims a check (since blind red team Q d01: "**Machine-checked, promoted to
         # Checked and AUDITED**" over Work-only names avoided the PROVED shape)
         m = re.match(r"\s*[-*]\s+\*\*([^*]*(?:PROVED|[Cc]hecked|[Pp]romot|[Vv]erified|[Cc]ertified|CI\s+green)[^*]*)\*\*", line)
@@ -73,17 +80,17 @@ def main():
         checked = [n for n in names if n.startswith("Checked.")]
         paths = [q for q in re.findall(r"`(Checked/[A-Za-z0-9_/]+\.lean)`", line) if (ROOT / q).exists()]
         if not checked and not paths:
-            errors.append(f"S1: STATE.md:{i}: status '{status}' (PROVED means a Checked headline with green CI) cites no "
+            errors.append(f"S1: {f}:{i}: status '{status}' (PROVED means a Checked headline with green CI) cites no "
                           f"`Checked.…` headline or `Checked/…` module" + (f"; it cites {names[0]}" if names else ""))
             continue
         if names and names[0].startswith("Work.") and line.find("`" + names[0]) < min(
                 [line.find(x) for x in ["`Checked." , "`Checked/"] if line.find(x) >= 0] or [len(line)]):
-            errors.append(f"S1: STATE.md:{i}: status '{status}' cites {names[0]} before any Checked headline or module")
+            errors.append(f"S1: {f}:{i}: status '{status}' cites {names[0]} before any Checked headline or module")
         if checked and not paths and not any(n == h or n.endswith("." + h) for n in checked for h in heads):
-            errors.append(f"S1: STATE.md:{i}: status '{status}': none of {', '.join(checked)} is a registered headline")
+            errors.append(f"S1: {f}:{i}: status '{status}': none of {', '.join(checked)} is a registered headline")
         bad = s2_words(line, heads)
         if bad:
-            errors.append(f"S2: STATE.md:{i}: status '{status}' says {', '.join(repr(b) for b in bad)}, which the generated "
+            errors.append(f"S2: {f}:{i}: status '{status}' says {', '.join(repr(b) for b in bad)}, which the generated "
                           f"claims of the headlines it cites do not contain (CLAIMS.md): a status line may not claim more "
                           f"than its headlines")
     for e in errors:

@@ -9,7 +9,7 @@ had classified since. They rejected it by the banner, but each such line teaches
 stale, and nobody's job was to come back to them (the same pattern as the pending status headings that
 `check_stale_status.py` closed in run 2026-11-18T2028Z).
 
-Rule S-N1: in STATE.md, README.md and BLUEPRINT.md (the files of `check_headline_mentions.py`; run records are dated
+Rule S-N1: in STATE.md (with STATE_HISTORY.md), README.md and BLUEPRINT.md (the files of `check_headline_mentions.py`; run records are dated
 and not read), inside an OPEN SCOPE, a numbered hypothesis of a headline that `TRUST_MAP.md` classifies
 (NEEDED or REDUNDANT, section 'Hypothesis necessity, per headline') is STALE. A hypothesis is read as
   (a) a backticked headline name followed by a number list (`fs_neg_tenth_monotone_lt` 7; `x` 13/16; `x` 4, 5 and 8;
@@ -40,7 +40,7 @@ each rewrite of an old line is a new line for `check_headline_mentions.py`, so w
 (the template '- **Hypotheses:** each hypothesis of each headline of this section is listed in `TRUST_MAP.md` (per
 headline).' passes).
 
-Usage: check_stale_necessity.py [--measure FILE ...]   (default: the three files; exit 1 on a stale line)
+Usage: check_stale_necessity.py [--measure FILE ...]   (default: the four files; exit 1 on a stale line)
        check_stale_necessity.py --selftest
 """
 import re
@@ -49,7 +49,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TRUST = ROOT / "TRUST_MAP.md"
-FILES = ("STATE.md", "README.md", "BLUEPRINT.md")
+# run 2026-12-17T1027Z (annex LIV): STATE.md's older content moved verbatim to STATE_HISTORY.md, read here too
+FILES = ("STATE.md", "STATE_HISTORY.md", "README.md", "BLUEPRINT.md")
 NUM = r"\d+(?:\s*(?:/|,\s*and|,|and|&|–)\s*\d+)*"
 # open words and scope labels widened after the held-out writer test SN (run 2026-11-20T2028Z: recall 6/16 before)
 OPEN_WORD = re.compile(r"\b(?:open(?!\s+baseline)|unclassified|unresolved|undone|not yet|still to be shown|remaining|classify|settle|"

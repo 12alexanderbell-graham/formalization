@@ -75,7 +75,8 @@ def index_errors() -> list[str]:
     return errs
 
 
-SCANNED = re.compile(r"^(STATE\.md|README\.md|BLUEPRINT\.md|runs/[^/]+/README\.md)$")
+# run 2026-12-17T1027Z (annex LIV): STATE_HISTORY.md (STATE.md's older content, moved verbatim) is scanned too
+SCANNED = re.compile(r"^(STATE\.md|STATE_HISTORY\.md|README\.md|BLUEPRINT\.md|runs/[^/]+/README\.md)$")
 
 
 def mention_errors() -> list[str]:

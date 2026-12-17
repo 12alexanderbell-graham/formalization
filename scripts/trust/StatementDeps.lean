@@ -1062,8 +1062,9 @@ run_cmd do
           errors := errors.push s!"{hn}: hypotheses {us.toList} are never used by the proof: the statement claims less than is proved (drop them)"
   -- records (run 0028Z; red-team defect A07): a Checked theorem cited in STATE.md "Results" must be
   -- a registered headline, so that it is subject to every check above.
-  -- (whole STATE.md and FINDINGS.md: red team C, defect C05 cited one under a new heading)
-  let results := (← IO.FS.readFile "STATE.md") ++ "\n" ++ (← IO.FS.readFile "FINDINGS.md")
+  -- (whole STATE.md and FINDINGS.md: red team C, defect C05 cited one under a new heading; since run
+  -- 2026-12-17T1027Z also STATE_HISTORY.md, which holds STATE.md's older content moved there verbatim)
+  let results := (← IO.FS.readFile "STATE.md") ++ "\n" ++ (← IO.FS.readFile "FINDINGS.md") ++ "\n" ++ (← IO.FS.readFile "STATE_HISTORY.md")
   let headSet : NameSet := heads.foldl (init := {}) fun s h =>
     match resolve cands h with | .ok hn => s.insert hn | .error _ => s
   let toks := (results.splitOn "`").toArray.zipIdx.filterMap fun (t, i) =>

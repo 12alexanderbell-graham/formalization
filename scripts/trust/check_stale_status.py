@@ -8,7 +8,8 @@ three days: main runs green on every job had judged that promotion since 2026-11
 of 7d5b41c), and five such headings (promotions of 2026-11-11 and 2026-11-15) were still standing. Nobody's job was to
 come back to them.
 
-Rule: a level-2 heading of STATE.md carrying the pending template ("PROVED once a main run is green on every job" or
+Rule: a level-2 heading of STATE.md (or of STATE_HISTORY.md, its older content moved verbatim by run
+2026-12-17T1027Z) carrying the pending template ("PROVED once a main run is green on every job" or
 "PROVED once CI is green on every job") is STALE when every registered headline named in backticks in its section
 (heading to the next level-2 heading) entered `scripts/trust/headlines.txt` in a commit that is an ancestor of, or
 equal to, BASE — the newest ancestor of HEAD whose whole workflow run concluded success (`scripts/ci_changes.py`),
@@ -27,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HEADS = "scripts/trust/headlines.txt"
 PENDING = re.compile(r"PROVED once (?:a main run|CI) is green on every job")
+# run 2026-12-17T1027Z (annex LIV): STATE.md's older content moved verbatim to STATE_HISTORY.md; both are read
+FILES = ("STATE.md", "STATE_HISTORY.md")
 
 
 def git(*args):
@@ -127,10 +130,11 @@ def main(argv):
         if h not in cache:
             cache[h] = intro_commit(h)
         return cache[h]
-    text = (ROOT / "STATE.md").read_text(encoding="utf-8")
-    got = findings(text, heads, intro, lambda c: is_ancestor(c, base))
-    for n, head, hs in got:
-        print(f"STATE.md:{n}: STALE pending status: {', '.join(h.split('.')[-1] for h in hs)} entered the registry in "
+    got = [(f, n, head, hs) for f in FILES
+           for n, head, hs in findings((ROOT / f).read_text(encoding="utf-8"), heads, intro,
+                                       lambda c: is_ancestor(c, base))]
+    for f, n, head, hs in got:
+        print(f"{f}:{n}: STALE pending status: {', '.join(h.split('.')[-1] for h in hs)} entered the registry in "
               f"an ancestor of {base[:12]}{f' (run {run})' if run else ''}, whose run is green on every job: write "
               f"'PROVED (CI <run> of <sha>, a descendant, green on every job …)' in the heading. {head[:80]}")
     print(f"check_stale_status (base {base[:12]}): {len(got)} finding(s); {'FAIL' if got else 'ok'}")

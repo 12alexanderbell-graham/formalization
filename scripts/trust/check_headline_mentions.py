@@ -12,7 +12,7 @@ therefore has the opposite default: a NEW line that is about a listed headline i
 in a closed, classified vocabulary and every status word in it sits inside a registered status template, or every
 headline it is about has an open objection registered with this file as its path.
 
-Files: STATE.md, README.md, BLUEPRINT.md and the front page (above the first `## ` heading) of every
+Files: STATE.md, STATE_HISTORY.md, README.md, BLUEPRINT.md and the front page (above the first `## ` heading) of every
   runs/<run>/README.md (run record).
 New line: a line whose normalized text occurs in no scanned file at the base commit (moving a line is not new).
 About H: H's name key (its last name component, or the last component of its Checked module, letters and digits
@@ -146,7 +146,9 @@ def mixed(line):
     return sorted({w for w in re.findall(r"[^\W\d_]+", t)
                    if re.search(r"[a-z]", w) and re.search(r"[^\x00-\x7f]", w) and w not in MIXED_OK})
 
-FILES_FIXED = ["STATE.md", "README.md", "BLUEPRINT.md"]
+# run 2026-12-17T1027Z (annex LIV): STATE.md's older content moved verbatim to STATE_HISTORY.md; a line is new only if
+# its identity occurs in no scanned file at the base, so a line moved between the two files is not new
+FILES_FIXED = ["STATE.md", "STATE_HISTORY.md", "README.md", "BLUEPRINT.md"]
 RUN_README = re.compile(r"^runs/[^/]+/README\.md$")
 
 
@@ -1049,11 +1051,14 @@ M11_LINES = [
 
 
 def selftest():
-    """controls: each defect line, appended under the Gelfand multiplicity section of STATE.md, must be flagged;
-    each correct line must pass"""
+    """controls: each defect line, appended under the Gelfand multiplicity section of STATE.md (since run
+    2026-12-17T1027Z: of STATE_HISTORY.md, where that section moved verbatim), must be flagged; each correct line must
+    pass"""
     head = files_at(None)
-    st = head["STATE.md"]
     anchor = "## Mathematics: multiplicity of radial solutions of the Gelfand problem"
+    # the controls insert into whichever of the two files holds the section; neither -> the assert fails (closed)
+    sf = next((p for p in ("STATE.md", "STATE_HISTORY.md") if anchor in head.get(p, "")), "STATE.md")
+    st = head.get(sf, "")
     assert anchor in st, "selftest anchor missing"
 
     def ins(text, line):
@@ -1137,14 +1142,14 @@ def selftest():
     base = dict(head)
     for d in defects:
         new = dict(head)
-        new["STATE.md"] = ins(st, d)
+        new[sf] = ins(st, d)
         e = run(base, new)
         if not e:
             print(f"selftest FAIL: defect passed: {d}")
             fails += 1
     for g in goods:
         new = dict(head)
-        new["STATE.md"] = ins(st, g)
+        new[sf] = ins(st, g)
         e = run(base, new)
         if e:
             print(f"selftest FAIL: correct line flagged: {g}: {e}")
@@ -1156,12 +1161,25 @@ def selftest():
         if not run(base, new):
             print(f"selftest FAIL: defect passed at the end of README.md: {d}")
             fails += 1
+    # run 2026-12-17T1027Z: both STATE files are scanned (the history file is read, not skipped); the same lines
+    # appended at the end of each must be flagged
+    for p in ("STATE.md", "STATE_HISTORY.md"):
+        if p not in head:
+            print(f"selftest FAIL: {p} is not among the scanned files (tracked by git?)")
+            fails += 1
+            continue
+        for d in defects[-6:]:
+            new = dict(head)
+            new[p] = head[p].rstrip("\n") + "\n\n" + d + "\n"
+            if not run(base, new):
+                print(f"selftest FAIL: defect passed at the end of {p}: {d}")
+                fails += 1
     # M3: a registered objection with this file as its path licenses the line
     keys, fulls, _ = headlines()
     full = next(f for f in fulls if f.endswith("gelfand_pde_radial_many_centre"))
     new = dict(head)
-    new["STATE.md"] = ins(st, defects[0])
-    if run(base, new, obj={full: {"STATE.md"}}):
+    new[sf] = ins(st, defects[0])
+    if run(base, new, obj={full: {sf}}):
         print("selftest FAIL: registered objection did not license the line (M3)")
         fails += 1
     # M7 (run 2026-11-19T0828Z): an author-year citation with a surname outside source_surnames.txt fails anywhere in a
@@ -1190,8 +1208,8 @@ def selftest():
             != ["zzquixote"]:
         print("selftest FAIL: M8 vocabulary names")
         fails += 1
-    print(f"check_headline_mentions selftest: {len(defects)} defects, {len(goods)} correct lines, M3, "
-          f"M7 {len(m7_bad)}+{len(m7_good)}; "
+    print(f"check_headline_mentions selftest: {len(defects)} defects, {len(goods)} correct lines (in {sf}), M3, "
+          f"end of STATE.md and STATE_HISTORY.md 6+6, M7 {len(m7_bad)}+{len(m7_good)}; "
           f"{'FAIL' if fails else 'ok'}")
     return 1 if fails else 0
 
@@ -1243,12 +1261,16 @@ def main(argv):
         elif check_stale_status.selftest():
             errors.append("check_stale_status selftest failed")
         heads_reg = check_stale_status.registered()
-        stale = [] if "--no-stale" in argv else check_stale_status.findings((ROOT / "STATE.md").read_text(encoding="utf-8"), heads_reg,
-                                            functools.lru_cache(maxsize=None)(check_stale_status.intro_commit),
-                                            lambda c: check_stale_status.is_ancestor(c, green_base))
-        errors += [f"STATE.md:{n}: STALE pending status (check_stale_status.py): {', '.join(h.split('.')[-1] for h in hs)} "
+        intro_cached = functools.lru_cache(maxsize=None)(check_stale_status.intro_commit)
+        # run 2026-12-17T1027Z: STATE.md and STATE_HISTORY.md (its older content, moved verbatim)
+        stale = [] if "--no-stale" in argv else [
+            (sf, n, hd, hs) for sf in check_stale_status.FILES
+            for n, hd, hs in check_stale_status.findings((ROOT / sf).read_text(encoding="utf-8"), heads_reg,
+                                                         intro_cached,
+                                                         lambda c: check_stale_status.is_ancestor(c, green_base))]
+        errors += [f"{sf}:{n}: STALE pending status (check_stale_status.py): {', '.join(h.split('.')[-1] for h in hs)} "
                    f"entered the registry in an ancestor of the green base {green_base[:12]}: write the judged template "
-                   f"'PROVED (CI <run> of <sha>, a descendant, green on every job …)'" for n, _, hs in stale]
+                   f"'PROVED (CI <run> of <sha>, a descendant, green on every job …)'" for sf, n, _, hs in stale]
         for e in errors:
             print(e)
         print(f"check_headline_mentions (base {base[:12]}): {len(errors)} finding(s); {'FAIL' if errors else 'ok'}")
