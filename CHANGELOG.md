@@ -1819,3 +1819,8 @@
 - Red team (one subagent): a closure proving `False` through a private ill-typed instance of a skipped module (demonstrated), lean4export dropping names silently, control not run on the let-fvar checker, skipKernelTC through outside options, shards skipping; all fixed and tested.
 - Dispatched 50013710990 (O-schanuel) and 50013734008 (O-fourexp, O-cfourexp, O-padicschanuel, O-schdiff).
 - Annex LIV: PROMPT.md 377 KB → 40 KB; 368 older working notes moved verbatim to `PROMPT_NOTES.md`.
+
+## 2026-12-17T1027Z (scheduled; lock holder from 10:30Z)
+- **One-kernel replays**: O-schanuel (replay job; shards running), O-fourexp, O-cfourexp, O-padicschanuel (every leanchecker shard) PASSED-NANODA-ONLY; 7 modules (252 declarations) on nanoda alone; rows O166, O169, O172, O173 still NOT DONE. O-schdiff running.
+- Annex LIV: STATE.md 428 KB → 15 KB, older content verbatim in `STATE_HISTORY.md`; every prose check and `StatementDeps.lean` read both files; planted controls in both.
+- Second kernel for the skipped modules: independent checkers of the Lean Kernel Arena (kefir, leck-kernel, gruszka, tenet) identified; building kefir in the session refused by auto mode, not worked around; open question to Alexander in STATE.md.
