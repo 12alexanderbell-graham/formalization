@@ -54,7 +54,7 @@ alone; and the leanchecker shards of O-fourexp, O-schanuel, O-cfourexp, O-padics
    artifacts of 50013734008 / 50013710990 (expire 2026-12-19 ~10:00Z).
 5. `validation/EXTERNAL_REPLAY_STATUS.md` regenerated over every run (it took ~40 min; 1227Z's 9-minute limit was too
    short); the shard-only re-runs are credited to their original runs as designed.
-6. Lean judge 50066159195 (a363d61): checked job, nanoda 4/4, leanchecker 4/4 PASSED; work job still running at 15:30Z.
+6. Lean judge 50066159195 (a363d61): checked job, nanoda 4/4, leanchecker 4/4 PASSED; work job still running at 15:30Z. The judge of this run's records commit (50089772676, 51cccf9) was still queued at 16:20Z behind the leanchecker shards (three runs of up to 8 shards each fill the runner pool): read it next run.
 
 ## Measure
 Leanchecker failures on outside lines explained by a defect of our own tooling: 23 shard failures (48 module failures) of the
@@ -62,7 +62,7 @@ two one-kernel runs, all reclassified from "runner memory" to "ours, fixed". Pro
 left alive at the start of a second attempt: 6 → 0 (CI 50077866163).
 
 ## Next
-1. Read 50088862016 first (O-fourexp; second attempts from about 16:20Z): in each second attempt, the
+1. Read 50088862016 first (O-fourexp; all 8 first attempts timed out and their second attempts were running at 16:19Z, logs not readable until a job ends): in each second attempt, the
    `stop_step_tree` lines (processes found, 0 left), the test's PASS lines (control 1 on the runner now), and per
    failed module whether it is a rejection (exit 1), a timeout (124) or a kill (137 with `oom_kill` count). A module
    that still fails alone after the fix goes to EXTERNAL_BLOCKERS as leanchecker-heavy; then O-schanuel and the three
