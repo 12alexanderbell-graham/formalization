@@ -740,3 +740,14 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O123, family 095: det X divides p, a second proof (run 2026-12-16T2227Z; the first is `runs/2026-12-12T0228Z/O/hypercone/ClosureDetX.lean`)
 - `runs/2026-12-16T2227Z/O/hypercone/DetXDiv.lean`: `det_PhiQ`, `jacobi`, `detX_dvd`. `ClosureB12.lean`: `closure_B_cor12_exists_homogeneous`. On line O-hypercone (49930430055).
+
+## O123, family 095: `SameCone`, Corollary 1.2 and the abstract (run 2026-12-17T0027Z)
+- `runs/2026-12-17T0027Z/O/hypercone/SameCone.lean` (module `Closure.HyperconeSameCone`, line O-hypercone):
+  `qMatrix_psd` (principal minors; `cyclic_cubic_nonneg`, `quadratic_*_nonneg` copied from OpenAI's `FormPositive.lean`),
+  `exists_qMatrix_eq` (Q(y) = RᵀR), `phiQ`, `Gm`, `phi_eq_sum` (Φ_y(M) = Σ Gᵢ M Gᵢᵀ); `Bm`, `Hm`, `BtDB`, `Hm_isHermitian`,
+  `sub_Hm`, `det_sub_Hm` (Schur); `eval_restrictLine`, `linePt`, `Xof_linePt`, `Zof_linePt`, `yof_linePt`, `phi_neg`,
+  `phi_smul`, `eval_q`, `restrictLine_q_eq_charpoly` (q(te − x) = charpoly H(x)); `testVec_quad`, `psd_of_mem_hypCone`;
+  `sameCone`; `closure_A_cor_1_2`, `closure_B_cor12_same_cone`, `closure_B_cor12_not_spectrahedral`; transports
+  `restrictLine_rename`, `isHyperbolicA_rename`, `notSpecA_rename`, `rootPoly_rename`, `isHyperbolicB_rename`,
+  `notSpecB_rename`, `closure_A_abstract`, `closure_B_abstract`; reader C: `wA`, `qA`, `qC`, `qC_*`, `mem_HypCone_iff'`,
+  `HypCone_qC`, `closure_C_cor1_2`, `closure_C_abstract`. CI 49947600235 PASSED, coverage 28/28.

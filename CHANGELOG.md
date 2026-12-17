@@ -1792,3 +1792,8 @@
 - O41, O67: verdicts "NOT DONE: the remaining gap is the disclosed one" (scope documents 157, 161).
 - Annex LIV: `stale_verdicts.py` lists settled disclosed-gap rows apart from the closure queue.
 - O167: O-vojta 49912274849 leanchecker 12/12.
+
+## 2026-12-17T0027Z (scheduled; lock holder from 00:35Z)
+- **O123 DONE (statement level)**: `SameCone` (Λ₊(q, e) = Λ₊(p, e) for q = p/det X) proved without Gårding's convexity: t ↦ q(te − x) is the characteristic polynomial of an explicit real symmetric 16×16 matrix H(x) (Q(y) = RᵀR, Φ_y = Σ Gᵢ·Gᵢᵀ, Schur complement), so X not ⪰ 0 gives a negative root. Seven readings closed (Corollary 1.2 and the abstract, readers A, B, C): `runs/2026-12-17T0027Z/O/hypercone/SameCone.lean`; O-hypercone 49947600235 PASSED, leanchecker 4/4, COVERAGE 28/28.
+- Annex LIV: `build_watchdog` died silently under `set -e` when the last pid of its paused list was gone, leaving lean processes stopped until the 320-min timeout (49873516608, three lines). Fixed (guarded tests, killed pid leaves the list, EXIT trap resumes); `build_watchdog_test.sh` runs it under `set -euo pipefail` and fails on the old code. O-fourexp, O-padicschanuel, O-schdiff re-dispatched (49943768481, 49943790136, 49943812126).
+- O-hypercone 49930430055 leanchecker 4/4 recorded.
