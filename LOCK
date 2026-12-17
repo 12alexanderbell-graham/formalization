@@ -1,2 +1,2 @@
-Run 2026-12-17T1027Z (scheduled), lock holder from 10:30Z (no lock held at start; 0827Z released). Plan: STATE 0827Z next step 1: read one-kernel replays 50013710990, 50013734008; record PASSED-NANODA-ONLY verdicts; then step 2 (STATE.md split with checks). Heartbeat 10:46Z. Remove at end.
-Now: STATE.md split (step 2) (10:46Z)
+Run 2026-12-17T1027Z (scheduled), lock holder from 10:30Z (no lock held at start; 0827Z released). Plan: STATE 0827Z next step 1: read one-kernel replays 50013710990, 50013734008; record PASSED-NANODA-ONLY verdicts; then step 2 (STATE.md split with checks). Heartbeat 11:01Z. Remove at end.
+Now: STATE.md split (step 2) (11:01Z)
