@@ -274,6 +274,9 @@ jobs:
       - name: Stop leftover build processes (before packing)
         if: always()
         run: |
+          # Run 2026-12-17T1427Z (annex LIV): the replay.sh shell itself too (and everything in its cgroup), or its loops
+          # start another lake/lean after the by-name kill (see the leanchecker second attempt; stop_step_tree.sh).
+          sudo bash scripts/external/stop_step_tree.sh || echo "WARNING: stop_step_tree.sh left processes (listed above)"
           pkill -9 -x lake || true; pkill -9 -x lean || true; pkill -9 -x leanchecker || true; pkill -9 -x nanoda || true
           sleep 3
           if pgrep -a -x lean || pgrep -a -x lake; then echo "WARNING: build processes still running"
@@ -468,7 +471,13 @@ jobs:
           # Run 2026-12-09T1228Z (annex LIV): the first attempt's leanchecker processes survive its step timeout
           # (job 148174559797 counted 905/803 modules with three batches running at LC_JOBS=1): kill them first,
           # then resume (replay.sh LC_RESUME: modules the first attempt finished without failure are not re-run).
-          pkill -9 -f 'lc_batch' || true; pkill -9 -x xargs || true; pkill -9 -x leanchecker || true; sleep 3
+          # Run 2026-12-17T1427Z (annex LIV): killing the children by name left the first attempt's replay.sh shell
+          # alive in its one-module retry loop; it started the next module's leanchecker a second later, and its
+          # watchdog killed the second attempt's modules as "parallel" (run 50064969282, O-fourexp shards 3, 6, 8, 14).
+          # stop_step_tree.sh kills everything in the first attempt's cgroup, replay.sh included, and fails if anything
+          # is still alive after 60 s. Its test (an orphaned fake replay.sh, with the old by-name kill as control) after.
+          sudo bash scripts/external/stop_step_tree.sh
+          bash scripts/external/stop_step_tree_test.sh
           echo "leanchecker processes left: $(ps -C leanchecker -o pid= | wc -l)"
           # Run 2026-12-17T1227Z (annex LIV): a first attempt stopped at 42 min may leave a killed leanchecker of 13 GB
           # resident + 10 GB swap still releasing its memory in the same cgroup; O-fourexp shards 3, 6, 8 (run

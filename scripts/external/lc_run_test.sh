@@ -23,22 +23,26 @@ shift; "$t/bin/\$@" & c=\$!; wait \$c
 EOF2
 chmod +x "$t/bin/lake"
 fail=0
+# Run 2026-12-17T1427Z: count this test's own fake leancheckers only. Counting every leanchecker on the machine made
+# the test fail in run 50064969282 on an orphaned first attempt's leanchecker (a real one, not lc_run's): the machine
+# is now cleared and checked by stop_step_tree.sh before this test runs, so this test judges lc_run alone.
+nlc() { pgrep -f "$t/bin/leanchecker" | while read -r p; do ps -o stat= -p "$p" 2>/dev/null; done | grep -vc '^Z'; }
 check() { if [ "$2" = "$3" ]; then echo "PASS: $1: $2"; else echo "FAIL: $1: $2 (expected $3)"; fail=1; fi; }
 # 1. the timeout above leanchecker is SIGKILLed 2 s in: lc_run returns 137 and no leanchecker is left
 out=$(cd "$t" && export PATH="$t/bin:$PATH" LC_SLEEP=60 LC_RC=0 LC_TIMEOUT=100; . ./fns.sh
   ( sleep 2; pkill -9 -x timeout ) & lc_run M 2> err.log; rc=$?; sleep 1
-  echo "$rc $(ps -C leanchecker -o stat= | grep -vc "^Z")"; cat err.log >&2)
+  echo "$rc $(nlc)"; cat err.log >&2)
 check "timeout killed under a running leanchecker (rc, leanchecker left)" "$out" "137 0"
 # 2. positive twin: leanchecker succeeds
 out=$(cd "$t" && export PATH="$t/bin:$PATH" LC_SLEEP=1 LC_RC=0 LC_TIMEOUT=100; . ./fns.sh
-  lc_run M; echo "$? $(ps -C leanchecker -o stat= | grep -vc "^Z")")
+  lc_run M; echo "$? $(nlc)")
 check "leanchecker accepts (rc, leanchecker left)" "$out" "0 0"
 # 3. a rejection still fails
 out=$(cd "$t" && export PATH="$t/bin:$PATH" LC_SLEEP=1 LC_RC=1 LC_TIMEOUT=100; . ./fns.sh
-  lc_run M 2>/dev/null; echo "$? $(ps -C leanchecker -o stat= | grep -vc "^Z")")
+  lc_run M 2>/dev/null; echo "$? $(nlc)")
 check "leanchecker rejects (rc, leanchecker left)" "$out" "1 0"
 # 4. timeout still applies (rc 124)
 out=$(cd "$t" && export PATH="$t/bin:$PATH" LC_SLEEP=60 LC_RC=0 LC_TIMEOUT=2; . ./fns.sh
-  lc_run M 2>/dev/null; echo "$? $(ps -C leanchecker -o stat= | grep -vc "^Z")")
+  lc_run M 2>/dev/null; echo "$? $(nlc)")
 check "time limit (rc, leanchecker left)" "$out" "124 0"
 exit $fail
