@@ -1847,3 +1847,9 @@
 - O105 coverage-only re-check 50107855531 dispatched (the adjudication's own next step, never run).
 - Annex LIV: 51 closure-queue rows had no per-claim Lean gate; coverage-only batch 50108226397 (63 lines); `done_audit.py` flag NOTDONE-NOGATE; `who_closes.sh` backtick bug fixed.
 - Leanchecker second attempts of 1427Z still mostly queued; not read.
+
+## 2026-12-17T1827Z (scheduled; lock holder from 18:35Z)
+- O125: reader A's Corollary 1.2 (localized nonuniqueness, undisclosed in scope document 365) closed outright at OpenAI's pin (`runs/2026-12-17T1827Z/O/conductivity/`, nine modules); O-conductivity replay 50140228474 dispatched. Reader C not attempted; reader B undisclosed.
+- Leanchecker second attempts of O-fourexp (50088862016): 1427Z's fix holds; 8 of 8 finished shards failed on single modules at the 90-minute limit alone (resource; EXTERNAL_BLOCKERS), five shards cut off before the rest of their retry list.
+- Annex LIV: `replay.sh` retries the smallest .olean first and prints the order; `lc_light_first_test.sh` (control: the old order).
+- O105 coverage-only 50107855531 finished (3, 6, 2, 5 of 48 per line); O-thintree coverage-only 50116592907 succeeded; merge per claim pending.
