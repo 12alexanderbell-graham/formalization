@@ -3,7 +3,7 @@
 
   python3 scripts/external/lacks_queue.py [validation/EXTERNAL_O.md]
 
-Prints, per target-O row, each clause that says a theorem is absent from Mathlib ("Mathlib lacks", "not in
+Prints, per target-O row whose verdict is NOT DONE, each clause that says a theorem is absent from Mathlib ("Mathlib lacks", "not in
 Mathlib", "absent from Mathlib", "Mathlib has no", "missing from Mathlib"), with ~160 characters of context.
 
 Why (run 2026-12-17T0227Z, annex LIV): three links filed as blocked because "Mathlib lacks" a theorem were closed
@@ -29,6 +29,11 @@ def main():
     for line in open(path, encoding='utf-8'):
         m = re.match(r'\| (O\d+) ', line)
         if not m:
+            continue
+        # Run 2026-12-17T2027Z (annex LIV): of 23 rows listed, about half were DONE rows whose older text still says
+        # "not in Mathlib" about a gap later closed (O123, O133, O126, O174...). Queue only rows whose verdict is NOT DONE.
+        cols = line.split('|')
+        if len(cols) > 3 and not cols[3].strip().startswith('**NOT DONE'):
             continue
         hits = list(PAT.finditer(line))
         if not hits:
