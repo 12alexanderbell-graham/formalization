@@ -1853,3 +1853,10 @@
 - Leanchecker second attempts of O-fourexp (50088862016): 1427Z's fix holds; 8 of 8 finished shards failed on single modules at the 90-minute limit alone (resource; EXTERNAL_BLOCKERS), five shards cut off before the rest of their retry list.
 - Annex LIV: `replay.sh` retries the smallest .olean first and prints the order; `lc_light_first_test.sh` (control: the old order).
 - O105 coverage-only 50107855531 finished (3, 6, 2, 5 of 48 per line); O-thintree coverage-only 50116592907 succeeded; merge per claim pending.
+
+## 2026-12-17T2027Z (scheduled; lock holder from 20:35Z)
+- O140 DONE (statement level): O-elasticity 50107719003 PASSED (COVERAGE 7/10, leanchecker 4/4).
+- O105 DONE (statement level): coverage-only 50107855531 closes the four open claims on CI's gate (family 10/10).
+- O125: reader C's Corollary 1.2 closed outright at OpenAI's pin (`runs/2026-12-17T2027Z/O/conductivity/`, two modules); replay 50154410268 dispatched.
+- O83: COVERAGE 3/3 in CI; flat-jet corollary not derivable from the frozen statement (EXTERNAL_BLOCKERS).
+- Annex LIV: `heavy_gate.py` in `dispatch.sh` (kernel-heavy runs ≤ 2 active), kernel_skip leanchecker cap 6; `live_runs.sh` in `start_run.sh`. Auto mode refused cancelling the three old heavy runs.
