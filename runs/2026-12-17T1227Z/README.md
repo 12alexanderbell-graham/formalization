@@ -79,3 +79,6 @@ refuted in Lean. Reading claims of the queue settled this run: 7.
    compiled with the Lean kernel in the replay build and checked by nanoda). When 50013710990 completes, re-run
    O-schanuel's failed shards the same way (`lc_from_run=50013710990`, `lc_shards=32`, `kernel_skip=true`).
 3. STATE's open question to Alexander (second kernel for the skipped modules) still stands.
+4. `validation/EXTERNAL_REPLAY_STATUS.md` not regenerated: `replay_status.py` (all ~350 runs) did not finish in 9 minutes
+   at 14:23Z; run it with a longer limit (it also exercises the new shard-only-run crediting for 50064969282).
+   Lean judge 50066159195 of a363d61 was still running (checked job) at 14:23Z.
