@@ -78,6 +78,10 @@ python3 scripts/external/lacks_queue.py | tail -1 || true
 # revision and none saw them for six days. MOVED = new commits past every pin; UNTARGETED = Lean projects with no line.
 echo "== outside releases past their pins (new targets: brief, readings, manifest line)"
 timeout 600 python3 scripts/external/release_watch.py || true
+# Run 2026-12-17T2027Z (annex LIV): a run's status stays `queued` while any job waits; run 1827Z read run status and
+# missed two finished replays (O140, O83). Print the finished replay/coverage jobs of every unfinished run.
+echo "== unfinished external.yml runs: jobs already finished (read these, not the run status)"
+timeout 300 scripts/external/live_runs.sh || true
 # Run 2026-12-04T1828Z (annex LIV): lost leanchecker shards (no log, step without conclusion) were re-run by hand each
 # run, one run at a time; re-run every recent run whose only failures are lost shards (superseded runs skipped).
 echo "== lost leanchecker shards (re-run)"

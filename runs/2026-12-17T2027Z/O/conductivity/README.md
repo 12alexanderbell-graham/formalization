@@ -4,7 +4,7 @@
 `OAI.ScalarConductivity.main_nonuniqueness` (through `ConductivityClosure.frozen_reps` and run 1827Z's gluing),
 no named facts, compiled at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b; `/home/claude/pin` from `pin_env.sh`,
 OpenAI clone at 3344da5), after the O-conductivity line's fourteen modules were rebuilt with `compile_closure.sh`
-(all exit 0). Two new modules, 434 lines. With reader A's (1827Z), O125's Lean coverage is 11/12 locally; the last
+(all exit 0). Two new modules, 415 lines. With reader A's (1827Z), O125's Lean coverage is 11/12 locally; the last
 claim is reader B's `reading_cor12` (UNDISCLOSED, not closable from the frozen statement: adjudication 2026-12-12).
 
 `#print axioms` at the pin (`Axioms.lean`, which also type-checks `example : type_of% @ReaderC.reading_cor1_2`):
