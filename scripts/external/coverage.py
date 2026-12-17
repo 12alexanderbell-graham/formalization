@@ -41,7 +41,9 @@ def theorems(path):
         m = (re.match(r'\s*theorem\s+([A-Za-z_][\w.\']*)', line)
              or re.match(r'\s*def\s+([A-Za-z_][\w.\']*)\s*:\s*Prop\b', line))
         if m:
-            out.append(['.'.join(ns + [m.group(1)]), line.lstrip().startswith('theorem'), line + '\n',
+            # `theorem t.{u} :` (run 2026-12-17T0227Z, O52 reader A): the name must not keep the `.` before the
+            # universe list, or a universe-polymorphic reading is never matched (closure_mentions strips it too).
+            out.append(['.'.join(ns + [m.group(1).rstrip('.')]), line.lstrip().startswith('theorem'), line + '\n',
                         set().union(*nsvars) if nsvars else set()])
         elif out:
             out[-1][2] += line + '\n'
