@@ -1,4 +1,4 @@
-Now: records written; O-gausssum replays 49963969750 (power) and 49967088059 (power + rational form) running at the end; lock released at the end of the run.
+Now: done; lock released at 04:05Z. O52 DONE (statement level) on CI; O127 17/17 locally, CI 49967088059 running at the end; O62 B/C prepared (admissibility ⇒ library estimate, alphaM bridge).
 
 # Run 2026-12-17T0227Z (scheduled)
 
