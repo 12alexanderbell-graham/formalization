@@ -777,7 +777,7 @@ CFG
     cat ks_names.log
     echo "nanoda: the export includes every declaration of the $(echo $KS | wc -w) modules compiled with the Lean kernel skipped ($(wc -l < ks_names.txt) names): $(echo $KS)"
   fi
-  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt ks_names.txt | sort -u) > export.ndjson || nan_rc=$?
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" $KS -- $(cat target_names.txt ks_names.txt | sort -u) > export.ndjson || nan_rc=$?
   [ "$nan_rc" = 0 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: lean4export (exit $nan_rc$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
   # Run 2026-12-09T0428Z (annex LIV): O-laughlin-fock and O-laughlin-planar (1,676-file library) passed match and axioms
   # and then lost nanoda to the fixed 45-minute timeout (exit 124, run 48233261443) with 13 GB free, while the step had

@@ -19,3 +19,4 @@ Planted control (`scripts/external/kernel_skip_control.sh`): run with the real n
 nanoda: FAIL (rejects the well-typed Ctl.good); with `/bin/true`: FAIL (accepts Ctl.bad). Before this run's fix the
 control, called by replay.sh with a relative nanoda.json, read an empty config and "passed" because nanoda failed to
 parse it (the first testA, replaced); the Ctl.good acceptance check found it.
+| testG | as testD, after the export was changed to import the skipped modules too (`lean4export "$SOL" $KS -- …`, so a skipped module outside the solution's own imports can be exported) | PASSED-NANODA-ONLY | as expected (a first try had Good finish with the kernel in 2 s before the 2 s sampler saw it above 1 MB: then it is kernel-checked, and the line said "no module needed the skip", which was true) |
