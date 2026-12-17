@@ -67,6 +67,18 @@ theorem B_estimate {C : ℝ} (hC : ReaderB.UniformCommutatorConstant.{u} C) (P :
       _ ≤ C * scalarCommutatorNorm P Y * ‖matrixOperator X‖ := by
           gcongr; exact gP_le_scalar P Y
 
+theorem B_alphaM_eq (M : VonNeumannAlgebra K) (T : K →L[ℂ] K) :
+    ReaderB.alphaM M T = offDiagonalSeminorm M T := by
+  unfold ReaderB.alphaM offDiagonalSeminorm
+  congr 1
+  ext r
+  constructor
+  · rintro ⟨e, he, hs, hi, rfl⟩
+    exact ⟨⟨e, he, hs, hi⟩, rfl⟩
+  · rintro ⟨⟨e, he, hs, hi⟩, rfl⟩
+    exact ⟨e, he, hs, hi, rfl⟩
+
 end TargetO.KadisonBC
 
 #print axioms TargetO.KadisonBC.B_estimate
+#print axioms TargetO.KadisonBC.B_alphaM_eq
