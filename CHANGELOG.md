@@ -1833,3 +1833,9 @@
 - Blockers: the retry defect (ours, fixed, re-run pending) and seven O-schanuel modules too large for leanchecker on the runner.
 - DONE audit over every row: no new false DONE (flags O44, O52, O155 and six NOT DONE rows already explained in their rows).
 
+
+## 2026-12-17T1427Z (scheduled; lock holder from 14:31Z)
+- Leanchecker second attempts of O-fourexp, O-schanuel, O-cfourexp, O-padicschanuel, O-schdiff were killed by the first attempt's orphaned `replay.sh` (not by the runner, not by OpenAI's proofs): all 23 failed shards of 50013734008 and 50013710990 (48 module failures, exit 137/124 only).
+- Annex LIV: `scripts/external/stop_step_tree.sh` + test (control: the old by-name kill); used in the leanchecker second attempt and the replay job's stop step; confirmed on CI (6 leftover processes → 0). 1227Z's experiment evaluated: negative (its test caught the real cause).
+- Old runs force-cancelled; re-dispatched with the fix: 50088862016, 50088880776, 50088900527. `EXTERNAL_REPLAY_STATUS.md` regenerated over every run.
+- Working note added to PROMPT.md (stop a step's leftovers by cgroup; a diagnosis must explain every observation); oldest note moved to PROMPT_NOTES.md.

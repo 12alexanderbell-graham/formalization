@@ -800,3 +800,6 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-17T1227Z/O/propeller/Sharp.lean` (`Closure.PropellerSharp`, line O-propeller): `absArg_le_iff`, `absArg_lt_iff` (|arg z| ≤ / < π/3 ↔ |im z| ≤ / < √3 re z), `cell0_iff`, `cell1_iff`, `cell2_iff`, `lineSet_null`, `ae_off`, `frozen_mem`, `A_mem`, `A_ae`, `A_partition`, `sharp_A`, `idxB`, `B_real`, `B_mem`, `tau`, `tau_val`, `perm_iff`, `B_ae`, `B_partition`, `sharp_B`. `RefuteC.lean` (`Closure.PropellerRefuteC`): `sectorCell_indep`, `ball_sub_S`, `S_pos`, `refute_C_sharp`.
 - `scripts/external/replay.sh` `lc_run` (process group), `lc_watchdog` (live count); `scripts/external/lc_run_test.sh`; `external.yml` inputs `lc_from_run`, `lc_only_shards`, `run-name`; `scripts/external/replay_status.py` (shard-only runs credited to their source run).
 
+
+## Leanchecker second attempts: stop the first attempt's whole step (run 2026-12-17T1427Z)
+- `scripts/external/stop_step_tree.sh` (kill every process of the earlier step's cgroup `replay-build`, then by name incl. `replay.sh`; exit 1 unless 5 s quiet), `scripts/external/stop_step_tree_test.sh` (orphaned fake `replay.sh`; control: old by-name kill); `external.yml` leanchecker second attempt and replay-job stop step call it; `scripts/external/lc_run_test.sh` counts its own fakes.
