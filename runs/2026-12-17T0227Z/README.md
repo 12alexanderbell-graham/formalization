@@ -59,3 +59,14 @@ replay with the real solution is the binding check and had not finished at the e
 
 ## Not done / next
 STATE.md "Exact next step".
+
+## Added after the records (03:35Z-03:58Z)
+5. **O62, preparation for B's and C's Corollary 1.3** (the 2026-12-12T0628Z/1028Z records: "does not follow from the
+   frozen statements, needs the paper's Arveson argument"): OpenAI's library proves that argument for every
+   `C ≥ 0` with a commutator estimate (`hyperreflexivity_of_spectralSteps_and_arveson`, `arvesonDistanceFormula`,
+   `spectralStepApproximation`, all proved). Written and compiled here (standard axioms):
+   `runs/2026-12-17T0227Z/O/kadison/AdmissibleNonneg.lean` (`admissible_nonneg`, `C_admissible_nonneg`: an admissible
+   constant of B's or C's Theorem 1.2 is `≥ 0`, witness ℓ²(ULift (Fin 2)) with `[E₀₁, E₀₀] ≠ 0`) and `BridgeB.lean`
+   (`B_estimate`: B's admissibility gives the library's `CommutatorEstimate P C` for every `P`). Not on a manifest line:
+   the closure itself must import the library (338 modules in its import closure, not built here). STATE has the
+   one-line closure.
