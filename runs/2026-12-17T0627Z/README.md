@@ -38,7 +38,11 @@ grew past 34 GB in CI without finishing).
    `dispatch.sh` refuses them unless KERNEL_HEAVY_OK=1; `stale_verdicts.py` lists their rows under "KERNEL MEMORY
    (do not re-dispatch)" instead of RE-DISPATCH (tested: O166, O169, O172, O173 moved; `dispatch.sh O-fourexp`
    refused before any push). EXTERNAL_BLOCKERS row rewritten from "tooling (ours), effect pending" to "resource".
-5. Message to Alexander (annex 54.6, L.2): the account change that would let these lines pass with two kernels.
+5. **Planted control for the one-kernel route** (`scripts/external/kernel_skip_control.sh`, `kernel_skip_control/Ctl/Bad.lean`):
+   an ill-typed theorem `Ctl.bad : False := True.intro` added past the elaborator. Locally at the pin: the Lean kernel
+   rejects it, the build with `-Ddebug.skipKernelTC=true` accepts it, nanoda 7aa17cf rejects the export (exit 101);
+   the script FAILs when nanoda is replaced by `true`. Not yet wired into `replay.sh` (STATE next step 2).
+6. Message to Alexander (annex 54.6, L.2): the account change that would let these lines pass with two kernels.
 
 ## Next
 See `STATE.md`.
