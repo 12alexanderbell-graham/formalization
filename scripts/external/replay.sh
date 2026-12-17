@@ -339,11 +339,13 @@ lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout 
   bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$0" lake env leanchecker "$@"' "${LC_RUN_TIMEOUT:-$LC_TIMEOUT}" "$@" & p=$!
   wait "$p" || rc=$?
   if [ "$rc" != 0 ]; then
-    left=$(g=$(pgrep -d, -g "$p" 2>/dev/null) && ps -o pid=,comm=,rss= -p "$g" 2>/dev/null | awk '{printf "%s %s %d MB; ", $1, $2, $3 / 1024}') || left=""
+    left=$(g=$(pgrep -d, -g "$p" 2>/dev/null) && ps -o pid=,stat=,comm=,rss= -p "$g" 2>/dev/null | awk '$2 !~ /^Z/ {printf "%s %s %d MB; ", $1, $3, $4 / 1024}') || left=""
     if [ -n "$left" ]; then
       echo "leanchecker: exit $rc left processes of its group $p running: ${left}killing them" >&2
       kill -9 -- "-$p" 2>/dev/null || true
-      for i in $(seq 1 30); do if pgrep -g "$p" > /dev/null 2>&1; then sleep 1; else break; fi; done
+      for i in $(seq 1 30); do
+        if ps -o stat= -p "$(pgrep -d, -g "$p" 2>/dev/null || echo 0)" 2>/dev/null | grep -qv '^Z'; then sleep 1; else break; fi
+      done
     fi
     if [ -n "${REPLAY_CGROUP:-}" ] && [ -r "$REPLAY_CGROUP/memory.events" ]; then
       echo "leanchecker: exit $rc; cgroup memory.events: $(tr '\n' ' ' < "$REPLAY_CGROUP/memory.events")" >&2
@@ -412,7 +414,9 @@ run_leanchecker() {
       # run means the parallel phase has outgrown RAM: kill the largest, so its batch goes to the one-at-a-time
       # retry (where swap is allowed, since nothing else competes for RAM).
       swap=$(free -m | awk '/^Swap:/{print $3}') || swap=0
-      nlc=$(ps -C leanchecker -o pid= 2>/dev/null | wc -l) || nlc=0
+      # Run 2026-12-17T1227Z: count live processes only; a killed leanchecker whose parent died too stays a zombie
+      # until a subreaper collects it (seen on the hosted runner), and counting it made a lone retry look parallel.
+      nlc=$(ps -C leanchecker -o stat= 2>/dev/null | grep -vc '^Z') || nlc=0
       # Run 2026-12-16T2027Z (annex LIV): a leanchecker process running ALONE (the one-at-a-time retry, or the last
       # batch) is no longer killed for low MemAvailable while swap is free: the retry exists to let it swap, but this
       # watchdog kept running through the retries and killed it at the first pressure, and under the memory cgroup
