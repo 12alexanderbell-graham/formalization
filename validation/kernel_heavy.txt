@@ -19,5 +19,5 @@
 O-fourexp | Deep/Absolute/PPProjective, Deep/Absolute/PPOmegaAction, Deep/Relative/ChartModel | 49943768481 (timed out 320 min, 4758 of 4810 modules built)
 O-padicschanuel | Deep/Absolute/PPOmegaAction, Geo/Katz/Fiber | 49943790136 (timed out 320 min; PPOmegaAction killed at 1.6 GB free swap)
 O-schdiff | Deep/Absolute (paused and running processes, swap free 4 GB) | 49943812126 (timed out 320 min)
-O-schanuel | Deep/Absolute/PPOmegaAction, Deep/Absolute/PPProjective, Geo/Deligne/MixedLog, Geo/Katz/Fiber | 49797288389 (module 12905 of 12924, eight kills)
+O-schanuel | Deep/Absolute/PPOmegaAction, Deep/Absolute/PPProjective, Geo/Deligne/MixedLog, Geo/Katz/Fiber | 49797288389 (module 12905 of 12924, eight kills); 49956887005 (timed out 320 min at 07:36Z, PPOmegaAction 13.1 GB resident alone)
 O-cfourexp | Deep/Absolute/PPOmegaAction (13.1 GB resident, alone, swapping) | 49953503560 (timed out 320 min at 07:10Z)

@@ -26,7 +26,7 @@ grew past 34 GB in CI without finishing).
 1. **O62**: leanchecker of 49978223473 (4 shards) PASSED: reader B's Corollary 1.3 closure is checked on two kernels
    (row O62 updated; still NOT DONE: reader C's corollary at independent universes).
 2. **Replays of 2026-12-17T0027Z read**: O-fourexp 49943768481, O-padicschanuel 49943790136, O-schdiff 49943812126,
-   O-cfourexp 49953503560 all timed out at 320 minutes (step limit) with one lean process of 12.5-13.1 GB resident
+   O-cfourexp 49953503560, O-schanuel 49956887005 all timed out at 320 minutes (step limit) with one lean process of 12.5-13.1 GB resident
    swapping alone (`Deep/Absolute/PPProjective`, `PPOmegaAction`, `Geo/Katz/Fiber`). O-gausssum 49967088059: replay
    PASSED, leanchecker 12 of 20 shards PASSED and 8 running at 07:24Z (row O127 not flipped: next run).
 3. **Diagnosis** (`kernel/README.md`, scripts and traces there): with the Lean kernel skipped (diagnostic only) each
