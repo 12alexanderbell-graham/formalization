@@ -1,0 +1,16 @@
+omega_j2: 0 4 5 2363 10 2414 15 2458 20 2432 25 2661 30 2596 35 3155 40 3618 45 4001 50 4460 55 4768 60 5167 65 5609 70 0  | rc=137 secs=75 peak=65 5609 
+omega_seq: 0 3 5 2226 10 2253 15 2593 20 2251 25 2325 30 2830 35 3501 40 4179 45 4873  | KILLED at cap 4800 MB after 45 s rc=137 secs=46 peak=45 4873 
+omega_nok: 0 4 5 2270 10 2265 15 2290 20 2279  | rc=0 secs=25 peak=15 2290 
+proj_nok: 0 6 5 2328 10 2382  | rc=0 secs=15 peak=10 2382 
+proj_k: 0 6 5 2757 10 3515 15 4231 20 4885  | KILLED at cap 4500 MB after 20 s rc=137 secs=20 peak=20 4885 
+A_before_trunc: 0 4 5 2268 10 2487  | rc=0 secs=15 peak=10 2487 
+C_before_basicCmaps: 0 4 5 2266 10 2365  | rc=0 secs=15 peak=10 2365 
+D_with_trunc: 0 0 5 2262 10 2349 15 2295 20 2290 25 2418 30 3090 35 3790 40 4489 45 5064  | KILLED at cap 4500 MB after 45 s rc=137 secs=45 peak=45 5064 
+E_without_trunc: 0 5 5 2263 10 2403 15 2348 20 2713 25 3463 30 4175 35 4870  | KILLED at cap 4500 MB after 35 s rc=137 secs=35 peak=35 4870 
+Q0: 0 4  | rc=0 secs=5 peak=0 4 
+Q1: 0 10 5 2679 10 3329 15 3962 20 4607  | KILLED at cap 4500 MB after 20 s rc=137 secs=20 peak=20 4607 
+P1: 0 4 5 2787 10 3495 15 4199 20 4919  | KILLED at cap 4500 MB after 20 s rc=137 secs=20 peak=20 4919 
+Fiber_kernel: 0 4 5 2275 10 2811 15 3306 20 3742 25 3948 30 4143 35 4440 40 4755  | KILLED at cap 4500 MB after 40 s rc=137 secs=40 peak=40 4755 
+Fiber_nok: 0 3 5 2184  | rc=0 secs=10 peak=5 2184 
+MixedLog_kernel: 0 3 5 2280 10 3012 15 3435 20 3920 25 4257 30 4521  | KILLED at cap 4500 MB after 30 s rc=137 secs=30 peak=30 4521 
+MixedLog_nok: 0 1 5 2103  | rc=0 secs=10 peak=5 2103 

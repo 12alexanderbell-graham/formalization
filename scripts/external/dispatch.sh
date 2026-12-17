@@ -16,6 +16,16 @@
 set -uo pipefail
 [ $# -ge 1 ] || { echo "usage: $0 <manifest name> [...]"; exit 2; }
 root="$(git rev-parse --show-toplevel)"; cd "$root"
+# Run 2026-12-17T0627Z (annex LIV): O-fourexp, O-padicschanuel, O-schdiff and O-schanuel were dispatched at least
+# five times in two days, 5.5 runner-hours each, and every replay timed out on the same modules: the official Lean
+# kernel needs more than 34 GB for single declarations of OpenAI's Deep/ modules (validation/kernel_heavy.txt has
+# the measurements). A watchdog or swap change cannot fix that. Refuse those lines unless the caller states that
+# the run has the memory (KERNEL_HEAVY_OK=1, e.g. a larger runner).
+for n in "$@"; do
+  if [ "${KERNEL_HEAVY_OK:-0}" != 1 ] && grep -q "^$n |" validation/kernel_heavy.txt 2>/dev/null; then
+    echo "REFUSED: $n is in validation/kernel_heavy.txt (Lean kernel needs more memory than the runner has; KERNEL_HEAVY_OK=1 to override)"; exit 1
+  fi
+done
 repo="$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')"
 for i in 1 2 3; do
   git pull -q --rebase --autostash && git push -q && break  # --autostash: run 2026-12-10T1228Z, a modified status page made every pull refuse

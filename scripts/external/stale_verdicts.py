@@ -76,7 +76,15 @@ def main():
         print('stale_verdicts: input missing, skipped')
         return
     st, by_chal = read_status(a.status), read_manifest(a.manifest)
-    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [], 'CLOSURE QUEUE': [],
+    # Run 2026-12-17T0627Z (annex LIV): lines whose closure the Lean kernel cannot check on the runner
+    # (validation/kernel_heavy.txt) were listed under RE-DISPATCH and re-dispatched five times; list them apart.
+    heavy = set()
+    if os.path.exists('validation/kernel_heavy.txt'):
+        for ln in open('validation/kernel_heavy.txt', encoding='utf-8'):
+            if ln.strip() and not ln.startswith('#') and not ln.startswith('line |'):
+                heavy.add(ln.split(' | ')[0].strip())
+    out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [],
+           'KERNEL MEMORY (do not re-dispatch; validation/kernel_heavy.txt)': [], 'CLOSURE QUEUE': [],
            'SETTLED, DISCLOSED GAP ONLY': []}
     for line in open(a.table, encoding='utf-8'):
         if not re.match(r'^\| O\d+ \|', line):
@@ -95,7 +103,10 @@ def main():
         detail = ', '.join(f'{ln} {s}' for ln, s in stats.items())
         if any(s in ('FAILED', 'PARTIAL') for s in stats.values()):
             if complete(verdict) or re.search(r'replay', verdict[:400]):
-                out['RE-DISPATCH'].append((row, detail, verdict))
+                bad = [ln for ln, s in stats.items() if s in ('FAILED', 'PARTIAL')]
+                key = ('KERNEL MEMORY (do not re-dispatch; validation/kernel_heavy.txt)'
+                       if bad and all(ln in heavy for ln in bad) else 'RE-DISPATCH')
+                out[key].append((row, detail, verdict))
         elif complete(verdict):
             key = 'CANDIDATE DONE' if all(s == 'PASSED' for s in stats.values()) else 'WAITING ON CI'
             out[key].append((row, detail, verdict))
