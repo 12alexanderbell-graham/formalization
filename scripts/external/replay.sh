@@ -429,18 +429,28 @@ run_leanchecker() {
 # still built and checked; only the order in which Lake's processes run changes.
 # Run 2026-12-16T1227Z (annex LIV): heartbeat and kill lines name the module (the .lean argument of the process)
 # instead of the last argument (always --json), so a module too large for the runner can be named from the log.
+# Run 2026-12-17T0027Z (annex LIV): this function runs in a background subshell of a `set -euo pipefail` script, so
+# any unguarded command that returns non-zero ends it SILENTLY. `paused=$(for q in ...; do [ -d /proc/$q ] && echo
+# $q; done)` returned 1 whenever the LAST pid in build_watchdog_paused.txt was gone (a pid this watchdog had just
+# killed, which the kill branch never removed from the file, or one that finished): the watchdog died at once, the
+# lean processes it had paused (SIGSTOP) were never resumed, and Lake waited on them until the 320-minute step
+# timeout. Run 49873516608: O-fourexp, O-padicschanuel and O-schdiff each fell silent right after their last kill
+# (20:03Z, 19:51Z, 20:55Z) and timed out four hours later with "closure build: not built". Now every loop test is an
+# `if`, the kill branch drops the killed pid from the paused list, and an EXIT trap resumes paused processes however
+# the watchdog ends. Test: scripts/external/build_watchdog_test.sh runs the watchdog under `set -euo pipefail`.
 build_watchdog() {
   local n=0 avail pid running paused swapfree
   : > build_watchdog_paused.txt
-  # never leave a paused process behind: Lake would wait for it forever
-  trap 'for q in $(cat build_watchdog_paused.txt 2>/dev/null); do kill -CONT "$q" 2>/dev/null; done; exit 0' TERM INT
+  # never leave a paused process behind: Lake would wait for it forever (EXIT covers an unexpected end too)
+  trap 'for q in $(cat build_watchdog_paused.txt 2>/dev/null); do kill -CONT "$q" 2>/dev/null || true; done' EXIT
+  trap 'exit 0' TERM INT
   while sleep 10; do
     n=$((n + 1))
     avail=$(mem_avail_mb) || avail=999999
     # running = lean processes not stopped (state T), largest RSS first; paused = the ones this watchdog stopped
     # (gate scripts waiting for a slot are bash processes named lean whose arguments name .lean_gate: not counted)
     running=$(ps -C lean -o pid=,rss=,stat=,args= --sort=-rss 2>/dev/null | awk '$3 !~ /^[TZ]/ && $0 !~ /[.]lean_gate[/]/ {print $1}') || running=""
-    paused=$(for q in $(cat build_watchdog_paused.txt 2>/dev/null); do [ -d "/proc/$q" ] && echo "$q"; done)
+    paused=$(for q in $(cat build_watchdog_paused.txt 2>/dev/null); do if [ -d "/proc/$q" ]; then echo "$q"; fi; done) || paused=""
     printf '%s\n' $paused > build_watchdog_paused.txt
     if [ $((n % 12)) = 0 ]; then
       echo "replay heartbeat $(date -u +%H:%M:%S): MemAvailable ${avail} MB; swap used $(free -m | awk '/^Swap:/{print $3}') MB; lean: $(ps -C lean -o rss=,stat=,args= --sort=-rss 2>/dev/null | head -4 | awk '{m = $NF; for (i = 3; i <= NF; i++) if ($i ~ /[.]lean$/) { m = $i; n = split(m, a, "/"); m = (n > 2 ? a[n-2] "/" : "") (n > 1 ? a[n-1] "/" : "") a[n] }; printf "%d MB %s %s; ", $1 / 1024, $2, m}') paused: $(echo $paused | wc -w)"
@@ -488,6 +498,7 @@ build_watchdog() {
         echo "$pid" >> build_watchdog_kills.txt
         kill -9 "$pid" 2>/dev/null || true
         kill -CONT "$pid" 2>/dev/null || true   # a stopped process dies on SIGKILL too; CONT is harmless
+        grep -v "^$pid\$" build_watchdog_paused.txt > build_watchdog_paused.tmp || true; mv build_watchdog_paused.tmp build_watchdog_paused.txt
         sleep 5
       fi
     elif [ -n "$paused" ] && { [ "$avail" -gt "${BUILD_RESUME_AVAIL_MB:-4000}" ] || [ -z "$running" ]; }; then

@@ -41,4 +41,35 @@ case_ 19980 ALIVE
 case_ 800 KILLED
 case_ 19980 ALIVE leanchecker lc_watchdog
 case_ 800 KILLED leanchecker lc_watchdog
+# Run 2026-12-17T0027Z (annex LIV): replay.sh runs under `set -euo pipefail`, and the watchdog died silently the first
+# time the last pid of its paused list was gone (run 49873516608: three replays fell silent after a kill and timed out
+# four hours later with their paused lean processes still stopped). These cases run the watchdog the way replay.sh
+# does: under `set -euo pipefail`. Two "lean" processes under pressure: the watchdog pauses one; the test kills and
+# reaps the paused one; the watchdog must still be alive 25 s later (case 5). Killing the watchdog with TERM must
+# leave no process stopped (case 6).
+pair_() { # mode(vanish|term) expected
+  local got
+  got=$(cd "$t" && export PATH="$t/bin:$PATH" MEMINFO="$t/meminfo" FAKE_SWAP_FREE=19980
+    "$t/bin/lean" A.lean & a=$!; "$t/bin/lean" B.lean & b=$!
+    : > build_watchdog_kills.txt
+    ( set -euo pipefail; . ./fns.sh; build_watchdog ) > wd2.log 2>&1 & w=$!
+    sleep 13
+    p=$(grep -m1 . build_watchdog_paused.txt 2>/dev/null || true)
+    if [ -z "$p" ]; then echo "NOPAUSE"; kill "$w" "$a" "$b" 2>/dev/null; exit 0; fi
+    if [ "$1" = vanish ]; then
+      kill -9 "$p"; wait "$p" 2>/dev/null
+      sleep 25
+      if kill -0 "$w" 2>/dev/null; then echo SURVIVED; else echo DIED; fi
+      kill "$w" 2>/dev/null
+    else
+      kill "$w"; sleep 12
+      st=$(ps -o stat= -p "$p" 2>/dev/null | cut -c1)
+      if [ "$st" = T ]; then echo LEFT_STOPPED; else echo RESUMED; fi
+    fi
+    kill -9 "$a" "$b" 2>/dev/null; wait 2>/dev/null; true) 2>/dev/null
+  if [ "$got" = "$2" ]; then echo "PASS: build_watchdog under set -euo pipefail, $1: $got"
+  else echo "FAIL: build_watchdog under set -euo pipefail, $1: $got (expected $2)"; sed 's/^/  wd: /' "$t/wd2.log"; fail=1; fi
+}
+pair_ vanish SURVIVED
+pair_ term RESUMED
 exit $fail
