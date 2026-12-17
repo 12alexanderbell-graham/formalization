@@ -97,6 +97,88 @@ theorem admissible_nonneg {C : ℝ} (hC : ReaderB.UniformCommutatorConstant.{u} 
     mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hneg hg) hn
   exact absurd (hb.trans_lt this) (not_lt.mpr (norm_nonneg _))
 
+/-! Reader C's form: `StarSubalgebra` with `IsUnitalVN`, hand-written `ℓ²` operator norm `opNormH`. -/
+
+theorem C_top_isUnitalVN : ReaderC.IsUnitalVN (⊤ : StarSubalgebra ℂ (K →L[ℂ] K)) := by
+  refine ⟨StarSubalgebra.mem_top, ?_⟩
+  ext x
+  simp only [Set.mem_centralizer_iff, StarSubalgebra.coe_top, Set.mem_univ, iff_true, forall_const]
+  intro m hm
+  exact (hm x).symm
+
+theorem C_gP_pos (P : StarSubalgebra ℂ (K →L[ℂ] K)) (Y a : K →L[ℂ] K) (ha : a ∈ P)
+    (hne : Y * a - a * Y ≠ 0) : 0 < ReaderC.gP P Y := by
+  set t : ℂ := ((‖a‖ + 1 : ℝ) : ℂ)⁻¹
+  have hpos : (0 : ℝ) < ‖a‖ + 1 := by positivity
+  have ht0 : t ≠ 0 := inv_ne_zero (by exact_mod_cast hpos.ne')
+  have hta : ‖t • a‖ ≤ 1 := by
+    rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos]
+    rw [inv_mul_le_iff₀ hpos]; linarith
+  have hbdd : BddAbove ((fun a : K →L[ℂ] K => ‖Y * a - a * Y‖) '' {a : K →L[ℂ] K | a ∈ P ∧ ‖a‖ ≤ 1}) := by
+    refine ⟨‖Y‖ + ‖Y‖, ?_⟩
+    rintro r ⟨b, ⟨-, hb⟩, rfl⟩
+    calc ‖Y * b - b * Y‖ ≤ ‖Y * b‖ + ‖b * Y‖ := norm_sub_le _ _
+      _ ≤ ‖Y‖ * ‖b‖ + ‖b‖ * ‖Y‖ := add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
+      _ ≤ ‖Y‖ * 1 + 1 * ‖Y‖ := by gcongr
+      _ = ‖Y‖ + ‖Y‖ := by ring
+  have hval : Y * (t • a) - (t • a) * Y = t • (Y * a - a * Y) := by
+    rw [mul_smul_comm, smul_mul_assoc, smul_sub]
+  have h0 : 0 < ‖Y * (t • a) - (t • a) * Y‖ := by
+    rw [hval, norm_pos_iff]; exact smul_ne_zero ht0 hne
+  exact lt_of_lt_of_le h0 (le_csSup hbdd ⟨t • a, ⟨P.smul_mem ha t, hta⟩, rfl⟩)
+
+/-- An admissible constant of reader C's Theorem 1.2 is nonnegative. -/
+theorem C_admissible_nonneg {C : ℝ} (hC : ReaderC.UniformCommutatorConst.{u} C) : 0 ≤ C := by
+  classical
+  let E := EuclideanSpace ℂ (ULift.{u} (Fin 2))
+  let i0 : ULift.{u} (Fin 2) := ⟨0⟩
+  let i1 : ULift.{u} (Fin 2) := ⟨1⟩
+  have h01 : i0 ≠ i1 := by simp [i0, i1]
+  let Y : E →L[ℂ] E := Matrix.toEuclideanCLM (𝕜 := ℂ) (Matrix.single i0 i1 (1 : ℂ))
+  let a : E →L[ℂ] E := Matrix.toEuclideanCLM (𝕜 := ℂ) (Matrix.single i0 i0 (1 : ℂ))
+  have hne : Y * a - a * Y ≠ 0 := by
+    simp only [Y, a, ← map_mul, ← map_sub]
+    intro h
+    have h' := (Matrix.toEuclideanCLM (𝕜 := ℂ)).injective (h.trans (map_zero _).symm)
+    have := congrArg (fun M => M i0 i1) h'
+    simp [Matrix.mul_apply, Matrix.single_apply, h01, h01.symm] at this
+  have hg := C_gP_pos (⊤ : StarSubalgebra ℂ (E →L[ℂ] E)) Y a StarSubalgebra.mem_top hne
+  have hb := hC E ⊤ C_top_isUnitalVN Y 1 le_rfl 1 (fun i j => StarSubalgebra.mem_top)
+  -- the left side is `≥ 0`: an `sSup` of norms
+  have hL : 0 ≤ ReaderC.opNormH (fun x => ReaderC.diagAmp Y (ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E)) x) -
+      ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E)) (ReaderC.diagAmp Y x)) := by
+    unfold ReaderC.opNormH
+    apply Real.sSup_nonneg
+    rintro r ⟨x, -, rfl⟩
+    exact Real.sqrt_nonneg _
+  -- `matAct 1` is the identity, and the unit vector `(e₀)` has `ℓ²` norm `1`
+  have hact : ∀ x : Fin 1 → E, ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E)) x = x := by
+    intro x; funext i
+    simp only [ReaderC.matAct, Matrix.one_apply]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hj; simp [Ne.symm hj]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  have hR : 0 < ReaderC.opNormH (ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E))) := by
+    let v : E := EuclideanSpace.single i0 1
+    have hv : ‖v‖ = 1 := by rw [EuclideanSpace.norm_single, norm_one]
+    have hl : ReaderC.l2norm (fun _ : Fin 1 => v) = 1 := by
+      simp [ReaderC.l2norm, hv]
+    have hbdd : BddAbove ((fun x => ReaderC.l2norm (ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E)) x)) ''
+        {x : Fin 1 → E | ReaderC.l2norm x ≤ 1}) := by
+      refine ⟨1, ?_⟩
+      rintro r ⟨x, hx, rfl⟩
+      simp only [hact]; exact hx
+    unfold ReaderC.opNormH
+    refine lt_of_lt_of_le one_pos (le_csSup hbdd ⟨fun _ => v, by simp [hl], ?_⟩)
+    simp only [hact]; exact hl
+  by_contra hneg
+  push Not at hneg
+  have : C * ReaderC.gP ⊤ Y * ReaderC.opNormH (ReaderC.matAct (1 : Matrix (Fin 1) (Fin 1) (E →L[ℂ] E))) < 0 :=
+    mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hneg hg) hR
+  exact absurd (hb.trans_lt this) (not_lt.mpr hL)
+
 end TargetO.KadisonBC
 
 #print axioms TargetO.KadisonBC.admissible_nonneg
+#print axioms TargetO.KadisonBC.C_admissible_nonneg
