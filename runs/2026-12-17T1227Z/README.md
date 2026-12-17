@@ -30,7 +30,7 @@ and the leanchecker shards of the five kernel-heavy lines are still running or f
    `reading_Delta_max_exists`), `delta_exists_B`, `almost_false_B` (reader B's refutation of the almost-n⁻²
    formulation, from the frozen `almost_n_minus_two_refuted`), `almost_fails_at_half_B`. CI 50057689827: replay
    PASSED (match, standard axioms, `Closure.HeilbronnMax` 23 declarations 0 non-standard, nanoda), COVERAGE 8/14;
-   leanchecker shards running at the end of the run.
+   leanchecker 4/4 PASSED.
 2. **O50, Gaussian propeller.** (a) `RefuteC.lean` (`Closure.PropellerRefuteC`): reader C's sector rotation
    `exp (-(2πj/3) : ℝ)` is a positive real, not `exp(iθ)`, so its three cells are one sector of positive Gaussian
    measure; `refute_C_sharp : ¬ reading_propeller_sharp` (standard axioms). Class REFUTED-LEAN, a reader translation
@@ -40,7 +40,7 @@ and the leanchecker shards of the five kernel-heavy lines are still running or f
    a.e.-equal sets agree and the functional is a sum over cells. `sharp_A`, `sharp_B` closed from `all_partitions`
    (standard axioms, compiled at the pin). CI O-propeller 50063939214 replay PASSED (match, standard axioms, nanoda;
    `Closure.PropellerSharp` 32, `Closure.PropellerRefuteC` 5 declarations, 0 non-standard), COVERAGE 5/6, the sixth
-   (reader C's sharpness) refuted; leanchecker shards pending.
+   (reader C's sharpness) refuted; leanchecker 4/4 PASSED at 14:10Z: **O50 DONE (statement level)**.
 3. **Leanchecker retry defect (annex LIV).** O-fourexp shards 3, 6, 8, 14 and O-schanuel shards 1, 2, 5, 7 of the
    one-kernel runs (50013734008, 50013710990) lost modules in the one-at-a-time retry: the first module died with 137
    and no watchdog line, then the watchdog counted two leanchecker processes during a retry that runs one module and
@@ -71,8 +71,8 @@ COVERAGE on CI: O-heilbronn 4/14 → 8/14 (the other 6 are the disclosed Theorem
 refuted in Lean. Reading claims of the queue settled this run: 7.
 
 ## Next
-1. Read the leanchecker shards of 50063939214 (O-propeller) and 50057689827 (O-heilbronn): 4/4 on O-propeller makes
-   O50 DONE (statement level).
+1. O-heilbronn and O-propeller leanchecker 4/4 PASSED (read 14:10Z); O50 DONE (statement level). Read the Lean judge
+   50066159195 of a363d61 if this run did not finish reading it.
 2. Read 50064969282 (O-fourexp shards 3, 6, 8, 14 with the fixed `lc_run`): for each failed module, the log now says
    whether the cgroup OOM killer fired and whether a process was left. Modules that fail alone at the runner's memory
    (13 GB resident + swap, timeout) are leanchecker-heavy: name them in EXTERNAL_BLOCKERS as infrastructure (they were
