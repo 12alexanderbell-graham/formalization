@@ -353,6 +353,14 @@ lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout 
   fi
   return "$rc"
 }
+lc_light_first() { # modules... : the same modules (duplicates dropped), smallest .olean under ./.lake/build first;
+  # a module whose .olean is not found sorts as size 0 (first), keeping its relative order (stable sort)
+  local m f
+  for m in "$@"; do
+    f=".lake/build/lib/lean/${m//.//}.olean"
+    printf '%s %s\n' "$(stat -c %s "$f" 2>/dev/null || echo 0)" "$m"
+  done | awk '!seen[$2]++' | sort -n -s -k1,1 | awk '{print $2}'
+}
 run_leanchecker() {
   LC_BATCH=${LC_BATCH:-2}
   LC_JOBS=${LC_JOBS:-$(nproc)}
@@ -439,7 +447,15 @@ run_leanchecker() {
   lc_watchdog & LC_WD=$!
   [ "$LC_TOTAL" = 0 ] || printf '%s\n' $ALL_MODS | xargs -n "$LC_BATCH" -P "$LC_JOBS" bash -c 'lc_batch "$@"' _ || true
   LC_FAIL=0; LC_RETRIED=0
-  for m in $(cat lc_failed_batches.txt) $LC_RETRY_LIST; do
+  # Run 2026-12-17T1827Z (annex LIV): the second attempts of O-fourexp (run 50088862016) retried each shard's failed
+  # modules one at a time in list order; in shards 5, 8, 9, 11 and 12 the first heavy module used its whole 90 minutes
+  # alone (exit 124, oom_kill 0, 3-12 GB of swap) and the step's 110-minute limit then cut off the rest unchecked and
+  # unnamed (shard 11 named no module at all). Retry the smallest .olean first, so the light modules are checked before
+  # a heavy one can use up the step, and print the order, so a cut-off log still names what was never reached.
+  # Same check, same command, same time limits; only the order of the retries changes.
+  LC_RETRY_ORDER=$(lc_light_first $(cat lc_failed_batches.txt) $LC_RETRY_LIST)
+  [ -z "$LC_RETRY_ORDER" ] || echo "leanchecker: one-at-a-time retry order (smallest .olean first; a module not reported below was never reached): $(echo $LC_RETRY_ORDER)"
+  for m in $LC_RETRY_ORDER; do
     LC_RETRIED=$((LC_RETRIED + 1))
     echo "$m" > "lc_running/$m"
     rc=0; LC_RUN_TIMEOUT=${LC_RETRY_TIMEOUT:-$LC_TIMEOUT} lc_run "$m" > "lc_logs/retry_$m.log" 2>&1 || rc=$?
