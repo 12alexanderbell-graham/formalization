@@ -1,2 +1,2 @@
-Run 2026-12-17T1627Z (scheduled), lock holder from 16:31Z (no lock held at start; 1427Z released). Plan: STATE next step (1): read leanchecker second attempts 50088862016, 50088880776, 50088900527 -> rows O166 O169 O172 O173 / blockers; then (2) closure queue. Heartbeat 16:47Z. Remove at end.
-Now: writing WellPosedA (16:47Z)
+Run 2026-12-17T1627Z (scheduled), lock holder from 16:31Z (no lock held at start; 1427Z released). Plan: STATE next step (1): read leanchecker second attempts 50088862016, 50088880776, 50088900527 -> rows O166 O169 O172 O173 / blockers; then (2) closure queue. Heartbeat 17:02Z. Remove at end.
+Now: O140 replay 50107719003 running; scanning closure queue (17:02Z)
