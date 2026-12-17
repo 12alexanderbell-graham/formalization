@@ -6,6 +6,8 @@
 # challenge statement, `#print axioms`, leanchecker on every copied module, nanoda on the export of the
 # matched theorem, and build the program's blind readings / closures / pins against the same pin.
 name: External replay
+# run 2026-12-17T1227Z: a shard-only run names its source run (scripts/external/replay_status.py reads this)
+run-name: "${{ github.event.inputs.lc_from_run && format('External replay: leanchecker shards of run {0} ({1})', github.event.inputs.lc_from_run, github.event.inputs.only) || 'External replay' }}"
 
 on:
   workflow_dispatch:
@@ -50,6 +52,21 @@ on:
         description: "'true': one-kernel replay of kernel_heavy.txt lines (Lean kernel skipped for heavy outside modules, nanoda only; never PASSED)"
         required: false
         default: 'false'
+      # Run 2026-12-17T1227Z (annex LIV): a leanchecker shard that fails for a reason of our own tooling (lc_run left
+      # a leanchecker running after its `timeout` was killed; O-fourexp shards 3, 6, 8 of run 50013734008) could only
+      # be re-run with rerun-failed-jobs, which runs the ORIGINAL commit's scripts, defect included, or by a new
+      # dispatch, which rebuilds the closure for hours first. These two inputs run chosen shards of chosen lines
+      # with the CURRENT scripts on the build artifact an earlier run's replay job left (two-day retention): no
+      # replay job, so the line's match, axioms and nanoda verdict stay those of that run; this run only adds the
+      # leanchecker results of the shards named. Same modules per shard (pass the earlier run's lc_shards), same check.
+      lc_from_run:
+        description: 'Run id of an earlier run of this workflow: run only leanchecker shards, on that run''s build artifact (no replay job)'
+        required: false
+        default: ''
+      lc_only_shards:
+        description: 'Space-separated shard numbers to run (empty: all); with lc_from_run, give the earlier run''s lc_shards too'
+        required: false
+        default: ''
   push:
     paths:
       - validation/external_replays.txt
@@ -90,8 +107,18 @@ jobs:
           case "$n" in ''|*[!0-9]*) echo "lc_shards '$n' is not a number"; exit 1;; esac
           [ "$n" -ge 1 ] && [ "$n" -le 32 ] || { echo "lc_shards $n outside 1-32"; exit 1; }
           echo "nshards=$n" >> "$GITHUB_OUTPUT"
-          echo "shards=$(python3 -c "import json; print(json.dumps(list(range(1, $n + 1))))")" >> "$GITHUB_OUTPUT"
-          echo "leanchecker shards per line: $n"
+          only_sh="${{ github.event.inputs.lc_only_shards }}"
+          for k in $only_sh; do case "$k" in *[!0-9]*) echo "lc_only_shards: '$k' is not a number"; exit 1;; esac
+            [ "$k" -ge 1 ] && [ "$k" -le "$n" ] || { echo "lc_only_shards: $k outside 1-$n"; exit 1; }; done
+          echo "shards=$(ONLY_SH="$only_sh" python3 -c "import json,os; o=[int(x) for x in os.environ['ONLY_SH'].split()]; print(json.dumps([k for k in range(1, $n + 1) if not o or k in o]))")" >> "$GITHUB_OUTPUT"
+          echo "leanchecker shards per line: $n${only_sh:+ (running only shards $only_sh)}"
+          fr="${{ github.event.inputs.lc_from_run }}"
+          if [ -n "$fr" ]; then
+            case "$fr" in *[!0-9]*) echo "lc_from_run '$fr' is not a run id"; exit 1;; esac
+            [ "${{ github.event.inputs.coverage_only }}" != true ] || { echo "lc_from_run and coverage_only together are not supported"; exit 1; }
+            [ -n "${{ github.event.inputs.only }}" ] || { echo "lc_from_run needs 'only' (the lines whose build that run made)"; exit 1; }
+            echo "leanchecker shards only, on the build artifacts of run $fr (no replay job in this run)"
+          fi
           if [ "${{ github.event.inputs.kernel_skip }}" = true ]; then
             [ "${{ github.event.inputs.coverage_only }}" != true ] || { echo "kernel_skip and coverage_only together are not supported"; exit 1; }
             for x in $(echo "$names" | python3 -c "import json,sys; print(' '.join(json.load(sys.stdin)))"); do
@@ -101,6 +128,7 @@ jobs:
           fi
   replay:
     needs: list
+    if: ${{ !github.event.inputs.lc_from_run }}
     name: ${{ github.event.inputs.coverage_only == 'true' && format('coverage ({0})', matrix.name) || (github.event.inputs.kernel_skip == 'true' && format('replay-nanoda-only ({0})', matrix.name) || format('replay ({0})', matrix.name)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -336,6 +364,8 @@ jobs:
         with:
           name: ext-status-${{ matrix.name }}
           path: ext-status
+          run-id: ${{ github.event.inputs.lc_from_run || github.run_id }}   # run 2026-12-17T1227Z: see input lc_from_run
+          github-token: ${{ github.token }}
       - name: Stop unless the replay job built the closure
         run: |
           s="$(cat ext-status/build 2>/dev/null || echo 'no status (the replay job lost its runner before reporting)')"
@@ -387,6 +417,8 @@ jobs:
         with:
           name: ${{ env.X_BUILD_ART }}-${{ matrix.name }}
           path: handoff
+          run-id: ${{ github.event.inputs.lc_from_run || github.run_id }}   # run 2026-12-17T1227Z: see input lc_from_run
+          github-token: ${{ github.token }}
       - name: Unpack the build (and the outside packages' builds; see the replay job)
         if: steps.art.outcome == 'success'
         run: |
@@ -394,9 +426,14 @@ jobs:
           # Run 2026-12-10T1028Z: the archive (up to 27 GB) is deleted once unpacked, so the shard's disk holds one copy.
           if [ -f handoff/ext-build.tar ]; then tar -xf handoff/ext-build.tar -C work && echo "unpacked: $(tar -tf handoff/ext-build.tar | grep -c '' ) entries" && rm -f handoff/ext-build.tar && echo "disk after unpacking: $(df -h . | awk 'NR==2{print $4}') free"
           else mkdir -p work/.lake/build && cp -a handoff/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
+      - name: Stop when the earlier run's build artifact could not be downloaded (lc_from_run)
+        if: steps.art.outcome != 'success' && github.event.inputs.lc_from_run
+        run: |
+          echo "SKIPPED, not a leanchecker result: no build artifact ${{ env.X_BUILD_ART }}-${{ matrix.name }} in run ${{ github.event.inputs.lc_from_run }} (expired after two days, or never uploaded); re-dispatch the line"
+          exit 1
       - name: Restore the replay job's build (cache; only when this run has no artifact)
         id: restore
-        if: steps.art.outcome != 'success'
+        if: steps.art.outcome != 'success' && !github.event.inputs.lc_from_run
         uses: actions/cache/restore@v4
         with:
           path: work/.lake/build
@@ -433,6 +470,13 @@ jobs:
           # then resume (replay.sh LC_RESUME: modules the first attempt finished without failure are not re-run).
           pkill -9 -f 'lc_batch' || true; pkill -9 -x xargs || true; pkill -9 -x leanchecker || true; sleep 3
           echo "leanchecker processes left: $(ps -C leanchecker -o pid= | wc -l)"
+          # Run 2026-12-17T1227Z (annex LIV): a first attempt stopped at 42 min may leave a killed leanchecker of 13 GB
+          # resident + 10 GB swap still releasing its memory in the same cgroup; O-fourexp shards 3, 6, 8 (run
+          # 50013734008) then lost the first module of the retry with exit 137 after 60-100 s. Wait (up to 2 min) until
+          # no leanchecker is left and swap is nearly empty before starting. Test of lc_run's own cleanup below.
+          for i in $(seq 1 60); do [ "$(ps -C leanchecker -o pid= | wc -l)" = 0 ] && [ "$(free -m | awk '/^Swap:/{print $3}')" -lt 1000 ] && break; sleep 2; done
+          echo "before the second attempt: leanchecker processes $(ps -C leanchecker -o pid= | wc -l), swap used $(free -m | awk '/^Swap:/{print $3}') MB, mem used $(free -m | awk '/^Mem:/{print $3}') MB"
+          bash scripts/external/lc_run_test.sh
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
           # Run 2026-12-16T1627Z (annex LIV): modules that failed in the first attempt go straight to the single-module
           # retry, which gets 90 minutes here instead of 30 (O-tracelower shard 2: one module, alone, timed out three

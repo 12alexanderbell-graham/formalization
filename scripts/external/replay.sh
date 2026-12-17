@@ -326,8 +326,30 @@ mem_avail_mb() {
   fi
   echo "$m"
 }
+# Run 2026-12-17T1227Z (annex LIV): O-fourexp shards 3, 6 and 8 of run 50013734008 each lost the FIRST module of the
+# one-at-a-time retry with exit 137 after 60-100 s and no watchdog line (BaseTransport, PPSpec, CellArch), and the
+# watchdog then counted TWO leanchecker processes during the next module's retry, which runs alone by construction,
+# and killed it as "parallel" (DOrdinary at 6.3 GB, MixedAssembly, DSequence): the 137 had ended `timeout` (or
+# `lake`), not the leanchecker below it, which kept running with its memory. `timeout` makes itself a process-group
+# leader, so after any non-zero exit the rest of that group is now killed and waited for, named in the log, and the
+# cgroup's memory.events (oom_kill count) is printed, so a 137 says whether the kernel's OOM killer fired.
+# Test: scripts/external/lc_run_test.sh.
 lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout (LC_RUN_TIMEOUT if set, else LC_TIMEOUT)
-  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$0" lake env leanchecker "$@"' "${LC_RUN_TIMEOUT:-$LC_TIMEOUT}" "$@"
+  local p rc=0 left i
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$0" lake env leanchecker "$@"' "${LC_RUN_TIMEOUT:-$LC_TIMEOUT}" "$@" & p=$!
+  wait "$p" || rc=$?
+  if [ "$rc" != 0 ]; then
+    left=$(g=$(pgrep -d, -g "$p" 2>/dev/null) && ps -o pid=,comm=,rss= -p "$g" 2>/dev/null | awk '{printf "%s %s %d MB; ", $1, $2, $3 / 1024}') || left=""
+    if [ -n "$left" ]; then
+      echo "leanchecker: exit $rc left processes of its group $p running: ${left}killing them" >&2
+      kill -9 -- "-$p" 2>/dev/null || true
+      for i in $(seq 1 30); do if pgrep -g "$p" > /dev/null 2>&1; then sleep 1; else break; fi; done
+    fi
+    if [ -n "${REPLAY_CGROUP:-}" ] && [ -r "$REPLAY_CGROUP/memory.events" ]; then
+      echo "leanchecker: exit $rc; cgroup memory.events: $(tr '\n' ' ' < "$REPLAY_CGROUP/memory.events")" >&2
+    fi
+  fi
+  return "$rc"
 }
 run_leanchecker() {
   LC_BATCH=${LC_BATCH:-2}

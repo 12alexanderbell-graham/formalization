@@ -88,6 +88,7 @@ def main():
     # a replay job's conclusion is final even while its run is still in progress (shards may still be running)
     runs = sorted(runs, key=lambda r: r['created_at'])
     latest, nk_latest = {}, {}
+    parsed = []
     for r in runs:
         jobs, p = [], 1
         while True:
@@ -127,6 +128,20 @@ def main():
             m = re.match(r'leanchecker \((.*), (\d+)\)$', j['name'])
             if m:
                 lc[m.group(1)][int(m.group(2))] = j['conclusion'] or j['status']
+        parsed.append((r, rep, nk, lc))
+    # Run 2026-12-17T1227Z (annex LIV): a run dispatched with lc_from_run (external.yml) has no replay job; its
+    # leanchecker shards re-check, with the current scripts, chosen shards of the build that the named earlier run's
+    # replay job made. Their results count as that earlier run's shards (a later such run overrides an earlier one,
+    # shard by shard); its run name is "External replay: leanchecker shards of run <id> (<lines>)".
+    extra = collections.defaultdict(lambda: collections.defaultdict(dict))
+    for r, rep, nk, lc in parsed:
+        m = re.search(r'leanchecker shards of run (\d+)', r.get('display_title') or r.get('name') or '')
+        if m and not rep and not nk:
+            for n, sh in lc.items():
+                extra[int(m.group(1))][n].update(sh)
+    for r, rep, nk, lc in parsed:
+        for n in extra.get(r['id'], {}):
+            lc[n].update(extra[r['id']][n])
         for n, j in rep.items():
             if j['conclusion'] not in ('success', 'failure'):
                 continue
