@@ -1860,3 +1860,4 @@
 - O125: reader C's Corollary 1.2 closed outright at OpenAI's pin (`runs/2026-12-17T2027Z/O/conductivity/`, two modules); replay 50154410268 dispatched.
 - O83: COVERAGE 3/3 in CI; flat-jet corollary not derivable from the frozen statement (EXTERNAL_BLOCKERS).
 - Annex LIV: `heavy_gate.py` in `dispatch.sh` (kernel-heavy runs ≤ 2 active), kernel_skip leanchecker cap 6; `live_runs.sh` in `start_run.sh`. Auto mode refused cancelling the three old heavy runs.
+- O51: reader C's Theorem 1.1 closed outright at OpenAI's pin (`runs/2026-12-17T2027Z/O/superstring/`, four modules); its blocker had been fixed generally on 2026-12-04; replay 50159453503 dispatched. Annex LIV: `fixed_blockers.py` (re-try queue) in `start_run.sh`; `lacks_queue.py` NOT DONE rows only.

@@ -821,3 +821,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O125 Corollary 1.2, reader C (run 2026-12-17T2027Z)
 - `runs/2026-12-17T2027Z/O/conductivity/CorC.lean` (`Closure.ConductivityCorC`, line O-conductivity): `localized_open`.
 - `CorC2.lean` (`Closure.ConductivityCorC2`): `T`, `T_apply`, `T_sub`, `memLp_T`, `memLp_coord`, `clm_eq_sum`, `inner_T_left`, `testC_of_A`, `testA_of_C`, `isWeakGrad_of_C`, `isH1_of_C`, `hasWeakGrad_sub`, `coord_ae_eq`, `tendsto_eLpNorm_of_integral_sq'`, `tendsto_of_le_integral`, `isH10_A_of_C`, `isWeakSolution_A_of_C`, `sameDN_of_sameDtoN`, `closure_C_reading_cor1_2`.
+
+## O51 Theorem 1.1, reader C (run 2026-12-17T2027Z)
+- `runs/2026-12-17T2027Z/O/superstring/GlueC.lean` (`Closure.SuperstringGlueC`, line O-superstring): `symOf`, `valOf`, `valOf_symOf`, `encI`, `decW`, `decW_map_symOf`, `TransIn`, `TransOut`, `superstring_transfer`, `opt_le`, `closure_C_of_trans`.
+- `TransInC.lean` (`Closure.SuperstringTransInC`): `QI`, the step function and `finI`, `PE`, `encodeList_eq`, `encodeSymbol_eq`, `run_hdr`, `run_bits`, `run_sym`, `run_tail`, `run_word`, `run_inst`, the output-length bounds, `finI_len`, `transIn`.
+- `TransOutC.lean` (`Closure.SuperstringTransOutC`): `bits_eq_nil`, `bits_valOf`, `rep_cons`, `PE_length`, `QO`, `soSpec`, `so_bits`, `stripEnd`, `so_strip`, `so_xfer`, `so_out`, `so_flush`, `so_sym`, `so_word`, `computableEnc`, `upd5_0`, `upd5_4`, `encodeWord_eq`, `transOut`.
+- `CloseC.lean` (`Closure.SuperstringCloseC`): `closure_C_reading_superstring`.
