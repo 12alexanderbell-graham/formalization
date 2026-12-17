@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-S=/tmp/claude-0/-home-claude-formalization/b5e99aa4-5b80-5f42-a953-f0045b5c6e45/scratchpad
+S=${KPROBE_DIR:?set KPROBE_DIR: holds oai/ (OpenAI checkout), pin/ (pin_env.sh), work/.lake/build (replay artifact), l4e/, nan/, probe/ (ListConsts.lean, nanoda.json)}
 cd $S/probe; t0=$(date +%s)
 $S/nan/target/release/nanoda_bin nanoda.json > $S/probe/nanoda.log 2>&1 & pid=$!
 : > $S/probe/nanoda.rss

@@ -14,6 +14,8 @@ what it said (no lone process killed before swap was nearly full); the modules s
   only: nothing built this way is evidence), then every declaration of the module (listed by `ListConsts.lean`)
   exported with its dependencies by lean4export v4.34.0 and checked by nanoda 7aa17cf (the replay's pin and
   configuration, one thread, `nanrun.sh`, killed above 5.8 GB).
+- The scripts read `KPROBE_DIR` (a directory holding `oai/`, `pin/`, `work/.lake/build` from the artifact,
+  `l4e/` and `nan/` built at the pins above, `probe/` with `ListConsts.lean` and the replay's `nanoda.json`).
 - Raw traces: `lean_rss_traces.txt` (seconds, MB).
 
 ## Results

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # memrun.sh <tag> <cap_MB> <file> <lean args...> : run lean at the OpenAI pin, sample RSS every 5 s, kill above cap
-S=/tmp/claude-0/-home-claude-formalization/b5e99aa4-5b80-5f42-a953-f0045b5c6e45/scratchpad
+S=${KPROBE_DIR:?set KPROBE_DIR: holds oai/ (OpenAI checkout), pin/ (pin_env.sh), work/.lake/build (replay artifact), l4e/, nan/, probe/ (ListConsts.lean, nanoda.json)}
 tag=$1; cap=$2; f=$3; shift 3
 export PATH=$HOME/.elan/bin:$PATH
 cd $S/pin
