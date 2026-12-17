@@ -1,4 +1,4 @@
-Now: one-kernel replays of the five kernel-heavy lines running on CI (50013710990, 50013734008); route built, tested locally, red-teamed, six holes fixed; PROMPT.md cut from 377 KB to 40 KB (older notes moved verbatim to PROMPT_NOTES.md).
+Now: one-kernel replays of the five kernel-heavy lines on CI (50013710990, 50013734008): O-padicschanuel and O-fourexp replay jobs PASSED-NANODA-ONLY at 10:00Z (shards running), three still running; route built, tested locally, red-teamed, six holes fixed; PROMPT.md cut from 377 KB to 40 KB (older notes moved verbatim to PROMPT_NOTES.md).
 
 # Run 2026-12-17T0827Z (scheduled)
 
@@ -53,6 +53,12 @@ whether these five replays build and pass at all (CI running at the end of this 
    this run could not read it whole either. The ten newest working notes stay; the 368 older ones moved verbatim to
    `PROMPT_NOTES.md` (checked: no line of the old file is missing from the two); rule written at the top of the notes
    section. New note: every planted control needs its positive twin.
+
+7. **First results (10:04Z, `read_kskip.sh 50013734008`)**: O-padicschanuel and O-fourexp replay jobs succeeded:
+   match, standard axioms, control ok, nanoda accepted the targets and every public declaration of 7 kernel-skipped
+   modules (the four named; `Deep.Absolute.UnitComparison`, `Deep.Frob.RelayEval`, `Deep.Relative.Reflect` killed at
+   18.0 GB with the kernel and skipped by the adaptive rule; now named in kernel_heavy.txt), no let-fvar fallback.
+   Leanchecker shards (the other modules) and the other three lines were running when this run ended.
 
 ## Next
 See `STATE.md`.
