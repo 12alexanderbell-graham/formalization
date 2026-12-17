@@ -1,1 +1,0 @@
-Run 2026-12-17T1827Z (scheduled), lock holder from 18:35Z (no lock held at start; 1627Z released). Plan: STATE next step (1) read 50107719003 (O140) and 50114137096 (O83); (2) leanchecker second attempts 50088862016, 50088880776, 50088900527; (3) coverage-only batches; (4) closure queue. Remove at end.
