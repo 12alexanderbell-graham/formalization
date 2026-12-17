@@ -349,7 +349,9 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 8
+      # Run 2026-12-17T2027Z (annex LIV): kernel-heavy shards hold a runner 2-2.5 h each; 6 per run, and at most 2
+      # such runs at once (scripts/external/heavy_gate.py, called by dispatch.sh), leave runners for small replays.
+      max-parallel: ${{ github.event.inputs.kernel_skip == 'true' && 6 || 8 }}
       matrix:
         name: ${{ fromJSON(needs.list.outputs.names) }}
         shard: ${{ fromJSON(needs.list.outputs.shards) }}

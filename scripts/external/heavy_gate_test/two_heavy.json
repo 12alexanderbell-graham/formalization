@@ -1,0 +1,5 @@
+{"runs": [
+ {"id": 1, "jobs": [{"name": "list", "status": "completed"}, {"name": "leanchecker (O-fourexp, 3)", "status": "in_progress"}, {"name": "leanchecker (O-fourexp, 4)", "status": "queued"}]},
+ {"id": 2, "jobs": [{"name": "leanchecker (O-schanuel, 1)", "status": "queued"}]},
+ {"id": 3, "jobs": [{"name": "replay (O-elasticity)", "status": "completed"}, {"name": "leanchecker (O-elasticity, 1)", "status": "queued"}]}
+]}

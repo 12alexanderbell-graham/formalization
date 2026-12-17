@@ -1,0 +1,5 @@
+{"runs": [
+ {"id": 1, "jobs": [{"name": "leanchecker (O-fourexp, 3)", "status": "in_progress"}, {"name": "leanchecker (O-fourexp, 4)", "status": "completed"}]},
+ {"id": 2, "jobs": [{"name": "leanchecker (O-schanuel, 1)", "status": "completed"}, {"name": "replay-nanoda-only (O-schdiff)", "status": "completed"}]},
+ {"id": 3, "jobs": [{"name": "leanchecker (O-elasticity, 1)", "status": "queued"}, {"name": "leanchecker (O-elasticity, 2)", "status": "queued"}]}
+]}

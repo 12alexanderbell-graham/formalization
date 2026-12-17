@@ -7,6 +7,10 @@
 #   LC_SHARDS=20 scripts/external/dispatch.sh O-x ...      (more leanchecker shards for a large closure)
 #   NANODA_SHARE=30 scripts/external/dispatch.sh O-x ...   (upstream nanoda's share of the step; the let-fvar fallback gets the rest)
 #   KERNEL_SKIP=1 scripts/external/dispatch.sh O-x ...     (one-kernel replay of a validation/kernel_heavy.txt line; never PASSED)
+#   LC_FROM_RUN=<run id> LC_SHARDS=<that run's n> [LC_ONLY_SHARDS='5 8'] KERNEL_SKIP=1 scripts/external/dispatch.sh O-x ...
+#                                                          (leanchecker shards only, on that run's build artifact)
+#   Kernel-heavy dispatches (KERNEL_SKIP=1 or LC_FROM_RUN) pass heavy_gate.py first: at most 2 such runs active
+#   (HEAVY_QUEUE_OK=1 overrides; run 2026-12-17T2027Z).
 #
 # Why: run 2026-12-04T0228Z pushed a manifest change, the push was rejected (the heartbeat loop had pushed a lock
 # refresh a second earlier), the `git push -q ... | tail -1` pipeline hid the failure, and the dispatch ran at the
@@ -47,6 +51,11 @@ fi
 for n in "$@"; do
   grep -q "^$n |" validation/external_replays.txt || { echo "REFUSED: no manifest line named $n"; exit 1; }
 done
+# Run 2026-12-17T2027Z (annex LIV): three kernel-heavy leanchecker runs dispatched together held all 20 runners for
+# 5+ hours and the small decisive replays of two runs waited behind them; see heavy_gate.py.
+if { [ "${KERNEL_SKIP:-0}" = 1 ] || [ -n "${LC_FROM_RUN:-}" ]; } && [ "${HEAVY_QUEUE_OK:-0}" != 1 ]; then
+  python3 scripts/external/heavy_gate.py || exit 1
+fi
 head=$(git rev-parse origin/main)
 # Run 2026-12-09T1628Z (annex LIV): two dispatches in a row at the same head printed the same run id (the second
 # found the first's run before its own was listed). Remember the runs already at this head and print only a new one.
@@ -61,7 +70,8 @@ ls_=${LC_SHARDS:-4}
 # Run 2026-12-16T0027Z (annex LIV): LC_SHARDS=40 was accepted here and the workflow's list job then failed
 # ("lc_shards 40 outside 1-32", run 49684578297) after the dispatch had already been reported. Refuse before dispatch.
 if ! [ "$ls_" -ge 1 ] 2>/dev/null || [ "$ls_" -gt 32 ]; then echo "REFUSED: LC_SHARDS=$ls_ outside 1-32 (external.yml limit)"; exit 1; fi
-gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" -f "inputs[kernel_skip]=$([ "${KERNEL_SKIP:-0}" = 1 ] && echo true || echo false)" || exit 1
+gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" -f "inputs[kernel_skip]=$([ "${KERNEL_SKIP:-0}" = 1 ] && echo true || echo false)" \
+  -f "inputs[lc_from_run]=${LC_FROM_RUN:-}" -f "inputs[lc_only_shards]=${LC_ONLY_SHARDS:-}" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \
