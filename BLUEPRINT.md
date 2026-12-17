@@ -777,3 +777,15 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `RationalSum.lean` (`Closure.GaussSumRationalSum`): `ratPrimes`, `pair_kummer`, `fiber_sum`, `split`, `rest_bound`.
 - `RationalClosure.lean` (`Closure.GaussSumRationalA`): `sqrt_isLittleO`, `cStar_pos`, `rational_main`, `rational_equiv`,
   `A_rational_of`, `B_rational_of`, `C_rational_of` and the three `closure_*` theorems.
+
+## O62, family 288: readers B's and C's Corollary 1.3 for every admissible constant (run 2026-12-17T0427Z)
+- `runs/2026-12-17T0427Z/O/kadison/ClosureBC.lean` (module `Closure.KadisonBCCor`, line O-kadison; imports the solution
+  module `OAI.Analysis.KadisonSimilarity.UnconditionalSimilarity`, so the library names resolve): `mo_apply`,
+  `amp_apply`, `comm_le_scalar`, `scalar_nonneg`, `commutator_zero_dim`; reader B: `B_gP_le_scalar`, `B_amplify_eq`,
+  `B_diagAmp_eq`, `B_estimate` (admissibility ⇒ library `CommutatorEstimate Q C` for every `Q`), `B_alphaM_eq`,
+  `closure_B_cor_1_3`; reader C: `toVNA`, `C_isUnitalVN`, `C_gP_le_scalar`, `C_l2norm_eq`, `C_opNormH_eq`,
+  `C_matAct_eq`, `C_comm_eq`, `C_estimate`, `C_alphaM_eq`, `closure_C_cor_1_3` (at `.{u, u}` only: reader C's
+  reading has two universe parameters). Library theorems used: `hyperreflexivity_of_spectralSteps_and_arveson`,
+  `spectralStepApproximation`, `arvesonDistanceFormula`. `C ≥ 0`: `Closure.KadisonBCNonneg` (run 0227Z).
+- `runs/2026-12-17T0427Z/O/sepquot/ChUniv.lean`: `ch_univ` (CH at universe u ↔ CH at universe 0), for O31 reader C.
+- Gate: `scripts/external/fun_keys.lean` `univSplit`, report `UNIVSPLIT`; control `scripts/external/fun_keys_control.lean`.
