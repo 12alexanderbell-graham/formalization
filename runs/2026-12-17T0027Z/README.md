@@ -67,8 +67,9 @@ mean them). Here the readings differ in how "q extends p/det X" is said (pointwi
 - O-hypercone 49930430055: leanchecker 4/4 PASSED. 49947600235: PASSED, COVERAGE 28/28, leanchecker 4/4.
 - 49873516608 (O-fourexp, O-padicschanuel, O-schdiff): every replay timed out at 320 min after the watchdog died (above);
   builds packed as artifacts (1.54, 1.98, 1.88 GB).
-- O-schanuel 49898947592 (first replay with run 2027Z's swap-first watchdog, at the old commit, so without this run's
-  fix): see STATE.
+- O-schanuel 49898947592 (run 2027Z's swap-first watchdog, without this run's fix): kills at 21:08Z (watchdog survived: the
+  killed pid was not last in its list) and 22:56Z, then silent until the 320-min timeout at 02:02Z, "closure build: not built":
+  the same bug, a fourth instance. Re-dispatched with the fix: 49956887005.
 
 ## Not done / next
 STATE.md "Exact next step".
