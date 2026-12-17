@@ -10,7 +10,11 @@ set -u
 t="$(mktemp -d)"; trap 'pkill -9 -f "$t/" 2>/dev/null; rm -rf "$t"' EXIT
 here="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$t/bin" "$t/scripts/external"
-cp "$(command -v sleep)" "$t/bin/leanchecker"     # a process whose name is leanchecker
+# A process whose name is leanchecker: a small C program. A copy of `sleep` ran no fake on the hosted runner (first CI
+# run of this test, job 154390611198: control 0 of 1; probably a multicall coreutils that dispatches on its own name,
+# not verified), so the control failed and the test proved nothing there.
+printf '#include <unistd.h>\n#include <stdlib.h>\nint main(int c, char**v){ sleep(c > 1 ? atoi(v[1]) : 30); return 0; }\n' > "$t/lc.c"
+cc -o "$t/bin/leanchecker" "$t/lc.c" || { echo "FAIL: no C compiler for the fake leanchecker"; exit 1; }
 cat > "$t/scripts/external/replay.sh" <<EOF
 #!/usr/bin/env bash
 # fake replay.sh: a watchdog subshell, and a retry loop that runs one "leanchecker" after another

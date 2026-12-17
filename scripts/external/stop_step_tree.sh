@@ -36,7 +36,7 @@ live() { # processes that belong to a replay, by name or command line; zombies e
   done
 }
 if [ -d "$cg" ] && [ -r "$cg/cgroup.procs" ]; then
-  n0=$(grep -c . "$cg/cgroup.procs" 2>/dev/null || true)
+  n0=$( { grep -c . "$cg/cgroup.procs" 2>/dev/null || true; } | head -1)
   say "cgroup $cg holds ${n0:-0} processes of the earlier step"
   for i in $(seq 1 30); do
     procs=$(cat "$cg/cgroup.procs" 2>/dev/null | grep -v "^$$\$" || true)
@@ -45,7 +45,7 @@ if [ -d "$cg" ] && [ -r "$cg/cgroup.procs" ]; then
     else kill -9 $procs 2>/dev/null; fi
     sleep 1
   done
-  say "cgroup $cg now holds $(grep -c . "$cg/cgroup.procs" 2>/dev/null || echo '?') processes"
+  say "cgroup $cg now holds $( { grep -c . "$cg/cgroup.procs" 2>/dev/null || true; } | head -1) processes"
 else
   say "no cgroup at $cg: stopping by name"
 fi
