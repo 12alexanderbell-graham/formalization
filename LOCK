@@ -1,2 +1,2 @@
-Run 2026-12-17T1427Z (scheduled), lock holder from 14:31Z (no lock held at start; 1227Z released). Plan: STATE next steps: read Lean judge 50066159195; read 50064969282 (O-fourexp shards w/ fixed lc_run) -> blockers; status page; then closure queue. Heartbeat 14:31Z. Remove at end.
-Now: reading CI (14:31Z)
+Run 2026-12-17T1427Z (scheduled), lock holder from 14:31Z (no lock held at start; 1227Z released). Plan: STATE next steps: read Lean judge 50066159195; read 50064969282 (O-fourexp shards w/ fixed lc_run) -> blockers; status page; then closure queue. Heartbeat 14:52Z. Remove at end.
+Now: CI: leanchecker orphan fix pushed (2463ce2); O-fourexp shard re-run 50077866163; next: closure queue (14:52Z)
