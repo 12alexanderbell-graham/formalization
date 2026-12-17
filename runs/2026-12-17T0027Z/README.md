@@ -61,6 +61,7 @@ mean them). Here the readings differ in how "q extends p/det X" is said (pointwi
    49943790136, O-schdiff 49943812126 (LC_SHARDS=24, each in its own run; they start from the 1.5-2 GB builds the timed-out
    jobs packed).
 3. O-hypercone 49930430055 (run 2227Z's dispatch): leanchecker 4/4 PASSED, recorded in the O123 row.
+4. `EXTERNAL_REPLAY_STATUS.md` regenerated from all 379 CI runs (the committed page had read 200, truncated, and showed 201 lines NONE): PASSED 328, PARTIAL 1 (T2-zeta23), FAILED 9 (S-cycleclique, O-sunflower, O-planarpacking, O-vc-harda, O-schanuel, O-fourexp, O-cfourexp, O-padicschanuel, O-schdiff). O-cfourexp re-dispatched with the fixed watchdog (49953503560).
 
 ## CI read this run
 - O-hypercone 49930430055: leanchecker 4/4 PASSED. 49947600235: PASSED, COVERAGE 28/28, leanchecker 4/4.
