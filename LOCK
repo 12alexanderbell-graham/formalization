@@ -1,1 +1,0 @@
-Run 2026-12-17T2227Z (scheduled), lock holder from 22:31Z (no lock held at start; 2027Z released). Plan: STATE next step (1) read 50159453503 (O51), 50154410268 (O125); (2) heavy re-dispatch if heavy_gate ALLOWED; (4) O51 readers A/B front ends; (5) fixed_blockers queue. Remove at end.
