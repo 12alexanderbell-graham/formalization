@@ -1,0 +1,2 @@
+Run 2026-12-17T1227Z (scheduled), lock holder from 12:35Z (no lock held at start; 1027Z released). Plan: STATE next step 1: read_kskip.sh 50013710990 50013734008; O-fourexp shard 6 memory failure -> kernel_heavy / rerun or blocker; verdicts into O166/O169/O172/O173; then step 3-5. Heartbeat 12:35Z. Remove at end.
+Now: reading CI (12:35Z)
