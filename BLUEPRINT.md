@@ -789,3 +789,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
   `spectralStepApproximation`, `arvesonDistanceFormula`. `C ≥ 0`: `Closure.KadisonBCNonneg` (run 0227Z).
 - `runs/2026-12-17T0427Z/O/sepquot/ChUniv.lean`: `ch_univ` (CH at universe u ↔ CH at universe 0), for O31 reader C.
 - Gate: `scripts/external/fun_keys.lean` `univSplit`, report `UNIVSPLIT`; control `scripts/external/fun_keys_control.lean`.
+
+## External-test infrastructure: lines the Lean kernel cannot check on the runner (run 2026-12-17T0627Z)
+- `validation/kernel_heavy.txt`: five lines (O-fourexp, O-cfourexp, O-padicschanuel, O-schdiff, O-schanuel) whose closure holds OpenAI modules the official kernel cannot check in 16 GB + 24 GB swap (more than 34 GB for single declarations, first `Period.openView`); evidence and method in `runs/2026-12-17T0627Z/kernel/README.md` (`kprobe.sh`). `dispatch.sh` refuses them (KERNEL_HEAVY_OK=1 overrides); `stale_verdicts.py` lists them apart.
+- `scripts/external/kernel_skip_control.sh`: planted control for a build with the Lean kernel skipped (Lean kernel rejects, skipped build accepts, nanoda must reject), for the labeled one-kernel route (STATE next step).
+- O127 DONE (statement level): O-gausssum 49967088059, leanchecker 20/20, COVERAGE 17/17.

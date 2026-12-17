@@ -1,4 +1,4 @@
-Now: done; lock released. Five replay lines that timed out for two days are blocked by the official Lean kernel's memory (more than 34 GB for one-line declarations of OpenAI's library), not by our tooling; nanoda checks the same declarations in under 5 GB. Lines fenced off from re-dispatch; O62 leanchecker 4/4 recorded.
+Now: done; lock released. Five replay lines that timed out for two days are blocked by the official Lean kernel's memory (more than 34 GB for one-line declarations of OpenAI's library), not by our tooling; nanoda checks the same declarations in under 5 GB. Lines fenced off from re-dispatch; O62 leanchecker 4/4 recorded; O127 DONE (statement level).
 
 # Run 2026-12-17T0627Z (scheduled)
 
@@ -14,7 +14,9 @@ replays since 2026-12-16 with three tooling fixes, each followed by another time
 official Lean kernel cannot check single declarations of OpenAI's `Deep/` and `Geo/` transcendence modules in the
 memory a GitHub runner has; the elaborator needs 2.4 GB, the independent checker nanoda under 5 GB.
 
-**What can a scientist now trust without checking it themselves, that they could not before?** Nothing new is
+**What can a scientist now trust without checking it themselves, that they could not before?** That every claim of
+OpenAI's Patterson first-moment manuscript (O127, 17 claims read blind by three readers) follows by kernel-checked
+proofs (two kernels) from OpenAI's library and its frozen statement. On the five blocked lines nothing new is
 checked. What changes is that the record stops saying "replay pending" for five lines that could never pass on this
 infrastructure, and says exactly what would make them pass (a 64 GB runner, or a labeled nanoda-only verdict), so
 no more CI time is spent on them blindly.
@@ -28,7 +30,7 @@ grew past 34 GB in CI without finishing).
 2. **Replays of 2026-12-17T0027Z read**: O-fourexp 49943768481, O-padicschanuel 49943790136, O-schdiff 49943812126,
    O-cfourexp 49953503560, O-schanuel 49956887005 all timed out at 320 minutes (step limit) with one lean process of 12.5-13.1 GB resident
    swapping alone (`Deep/Absolute/PPProjective`, `PPOmegaAction`, `Geo/Katz/Fiber`). O-gausssum 49967088059: replay
-   PASSED, leanchecker 12 of 20 shards PASSED and 8 running at 07:24Z (row O127 not flipped: next run).
+   PASSED with COVERAGE 17/17, leanchecker 20/20 PASSED (08:02Z): **row O127 DONE (statement level)**, no finding.
 3. **Diagnosis** (`kernel/README.md`, scripts and traces there): with the Lean kernel skipped (diagnostic only) each
    module elaborates in 10-25 s at 2.1-2.4 GB; with it, memory grows 130-150 MB/s from the first heavy declaration
    (`Period.openView` in PPProjective: one line, elaborated through `attribute [local irreducible]`, which the kernel
