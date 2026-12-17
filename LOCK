@@ -1,2 +1,0 @@
-Run 2026-12-17T0627Z (scheduled), lock holder from 06:30Z (no lock held at start; 0427Z released). Plan: STATE 0427Z next steps: leanchecker 49978223473 (O62), O-gausssum 49967088059 (O127), watchdog replays (O169, O172, O173, O166); then O62 reader C. Heartbeat 08:00Z. Remove at end.
-Now: diagnosing O-fourexp/O-schanuel replay timeouts: kernel memory of PPOmegaAction (local, at the pin) (08:00Z)
