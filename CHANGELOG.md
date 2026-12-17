@@ -1825,3 +1825,11 @@
 - Annex LIV: STATE.md 428 KB → 15 KB, older content verbatim in `STATE_HISTORY.md`; every prose check and `StatementDeps.lean` read both files; planted controls in both.
 - Second kernel for the skipped modules: independent checkers of the Lean Kernel Arena (kefir, leck-kernel, gruszka, tenet) identified; building kefir in the session refused by auto mode, not worked around; open question to Alexander in STATE.md.
 - Correction (11:55Z): O-fourexp, O-cfourexp, O-padicschanuel had no leanchecker shard yet at 10:40Z (the "every shard" claim was wrong; `read_kskip.sh` fixed). All five replay jobs PASSED-NANODA-ONLY; O-fourexp shard 6 FAILED on memory (`Deep.Lisse.BaseTransport`, `Modularity.LLC.DOrdinary`); CI 50041484394 step 9 (StatementDeps with STATE_HISTORY.md) passed.
+
+## 2026-12-17T1227Z (scheduled; lock holder from 12:35Z)
+- O94 Heilbronn: the maximum defining Δ(n) exists (compactness); 4 more reading claims closed; CI 50057689827 PASSED, COVERAGE 8/14 (rest disclosed or refuted).
+- O50 Gaussian propeller: readers A's and B's sharpness closed from the frozen statement (null boundary lines, a permutation of cells); reader C's sharpness reading refuted in Lean (a translation error); CI 50063939214 pending.
+- Annex LIV: leanchecker retry defect fixed (process group of a killed `timeout`; zombies no longer counted); `lc_run_test.sh`; `external.yml` `lc_from_run`/`lc_only_shards` re-runs chosen shards with current scripts; first use 50064969282. First CI run of the new test failed on a zombie (50055274663), fixed and reproduced locally.
+- Blockers: the retry defect (ours, fixed, re-run pending) and seven O-schanuel modules too large for leanchecker on the runner.
+- DONE audit over every row: no new false DONE (flags O44, O52, O155 and six NOT DONE rows already explained in their rows).
+
