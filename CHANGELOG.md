@@ -1861,3 +1861,9 @@
 - O83: COVERAGE 3/3 in CI; flat-jet corollary not derivable from the frozen statement (EXTERNAL_BLOCKERS).
 - Annex LIV: `heavy_gate.py` in `dispatch.sh` (kernel-heavy runs ≤ 2 active), kernel_skip leanchecker cap 6; `live_runs.sh` in `start_run.sh`. Auto mode refused cancelling the three old heavy runs.
 - O51: reader C's Theorem 1.1 closed outright at OpenAI's pin (`runs/2026-12-17T2027Z/O/superstring/`, four modules); its blocker had been fixed generally on 2026-12-04; replay 50159453503 dispatched. Annex LIV: `fixed_blockers.py` (re-try queue) in `start_run.sh`; `lacks_queue.py` NOT DONE rows only.
+
+## 2026-12-17T2227Z (scheduled; lock holder from 22:31Z)
+- O51: readers A and B Theorem 1.1 closed outright at OpenAI's pin (`runs/2026-12-17T2227Z/O/superstring/CloseAB.lean`), via the new general tool `runs/2026-12-17T2227Z/tm2/AlphaTransducer.lean` (letter transducers between finite alphabets); replay 50177933025 dispatched. Reader C confirmed by CI (50159453503: replay PASSED, COVERAGE 1/3).
+- O125: replay 50154410268 PASSED, COVERAGE 11/12 (reader B's corollary UNDISCLOSED); leanchecker queued.
+- O27: reader B's compact Banach reading closed (`runs/2026-12-17T2227Z/O/doubling/ClosureB.lean`); B's Hilbert reading holds with 76800², open at 76800 (source silent on open/closed balls); coverage-only 50179531066.
+- Annex LIV: `scripts/external/tool_index.py` and `validation/TOOLS.md` (general-tool catalogue) in `start_run.sh`.
