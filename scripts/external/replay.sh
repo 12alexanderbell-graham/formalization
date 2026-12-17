@@ -235,6 +235,9 @@ PY2
   for l in $(cat closure_libs.txt) $(for e in ${EXTRA:-}; do echo "${e%%=*}" | cut -d. -f1; done | sort -u); do
     echo '[[lean_lib]]'; echo "name = \"$l\""; done
 } > lakefile.toml
+# Red team of run 2026-12-17T0827Z (finding 3): an outside project's own options are copied above; one that skips the
+# Lean kernel (debug.skipKernelTC in leanOptions or moreLeanArgs) would make the build's kernel check a no-op. Refuse.
+if grep -qi 'skipKernelTC' lakefile.toml; then echo "FAIL: the outside project's Lean options skip the kernel (debug.skipKernelTC): $(grep -i skipKernelTC lakefile.toml)"; exit 1; fi
 # A failing `lake update` used to end the job with no message (set -e; O-qrh run 45959143968, after the
 # outside packages were added): print its log and name the step.
 # Run 2026-12-11T1828Z (annex LIV): leanchecker shards 1 of 48826315115 failed both attempts on GitHub answering
@@ -556,7 +559,9 @@ setup_lean_gate() {
   for b in "$realp"/bin/*; do [ "$(basename "$b")" = lean ] || ln -s "$b" "$g/bin/"; done
   echo "${BUILD_SLOTS:-$(nproc)}" > "$g/slots_max"
   echo "$realp" > "$g/realp"; echo "$PWD" > "$g/root"; : > "$g/kskip_done"
-  if [ "${KERNEL_SKIP:-0}" = 1 ]; then
+  # Red team of run 2026-12-17T0827Z (finding 4): a leanchecker shard never compiles with the kernel skipped (a module
+  # skipped there would be checked by no nanoda); it only leaves out the modules the replay job's marker names.
+  if [ "${KERNEL_SKIP:-0}" = 1 ] && [ -z "${LC_SHARD:-}" ]; then
     grep -vxF "$CHAL" closure_modules.txt > "$g/kskip_candidates" || : > "$g/kskip_candidates"
     printf '%s\n' ${KERNEL_SKIP_MODULES:-} > "$g/kskip_modules"
     echo "${KERNEL_SKIP_MEM_MB:-18000}" > "$g/kskip_mem_mb"
@@ -776,8 +781,21 @@ CFG
     lake env lean --run "$HERE/module_consts.lean" $KS > ks_names.txt 2> ks_names.log || { cat ks_names.log; echo "FAIL: module_consts on the kernel-skipped modules"; exit 1; }
     cat ks_names.log
     echo "nanoda: the export includes every declaration of the $(echo $KS | wc -w) modules compiled with the Lean kernel skipped ($(wc -l < ks_names.txt) names): $(echo $KS)"
+    # Red team of run 2026-12-17T0827Z (finding 1, demonstrated): a program Closure module, kernel-checked against its
+    # imports, can use a private or internal declaration of a skipped module (instance resolution picked a private
+    # ill-typed instance; module_consts does not list internal names), and leanchecker trusts imported types. So every
+    # declaration of every non-Readings program module joins the export too: whatever a checked claim rests on is then
+    # in nanoda's dependency closure, whatever its name.
+    # They are exported separately, one environment per module (a closure imports the challenge, which restates the
+    # solution's names), after the main nanoda pass below; see "program modules".
+    for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) ;; *) KS_EXTRA_MODS="${KS_EXTRA_MODS:-} ${e%%=*}" ;; esac; done
+    # Red team finding 1b: lean4export prints PANIC and exits 0 on a name it cannot find or decode, dropping it.
+    export LEAN_ABORT_ON_PANIC=1
   fi
-  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" $KS -- $(cat target_names.txt ks_names.txt | sort -u) > export.ndjson || nan_rc=$?
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" $KS -- $(cat target_names.txt ks_names.txt | sort -u) > export.ndjson 2> lean4export.err || nan_rc=$?
+  cat lean4export.err >&2
+  unset LEAN_ABORT_ON_PANIC
+  if [ -n "$KS" ] && grep -qi 'PANIC' lean4export.err; then echo "FAIL: lean4export panicked on the kernel-skipped export (a name was dropped): $(grep -i -m3 PANIC lean4export.err)"; exit 1; fi
   [ "$nan_rc" = 0 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: lean4export (exit $nan_rc$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
   # Run 2026-12-09T0428Z (annex LIV): O-laughlin-fock and O-laughlin-planar (1,676-file library) passed match and axioms
   # and then lost nanoda to the fixed 45-minute timeout (exit 124, run 48233261443) with 13 GB free, while the step had
@@ -819,6 +837,13 @@ CFG
     FB_T=${NANODA_TIMEOUT:-2700}
     if [ -n "${REPLAY_BUDGET_S:-}" ]; then FB_T=$(( REPLAY_BUDGET_S - SECONDS - 900 )); fi
     [ "$FB_T" -ge 300 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: nanoda (upstream out of resources; no step time left for the let-fvar patch: ${FB_T} s)"; exit 1; }
+    # Red team of run 2026-12-17T0827Z (finding 2): with kernel-skipped modules the verdict rests on this checker, so it
+    # must pass the planted control too.
+    if [ -n "$KS" ]; then
+      ks_rc=0; bash "$HERE/kernel_skip_control.sh" "$WORK" "$L4E/.lake/build/bin/lean4export" "$NANL/target/release/nanoda_bin" nanoda.json > ks_control_letfv.log 2>&1 || ks_rc=$?
+      cat ks_control_letfv.log
+      { [ "$ks_rc" = 0 ] && grep -q '^kernel_skip_control: ok' ks_control_letfv.log; } || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: kernel_skip_control on the let-fvar nanoda (exit $ks_rc)"; exit 1; }
+    fi
     nan_rc=0
     bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "$FB_T" \
       "$NANL/target/release/nanoda_bin" nanoda.json > nanoda_letfv.log 2>&1 || nan_rc=$?
@@ -830,6 +855,26 @@ CFG
   fi
   [ "$nan_rc" = done ] || [ "$nan_rc" = 0 ] || { tail -20 nanoda.log; echo "FAIL: nanoda (exit $nan_rc$( [ "$nan_rc" = 124 ] && echo ', timeout')$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
   [ "$nan_rc" = done ] || { tail -3 nanoda.log; echo "nanoda: OK ($(wc -l < export.ndjson) export lines)"; echo "== RESULT so far: match, axioms and nanoda PASSED (leanchecker follows)"; }
+  # KERNEL_SKIP program modules (red team of run 2026-12-17T0827Z, finding 1): every declaration of each Closure/pin module
+  # with its whole dependency closure, so a private ill-typed declaration of a skipped module that a closure reaches
+  # (an instance found by resolution) is type-checked. One environment per module. `sorryAx` is permitted HERE only:
+  # a closure takes the frozen challenge theorems (sorry in the challenge file) as leaves, exactly as the axiom gate
+  # module_axioms.lean above does, which has already required standard axioms of every program declaration.
+  if [ -n "$KS" ] && [ -n "${KS_EXTRA_MODS:-}" ]; then
+    sed 's/"permitted_axioms": \[/"permitted_axioms": ["sorryAx", /; s#"export_file_path": *"[^"]*"#"export_file_path": "export_prog.ndjson"#' nanoda.json > nanoda_prog.json
+    grep -q '"sorryAx"' nanoda_prog.json || { echo "FAIL: nanoda_prog.json not written"; exit 1; }
+    for pm in $KS_EXTRA_MODS; do
+      pr=0; lake env lean --run "$HERE/module_consts.lean" "$pm" > prog_names.txt 2> prog_names.log || pr=$?
+      [ "$pr" = 0 ] || { cat prog_names.log; echo "FAIL: module_consts on $pm"; exit 1; }
+      # shellcheck disable=SC2046
+      LEAN_ABORT_ON_PANIC=1 lake env "$L4E/.lake/build/bin/lean4export" "$pm" -- $(cat prog_names.txt) > export_prog.ndjson 2> lean4export_prog.err || pr=$?
+      { [ "$pr" = 0 ] && ! grep -qi PANIC lean4export_prog.err; } || { cat lean4export_prog.err; echo "FAIL: lean4export of $pm (exit $pr)"; exit 1; }
+      bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec timeout -k 30 "$1" "$2" "$3"' _ "${NANODA_TIMEOUT:-2700}" \
+        "$NAN/target/release/nanoda_bin" nanoda_prog.json > "nanoda_prog_$pm.log" 2>&1 || pr=$?
+      [ "$pr" = 0 ] || { tail -20 "nanoda_prog_$pm.log"; echo "FAIL: nanoda on program module $pm with its dependencies (exit $pr)"; exit 1; }
+      echo "nanoda: program module $pm, $(wc -l < prog_names.txt) declarations with their dependencies ($(wc -l < export_prog.ndjson) export lines): OK"
+    done
+  fi
 fi
 # 4. leanchecker on every copied module and the program's extra modules (run_leanchecker, defined above)
 if [ "${LC_SKIP:-0}" = 1 ]; then
@@ -984,10 +1029,10 @@ if [ "${COVERAGE_ONLY:-0}" = 1 ]; then
 fi
 KS=$(kernel_skipped_modules)
 if [ -n "$KS" ]; then
-  echo "== external replay PASSED-NANODA-ONLY (NOT a two-kernel PASSED): $SOL proves $CHAL (${THMS[*]}); the Lean kernel was skipped for $(echo $KS | wc -w) modules, checked by nanoda alone (every declaration; planted control passed) and left out of leanchecker:"
+  echo "== external replay PASSED-NANODA-ONLY (NOT a two-kernel PASSED): $SOL proves $CHAL (${THMS[*]}); the Lean kernel was skipped for $(echo $KS | wc -w) modules, checked by nanoda alone (planted control passed; exported: every public declaration of them, the targets and every declaration of the program modules, each with all its dependencies) and left out of leanchecker:"
   cat .lake/build/.kernel_skipped | sed 's/^/   kernel skipped: /'
 elif [ "${KERNEL_SKIP:-0}" = 1 ]; then
-  echo "== external replay PASSED with KERNEL_SKIP=1 but no module needed the skip: every module was checked by the Lean kernel; re-dispatch without kernel_skip for a two-kernel verdict on record"
+  echo "== one-kernel job, but no module needed the skip (not recorded as a two-kernel PASSED): every module was checked by the Lean kernel; re-dispatch without kernel_skip for a two-kernel verdict on record"
 else
   echo "== external replay PASSED: $SOL proves $CHAL (${THMS[*]})"
 fi

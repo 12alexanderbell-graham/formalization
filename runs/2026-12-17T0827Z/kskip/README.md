@@ -20,3 +20,28 @@ nanoda: FAIL (rejects the well-typed Ctl.good); with `/bin/true`: FAIL (accepts 
 control, called by replay.sh with a relative nanoda.json, read an empty config and "passed" because nanoda failed to
 parse it (the first testA, replaced); the Ctl.good acceptance check found it.
 | testG | as testD, after the export was changed to import the skipped modules too (`lean4export "$SOL" $KS -- …`, so a skipped module outside the solution's own imports can be exported) | PASSED-NANODA-ONLY | as expected (a first try had Good finish with the kernel in 2 s before the 2 s sampler saw it above 1 MB: then it is kernel-checked, and the line said "no module needed the skip", which was true) |
+
+## Red team (one subagent, Opus, given only the sources and these tests) and the fixes
+Report summary: (1) demonstrated: a program Closure module, kernel-checked against its imports, can use a PRIVATE
+ill-typed instance of a skipped module through instance resolution; `module_consts` lists no internal names, so
+nanoda never saw it and the line would end PASSED-NANODA-ONLY. (1b) lean4export prints PANIC and exits 0 on a name it
+cannot find or decode. (2) the planted control never ran on the let-fvar fallback nanoda. (3) an outside project's own
+options could set debug.skipKernelTC in a normal replay (leanchecker would still catch it). (4) a leanchecker shard
+that rebuilt would adaptively skip modules no nanoda checked. (5) wording: "external replay PASSED with KERNEL_SKIP=1".
+Fixes, same run: (1) every declaration of every non-Readings program module is exported with its dependencies, one
+environment per module, and checked by nanoda (`sorryAx` permitted only there: closures take the frozen challenge
+theorems as leaves, as `module_axioms.lean` already does with standard axioms required); (1b) LEAN_ABORT_ON_PANIC=1 and
+a PANIC grep fail the export; (2) the control runs on the let-fvar checker before a fallback pass; (3) a replay
+lakefile carrying skipKernelTC fails; (4) shards never skip, they only leave out the replay job's marked modules;
+(5) reworded. Tests:
+
+| log | mode | expected | result |
+|---|---|---|---|
+| testH | KERNEL_SKIP=1, KERNEL_SKIP_MODULES=Fake.PrivBad (private ill-typed instance), EXTRA Closure.Priv proving False by instance resolution | FAIL at nanoda on the program module | "FAIL: nanoda on program module Closure.Priv with its dependencies (exit 101)", def_eq assertion |
+| testI | same, EXTRA Closure.Ok (does not use the instance) | PASSED-NANODA-ONLY; program module exported and checked | as expected (the unused private instance stays unchecked: nothing checked rests on it) |
+| testJ | shard mode, KERNEL_SKIP=1 | leaves out the marked modules, compiles nothing with the kernel skipped | as expected |
+
+The CI runs dispatched before these fixes (50013710990, 50013734008, at d5300832) are not affected by (1): the five
+lines' Closure modules import only Mathlib, their Readings and the challenges, so they cannot reach a skipped module.
+They are affected by (2) only if their nanoda log shows the let-fvar fallback, and by (4) only if a shard's log lists
+modules left out beyond the replay job's list. A reader of those runs checks both.
