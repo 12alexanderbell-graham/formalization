@@ -751,3 +751,29 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
   `restrictLine_rename`, `isHyperbolicA_rename`, `notSpecA_rename`, `rootPoly_rename`, `isHyperbolicB_rename`,
   `notSpecB_rename`, `closure_A_abstract`, `closure_B_abstract`; reader C: `wA`, `qA`, `qC`, `qC_*`, `mem_HypCone_iff'`,
   `HypCone_qC`, `closure_C_cor1_2`, `closure_C_abstract`. CI 49947600235 PASSED, coverage 28/28.
+
+## O52, family 252: Malcev's theorem, non-linearity and reader C (run 2026-12-17T0227Z)
+- `runs/2026-12-17T0227Z/O/hyperbolic/Malcev.lean` (module `Closure.HyperbolicMalcev`, line O-hyperbolic): `int_isJacobsonRing`
+  (Mathlib has no instance), `finite_of_moduleFinite_int` (a field finite over ℤ is finite), `exists_maximal_finite`
+  (Jacobson + Zariski's lemma), `residuallyFinite_of_injective` (Malcev: f.g. subgroup of `GL_n(K)` is residually finite).
+- `ClosureLinear.lean` (module `Closure.HyperbolicLinear`): `fg_of_hyp`, `not_linear`, `A_notLinear`, `B_nonlinear_false`;
+  reader C: `word_of_walk`, `dW_le_length`, `dW_le_dist`, `adj_of_dW_one`, `geo_of_C`, `C_hyp`, `C_thm`. CI 49962433407 PASSED,
+  leanchecker 4/4, Lean gate 3/5 (the other two are B's refuted readings).
+
+## O127, family 023: power cancellation and the rational-prime asymptotic (run 2026-12-17T0227Z)
+- Every module imports OpenAI's library (`CubicGram`, `CubicMoment.Estimates.PrimaryPrimePNTProof*`), so each is checked in
+  its own coverage environment without the challenge; the frozen theorems resolve to the solution's (`CubicThetaMains`).
+- `runs/2026-12-17T0227Z/O/gausssum/Power.lean` (`Closure.GaussSumPower`): the reader-A bridges of
+  `runs/2026-12-03T0028Z/O/gausssum/closure/Closure.lean` repeated; `unitOf`, `gauss_cube` (library `gaussAtPrime_cube`),
+  `gauss_zpow_one`, `gauss_zpow_two`, `cutoff_mul`, `cutoff_star_mul`, `power_cancellation`, `A_power_of`,
+  `closure_A_reading_power_cancellation`.
+- `KummerCube.lean` (`Closure.GaussSumKummer`, Mathlib only): `card_cube_eq` (#{x³ = y} = 1 + χ(y) + χ(y)² by a counting
+  squeeze), `sum_cube` (Σ ψ(x³) = g(χ, ψ) + g(χ², ψ)).
+- `RationalPair.lean` (`Closure.GaussSumRationalPair`): `star_gaussSum` (conj g(χ) = g(χ²)), `pair_sum`
+  (√N(π) (G(π) + G(π̄)) = Σ_v ψ(v³)).
+- `RationalKummer.lean` (`Closure.GaussSumRationalKummer`): `dvd_int_iff`, `exists_trace`, `phase_int`, `not_dvd_conj`,
+  `symbol_conj_eq_one` (χ_π(π̄) = 1 from `cubic_reciprocity_conjugate`, `cubicSymbolAtPrime_conjugate`),
+  `residue_sum_eq_kummer` (Σ_v ψ(v³) = S_p at prime norm p).
+- `RationalSum.lean` (`Closure.GaussSumRationalSum`): `ratPrimes`, `pair_kummer`, `fiber_sum`, `split`, `rest_bound`.
+- `RationalClosure.lean` (`Closure.GaussSumRationalA`): `sqrt_isLittleO`, `cStar_pos`, `rational_main`, `rational_equiv`,
+  `A_rational_of`, `B_rational_of`, `C_rational_of` and the three `closure_*` theorems.
