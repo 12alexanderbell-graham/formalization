@@ -73,7 +73,9 @@ program-wide unchanged: 252 declarations of the kernel-heavy transcendence modul
    their latest replays predate the gate, and the 2026-12-12 coverage sweeps re-checked DONE rows only. Their "open"
    items are hand-written and two weeks old. Dispatched one coverage-only batch over the 63 lines with readings of
    those families: **50108226397** (queued). `done_audit.py` now flags such rows (`NOTDONE-NOGATE`) and prints the
-   dispatch command, so no audit misses them again.
+   dispatch command, so no audit misses them again. Its first run (17:31Z, over every row) lists 43 such rows and one line the batch
+   had missed, O-thintree (O63, whose verdict cell does not start with the verdict, so the queue skipped it):
+   coverage-only **50116592907**.
 5. `who_closes.sh`: its message held `_of` in backticks inside double quotes, so bash ran `_of` as a command and
    showed an empty name on every hit; fixed. Its hits are by claim name across families (O-brenier also has a
    `ReaderB.readingExistsUnique`): the manifest line it names must be checked.
