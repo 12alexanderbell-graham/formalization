@@ -1,1 +1,0 @@
-Run 2026-12-17T2027Z (scheduled), lock holder from 20:35Z (no lock held at start; 1827Z released). Plan: STATE next step (1) read 50140228474 (O125), 50107719003 (O140), 50114137096 (O83); (2) O125 reader C closure; (3) O-fourexp cut-off shards re-run; (4) done_audit after 50108226397. Remove at end.

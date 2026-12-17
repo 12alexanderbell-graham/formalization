@@ -37,8 +37,8 @@ nanoda alone.
    on every closure declaration plus the frozen `sorry`, nanoda, `COVERAGE 7/10`; the three not closed are reader C's
    REFUTED-TEXT readings), leanchecker 4/4 at 20:42-20:50Z. Run 1827Z had recorded this run as "queued" at 19:55Z:
    the run status stays `queued` while any job waits, and the replay job had finished an hour before.
-2. **O83:** O-isometric 50114137096 replay job succeeded at 18:48Z, `COVERAGE 3/3`; leanchecker shards running at
-   21:00Z. The remaining item, the flat-jet corollary, read from OpenAI's preprint (`sections/assembly.tex`): not
+2. **O83:** O-isometric 50114137096 PASSED: replay job at 18:48Z, `COVERAGE 3/3`, leanchecker 4/4 by 21:02Z: Theorem
+   A is settled at statement level for every reader. The remaining item, the flat-jet corollary, read from OpenAI's preprint (`sections/assembly.tex`): not
    derivable from the frozen statement (existential in the metric); it needs OpenAI's concrete metric
    (`validation/EXTERNAL_BLOCKERS.md`). Row stays NOT DONE.
 3. **O105 DONE (statement level).** Coverage-only 50107855531 read per claim: each of the four claims the
@@ -82,7 +82,7 @@ Target-O rows DONE: +2 (O140, O105). O125 Lean coverage 10/12 → 11/12 expected
 ## Next
 
 (1) Read 50159453503 (O-superstring: COVERAGE 1/3 expected) and 50154410268 (O-conductivity with CorC: COVERAGE 11/12 expected; 50140228474 is the same line without CorC
-and can be ignored once 50154410268 passes) and the O-isometric leanchecker shards (50114137096). (2) When the
+and can be ignored once 50154410268 passes) (2) When the
 three old heavy runs have drained (`heavy_gate.py` ALLOWED), re-dispatch the kernel-heavy second attempts with the
 new retry order, before the build artifacts expire (2026-12-19 ~09:58Z for 50013734008, ~10:15Z for 50013710990):
 `LC_FROM_RUN=50013734008 LC_SHARDS=24 KERNEL_SKIP=1 scripts/external/dispatch.sh O-fourexp O-cfourexp O-padicschanuel
