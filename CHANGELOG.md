@@ -1839,3 +1839,10 @@
 - Annex LIV: `scripts/external/stop_step_tree.sh` + test (control: the old by-name kill); used in the leanchecker second attempt and the replay job's stop step; confirmed on CI (6 leftover processes → 0). 1227Z's experiment evaluated: negative (its test caught the real cause).
 - Old runs force-cancelled; re-dispatched with the fix: 50088862016, 50088880776, 50088900527. `EXTERNAL_REPLAY_STATUS.md` regenerated over every run.
 - Working note added to PROMPT.md (stop a step's leftovers by cgroup; a diagnosis must explain every observation); oldest note moved to PROMPT_NOTES.md.
+
+
+## 2026-12-17T1627Z (scheduled; lock holder from 16:31Z)
+- O140: three undisclosed claims (well-posedness readers A and B, extension independence reader A) closed outright at OpenAI's pin (`runs/2026-12-17T1627Z/O/elasticity/WellPosedA.lean`, `WellPosedB.lean`); O-elasticity replay 50107719003 dispatched.
+- O105 coverage-only re-check 50107855531 dispatched (the adjudication's own next step, never run).
+- Annex LIV: 51 closure-queue rows had no per-claim Lean gate; coverage-only batch 50108226397 (63 lines); `done_audit.py` flag NOTDONE-NOGATE; `who_closes.sh` backtick bug fixed.
+- Leanchecker second attempts of 1427Z still mostly queued; not read.

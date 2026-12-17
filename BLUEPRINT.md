@@ -803,3 +803,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## Leanchecker second attempts: stop the first attempt's whole step (run 2026-12-17T1427Z)
 - `scripts/external/stop_step_tree.sh` (kill every process of the earlier step's cgroup `replay-build`, then by name incl. `replay.sh`; exit 1 unless 5 s quiet), `scripts/external/stop_step_tree_test.sh` (orphaned fake `replay.sh`; control: old by-name kill); `external.yml` leanchecker second attempt and replay-job stop step call it; `scripts/external/lc_run_test.sh` counts its own fakes.
+
+## O140 well-posedness closures (run 2026-12-17T1627Z)
+- `runs/2026-12-17T1627Z/O/elasticity/WellPosedA.lean` (`Closure.ElasticityWellPosedA`, line O-elasticity): `colA`, `colA_apply`, `expand`, `memLp_smul_vec`, `memLp_of_coords`, `memLp_colA`, `ambA`, `derAmb`, `ambA_fst`, `derAmb_ambA`, `frob_stress_eq`, `energyPairing_congr`, `energyL_eq_pairing`, `coeffs_Linf`, `coercive`, `testJet_field`, `field_testJet`, `B_weak`, `norm_lt_of_lintegral`, `ambA_mem_closure`, `integrable_mul_test`, `isH1_add`, `isH10_congr`, `zero_mem_H1`, `coercive_zero`, `ambA_sub`, `ambA_congr`, `closure_A_exists_unique`, `closure_A_pairing_indep`.
+- `runs/2026-12-17T1627Z/O/elasticity/WellPosedB.lean` (`Closure.ElasticityWellPosedB`): `trU`, `trG`, `trU_apply`, `trG_apply`, `memLp_trU`, `memLp_trG`, `ambB`, `ambE`, `derAmb_ambB`, `ambB_fst`, `ambB_sub`, `ambB_mem_closure`, `closureTest_congr`, `closureTest_of_zeroTrace`, `derB_eB`, `Bform_eq_pairing`, `energyL_congr_left`, `B_weakB`, `integrable_mul_testB`, `addB`, `closure_B_exists_unique`.
+- `scripts/external/done_audit.py` flag NOTDONE-NOGATE; `scripts/external/who_closes.sh` message fix.

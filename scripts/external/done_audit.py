@@ -23,6 +23,10 @@ Report per row: verdict head, lines, status, coverage as CI printed it. Flags (f
   DONE-NOGATE    the row says DONE and no line of the family printed a Lean gate line (pre-gate text verdict only):
                  needs a COVERAGE_ONLY re-check (dispatch.sh) before the row can stand
   DONE-NOTPASSED the row says DONE but some matched line's latest replay is not PASSED
+  NOTDONE-NOGATE the row says NOT DONE, every matched line is PASSED and no line with readings printed a Lean gate
+                 line (run 2026-12-17T1627Z, annex LIV): its hand-written open items were never checked per claim; the
+                 audit prints the COVERAGE_ONLY dispatch for those lines. 51 of the 68 CLOSURE QUEUE rows were in this
+                 state on 2026-12-17 (the 2026-12-12 coverage sweeps covered DONE rows only).
   NOTDONE-BUT-CI the row says NOT DONE, every matched line is PASSED and the FAMILY union has no claim STILL OPEN
                  (a candidate understated verdict, like O5 on 2026-12-12: hand-check the row's other open items,
                  e.g. claims with no Lean statement, before calling it DONE)
@@ -221,7 +225,8 @@ def main():
     by_chal, readings = read_manifest('validation/external_replays.txt')
     ROWMAP.update(read_row_claims())
     print(f'per-row claim map: {len(ROWMAP)} rows (validation/ROW_CLAIMS.txt)')
-    flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'NOTDONE-BUT-CI': []}
+    flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'NOTDONE-BUT-CI': [], 'NOTDONE-NOGATE': []}
+    nogate_lines = []
     names = {}  # every challenge named on any line of the row's number (the index table names more)
     for row in open('validation/EXTERNAL_O.md', encoding='utf-8'):
         m = re.match(r'^\| (O\d+)[ |]', row)
@@ -296,9 +301,15 @@ def main():
             flags['DONE-NOTPASSED'].append(rid)
         if not done and allpassed and (still is not None and not still or still is None and allok):
             flags['NOTDONE-BUT-CI'].append(rid)
+        if not done and allpassed and still is None and any(readings.get(ln) for ln in lines):
+            flags['NOTDONE-NOGATE'].append(rid)
+            nogate_lines += [ln for ln in lines if readings.get(ln)]
     for k, v in flags.items():
         v = list(dict.fromkeys(v))  # a row number listed twice in EXTERNAL_O.md is one row
         print(f'{k}: {len(v)}: {" ".join(v)}')
+    if nogate_lines:
+        print('NOTDONE-NOGATE re-check: COVERAGE_ONLY=1 scripts/external/dispatch.sh '
+              + ' '.join(dict.fromkeys(nogate_lines)))
 
 
 if __name__ == '__main__':
