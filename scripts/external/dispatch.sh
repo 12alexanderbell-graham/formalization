@@ -6,6 +6,7 @@
 #   COVERAGE_ONLY=1 scripts/external/dispatch.sh O-x ...   (coverage re-check only, not a replay verdict)
 #   LC_SHARDS=20 scripts/external/dispatch.sh O-x ...      (more leanchecker shards for a large closure)
 #   NANODA_SHARE=30 scripts/external/dispatch.sh O-x ...   (upstream nanoda's share of the step; the let-fvar fallback gets the rest)
+#   KERNEL_SKIP=1 scripts/external/dispatch.sh O-x ...     (one-kernel replay of a validation/kernel_heavy.txt line; never PASSED)
 #
 # Why: run 2026-12-04T0228Z pushed a manifest change, the push was rejected (the heartbeat loop had pushed a lock
 # refresh a second earlier), the `git push -q ... | tail -1` pipeline hid the failure, and the dispatch ran at the
@@ -21,9 +22,14 @@ root="$(git rev-parse --show-toplevel)"; cd "$root"
 # kernel needs more than 34 GB for single declarations of OpenAI's Deep/ modules (validation/kernel_heavy.txt has
 # the measurements). A watchdog or swap change cannot fix that. Refuse those lines unless the caller states that
 # the run has the memory (KERNEL_HEAVY_OK=1, e.g. a larger runner).
+# Run 2026-12-17T0827Z (annex LIV): KERNEL_SKIP=1 dispatches the one-kernel replay of such lines (external.yml input
+# kernel_skip: heavy outside modules compiled with the Lean kernel skipped and checked by nanoda alone; job
+# "replay-nanoda-only (NAME)", status PASSED-NANODA-ONLY, never PASSED). Only for lines of kernel_heavy.txt.
 for n in "$@"; do
-  if [ "${KERNEL_HEAVY_OK:-0}" != 1 ] && grep -q "^$n |" validation/kernel_heavy.txt 2>/dev/null; then
-    echo "REFUSED: $n is in validation/kernel_heavy.txt (Lean kernel needs more memory than the runner has; KERNEL_HEAVY_OK=1 to override)"; exit 1
+  if [ "${KERNEL_SKIP:-0}" = 1 ]; then
+    grep -q "^$n |" validation/kernel_heavy.txt 2>/dev/null || { echo "REFUSED: KERNEL_SKIP=1 for $n, which is not in validation/kernel_heavy.txt"; exit 1; }
+  elif [ "${KERNEL_HEAVY_OK:-0}" != 1 ] && grep -q "^$n |" validation/kernel_heavy.txt 2>/dev/null; then
+    echo "REFUSED: $n is in validation/kernel_heavy.txt (Lean kernel needs more memory than the runner has; KERNEL_HEAVY_OK=1 to override, or KERNEL_SKIP=1 for the one-kernel replay)"; exit 1
   fi
 done
 repo="$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')"
@@ -55,7 +61,7 @@ ls_=${LC_SHARDS:-4}
 # Run 2026-12-16T0027Z (annex LIV): LC_SHARDS=40 was accepted here and the workflow's list job then failed
 # ("lc_shards 40 outside 1-32", run 49684578297) after the dispatch had already been reported. Refuse before dispatch.
 if ! [ "$ls_" -ge 1 ] 2>/dev/null || [ "$ls_" -gt 32 ]; then echo "REFUSED: LC_SHARDS=$ls_ outside 1-32 (external.yml limit)"; exit 1; fi
-gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" || exit 1
+gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" -f "inputs[kernel_skip]=$([ "${KERNEL_SKIP:-0}" = 1 ] && echo true || echo false)" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \

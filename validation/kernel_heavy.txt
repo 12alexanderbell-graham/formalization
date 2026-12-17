@@ -15,9 +15,15 @@
 # (no kernel 10 s / 2.2 GB; kernel past 4.5 GB in 40 s; nanoda 55 declarations, 55,427 with dependencies, 100 s /
 # 2.5 GB) and Geo/Deligne/MixedLog (10 s / 2.1 GB; past 4.5 GB in 30 s; nanoda 34, 92,882, 260 s / 3.7 GB).
 #
-# line | module(s) seen exceeding memory | evidence
-O-fourexp | Deep/Absolute/PPProjective, Deep/Absolute/PPOmegaAction, Deep/Relative/ChartModel | 49943768481 (timed out 320 min, 4758 of 4810 modules built)
-O-padicschanuel | Deep/Absolute/PPOmegaAction, Geo/Katz/Fiber | 49943790136 (timed out 320 min; PPOmegaAction killed at 1.6 GB free swap)
-O-schdiff | Deep/Absolute (paused and running processes, swap free 4 GB) | 49943812126 (timed out 320 min)
-O-schanuel | Deep/Absolute/PPOmegaAction, Deep/Absolute/PPProjective, Geo/Deligne/MixedLog, Geo/Katz/Fiber | 49797288389 (module 12905 of 12924, eight kills); 49956887005 (timed out 320 min at 07:36Z, PPOmegaAction 13.1 GB resident alone)
-O-cfourexp | Deep/Absolute/PPOmegaAction (13.1 GB resident, alone, swapping) | 49953503560 (timed out 320 min at 07:10Z)
+# Fourth field (run 2026-12-17T0827Z, annex LIV): the outside modules that a one-kernel replay (scripts/external/dispatch.sh
+# with KERNEL_SKIP=1; external.yml input kernel_skip; job "replay-nanoda-only (NAME)") compiles with the Lean kernel
+# skipped from the start: the four measured by kprobe.sh. Any other outside module of the line whose lean passes
+# KERNEL_SKIP_MEM_MB (replay.sh, default 18000) is skipped too, and named in the log. Every skipped module is checked
+# by nanoda alone (every declaration), left out of leanchecker, and the line's status is PASSED-NANODA-ONLY, never PASSED.
+#
+# line | module(s) seen exceeding memory | evidence | kernel skip (fully qualified modules)
+O-fourexp | Deep/Absolute/PPProjective, Deep/Absolute/PPOmegaAction, Deep/Relative/ChartModel | 49943768481 (timed out 320 min, 4758 of 4810 modules built) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog
+O-padicschanuel | Deep/Absolute/PPOmegaAction, Geo/Katz/Fiber | 49943790136 (timed out 320 min; PPOmegaAction killed at 1.6 GB free swap) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog
+O-schdiff | Deep/Absolute (paused and running processes, swap free 4 GB) | 49943812126 (timed out 320 min) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog
+O-schanuel | Deep/Absolute/PPOmegaAction, Deep/Absolute/PPProjective, Geo/Deligne/MixedLog, Geo/Katz/Fiber | 49797288389 (module 12905 of 12924, eight kills); 49956887005 (timed out 320 min at 07:36Z, PPOmegaAction 13.1 GB resident alone) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog
+O-cfourexp | Deep/Absolute/PPOmegaAction (13.1 GB resident, alone, swapping) | 49953503560 (timed out 320 min at 07:10Z) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog

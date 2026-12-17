@@ -1,0 +1,23 @@
+== external replay: Fake.SolA / Chal.C; toolchain leanprover/lean4:v4.35.0; mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+closure: 3 modules, libraries ['Chal', 'Fake']
+replay: KERNEL_SKIP=1: the Lean kernel is skipped for the named outside modules [none] and for any outside module whose lean passes 1 MB; such modules are checked by nanoda only
+replay: lean gate set up (2 slots; the watchdog lowers it to 1 under memory pressure)
+skipped 0 challenge declarations not reachable from the target statements: []
+compared 1 reachable challenge declarations: 0 differences
+'Fake.target' depends on axioms: []
+'Fake.target' axioms by direct walk (33 constants): []
+COMPARE OK
+kernel_skip_control: ok (Lean kernel rejects Ctl.bad, kernel-skipped build accepts it, nanoda accepts Ctl.good and rejects Ctl.bad: assertion failed: self.def_eq(u)
+module_consts: Fake.Good: 1 constants
+nanoda: the export includes every declaration of the 1 modules compiled with the Lean kernel skipped (1 names): Fake.Good
+Checked 39 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+nanoda: OK (656 export lines)
+== RESULT so far: match, axioms and nanoda PASSED (leanchecker follows)
+leanchecker: not run in this job (LC_SKIP=1); the workflow runs it in LC_SHARD jobs over the same build
+# closure: 2 files, 4 lines; external packages: {'Mathlib': 1}
+# hits: none
+== external replay PASSED-NANODA-ONLY (NOT a two-kernel PASSED): Fake.SolA proves Chal.C (Fake.target); the Lean kernel was skipped for 1 modules, checked by nanoda alone (every declaration; planted control passed) and left out of leanchecker:
+   kernel skipped: Fake.Good adaptive 4MB
+== coverage of the blind readings by Closure.* modules: NONE (no blind reading supplied) (a DONE needs COMPLETE)

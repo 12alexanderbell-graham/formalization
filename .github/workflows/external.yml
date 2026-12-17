@@ -39,6 +39,17 @@ on:
         description: 'Percent of the remaining replay step time for upstream nanoda before the let-fvar fallback (10-90; default 67)'
         required: false
         default: '67'
+      # Run 2026-12-17T0827Z (annex LIV): the one-kernel route for lines of validation/kernel_heavy.txt, whose outside
+      # modules need more memory in the official Lean kernel than a runner has (runs/2026-12-17T0627Z/kernel/). 'true'
+      # compiles those modules with the Lean kernel skipped (replay.sh KERNEL_SKIP=1: the fourth field of
+      # kernel_heavy.txt, plus any outside module past KERNEL_SKIP_MEM_MB), checks every declaration of them with nanoda
+      # after a planted control, leaves them out of leanchecker, and names the job "replay-nanoda-only (NAME)", so
+      # replay_status.py reports PASSED-NANODA-ONLY and never PASSED. Its build travels as extks-build-NAME, which no
+      # normal replay restores. Refused (list job) for a line that is not in kernel_heavy.txt.
+      kernel_skip:
+        description: "'true': one-kernel replay of kernel_heavy.txt lines (Lean kernel skipped for heavy outside modules, nanoda only; never PASSED)"
+        required: false
+        default: 'false'
   push:
     paths:
       - validation/external_replays.txt
@@ -81,9 +92,16 @@ jobs:
           echo "nshards=$n" >> "$GITHUB_OUTPUT"
           echo "shards=$(python3 -c "import json; print(json.dumps(list(range(1, $n + 1))))")" >> "$GITHUB_OUTPUT"
           echo "leanchecker shards per line: $n"
+          if [ "${{ github.event.inputs.kernel_skip }}" = true ]; then
+            [ "${{ github.event.inputs.coverage_only }}" != true ] || { echo "kernel_skip and coverage_only together are not supported"; exit 1; }
+            for x in $(echo "$names" | python3 -c "import json,sys; print(' '.join(json.load(sys.stdin)))"); do
+              grep -q "^$x |" validation/kernel_heavy.txt || { echo "REFUSED: kernel_skip for $x, which is not in validation/kernel_heavy.txt"; exit 1; }
+            done
+            echo "kernel_skip: one-kernel (nanoda-only) replay of: $names"
+          fi
   replay:
     needs: list
-    name: ${{ github.event.inputs.coverage_only == 'true' && format('coverage ({0})', matrix.name) || format('replay ({0})', matrix.name) }}
+    name: ${{ github.event.inputs.coverage_only == 'true' && format('coverage ({0})', matrix.name) || (github.event.inputs.kernel_skip == 'true' && format('replay-nanoda-only ({0})', matrix.name) || format('replay ({0})', matrix.name)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -117,6 +135,14 @@ jobs:
               if f[0] == sys.argv[1]:
                   for k, v in zip(['X_NAME', 'X_URL', 'X_REV', 'X_SUB', 'X_SOL', 'X_CHAL', 'X_THMS', 'X_EXTRA'], f):
                       print(f'{k}={v}')
+          # run 2026-12-17T0827Z: the line's kernel-skip modules (fourth field of kernel_heavy.txt), read only with kernel_skip
+          ks = ''
+          for l in open('validation/kernel_heavy.txt'):
+              f = [x.strip() for x in l.rstrip('\n').split(' | ')]
+              if not l.startswith('#') and f[0] == sys.argv[1] and len(f) >= 4:
+                  ks = f[3]
+          print(f'X_KSKIP_MODULES={ks}')
+          print('X_BUILD_ART=' + ('extks-build' if '${{ github.event.inputs.kernel_skip }}' == 'true' else 'ext-build'))
           PY
       - name: Fetch the outside project at its pinned revision
         run: |
@@ -187,6 +213,7 @@ jobs:
         # REPLAY_BUDGET_S: this step's limit, so replay.sh can give nanoda the rest of it (run 2026-12-09T0428Z).
         env:
           COVERAGE_ONLY: ${{ github.event.inputs.coverage_only == 'true' && '1' || '0' }}
+          KERNEL_SKIP: ${{ github.event.inputs.kernel_skip == 'true' && '1' || '0' }}
           NANODA_UPSTREAM_SHARE: ${{ github.event.inputs.nanoda_share || '67' }}
         # Run 2026-12-16T1827Z (annex LIV): the step's shell and every process it starts run in a memory cgroup capped
         # 2.5 GB below RAM (scripts/external/build_cgroup.sh), so a module that outgrows RAM swaps its own pages and not
@@ -198,7 +225,7 @@ jobs:
           bash scripts/external/build_cgroup_test.sh
           bash scripts/external/build_watchdog_test.sh
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"
-          REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          KERNEL_SKIP_MODULES="$X_KSKIP_MODULES" REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
       # no longer through the Actions cache. Every line saved its closure build to the cache (repository limit
       # 10 GB, least recently used evicted first); on 2026-11-27 about thirty lines evicted the judge's own lake
@@ -271,7 +298,8 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: ext-build-${{ matrix.name }}
+          # extks-build-* (kernel_skip): holds modules compiled with the Lean kernel skipped; no normal replay looks for it
+          name: ${{ env.X_BUILD_ART }}-${{ matrix.name }}
           path: ext-build.tar
           retention-days: 2
           if-no-files-found: ignore
@@ -339,6 +367,14 @@ jobs:
               if f[0] == sys.argv[1]:
                   for k, v in zip(['X_NAME', 'X_URL', 'X_REV', 'X_SUB', 'X_SOL', 'X_CHAL', 'X_THMS', 'X_EXTRA'], f):
                       print(f'{k}={v}')
+          # run 2026-12-17T0827Z: the line's kernel-skip modules (fourth field of kernel_heavy.txt), read only with kernel_skip
+          ks = ''
+          for l in open('validation/kernel_heavy.txt'):
+              f = [x.strip() for x in l.rstrip('\n').split(' | ')]
+              if not l.startswith('#') and f[0] == sys.argv[1] and len(f) >= 4:
+                  ks = f[3]
+          print(f'X_KSKIP_MODULES={ks}')
+          print('X_BUILD_ART=' + ('extks-build' if '${{ github.event.inputs.kernel_skip }}' == 'true' else 'ext-build'))
           PY
       - name: Fetch the outside project at its pinned revision
         run: |
@@ -349,7 +385,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: ext-build-${{ matrix.name }}
+          name: ${{ env.X_BUILD_ART }}-${{ matrix.name }}
           path: handoff
       - name: Unpack the build (and the outside packages' builds; see the replay job)
         if: steps.art.outcome == 'success'
@@ -381,7 +417,7 @@ jobs:
           du -sh work/.lake/build 2>/dev/null || echo "no build directory restored: this shard rebuilds the closure"
           ( while sleep 120; do echo "[monitor $(date -u +%H:%M:%S)] mem used/total MB $(free -m | awk '/^Mem/{print $3"/"$2}'), swap used MB $(free -m | awk '/^Swap/{print $3}'), disk free $(df -h . | awk 'NR==2{print $4}'), top: $(ps -eo comm,rss --sort=-rss | sed -n 2p)"; done ) &
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"   # run 2026-12-16T1827Z: see the replay step
-          LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          KERNEL_SKIP=${{ github.event.inputs.kernel_skip == 'true' && '1' || '0' }} LC_JOBS=2 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       - name: leanchecker on shard ${{ matrix.shard }} of ${{ needs.list.outputs.nshards }}, second attempt (only when the first did not pass)
         if: steps.lc.outcome != 'success'
         # Run 2026-12-05T0028Z (annex LIV): second attempts that ran two leanchecker processes lost their runner under
@@ -402,4 +438,4 @@ jobs:
           # retry, which gets 90 minutes here instead of 30 (O-tracelower shard 2: one module, alone, timed out three
           # times at 1800 s under swap; replay.sh LC_RETRY_TIMEOUT). A rejection still fails; only the time limit grows.
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"   # run 2026-12-16T1827Z: see the replay step
-          LC_RETRY_TIMEOUT=5400 LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          KERNEL_SKIP=${{ github.event.inputs.kernel_skip == 'true' && '1' || '0' }} LC_RETRY_TIMEOUT=5400 LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS

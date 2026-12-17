@@ -17,6 +17,10 @@ Status per line, from the most recent run in which the line's `replay (NAME)` jo
   FAILED      replay job failed; the first FAIL/BLOCKER/NON-STANDARD line of its log is shown (if the log
               is still kept), else "log expired"
   NONE        no completed replay of this line in the runs read
+One-kernel replays (run 2026-12-17T0827Z, annex LIV): jobs `replay-nanoda-only (NAME)` (external.yml input kernel_skip,
+lines of validation/kernel_heavy.txt) never enter the table above: a line they pass stays FAILED/NONE there. They get
+their own table, status PASSED-NANODA-ONLY (replay job and every leanchecker shard succeeded; the modules compiled
+with the Lean kernel skipped were checked by nanoda alone and left out of leanchecker), RUNNING, PARTIAL or FAILED.
 A PASSED from an earlier run is kept when a later run of the same line was cancelled (cancelled jobs are
 not completions). The page is a record of CI, not a judge: a verdict still needs its statement closures.
 """
@@ -83,7 +87,7 @@ def main():
     in_progress = [r['id'] for r in runs if r['status'] != 'completed']
     # a replay job's conclusion is final even while its run is still in progress (shards may still be running)
     runs = sorted(runs, key=lambda r: r['created_at'])
-    latest = {}
+    latest, nk_latest = {}, {}
     for r in runs:
         jobs, p = [], 1
         while True:
@@ -112,11 +116,14 @@ def main():
             if k not in best or rank(j) > rank(best[k]):
                 best[k] = j
         jobs = list(best.values())
-        rep, lc = {}, collections.defaultdict(dict)
+        rep, lc, nk = {}, collections.defaultdict(dict), {}
         for j in jobs:
             m = re.match(r'replay \((.*)\)$', j['name'])
             if m:
                 rep[m.group(1)] = j
+            m = re.match(r'replay-nanoda-only \((.*)\)$', j['name'])
+            if m:
+                nk[m.group(1)] = j
             m = re.match(r'leanchecker \((.*), (\d+)\)$', j['name'])
             if m:
                 lc[m.group(1)][int(m.group(2))] = j['conclusion'] or j['status']
@@ -138,7 +145,21 @@ def main():
                 continue
             latest[n] = {'run': r['id'], 'date': r['created_at'][:16].replace('T', ' '), 'sha': r['head_sha'][:7],
                          'status': st, 'job': j['id'], 'shards': shards}
-    for n, i in latest.items():
+        for n, j in nk.items():
+            if j['conclusion'] not in ('success', 'failure'):
+                continue
+            shards = dict(sorted(lc.get(n, {}).items()))
+            if j['conclusion'] == 'failure':
+                st = 'FAILED'
+            elif shards and all(v == 'success' for v in shards.values()):
+                st = 'PASSED-NANODA-ONLY'
+            elif r['status'] != 'completed' or any(v in ('in_progress', 'queued', 'waiting', 'pending') for v in shards.values()):
+                st = 'RUNNING'
+            else:
+                st = 'PARTIAL'
+            nk_latest[n] = {'run': r['id'], 'date': r['created_at'][:16].replace('T', ' '), 'sha': r['head_sha'][:7],
+                            'status': st, 'job': j['id'], 'shards': shards}
+    for n, i in list(latest.items()) + list(nk_latest.items()):
         if i['status'] == 'FAILED':
             i['reason'] = log_reason(i['job'])
     rows = []
@@ -170,6 +191,17 @@ def main():
         f.write('\n\n| line | status | latest completed replay | leanchecker shards | failure |\n|---|---|---|---|---|\n')
         f.write('\n'.join(rows) + '\n\n')
         f.write('Not PASSED (dispatch with `only`): ' + (' '.join(redo) if redo else 'none') + '\n')
+        if nk_latest:
+            f.write('\n## One-kernel replays (kernel_heavy.txt lines; never PASSED)\n\n'
+                    'Jobs `replay-nanoda-only (NAME)`: outside modules that the official Lean kernel cannot check in a '
+                    'runner\'s memory were compiled with the kernel skipped, checked by nanoda alone (every declaration, '
+                    'after a planted control) and left out of leanchecker; the job log names them. The line keeps its '
+                    'status in the table above.\n\n| line | status | run | leanchecker shards | failure |\n|---|---|---|---|---|\n')
+            for n in sorted(nk_latest):
+                i = nk_latest[n]
+                sh = ' '.join(f"{k}:{'ok' if v == 'success' else v}" for k, v in i['shards'].items()) or '-'
+                f.write(f"| {n} | {i['status']} | [{i['run']}](https://github.com/{REPO}/actions/runs/{i['run']}) "
+                        f"{i['date']} ({i['sha']}) | {sh} | {i.get('reason', '')} |\n")
     print(f"wrote {a.out}: " + ', '.join(f'{k} {count[k]}' for k in ('PASSED', 'RUNNING', 'PARTIAL', 'FAILED', 'NONE')))
 
 

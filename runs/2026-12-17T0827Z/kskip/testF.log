@@ -1,0 +1,10 @@
+== external replay: Fake.SolA / Chal.C; toolchain leanprover/lean4:v4.35.0; mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+closure: 3 modules, libraries ['Chal', 'Fake']
+replay: restored build held Fake.Good compiled with the Lean kernel skipped: deleted its 8 build files (rebuilt with the kernel)
+replay: lean gate set up (2 slots; the watchdog lowers it to 1 under memory pressure)
+shard build: 1 modules (re)built, the rest from the restored build
+leanchecker shard 1/1: 3 of 3 modules
+leanchecker: 1/3 modules; mem used 965 MB of 8023; batch [Fake.SolA] 4 s
+leanchecker: 3/3 modules; mem used 854 MB of 8023; batch [Chal.C Fake.Good] 6 s
+leanchecker: replayed 3 modules, batches of 2, 2 at a time (0 re-run singly after a batch failure): OK
+== leanchecker shard 1/1 PASSED

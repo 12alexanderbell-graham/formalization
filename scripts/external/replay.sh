@@ -24,6 +24,8 @@
 # Usage:
 #   scripts/external/replay.sh <outside lean root> <work dir> <solution module> <challenge module> <theorem> [<theorem>...]
 # Environment: NANODA=1 to run step 4 (needs cargo); L4E_DIR / NANODA_DIR to reuse built tools.
+#   KERNEL_SKIP=1 (with KERNEL_SKIP_MODULES, KERNEL_SKIP_MEM_MB): one-kernel replay of a validation/kernel_heavy.txt line;
+#   see setup_lean_gate. Ends "PASSED-NANODA-ONLY", never "PASSED". Tests: runs/2026-12-17T0827Z/kskip/.
 #   EXTRA="Lib.Mod=path/to/file.lean ..." adds the program's own files (blind readings, closures,
 #   definition pins) as modules of the replay project; they are built, their `#print axioms` lines
 #   checked and their libraries replayed by leanchecker too. A closure imports the challenge module and
@@ -267,6 +269,23 @@ if [ -s extra_requires.txt ] && [ -d "$SRC/patches" ]; then
   done < extra_requires.txt
 fi
 lake exe cache get > cache.log 2>&1 || true
+# Run 2026-12-17T0827Z (annex LIV): a build directory that holds modules compiled with the Lean kernel skipped (marker
+# .lake/build/.kernel_skipped, written by KERNEL_SKIP=1 runs, whose artifacts are named extks-build-*) must never feed
+# a normal replay: Lake's trace does not record the gate's -D option, so those oleans would be reused as if checked.
+# Outside KERNEL_SKIP=1 their build outputs are deleted here, so Lake compiles them again with the kernel.
+if [ "${KERNEL_SKIP:-0}" != 1 ] && [ -s .lake/build/.kernel_skipped ]; then
+  for km in $(cut -d" " -f1 .lake/build/.kernel_skipped | sort -u); do
+    rel=${km//.//}
+    n=$(find .lake/build -path "*/$rel.*" -type f | wc -l)
+    find .lake/build -path "*/$rel.*" -type f -delete
+    echo "replay: restored build held $km compiled with the Lean kernel skipped: deleted its $n build files (rebuilt with the kernel)"
+  done
+  rm -f .lake/build/.kernel_skipped
+fi
+if [ "${KERNEL_SKIP:-0}" = 1 ]; then
+  [ "${COVERAGE_ONLY:-0}" != 1 ] || { echo "FAIL: KERNEL_SKIP=1 with COVERAGE_ONLY=1 (not supported)"; exit 1; }
+  [ -n "${LC_SHARD:-}" ] || [ "${NANODA:-0}" = 1 ] || { echo "FAIL: KERNEL_SKIP=1 needs NANODA=1 (kernel-skipped modules are trusted only through nanoda)"; exit 1; }
+fi
 
 # leanchecker (step 4), as a function so that it can also run alone on a slice of the closure:
 # Each leanchecker invocation re-imports the environment of every module it is given, so batching saves
@@ -518,6 +537,17 @@ build_watchdog() {
 # nproc, so an unpressured build is unchanged) and then execs the real lean holding the lock. The watchdog lowers
 # the slots to one at the first memory pressure, and the retry after a kill runs with one slot. Tested locally
 # (4 independent modules: 2 at a time without the gate's limit, 1 at a time with slots_max = 1, same result).
+# Run 2026-12-17T0827Z (annex LIV): the one-kernel route for validation/kernel_heavy.txt lines (KERNEL_SKIP=1, external.yml
+# input kernel_skip, job name "replay-nanoda-only (NAME)"). Single declarations of some outside modules need more than
+# 34 GB in the official Lean kernel (runs/2026-12-17T0627Z/kernel/), so those lines can never build on a 16 GB runner.
+# With KERNEL_SKIP=1 the gate compiles a module of the OUTSIDE closure (never the challenge module, never the program's
+# own Readings/Closure modules) with -Ddebug.skipKernelTC=true when (a) it is named in KERNEL_SKIP_MODULES, or (b) its
+# lean process, run with the kernel, passes KERNEL_SKIP_MEM_MB of resident + swapped memory (default 18000: the largest
+# module that finished with the kernel on these lines, ChartModel, needed 14.3 GB); then it is killed and recompiled
+# with the kernel skipped. Every such module is written to .lean_gate/kskip_done and then to .lake/build/.kernel_skipped,
+# and the rest of this script trusts it only through nanoda: nanoda must check EVERY declaration of it (after a planted
+# control shows that this build really skips the kernel and that nanoda rejects an ill-typed declaration), leanchecker
+# leaves it out (it would need the same memory), and the line ends "PASSED-NANODA-ONLY", never "PASSED".
 setup_lean_gate() {
   local realp g
   realp=$(lean --print-prefix 2>/dev/null) || { echo "replay: lean gate not set up (no lean --print-prefix)"; return 0; }
@@ -525,31 +555,82 @@ setup_lean_gate() {
   for e in "$realp"/*; do [ "$(basename "$e")" = bin ] || ln -s "$e" "$g/"; done
   for b in "$realp"/bin/*; do [ "$(basename "$b")" = lean ] || ln -s "$b" "$g/bin/"; done
   echo "${BUILD_SLOTS:-$(nproc)}" > "$g/slots_max"
-  cat > "$g/bin/lean" <<GATE
+  echo "$realp" > "$g/realp"; echo "$PWD" > "$g/root"; : > "$g/kskip_done"
+  if [ "${KERNEL_SKIP:-0}" = 1 ]; then
+    grep -vxF "$CHAL" closure_modules.txt > "$g/kskip_candidates" || : > "$g/kskip_candidates"
+    printf '%s\n' ${KERNEL_SKIP_MODULES:-} > "$g/kskip_modules"
+    echo "${KERNEL_SKIP_MEM_MB:-18000}" > "$g/kskip_mem_mb"
+    echo on > "$g/kskip_on"
+    echo "replay: KERNEL_SKIP=1: the Lean kernel is skipped for the named outside modules [$(echo ${KERNEL_SKIP_MODULES:-none})] and for any outside module whose lean passes $(cat "$g/kskip_mem_mb") MB; such modules are checked by nanoda only"
+  fi
+  cat > "$g/bin/lean" <<'GATE'
 #!/usr/bin/env bash
-[ "\$1" = "--print-prefix" ] && { echo "$g"; exit 0; }
-while :; do
-  max=\$(cat "$g/slots_max" 2>/dev/null || echo 1)
-  for i in \$(seq 1 "\$max"); do
-    exec {fd}>"$g/slots/\$i"
-    if flock -n "\$fd"; then exec "$realp/bin/lean" "\$@"; fi
+g="$(cd "$(dirname "$0")/.." && pwd)"
+realp=$(cat "$g/realp")
+[ "$1" = "--print-prefix" ] && { echo "$g"; exit 0; }
+got=""
+while [ -z "$got" ]; do
+  max=$(cat "$g/slots_max" 2>/dev/null || echo 1)
+  for i in $(seq 1 "$max"); do
+    exec {fd}>"$g/slots/$i"
+    if flock -n "$fd"; then got=1; break; fi
     exec {fd}>&-
   done
+  [ -n "$got" ] || sleep 2
+done
+mod=""
+if [ -f "$g/kskip_on" ]; then
+  f=""; for a in "$@"; do case "$a" in *.lean) f=$a ;; esac; done
+  if [ -n "$f" ]; then
+    rel=$(realpath -m --relative-to="$(cat "$g/root")" "$f" 2>/dev/null) || rel=""
+    mod=${rel%.lean}; mod=${mod//\//.}
+    grep -qxF "$mod" "$g/kskip_candidates" 2>/dev/null || mod=""
+  fi
+fi
+[ -n "$mod" ] || exec "$realp/bin/lean" "$@"
+if grep -qxF "$mod" "$g/kskip_modules" 2>/dev/null; then
+  echo "$mod named" >> "$g/kskip_done"
+  exec "$realp/bin/lean" -Ddebug.skipKernelTC=true "$@"
+fi
+lim=$(cat "$g/kskip_mem_mb"); t=$(mktemp -d); killed=0; m=0
+"$realp/bin/lean" "$@" > "$t/out" 2> "$t/err" &
+pid=$!
+while kill -0 "$pid" 2>/dev/null; do
+  m=$(awk '/^VmRSS:|^VmSwap:/ {s += $2} END {print int(s / 1024)}' "/proc/$pid/status" 2>/dev/null) || m=0
+  if [ "${m:-0}" -gt "$lim" ]; then kill -9 "$pid" 2>/dev/null; kill -CONT "$pid" 2>/dev/null; killed=1; break; fi
   sleep 2
 done
+wait "$pid"; rc=$?
+if [ "$killed" = 1 ]; then
+  rm -rf "$t"; echo "$mod adaptive ${m}MB" >> "$g/kskip_done"
+  exec "$realp/bin/lean" -Ddebug.skipKernelTC=true "$@"
+fi
+cat "$t/out"; cat "$t/err" >&2; rm -rf "$t"; exit "$rc"
 GATE
   chmod +x "$g/bin/lean"
   export LAKE_OVERRIDE_LEAN=true LEAN="$g/bin/lean"
   echo "replay: lean gate set up ($(cat "$g/slots_max") slots; the watchdog lowers it to 1 under memory pressure)"
 }
+# The modules this build compiled with the Lean kernel skipped (KERNEL_SKIP=1 only), kept in the build directory so
+# the leanchecker shards of the same run (which restore it) leave them out too.
+record_kernel_skipped() {
+  [ -s .lean_gate/kskip_done ] || return 0
+  mkdir -p .lake/build
+  cat .lean_gate/kskip_done >> .lake/build/.kernel_skipped
+  sort -u -o .lake/build/.kernel_skipped .lake/build/.kernel_skipped
+  : > .lean_gate/kskip_done
+}
+kernel_skipped_modules() { [ -s .lake/build/.kernel_skipped ] && cut -d' ' -f1 .lake/build/.kernel_skipped | sort -u; return 0; }
 guarded_build() { # log target... : lake build, retried once (with one lean slot) when the watchdog killed a lean process
   local log=$1; shift
   [ -n "${LEAN:-}" ] || setup_lean_gate
-  lake build "$@" > "$log" 2>&1 && return 0
+  if lake build "$@" > "$log" 2>&1; then record_kernel_skipped; return 0; fi
+  record_kernel_skipped
   if [ -s build_watchdog_kills.txt ]; then
     echo "replay: build of $* failed after a watchdog kill; retrying once with one lean slot (Lake resumes)"; : > build_watchdog_kills.txt
     [ -f .lean_gate/slots_max ] && echo 1 > .lean_gate/slots_max
-    lake build "$@" > "$log" 2>&1 && return 0
+    if lake build "$@" > "$log" 2>&1; then record_kernel_skipped; return 0; fi
+    record_kernel_skipped
   fi
   return 1
 }
@@ -574,6 +655,14 @@ if [ -n "${LC_SHARD:-}" ]; then
   guarded_build build.log $ALL || { grep -n -B3 -A15 "error" build.log | grep -v "^.*✔" | head -200; tail -20 build.log; echo "FAIL: build"; exit 1; }
   kill "$BUILD_WD" 2>/dev/null || true
   echo "shard build: $(grep -c 'Built ' build.log || true) modules (re)built, the rest from the restored build"
+  # KERNEL_SKIP=1 (see setup_lean_gate): modules compiled with the Lean kernel skipped are left out of leanchecker,
+  # which would need the same memory; nanoda checked every declaration of them in the replay job.
+  KS=$(kernel_skipped_modules)
+  if [ -n "$KS" ]; then
+    [ "${KERNEL_SKIP:-0}" = 1 ] || { echo "FAIL: build holds kernel-skipped modules outside KERNEL_SKIP=1: $(echo $KS)"; exit 1; }
+    ALL=$(printf '%s\n' $ALL | grep -vxF -f <(printf '%s\n' $KS) || true)
+    echo "leanchecker: left out (Lean kernel skipped, nanoda only): $(echo $KS)"
+  fi
   SLICE=$(printf '%s\n' $ALL | awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1')
   echo "leanchecker shard $k/$n: $(printf '%s\n' $SLICE | wc -l) of $(printf '%s\n' $ALL | wc -l) modules"
   # shellcheck disable=SC2086
@@ -673,7 +762,22 @@ CFG
   NAN_WD=$!
   nan_rc=0
   # shellcheck disable=SC2046
-  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt) > export.ndjson || nan_rc=$?
+  # KERNEL_SKIP=1 (see setup_lean_gate): the modules compiled with the Lean kernel skipped are checked here, by nanoda
+  # only. First the planted control (an ill-typed theorem: the Lean kernel must reject it, a kernel-skipped build must
+  # accept it, this nanoda must reject it), then every declaration of those modules joins the export.
+  : > ks_names.txt
+  KS=$(kernel_skipped_modules)
+  if [ -n "$KS" ]; then
+    [ "${KERNEL_SKIP:-0}" = 1 ] || { echo "FAIL: build holds kernel-skipped modules outside KERNEL_SKIP=1: $(echo $KS)"; exit 1; }
+    ks_rc=0; bash "$HERE/kernel_skip_control.sh" "$WORK" "$L4E/.lake/build/bin/lean4export" "$NAN/target/release/nanoda_bin" nanoda.json > ks_control.log 2>&1 || ks_rc=$?
+    cat ks_control.log
+    { [ "$ks_rc" = 0 ] && grep -q '^kernel_skip_control: ok' ks_control.log; } || { echo "FAIL: kernel_skip_control (exit $ks_rc): the one-kernel route cannot be trusted on this runner"; exit 1; }
+    # shellcheck disable=SC2086
+    lake env lean --run "$HERE/module_consts.lean" $KS > ks_names.txt 2> ks_names.log || { cat ks_names.log; echo "FAIL: module_consts on the kernel-skipped modules"; exit 1; }
+    cat ks_names.log
+    echo "nanoda: the export includes every declaration of the $(echo $KS | wc -w) modules compiled with the Lean kernel skipped ($(wc -l < ks_names.txt) names): $(echo $KS)"
+  fi
+  bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; exec "$@"' _ lake env "$L4E/.lake/build/bin/lean4export" "$SOL" -- $(cat target_names.txt ks_names.txt | sort -u) > export.ndjson || nan_rc=$?
   [ "$nan_rc" = 0 ] || { kill "$NAN_WD" 2>/dev/null; echo "FAIL: lean4export (exit $nan_rc$( [ "$nan_rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"; exit 1; }
   # Run 2026-12-09T0428Z (annex LIV): O-laughlin-fock and O-laughlin-planar (1,676-file library) passed match and axioms
   # and then lost nanoda to the fixed 45-minute timeout (exit 124, run 48233261443) with 13 GB free, while the step had
@@ -731,7 +835,8 @@ fi
 if [ "${LC_SKIP:-0}" = 1 ]; then
   echo "leanchecker: not run in this job (LC_SKIP=1); the workflow runs it in LC_SHARD jobs over the same build"
 else
-  run_leanchecker $(cat closure_modules.txt; for e in ${EXTRA:-}; do echo "${e%%=*}"; done)
+  # shellcheck disable=SC2046
+  run_leanchecker $( { cat closure_modules.txt; for e in ${EXTRA:-}; do echo "${e%%=*}"; done; } | grep -vxF -f <(kernel_skipped_modules) || true)
 fi
 # 4b. coverage of the blind readings by the closures (informative: a verdict is DONE only at full coverage)
 READ_FILES=""; CLOS_FILES=""
@@ -877,7 +982,15 @@ if [ "${COVERAGE_ONLY:-0}" = 1 ]; then
   [ "$COV" = COMPLETE ] || exit 1
   exit 0
 fi
-echo "== external replay PASSED: $SOL proves $CHAL (${THMS[*]})"
+KS=$(kernel_skipped_modules)
+if [ -n "$KS" ]; then
+  echo "== external replay PASSED-NANODA-ONLY (NOT a two-kernel PASSED): $SOL proves $CHAL (${THMS[*]}); the Lean kernel was skipped for $(echo $KS | wc -w) modules, checked by nanoda alone (every declaration; planted control passed) and left out of leanchecker:"
+  cat .lake/build/.kernel_skipped | sed 's/^/   kernel skipped: /'
+elif [ "${KERNEL_SKIP:-0}" = 1 ]; then
+  echo "== external replay PASSED with KERNEL_SKIP=1 but no module needed the skip: every module was checked by the Lean kernel; re-dispatch without kernel_skip for a two-kernel verdict on record"
+else
+  echo "== external replay PASSED: $SOL proves $CHAL (${THMS[*]})"
+fi
 # The pass above is about the outside proof only. A DONE also needs every theorem of the blind reading
 # closed (red team, run 2026-11-26T1529Z: a sorry'd "closure" placed under a Readings.* name passed the
 # replay with this line alone; coverage counted it UNCOVERED, so no false DONE, but the line misled).

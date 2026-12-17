@@ -1,0 +1,10 @@
+== external replay: Fake.SolA / Chal.C; toolchain leanprover/lean4:v4.35.0; mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+closure: 3 modules, libraries ['Chal', 'Fake']
+replay: KERNEL_SKIP=1: the Lean kernel is skipped for the named outside modules [none] and for any outside module whose lean passes 18000 MB; such modules are checked by nanoda only
+replay: lean gate set up (2 slots; the watchdog lowers it to 1 under memory pressure)
+shard build: 0 modules (re)built, the rest from the restored build
+leanchecker: left out (Lean kernel skipped, nanoda only): Fake.Good
+leanchecker shard 1/1: 2 of 2 modules
+leanchecker: 2/2 modules; mem used 995 MB of 8023; batch [Chal.C Fake.SolA] 5 s
+leanchecker: replayed 2 modules, batches of 2, 2 at a time (0 re-run singly after a batch failure): OK
+== leanchecker shard 1/1 PASSED
