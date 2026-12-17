@@ -14,7 +14,9 @@ namespaces whose body or type contains
   element type that is a pi type (a function type), or
 (`Finset.card` of a set of functions is left out on purpose: counting coin sequences `Fin k → Bool` is legitimate,
 and the first scan flagged six such counts, all intended.)
-* `Sym2.mk` applied to fewer than its two explicit arguments.
+* `Sym2.mk` applied to fewer than its two explicit arguments, or
+* (UNIVSPLIT, run 2026-12-17T0427Z) a theorem universe parameter that occurs only in non-dependent hypotheses: the
+  hypothesis then speaks about another universe than the conclusion (see `univSplit`).
 
 Usage: a file `import <Readings module>` then `import FunKeys` and `#fun_keys ReaderA ReaderB ReaderC`.
 Advisory, like `lint_binders.py`: a hit is a reading to read again, not a verdict.
@@ -63,6 +65,30 @@ partial def scan (env : Environment) (e : Expr) (acc : Array String) : Array Str
   | .mdata _ b | .proj _ _ b => return scan env b acc
   | _ => return acc
 
+/-- Universe parameters of a theorem that occur ONLY in its non-dependent hypotheses (run 2026-12-17T0427Z, annex LIV).
+
+Why: reader C of O62 wrote `theorem reading_cor_1_3 (C : ℝ) (hC : UniformCommutatorConst C) : ∀ (H : Type u) …`
+with `UniformCommutatorConst` universe-polymorphic and no universe given; Lean generalized the hypothesis to its own
+universe `u_2`, so the frozen reading asks for the conclusion on `Type u_1` from an estimate on `Type u_2`, although
+the reader's comment says "all in one universe u". The closure at one universe is then UNIVERSE-SPECIALIZED and the
+literal claim needs a transport between universes the source never asked for. Shape: a level parameter that occurs in
+some hypothesis `h : P` whose bound variable the rest of the statement does not use, and nowhere else (not in any
+dependent binder's type, not in the conclusion). Advisory: a hit is a reading to read again. -/
+def univSplit (t : Expr) : Array Name := Id.run do
+  let mut hypLevels : Array Name := #[]
+  let mut otherLevels : Array Name := #[]
+  let mut e := t
+  repeat
+    match e with
+    | .forallE _ d b _ =>
+      let ls := (collectLevelParams {} d).params
+      if b.hasLooseBVar 0 then otherLevels := otherLevels ++ ls else hypLevels := hypLevels ++ ls
+      e := b
+    | .mdata _ b => e := b
+    | _ => break
+  otherLevels := otherLevels ++ (collectLevelParams {} e).params
+  return (hypLevels.filter (fun l => !otherLevels.contains l)).toList.eraseDups.toArray
+
 elab "#fun_keys" ns:ident* : command => do
   let env ← getEnv
   let nss := ns.map (·.getId)
@@ -78,6 +104,9 @@ elab "#fun_keys" ns:ident* : command => do
     let mut r := scan env ci.type #[]
     if let some v := ci.value? then
       unless ci matches .thmInfo _ do r := scan env v r
+    if ci matches .thmInfo _ then
+      for l in univSplit ci.type do
+        r := r.push s!"UNIVSPLIT universe `{l}` occurs only in hypotheses (the conclusion is at other universes)"
     for s in r.toList.eraseDups do
       hits := hits + 1
       logInfo m!"FUNKEY {c}: {s}"

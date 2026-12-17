@@ -103,7 +103,8 @@ for a in "${pre[@]}"; do case "$a" in *=*) build "${a%%=*}" "${a#*=}" ;; esac; d
 # Run 2026-12-09T0428Z (annex LIV, auditor 0228Z proposal 4): the semantic form of sym2warn. A blind referee certified a
 # curried-`Sym2.mk` reading as faithful, and the text pattern misses `map Sym2.mk` through a local abbreviation. Run
 # `#fun_keys` (scripts/external/fun_keys.lean: Nodup/dedup/toFinset over a list of functions, under-applied Sym2.mk)
-# on every built `Readings*` module's namespaces before any closure is elaborated. Advisory: a hit is a reading to
+# on every built `Readings*` module's namespaces before any closure is elaborated (since run 2026-12-17T0427Z it also
+# reports UNIVSPLIT: a theorem universe that only a hypothesis uses, O62 reader C). Advisory: a hit is a reading to
 # read again, printed as WARNING; it does not stop the script.
 fkbuilt=0
 for a in "${pre[@]}"; do case "$a" in Readings*=*)
