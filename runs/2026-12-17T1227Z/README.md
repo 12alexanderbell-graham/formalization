@@ -38,7 +38,9 @@ and the leanchecker shards of the five kernel-heavy lines are still running or f
    only on three lines `x₁ = 0, ±√3 x₀` (kernels of nonzero functionals: Lebesgue-null, so Gaussian-null); off them,
    reader A's cell i is the frozen cell i and reader B's cell i the frozen cell τ i, τ = (0 2 1); set integrals over
    a.e.-equal sets agree and the functional is a sum over cells. `sharp_A`, `sharp_B` closed from `all_partitions`
-   (standard axioms, compiled at the pin). Line O-propeller re-dispatched (50063939214).
+   (standard axioms, compiled at the pin). CI O-propeller 50063939214 replay PASSED (match, standard axioms, nanoda;
+   `Closure.PropellerSharp` 32, `Closure.PropellerRefuteC` 5 declarations, 0 non-standard), COVERAGE 5/6, the sixth
+   (reader C's sharpness) refuted; leanchecker shards pending.
 3. **Leanchecker retry defect (annex LIV).** O-fourexp shards 3, 6, 8, 14 and O-schanuel shards 1, 2, 5, 7 of the
    one-kernel runs (50013734008, 50013710990) lost modules in the one-at-a-time retry: the first module died with 137
    and no watchdog line, then the watchdog counted two leanchecker processes during a retry that runs one module and
@@ -65,14 +67,12 @@ and the leanchecker shards of the five kernel-heavy lines are still running or f
    false DONE.
 
 ## Measure
-COVERAGE on CI: O-heilbronn 4/14 → 8/14 (the other 6 are the disclosed Theorem 1.1). O50: 3 sharpness claims settled
-(2 closed, 1 refuted) of 3, locally at the pin; CI pending. Reading claims of the queue settled this run: 7.
+COVERAGE on CI: O-heilbronn 4/14 → 8/14 (the other 6 are the disclosed Theorem 1.1). O-propeller 3/6 → 5/6 on CI, the sixth
+refuted in Lean. Reading claims of the queue settled this run: 7.
 
 ## Next
-1. Read 50063939214 (O-propeller): COVERAGE must list `ReaderA.readingPropellerSharp` and
-   `ReaderB.reading_propeller_sharp` closed, `Closure.PropellerRefuteC` and `Closure.PropellerSharp` 0 non-standard;
-   then rewrite O50's row (inequality 3/3, sharpness A, B closed, C refuted; family settled). Read 50057689827's
-   leanchecker shards for O94.
+1. Read the leanchecker shards of 50063939214 (O-propeller) and 50057689827 (O-heilbronn): 4/4 on O-propeller makes
+   O50 DONE (statement level).
 2. Read 50064969282 (O-fourexp shards 3, 6, 8, 14 with the fixed `lc_run`): for each failed module, the log now says
    whether the cgroup OOM killer fired and whether a process was left. Modules that fail alone at the runner's memory
    (13 GB resident + swap, timeout) are leanchecker-heavy: name them in EXTERNAL_BLOCKERS as infrastructure (they were
