@@ -31,13 +31,27 @@ for page in 0 1 2 3; do
     if [ -n "$art" ]; then
       mkdir -p "$DEST"; tmp="$DEST.zip"
       echo "artifact $art of run $run: downloading"
+      # Run 2026-12-18T1827Z (annex LIV): O-erdosap's artifact (3.5 GB zip) unpacked to more than 24 GB (the tar was
+      # written to disk whole, then copied with `cp -a` before the original was removed, and the compiled C of
+      # `.lake/build/ir` came along) and filled the session disk (30 GB free), killing the shell's own temp files.
+      # Now: say the size and the free space first, stream the tar out of the zip (never written to disk), skip `ir/`
+      # (C code nobody reads here), and move instead of copy.
+      size=$(gh api "repos/$repo/actions/artifacts/$art" --jq .size_in_bytes 2>/dev/null || echo 0)
+      free=$(df -B1 --output=avail "$(dirname "$DEST")" | tail -1)
+      echo "artifact size $((size / 1000000)) MB zipped; free here $((free / 1000000)) MB"
       gh api "repos/$repo/actions/artifacts/$art/zip" > "$tmp"
-      unzip -q -o "$tmp" -d "$DEST" && rm -f "$tmp"
-      # Run 2026-12-09T0428Z: artifacts made after that run hold ext-build.tar (.lake/build plus the outside
-      # packages' builds); unpack it so $DEST is the build directory as before, packages under $DEST/packages/.
-      if [ -f "$DEST/ext-build.tar" ]; then
-        tar -xf "$DEST/ext-build.tar" -C "$DEST" && rm -f "$DEST/ext-build.tar"
-        cp -a "$DEST/.lake/build/." "$DEST/" && rm -rf "$DEST/.lake/build"
+      if unzip -l "$tmp" | grep -q ' ext-build\.tar$'; then
+        # Run 2026-12-09T0428Z: artifacts made after that run hold ext-build.tar (.lake/build plus the outside
+        # packages' builds); unpack it so $DEST is the build directory as before, packages under $DEST/packages/.
+        unzip -p "$tmp" ext-build.tar | tar -x -C "$DEST" --exclude='.lake/build/ir' --exclude='.lake/packages/*/.lake/build/ir' \
+          || { echo "unpack failed (disk full? df: $(df -h --output=avail "$DEST" | tail -1))" >&2; rm -f "$tmp"; exit 4; }
+        rm -f "$tmp"
+      else
+        unzip -q -o "$tmp" -d "$DEST" && rm -f "$tmp"
+      fi
+      if [ -d "$DEST/.lake/build" ]; then
+        for item in "$DEST"/.lake/build/* "$DEST"/.lake/build/.[!.]*; do if [ -e "$item" ]; then mv "$item" "$DEST/"; fi; done
+        rm -rf "$DEST/.lake/build"
         [ -d "$DEST/.lake/packages" ] && mv "$DEST/.lake/packages" "$DEST/packages"; rmdir "$DEST/.lake" 2>/dev/null || true
         for pkd in "$DEST"/packages/*/.lake/build/lib/lean; do [ -d "$pkd" ] && echo "outside package build: LEAN_PATH entry $pkd"; done
       fi
