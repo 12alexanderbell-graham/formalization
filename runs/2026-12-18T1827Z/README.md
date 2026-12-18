@@ -28,7 +28,7 @@ Readers A and B of O150 stay as recorded on 2026-12-03: their energies parse wit
 | O-ionization-radii (O150) | same | integrals in `energy`, `normSquared`, `HasWeakGradient`; `fderiv` in `HasWeakGradient` | guarded: every integrand is integrable by a `FormDomain` conjunct (`energy_eq` splits them), the test-function integrals by `L²` × continuous compactly supported; `φ` is `C^∞` |
 | O-slelower (O117) | `sourceLowerMain_proved` | `Real.sqrt κ` (`IsOrdinaryChordalSLE`) | guarded: the target assumes `0 < κ < 8` |
 | O-slelower (O117) | same | `Real.toNNReal` (`IsCapacityTwoWitness`) | guarded: used inside `HasDerivWithinAt … (Set.Ici 0)`, where `toNNReal` is the identity |
-| O-slelower (O117) | same | `Real.log` (`hFormula`) | guarded: enters only through `HasSmallRadiusFormula h (hFormula κ)` = eventual equality as `r → 0⁺`, where `log (1/r) > 1` and `hFormula > 0` (argument, not Lean) |
+| O-slelower (O117) | same | `Real.log` (`hFormula`) | guarded: enters only through `HasSmallRadiusFormula h (hFormula κ)` = eventual equality as `r → 0⁺`, where `log (1/r) > 1` and `hFormula > 0`: **proved, compiled at the pin, not replayed** (`runs/2026-12-18T1827Z/O/slelower/HFormulaPos.lean`, `hFormula_eventually_pos`, standard axioms) |
 | O-conjpoints (O143) | `main_theorem` | `fderiv` (`OrientedAtlas`, `coordPartial`), `deriv` (`alongDerivative`, `IsGeodesicOn`, `IsJacobiFieldOn`) | guarded (argument): `NoConjugatePoints` quantifies over open `U`, every derivative is taken at a point of an open set where the map is smooth (chart transitions on the open overlap, `c ∘ γ` on `U ∩ γ⁻¹ c.source`, metric coefficients on `c.target`); a junk `fderiv` in `OrientedAtlas` could only make `det > 0` fail |
 
 ## Annex LIV
@@ -39,5 +39,5 @@ Readers A and B of O150 stay as recorded on 2026-12-03: their energies parse wit
 
 ## CI
 
-- O-ionization-main 50364754178 (FormBridge, IonCLib): pending at the time of writing.
-- O-ionization-radii 50367100170 (RadiiGround, RadiiCLib; 50366350623 cancelled by this run to add `radius_genuine`): pending.
+- **O-ionization-main 50364754178 replay PASSED**: match, PIN CHECK, standard axioms on every declaration of `Closure.IonFormBridge` (36) and `Closure.IonCLib` (43), nanoda OK (14,872,963 export lines), **COVERAGE 1/13 → `ReaderC.ionization_main` closed by `closure_C_ionization_main_outright`** (the other 12 reading claims are readers A and B's, false or vacuous as written: reader defects proved on 2026-12-03). Leanchecker: see below.
+- **O-ionization-radii 50367100170 replay PASSED**: match, standard axioms on every declaration of `Closure.IonRadiiGround` (37) and `Closure.IonRadiiCLib` (6), nanoda OK (14,167,025 export lines), **COVERAGE: `ReaderC.radii_main` closed by `closure_C_radii_main_outright`**. (50366350623 cancelled by this run to add `radius_genuine`.) Leanchecker: see below.
