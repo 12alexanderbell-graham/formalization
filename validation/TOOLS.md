@@ -39,3 +39,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T0027Z/O/doubling/ClosureB2.lean` | Target O, family O27: reader B's Hilbert reading (closed balls, exactly 76800), closed from the frozen | TargetO.DoublingB2 |
 | `runs/2026-12-18T0027Z/O/flatjet/closure/FlatMul.lean` | Flat functions times smooth functions are flat (run 2026-12-18T0027Z, general tool) | TargetO.FlatJet |
 | `runs/2026-12-18T0027Z/O/flatjet/closure/LineZero.lean` | Derivatives along a line where a function vanishes (run 2026-12-18T0027Z, general tool) | TargetO.FlatJet |
+| `runs/2026-12-18T0227Z/O/flatjet/closure/JetFlat.lean` | Jet lemma for a Cauchy problem in one coordinate (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
+| `runs/2026-12-18T0227Z/O/flatjet/closure/SliceFlat.lean` | Iterated slice derivatives of a flat function vanish (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
+| `runs/2026-12-18T0227Z/O/flatjet/closure/SymmIter.lean` | Symmetry of the iterated derivative of a C^∞ map over ℝ (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
