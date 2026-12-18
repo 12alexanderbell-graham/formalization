@@ -22,6 +22,13 @@
 # KERNEL_SKIP_MEM_MB (replay.sh, default 18000) is skipped too, and named in the log. Every skipped module is checked
 # by nanoda alone (every declaration), left out of leanchecker, and the line's status is PASSED-NANODA-ONLY, never PASSED.
 #
+# Decision (run 2026-12-18T0627Z, STATE next step 4): the 28 modules of runs/2026-12-18T0227Z/heavy_failmods.txt that
+# compile WITH the Lean kernel in the replay and fail only in leanchecker (runner time or memory, no rejection) are NOT
+# added to the kernel-skip field. Adding them would replace a check that passed (the official kernel at compile time)
+# by none, to turn a second-kernel timeout into a cleaner status line: that weakens the evidence (constitution 39.4).
+# They stay named runner-limit blockers in validation/EXTERNAL_BLOCKERS.md (each line already checked by the Lean
+# kernel at compile time and by nanoda); remove this note only with a runner that finishes their leanchecker.
+#
 # line | module(s) seen exceeding memory | evidence | kernel skip (fully qualified modules)
 O-fourexp | Deep/Absolute/PPProjective, Deep/Absolute/PPOmegaAction, Deep/Relative/ChartModel | 49943768481 (timed out 320 min, 4758 of 4810 modules built) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog OAI.NumberTheory.Transcendence.Deep.Absolute.UnitComparison OAI.NumberTheory.Transcendence.Deep.Frob.RelayEval OAI.NumberTheory.Transcendence.Deep.Relative.Reflect
 O-padicschanuel | Deep/Absolute/PPOmegaAction, Geo/Katz/Fiber | 49943790136 (timed out 320 min; PPOmegaAction killed at 1.6 GB free swap) | OAI.NumberTheory.Transcendence.Deep.Absolute.PPProjective OAI.NumberTheory.Transcendence.Deep.Absolute.PPOmegaAction OAI.NumberTheory.Transcendence.Geo.Katz.Fiber OAI.NumberTheory.Transcendence.Geo.Deligne.MixedLog OAI.NumberTheory.Transcendence.Deep.Absolute.UnitComparison OAI.NumberTheory.Transcendence.Deep.Frob.RelayEval OAI.NumberTheory.Transcendence.Deep.Relative.Reflect
