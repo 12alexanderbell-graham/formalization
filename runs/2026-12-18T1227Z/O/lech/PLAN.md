@@ -27,13 +27,13 @@ frozen `duttaMultiplicity` once the two sequences agree term by term; a reader's
 
 1. **Hilbert–Samuel (done this run):** `HS.lean` (`Closure.LechHS`): `multiplicity_eq_A/B/C`, standard axioms at the
    pin. Each reader's predicate fixes the frozen `multiplicity R` (dimension = d, same sequence, `limUnder_eq`).
-2. **Matrix complex ⇒ cochain complex (to do):** from a reader's `FreeComplex R d` (ranks `r i`, matrices `D i`,
+2. **Matrix complex ⇒ cochain complex (done this run, `Cx.lean`, `Closure.LechCx`: `chainOf` = `ChainComplex.of` on ℕ with `mulVecLin (D n)`, no casts; `cochainOf` = its `extend` along `ComplexShape.embeddingDownNat`; `isZero_cochainOf_pos`, `isZero_cochainOf_low`, `free_finite`; compiled at the pin; the construction below was the first idea, replaced by the extension):** from a reader's `FreeComplex R d` (ranks `r i`, matrices `D i`,
    `D i * D (i+1) = 0`) build `G : CochainComplex (ModuleCat R) ℤ` with `G.X (-i) = ModuleCat.of R (Fin (r i) → R)`
    (`i ≤ d`), `0` elsewhere, `G.d (-(i+1)) (-i) = mulVecLin (D i)`. Easiest construction: `CochainComplex.of` on
    `ℤ` with an `X : ℤ → ModuleCat R` defined by cases on `Int.toNat (-j)` and `d_comp_d` from `D_comp`; or build a
    `ChainComplex` on ℕ and use `ComplexShape.embeddingDownNat`/`ChainComplex.toCochain`-style reindexing if Mathlib
    has it at the pin (check `HomologicalComplex.extend`). Free, finite, bounded: immediate.
-3. **Homology = the readers' Z/B quotient:** `G.homology (-i) ≅ ModuleCat.of R (cycles i ⧸ comap … boundaries i)`
+3. **Homology = the readers' Z/B quotient (next):** `HomologicalComplex.extendHomologyIso (chainOf …) embeddingDownNat (hn : f i = -i)` reduces to the ℕ-complex; then `K.isoSc' (i+1) i (i-1)` (and `sc' 1 0 0` at 0, where `d 0 0 = 0`) with `ChainComplex.of_d`, and `G.homology (-i) ≅ ModuleCat.of R (cycles i ⧸ comap … boundaries i)`
    as R-modules, via `HomologicalComplex.sc`, `ShortComplex.moduleCatHomologyIso` / `moduleCatLeftHomologyData`
    (homology ≅ ker g ⧸ range of f into ker g). Degree 0: `cycles 0 = ⊤` (no outgoing map). Lengths of isomorphic
    modules agree (`LinearEquiv.length_eq`); finite length = `IsFiniteLength` ⇔ `length ≠ ⊤` (`isFiniteLength_iff…`
