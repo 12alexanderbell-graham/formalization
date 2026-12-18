@@ -46,3 +46,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T0627Z/O/conductivityB/ExistB.lean` | O125: weak Dirichlet problems are solvable on bounded sets (run 2026-12-18T0627Z) | ExistB |
 | `runs/2026-12-18T0627Z/O/conductivityB/ExistB2.lean` | O125: existence for the weak Dirichlet problem and `GoodOn` from `SameDtoN` (run 2026-12-18T0627Z) | ExistB |
 | `runs/2026-12-18T0627Z/O/singlefold/CorCore.lean` | O24: the Corollary (undecidability under an at-most-one-solution promise) from Theorem 1.1 (run 2026-12-18T0627Z) | SingleFoldCor |
+| `runs/2026-12-18T1027Z/O/cancellation/ClosureCor.lean` | Target O, family O33: Corollary 1.2, first half, from the frozen theorem (run 2026-12-18T1027Z) | TargetO.CancellationCor |
+| `runs/2026-12-18T1027Z/O/cancellation/CoordQuot.lean` | Quotient of a polynomial ring by a coordinate (run 2026-12-18T1027Z, target O, family O33) | TargetO.CoordQuot |
+| `runs/2026-12-18T1027Z/O/kaplansky2/ClosureGott.lean` | Target O, family O3: the Gottschalk consequence derived from the frozen theorem (run 2026-12-18T1027Z) | TargetO.Gottschalk |
+| `runs/2026-12-18T1027Z/O/ramsey/ClassC.lean` | Target O, family O21: reader B's Classification reading implies reader C's (run 2026-12-18T1027Z) | TargetO.RamseyClassC |

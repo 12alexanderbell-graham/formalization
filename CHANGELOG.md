@@ -1898,3 +1898,11 @@
 - O122: library searched (O-freeising build): only almost-sure equivariance; the pointwise readings stay open.
 - Annex LIV: `scripts/external/lib_hedge_scan.sh` (library declarations whose names hedge: `proved_region`, hypotheses, conjectures, cited); run over 73 builds (`runs/2026-12-18T0827Z/hedge/scan.txt`): one real hedge in the release (O152), the other hits benign; script refined from them.
 - O-threestate-lib 50259211216 PASSED (match, standard axioms, nanoda, COVERAGE 0/22 with the 16 CONDITIONAL as expected), leanchecker 4/4.
+
+## 2026-12-18T1027Z (scheduled; lock holder from 10:32Z)
+- O3: Gottschalk consequence derived from the frozen Kaplansky counterexample for all 4 readings (`runs/2026-12-18T1027Z/O/kaplansky2/ClosureGott.lean`, general tool `lca_inj_not_surj`); O-kaplansky2 50279391971 PASSED, COVERAGE 7/7.
+- O10: Theorem 1.1's quotient and gradient for the named F closed 3/3 from OpenAI's library theorem `counterexample` (new line O-noncoord-lib, 50278632764 PASSED, leanchecker 4/4).
+- O21: readers A and C circle (from B's planar closure; O-ramsey-circle 50280067009 PASSED) and classification (field transport), every reader's subtransitive reading (first closure on O-ramsey-trans); replays 50282199508.
+- O33: Corollary 1.2's first half (H not a coordinate) from the frozen theorem (general tool `quot_of_isCoordinate`); O-cancellation 50278150451 PASSED, leanchecker 4/4. Second half not in the library.
+- Library searched, nothing found: O55, O128, O137.
+- Annex LIV: `lib_search_queue.py` lists disclosed / no-Lean-statement rows (16 → 51); PROMPT working note; oldest note moved to PROMPT_NOTES.md.

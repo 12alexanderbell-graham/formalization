@@ -870,3 +870,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O152 gap region (run 2026-12-18T0827Z)
 - `runs/2026-12-18T0827Z/O/threestate/Gap.lean` (`Closure.ThreeStateGap`, imports OpenAI's `OAI.Probability.ThreeState.Main`): `SubcritReg`, `SubcritPoi` (verbatim copies of `ThreeStateClosure`'s), `InGapReg`, `InGapPoi`, `GapReg`, `GapPoi`, **`subcritReg_iff_gap`**, **`subcritPoi_iff_gap`**, `three_coloring_in_gapReg`, `three_coloring_in_gapPoi`, `gapReg_empty_two`, `gapPoi_empty_le_two`, `gapReg_nonempty`, `gapPoi_nonempty`.
 - `GapClosure.lean` (`Closure.ThreeStateGapClosure`): the 16 open O152 readings from `GapReg`/`GapPoi` (`gap_A_*` 4, `gap_B_*` 6, `gap_C_*` 6), `C_reg_eq`, `C_poi_eq`, `C_poisson_weight`. Bridge copies retargeted at the library: `SupL`, `OrderedL`, `OrderedPoiL`, `LTDefsL`, `EncL`, `LiftL`, `AssembleL`. Line O-threestate-lib. At the pin, standard axioms.
+
+## Derivations of unstated claims (run 2026-12-18T1027Z)
+- `runs/2026-12-18T1027Z/O/cancellation/ClosureCor.lean` (`Closure.CancellationCor`, general tool): `quotX0`, `quotOfCoord`, **`quot_of_isCoordinate`**; `A_not_coord`, `B_not_coord`, `C_not_coord_complex`. Line O-cancellation.
+- `runs/2026-12-18T1027Z/O/noncoord/ClosureLib.lean` (`Closure.NoncoordLib`, imports OpenAI's `AbhyankarSathaye.Counterexample`): `F_A/B/C`, `point_eq`, `{A,B,C}_quotient`, `{A,B,C}_gradient`. Line O-noncoord-lib.
+- `runs/2026-12-18T1027Z/O/kaplansky2/ClosureGott.lean` (`Closure.Kaplansky2Gott`, general tool): `lca`, `lca_mul`, `lca_one`, `ind`, `lca_indicator`, `lca_injective_rep`, **`lca_inj_not_surj`**, `lca_eq_local`; `A_gottschalk`, `A_conjecture_false`, `B_gottschalk`, `C_gottschalk`. Line O-kaplansky2.
+- `runs/2026-12-18T1027Z/O/ramsey/CircleAC.lean` (`Closure.RamseyCircleAC`, general tool): `Body`, **`body_transfer`**, `injOn_of_dist`, `norm_sq_pair`, `A_of_B`, `C_of_B`; `CircleACFrozen.lean`: `A_circle`, `C_circle`. Line O-ramsey-circle.
+- `ClassAB.lean` (`Crit`, `crit_congr`, `field_eq`, `A_of_B`), `ClassC.lean` (general tool **`gcrit_map`**, `mem_iff`, `fieldEquiv`, `C_to_B`, `B_to_C`, `C_of_B`), `ClassFrozen.lean` (`A_classification`, `C_classification`). Line O-ramsey-class.
+- `Trans.lean` (`Closure.RamseyTrans`): `sub_core`, `A_sub`, `B_sub`, `C_sub`. Line O-ramsey-trans.
