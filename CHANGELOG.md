@@ -1889,6 +1889,6 @@
 - Auto mode refused a CI source snapshot of the outside release (kept inert in `runs/2026-12-18T0427Z/refused/`); open question for Alexander. O69 not promoted (excerpt check needs the manuscript source).
 
 ## 2026-12-18T0627Z (scheduled; lock holder from 06:30Z)
-- O125: reader B's Corollary 1.2 proved outright (`runs/2026-12-18T0627Z/O/conductivityB/`; general tools: Poincaré, Lax–Milgram existence for weak Dirichlet problems on bounded sets); O-conductivity 50243553714 PASSED, COVERAGE 12/12.
+- O125: reader B's Corollary 1.2 proved outright (`runs/2026-12-18T0627Z/O/conductivityB/`; general tools: Poincaré, Lax–Milgram existence for weak Dirichlet problems on bounded sets); O-conductivity 50243553714 PASSED, COVERAGE 12/12, leanchecker 4/4: O125 DONE (statement level).
 - O24: every reader's Corollary derived from the frozen theorem (`runs/2026-12-18T0627Z/O/singlefold/`); O-singlefold 50245155677 PASSED, COVERAGE 6/6, leanchecker 4/4: O24 DONE (statement level).
 - Annex LIV: `lacks_queue.py` reads adjudication files of NOT DONE rows; PROMPT working note. Kernel-skip decision recorded (`validation/kernel_heavy.txt`). Library searched: O57, O68, O75, O101, O135, O138, O144 (coverage-only 50243690527 for the builds).
