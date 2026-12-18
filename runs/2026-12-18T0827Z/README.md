@@ -27,7 +27,7 @@ Environment: repository reachable (the scheduled prompt's `add_repo` tool was no
 
 ## CI
 
-- O-threestate-lib **50259211216**: replay PASSED (09:00Z): match, standard axioms on every new module (Gap 14, SupL 82, OrderedL 22, OrderedPoiL 25, LTDefsL 7, EncL 53, LiftL 16, AssembleL 8, GapClosure 21 declarations; 0 non-standard), nanoda OK (2,689,128 export lines), COVERAGE 0/22 with the 16 readings CONDITIONAL (reader C's on `ThreeStateGap.GapReg`/`GapPoi` alone; A's and B's on the `ThreeStateClosure` named Props, which `Gap.lean` reduces to the gap) and the 6 limit readings CONDITIONAL here (closed on line O-threestate-tc). Leanchecker 4 shards running at release.
+- O-threestate-lib **50259211216**: replay PASSED (09:00Z): match, standard axioms on every new module (Gap 14, SupL 82, OrderedL 22, OrderedPoiL 25, LTDefsL 7, EncL 53, LiftL 16, AssembleL 8, GapClosure 21 declarations; 0 non-standard), nanoda OK (2,689,128 export lines), COVERAGE 0/22 with the 16 readings CONDITIONAL (reader C's on `ThreeStateGap.GapReg`/`GapPoi` alone; A's and B's on the `ThreeStateClosure` named Props, which `Gap.lean` reduces to the gap) and the 6 limit readings CONDITIONAL here (closed on line O-threestate-tc). Leanchecker 4/4 PASSED (09:15Z).
 
 ## Measure
 
