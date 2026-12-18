@@ -18,6 +18,9 @@ For each row: the family's manifest lines (by the challenge names in the row's t
 in the row), the unexpired `ext-build-<line>` artifacts, and whether the row already records a library search
 (`lib_probe`, `release_search`, "library searched", "OpenAI's library"). Search with:
   scripts/external/fetch_build.sh <line> <dir>; PIN=<pin env> ART=<dir> scripts/external/lib_probe.sh '<solution module>' -s '<words>'
+and, on the same build, PIN=<pin env> ART=<dir> scripts/external/lib_hedge_scan.sh '<solution module>' (run 2026-12-18T0827Z:
+declarations whose names say the library proves less, e.g. O152's `*_in_proved_region`; a partial result closes no
+reading quantified over every parameter: state the residual hypothesis in Lean instead, PROMPT working note).
 """
 import json
 import re
@@ -78,7 +81,8 @@ def main():
         n += 1
         print(f"{oid}: library search {'RECORDED' if searched else 'NOT RECORDED'}; lines {' '.join(fam) or '-'}; "
               f"unexpired builds {' '.join(have) or ('none' if use_gh else 'not looked up')}")
-    print(f'# {n} NOT DONE rows rest on a claim with no frozen counterpart (search the library before filing it)')
+    print(f'# {n} NOT DONE rows rest on a claim with no frozen counterpart (search the library before filing it; '
+          f'run lib_hedge_scan.sh on each build too)')
 
 
 if __name__ == '__main__':

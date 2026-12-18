@@ -14,3 +14,16 @@ HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.not_admitted_witnes
 HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.ordinary_admits
 == O-treewidthl1 (OAI.Combinatorics.TreewidthL1.Main)
 == O-directional-dt (OAI.Probability.Ballisticity.Main)
+== O-threestate-tc (OAI.Probability.ThreeStateClauses.Main)
+== O-barnette (OAI.Combinatorics.Hamiltonian.Main)
+== O-powerfree (OAI.NumberTheory.PowerFree.Main)
+== O-markov (OAI.Analysis.MarkovType.Main)
+== O-bicentral (OAI.Analysis.ModularRecovery.Main)
+== O-burnside (OAI.GroupTheory.PeriodicGroups.Main)
+== O-chobstruction (OAI.ModelTheory.Categoricity.Main)
+== O-talagrand-cvx (OAI.Combinatorics.DiscreteConvexity.Main)
+== O-conductivity (OAI.Analysis.Conductivity.Main)
+== O-singlefold (OAI.NumberTheory.SingleFold.Main)
+== O-isometric (OAI.Geometry.IsometricImmersion.Main)
+== O-heisenberg-lib (OAI.MathematicalPhysics.Heisenberg.Main)
+== DONE
