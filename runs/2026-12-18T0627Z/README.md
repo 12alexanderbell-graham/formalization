@@ -35,8 +35,9 @@ Environment: repository reachable (the scheduled prompt's `add_repo` tool was no
 
 ## Measure
 
-Target-O DONE rows +2 (O125, O24). Target-O reading claims closed on CI +4 (O125 reader B's corollary; O24 three corollaries). O125 Lean coverage 11/12 → 12/12, O24 3/6 → 6/6. General tools +3 files (`validation/TOOLS.md`). Library-search queue: 7 rows searched (O57, O68, O75, O101, O135, O138, O144).
+Target-O DONE rows +2 (O125, O24). Target-O reading claims closed on CI +4 (O125 reader B's corollary; O24 three corollaries). O125 Lean coverage 11/12 → 12/12, O24 3/6 → 6/6. General tools +3 files (`validation/TOOLS.md`). Library-search queue: 10 rows searched (O57, O67, O68, O75, O101, O134, O135, O138, O144, O152), one lead (O152); unsearched 12 → 2.
 
+- Library search on its first builds: **O152 lead**: OpenAI's library proves non-reconstruction at or below the threshold in several ranges (`poisson_nonnegative_nonreconstruction`, …; `O/threestate/lib_nonreconstruction.txt`), the part scope document 229 calls outside the challenge and the reason for O152's 16 open readings; closure next run. O134: no minor/planar declaration in the TreewidthL1 closure. O67: no forcing or quasirandomness declaration in the Sidorenko closure.
 - Coverage-only **50249526865** dispatched 07:38Z (O-sidorenko, O-freeising, O-planarl1, O-treewidthl1, O-directional-dt, O-threestate-sup, O-threestate-tc): builds for the library-search rows O67, O122, O134, O152 (two-day artifacts).
 
 ## Next

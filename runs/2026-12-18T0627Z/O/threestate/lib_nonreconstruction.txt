@@ -1,0 +1,83 @@
+OAI.ThreeState.poisson_nonreconstruction_in_proved_region : ∀ (d : ℝ) (hd : 1 < d) (lam : ℝ)
+  (h : OAI.ThreeState.Admissible lam),
+  d * lam ^ 2 ≤ 1 →
+    0 ≤ lam ∨ d * |lam| ≤ 1 ∨ 4 * d * lam ^ 2 ≤ 1 →
+      OAI.ThreeState.Nonreconstructs (OAI.ThreeState.poissonAdvantage d hd lam h)
+  [CharZero R] (n : ℕ), (↑n + 1 = 0) = False
+OAI.ThreeState.regular_positive_critical_nonreconstruction : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      0 < lam → ↑b * lam ^ 2 = 1 → Filter.Tendsto (OAI.ThreeState.regularAdvantage b lam h) Filter.atTop (nhds 0)
+  [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False
+  {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False
+OAI.ThreeState.regular_nonreconstruction_in_proved_region : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      ↑b * lam ^ 2 ≤ 1 →
+        0 ≤ lam ∨ ↑b * |lam| ≤ 1 ∨ 4 * ↑b * lam ^ 2 ≤ 1 →
+          OAI.ThreeState.Nonreconstructs (OAI.ThreeState.regularAdvantage b lam h)
+OAI.ThreeState.binary_negative_nonreconstruction : ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+  lam ≤ 0 → Filter.Tendsto (OAI.ThreeState.regularAdvantage 2 lam h) Filter.atTop (nhds 0)
+  [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False
+  [NeZero 4], (4 = 0) = False
+  [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False
+OAI.ThreeState.poisson_le_two_negative_nonreconstruction : ∀ (d : ℝ) (hd : 1 < d),
+  d ≤ 2 →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      lam ≤ 0 → Filter.Tendsto (OAI.ThreeState.poissonAdvantage d hd lam h) Filter.atTop (nhds 0)
+OAI.ThreeState.regular_dobrushin_nonreconstruction : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      ↑b * |lam| ≤ 1 → Filter.Tendsto (OAI.ThreeState.regularAdvantage b lam h) Filter.atTop (nhds 0)
+  [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False
+  (n : ℤ), a ≠ 0 → (a ^ n = 0) = False
+OAI.ThreeState.regular_nonnegative_nonreconstruction : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      0 ≤ lam → ↑b * lam ^ 2 ≤ 1 → Filter.Tendsto (OAI.ThreeState.regularAdvantage b lam h) Filter.atTop (nhds 0)
+  [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False
+  [CharZero R] (n : ℕ), (↑n + 1 = 0) = False
+  [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False
+  {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False
+OAI.ThreeState.poisson_nonnegative_nonreconstruction : ∀ (d : ℝ) (hd : 1 < d) (lam : ℝ)
+  (h : OAI.ThreeState.Admissible lam),
+  0 ≤ lam → d * lam ^ 2 ≤ 1 → Filter.Tendsto (OAI.ThreeState.poissonAdvantage d ⋯ lam h) Filter.atTop (nhds 0)
+  [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False
+OAI.ThreeState.nonreconstruction_dobrushin : ∀ (p : PMF ℕ) (d lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+  (OAI.ThreeState.HasMean p fun k => ↑k) →
+    (OAI.ThreeState.mean p fun k => ↑k) = d →
+      ∀ (K : ℕ),
+        2 ≤ K →
+          0 < OAI.ThreeState.mass p K →
+            lam ≠ 0 →
+              d * |lam| ≤ 1 →
+                Filter.Tendsto (fun n => OAI.ThreeState.advantage (OAI.ThreeState.observedLaw p lam h n)) Filter.atTop
+                  (nhds 0)
+  [NeZero 2], (2 = 0) = False
+OAI.ThreeState.regular_small_negative_nonreconstruction : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (lam : ℝ) (h : OAI.ThreeState.Admissible lam),
+      lam ≤ 0 → 4 * ↑b * lam ^ 2 ≤ 1 → Filter.Tendsto (OAI.ThreeState.regularAdvantage b lam h) Filter.atTop (nhds 0)
+  (n : ℤ), a ≠ 0 → (a ^ n = 0) = False
+  [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False
+OAI.ThreeState.poisson_positive_critical_nonreconstruction : ∀ (d : ℝ) (hd : 1 < d) (lam : ℝ)
+  (h : OAI.ThreeState.Admissible lam),
+  0 < lam → d * lam ^ 2 = 1 → Filter.Tendsto (OAI.ThreeState.poissonAdvantage d ⋯ lam h) Filter.atTop (nhds 0)
+  [NeZero 3], (3 = 0) = False
+  [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False
+  [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False
+OAI.ThreeState.poisson_dobrushin_nonreconstruction : ∀ (d : ℝ) (hd : 1 < d) (lam : ℝ)
+  (h : OAI.ThreeState.Admissible lam),
+  d * |lam| ≤ 1 → Filter.Tendsto (OAI.ThreeState.poissonAdvantage d hd lam h) Filter.atTop (nhds 0)
+  [NeZero 3], (3 = 0) = False
+  [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False
+  [NeZero 4], (4 = 0) = False
+  [CharZero R] (n : ℕ), (↑n + 1 = 0) = False
+  [CharZero R] (n : ℕ), (↑n + 1 = 0) = False
+  [NeZero 2], (2 = 0) = False
+  [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False
+  (n : ℤ), a ≠ 0 → (a ^ n = 0) = False
+OAI.ThreeState.poisson_small_negative_nonreconstruction : ∀ (d : ℝ) (hd : 1 < d) (lam : ℝ)
+  (h : OAI.ThreeState.Admissible lam),
+  lam ≤ 0 → 4 * d * lam ^ 2 ≤ 1 → Filter.Tendsto (OAI.ThreeState.poissonAdvantage d hd lam h) Filter.atTop (nhds 0)
+  (n : ℤ), a ≠ 0 → (a ^ n = 0) = False
