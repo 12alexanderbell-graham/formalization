@@ -30,6 +30,22 @@ need("PROMPT.md",
      "The result we are building and will publish is that goal achieved, in full",
      "stop narrowing shit down and deciding only part of something is possible",
      head=30)
+# a working note never sits in the goal section, and the notes list keeps ten (run 2026-12-18T1427Z, annex LIV): twice a
+# run's note landed above "## Standing instructions" (fixed by hand 2026-12-17T1027Z, again 2026-12-18T1427Z) because an
+# insert keyed on the first "- **" of the file hits the goal bullets; the goal lines then drift toward the head limit.
+_prompt = (root / "PROMPT.md").read_text(encoding="utf-8").splitlines()
+_note = re.compile(r"^- \*\*.*\(run 20\d\d-\d\d-\d\dT\d{4}Z")
+if "## Standing instructions" in _prompt and "## Working notes (maintained by runs, annex LIV)" in _prompt:
+    _si = _prompt.index("## Standing instructions")
+    for _k, _l in enumerate(_prompt[:_si]):
+        if _note.match(_l):
+            errors.append(f"PROMPT.md:{_k + 1}: a working note above '## Standing instructions' (move it to the notes list)")
+    _wi = _prompt.index("## Working notes (maintained by runs, annex LIV)")
+    _n = sum(1 for _l in _prompt[_wi:] if _note.match(_l))
+    if _n > 10:
+        errors.append(f"PROMPT.md: {_n} working notes (keep ten; move the oldest to PROMPT_NOTES.md)")
+else:
+    errors.append("PROMPT.md: missing '## Standing instructions' or '## Working notes' heading")
 need("TARGETS.md", "## THE RESULT")
 need("governance/02_OPERATIVE_CORE.md", "**The result (Alexander, 2026-10-31):**")
 need("STATE.md", "THE RESULT")
