@@ -91,6 +91,10 @@ python3 scripts/external/underived_queue.py | tail -1 || true
 # library proves; adjudications had searched the challenge only. List such rows with the builds available to search now.
 echo "== rows resting on a claim with no frozen counterpart (search the release's library first: fetch_build.sh + lib_probe.sh)"
 python3 scripts/external/lib_search_queue.py | grep -v "library search RECORDED;" || true
+# Run 2026-12-18T1827Z (annex LIV): O150's five reader-C bridges were called "provable" in their docstrings on 2026-12-03/04
+# and stayed open two weeks; proved in about 70 minutes once taken. List named bridge Props no file under runs/ proves.
+echo "== named bridge Props called provable or open and proved nowhere (prove them, then close without them)"
+python3 scripts/external/provable_queue.py | tail -6 || true
 # Run 2026-12-17T2027Z (annex LIV): O51's blocker was fixed generally on 2026-12-04 and its row sat NOT DONE for 13 days.
 echo "== NOT DONE rows whose blocker line says FIXED (re-try queue)"
 python3 scripts/external/fixed_blockers.py | tail -8 || true

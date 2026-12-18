@@ -55,3 +55,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T1427Z/O/lech/Hom.lean` | Homology and base change of a matrix complex; functors commute with extend (general tool; O104 bridges 3-4, run 2026-12-18T1427Z) | TargetO.LechHom |
 | `runs/2026-12-18T1627Z/O/finfty/closure/FInftyRP.lean` | General tool (run 2026-12-18T1627Z): a finitely generated subgroup of a finitely presented group is | TargetO.FInftyRP |
 | `runs/2026-12-18T1627Z/O/finfty/closure/REWords.lean` | General tool (run 2026-12-18T1627Z): r.e. sets as ranges, and the word problem of a finitely presented group | TargetO.REWords |
+| `runs/2026-12-18T1827Z/O/ionization/FormBridge.lean` | O150 reader C: the three open bridges of the ionization reading, proved (run 2026-12-18T1827Z) | ClosureIonFormBridge |
