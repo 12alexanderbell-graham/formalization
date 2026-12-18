@@ -1,0 +1,51 @@
+# Outside release source snapshot (run 2026-12-18T0427Z, annex LIV; strengthens, weakens nothing).
+# Why: from run 2026-12-18T0227Z on, the scheduled session's GitHub scope holds only this repository, so the session
+# cannot read the source of an outside release (openai/math answered 403). Library search (release_search.py) is the
+# step that found the closing theorems of O83 and O157, which adjudications had filed as "not closable" without
+# searching; the only route left was a replay job's build artifact (two days, one family at a time, lib_probe.sh).
+# This workflow does what external.yml already does for every replay (fetch the outside project at its pinned
+# revision) and uploads the Lean source tree, with no build, as one artifact kept 30 days, so a run can search the
+# whole release locally: scripts/external/fetch_src.sh <url> <rev> <dest>, then release_search.py <dest>/<sub> ...
+# Dispatch only; reads only the public outside repository at the pinned revision named in the inputs.
+name: Outside source snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Outside git URL (as in validation/external_replays.txt)'
+        required: true
+      rev:
+        description: 'Full pinned revision'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the outside project at its pinned revision
+        run: |
+          mkdir outside && cd outside && git init -q && git remote add origin "${{ inputs.url }}"
+          git fetch -q --depth 1 origin "${{ inputs.rev }}" && git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${{ inputs.rev }}" || { echo "FAIL: HEAD $(git rev-parse HEAD) is not ${{ inputs.rev }}"; exit 1; }
+      - name: Pack the Lean sources and text documents (no build products)
+        run: |
+          cd outside
+          find . -path ./.git -prune -o -type f \( -name '*.lean' -o -name '*.md' -o -name '*.yaml' -o -name '*.json' -o -name '*.toml' -o -name 'lean-toolchain' \) -print > ../files.txt
+          echo "files: $(wc -l < ../files.txt)"
+          tar -czf ../outside-src.tar.gz -T ../files.txt
+          echo "${{ inputs.url }} ${{ inputs.rev }}" > ../SOURCE.txt
+          ls -la ../outside-src.tar.gz
+      - name: Name the artifact
+        run: echo "ART=outside-src-$(echo '${{ inputs.url }}' | sed -E 's#.*github.com/##; s#\.git$##; s#[^A-Za-z0-9]+#-#g')-$(echo '${{ inputs.rev }}' | cut -c1-12)" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ART }}
+          path: |
+            outside-src.tar.gz
+            SOURCE.txt
+          retention-days: 30

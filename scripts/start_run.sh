@@ -77,6 +77,10 @@ python3 scripts/external/lacks_queue.py | tail -1 || true
 # with OpenAI's witness kept fixed; changing the witness (its closure) closed it. Queue such clauses (count only).
 echo "== rows resting on \"does not follow from the frozen statement\" (re-try: transform the witness, or refute in Lean)"
 python3 scripts/external/underived_queue.py | tail -1 || true
+# Run 2026-12-18T0427Z (annex LIV): O83 and O157 had claims filed as "no frozen counterpart, not closable" that OpenAI's
+# library proves; adjudications had searched the challenge only. List such rows with the builds available to search now.
+echo "== rows resting on a claim with no frozen counterpart (search the release's library first: fetch_build.sh + lib_probe.sh)"
+python3 scripts/external/lib_search_queue.py | grep -v "library search RECORDED;" || true
 # Run 2026-12-17T2027Z (annex LIV): O51's blocker was fixed generally on 2026-12-04 and its row sat NOT DONE for 13 days.
 echo "== NOT DONE rows whose blocker line says FIXED (re-try queue)"
 python3 scripts/external/fixed_blockers.py | tail -8 || true

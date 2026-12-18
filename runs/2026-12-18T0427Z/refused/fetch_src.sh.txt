@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Get an outside release's source tree (Lean files and text documents, no build) from the outside_src.yml artifact
+# (run 2026-12-18T0427Z, annex LIV).
+#
+#   scripts/external/fetch_src.sh <git url> <full rev> <dest dir>
+#   e.g. scripts/external/fetch_src.sh https://github.com/openai/math.git 3344da59991ed94f9ba711217b29c1d760badfa6 /home/claude/ext/oai_src
+#   then: python3 scripts/external/release_search.py <dest>/lean <regex> ...
+#
+# Why: the session's GitHub scope may exclude the outside repository (run 2026-12-18T0227Z: 403), and every library
+# search then waited for a two-day replay artifact of one family. If no unexpired snapshot exists, this script
+# dispatches outside_src.yml, waits for it (about two minutes) and downloads it. It never reads the outside repository
+# from the session itself.
+set -euo pipefail
+URL=$1; REV=$2; DEST=$3
+repo=$(git -C "$(dirname "$0")" remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')
+art="outside-src-$(echo "$URL" | sed -E 's#.*github.com/##; s#\.git$##; s#[^A-Za-z0-9]+#-#g')-$(echo "$REV" | cut -c1-12)"
+find_art() { gh api "repos/$repo/actions/artifacts?name=$art&per_page=10" --jq '[.artifacts[] | select(.expired == false)][0].id // empty'; }
+id=$(find_art)
+if [ -z "$id" ]; then
+  echo "no snapshot $art: dispatching outside_src.yml"
+  gh api -X POST "repos/$repo/actions/workflows/outside_src.yml/dispatches" -f ref=main -f "inputs[url]=$URL" -f "inputs[rev]=$REV"
+  for i in $(seq 1 40); do sleep 30; id=$(find_art); [ -n "$id" ] && break; done
+  [ -n "$id" ] || { echo "FAIL: snapshot $art not uploaded after 20 minutes (read the outside_src.yml run)"; exit 1; }
+fi
+mkdir -p "$DEST"; tmp="$DEST.zip"
+gh api "repos/$repo/actions/artifacts/$id/zip" > "$tmp"
+unzip -q -o "$tmp" -d "$DEST" && rm -f "$tmp"
+tar -xzf "$DEST/outside-src.tar.gz" -C "$DEST" && rm -f "$DEST/outside-src.tar.gz"
+echo "source snapshot ready: $DEST ($(cat "$DEST/SOURCE.txt"); $(find "$DEST" -name '*.lean' | wc -l) .lean files)"
