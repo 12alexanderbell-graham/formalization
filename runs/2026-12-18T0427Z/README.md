@@ -2,7 +2,7 @@
 
 **THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science without outside verification, demonstrated end to end. This run: external test, target O.
 
-**What a scientist can now trust without checking, that they could not before:** for OpenAI's Heisenberg-ferromagnet result (O157), the infinite-volume dynamics that the KMS statement uses is independent of the exhausting boxes and norm-continuous in time, as the paper's introduction claims, in each of three blind readers' wordings and for every dimension and spin: a consequence, checked by Lean at OpenAI's pin, of two theorems of OpenAI's own library that its comparator challenge does not state (CI verdict: CI section below).
+**What a scientist can now trust without checking, that they could not before:** for OpenAI's Heisenberg-ferromagnet result (O157), the infinite-volume dynamics that the KMS statement uses is independent of the exhausting boxes and norm-continuous in time, as the paper's introduction claims, in each of three blind readers' wordings and for every dimension and spin: a consequence, checked by Lean at OpenAI's pin, of two theorems of OpenAI's own library that its comparator challenge does not state (CI: replay PASSED with COVERAGE 8/8, leanchecker 4/4).
 
 **Weakest unchecked step:** the 252 declarations of the five kernel-heavy OpenAI lines checked by one kernel only (nanoda); unchanged.
 
@@ -29,11 +29,11 @@ Environment: repository reachable; local Lean 4.35.0 (elan); pin environment (Le
 
 ## CI
 
-(filled in below when read)
+- **O-heisenberg-lib 50227210141** (dispatched 04:46Z at 3500807c): replay PASSED 05:26Z: match, standard axioms on every closure declaration (414 axiom lists over 12 modules, 0 non-standard; the two library theorems standard too), nanoda OK (69,949 declarations, no typechecker error; one pretty-printer message "Unable to print axioms"), **COVERAGE 8/8** (merged from 13 environments). Leanchecker 4/4 PASSED 05:35Z (36 + 35 + 35 + 36 = 142 modules). So every reading claim of O157 is closed on two kernels. O157 stays **NOT DONE** on index item 271 alone (Bloch's T^{3/2} law under the Lean link; `lib_probe.sh` finds no declaration for it in the solution's import closure).
 
 ## Measure
 
-O157 Lean coverage 5/8 → 8/8 at the pin (CI below). Rows with an unsearched "no frozen counterpart" claim: 15 listed (new measure, `lib_search_queue.py`). General tools +1 (`eventually_subset_of_exhaust`).
+O157 Lean coverage 5/8 → 8/8 on CI, two kernels (replay + leanchecker 4/4). Rows with an unsearched "no frozen counterpart" claim: 15 listed (new measure, `lib_search_queue.py`). General tools +1 (`eventually_subset_of_exhaust`).
 
 ## Next
 

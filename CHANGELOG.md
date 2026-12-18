@@ -1881,3 +1881,9 @@
 - Kernel-heavy re-dispatch withdrawn after reading why the shards fail (runner time and memory, no rejection; `runs/2026-12-18T0227Z/heavy_failmods.txt`).
 - O-heisenberg-ab 50215797435 dispatched for its build artifact (O157 library search).
 - O157: library search with `lib_probe.sh` finds `dynamics_tendsto_exhausting` and `dynamics_continuous` (the claims filed as not closable); closure next run. O113 row updated from CI (leanchecker 4/4).
+
+## 2026-12-18T0427Z (scheduled; lock holder from 04:30Z)
+- O157: readers A's, B's, C's `reading_dynamics` closed outright from OpenAI's library (`runs/2026-12-18T0427Z/O/heisenberg/DynLib.lean`; reader C's bridges re-targeted, `libC/`); O-heisenberg-lib 50227210141 PASSED, COVERAGE 8/8, leanchecker 4/4. Row stays NOT DONE on index item 271 (Bloch's law) only.
+- Annex LIV: `scripts/external/lib_search_queue.py` in `start_run.sh`; `fetch_build.sh` looks builds up by name (per-run artifact page of 30 hid sweep builds).
+- Library searched for O45, O94, O119, O125 (lead: `compact_smooth_poincare` for reader B's Corollary 1.2).
+- Auto mode refused a CI source snapshot of the outside release (kept inert in `runs/2026-12-18T0427Z/refused/`); open question for Alexander. O69 not promoted (excerpt check needs the manuscript source).
