@@ -1870,7 +1870,7 @@
 
 ## 2026-12-18T0027Z (scheduled; lock holder from 00:32Z)
 - O51: DONE (statement level) from CI 50177933025 (replay PASSED, COVERAGE 3/3, leanchecker 4/4).
-- O27: reader B's Hilbert reading (closed balls, 76800) closed from the frozen theorem via the closure of OpenAI's set (`runs/2026-12-18T0027Z/O/doubling/ClosureB2.lean`, general tool `closure_closedDoubling`); the earlier "does not follow" verdicts struck through; replay 50196649640.
+- O27: reader B's Hilbert reading (closed balls, 76800) closed from the frozen theorem via the closure of OpenAI's set (`runs/2026-12-18T0027Z/O/doubling/ClosureB2.lean`, general tool `closure_closedDoubling`); the earlier "does not follow" verdicts struck through; replay 50196649640 PASSED, COVERAGE 6/6 at family level, leanchecker 4/4: O27 DONE (statement level).
 - O125: leanchecker 4/4 (50154410268).
 - O83: flat-jet corollary read blind 3/3 (`runs/2026-12-18T0027Z/O/flatjet/`); reader C's abstract reading trivial (proved); closure plan.
 - Annex LIV: `scripts/external/underived_queue.py` in `start_run.sh`.

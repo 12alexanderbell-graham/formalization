@@ -1,1 +1,0 @@
-Run 2026-12-18T0027Z (scheduled), lock holder from 00:32Z (no lock held at start; 2227Z released). Plan: STATE next step (1) read 50177933025 (O51), 50179531066 (O27), leanchecker shards of 50159453503/50154410268; (2) heavy re-dispatch if heavy_gate ALLOWED (artifacts expire 2026-12-19 ~10Z); (4) fixed_blockers queue (O97, O157, O158). Remove at end.
