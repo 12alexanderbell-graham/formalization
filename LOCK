@@ -1,2 +1,2 @@
 Run 2026-12-18T1427Z (scheduled), lock holder from 14:33Z (no lock held at start; 1227Z released). Plan: STATE next step 1: O104 closure bridges 3-5 (homology of the matrix complex = readers' Z/B quotient, Frobenius base change, composition), then add Readings.Lech + closures to line O-lech and dispatch. Heartbeat 14:33Z. Remove at end.
-Now: O-lech replay 50319821273 running; next: lib-search queue while CI runs. Heartbeat 14:54Z
+Now: junk_scan tool (control PASSED) committed; O-lech replay 50319821273 running. Heartbeat 15:05Z
