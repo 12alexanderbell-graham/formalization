@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! # Extension of scalars of a matrix complex (O104 bridge 4, run 2026-12-18T1427Z)
+/-! # Extension of scalars of a matrix complex (general tool; O104 bridge 4, run 2026-12-18T1427Z)
 
 General tools, no outside library:
 

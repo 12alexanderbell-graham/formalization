@@ -2,7 +2,7 @@ import Mathlib
 import Closure.LechCx
 import Closure.LechBase
 
-/-! # O104 bridges 3 and 4 (run 2026-12-18T1427Z): homology and Frobenius base change of a matrix complex
+/-! # Homology and base change of a matrix complex; functors commute with extend (general tool; O104 bridges 3-4, run 2026-12-18T1427Z)
 
 * `mapExtendIso F K e`: a functor preserving zero morphisms commutes with extending a complex along an embedding
   of complex shapes (general; absent from Mathlib at the pin).

@@ -50,3 +50,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T1027Z/O/cancellation/CoordQuot.lean` | Quotient of a polynomial ring by a coordinate (run 2026-12-18T1027Z, target O, family O33) | TargetO.CoordQuot |
 | `runs/2026-12-18T1027Z/O/kaplansky2/ClosureGott.lean` | Target O, family O3: the Gottschalk consequence derived from the frozen theorem (run 2026-12-18T1027Z) | TargetO.Gottschalk |
 | `runs/2026-12-18T1027Z/O/ramsey/ClassC.lean` | Target O, family O21: reader B's Classification reading implies reader C's (run 2026-12-18T1027Z) | TargetO.RamseyClassC |
+| `runs/2026-12-18T1227Z/O/ramseyquad/Alg.lean` | general tool: degree ≤ 2 polynomials and products of affine coordinates (run 2026-12-18T1227Z) | TargetO.QuadAlg |
+| `runs/2026-12-18T1427Z/O/lech/Base.lean` | Extension of scalars of a matrix complex (general tool; O104 bridge 4, run 2026-12-18T1427Z) | TargetO.LechBase |
+| `runs/2026-12-18T1427Z/O/lech/Hom.lean` | Homology and base change of a matrix complex; functors commute with extend (general tool; O104 bridges 3-4, run 2026-12-18T1427Z) | TargetO.LechHom |
