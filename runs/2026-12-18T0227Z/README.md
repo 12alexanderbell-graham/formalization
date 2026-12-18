@@ -22,9 +22,11 @@ Environment: repository reachable; local Lean 4.35.0 (elan) and a pin environmen
 4. **Kernel-heavy re-dispatch withdrawn after diagnosis.** `heavy_gate.py` turned ALLOWED at 03:24Z. Before re-dispatching, the failed shards of 50088880776 (O-schanuel, 30 of 32 failed) and 50088862016 (O-fourexp) were read: 41 module failures, each a 90-minute single-module timeout (exit 124) or a memory kill (exit 137; leanchecker at 12.7 GB RSS, 22 GB swap, on a 16 GB runner); no module was rejected (`heavy_failmods.txt`). The same shards on the same runners cannot pass, so STATE's step was replaced by naming the modules as runner-limit blockers and keeping them nanoda-only.
 5. **O157 library search started:** O-heisenberg-ab 50215797435 dispatched for its build artifact (the adjudication of 2026-12-12 says OpenAI's library proves the dynamics converge, but the box-independence it needs was never searched for).
 
+6. **`done_audit.py` read** (`done_audit.txt`): NOTDONE-NOGATE 0 (13 at the last audit); NOTDONE-BUT-CI 12, two new: O113 (row said "leanchecker pending" since 2026-12-02; run 46937776740 shows 4/4 on both lines, Lean gate 17/17; row updated: NOT DONE on its disclosed K_D gap only) and O69 (replay 46783431424 PASSED, leanchecker 4/4, Lean gate 4/4; row still says NOT DONE with no open claim named: a DONE candidate, left for the next run's per-claim check because the replay log is no longer retrievable).
+
 ## Measure
 
-O83: 6 reading claims of the flat-jet corollary closed at the pin (0 before). General tools +3 files (7 theorems) in `validation/TOOLS.md`.
+Target-O DONE rows +1 (O83). O83 Lean coverage: flat-jet corollary 0/6 → 6/6 on CI, two kernels (family 9/9 with Theorem A). General tools +3 files in `validation/TOOLS.md`. One stale row corrected (O113).
 
 ## Next
 
