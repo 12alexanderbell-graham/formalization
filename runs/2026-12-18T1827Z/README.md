@@ -34,7 +34,7 @@ Readers A and B of O150 stay as recorded on 2026-12-03: their energies parse wit
 ## Annex LIV
 
 - Fifth recurrence of "rests on X, not in Lean" where the outside library has X (O157, O83, O104, O19, now O150's `FrozenFormBounded` and `TFBounded`): the junk-scan step of STATE pointed at the library search and the search found both in one call (`lib_names.sh`, run 1627Z). The queue and the tool work when runs take them; no new fix.
-- The remaining three O150 bridges were judged "provable, not done in the time box" on 2026-12-03/04 and stayed open for two weeks. They took about 35 minutes together once the slice tools existed. Nothing listed "provable, not done" bridges as work. **Fix:** `scripts/external/provable_queue.py` (listed by `start_run.sh`).
+- The remaining three O150 bridges were judged "provable, not done in the time box" on 2026-12-03/04 and stayed open for two weeks. They took about 35 minutes together once the slice tools existed. Nothing listed "provable, not done" bridges as work. **Fix:** `scripts/external/provable_queue.py` (listed by `start_run.sh`): every `def … : Prop` whose docstring calls it provable or an open, missing or named bridge, that no theorem under runs/ proves, on a row not DONE. First output: 20 open (O131, O143, O144, O150 readers A/B, O153), 18 proved or moot. Lead found with it: O143's `BridgeA/B_noConj` were filed as needing Jacobi theory "Mathlib has no"; OpenAI's build has Jacobi-field lemmas (`RiemannianCoordinates.jacobi_of_local_coordinates`, `linearized_geodesic_jacobi`, `noConjugatePoints_of_nonpositive`), not yet read.
 - **Previous experiment (run 1627Z, `lib_names.sh`):** the library search this run took one call per question (O-ionization-main 6,068 names; O-ionization-radii); it works.
 
 ## CI

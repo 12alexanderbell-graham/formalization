@@ -12,9 +12,10 @@ NOT DONE "on named model-identification bridges" for two weeks; this run proved 
 reads the Lean, where the bridges are defined.
 
 How: every `def NAME : Prop` in a `.lean` file under runs/ whose doc comment (the `/-- ... -/` just before it) says
-"provable", "open bridge", "named bridge" or "bridge (" (case-insensitive; 31 such Props on 2026-12-18); a bridge counts as proved when some
+"provable", "open bridge", "missing bridge", "named bridge" or "bridge (" (case-insensitive); a bridge counts as proved when some
 `theorem`/`lemma` under runs/ has the type `NAME` or `<Namespace>.NAME` (the restated-verbatim convention: a later
 file restates the def and proves it, so a theorem whose whole type is a def of the same name also counts).
+Bridges whose closure directory is named only by rows already DONE are dropped as moot (shown with --all).
 A hit is a lead: read the docstring, prove the bridge (or its negation), and compose the closure without it.
 """
 import os
@@ -23,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEF = re.compile(r'/--((?:(?!-/).)*?)-/\s*def\s+([A-Za-z_][A-Za-z0-9_\']*)\s*(?:\{[^}]*\}\s*)*:\s*Prop\s*:=', re.S)
-PROV = re.compile(r'provable|open bridge|bridge \(|named bridge', re.I)
+PROV = re.compile(r'provable|open bridge|missing bridge|bridge \(|named bridge', re.I)
 THM = re.compile(r'(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_\'.]*)\s*:\s*([A-Za-z_][A-Za-z0-9_\'.]*)\s*:=')
 
 
@@ -34,8 +35,28 @@ def lean_files():
                 yield os.path.join(d, f)
 
 
+def row_status():
+    """directory of a closure file -> verdicts of the EXTERNAL_O.md rows whose text names that directory"""
+    rows = []
+    path = os.path.join(ROOT, 'validation', 'EXTERNAL_O.md')
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'\| (O\d+) ', line)
+        if m:
+            cols = line.split('|')
+            rows.append((m.group(1), cols[3].strip() if len(cols) > 3 else '', line))
+    return rows
+
+
+def rows_for(f, rows):
+    d = os.path.dirname(f)
+    while d.count('/') > 3 and not any(d in r[2] for r in rows):
+        d = os.path.dirname(d)
+    return [(o, 'DONE' if v.startswith('**DONE') else 'NOT DONE') for o, v, line in rows if d in line]
+
+
 def main():
     show_all = '--all' in sys.argv
+    rows = row_status()
     bridges = {}   # name -> (file, first docstring line)
     proved = {}    # last name component -> (theorem, file)
     for p in lean_files():
@@ -56,10 +77,16 @@ def main():
             if show_all:
                 print(f'proved  {name}  ({f}) by {proved[name][0]} in {proved[name][1]}')
             continue
+        rs = rows_for(f, rows)
+        if rs and all(st == 'DONE' for _, st in rs):
+            if show_all:
+                print(f'moot    {name}  ({f}): row(s) {", ".join(o for o, _ in rs)} DONE')
+            continue
         open_n += 1
-        print(f'OPEN    {name}  ({f}): {doc}')
-    print(f'# {open_n} named bridge Props called provable and proved nowhere under runs/ '
-          f'({len(bridges) - open_n} proved): prove them, then compose the closure without them')
+        tag = ', '.join(f'{o} {st}' for o, st in rs) or 'row not found'
+        print(f'OPEN    {name}  [{tag}]  ({f}): {doc}')
+    print(f'# {open_n} named bridge Props called provable or open, proved nowhere under runs/, on rows not DONE '
+          f'({len(bridges) - open_n} proved or moot): prove them, then compose the closure without them')
 
 
 if __name__ == '__main__':
