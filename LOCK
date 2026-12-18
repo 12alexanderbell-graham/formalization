@@ -1,2 +1,2 @@
 Run 2026-12-18T1427Z (scheduled), lock holder from 14:33Z (no lock held at start; 1227Z released). Plan: STATE next step 1: O104 closure bridges 3-5 (homology of the matrix complex = readers' Z/B quotient, Frobenius base change, composition), then add Readings.Lech + closures to line O-lech and dispatch. Heartbeat 14:33Z. Remove at end.
-Now: Hom.lean compiled at the pin (mapExtendIso, Frobenius base change iso, homology = Z/B); writing the reader closures. Heartbeat 14:47Z
+Now: O104 corollary closed for readers A, B, C at the pin (standard axioms); line O-lech dispatched. Heartbeat 14:51Z
