@@ -1,0 +1,16 @@
+== O-sidorenko (OAI.Combinatorics.Sidorenko.RandomHost)
+HEDGE thm OAI.SidorenkoCounterexample.main_proved
+HEDGE thm OAI.SidorenkoCounterexample.rankLayerLimit_proved
+== O-planarl1 (OAI.Combinatorics.PlanarL1.Embedding)
+CONDITIONAL OAI.PlanarL1.Columns.Model.RetainedSelection.selected_admitted_probability (1 hedge hypothesis/es)
+HEDGE def OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.Admitted
+HEDGE def OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.admittedSeeds
+HEDGE thm OAI.PlanarL1.Columns.Model.BState.SecondaryStep.admitted
+HEDGE thm OAI.PlanarL1.Columns.Model.RetainedSelection.admitted_probability
+HEDGE thm OAI.PlanarL1.Columns.Model.RetainedSelection.selected_admitted_probability
+HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.admitted_sphere
+HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.endpoint_admitted
+HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.not_admitted_witness
+HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.ordinary_admits
+== O-treewidthl1 (OAI.Combinatorics.TreewidthL1.Main)
+== O-directional-dt (OAI.Probability.Ballisticity.Main)

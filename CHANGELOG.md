@@ -1892,3 +1892,8 @@
 - O125: reader B's Corollary 1.2 proved outright (`runs/2026-12-18T0627Z/O/conductivityB/`; general tools: Poincaré, Lax–Milgram existence for weak Dirichlet problems on bounded sets); O-conductivity 50243553714 PASSED, COVERAGE 12/12, leanchecker 4/4: O125 DONE (statement level).
 - O24: every reader's Corollary derived from the frozen theorem (`runs/2026-12-18T0627Z/O/singlefold/`); O-singlefold 50245155677 PASSED, COVERAGE 6/6, leanchecker 4/4: O24 DONE (statement level).
 - Annex LIV: `lacks_queue.py` reads adjudication files of NOT DONE rows; PROMPT working note. Kernel-skip decision recorded (`validation/kernel_heavy.txt`). Library searched: O57, O67, O68, O75, O101, O134, O135, O138, O144, O152 (coverage-only 50243690527, 50249526865 for the builds); lead: OpenAI's library proves non-reconstruction results for O152 (`runs/2026-12-18T0627Z/O/threestate/lib_nonreconstruction.txt`).
+
+## 2026-12-18T0827Z (scheduled; lock holder from 08:35Z)
+- O152: OpenAI's library proves the exact threshold only `*_in_proved_region`; no open reading closes. All 16 open readings proved from non-reconstruction on the gap region alone (`runs/2026-12-18T0827Z/O/threestate/`, `Gap.lean`, `GapClosure.lean`; standard axioms at the pin); the gap is nonempty for every b ≥ 3, d > 2 and contains the manuscript's three-coloring case. Line O-threestate-lib, replay 50259211216.
+- O122: library searched (O-freeising build): only almost-sure equivariance; the pointwise readings stay open.
+- Annex LIV: `scripts/external/lib_hedge_scan.sh` (library declarations whose names hedge: `proved_region`, hypotheses, conjectures, cited); run over 16 lines' builds (`runs/2026-12-18T0827Z/hedge/scan.txt`).

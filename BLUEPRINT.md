@@ -866,3 +866,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O24 Corollary (run 2026-12-18T0627Z)
 - `runs/2026-12-18T0627Z/O/singlefold/CorCore.lean` (general tool, `SingleFoldCor`): `K`, `K_re`, `K_not_computable`, `no_total`, `no_partial`, `F`, `eval_F_eq_zero`, `totalDegree_F_le`, `zeros_F`, `Lst`, `dec_Lst`, `prim_Lst`. `CorReaders.lean`: `corA`, `corB`, `corC`. `Cor.lean`: `TargetO.SingleFold.{A,B,C}_cor`. Line O-singlefold; replay 50245155677 PASSED, COVERAGE 6/6, leanchecker 4/4.
+
+## O152 gap region (run 2026-12-18T0827Z)
+- `runs/2026-12-18T0827Z/O/threestate/Gap.lean` (`Closure.ThreeStateGap`, imports OpenAI's `OAI.Probability.ThreeState.Main`): `SubcritReg`, `SubcritPoi` (verbatim copies of `ThreeStateClosure`'s), `InGapReg`, `InGapPoi`, `GapReg`, `GapPoi`, **`subcritReg_iff_gap`**, **`subcritPoi_iff_gap`**, `three_coloring_in_gapReg`, `three_coloring_in_gapPoi`, `gapReg_empty_two`, `gapPoi_empty_le_two`, `gapReg_nonempty`, `gapPoi_nonempty`.
+- `GapClosure.lean` (`Closure.ThreeStateGapClosure`): the 16 open O152 readings from `GapReg`/`GapPoi` (`gap_A_*` 4, `gap_B_*` 6, `gap_C_*` 6), `C_reg_eq`, `C_poi_eq`, `C_poisson_weight`. Bridge copies retargeted at the library: `SupL`, `OrderedL`, `OrderedPoiL`, `LTDefsL`, `EncL`, `LiftL`, `AssembleL`. Line O-threestate-lib. At the pin, standard axioms.
