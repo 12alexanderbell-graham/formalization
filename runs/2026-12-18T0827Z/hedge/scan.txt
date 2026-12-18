@@ -27,3 +27,163 @@ HEDGE thm OAI.PlanarL1.Columns.Model.SecondaryGeometry.Group.ordinary_admits
 == O-isometric (OAI.Geometry.IsometricImmersion.Main)
 == O-heisenberg-lib (OAI.MathematicalPhysics.Heisenberg.Main)
 == DONE
+== O-anderson (OAI.MathematicalPhysics.PlanarAnderson.Spectrum)
+== O-noncoord (OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample)
+== O-doubling (OAI.Geometry.DoublingHilbert.Main)
+== O-liveness (OAI.Combinatorics.Automata.Main)
+== O-twoway-comp (OAI.Combinatorics.TwoWayAutomata.Main)
+== O-hadamard (OAI.LinearAlgebra.CirculantHadamard.Main)
+== O-ramsey-class (OAI.Combinatorics.EuclideanRamsey.Main)
+== O-ramsey-sph (OAI.Combinatorics.EuclideanRamsey.Spherical)
+== O-matchings-entb (OAI.Combinatorics.MatchingEntropy.Main)
+== O-matchings-tri (OAI.Combinatorics.TriangleFace.Main)
+== O-crouzeixdirect (OAI.Analysis.DirectCrouzeix.Main)
+== O-fixedpoint (OAI.Analysis.Nonexpansive.Main)
+== O-twoway-det (OAI.Combinatorics.TwoWayAutomata.ExplicitFamily)
+== O-lpdim (OAI.Analysis.LpDimension.Main)
+== O-foulkes (OAI.RepresentationTheory.FoulkesHowe.Stabilization)
+== O-brennan (OAI.Analysis.IntegralMeans.Main)
+HEDGE thm OAI.Brennan.criticalCountStatement_proved
+== O-cancellation (OAI.Algebra.AffineCancellation.Main)
+== O-steinitz (OAI.Analysis.Steinitz.Main)
+== O-brennan-sharp (OAI.Analysis.IntegralMeans.SharpEndpoints)
+HEDGE thm OAI.Brennan.criticalCountStatement_proved
+== O-sepquot (OAI.Analysis.SeparableQuotients.Main)
+== O-conjpoints (OAI.Geometry.ConjugatePoints.ThreeManifold)
+== O-hotspots (OAI.Analysis.HotSpots.Main)
+== O-finfty (OAI.GroupTheory.UniversalGroup.Main)
+== O-brennan-strict (OAI.Analysis.StrictMeans.Main)
+== O-permanent (OAI.Algebra.Determinantal.Main)
+== O-crouzeixhilbert (OAI.Analysis.Crouzeix.Main)
+HEDGE thm OAI.CrouzeixHilbert.Conformal.exists_improved_of_omitted : ∀ …
+== O-matchings-bin (OAI.Computability.MatchingCount.BinarySolve)
+== O-boonehigman (OAI.GroupTheory.BooneHigman.Main)
+HEDGE def OAI.FiniteAlgebraicEnvelopes.TypeAAction.Hypotheses
+HEDGE thm OAI.FiniteAlgebraicEnvelopes.TypeAAction.envelope_hypotheses : ∀ …
+== O-kaplansky2 (OAI.RingTheory.DirectFiniteness.FinitelyPresented)
+== O-slelower (OAI.Probability.SLE.LowerPositivity)
+HEDGE thm OAI.SLEExactGauge.sourceActualRetainedLower_proved : OAI.SLEExactGauge.SourceActualRetainedLowerTarget
+HEDGE thm OAI.SLEExactGauge.sourceActualRetainedLower_proved_allKappa : OAI.SLEExactGauge.SourceActualRetainedLowerTarget_allKappa
+HEDGE thm OAI.SLEExactGauge.sourceActualSquareTail_proved : OAI.SLEExactGauge.SourceActualSquareTailTarget
+HEDGE thm OAI.SLEExactGauge.sourceActualSquareTail_proved_allKappa : OAI.SLEExactGauge.SourceActualSquareTailTarget_allKappa
+HEDGE thm OAI.SLEExactGauge.sourceConditionalApproach_proved : OAI.SLEExactGauge.SourceConditionalApproachTarget
+HEDGE thm OAI.SLEExactGauge.sourceFinitePhysicalDisk_proved : OAI.SLEExactGauge.SourceFinitePhysicalDiskTarget
+HEDGE thm OAI.SLEExactGauge.sourceFirstHitChartAccess_proved : OAI.SLEExactGauge.SourceFirstHitChartAccessTarget
+HEDGE thm OAI.SLEExactGauge.sourceInteriorDiskRule_proved : OAI.SLEExactGauge.SourceInteriorDiskRuleTarget
+HEDGE thm OAI.SLEExactGauge.sourceInteriorRetainedTransfer_proved : OAI.SLEExactGauge.SourceInteriorRetainedTransferTarget
+HEDGE thm OAI.SLEExactGauge.sourceInteriorRetainedTransfer_proved_allKappa : OAI.SLEExactGauge.SourceInteriorRetainedTransferTarget_allKappa
+HEDGE thm OAI.SLEExactGauge.sourceInteriorTraceDensity_proved : OAI.SLEExactGauge.SourceInteriorTraceDensityTarget
+HEDGE thm OAI.SLEExactGauge.sourceLiveEntranceTail_proved : OAI.SLEExactGauge.SourceLiveEntranceTailTarget
+HEDGE thm OAI.SLEExactGauge.sourceLowerAllIntervals_proved : OAI.SLEExactGauge.SourceLowerAllIntervalsTarget
+HEDGE thm OAI.SLEExactGauge.sourceLowerAllIntervals_proved_allKappa : OAI.SLEExactGauge.SourceLowerAllIntervalsTarget_allKappa
+HEDGE thm OAI.SLEExactGauge.sourceLowerAllKappa_proved : OAI.SLEExactGauge.SourceLowerAllKappaTarget
+HEDGE thm OAI.SLEExactGauge.sourceLowerMain_proved : OAI.SLEExactGauge.SourceLowerMainTarget
+HEDGE thm OAI.SLEExactGauge.sourcePhysicalBallAllTail_proved : OAI.SLEExactGauge.SourcePhysicalBallAllTailTarget
+HEDGE thm OAI.SLEExactGauge.sourcePhysicalBallEveryKappa_proved : OAI.SLEExactGauge.SourcePhysicalBallEveryKappaTarget
+HEDGE thm OAI.SLEExactGauge.sourcePhysicalDisk_proved : OAI.SLEExactGauge.SourcePhysicalDiskTarget
+HEDGE thm OAI.SLEExactGauge.sourcePhysicalMeshTail_proved : OAI.SLEExactGauge.SourcePhysicalMeshTailTarget
+HEDGE thm OAI.SLEExactGauge.sourceRetainedDyadicInterior_proved : OAI.SLEExactGauge.SourceRetainedDyadicInteriorTarget
+HEDGE thm OAI.SLEExactGauge.sourceRetainedDyadic_proved : OAI.SLEExactGauge.SourceRetainedDyadicTarget
+HEDGE thm OAI.SLEExactGauge.sourceRetainedSeed_proved : OAI.SLEExactGauge.SourceRetainedSeedTarget
+HEDGE thm OAI.SLEExactGauge.sourceSimpleEntranceMesh_proved : OAI.SLEExactGauge.SourceSimpleEntranceMeshTarget
+HEDGE thm OAI.SLEExactGauge.sourceSimplePhysicalBallAllTail_proved : OAI.SLEExactGauge.SourceSimplePhysicalBallAllTailTarget
+HEDGE thm OAI.SLEExactGauge.sourceSimpleStretchedTail_proved : OAI.SLEExactGauge.SourceSimpleStretchedTailTarget
+HEDGE thm OAI.SLEExactGauge.sourceSpatialConditionalMean_proved : OAI.SLEExactGauge.SourceSpatialConditionalMeanTarget
+HEDGE thm OAI.SLEExactGauge.sourceSpatialWindowGeometry_proved : OAI.SLEExactGauge.SourceSpatialWindowGeometryTarget
+HEDGE thm OAI.SLEExactGauge.sourceSpatialWindowMeans_proved : OAI.SLEExactGauge.SourceSpatialWindowMeansTarget
+HEDGE thm OAI.SLEExactGauge.sourceSpatialWindowMeasurable_proved : OAI.SLEExactGauge.SourceSpatialWindowMeasurableTarget
+HEDGE thm OAI.SLEExactGauge.sourceTraceLawUnique_proved : OAI.SLEExactGauge.SourceTraceLawUniqueTarget
+HEDGE thm OAI.SLEExactGauge.sourceTracePositiveMeasurable_proved : OAI.SLEExactGauge.SourceTracePositiveMeasurableTarget
+HEDGE thm OAI.SLEExactGauge.sourceUniformInteriorSeed_proved : OAI.SLEExactGauge.SourceUniformInteriorSeedTarget
+HEDGE thm OAI.SLEExactGauge.sourceUniformInteriorSeed_proved_allKappa : OAI.SLEExactGauge.SourceUniformInteriorSeedTarget_allKappa
+== O-threemachine (OAI.Computability.Scheduling.Main)
+== O-matchings-loop (OAI.Computability.LoopMatching.Endpoint)
+== O-ballnecessity (OAI.Geometry.BallPacking.Necessity.Main)
+== O-lienard (OAI.Analysis.LienardCycles.Main)
+== O-zerodiv (OAI.Algebra.GroupRing.Main)
+== O-hyperinvariant (OAI.Analysis.Hyperinvariant.Main)
+== O-finitistic (OAI.Algebra.Finitistic.Main)
+== O-finitistic-asym (OAI.Algebra.FinitisticAsymmetry.Main)
+== O-symdomains (OAI.Analysis.SymmetricDomains.Main)
+== O-cannon (OAI.Geometry.Cannon.Main)
+== O-ballpacking (OAI.Geometry.BallPacking.Main)
+== O-hochschild (OAI.Analysis.BoundedHochschild.MainResult)
+HEDGE thm OAI.BoundedHochschild.analyticProducer_proved : OAI.BoundedHochschild.AnalyticProducerGoal
+HEDGE thm OAI.BoundedHochschild.normalReductionGoal_proved : OAI.BoundedHochschild.NormalReductionGoal
+== O-perceptron-c (OAI.Probability.Perceptron.Main)
+== O-ionization-radii (OAI.Analysis.CoulombRadii.Main)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.B_pos (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.H_cont (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.H_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.L_large (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.L_pos (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.R_eq (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.R_pos (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.barrier_small (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.cap_large (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.e_pos (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.finite_step (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.gain_gap (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.height_lower (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.height_upper (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.inner_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.inverse (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.l1_le_gamma (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.l2_le_l1 (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.l2_nonneg (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.lower_pair (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.middle_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.mu_bounds (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.mu_measurable (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.mu_nonneg (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_caps (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_continuous (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_error_nonneg (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_error_support (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_invariant (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_outer (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.next_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.old_caps (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.old_le_new (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.outer_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.p_bounds (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.p_measurable (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.p_nonneg (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.pair_cap (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.physical_cap (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.r_pos (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.step_error_bounds (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.step_error_measurable (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.u_cont (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.u_weak (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.upper_overlap (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.xi_lt_l2 (1 hedge hypothesis/es)
+CONDITIONAL OAI.NeutralAtom.PropagationStepHypotheses.xi_nonneg (1 hedge hypothesis/es)
+HEDGE struct OAI.NeutralAtom.PropagationStepHypotheses
+HEDGE thm OAI.NeutralAtom.NuclearRandomDatum.initial_hypotheses : ∀ …
+HEDGE thm OAI.NeutralAtom.PropagationDatum.step_hypotheses : ∀ …
+== O-matchings-fpras (OAI.Combinatorics.MatchingCount.Main)
+== O-kmedian-rec (OAI.Combinatorics.KMedianRecovery.Main)
+== O-chromatic (OAI.Combinatorics.Chromatic.Main)
+== O-elliott-oe (OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main)
+== O-kmedian-main (OAI.Combinatorics.KMedian.Main)
+== O-ionization-main (OAI.Analysis.CoulombIonization.Main)
+== O-kmedian-ref (OAI.Combinatorics.KMedianRecovery.Refined.Recovery)
+== O-taming (OAI.Geometry.TamingCompatibility.Main)
+== O-kmedian-thr (OAI.Combinatorics.KMedian.Threshold)
+== O-elliott-twopoint (OAI.NumberTheory.TwoPointCorrelations.FinalMain)
+
+/home/claude/pin_oai/.lake/packages/Cli/.lake/build/lib/lean
+No directory 'PrimeNumberTheoremAnd' or file 'PrimeNumberTheoremAnd.olean' in the search path entries:
+error: unknown module prefix 'PrimeNumberTheoremAnd'
+(scan exit 1)
+== O-dimtenpair (OAI.Analysis.Quantum.DimensionTen.Main)
+== O-dimtenchannel (OAI.Analysis.Quantum.DimensionTen.Channel)
+== O-immersion (OAI.Geometry.SurfaceImmersion.Main)
+
+/home/claude/pin_oai/.lake/packages/Cli/.lake/build/lib/lean
+No directory 'SphereEversion' or file 'SphereEversion.olean' in the search path entries:
+error: unknown module prefix 'SphereEversion'
+(scan exit 1)
+== O-qrh-zeta (OAI.NumberTheory.DirichletL.Nonvanishing)
+== stopped at lock release (09:50Z); lines after this marker were not scanned

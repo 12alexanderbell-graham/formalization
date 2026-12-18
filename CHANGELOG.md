@@ -1896,4 +1896,5 @@
 ## 2026-12-18T0827Z (scheduled; lock holder from 08:35Z)
 - O152: OpenAI's library proves the exact threshold only `*_in_proved_region`; no open reading closes. All 16 open readings proved from non-reconstruction on the gap region alone (`runs/2026-12-18T0827Z/O/threestate/`, `Gap.lean`, `GapClosure.lean`; standard axioms at the pin); the gap is nonempty for every b ≥ 3, d > 2 and contains the manuscript's three-coloring case. Line O-threestate-lib, replay 50259211216.
 - O122: library searched (O-freeising build): only almost-sure equivariance; the pointwise readings stay open.
-- Annex LIV: `scripts/external/lib_hedge_scan.sh` (library declarations whose names hedge: `proved_region`, hypotheses, conjectures, cited); run over 16 lines' builds (`runs/2026-12-18T0827Z/hedge/scan.txt`).
+- Annex LIV: `scripts/external/lib_hedge_scan.sh` (library declarations whose names hedge: `proved_region`, hypotheses, conjectures, cited); run over 73 builds (`runs/2026-12-18T0827Z/hedge/scan.txt`): one real hedge in the release (O152), the other hits benign; script refined from them.
+- O-threestate-lib 50259211216 PASSED (match, standard axioms, nanoda, COVERAGE 0/22 with the 16 CONDITIONAL as expected), leanchecker 4/4.

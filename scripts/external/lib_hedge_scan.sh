@@ -15,13 +15,14 @@
 # This scan prints every declaration of the outside project (names starting with the first component of the first
 # module) whose last name component contains a hedge word, case-insensitively, with its kind (thm/def/struct/...),
 # and for theorems the number of hypotheses whose head constant is itself such a declaration (conditional theorems).
-# Read each hit against the family's manuscript and scope document: a hedge the scope document does not disclose is
+# For a theorem it also prints the head constant of its statement (`main_proved : MainClaim` is benign: the library
+# proving a named claim outright). Read each hit against the family's manuscript and scope document: a hedge the scope document does not disclose is
 # an undisclosed coverage gap (EXTERNAL_O rules); a disclosed one gives the exact residual to state in Lean.
 # Within the solution's import closure only (the artifact holds nothing else): say so when it finds nothing.
 set -uo pipefail
 : "${PIN:?set PIN to a pin_env.sh project}"; : "${ART:?set ART to a fetch_build.sh directory}"
 MODS=$1
-WORDS=${HEDGE_WORDS:-"proved hypothes assumption assuming conjectur cited provisional heuristic unproved axiom sorry"}
+WORDS=${HEDGE_WORDS:-"_proved proved_ hypothes assumption assuming conjectur cited provisional heuristic unproved axiom sorry"}
 export PATH="$HOME/.elan/bin:$PATH"
 LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
 TC=$(cat "$PIN/lean-toolchain"); LEAN="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin/lean"
@@ -51,11 +52,19 @@ elab "#hedge_scan " root:str ws:str* : command => do
       | .thmInfo _ => "thm" | .defnInfo _ => "def" | .axiomInfo _ => "AXIOM" | .opaqueInfo _ => "opaque"
       | .inductInfo _ => (if isStructure env n then "struct" else "inductive") | .ctorInfo _ => "ctor"
       | .recInfo _ => "rec" | .quotInfo _ => "quot"
-    logInfo m!"HEDGE {kind} {n}"
+    -- for a theorem, its statement's head constant: `X_proved : X` with X a closed Prop is a benign "proved"
+    let head : String := match ci with
+      | .thmInfo t => match t.type.getAppFn.constName? with
+        | some c => s!" : {c}{if t.type.hasLooseBVars || t.type.isForall then " (with hypotheses)" else ""}"
+        | none => if t.type.isForall then " : ∀ …" else ""
+      | _ => ""
+    logInfo m!"HEDGE {kind} {n}{head}"
   -- conditional theorems: a hypothesis whose head constant is a hedge declaration
   for (n, ci) in env.constants.toList do
     if !(n.toString.startsWith root.getString) || hedgeAux n.toString || n.isInternal then continue
     let .thmInfo _ := ci | continue
+    -- a field projection of a hedge structure (`PropagationStepHypotheses.L_pos`) is not a conditional result
+    if hitSet.contains n.getPrefix then continue
     let c : Nat ← liftTermElabM <| forallTelescope ci.type fun xs _ => do
       let mut k : Nat := 0
       for x in xs do
