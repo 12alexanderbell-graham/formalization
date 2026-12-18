@@ -1913,3 +1913,7 @@
 - O104: O-lech re-replayed (50298200196 PASSED) for a build; frozen `dutta_domain` read; Hilbert–Samuel bridge (`HS.lean`) for three readers; `PLAN.md` for the complex bridges.
 - Annex LIV: STATE.md `## Exact next step` rewritten as the current step (old 4t moved to STATE_HISTORY.md); `start_run.sh` prints it and warns when stale.
 - Open question to Alexander amended: git clone of openai/math answers from the session; not used to read files.
+## Run 2026-12-18T1427Z
+- O104: Dutta corollary closed for readers A, B, C from the frozen `dutta_domain` (`runs/2026-12-18T1427Z/O/lech/`: `Base.lean`, `Hom.lean` general tools; `Lech.lean`); line O-lech gains `Readings.Lech` and five closure modules; replay 50319821273 PASSED, COVERAGE 3/11 (rest: disclosed Lech theorem, cited background).
+- Annex LIV: `scripts/external/junk_scan.{lean,sh}` with planted control; run on O104, O77, O39.
+- Annex LIV: PROMPT note of run 0427Z moved out of the goal section; `goal_guard.py` fails on a run note there or more than ten notes; PROMPT says to run `start_run.sh` before reading it.

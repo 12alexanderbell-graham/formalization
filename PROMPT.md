@@ -1,6 +1,6 @@
 # Formalization program: run instructions
 
-Read fresh every run. This file is maintained by the program itself (annex LIV) and by Alexander; his instructions win. Runs should improve it whenever they find a better way to work.
+Read fresh every run. This file is maintained by the program itself (annex LIV) and by Alexander; his instructions win. Runs should improve it whenever they find a better way to work. **Run `scripts/start_run.sh` before reading this file**: the session's clone can hold a stale local `main` (run 2026-12-18T1427Z read a stale copy first because `git pull --ff-only` refused a divergent branch); the script moves it to origin/main. If you read this file before the script ran, read it again.
 
 ## THE GOAL AND THE RESULT — read this before anything else (guarded by CI: `scripts/goal_guard.py`)
 

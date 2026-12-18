@@ -882,3 +882,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O21 quadratic-independence condition (run 2026-12-18T1227Z)
 - `runs/2026-12-18T1227Z/O/ramseyquad/Alg.lean` (`Closure.QuadAlg`, general tool): `sng`, **`classify`** (a monomial of degree ≤ 2 is `sng α + sng β`), `Y`, `Y_eq`, `yc`, `aeval_Y`, `prod_vanish`, **`vanish_quad`** (a relation among products of fixed affine combinations kills every degree ≤ 2 polynomial).
 - `runs/2026-12-18T1227Z/O/ramseyquad/Closure.lean` (`Closure.RamseyQuad`): `Body`, `ev`, `body_of_ramsey`, `W`, `ob`, `u`, `bpt`, `dist_b`, `span_u`, `span_b`, `sphere_b`, `coords`, `indep_b`, `core`, `A_quad`, `B_quad`, `C_quad`. Line O-ramsey-quad (50297893503 PASSED, COVERAGE 3/3, leanchecker 4/4).
+
+## O104 Dutta corollary (runs 2026-12-18T1227Z, 1427Z)
+- `runs/2026-12-18T1227Z/O/lech/Cx.lean` (`Closure.LechCx`): `chainOf`, `cochainOf`, `isZero_cochainOf_pos`, `isZero_cochainOf_low`, `free_finite`; `HS.lean` (`Closure.LechHS`): `dimension_eq`, `multiplicity_eq_A/B/C`.
+- `runs/2026-12-18T1427Z/O/lech/Base.lean` (`Closure.LechBase`, general tool): `gHom`, `E`, `tm`, `tm_smul`, `alpha`, `alpha_one_tmul`, `betaLin`, `beta`, `beta_single`, `alpha_tm`, `alpha_beta`, `beta_alpha`, **`baseIso`**, **`baseIso_naturality`**.
+- `Hom.lean` (`Closure.LechHom`, general tool): `mapXIso`, `mapXIso_hom_d`, **`mapExtendIso`**, `hD_map`, `mapChainOfIso`, **`mapCochainOfIso`**, `shortHomologyEquiv`, `quotCongr`, `cyc`, `bnd`, `chainHomologyEquiv`, **`homologyEquiv`**, `isZero_homology_pos`.
+- `Lech.lean` (`Closure.Lech`): `Q`, `length_quot_eq`, `Dn`, `length_homology`, `length_frob_homology`, `isShort`, `core`, `homA/B/C`, `frobC`, `closure_A/B/C`, `A_dutta`, `B_dutta`, `C_dutta`. Line O-lech (50319821273 replay PASSED, COVERAGE 3/11).
