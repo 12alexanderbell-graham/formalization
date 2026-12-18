@@ -1929,3 +1929,10 @@
 - Junk scan: O150's `energy` and `radius` proved genuine infima; O-slelower and O-conjpoints classified guarded (run README table).
 - Annex LIV: `scripts/external/provable_queue.py`, printed by `start_run.sh`.
 - Annex LIV: `scripts/external/fetch_build.sh` streams and filters the build tar (disk-full fix); O-ionization-main and O-ionization-radii leanchecker 4/4 PASSED; O117 `hFormula_eventually_pos` compiled at the pin; EXTERNAL_BLOCKERS line for O150 non-vacuity.
+
+## Run 2026-12-18T2227Z
+- O143: `BridgeA_nonpos`, `BridgeB_nonpos` proved (`runs/2026-12-18T2227Z/O/conjpoints/`: `BridgeB.lean`, `BridgeB2.lean`, `BridgeA.lean`, `ClosureLib.lean`, added to line O-conjpoints); closures of readers A and B now on the forward bridges only.
+- O150: `runs/2026-12-18T2227Z/O/ionization/NonVacuity.lean` (line O-ionization-radii): non-vacuity ⇐ strict neutral binding; EXTERNAL_BLOCKERS line narrowed.
+- O-erdosap leanchecker re-run on 12 shards (50406703024); replay 50409308238 (O-conjpoints, O-ionization-radii).
+- Annex LIV: `scripts/external/dispatch.sh` default `LC_SHARDS` from the status page.
+- LOCK of run 2026-12-18T2027Z (dead, nothing committed) taken over at 23:01Z.
