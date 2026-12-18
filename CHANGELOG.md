@@ -1936,3 +1936,4 @@
 - O-erdosap leanchecker re-run on 12 shards (50406703024); replay 50409308238 (O-conjpoints, O-ionization-radii).
 - Annex LIV: `scripts/external/dispatch.sh` default `LC_SHARDS` from the status page.
 - LOCK of run 2026-12-18T2027Z (dead, nothing committed) taken over at 23:01Z.
+- O143: `BridgeB_noConj` proved (`Mixed.lean`, `Forward.lean`); reader B closed outright (`ClosureB.lean`); line O-conjpoints + `Closure.CPMixed`, `Closure.CPForward`, `Closure.ConjPointsB`; replay 50413963103.
