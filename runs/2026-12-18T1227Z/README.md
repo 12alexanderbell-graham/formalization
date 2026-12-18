@@ -22,7 +22,8 @@ Environment: repository reachable (no `add_repo` tool in this session; the clone
 ## CI
 
 - O-ramsey-quad 50297893503: replay PASSED (PIN CHECK PASSED; `spherical_quadraticIndependent_ramsey_all` standard axioms by direct walk, 62,509 constants; closures 19 axiom lists, 0 non-standard; nanoda OK 8,573,294 lines; COVERAGE 3/3), leanchecker 4/4 PASSED.
-- O-lech 50298200196: replay PASSED; leanchecker 4 shards running at 13:41Z (two days of artifact for the closure).
+- O-lech 50298200196: replay PASSED, leanchecker 4/4 PASSED (build artifact for the closure, two days).
+- Observation for a later run: the commit-msg hook's `--skip` path took 110 s on a one-line message (`check_commit_msg.py`), so a commit plus push in one tool call can hit the two-minute tool limit (it did twice this run; nothing lost). Not diagnosed.
 - O-erdosap (50279532017) still building at 13:41Z (started 10:49Z).
 
 ## Measure
