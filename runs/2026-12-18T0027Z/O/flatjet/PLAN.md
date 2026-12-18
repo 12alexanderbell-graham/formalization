@@ -41,3 +41,16 @@ To write (estimate 500-900 lines, at OpenAI's pin; `PIN=/home/claude/pin_oai` st
 3. Closures `A_flat`, `B_flat`, `C_flat` of type `type_of% @Reader?.…`, compiled at the pin, `#print axioms`
    (standard three, no `sorry` from the challenge since OpenAI's proofs are imported, not the challenge),
    manifest line on O-isometric (solution module must import the library modules used), replay.
+
+## Started (run 2026-12-18T0027Z)
+- `closure/FlatMul.lean` (general tool `TargetO.FlatJet.flat_mul`, compiled at OpenAI's pin, standard axioms): K flat at x,
+  f smooth on an open s ∋ x ⇒ every iteratedFDeriv of K·f at x is 0 (Leibniz bound `norm_iteratedFDerivWithin_mul_le`).
+- Route for the jet lemma, with u = f − 1 (u = ∂₀u = 0 on the line X = 0, ∂₀²u = −K(u+1) on the square):
+  (i) direction in the last slot: `iteratedFDeriv_succ_apply_right` + `ContinuousLinearMap.iteratedFDeriv_comp_left`
+  (evaluation at v) give Dⁿ⁺¹h(x)(m, v) = Dⁿ(y ↦ fderiv h y v)(x)(m); (ii) symmetry of a C^∞ map's iterated derivative
+  (`ContDiffWithinAt.iteratedFDerivWithin_comp_perm` at the pin) moves every e₀ to the end, so it suffices to show
+  D^{a+b}u(0)(e₁^b, e₀^a) = 0; (iii) a ≥ 2: equals D^{a+b−2}(∂₀∂₀u)(0)(…), and ∂₀∂₀u = −K(u+1) near 0
+  (`Filter.EventuallyEq.iteratedFDeriv`), flat by `flat_mul`; a ∈ {0, 1}: D^b g(0)(e₁^b) = iteratedDeriv b (t ↦ g(t e₁)) 0
+  (`ContinuousLinearMap.iteratedFDeriv_comp_right` with t ↦ t e₁, `iteratedDeriv_eq_iteratedFDeriv`), and t ↦ g(t e₁)
+  is 0 near 0 for g = u, ∂₀u; (iv) a multilinear map zero on all basis tuples is zero (`Basis.ext_multilinear`).
+  Then f² − 1 = u(u + 2): flat by `flat_mul`.
