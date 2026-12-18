@@ -16,7 +16,7 @@ Environment: repository reachable. This session has no `add_repo` tool. The clon
    - `Lech.lean` (`Closure.Lech`): `isShort` (the readers' short complexes are short in OpenAI's sense), `core`, and the closures `A_dutta`, `B_dutta`, `C_dutta` in the coverage form `(type_of% @OAI.Lech.dutta_domain) → (type_of% @Reader.reading…)` (universe 0 for A and C, `u` for B). OpenAI's Dutta sequence equals each reader's sequence term by term. Reader C maps entries by `x ↦ x^(p^n)`, which is definitionally `iterateFrobenius`. The reader's limit is then OpenAI's `duttaMultiplicity`, and the reader's `e` is OpenAI's `multiplicity` (`LechHS`, run 1227Z).
    - **CI: O-lech 50319821273 replay PASSED**: match; PIN CHECK PASSED; `dutta_domain` standard axioms by direct walk (82,112 constants); closure modules 5 + 4 + 14 + 13 + 17 axiom lists, 0 non-standard; nanoda OK (83,115 declarations, 14,053,789 export lines; the known "Unable to print axioms" printer line); **COVERAGE 3/11**. All three corollary readings are closed. Not closed: Lech's Theorem 1.1 (×3, disclosed: scope document 194), existence of the Hilbert–Samuel limit (×2), existence of the Dutta limit over a general Noetherian local ring (×2), and Roberts' vanishing theorem with (eq:dutta-h0) (×1). The last three are cited background, recorded in `EXTERNAL_BLOCKERS.md`.
    - Library search (`lib_probe.sh` on the artifact). OpenAI's library proves the corollary **without the domain hypothesis** (`OAI.Lech.dutta_complete_charp`: complete Noetherian local rings of characteristic p), which is stronger than the frozen statement and the paper. It proves Roberts' theorem only for complete domains with a perfect residue field (`CharP.frobenius_homology_tendsto_zero`). It proves the Dutta sequence invariant under flat local base change (`duttaSequence_baseChange`). It never proves that the Hilbert–Samuel limit exists (only `multiplicity_eq_length_of_artinian`, in dimension 0). So the uncovered existence claims cannot be closed from the library.
-2. **Annex LIV: `scripts/external/junk_scan.sh` / `junk_scan.lean`** (see below), run on O104, O77 and O39.
+2. **Annex LIV: `scripts/external/junk_scan.sh` / `junk_scan.lean`** (see below), run on O104, O77, O39, and on the lines of three DONE rows (O24, O10, O27) and O26 whose builds were unexpired.
 3. **Annex LIV: misplaced PROMPT note**, fixed generally (see below).
 
 ## Junk scan (first uses)
@@ -26,6 +26,10 @@ Environment: repository reachable. This session has no `add_repo` tool. The clon
 | O104 `OAI.Lech.dutta_domain` | `limUnder` in `duttaMultiplicity`; `limUnder` in `multiplicity`; `ENat.toNat` in `dimension`, `shortEuler`, `colength` | Dutta limit: asserted by the statement (`Tendsto` conjunct). `shortEuler` lengths: asserted (finite-length hypothesis and conjunct). **`multiplicity`: neither asserted nor proved in the release.** The frozen `multiplicity D ≤ duttaMultiplicity` is the claim e(D) ≤ χ∞ only through the Hilbert–Samuel theorem, which Mathlib lacks at the pin. `colength` and `dimension` finiteness rest on the same classical theory. The readers stated e(R) as "e is the limit", so the closures are faithful; this is a note on what the frozen statement means, not a mismatch. |
 | O77 `OAI.StrictHotSpots.main_theorem` | 8: `fderiv` (`SmoothBoundary`, `HasH1Gradient`), integrals (`HasH1Gradient`, `InFirstNeumannEigenspace`, `rayleighValues`), `sInf` (`firstPositiveNeumannValue`, `MainConclusion`), `sSup` (`MainConclusion`) | each guarded by the hypotheses (by reading the definitions with `lib_probe.sh -p`): `ρ` is `ContDiffOn ⊤` on an open set; the integrands are L² on a bounded domain or have compact support; the Rayleigh set is nonempty and bounded below by 0; `u '' frontier Ω` is compact and nonempty (bounded nonempty open Ω, `u` continuous on the closure) |
 | O39 `OAI.PlanarAnderson.anderson_spectrum_ae` | none | nothing to check |
+| O24 `OAI.SingleFold.main` (DONE row) | none | nothing to check |
+| O10 `OAI.AbhyankarSathaye.exists_noncoordinate_polynomial` (DONE row) | none | nothing to check |
+| O27 `OAI.DoublingHilbert.main` (DONE row) | none | nothing to check |
+| O26 `OAI.EuclideanSteinitzBergstrom.main` | `Real.sqrt` in `SignedPrefixBound`, `OrderingPrefixBound` | guarded: the argument is `(d : ℝ)` with `1 ≤ d` |
 
 ## Annex LIV
 
@@ -41,7 +45,7 @@ Environment: repository reachable. This session has no `add_repo` tool. The clon
 
 ## Measure
 
-Reading claims closed on CI this run: 3 (O104's corollary, readers A, B, C; two kernels); O104's Lean coverage went from 0/11 to 3/11, every claim the frozen statement can carry. General tools: 2 files (`baseIso`, `mapExtendIso`, `mapCochainOfIso`, `homologyEquiv`). Junk scan: 3 frozen statements scanned, 13 operations listed, 1 unguarded and explained.
+Reading claims closed on CI this run: 3 (O104's corollary, readers A, B, C; two kernels); O104's Lean coverage went from 0/11 to 3/11, every claim the frozen statement can carry. General tools: 2 files (`baseIso`, `mapExtendIso`, `mapCochainOfIso`, `homologyEquiv`). Junk scan: 7 frozen statements scanned (3 of them DONE rows), 15 operations listed, 1 unguarded and explained; no DONE verdict changes.
 
 ## Next
 
