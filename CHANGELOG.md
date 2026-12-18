@@ -1906,3 +1906,4 @@
 - O33: Corollary 1.2's first half (H not a coordinate) from the frozen theorem (general tool `quot_of_isCoordinate`); O-cancellation 50278150451 PASSED, leanchecker 4/4. Second half not in the library.
 - Library searched, nothing found: O55, O128, O137.
 - Annex LIV: `lib_search_queue.py` lists disclosed / no-Lean-statement rows (16 → 51); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
+- Later in the run: O10 **DONE (statement level)** (13/13 across O-noncoord, O-noncoord-cd, O-noncoord-lib, leanchecker 4/4 each); O3 leanchecker 4/4 (7/7, NOT DONE only on the index item); O21 12/12 on two kernels (50282199508 PASSED, leanchecker 8/8), NOT DONE only on unread claims behind three challenges; O74 library searched (only `all_ranks_power`); no hedges in the six fetched builds. Reading claims closed this run: 17 (corrected from 18 in the LEDGER).
