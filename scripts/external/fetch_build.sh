@@ -17,9 +17,17 @@
 set -euo pipefail
 LINE=$1; DEST=$2
 repo=$(gh api repos/{owner}/{repo} --jq .full_name 2>/dev/null || git -C "$(dirname "$0")" remote get-url origin | sed 's|.*github.com/||; s|\.git$||')
-for page in 1 2 3; do
-  for run in $(gh api "repos/$repo/actions/workflows/external.yml/runs?per_page=50&page=$page" --jq '.workflow_runs[].id'); do
-    art=$(gh api "repos/$repo/actions/runs/$run/artifacts" --jq ".artifacts[] | select(.name == \"ext-build-$LINE\" and .expired == false) | .id" | head -1)
+# Run 2026-12-18T0427Z (annex LIV): the scan below lists a run's artifacts with the API's default page (30), so in a
+# run with more artifacts (the family sweep 50108226397 has 126) most builds were never seen: O-zerodiv and O-anderson
+# answered "no unexpired artifact" although the artifacts API listed both. Look the artifact up by name first (newest
+# unexpired), and keep the scan (now 100 per page) as the fallback.
+byname=$(gh api "repos/$repo/actions/artifacts?name=ext-build-$LINE&per_page=20" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0] | "\(.id) \(.workflow_run.id)"' 2>/dev/null || true)
+for page in 0 1 2 3; do
+  if [ "$page" = 0 ]; then runs=$(echo "$byname" | awk '$1 != "null" && NF == 2 {print $2}'); else
+    runs=$(gh api "repos/$repo/actions/workflows/external.yml/runs?per_page=50&page=$page" --jq '.workflow_runs[].id'); fi
+  for run in $runs; do
+    if [ "$page" = 0 ]; then art=$(echo "$byname" | awk '{print $1}'); else
+    art=$(gh api "repos/$repo/actions/runs/$run/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"ext-build-$LINE\" and .expired == false) | .id" | head -1); fi
     if [ -n "$art" ]; then
       mkdir -p "$DEST"; tmp="$DEST.zip"
       echo "artifact $art of run $run: downloading"

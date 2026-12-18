@@ -852,3 +852,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O83 flat-jet corollary, closures (run 2026-12-18T0227Z)
 - `MetricFlat.lean`: `f_sub_one_flat`, `patch_entry_flat`, `counterexampleMetric_entry_flat` (OpenAI's library: `prescribedFactor_initial`, `prescribedFactor_secondPartial`, `prescribedFactor_contDiffOn`, `initialCurvature_all_jets_zero`, `assembledPatchTensor_all_jets_zero_at_origin`).
 - `ReaderJets.lean`: `A_jet`, `B_jet`, `C_jet`. `Closure.lean`: `closure_A_flatJet`, `closure_B_flatJet`, `closure_B_theoremA`, `closure_C_cor_flat_jet`, `closure_C_theoremA`, `closure_C_abstract`. Replay 50213529733: PASSED, COVERAGE 6/6.
+
+## O157 dynamics claims from OpenAI's library (run 2026-12-18T0427Z)
+- `runs/2026-12-18T0427Z/O/heisenberg/DynLib.lean` (`Closure.HL.DynLib`): `eventually_subset_of_exhaust` (general tool), `dynConv_lib` (frozen `DynamicsConverges d ℓ` for every d, ℓ from `OAI.Heisenberg.dynamics_tendsto_exhausting`), `A_dyn_of_lib`, `A_reading_dynamics_lib`, `B_dyn_of_lib`, `B_reading_dynamics_lib`, `C_dyn_of_lib`, `C_reading_dynamics_lib` (with `dynamics_continuous` for A's continuity).
+- Bridges re-targeted at the library: `runs/2026-12-18T0227Z/O/heisenberg/lib/` (A, B stack), `runs/2026-12-18T0427Z/O/heisenberg/libC/` (C stack: `HCompareC`, `HDynC`, `HDynAutC`, `HModelC`, `ClosureC`). At the pin, standard axioms, local COVERAGE 8/8; line O-heisenberg-lib.

@@ -42,3 +42,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T0227Z/O/flatjet/closure/JetFlat.lean` | Jet lemma for a Cauchy problem in one coordinate (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
 | `runs/2026-12-18T0227Z/O/flatjet/closure/SliceFlat.lean` | Iterated slice derivatives of a flat function vanish (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
 | `runs/2026-12-18T0227Z/O/flatjet/closure/SymmIter.lean` | Symmetry of the iterated derivative of a C^∞ map over ℝ (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
+| `runs/2026-12-18T0427Z/O/heisenberg/DynLib.lean` | O157: readers A's and B's `reading_dynamics`, closed from OpenAI's library (run 2026-12-18T0427Z) | ClosureH |
