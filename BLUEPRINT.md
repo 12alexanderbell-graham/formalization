@@ -843,3 +843,12 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O83 flat-jet corollary (run 2026-12-18T0027Z)
 - Readings `runs/2026-12-18T0027Z/O/flatjet/{A,B,C}/reading.lean`; `referee/CTrivial.lean` (`C_abstract_trivial`); closure plan `PLAN.md` (jet lemma for the warped factor; OpenAI's `assembledPatchTensor_all_jets_zero_at_origin`, `initialCurvature_all_jets_zero`).
+
+## General tools: smooth calculus for flat jets (run 2026-12-18T0227Z)
+- `runs/2026-12-18T0227Z/O/flatjet/closure/SymmIter.lean`: `iteratedFDeriv_apply_eval`, `iteratedFDeriv_comp_perm_of_contDiffOn` (symmetry of the n-th derivative of a map C^∞ on an open set over ℝ; Mathlib has analytic or n = 2 only).
+- `JetFlat.lean`: `iteratedFDeriv_succ_succ_eq`, `jet_flat_of_line`, `jet_flat_warped`. `SliceFlat.lean`: `flat_dir`, `flat_comp_equiv`, `sliceX_eq`, `sliceY_eq`, `sliceX_congr`, `sliceY_congr`, `iterate_good`, `slice_jets_zero`.
+- All at OpenAI's pin and ours (SymmIter), standard axioms; line O-isometric-flatjet.
+
+## O83 flat-jet corollary, closures (run 2026-12-18T0227Z)
+- `MetricFlat.lean`: `f_sub_one_flat`, `patch_entry_flat`, `counterexampleMetric_entry_flat` (OpenAI's library: `prescribedFactor_initial`, `prescribedFactor_secondPartial`, `prescribedFactor_contDiffOn`, `initialCurvature_all_jets_zero`, `assembledPatchTensor_all_jets_zero_at_origin`).
+- `ReaderJets.lean`: `A_jet`, `B_jet`, `C_jet`. `Closure.lean`: `closure_A_flatJet`, `closure_B_flatJet`, `closure_B_theoremA`, `closure_C_cor_flat_jet`, `closure_C_theoremA`, `closure_C_abstract`. Replay 50213529733: PASSED, COVERAGE 6/6.
