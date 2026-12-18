@@ -878,3 +878,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-18T1027Z/O/ramsey/CircleAC.lean` (`Closure.RamseyCircleAC`, general tool): `Body`, **`body_transfer`**, `injOn_of_dist`, `norm_sq_pair`, `A_of_B`, `C_of_B`; `CircleACFrozen.lean`: `A_circle`, `C_circle`. Line O-ramsey-circle.
 - `ClassAB.lean` (`Crit`, `crit_congr`, `field_eq`, `A_of_B`), `ClassC.lean` (general tool **`gcrit_map`**, `mem_iff`, `fieldEquiv`, `C_to_B`, `B_to_C`, `C_of_B`), `ClassFrozen.lean` (`A_classification`, `C_classification`). Line O-ramsey-class.
 - `Trans.lean` (`Closure.RamseyTrans`): `sub_core`, `A_sub`, `B_sub`, `C_sub`. Line O-ramsey-trans.
+
+## O21 quadratic-independence condition (run 2026-12-18T1227Z)
+- `runs/2026-12-18T1227Z/O/ramseyquad/Alg.lean` (`Closure.QuadAlg`, general tool): `sng`, **`classify`** (a monomial of degree ≤ 2 is `sng α + sng β`), `Y`, `Y_eq`, `yc`, `aeval_Y`, `prod_vanish`, **`vanish_quad`** (a relation among products of fixed affine combinations kills every degree ≤ 2 polynomial).
+- `runs/2026-12-18T1227Z/O/ramseyquad/Closure.lean` (`Closure.RamseyQuad`): `Body`, `ev`, `body_of_ramsey`, `W`, `ob`, `u`, `bpt`, `dist_b`, `span_u`, `span_b`, `sphere_b`, `coords`, `indep_b`, `core`, `A_quad`, `B_quad`, `C_quad`. Line O-ramsey-quad (50297893503 PASSED, COVERAGE 3/3, leanchecker 4/4).
