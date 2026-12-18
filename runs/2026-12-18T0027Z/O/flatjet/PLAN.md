@@ -55,3 +55,12 @@ To write (estimate 500-900 lines, at OpenAI's pin; `PIN=/home/claude/pin_oai` st
   (`ContinuousLinearMap.iteratedFDeriv_comp_right` with t ↦ t e₁, `iteratedDeriv_eq_iteratedFDeriv`), and t ↦ g(t e₁)
   is 0 near 0 for g = u, ∂₀u; (iv) a multilinear map zero on all basis tuples is zero (`Basis.ext_multilinear`).
   Then f² − 1 = u(u + 2): flat by `flat_mul`.
+
+**Gap found for step (ii) (run 2026-12-18T0027Z):** Mathlib at OpenAI's pin (d13f23b) has symmetry of the n-th
+iterated derivative only for analytic maps (`ContDiffAt.iteratedFDeriv_comp_perm` needs `ContDiffAt 𝕜 ω`) and for
+order 2 (`ContDiffAt.isSymmSndFDerivAt`, `minSmoothness ℝ 2 = 2`); OpenAI's library has no general version (grep
+`comp_perm` in `OAI/`: none). Either prove symmetry of Dⁿ for C^∞ maps over ℝ by induction from second-order
+symmetry (adjacent transpositions generate the symmetric group; estimate 150-300 lines; a general tool), or avoid it:
+order the directions so that every e₀ is innermost via `iteratedFDeriv_succ_apply_right` repeatedly, which forces
+the claim D^{a+b}u(0)(e₁^b, e₀^a) = 0 only for tuples already in that order, then still needs (iv) on arbitrary
+tuples, which needs symmetry anyway. Plan on writing the symmetry tool first.
