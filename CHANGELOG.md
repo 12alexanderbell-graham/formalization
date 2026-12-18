@@ -1917,3 +1917,9 @@
 - O104: Dutta corollary closed for readers A, B, C from the frozen `dutta_domain` (`runs/2026-12-18T1427Z/O/lech/`: `Base.lean`, `Hom.lean` general tools; `Lech.lean`); line O-lech gains `Readings.Lech` and five closure modules; replay 50319821273 PASSED, COVERAGE 3/11 (rest: disclosed Lech theorem, cited background).
 - Annex LIV: `scripts/external/junk_scan.{lean,sh}` with planted control; run on O104, O77, O39.
 - Annex LIV: PROMPT note of run 0427Z moved out of the goal section; `goal_guard.py` fails on a run note there or more than ten notes; PROMPT says to run `start_run.sh` before reading it.
+
+## Run 2026-12-18T1627Z
+- O19: Corollary 1.2 closed for readers A (bundled) and B outright from OpenAI's library (Higman embedding `embeds_presentation`, the library's `H` finitely presented) and new general tools (`runs/2026-12-18T1627Z/O/finfty/closure/`: `REWords.lean` r.e. enumeration, `FreeGroup.reduce` primitive recursive, r.e. word problem; `FInftyRP.lean` f.g. subgroup of a finitely presented group recursively presented; `FInftyCor.lean`); line O-finfty gains three closure modules; replay 50343336068 PASSED, COVERAGE 3/7 → 5/7, leanchecker 4/4. Residual (readers A, C, every `H`): F∞ ⇒ finitely presented, in `EXTERNAL_BLOCKERS.md`.
+- Library searches recorded: O31, O38 (nothing). Junk scan on 14 lines (table in the run README; O150's quantum `sInf` unsettled).
+- O-erdosap re-dispatched to resume its build (50339316982) after the 320-minute timeout of 50279532017.
+- Annex LIV: `scripts/external/lib_names.sh` (declaration names of a build, searched by last component).

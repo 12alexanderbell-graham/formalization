@@ -888,3 +888,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-18T1427Z/O/lech/Base.lean` (`Closure.LechBase`, general tool): `gHom`, `E`, `tm`, `tm_smul`, `alpha`, `alpha_one_tmul`, `betaLin`, `beta`, `beta_single`, `alpha_tm`, `alpha_beta`, `beta_alpha`, **`baseIso`**, **`baseIso_naturality`**.
 - `Hom.lean` (`Closure.LechHom`, general tool): `mapXIso`, `mapXIso_hom_d`, **`mapExtendIso`**, `hD_map`, `mapChainOfIso`, **`mapCochainOfIso`**, `shortHomologyEquiv`, `quotCongr`, `cyc`, `bnd`, `chainHomologyEquiv`, **`homologyEquiv`**, `isZero_homology_pos`.
 - `Lech.lean` (`Closure.Lech`): `Q`, `length_quot_eq`, `Dn`, `length_homology`, `length_frob_homology`, `isShort`, `core`, `homA/B/C`, `frobC`, `closure_A/B/C`, `A_dutta`, `B_dutta`, `C_dutta`. Line O-lech (50319821273 replay PASSED, COVERAGE 3/11).
+
+## O19 Corollary 1.2 (run 2026-12-18T1627Z)
+- `runs/2026-12-18T1627Z/O/finfty/closure/REWords.lean` (`Closure.REWords`, general tool): **`re_enum`**, `redStep`, `reduce_eq_foldr`, **`primrec_reduce`**, `primrec_invRev`, `block`, `prodWord`, `primrec_prodWord`, `mk_block`, `prodSet_inv`, `prodSet_conj`, `prodSub`, `mem_normalClosure_iff`, **`re_mem_normalClosure`**.
+- `FInftyRP.lean` (`Closure.FInftyRP`, general tool): `subst`, `primrec_subst`, `mk_subst`, **`rp_of_embeds_fp`**, `rp_iso_of_embeds_fp`, `fg_surj`.
+- `FInftyCor.lean` (`Closure.FInftyCor`): **`strong_main`**, `normalClosure_insert_one`, **`embeds_of_rp`**, `fp_finset`, `A_iff`, `B_iff`, **`A_bundled`**, **`B_cor`**, `A_cor_if`, `A_cor_of_fp`, `C_cor_if`, `C_cor_of_fp`. Line O-finfty (50343336068 replay PASSED, COVERAGE 5/7, leanchecker 4/4).
