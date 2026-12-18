@@ -856,3 +856,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O157 dynamics claims from OpenAI's library (run 2026-12-18T0427Z)
 - `runs/2026-12-18T0427Z/O/heisenberg/DynLib.lean` (`Closure.HL.DynLib`): `eventually_subset_of_exhaust` (general tool), `dynConv_lib` (frozen `DynamicsConverges d ℓ` for every d, ℓ from `OAI.Heisenberg.dynamics_tendsto_exhausting`), `A_dyn_of_lib`, `A_reading_dynamics_lib`, `B_dyn_of_lib`, `B_reading_dynamics_lib`, `C_dyn_of_lib`, `C_reading_dynamics_lib` (with `dynamics_continuous` for A's continuity).
 - Bridges re-targeted at the library: `runs/2026-12-18T0227Z/O/heisenberg/lib/` (A, B stack), `runs/2026-12-18T0427Z/O/heisenberg/libC/` (C stack: `HCompareC`, `HDynC`, `HDynAutC`, `HModelC`, `ClosureC`). At the pin, standard axioms, local COVERAGE 8/8; line O-heisenberg-lib.
+
+## General tools: weak Dirichlet existence on bounded sets (run 2026-12-18T0627Z)
+- `runs/2026-12-18T0627Z/O/conductivityB/ExistB.lean` (`Closure.ConductivityExistB`): `poincare_scalar`, `poincare_test`, `toReal_eLpNorm_sq`, `poincare_eLpNorm`, `laxMilgram_subspace`, `gradSub`, `gradK`, `en`, `en_bound`.
+- `ExistB2.lean`: `enCLM`, `en_coercive`, `mem_gradK`, the existence theorem of `ExistB2.lean`, **`goodOn_of_sameDtoN`**, `goodOn_self`, `sameDtoN_symm`. In reader A's notions of O125 (`ReaderA.IsH1`, `IsH10`, `energy`), any bounded `Ω ⊆ ℝ³`.
+
+## O125 reader B's Corollary 1.2 (run 2026-12-18T0627Z)
+- `CorB.lean`: `tendsto_eLpNorm_iff`, `isH10_iff`, `isWeakSolution_iff`, `sameDN_iff` (reader B ↔ A), `sameDtoN_congr_ae`, `c_le_one_le_C`. `CorB2.lean`: `closure_B_reading_cor12`. Line O-conductivity; replay 50243553714 PASSED, COVERAGE 12/12.
+
+## O24 Corollary (run 2026-12-18T0627Z)
+- `runs/2026-12-18T0627Z/O/singlefold/CorCore.lean` (general tool, `SingleFoldCor`): `K`, `K_re`, `K_not_computable`, `no_total`, `no_partial`, `F`, `eval_F_eq_zero`, `totalDegree_F_le`, `zeros_F`, `Lst`, `dec_Lst`, `prim_Lst`. `CorReaders.lean`: `corA`, `corB`, `corC`. `Cor.lean`: `TargetO.SingleFold.{A,B,C}_cor`. Line O-singlefold; replay 50245155677 PASSED, COVERAGE 6/6, leanchecker 4/4.

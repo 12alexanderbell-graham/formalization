@@ -43,3 +43,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T0227Z/O/flatjet/closure/SliceFlat.lean` | Iterated slice derivatives of a flat function vanish (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
 | `runs/2026-12-18T0227Z/O/flatjet/closure/SymmIter.lean` | Symmetry of the iterated derivative of a C^∞ map over ℝ (run 2026-12-18T0227Z, general tool) | TargetO.FlatJet |
 | `runs/2026-12-18T0427Z/O/heisenberg/DynLib.lean` | O157: readers A's and B's `reading_dynamics`, closed from OpenAI's library (run 2026-12-18T0427Z) | ClosureH |
+| `runs/2026-12-18T0627Z/O/conductivityB/ExistB.lean` | O125: weak Dirichlet problems are solvable on bounded sets (run 2026-12-18T0627Z) | ExistB |
+| `runs/2026-12-18T0627Z/O/conductivityB/ExistB2.lean` | O125: existence for the weak Dirichlet problem and `GoodOn` from `SameDtoN` (run 2026-12-18T0627Z) | ExistB |
+| `runs/2026-12-18T0627Z/O/singlefold/CorCore.lean` | O24: the Corollary (undecidability under an at-most-one-solution promise) from Theorem 1.1 (run 2026-12-18T0627Z) | SingleFoldCor |
