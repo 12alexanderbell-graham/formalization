@@ -31,6 +31,16 @@ if [ "$(git rev-parse main)" != "$(git rev-parse origin/main)" ]; then
 fi
 git log --oneline -1 | cut -c1-120
 
+# Run 2026-12-18T1227Z (annex LIV): STATE.md's "## Exact next step" section held a 2026-12-09 step for nine days while
+# every run wrote its real next step into the "Last updated" paragraph, so a run reading the section was pointed at
+# work long done. The section is now rewritten every run; print it here, and say when it names an older run than the
+# "Last updated" line does.
+echo "== STATE.md: exact next step"
+sed -n '/^## Exact next step/,/^## /p' STATE.md | sed '1d;/^## /d' | cut -c1-400 | head -20
+lu="$(grep -m1 -o '^Last updated: [0-9-]*, run 20[0-9-]*T[0-9]*Z' STATE.md | grep -o '20[0-9-]*T[0-9]*Z' || true)"
+ns="$(sed -n '/^## Exact next step/,/^## /p' STATE.md | grep -m1 -io 'run 20[0-9-]*T[0-9]*Z' | grep -o '20[0-9-]*T[0-9]*Z' || true)"
+if [ -n "$lu" ] && [ "$ns" != "$lu" ]; then echo "WARNING: the exact-next-step section names run ${ns:-none}, the last update is run $lu: the section may be stale"; fi
+
 echo "== LOCK (48.4)"
 if [ -f LOCK ]; then cat LOCK; else echo "no LOCK"; fi
 # Run 2026-11-25T0028Z (annex LIV): run 2026-11-21T1828Z died holding the LOCK with a compiled-looking witness

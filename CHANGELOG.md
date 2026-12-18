@@ -1907,3 +1907,9 @@
 - Library searched, nothing found: O55, O128, O137.
 - Annex LIV: `lib_search_queue.py` lists disclosed / no-Lean-statement rows (16 → 51); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
 - Later in the run: O10 **DONE (statement level)** (13/13 across O-noncoord, O-noncoord-cd, O-noncoord-lib, leanchecker 4/4 each); O3 leanchecker 4/4 (7/7, NOT DONE only on the index item); O21 12/12 on two kernels (50282199508 PASSED, leanchecker 8/8), NOT DONE only on unread claims behind three challenges; O74 library searched (only `all_ranks_power`); no hedges in the six fetched builds. Reading claims closed this run: 17 (corrected from 18 in the LEDGER).
+
+## Run 2026-12-18T1227Z
+- O21: quadratic-independence sufficient condition closed for readers A, B, C (`runs/2026-12-18T1227Z/O/ramseyquad/`; general tool `vanish_quad`); O-ramsey-quad 50297893503 PASSED, COVERAGE 3/3, leanchecker 4/4. O21 15/15 on two kernels.
+- O104: O-lech re-replayed (50298200196 PASSED) for a build; frozen `dutta_domain` read; Hilbert–Samuel bridge (`HS.lean`) for three readers; `PLAN.md` for the complex bridges.
+- Annex LIV: STATE.md `## Exact next step` rewritten as the current step (old 4t moved to STATE_HISTORY.md); `start_run.sh` prints it and warns when stale.
+- Open question to Alexander amended: git clone of openai/math answers from the session; not used to read files.
