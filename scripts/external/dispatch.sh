@@ -66,6 +66,27 @@ before=" $(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflo
 co=false; [ "${COVERAGE_ONLY:-0}" = 1 ] && co=true
 # LC_SHARDS=n (run 2026-12-10T1028Z): leanchecker shards per line (default 4); for a closure of M modules choose
 # n >= M/200 (O-gausssum, 3,595 modules: 4 shards of 900 all timed out in run 48495878063; use 20).
+# Run 2026-12-18T2227Z (annex LIV): run 2026-12-18T1627Z dispatched O-erdosap (about 3,450 modules) without LC_SHARDS,
+# so with 4 shards of 830-900 modules; all four timed out at 110 minutes on their second attempt (run 50339316982,
+# 7 runner-hours), although the line had PASSED with 8 shards on 2026-12-10 (run 48526481334). The shard count was
+# the caller's memory. When LC_SHARDS is not given, use the largest shard count any requested line last ran with
+# (validation/EXTERNAL_REPLAY_STATUS.md keeps a PASSED row over a later partial one), at least 4.
+if [ -z "${LC_SHARDS:-}" ] && [ -z "${LC_FROM_RUN:-}" ]; then
+  LC_SHARDS=$(python3 - "$@" <<'PY'
+import re, sys
+best = 4
+try:
+    for l in open('validation/EXTERNAL_REPLAY_STATUS.md'):
+        f = [x.strip() for x in l.split('|')]
+        if len(f) > 4 and f[1] in sys.argv[1:]:
+            best = max(best, len(re.findall(r'\b\d+:', f[4])))
+except OSError:
+    pass
+print(best)
+PY
+)
+  [ "$LC_SHARDS" != 4 ] && echo "LC_SHARDS not given: using $LC_SHARDS (the largest shard count these lines last ran with)"
+fi
 ls_=${LC_SHARDS:-4}
 # Run 2026-12-16T0027Z (annex LIV): LC_SHARDS=40 was accepted here and the workflow's list job then failed
 # ("lc_shards 40 outside 1-32", run 49684578297) after the dispatch had already been reported. Refuse before dispatch.
