@@ -45,6 +45,7 @@ To write (estimate 500-900 lines, at OpenAI's pin; `PIN=/home/claude/pin_oai` st
 ## Started (run 2026-12-18T0027Z)
 - `closure/FlatMul.lean` (general tool `TargetO.FlatJet.flat_mul`, compiled at OpenAI's pin, standard axioms): K flat at x,
   f smooth on an open s ∋ x ⇒ every iteratedFDeriv of K·f at x is 0 (Leibniz bound `norm_iteratedFDerivWithin_mul_le`).
+- `closure/LineZero.lean` (general tool `TargetO.FlatJet.line_zero`, at the pin, standard axioms): g smooth on open s ∋ 0, g(t v) = 0 for t near 0 ⇒ Dⁿg(0)(v,…,v) = 0 (cases a ∈ {0, 1} of step (iii) below).
 - Route for the jet lemma, with u = f − 1 (u = ∂₀u = 0 on the line X = 0, ∂₀²u = −K(u+1) on the square):
   (i) direction in the last slot: `iteratedFDeriv_succ_apply_right` + `ContinuousLinearMap.iteratedFDeriv_comp_left`
   (evaluation at v) give Dⁿ⁺¹h(x)(m, v) = Dⁿ(y ↦ fderiv h y v)(x)(m); (ii) symmetry of a C^∞ map's iterated derivative

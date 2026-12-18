@@ -37,3 +37,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-17T2027Z/O/superstring/GlueC.lean` | O51 (shortest common superstring), reader C: the closure modulo the two encoding translators | SuperstringC |
 | `runs/2026-12-17T2227Z/tm2/AlphaTransducer.lean` | Stack machines over arbitrary finite alphabets, and letter transducers between two alphabets | LetterTransducer, StackMachineD |
 | `runs/2026-12-18T0027Z/O/doubling/ClosureB2.lean` | Target O, family O27: reader B's Hilbert reading (closed balls, exactly 76800), closed from the frozen | TargetO.DoublingB2 |
+| `runs/2026-12-18T0027Z/O/flatjet/closure/FlatMul.lean` | Flat functions times smooth functions are flat (run 2026-12-18T0027Z, general tool) | TargetO.FlatJet |
+| `runs/2026-12-18T0027Z/O/flatjet/closure/LineZero.lean` | Derivatives along a line where a function vanishes (run 2026-12-18T0027Z, general tool) | TargetO.FlatJet |
