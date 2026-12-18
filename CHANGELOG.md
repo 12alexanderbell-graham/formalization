@@ -1876,7 +1876,7 @@
 - Annex LIV: `scripts/external/underived_queue.py` in `start_run.sh`.
 
 ## 2026-12-18T0227Z (scheduled; lock holder from 02:34Z)
-- O83: flat-jet corollary closed for readers A, B, C from OpenAI's `counterexampleMetric` (`runs/2026-12-18T0227Z/O/flatjet/closure/`; general tools: symmetry of iterated derivatives of C^∞ maps, jet lemma, slice derivatives); replay O-isometric-flatjet 50213529733 PASSED, COVERAGE 6/6; leanchecker pending.
+- O83: flat-jet corollary closed for readers A, B, C from OpenAI's `counterexampleMetric` (`runs/2026-12-18T0227Z/O/flatjet/closure/`; general tools: symmetry of iterated derivatives of C^∞ maps, jet lemma, slice derivatives); replay O-isometric-flatjet 50213529733 PASSED, COVERAGE 6/6, leanchecker 4/4: O83 DONE (statement level).
 - Environment: openai/math outside this session's GitHub scope (`gh api` 403); no clone tried. Annex LIV: `scripts/external/lib_probe.sh` reads the library from our CI artifact.
 - Kernel-heavy re-dispatch withdrawn after reading why the shards fail (runner time and memory, no rejection; `runs/2026-12-18T0227Z/heavy_failmods.txt`).
 - O-heisenberg-ab 50215797435 dispatched for its build artifact (O157 library search).
