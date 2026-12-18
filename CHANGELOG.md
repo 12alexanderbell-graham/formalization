@@ -1880,3 +1880,4 @@
 - Environment: openai/math outside this session's GitHub scope (`gh api` 403); no clone tried. Annex LIV: `scripts/external/lib_probe.sh` reads the library from our CI artifact.
 - Kernel-heavy re-dispatch withdrawn after reading why the shards fail (runner time and memory, no rejection; `runs/2026-12-18T0227Z/heavy_failmods.txt`).
 - O-heisenberg-ab 50215797435 dispatched for its build artifact (O157 library search).
+- O157: library search with `lib_probe.sh` finds `dynamics_tendsto_exhausting` and `dynamics_continuous` (the claims filed as not closable); closure next run. O113 row updated from CI (leanchecker 4/4).
