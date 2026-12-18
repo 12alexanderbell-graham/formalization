@@ -1928,3 +1928,4 @@
 - O150: reader C's ionization and radii theorems closed outright from OpenAI's library (`runs/2026-12-18T1827Z/O/ionization/`: `FormBridge.lean`, `IonCLib.lean` on line O-ionization-main; `RadiiGround.lean`, `RadiiCLib.lean` on line O-ionization-radii); replays 50364754178, 50367100170.
 - Junk scan: O150's `energy` and `radius` proved genuine infima; O-slelower and O-conjpoints classified guarded (run README table).
 - Annex LIV: `scripts/external/provable_queue.py`, printed by `start_run.sh`.
+- Annex LIV: `scripts/external/fetch_build.sh` streams and filters the build tar (disk-full fix); O-ionization-main and O-ionization-radii leanchecker 4/4 PASSED; O117 `hFormula_eventually_pos` compiled at the pin; EXTERNAL_BLOCKERS line for O150 non-vacuity.
