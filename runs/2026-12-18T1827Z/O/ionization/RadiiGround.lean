@@ -435,9 +435,31 @@ theorem c_radiusBridge : C_RadiusBridge := by
   exact (Monotone.map_csInf_of_continuousAt continuous_coe_real_ereal.continuousAt
     (fun _ _ h => EReal.coe_le_coe_iff.2 h) hne hbd).symm
 
+
+/-- Junk scan of the frozen radii statement (run 2026-12-18T1827Z): for every frozen state with `L²` spin components
+(every `FormDomain` state, in particular every normalized ground state) and every `m ≥ 1`, the set whose `sInf` is
+`radius ψ m` is nonempty and bounded below by `0`, so `radius ψ m` is its greatest lower bound (never the junk
+`sInf ∅ = 0`); the density is integrable, so `exteriorMass` is a genuine integral. -/
+theorem radius_genuine {n : ℕ} (ψ : Wavefunction (n + 1)) (hψ : ∀ σ, MemLp (ψ σ) 2 volume) {m : ℕ} (hm : 1 ≤ m) :
+    Integrable (density ψ) volume ∧
+    {r : ℝ | 0 ≤ r ∧ exteriorMass ψ r ≤ m}.Nonempty ∧ BddBelow {r : ℝ | 0 ≤ r ∧ exteriorMass ψ r ≤ m} ∧
+    IsGLB {r : ℝ | 0 ≤ r ∧ exteriorMass ψ r ≤ m} (radius ψ m) := by
+  have hL2 : MemLp (fun p : ReaderC.Conf (n + 1) => ψ p.2 p.1) 2 (ReaderC.cfgMeasure (n + 1)) :=
+    memLp2_cfg_iff.2 hψ
+  have ht : Tendsto (fun k : ℕ => exteriorMass ψ k) atTop (nhds 0) :=
+    ext_tendsto (ψ := fun p : ReaderC.Conf (n + 1) => ψ p.2 p.1) hL2
+  have hd : Integrable (density ψ) volume := density_int (ψ := fun p : ReaderC.Conf (n + 1) => ψ p.2 p.1) hL2
+  have hne : {r : ℝ | 0 ≤ r ∧ exteriorMass ψ r ≤ m}.Nonempty := by
+    have hev := ht.eventually (gt_mem_nhds (show (0 : ℝ) < m by exact_mod_cast hm))
+    obtain ⟨k, hk⟩ := hev.exists
+    exact ⟨k, Nat.cast_nonneg k, hk.le⟩
+  have hbd : BddBelow {r : ℝ | 0 ≤ r ∧ exteriorMass ψ r ≤ m} := ⟨0, fun r hr => hr.1⟩
+  exact ⟨hd, hne, hbd, isGLB_csInf hne hbd⟩
+
 end Radius
 
 #print axioms c_radiusBridge
+#print axioms radius_genuine
 
 end
 
