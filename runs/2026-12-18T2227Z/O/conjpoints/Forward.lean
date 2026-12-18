@@ -175,6 +175,42 @@ theorem frozen_geodesic_at {γ : ℝ → M} (hγ : ReaderB.Conj.IsGeodesic (hOf 
   simp only [neg_add_eq_zero]
   rfl
 
+theorem chart_comp_contDiffAt {γ : ℝ → M} (hs : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ γ)
+    {e : OpenPartialHomeomorph M E3} (he : e ∈ atlas E3 M) {s : ℝ} (hse : γ s ∈ e.source) :
+    ContDiffAt ℝ ∞ (e ∘ γ) s := by
+  have h1 : ContMDiffAt I3 I3 ∞ e (γ s) := contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas he) hse
+  exact contMDiffAt_iff_contDiffAt.mp (h1.comp s (hs s))
+
+theorem deriv_differentiableAt {f : ℝ → E3} {s : ℝ} (hf : ContDiffAt ℝ ∞ f s) :
+    DifferentiableAt ℝ (deriv f) s := by
+  have hfd : ContDiffAt ℝ 1 (fderiv ℝ f) s := hf.fderiv_right (by norm_cast)
+  have : ContDiffAt ℝ 1 (fun t => fderiv ℝ f t 1) s := hfd.clm_apply contDiffAt_const
+  exact this.differentiableAt one_ne_zero
+
+theorem velocity_eventually {γ : ℝ → M} (hs : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ γ)
+    {e : OpenPartialHomeomorph M E3} (he : e ∈ atlas E3 M) {s : ℝ} (hse : γ s ∈ e.source) :
+    fieldCoordinates γ (RiemannianCoordinates.velocity γ) e =ᶠ[𝓝 s] deriv (e ∘ γ) := by
+  have hopen : ∀ᶠ r in 𝓝 s, γ r ∈ e.source :=
+    hs.continuous.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hse)
+  filter_upwards [hopen] with r hr
+  exact RiemannianCoordinates.velocity_coordinates (hs r) he hr
+
+/-- **A reader-B geodesic (frozen-smooth) is a frozen geodesic on `ℝ`.** -/
+theorem frozen_isGeodesicOn {γ : ℝ → M} (hγ : ReaderB.Conj.IsGeodesic (hOf g) γ)
+    (hs : ContMDiff 𝓘(ℝ, ℝ) I3 ∞ γ) : IsGeodesicOn g γ univ := by
+  refine ⟨hs.contMDiffOn, fun d hd s _ hsd => ?_⟩
+  set c := chartAt E3 (γ s)
+  have hc : c ∈ atlas E3 M := chart_mem_atlas E3 (γ s)
+  have hsc : γ s ∈ c.source := mem_chart_source E3 (γ s)
+  have hdiff : DifferentiableAt ℝ (fieldCoordinates γ (RiemannianCoordinates.velocity γ) c) s :=
+    (deriv_differentiableAt (chart_comp_contDiffAt hs hc hsc)).congr_of_eventuallyEq
+      (velocity_eventually hs hc hsc)
+  have hch := RiemannianCoordinates.field_along_change g hc hd (hs s) hdiff hsc hsd
+  rw [RiemannianCoordinates.along_congr g d Filter.EventuallyEq.rfl (velocity_eventually hs hd hsd),
+    RiemannianCoordinates.along_congr g c Filter.EventuallyEq.rfl (velocity_eventually hs hc hsc),
+    frozen_geodesic_at g hγ s, map_zero] at hch
+  exact hch
+
 end Forward
 
 end CPBridge
