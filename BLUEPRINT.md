@@ -837,3 +837,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 ## O27 reader B, compact Banach reading (run 2026-12-17T2227Z)
 - `runs/2026-12-17T2227Z/O/doubling/ClosureB.lean` (`Closure.DoublingB`, line O-doubling): `closed_of_open`, `B_banach`, `B_thm_sq`.
+
+## General tool: closure of an open-ball doubling set (run 2026-12-18T0027Z)
+- `runs/2026-12-18T0027Z/O/doubling/ClosureB2.lean` (`Closure.DoublingB2`, line O-doubling): `OpenDoubling`, `cover_iter`, `totallyBounded_ball`, `isCompact_closure_ball`, `approx_cover`, `closure_closedDoubling` (complete metric space; closure of an open-ball Λ-doubling set is closed-ball Λ-doubling), `B_thm` (O27 reader B's Hilbert reading from the frozen `DoublingHilbert.main`).
+
+## O83 flat-jet corollary (run 2026-12-18T0027Z)
+- Readings `runs/2026-12-18T0027Z/O/flatjet/{A,B,C}/reading.lean`; `referee/CTrivial.lean` (`C_abstract_trivial`); closure plan `PLAN.md` (jet lemma for the warped factor; OpenAI's `assembledPatchTensor_all_jets_zero_at_origin`, `initialCurvature_all_jets_zero`).
