@@ -73,6 +73,10 @@ python3 scripts/external/stale_verdicts.py || true
 # closed in under an hour each once examined. List them as a queue (count only; the script prints the clauses).
 echo "== rows resting on \"Mathlib lacks X\" (re-examine: outside library search + length estimate)"
 python3 scripts/external/lacks_queue.py | tail -1 || true
+# Run 2026-12-18T0027Z (annex LIV): O27 reader B's reading was filed twice as "not a consequence of the frozen statement"
+# with OpenAI's witness kept fixed; changing the witness (its closure) closed it. Queue such clauses (count only).
+echo "== rows resting on \"does not follow from the frozen statement\" (re-try: transform the witness, or refute in Lean)"
+python3 scripts/external/underived_queue.py | tail -1 || true
 # Run 2026-12-17T2027Z (annex LIV): O51's blocker was fixed generally on 2026-12-04 and its row sat NOT DONE for 13 days.
 echo "== NOT DONE rows whose blocker line says FIXED (re-try queue)"
 python3 scripts/external/fixed_blockers.py | tail -8 || true
