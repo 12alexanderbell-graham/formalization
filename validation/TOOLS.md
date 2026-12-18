@@ -53,3 +53,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T1227Z/O/ramseyquad/Alg.lean` | general tool: degree ≤ 2 polynomials and products of affine coordinates (run 2026-12-18T1227Z) | TargetO.QuadAlg |
 | `runs/2026-12-18T1427Z/O/lech/Base.lean` | Extension of scalars of a matrix complex (general tool; O104 bridge 4, run 2026-12-18T1427Z) | TargetO.LechBase |
 | `runs/2026-12-18T1427Z/O/lech/Hom.lean` | Homology and base change of a matrix complex; functors commute with extend (general tool; O104 bridges 3-4, run 2026-12-18T1427Z) | TargetO.LechHom |
+| `runs/2026-12-18T1627Z/O/finfty/closure/FInftyRP.lean` | General tool (run 2026-12-18T1627Z): a finitely generated subgroup of a finitely presented group is | TargetO.FInftyRP |
+| `runs/2026-12-18T1627Z/O/finfty/closure/REWords.lean` | General tool (run 2026-12-18T1627Z): r.e. sets as ranges, and the word problem of a finitely presented group | TargetO.REWords |
