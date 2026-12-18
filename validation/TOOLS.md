@@ -56,3 +56,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T1627Z/O/finfty/closure/FInftyRP.lean` | General tool (run 2026-12-18T1627Z): a finitely generated subgroup of a finitely presented group is | TargetO.FInftyRP |
 | `runs/2026-12-18T1627Z/O/finfty/closure/REWords.lean` | General tool (run 2026-12-18T1627Z): r.e. sets as ranges, and the word problem of a finitely presented group | TargetO.REWords |
 | `runs/2026-12-18T1827Z/O/ionization/FormBridge.lean` | O150 reader C: the three open bridges of the ionization reading, proved (run 2026-12-18T1827Z) | ClosureIonFormBridge |
+| `runs/2026-12-18T2227Z/O/conjpoints/BridgeB.lean` | O143 (OpenAI `ConjugatePoints`, scope document 358): reader B's nonpositive-curvature bridge | CPBridge |
+| `runs/2026-12-18T2227Z/O/conjpoints/Forward.lean` | O143 forward bridge, reader B: `BridgeB_noConj` proved (run 2026-12-18T2227Z) | CPBridge |
+| `runs/2026-12-18T2227Z/O/conjpoints/Mixed.lean` | A variation of solutions of an autonomous ODE solves the linearized ODE (general tool) | MixedODE |

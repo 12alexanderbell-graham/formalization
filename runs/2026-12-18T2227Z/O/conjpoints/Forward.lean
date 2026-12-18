@@ -1,10 +1,18 @@
 import Closure.ConjPointsLib
+import Closure.CPMixed
 
 /-!
-# O143 forward bridge, reader B (work in progress, run 2026-12-18T2227Z)
+# O143 forward bridge, reader B: `BridgeB_noConj` proved (run 2026-12-18T2227Z)
 
-Step 1: the reader-B metric of a frozen metric (`hOf`), with its chart components the frozen
-`metricMatrix` (`comp_hOf`).
+A frozen metric without conjugate points gives a reader-B metric without conjugate points.
+(1) `hOf`: the reader-B metric of a frozen metric; its chart components are the frozen
+`metricMatrix` (`comp_fform`), smooth by the library's `matrix_smoothAt`. (2) `frozen_isGeodesicOn`:
+a reader-B geodesic (equation in the chart at each point, Christoffel symbols `Gam_hOf`) is a frozen
+geodesic on `ℝ`, through the library's change of chart `field_along_change`. (3) `frozen_jacobi`:
+the variation field `t ↦ ∂ₛ H s t` of a family of frozen geodesics is a frozen Jacobi field
+(`MixedODE.mixed_ode` for the linearized phase equation, then `linearized_geodesic_jacobi` and
+`jacobi_of_local_coordinates`). (4) `bridgeB_noConj`, with reader B's variation vector `Lin` of the
+frozen one (`jacobi_eq_Lin`). General tools: `contMDiff_id_EF`, `mfderiv_curve`, `fieldCoord_curve`.
 -/
 
 open scoped ContDiff Manifold Topology
@@ -211,6 +219,190 @@ theorem frozen_isGeodesicOn {γ : ℝ → M} (hγ : ReaderB.Conj.IsGeodesic (hOf
     frozen_geodesic_at g hγ s, map_zero] at hch
   exact hch
 
+/-- The derivative of a curve, written in the chart at its point. -/
+theorem mfderiv_curve {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : Type}
+    [TopologicalSpace N] [ChartedSpace E N] {f : ℝ → N} {s : ℝ}
+    (hf : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f s) :
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f s 1 = deriv (chartAt E (f s) ∘ f) s := by
+  rw [mfderiv, if_pos hf]
+  simp [writtenInExtChartAt, extChartAt, mfld_simps, chartAt_self_eq, tangentSpaceCastModel]
+  exact one_smul ℝ (deriv (chartAt E (f s) ∘ f) s)
+
+/-- Reader B's variation vector is `Lin` of the frozen one. -/
+theorem jacobi_eq_Lin {f : ℝ → M} {s : ℝ} (hE : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) f s)
+    (hF : MDifferentiableAt 𝓘(ℝ, ℝ) I3 f s) :
+    (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) f s 1 : EE) = Lin (mfderiv 𝓘(ℝ, ℝ) I3 f s 1) := by
+  rw [mfderiv_curve hE, mfderiv_curve (E := E3) hF]
+  have : (chartAt EE (f s) ∘ f) = Lin ∘ (chartAt E3 (f s) ∘ f) := rfl
+  rw [this]
+  simp only [deriv, Lin.comp_fderiv, ContinuousLinearMap.coe_comp', Function.comp_apply,
+    ContinuousLinearEquiv.coe_coe]
+  rfl
+
+/-- Field coordinates of the frozen variation vector: the `s`-derivative in the chart. -/
+theorem fieldCoord_curve {f : ℝ → M} (hF : MDifferentiableAt 𝓘(ℝ, ℝ) I3 f 0)
+    {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) (hsc : f 0 ∈ c.source) :
+    mfderiv I3 I3 c (f 0) (mfderiv 𝓘(ℝ, ℝ) I3 f 0 1) = deriv (c ∘ f) 0 := by
+  have hcd : MDifferentiableAt I3 I3 c (f 0) :=
+    (mdifferentiable_of_mem_atlas hc).mdifferentiableAt hsc
+  have h := mfderiv_comp (I' := I3) 0 hcd hF
+  have h2 : mfderiv 𝓘(ℝ, ℝ) I3 (c ∘ f) 0 1 = mfderiv I3 I3 c (f 0) (mfderiv 𝓘(ℝ, ℝ) I3 f 0 1) := by
+    rw [h]; rfl
+  rw [← h2, mfderiv_eq_fderiv]
+  rfl
+
+section Variation
+variable {H : ℝ → ℝ → M} (hHF : ContMDiff 𝓘(ℝ, ℝ × ℝ) I3 ∞ (fun p : ℝ × ℝ => H p.1 p.2))
+include hHF
+
+theorem F_contDiffAt {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {p : ℝ × ℝ}
+    (hp : H p.1 p.2 ∈ c.source) : ContDiffAt ℝ ∞ (fun q : ℝ × ℝ => c (H q.1 q.2)) p :=
+  contMDiffAt_iff_contDiffAt.mp
+    ((contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hc) hp).comp p (hHF p))
+
+theorem src_eventually {c : OpenPartialHomeomorph M E3} {p : ℝ × ℝ} (hp : H p.1 p.2 ∈ c.source) :
+    ∀ᶠ q in 𝓝 p, H q.1 q.2 ∈ c.source :=
+  hHF.continuous.continuousAt.preimage_mem_nhds (c.open_source.mem_nhds hp)
+
+theorem deriv_slice {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {p : ℝ × ℝ}
+    (hp : H p.1 p.2 ∈ c.source) :
+    deriv (c ∘ H p.1) p.2 = fderiv ℝ (fun q : ℝ × ℝ => c (H q.1 q.2)) p (0, 1) := by
+  have hd := (F_contDiffAt hHF hc hp).differentiableAt (by simp)
+  have he : HasDerivAt (fun t' : ℝ => ((p.1, t') : ℝ × ℝ)) ((0 : ℝ), (1 : ℝ)) p.2 :=
+    (hasDerivAt_const _ _).prodMk (hasDerivAt_id _)
+  exact (hd.hasFDerivAt.comp_hasDerivAt p.2 (by simpa using he)).deriv
+
+theorem deriv_slice_s {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {t : ℝ}
+    (ht : H 0 t ∈ c.source) :
+    deriv (fun s => c (H s t)) 0 = fderiv ℝ (fun q : ℝ × ℝ => c (H q.1 q.2)) (0, t) (1, 0) := by
+  have hd := (F_contDiffAt hHF hc (p := (0, t)) ht).differentiableAt (by simp)
+  have he : HasDerivAt (fun s : ℝ => ((s, t) : ℝ × ℝ)) ((1 : ℝ), (0 : ℝ)) 0 :=
+    (hasDerivAt_id _).prodMk (hasDerivAt_const _ _)
+  exact (hd.hasFDerivAt.comp_hasDerivAt (0 : ℝ) (by simpa using he)).deriv
+
+theorem Z_eventually {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {t : ℝ}
+    (ht : H 0 t ∈ c.source) :
+    (fun p : ℝ × ℝ => RiemannianCoordinates.chartPhase c (H p.1) p.2) =ᶠ[𝓝 ((0 : ℝ), t)]
+      fun p => (c (H p.1 p.2), fderiv ℝ (fun q : ℝ × ℝ => c (H q.1 q.2)) p (0, 1)) := by
+  filter_upwards [src_eventually hHF (p := (0, t)) ht] with p hp
+  exact Prod.ext rfl (deriv_slice hHF hc hp)
+
+theorem Z_contDiffAt {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {t : ℝ}
+    (ht : H 0 t ∈ c.source) :
+    ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => RiemannianCoordinates.chartPhase c (H p.1) p.2) (0, t) := by
+  have hF := F_contDiffAt hHF hc (p := (0, t)) ht
+  refine ContDiffAt.congr_of_eventuallyEq ?_ (Z_eventually hHF hc ht)
+  exact hF.prodMk ((hF.fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const)
+
+theorem fst_fderiv_Z {c : OpenPartialHomeomorph M E3} (hc : c ∈ atlas E3 M) {t : ℝ}
+    (ht : H 0 t ∈ c.source) :
+    (fderiv ℝ (fun p : ℝ × ℝ => RiemannianCoordinates.chartPhase c (H p.1) p.2) (0, t) (1, 0)).1 =
+      fderiv ℝ (fun q : ℝ × ℝ => c (H q.1 q.2)) (0, t) (1, 0) := by
+  have hF := F_contDiffAt hHF hc (p := (0, t)) ht
+  rw [(Z_eventually hHF hc ht).fderiv_eq]
+  rw [DifferentiableAt.fderiv_prodMk (hF.differentiableAt (by simp))
+    (((hF.fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const).differentiableAt (by simp))]
+  rfl
+
+end Variation
+
+section Jacobi
+variable {H : ℝ → ℝ → M} (hHF : ContMDiff 𝓘(ℝ, ℝ × ℝ) I3 ∞ (fun p : ℝ × ℝ => H p.1 p.2))
+variable (hgeo : ∀ s, IsGeodesicOn g (H s) univ)
+include hHF hgeo
+
+theorem curve_mdiff (t : ℝ) : MDifferentiableAt 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 := by
+  have h1 : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (fun s : ℝ => ((s, t) : ℝ × ℝ)) :=
+    (contDiff_id.prodMk contDiff_const).contMDiff
+  exact ((hHF.comp h1) 0).mdifferentiableAt (by simp)
+
+/-- **The variation field of a family of frozen geodesics is a frozen Jacobi field.** -/
+theorem frozen_jacobi :
+    IsJacobiFieldOn g (H 0) (fun t => mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) univ := by
+  apply RiemannianCoordinates.jacobi_of_local_coordinates g isOpen_univ (hgeo 0).1
+  intro s₀ _
+  set c := chartAt E3 (H 0 s₀) with hcdef
+  have hc : c ∈ atlas E3 M := chart_mem_atlas E3 (H 0 s₀)
+  have hs₀ : H 0 s₀ ∈ c.source := mem_chart_source E3 (H 0 s₀)
+  set U : Set ℝ := {t | H 0 t ∈ c.source} with hUdef
+  have hcont : Continuous (H 0) :=
+    hHF.continuous.comp (continuous_const.prodMk continuous_id)
+  have hU : IsOpen U := c.open_source.preimage hcont
+  set F : ℝ × ℝ → E3 := fun q => c (H q.1 q.2) with hFdef
+  set z := RiemannianCoordinates.chartPhase c (H 0) with hzdef
+  set w : ℝ → E3 × E3 := fun t =>
+    fderiv ℝ (fun p : ℝ × ℝ => RiemannianCoordinates.chartPhase c (H p.1) p.2) (0, t) (1, 0) with hwdef
+  -- field coordinates are the `s`-derivative in the chart
+  have hfc : ∀ t ∈ U, fieldCoordinates (H 0) (fun t => mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) c t =
+      fderiv ℝ F (0, t) (1, 0) := by
+    intro t ht
+    rw [← deriv_slice_s hHF hc ht]
+    exact fieldCoord_curve (curve_mdiff g hHF hgeo t) hc ht
+  have hw1 : ∀ t ∈ U, (w t).1 = fderiv ℝ F (0, t) (1, 0) := fun t ht => fst_fderiv_Z hHF hc ht
+  have hz1 : ∀ t ∈ U, (z t).1 ∈ c.target := fun t ht => c.map_source ht
+  have hzd : ∀ t ∈ U, HasDerivAt z (RiemannianCoordinates.geodesicPhase g c (z t)) t :=
+    fun t ht => RiemannianCoordinates.geodesic_chartPhase_ode g isOpen_univ (hgeo 0) (mem_univ t) hc ht
+  have hwd : ∀ t ∈ U, HasDerivAt w
+      (fderiv ℝ (RiemannianCoordinates.geodesicPhase g c) (z t) (w t)) t := by
+    intro t ht
+    apply MixedODE.mixed_ode (Z_contDiffAt hHF hc ht)
+      ((RiemannianCoordinates.geodesicPhase_smoothAt g hc (hz1 t ht)).differentiableAt (by simp))
+    filter_upwards [src_eventually hHF (p := (0, t)) ht] with p hp
+    exact RiemannianCoordinates.geodesic_chartPhase_ode g isOpen_univ (hgeo p.1) (mem_univ p.2) hc hp
+  have key := RiemannianCoordinates.linearized_geodesic_jacobi g hc hU hz1 hzd hwd (s := s₀) hs₀
+  -- the field coordinates agree with `(w ·).1` near every point of `U`
+  have hev : ∀ t ∈ U, (fun r => (w r).1) =ᶠ[𝓝 t]
+      fieldCoordinates (H 0) (fun t => mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) c := by
+    intro t ht
+    filter_upwards [hU.mem_nhds ht] with r hr
+    rw [hw1 r hr, hfc r hr]
+  have hx : (fun t => (z t).1) = (c ∘ H 0) := rfl
+  refine ⟨c, hc, hs₀, ?_, ?_⟩
+  · have hsm : ContDiffAt ℝ ∞ (fun t => fderiv ℝ F (0, t) (1, 0)) s₀ :=
+      (((F_contDiffAt hHF hc (p := (0, s₀)) hs₀).fderiv_right (m := ∞) (by simp)).comp s₀
+        (contDiffAt_const.prodMk contDiffAt_id)).clm_apply contDiffAt_const
+    refine hsm.congr_of_eventuallyEq ?_
+    filter_upwards [hU.mem_nhds hs₀] with r hr
+    exact hfc r hr
+  · rw [hx] at key
+    have hin : (fun r => alongDerivative g c (c ∘ H 0) (fun r => (w r).1) r) =ᶠ[𝓝 s₀]
+        (fun r => alongDerivative g c (c ∘ H 0)
+          (fieldCoordinates (H 0) (fun t => mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) c) r) := by
+      filter_upwards [hU.mem_nhds hs₀] with r hr
+      exact RiemannianCoordinates.along_congr g c Filter.EventuallyEq.rfl (hev r hr)
+    rw [RiemannianCoordinates.along_congr g c Filter.EventuallyEq.rfl hin] at key
+    rw [show (w s₀).1 = fieldCoordinates (H 0) (fun t => mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) c s₀
+      from (hev s₀ hs₀).self_of_nhds] at key
+    exact key
+
+end Jacobi
+
+/-- **`BridgeB_noConj` proved.** -/
+theorem bridgeB_noConj : BridgeB_noConj := by
+  intro M _ _ _ g hg
+  refine ⟨hOf g, ?_⟩
+  rintro H ⟨hHsm, hgeoR⟩ a b hab ha hb t
+  have hHF : ContMDiff 𝓘(ℝ, ℝ × ℝ) I3 ∞ (fun p : ℝ × ℝ => H p.1 p.2) :=
+    contMDiff_id_EF.comp hHsm
+  have hslice : ∀ s, ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (H s) := fun s =>
+    hHF.comp (contDiff_const.prodMk contDiff_id).contMDiff
+  have hgeo : ∀ s, IsGeodesicOn g (H s) univ := fun s => frozen_isGeodesicOn g (hgeoR s) (hslice s)
+  have hJ := frozen_jacobi g hHF hgeo
+  have hE : ∀ t, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) (fun s => H s t) 0 := fun t =>
+    ((hHsm.comp (contDiff_id.prodMk contDiff_const).contMDiff) 0).mdifferentiableAt (by simp)
+  have hrel : ∀ t, ReaderB.Conj.jacobi H t = Lin (mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1) :=
+    fun t => jacobi_eq_Lin (hE t) (curve_mdiff g hHF hgeo t)
+  have h0 : ∀ t, ReaderB.Conj.jacobi H t = 0 → mfderiv 𝓘(ℝ, ℝ) I3 (fun s => H s t) 0 1 = 0 := by
+    intro t ht
+    rw [hrel t] at ht
+    exact (Lin.map_eq_zero_iff).mp ht
+  have := hg univ isOpen_univ ordConnected_univ (H 0) (hgeo 0) _ hJ a (mem_univ a) b (mem_univ b)
+    hab (h0 a ha) (h0 b hb) t (mem_univ t)
+  rw [hrel t, this]
+  exact map_zero Lin
+
 end Forward
 
 end CPBridge
+
+#print axioms CPBridge.bridgeB_noConj

@@ -10,7 +10,9 @@ a reader-B metric (`ReaderB.Conj.RMetric`, intrinsic bilinear forms with `C^∞`
 `extChartAt`) of nonpositive curvature, on the frozen manifold with the transported atlas `euclCharts`,
 gives a frozen `SmoothMetric` with `NonpositiveSectionalCurvature`.
 
-Tools: OpenAI's library (`MetricConstruction.modelMetric`, `pullback_inner_smoothAt`,
+General tools here (for any manifold modelled on `Fin 3 → ℝ`, against OpenAI's library): `gMetric` (glue a
+`SmoothMetric` from intrinsic positive forms with `C^∞` chart matrices), `mfderiv_chart_symm`,
+`bounded_of_pos`. Tools: OpenAI's library (`MetricConstruction.modelMetric`, `pullback_inner_smoothAt`,
 `RiemannianCoordinates.nonpositiveAt_of_chart`: tensoriality of the curvature sign) and Mathlib
 (bump functions, `mfderiv` of chart inverses). This file imports the library, not the comparator
 challenge (same declaration names); the transport definitions of the 2026-12-03 closure are copied
