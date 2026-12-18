@@ -79,6 +79,27 @@ def BridgeB_noConj : Prop :=
     haveI := euclCharts_isManifold (M := M)
     ∃ h : ReaderB.Conj.RMetric M, ReaderB.Conj.NoConjugatePoints h
 
+/-- Backward bridge, reader A, restated verbatim from the 2026-12-03 closure (where its docstring
+called it a "missing bridge"); proved below. -/
+def BridgeA_nonpos : Prop :=
+  ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M],
+    (letI := euclCharts M
+     ∃ G : ReaderA.ConjPoints.MetricCoords M,
+      ReaderA.ConjPoints.IsSmoothMetric G ∧ ReaderA.ConjPoints.NonposCurv G) →
+    ∃ g : SmoothMetric M, NonpositiveSectionalCurvature g
+
+/-- Backward bridge, reader B, restated verbatim; proved below. -/
+def BridgeB_nonpos : Prop :=
+  ∀ (M : Type) [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M],
+    (letI := euclCharts M
+     haveI := euclCharts_isManifold (M := M)
+     ∃ h : ReaderB.Conj.RMetric M, ReaderB.Conj.NonposCurv h) →
+    ∃ g : SmoothMetric M, NonpositiveSectionalCurvature g
+
+theorem BridgeA_nonpos_proved : BridgeA_nonpos := bridgeA_nonpos
+
+theorem BridgeB_nonpos_proved : BridgeB_nonpos := bridgeB_nonpos
+
 theorem closure_A_reading_thm_main (hF : BridgeA_noConj) :
     type_of% @ReaderA.ConjPoints.reading_thm_main := by
   obtain ⟨M, top, _, _, _, _, charts, smooth, hO, ⟨g, hg⟩, hneg⟩ := main_theorem
