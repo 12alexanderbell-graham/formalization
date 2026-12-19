@@ -2006,3 +2006,10 @@
 - PROMPT working note; oldest note moved to PROMPT_NOTES.md.
 - O44: `runs/2026-12-19T1627Z/O/seymour/TriangleIn.lean` (`Closure.SeymourTriangleIn`), referee `O/seymour/referee/REFEREE_IN.md`, two `validation/ADJUDICATED.txt` lines, manifest O-seymour + the module; replay dispatched.
 - Annex LIV: `done_audit.py` counts an ADJUDICATED claim only after a replay of a line carrying its closure module PASSED in a run newer than the module's manifest commit (`replayed_since`). `validation/ROW_CLAIMS.txt`: O105. Re-dispatched O-vc-harda (50516503536).
+
+## 2026-12-19, run 2026-12-19T1827Z
+- Annex LIV: `scripts/external/excerpt_audit.py` (DONE rows never swept by `excerpt_gap.py`: 66 of 100), printed by `start_run.sh`; `done_audit.py` flag DONE-NOEXCERPT; planted control `scripts/external/excerpt_audit_test.sh` PASS; `validation/EXTERNAL_O.md` header rule.
+- O62 reader C Corollary 1.3: referee `runs/2026-12-19T1827Z/O/kadison/referee/` (C defect, C' faithful), `validation/ADJUDICATED.txt` line (closure `Closure.KadisonBCCor`).
+- Row notes: O60 O61 O63 O66 (NOTDONE-BUT-CI hand-check), O62, O107 (library search of the O-mub build, `audit/O107_Results_Bounds.txt`).
+- `validation/EXTERNAL_REPLAY_STATUS.md` regenerated (PASSED 332, PARTIAL 2, FAILED 8); `done_audit.py` output `runs/2026-12-19T1827Z/audit/done_audit.txt`.
+- PROMPT working note; oldest note moved to PROMPT_NOTES.md.

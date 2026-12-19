@@ -1,0 +1,4 @@
+OAI.MUB6.no_seven_mutually_unbiased_bases : ¬OAI.MUB6.Attainable 7
+OAI.MUB6.N6_le_five : OAI.MUB6.N6 ≤ 5
+OAI.MUB6.family_size_le_five : ∀ (n : ℕ), OAI.MUB6.Attainable n → n ≤ 5
+OAI.MUB6.six_extend_to_seven : OAI.MUB6.SixExtendToSeven

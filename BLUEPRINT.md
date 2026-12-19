@@ -941,3 +941,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 - No Lean module this run. Tools: `scripts/external/drift_audit.py` (reports of `pin_drift.sh` + classifications → per line-reading status, DONE rows with open drift), `scripts/external/drift_audit_test.sh` (planted control); `runs/2026-12-19T1627Z/drift/` (237 reports, classification).
 - `runs/2026-12-19T1627Z/O/seymour/TriangleIn.lean` (`Closure.SeymourTriangleIn`; O44 readers A and B with the in-degree hypothesis restored): `triangle_of_good` (counting core for any loopless asymmetric relation), `closure_A_triangle_in'`, `closure_B_triangle_in'`.
+
+## Excerpt audit (run 2026-12-19T1827Z)
+
+- No Lean module this run. Tools: `scripts/external/excerpt_audit.py` (DONE rows whose readers' excerpt `excerpt_gap.py` never compared with the whole introduction), `scripts/external/excerpt_audit_test.sh` (planted control); O62 referee `runs/2026-12-19T1827Z/O/kadison/referee/`; `runs/2026-12-19T1827Z/O/mub/PrintBounds.lean.txt` (print one module's declarations of an outside build: a few minutes where `lib_names.sh` times out).

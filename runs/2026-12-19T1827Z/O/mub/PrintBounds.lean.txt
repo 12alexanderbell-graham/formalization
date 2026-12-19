@@ -1,0 +1,11 @@
+import OAI.Analysis.MutuallyUnbiased.Results.Bounds
+open Lean Elab Command in
+elab "#print_mod_decls " m:ident : command => do
+  let env ← getEnv
+  let some idx := env.getModuleIdx? m.getId | logError "no module"
+  for n in (env.header.moduleData[idx.toNat]!).constNames do
+    if !n.isInternal then
+      if let some ci := env.find? n then
+        logInfo m!"{n} : {ci.type}"
+set_option pp.proofs false
+#print_mod_decls OAI.Analysis.MutuallyUnbiased.Results.Bounds
