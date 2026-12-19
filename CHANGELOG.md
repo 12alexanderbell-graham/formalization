@@ -1954,3 +1954,9 @@
 - O130: `cor:torsion-free` closed outright for readers A and B (`TorsionFreeA.lean`, `TorsionFreeB.lean`; Mathlib's covering-space π₁ at the pin); manifest O-cannon + `Closure.CannonTFA`, `Closure.CannonTFB`; replay 50445807089.
 - O130 library search recorded: no virtual-structure declaration in the release; no hedge names.
 - Annex LIV: `lacks_queue.py` scans closure modules of NOT DONE rows (26 listed); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
+
+## Run 2026-12-19T0627Z
+- O45: reader A's classifying space closed at the pin (`runs/2026-12-19T0627Z/O/zerodiv/ClosureA.lean`, `Closure.ZeroDivA`): reader A's "Moreover" and full Theorem 1.1 closed outright; replay 50455855662 PASSED, COVERAGE 8/12, leanchecker 4/4.
+- O113: Theorem main-state (K_D(ρ) = 0, both gaps) for the ten-dimensional state composed from OpenAI's library (`runs/2026-12-19T0627Z/O/ppt/KeyZero.lean`, `Closure.PPTKey`); manifest O-dimtenchannel + `Closure.PPTKey`; replay 50457318739.
+- Library searches recorded: O3, O112, O113.
+- Annex LIV: PROMPT start-run note (`nohup`); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
