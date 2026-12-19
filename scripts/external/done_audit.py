@@ -47,6 +47,27 @@ def read_status(path):
     return st
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+EXTRAS = {}
+
+
+def read_adjudicated(path):
+    """validation/ADJUDICATED.txt: row | claim | referee file | corrected-reading closure module | reason."""
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or not line.strip():
+            continue
+        f = [x.strip() for x in line.split('|')]
+        if len(f) >= 4:
+            out.setdefault(f[0], {})[f[1]] = (f[2], f[3])
+    return out
+
+
+ADJ = read_adjudicated(os.path.join(ROOT, 'validation', 'ADJUDICATED.txt'))
+
+
 def read_manifest(path):
     by_chal, readings = {}, {}
     for line in open(path, encoding='utf-8'):
@@ -58,6 +79,7 @@ def read_manifest(path):
         by_chal.setdefault(f[5].split('.')[-1], []).append(f[0])
         readings[f[0]] = len(f) > 7 and 'Readings.' in f[7]
         TARGETS[f[0]] = f[6].split() if len(f) > 6 else []
+        EXTRAS[f[0]] = [e.split('=', 1)[0] for e in f[7].split()] if len(f) > 7 else []
         CLOSURES[f[0]] = re.findall(r'Closure\.[A-Za-z0-9_.]+=(\S+)', f[7]) if len(f) > 7 else []
     return by_chal, readings
 
@@ -102,7 +124,9 @@ def refuted_claims(lines):
                 txt = open(path, encoding='utf-8').read()
             except OSError:
                 continue
-            for m in re.finditer(r'theorem\s+(\S+)\s*:\s*¬\s*\(?\s*type_of%\s*@([A-Za-z0-9_.]+)\s*\)?\s*:=', txt):
+            # run 2026-12-19T1427Z: a universe-explicit refutation (`¬ type_of% @Reader.claim.{u}`, O52's
+            # B_nonlinear_false) did not match, so O52 read DONE-OPEN on a claim refuted in Lean
+            for m in re.finditer(r'theorem\s+(\S+)\s*:\s*¬\s*\(?\s*type_of%\s*@([A-Za-z0-9_.]+?)(?:\.\{[^}]*\})?\s*\)?\s*:=', txt):
                 out.setdefault(m.group(2), f'{m.group(1)} ({path}, line {ln})')
     return out
 
@@ -278,7 +302,14 @@ def main():
             els = {x for x in opn if x in elsewhere}
             ref = {x for x in opn - els if x.split('.')[-1] in {r.split('.')[-1] for r in refuted} and
                    any(r == x or r.endswith('.' + x) or x.endswith('.' + r) for r in refuted)}
-            still = opn - els - ref
+            # Run 2026-12-19T1427Z (annex LIV): a reading that claims MORE than the source (reader C of O128 admits
+            # non-Hausdorff manifolds) can be neither closed nor refuted when the wider claim is open mathematics. The
+            # rule (PROMPT, item 2) is adjudication by a referee who sees only the source and the readings; its record
+            # is validation/ADJUDICATED.txt. A claim listed there counts as settled only if the referee file exists and
+            # the corrected reading's closure module is an extra module of one of the family's manifest lines.
+            adj = {x: v for x, v in ADJ.get(rid, {}).items() if x in opn - els - ref and
+                   os.path.exists(os.path.join(ROOT, v[0])) and any(v[1] in EXTRAS.get(l2, []) for l2 in lines)}
+            still = opn - els - ref - set(adj)
             info.append(f'FAMILY Lean gate (union over lines) {len(closed)}/{len(claims)}; open: {" ".join(sorted(opn))}')
             if els:
                 info.append(f'  closed ELSEWHERE (frozen target of another family line; that line must be PASSED): '
@@ -287,8 +318,11 @@ def main():
                 info.append('  REFUTED in Lean (reader error, not a gap): ' + '; '.join(
                     f'{x} by {next(v for r, v in refuted.items() if r == x or r.endswith("." + x) or x.endswith("." + r))}'
                     for x in sorted(ref)))
+            if adj:
+                info.append('  ADJUDICATED (reader defect by referee; corrected reading closed): ' + '; '.join(
+                    f'{x} ({adj[x][0]}; {adj[x][1]})' for x in sorted(adj)))
             info.append(f'  STILL OPEN (needs a per-claim record: disclosed, undisclosed, or a closure): '
-                        f'{len(opn - els - ref)}: {" ".join(sorted(opn - els - ref))}')
+                        f'{len(still)}: {" ".join(sorted(still))}')
         head = re.sub(r'\s+', ' ', verdict)[:90]
         print(f'{rid} | {head}')
         for i in info:

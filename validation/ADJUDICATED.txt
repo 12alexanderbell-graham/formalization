@@ -1,0 +1,9 @@
+# Reading claims settled by adjudication, not by Lean (run 2026-12-19T1427Z, annex LIV; read by scripts/external/done_audit.py).
+# Use only when a reading claims MORE than the source (a reader defect, or a toolchain drift of a library name) and the wider claim can be neither closed nor refuted here.
+# Each line needs: a referee report (a fresh subagent shown only the source text and the readings) that names the
+# reading a reader defect, and a module, an extra module of the family's manifest line, that closes the corrected
+# reading (the reader's own text with the defect removed and nothing else changed). The row text says the same.
+# Format: row | claim (as the coverage gate prints it) | referee file | closure module | reason
+O128 | ReaderC.reading_thm_1_1 | runs/2026-12-19T1427Z/O/smoothmodel/referee/REFEREE_T2.md | Closure.SmoothModelCT2 | reader C admits non-Hausdorff compact manifolds as models; the paper's "compact smooth manifold" is Hausdorff (referee: A/B faithful, C defect); C's text with T2Space M added is closed outright (closure_CT2_reading_thm_1_1)
+O45 | ReaderC.reading_zerodiv_thm1_1_part1 | runs/2026-12-19T1427Z/O/zerodiv/referee/REFEREE_TF.md | Closure.ZeroDivCPin | toolchain drift, not a reader defect: `IsMulTorsionFree` meant torsion-free (for groups) where C wrote it and means unique roots at OpenAI's pin; C's note 1 meaning restated (referee: faithful); closed by C_thm
+O45 | ReaderC.reading_kaplansky_is_false | runs/2026-12-19T1427Z/O/zerodiv/referee/REFEREE_TF.md | Closure.ZeroDivCPin | as above; closed by C_false

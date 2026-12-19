@@ -931,3 +931,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-19T0827Z/O/steinitz/ClosureTransfer.lean` (`Closure.SteinitzTransfer`): **`A_same`**, **`C_same`**, `B_transfer_only`, **`B_transfers`**.
 - `runs/2026-12-19T1227Z/O/smoothmodel/ZeroEntropy.lean` (`Closure.SmoothZero`; O128 at OpenAI's pin, library import `OAI.Dynamics.SmoothObstruction.Main`): `entropy_le_log_card_of_mem`, `error_entropy_le`, `error_bound_tendsto`, `rate_le_add_error`, `rate_succ_le`, `rate_le_pow`, **`rate_tendsto_zero`**, `Lv_dvd`, `phase_val_mod`, `phase_eq`, `B`, `M`, `start`, `key`, `key_mem`, `sym_eq`, `coords`, `cyl`, `name_eq`, `entropy_name_le`, `cyl_rate_le_level`, `level_rate_eq`, **`cyl_rate_le_zero`**, **`zero_rates`**, **`zeroEntropyStrengthening`**, **`zeroEntropyStrengtheningStd`**, **`closure_A_reading_main`**, **`closure_A_reading_main_value`**, **`closure_B_readingMain`**, `closure_C_reading_thm_1_1` (modulo `ModelBridgeC`).
 - `runs/2026-12-19T1227Z/O/smoothmodel/ClosureLib.lean` (`Closure.SmoothModelLib`): `runs/2026-12-03T0028Z/O/smoothmodel/closure/Closure.lean` verbatim against the library instead of the challenge.
+
+## O128 and O45, reader C (run 2026-12-19T1427Z)
+
+- `runs/2026-12-19T1427Z/O/smoothmodel/ModelBridgeCT2.lean` (`Closure.SmoothModelCT2`; O128 reader C at OpenAI's pin): `densityC_bridge` (chartwise Bochner densities give the `Measure.map` density form, for any `ModelWithCorners`), `modelC_T2_to_oai`, `ReaderCT2.reading_thm_1_1`, `closure_CT2_reading_thm_1_1`.
+- `runs/2026-12-19T1427Z/O/zerodiv/ClosureCPin.lean` (`Closure.ZeroDivCPin`; O45 reader C at OpenAI's pin): `ReaderCPin.TorsionFreeC`, `tf_iff_C`, `C_thm`, `C_false`.

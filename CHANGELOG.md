@@ -1987,3 +1987,13 @@
 - Annex LIV: `replay.sh` `lean_diag_error` + lean's exit status (a module failed for the word "error" in a declaration name); `lean_error_test.sh` before every replay. Re-dispatch 50492432735 PASSED (match, standard axioms, nanoda 11,416,784 export lines, COVERAGE 3/4).
 - Library searches recorded: O118, O146, O171 (builds of 50477326967), no hit.
 - PROMPT working note (witness construction before a "no hit" library verdict; Lean traps; never `grep error`); oldest note moved to PROMPT_NOTES.md.
+
+## 2026-12-19, run 2026-12-19T1427Z
+- STATE.md: the second open question to Alexander, cut mid-word by run 1227Z, restored from 2ba454a0. Annex LIV: `goal_guard.py --state-shape`, run by the commit hook on any commit staging STATE.md.
+- O128: `runs/2026-12-19T1427Z/O/smoothmodel/ModelBridgeCT2.lean` (`Closure.SmoothModelCT2`: `densityC_bridge`, `modelC_T2_to_oai`, `closure_CT2_reading_thm_1_1`); manifest O-smoothmodel + the module; replay 50500952144 PASSED (leanchecker 4/4); referee `runs/2026-12-19T1427Z/O/smoothmodel/referee/REFEREE_T2.md`; row DONE (statement level).
+- O1: shard 29 of 50488312126 PASSED; row DONE (statement level). Annex LIV: `scripts/external/lc_cover.py`; `replay_status.py` merges re-run shards by index only at the same shard count, else by `lc_cover.py`; `replay.sh` prints `PASS module:` in the single-module retry.
+- O45: `runs/2026-12-19T1427Z/O/zerodiv/ClosureCPin.lean` (`Closure.ZeroDivCPin`); manifest O-zerodiv + the module; replay 50502357090.
+- O137: derivation tried, not derivable (row).
+- Annex LIV: `validation/ADJUDICATED.txt` (claims settled by a referee, with the corrected reading closed) read by `done_audit.py`; `done_audit.py` parses universe-explicit refutations (O52 `B_nonlinear_false.{u}`).
+- `validation/EXTERNAL_REPLAY_STATUS.md` regenerated from every run (PASSED 330).
+- PROMPT working note; oldest note moved to PROMPT_NOTES.md; TOOLS.md `densityC_bridge`.
