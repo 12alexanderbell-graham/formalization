@@ -304,5 +304,11 @@ elab_rules : command
       nClosed := nClosed + 1
       logInfo m!"COVERAGE closed     {x}  by {c}"
     | (none, notes) =>
-      logInfo m!"COVERAGE NOT CLOSED {x}  {notes.toList}"
+      -- Run 2026-12-19T0827Z (annex LIV): one physical line per claim. `{notes.toList}` let the message printer wrap a
+      -- long note list (and `ppExpr` strings carry their own line breaks), and every line-based reader of these lines
+      -- (`coverage_merge.py`, `coverage_sweep.py`, `done_audit.py`) kept only the first physical line: on O-qrh-hecke
+      -- (replay 50469321226) the merged count dropped all six ELSEWHERE notes, so the family-level sweep could not close
+      -- the claims. Same text, no line breaks.
+      let one := fun (s : String) => s.replace "\n" " "
+      logInfo m!"COVERAGE NOT CLOSED {x}  [{", ".intercalate (notes.toList.map one)}]"
   logInfo m!"COVERAGE {nClosed}/{claims.size} reading claims closed (statement level)"
