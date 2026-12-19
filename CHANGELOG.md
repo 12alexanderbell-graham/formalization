@@ -2019,3 +2019,4 @@
 - O58 reader C: referee (`runs/2026-12-19T2027Z/O/finitistic/referee/`), C' Corollary 1.2 and C's Theorem 1.1 closed from the frozen statements (`PdBridge.lean`, `FreeRes.lean`, `CPrimeCor.lean`, `CThm.lean`); `validation/ADJUDICATED.txt` line; manifest O-finitistic, O-finitistic-asym; replay 50539207659 (50538400546 superseded).
 - Rows O140, O58 of `validation/EXTERNAL_O.md`.
 - Annex LIV: `tool_index.py` + `validation/TOOLS_EXTRA.txt`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
+- CI read: 50537408179 (O-elasticity) PASSED, leanchecker 4/4; 50539207659 (O-finitistic, O-finitistic-asym) PASSED, leanchecker 4/4 each: **O58 DONE (statement level)** (excerpt check pending); 50538400546 failed as expected (sorry'd C').
