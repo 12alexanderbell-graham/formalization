@@ -1980,3 +1980,10 @@
 - PROMPT working note (settled lists vs the derivation rule; decidability instances of `open Classical` readings); oldest note moved to PROMPT_NOTES.md.
 - O41: replay 50480276228 PASSED (COVERAGE 9/9, leanchecker 4/4): written DONE (statement level). `ROW_CLAIMS.txt`: O10 gains O-noncoord-cd (its noncoordinate claims are closed there; `done_audit.py` matched lines by challenge name only and listed O10 DONE-OPEN).
 - DISCLOSED GAP, DERIVATION NOT TRIED: O107, O112, O118, O146 recorded as not derivable (reasons in the rows; O112's head named O113's item); `stale_verdicts.py` also reads "attempt is recorded"; 4 rows left (O67, O122, O128, O137). `done_audit.py` output of this run: `runs/2026-12-19T1027Z/done_audit.txt` (DONE-OPEN 4: O44 O52 O105 O140, unchanged since 2026-12-16).
+
+## 2026-12-19, run 2026-12-19T1227Z
+- O1: leanchecker shard 1 of 50469321226 failed on our tooling (the second attempt's retry got 36 of its 90 minutes; `Detector` cut off, `WholePriorityRays` never run; no rejection). Annex LIV: `external.yml` `lc_retry_minutes`, `dispatch.sh` `LC_RETRY_MINUTES`, `scripts/external/shard_of.py`; re-run 50488312126 (32 shards, shards 25 and 29): shard 25 PASSED, shard 29 running.
+- O128: zero entropy derived from OpenAI's library for every invariant measure of the frozen witness (`runs/2026-12-19T1227Z/O/smoothmodel/ZeroEntropy.lean`, `Closure.SmoothZero`; `ClosureLib.lean`, `Closure.SmoothModelLib`); readers A and B closed outright, C modulo `ModelBridgeC`; manifest O-smoothmodel + the two modules; replay 50491123919 failed on our tooling (leanchecker 4/4 on the same bytes).
+- Annex LIV: `replay.sh` `lean_diag_error` + lean's exit status (a module failed for the word "error" in a declaration name); `lean_error_test.sh` before every replay. Re-dispatch 50492432735 PASSED (match, standard axioms, nanoda 11,416,784 export lines, COVERAGE 3/4).
+- Library searches recorded: O118, O146, O171 (builds of 50477326967), no hit.
+- PROMPT working note (witness construction before a "no hit" library verdict; Lean traps; never `grep error`); oldest note moved to PROMPT_NOTES.md.
