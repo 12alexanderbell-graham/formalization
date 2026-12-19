@@ -2,7 +2,7 @@ import OAI.Geometry.ConjugatePoints.ThreeManifold
 import Readings.conjpoints
 
 /-!
-# O143: OpenAI's shear obstruction on every proper CAT(0) space (run 2026-12-19T0227Z)
+# O143: OpenAI's shear obstruction on every proper CAT(0) space; general tool: axes of isometries in CN spaces from geodesic segments (run 2026-12-19T0227Z)
 
 OpenAI's library proves the group obstruction behind the manuscript's CAT(0) corollaries,
 `NonpositiveMetric.CNMidpoint.cyclic_shear_obstruction`, only for spaces in which every two points

@@ -60,3 +60,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T2227Z/O/conjpoints/BridgeB.lean` | O143 (OpenAI `ConjugatePoints`, scope document 358): reader B's nonpositive-curvature bridge | CPBridge |
 | `runs/2026-12-18T2227Z/O/conjpoints/Forward.lean` | O143 forward bridge, reader B: `BridgeB_noConj` proved (run 2026-12-18T2227Z) | CPBridge |
 | `runs/2026-12-18T2227Z/O/conjpoints/Mixed.lean` | A variation of solutions of an autonomous ODE solves the linearized ODE (general tool) | MixedODE |
+| `runs/2026-12-19T0227Z/O/conjpoints/Cat0Axis.lean` | O143: OpenAI's shear obstruction on every proper CAT(0) space; general tool: axes of isometries in CN spaces from geodesic segments (run 2026-12-19T0227Z) | CPCat0 |
