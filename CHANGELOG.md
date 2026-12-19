@@ -1941,3 +1941,8 @@
 ## Run 2026-12-19T0027Z
 - O143: `BridgeA_noConj` proved (`runs/2026-12-19T0027Z/O/conjpoints/ForwardA.lean`); reader A closed outright; reader A's sentences "nonpositive curvature ⇒ no conjugate points" (`ForwardA2.lean`, `ClosureA2.lean`) and "no focal points ⇒ no conjugate points" (`NoFocal.lean`) closed; line O-conjpoints + `Closure.CPForwardA`, `Closure.CPForwardA2`, `Closure.ConjPointsA2`, `Closure.CPNoFocal`; replays 50420271169 (failed: network at the pin check), 50421008010, 50422922085.
 - Annex LIV: `scripts/external/lib_probe.sh -t` (search an outside library by the constants its statements use); `scripts/external/mathlib_pin_check.sh` retries the rev fetch and reports an unreachable server as exit 2 (network), not as a provenance FAIL.
+
+## Run 2026-12-19T0227Z
+- O143: reader B's `reading_no_cat0_action` closed outright at the pin (`runs/2026-12-19T0227Z/O/conjpoints/`: `Cat0Axis.lean` OpenAI's shear obstruction on every proper CAT(0) space, axis from geodesic segments; `Cat0Closure.lean` no proper cocompact action given infinite-order fiber classes; `FiberOrder.lean` the fiber classes have infinite order); line O-conjpoints + `Closure.CPCat0Axis`, `Closure.CPCat0Closure`, `Closure.CPFiberOrder`; replay 50434494902.
+- Library searches recorded: O39, O54, O77 (interior regularity found in the library, boundary regularity not), O117.
+- Annex LIV: `scripts/external/hyp_use.py` (where a library proof uses each hypothesis; control); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
