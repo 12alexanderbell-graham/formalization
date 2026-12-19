@@ -195,3 +195,157 @@ fun {a b} R x f =>
     f
 def OAI.ZeroKey.copyDim : ℕ → ℕ → ℕ :=
 fun a x => Nat.brecOn x (OAI.ZeroKey.copyDim._f a)
+structure OAI.ZeroKey.FiniteProtocol.{v10619_0, v10619_1, v10619_2, v10619_3, v10619_4, v10619_5, v10619_6, v10619_7,
+    v10619_8, v10619_9, v10619_10}
+  {O : Type v10619_0} {M : Type v10619_1} {ι : Type v10619_2} {η : Type v10619_3} [inst10619_0 : MeasurableSpace O]
+  [inst10619_1 : MeasurableSpace M] [inst10619_2 : StandardBorelSpace O] [inst10619_3 : Nonempty O]
+  [inst10619_6 : Fintype ι] [inst10619_7 : Fintype η] [inst10619_8 : DecidableEq ι] [inst10619_9 : DecidableEq η]
+  {K : Type v10619_4} [inst10619_10 : MeasurableSpace K] (d : OAI.ZeroKey.Discussion O M) (A : ℕ → Type v10619_5)
+  (B : ℕ → Type v10619_6) [inst10619_15 : (n : ℕ) → AddCommGroup (A n)] [inst10619_16 : (n : ℕ) → _root_.Module ℂ (A n)]
+  [inst10619_17 : (n : ℕ) → One (A n)] [inst10619_18 : (n : ℕ) → LE (A n)] [inst10619_19 : (n : ℕ) → AddCommGroup (B n)]
+  [inst10619_20 : (n : ℕ) → _root_.Module ℂ (B n)] [inst10619_21 : (n : ℕ) → One (B n)]
+  [inst10619_22 : (n : ℕ) → LE (B n)] (TA : Type v10619_7) (TB : Type v10619_8) (CA : Type v10619_9)
+  (CB : Type v10619_10) [inst10619_23 : AddCommGroup TA] [inst10619_24 : _root_.Module ℂ TA] [inst10619_25 : One TA]
+  [inst10619_26 : LE TA] [inst10619_27 : AddCommGroup TB] [inst10619_28 : _root_.Module ℂ TB] [inst10619_29 : One TB]
+  [inst10619_30 : LE TB] [inst10619_31 : AddCommGroup CA] [inst10619_32 : _root_.Module ℂ CA] [inst10619_33 : One CA]
+  [inst10619_34 : LE CA] [inst10619_35 : AddCommGroup CB] [inst10619_36 : _root_.Module ℂ CB] [inst10619_37 : One CB]
+  [inst10619_38 : LE CB] :
+  Type
+    (max
+        (max
+            (max
+                (max (max (max (max (max (max (max v10619_0 v10619_1) v10619_10) v10619_2) v10619_3) v10619_4) v10619_5)
+                    v10619_6)
+                v10619_7)
+            v10619_8)
+        v10619_9)
+number of parameters: 45
+fields:
+  OAI.ZeroKey.FiniteProtocol.executionA : OAI.UnrestrictedQuantum.LocalObservableExecution A d.kernelA d.sendA
+  OAI.ZeroKey.FiniteProtocol.executionB : OAI.UnrestrictedQuantum.LocalObservableExecution B d.kernelB d.sendB
+  OAI.ZeroKey.FiniteProtocol.initialA : self.executionA.reference 0 (Fin.elim0, Fin.elim0) =
+      OAI.ZeroKey.keepReference (OAI.ZeroKey.outer OAI.ZeroKey.localProbe OAI.ZeroKey.localProbe)
+  OAI.ZeroKey.FiniteProtocol.initialB : self.executionB.reference 0 (Fin.elim0, Fin.elim0) =
+      OAI.ZeroKey.keepReference (OAI.ZeroKey.outer OAI.ZeroKey.localProbe OAI.ZeroKey.localProbe)
+  OAI.ZeroKey.FiniteProtocol.incomingA : OAI.UnrestrictedQuantum.IncomingObservableProcess d.probeLaw
+      OAI.ZeroKey.historyFiltration fun n x =>
+      OAI.ZeroKey.AdaptiveQuantum.globalLocalReferenceA d.sampler d.kernelA self.executionA n
+        (OAI.ZeroKey.historyPrefix n x)
+  OAI.ZeroKey.FiniteProtocol.incomingB : OAI.UnrestrictedQuantum.IncomingObservableProcess d.probeLaw
+      OAI.ZeroKey.historyFiltration fun n x =>
+      OAI.ZeroKey.AdaptiveQuantum.globalLocalReferenceB d.sampler d.kernelB self.executionB n
+        (OAI.ZeroKey.historyPrefix n x)
+  OAI.ZeroKey.FiniteProtocol.readoutA : self.incomingA.FiniteReadout
+  OAI.ZeroKey.FiniteProtocol.readoutB : self.incomingB.FiniteReadout
+constructor:
+  OAI.ZeroKey.FiniteProtocol.mk.{v10619_0, v10619_1, v10619_2, v10619_3, v10619_4, v10619_5, v10619_6, v10619_7,
+      v10619_8, v10619_9, v10619_10}
+    {O : Type v10619_0} {M : Type v10619_1} {ι : Type v10619_2} {η : Type v10619_3} [inst10619_0 : MeasurableSpace O]
+    [inst10619_1 : MeasurableSpace M] [inst10619_2 : StandardBorelSpace O] [inst10619_3 : Nonempty O]
+    [inst10619_6 : Fintype ι] [inst10619_7 : Fintype η] [inst10619_8 : DecidableEq ι] [inst10619_9 : DecidableEq η]
+    {K : Type v10619_4} [inst10619_10 : MeasurableSpace K] {d : OAI.ZeroKey.Discussion O M} {A : ℕ → Type v10619_5}
+    {B : ℕ → Type v10619_6} [inst10619_15 : (n : ℕ) → AddCommGroup (A n)]
+    [inst10619_16 : (n : ℕ) → _root_.Module ℂ (A n)] [inst10619_17 : (n : ℕ) → One (A n)]
+    [inst10619_18 : (n : ℕ) → LE (A n)] [inst10619_19 : (n : ℕ) → AddCommGroup (B n)]
+    [inst10619_20 : (n : ℕ) → _root_.Module ℂ (B n)] [inst10619_21 : (n : ℕ) → One (B n)]
+    [inst10619_22 : (n : ℕ) → LE (B n)] {TA : Type v10619_7} {TB : Type v10619_8} {CA : Type v10619_9}
+    {CB : Type v10619_10} [inst10619_23 : AddCommGroup TA] [inst10619_24 : _root_.Module ℂ TA] [inst10619_25 : One TA]
+    [inst10619_26 : LE TA] [inst10619_27 : AddCommGroup TB] [inst10619_28 : _root_.Module ℂ TB] [inst10619_29 : One TB]
+    [inst10619_30 : LE TB] [inst10619_31 : AddCommGroup CA] [inst10619_32 : _root_.Module ℂ CA] [inst10619_33 : One CA]
+    [inst10619_34 : LE CA] [inst10619_35 : AddCommGroup CB] [inst10619_36 : _root_.Module ℂ CB] [inst10619_37 : One CB]
+    [inst10619_38 : LE CB] (executionA : OAI.UnrestrictedQuantum.LocalObservableExecution A d.kernelA d.sendA)
+    (executionB : OAI.UnrestrictedQuantum.LocalObservableExecution B d.kernelB d.sendB)
+    (initialA :
+      executionA.reference 0 (Fin.elim0, Fin.elim0) =
+        OAI.ZeroKey.keepReference (OAI.ZeroKey.outer OAI.ZeroKey.localProbe OAI.ZeroKey.localProbe))
+    (initialB :
+      executionB.reference 0 (Fin.elim0, Fin.elim0) =
+        OAI.ZeroKey.keepReference (OAI.ZeroKey.outer OAI.ZeroKey.localProbe OAI.ZeroKey.localProbe))
+    (incomingA :
+      OAI.UnrestrictedQuantum.IncomingObservableProcess d.probeLaw OAI.ZeroKey.historyFiltration fun n x =>
+        OAI.ZeroKey.AdaptiveQuantum.globalLocalReferenceA d.sampler d.kernelA executionA n
+          (OAI.ZeroKey.historyPrefix n x))
+    (incomingB :
+      OAI.UnrestrictedQuantum.IncomingObservableProcess d.probeLaw OAI.ZeroKey.historyFiltration fun n x =>
+        OAI.ZeroKey.AdaptiveQuantum.globalLocalReferenceB d.sampler d.kernelB executionB n
+          (OAI.ZeroKey.historyPrefix n x))
+    (readoutA : incomingA.FiniteReadout) (readoutB : incomingB.FiniteReadout) :
+    OAI.ZeroKey.FiniteProtocol d A B TA TB CA CB
+def OAI.ZeroKey.FiniteProtocol.completeReference.{v10619_0, v10619_1, v10619_2, v10619_3, v10619_4, v10619_5, v10619_6, v10619_7, v10619_8, v10619_9, v10619_10} : {O :
+    Type v10619_0} →
+  {M : Type v10619_1} →
+    {ι : Type v10619_2} →
+      {η : Type v10619_3} →
+        [inst10619_0 : MeasurableSpace O] →
+          [inst10619_1 : MeasurableSpace M] →
+            [inst10619_2 : StandardBorelSpace O] →
+              [inst10619_3 : Nonempty O] →
+                [inst10619_6 : Fintype ι] →
+                  [inst10619_7 : Fintype η] →
+                    [inst10619_8 : DecidableEq ι] →
+                      [inst10619_9 : DecidableEq η] →
+                        {K : Type v10619_4} →
+                          [inst10619_10 : MeasurableSpace K] →
+                            {d : OAI.ZeroKey.Discussion O M} →
+                              {A : ℕ → Type v10619_5} →
+                                {B : ℕ → Type v10619_6} →
+                                  [inst10619_15 : (n : ℕ) → AddCommGroup (A n)] →
+                                    [inst10619_16 : (n : ℕ) → _root_.Module ℂ (A n)] →
+                                      [inst10619_17 : (n : ℕ) → One (A n)] →
+                                        [inst10619_18 : (n : ℕ) → LE (A n)] →
+                                          [inst10619_19 : (n : ℕ) → AddCommGroup (B n)] →
+                                            [inst10619_20 : (n : ℕ) → _root_.Module ℂ (B n)] →
+                                              [inst10619_21 : (n : ℕ) → One (B n)] →
+                                                [inst10619_22 : (n : ℕ) → LE (B n)] →
+                                                  {TA : Type v10619_7} →
+                                                    {TB : Type v10619_8} →
+                                                      {CA : Type v10619_9} →
+                                                        {CB : Type v10619_10} →
+                                                          [inst10619_23 : AddCommGroup TA] →
+                                                            [inst10619_24 : _root_.Module ℂ TA] →
+                                                              [inst10619_25 : One TA] →
+                                                                [inst10619_26 : LE TA] →
+                                                                  [inst10619_27 : AddCommGroup TB] →
+                                                                    [inst10619_28 : _root_.Module ℂ TB] →
+                                                                      [inst10619_29 : One TB] →
+                                                                        [inst10619_30 : LE TB] →
+                                                                          [inst10619_31 : AddCommGroup CA] →
+                                                                            [inst10619_32 : _root_.Module ℂ CA] →
+                                                                              [inst10619_33 : One CA] →
+                                                                                [inst10619_34 : LE CA] →
+                                                                                  [inst10619_35 : AddCommGroup CB] →
+                                                                                    [inst10619_36 :
+                                                                                        _root_.Module ℂ CB] →
+                                                                                      [inst10619_37 : One CB] →
+                                                                                        [inst10619_38 : LE CB] →
+                                                                                          OAI.ZeroKey.FiniteProtocol d A
+                                                                                              B TA TB CA CB →
+                                                                                            K →
+                                                                                              K →
+                                                                                                (ℕ → O) →
+                                                                                                  Matrix (ι × η) (ι × η)
+                                                                                                    ℂ :=
+fun {O} {M} {ι} {η} [MeasurableSpace O] [MeasurableSpace M] [StandardBorelSpace O] [Nonempty O] [Fintype ι] [Fintype η]
+    [DecidableEq ι] [DecidableEq η] {K} [MeasurableSpace K] {d} {A} {B} [(n : ℕ) → AddCommGroup (A n)]
+    [(n : ℕ) → _root_.Module ℂ (A n)] [(n : ℕ) → One (A n)] [(n : ℕ) → LE (A n)] [(n : ℕ) → AddCommGroup (B n)]
+    [(n : ℕ) → _root_.Module ℂ (B n)] [(n : ℕ) → One (B n)] [(n : ℕ) → LE (B n)] {TA} {TB} {CA} {CB} [AddCommGroup TA]
+    [_root_.Module ℂ TA] [One TA] [LE TA] [AddCommGroup TB] [_root_.Module ℂ TB] [One TB] [LE TB] [AddCommGroup CA]
+    [_root_.Module ℂ CA] [One CA] [LE CA] [AddCommGroup CB] [_root_.Module ℂ CB] [One CB] [LE CB] p i j x =>
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (p.readoutA.value i x) (p.readoutB.value j x)
+def OAI.ZeroKey.Discussion.transcriptLaw.{v8077_0, v8077_1} : {O : Type v8077_0} →
+  {M : Type v8077_1} →
+    [inst8077_0 : MeasurableSpace O] →
+      [inst8077_1 : MeasurableSpace M] →
+        [inst8077_2 : StandardBorelSpace O] →
+          [inst8077_3 : Nonempty O] → OAI.ZeroKey.Discussion O M → MeasureTheory.Measure (ℕ → M) :=
+fun {O} {M} [MeasurableSpace O] [MeasurableSpace M] [StandardBorelSpace O] [Nonempty O] d =>
+  MeasureTheory.Measure.map d.sampler.publicRecord d.probeLaw
+def OAI.ZeroKey.Discussion.probeLaw.{v8077_0, v8077_1} : {O : Type v8077_0} →
+  {M : Type v8077_1} →
+    [inst8077_0 : MeasurableSpace O] →
+      [inst8077_1 : MeasurableSpace M] →
+        [inst8077_2 : StandardBorelSpace O] →
+          [inst8077_3 : Nonempty O] → OAI.ZeroKey.Discussion O M → MeasureTheory.Measure (ℕ → O) :=
+fun {O} {M} [MeasurableSpace O] [MeasurableSpace M] [StandardBorelSpace O] [Nonempty O] d =>
+  MeasureTheory.Measure.map d.sampler.causalRecord
+    (OAI.ZeroKey.noiseTapeLaw (MeasureTheory.volume.prod MeasureTheory.volume))
