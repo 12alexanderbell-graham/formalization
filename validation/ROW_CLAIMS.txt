@@ -16,3 +16,4 @@ O168 |  | ^reading_(hoffman_basis|hoffman_weight|pi_oddzeta|zagier)
 O169 |  | ^reading_(four_exp|strong_four_exp|logs_indep|pi_log_primes)
 O46 | O-sieve | !^reading_height_(four|thirteen)$
 O59 |  | !^reading_sieve$
+O10 | O-noncoord-cd | 

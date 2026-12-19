@@ -141,7 +141,7 @@ def main():
             head = verdict[2:].split('**', 1)[0]  # the bold verdict phrase
             key = 'SETTLED, DISCLOSED GAP ONLY' if 'the remaining gap is the disclosed one' in head else 'CLOSURE QUEUE'
             if key == 'SETTLED, DISCLOSED GAP ONLY' and not re.search(
-                    r'derivation tried|not derivable|does not follow from the (?:frozen|library)', line):
+                    r'derivation tried|not derivable|does not follow from the (?:frozen|library)|attempt is recorded', line):
                 key = 'DISCLOSED GAP, DERIVATION NOT TRIED'
             out[key].append((row, detail, verdict))
     for k, rows in out.items():

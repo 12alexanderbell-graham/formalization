@@ -1978,3 +1978,5 @@
 - Coverage-only 50477326967 for 13 lines of ten never-searched disclosed rows (fresh two-day builds); O7, O53, O65, O103 libraries searched, no hit (recorded per row).
 - O41: Corollary 1.2 closed outright for readers A, B, C (`runs/2026-12-19T1027Z/O/hadwiger/ClosureCor.lean`, `Closure.HadwigerCor`, standard axioms at the pin); manifest O-hadwiger + the module; replay 50480276228.
 - PROMPT working note (settled lists vs the derivation rule; decidability instances of `open Classical` readings); oldest note moved to PROMPT_NOTES.md.
+- O41: replay 50480276228 PASSED (COVERAGE 9/9, leanchecker 4/4): written DONE (statement level). `ROW_CLAIMS.txt`: O10 gains O-noncoord-cd (its noncoordinate claims are closed there; `done_audit.py` matched lines by challenge name only and listed O10 DONE-OPEN).
+- DISCLOSED GAP, DERIVATION NOT TRIED: O107, O112, O118, O146 recorded as not derivable (reasons in the rows; O112's head named O113's item); `stale_verdicts.py` also reads "attempt is recorded"; 4 rows left (O67, O122, O128, O137). `done_audit.py` output of this run: `runs/2026-12-19T1027Z/done_audit.txt` (DONE-OPEN 4: O44 O52 O105 O140, unchanged since 2026-12-16).
