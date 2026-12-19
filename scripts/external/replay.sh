@@ -353,6 +353,9 @@ lc_run() { # modules... : one leanchecker process, OOM-preferred, under timeout 
   fi
   return "$rc"
 }
+lean_diag_error() { # log file: true if it holds a Lean error diagnostic (not merely the word "error" in a name)
+  grep -Eq '(^|: )error(\([^)]*\))?:' "$1"
+}
 lc_light_first() { # modules... : the same modules (duplicates dropped), smallest .olean under ./.lake/build first;
   # a module whose .olean is not found sorts as size 0 (first), keeping its relative order (stable sort)
   local m f
@@ -746,8 +749,13 @@ done
 for e in ${EXTRA:-}; do
   mod=${e%%=*}
   guarded_build "build_$mod.log" "$mod" || { tail -30 "build_$mod.log"; echo "FAIL: build $mod"; exit 1; }
-  lake env lean "${mod//.//}.lean" > "check_$mod.log" 2>&1 || true
-  if grep -q "error" "check_$mod.log"; then cat "check_$mod.log"; echo "FAIL: $mod has errors"; exit 1; fi
+  # Run 2026-12-19T1227Z (annex LIV): the test was `grep -q "error"` on the whole log, so a module whose
+  # declarations are NAMED with "error" (Closure.SmoothZero: `error_entropy_le`, `rate_le_add_error`, printed by its
+  # `#print axioms` lines) failed with no Lean error (run 50491123919). A Lean diagnostic is "<file>:<l>:<c>: error:"
+  # or "error(<id>):" or a line starting "error:" (lean_diag_error, test: scripts/external/lean_error_test.sh); the
+  # exit status of lean, ignored until now, fails the module too. Stricter in both directions, never weaker.
+  rc_chk=0; lake env lean "${mod//.//}.lean" > "check_$mod.log" 2>&1 || rc_chk=$?
+  if [ "$rc_chk" != 0 ] || lean_diag_error "check_$mod.log"; then cat "check_$mod.log"; echo "FAIL: $mod has errors (lean exit $rc_chk)"; exit 1; fi
   # blind readings are statements with `sorry` by design: no axiom check; for every other extra module
   # (closures, pins) the axioms of EVERY declaration it makes are enumerated by module_axioms.lean and
   # must be standard, the line's verified target theorems being leaves (run 2026-12-02T0028Z: a helper
