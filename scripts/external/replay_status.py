@@ -88,7 +88,9 @@ def main():
     # a replay job's conclusion is final even while its run is still in progress (shards may still be running)
     runs = sorted(runs, key=lambda r: r['created_at'])
     latest, nk_latest = {}, {}
+    covered = {}
     parsed = []
+    jobids = {}
     for r in runs:
         jobs, p = [], 1
         while True:
@@ -118,6 +120,7 @@ def main():
                 best[k] = j
         jobs = list(best.values())
         rep, lc, nk = {}, collections.defaultdict(dict), {}
+        lcjob = collections.defaultdict(dict)
         for j in jobs:
             m = re.match(r'replay \((.*)\)$', j['name'])
             if m:
@@ -128,20 +131,45 @@ def main():
             m = re.match(r'leanchecker \((.*), (\d+)\)$', j['name'])
             if m:
                 lc[m.group(1)][int(m.group(2))] = j['conclusion'] or j['status']
+                lcjob[m.group(1)][int(m.group(2))] = j['id']
         parsed.append((r, rep, nk, lc))
+        jobids[r['id']] = lcjob
     # Run 2026-12-17T1227Z (annex LIV): a run dispatched with lc_from_run (external.yml) has no replay job; its
     # leanchecker shards re-check, with the current scripts, chosen shards of the build that the named earlier run's
     # replay job made. Their results count as that earlier run's shards (a later such run overrides an earlier one,
     # shard by shard); its run name is "External replay: leanchecker shards of run <id> (<lines>)".
+    # Run 2026-12-19T1427Z (annex LIV): merged BY INDEX, a re-run at another shard count was misread: O-qrh-hecke's
+    # base shard 1 of 4 failed and its two unchecked modules passed in shards 25 and 29 of 32 (run 50488312126); the
+    # page read "1:failure ... 25:ok 29:ok" (PARTIAL), and a re-run of shard 1 of 32 would have overwritten base shard
+    # 1 of 4, eight times its size, with a PASS. Now a re-run shard is merged by index only at the base run's shard
+    # count (read from its log header); at another count it covers a failed base shard only when lc_cover.py finds
+    # every module that shard left unconfirmed in a PASSED re-run shard's slice (shown as "k:ok(cover)").
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lc_cover
     extra = collections.defaultdict(lambda: collections.defaultdict(dict))
     for r, rep, nk, lc in parsed:
         m = re.search(r'leanchecker shards of run (\d+)', r.get('display_title') or r.get('name') or '')
         if m and not rep and not nk:
             for n, sh in lc.items():
-                extra[int(m.group(1))][n].update(sh)
+                for k, v in sh.items():
+                    extra[int(m.group(1))][n][k] = (v, jobids[r['id']][n].get(k))
     for r, rep, nk, lc in parsed:
-        for n in extra.get(r['id'], {}):
-            lc[n].update(extra[r['id']][n])
+        for n, ex in extra.get(r['id'], {}).items():
+            nbase = len(lc.get(n, {}))
+            same, other = {}, {}
+            for k, (v, jid) in ex.items():
+                h = lc_cover.header([lc_cover.strip_ts(l) for l in lc_cover.job_log(jid).splitlines()]) if jid else None
+                (same if h is None or h[1] == nbase else other)[k] = (v, jid, h)
+            for k, (v, jid, h) in same.items():
+                lc[n][k] = v
+            for b, v in list(lc.get(n, {}).items()):
+                if v == 'success' or not nbase:
+                    continue
+                cov = [jid for k, (v2, jid, h) in other.items() if v2 == 'success' and (h[0] - 1) % nbase == b - 1]
+                base_job = jobids[r['id']][n].get(b)
+                if cov and base_job and lc_cover.cover(lc_cover.job_log(base_job), [lc_cover.job_log(j) for j in cov])[0]:
+                    lc[n][b] = 'success'
+                    covered.setdefault((r['id'], n), set()).add(b)
         for n, j in rep.items():
             if j['conclusion'] not in ('success', 'failure'):
                 continue
@@ -186,7 +214,9 @@ def main():
             rows.append(f'| {n} | NONE | | | |')
             continue
         count[i['status']] += 1
-        sh = ' '.join(f"{k}:{'ok' if v == 'success' else v}" for k, v in i['shards'].items()) or '-'
+        cv = covered.get((i['run'], n), set())
+        sh = ' '.join(f"{k}:{('ok(cover)' if k in cv else 'ok') if v == 'success' else v}"
+                      for k, v in i['shards'].items()) or '-'
         note = i.get('reason', '')
         rows.append(f"| {n} | {i['status']} | [{i['run']}](https://github.com/{REPO}/actions/runs/{i['run']}) "
                     f"{i['date']} ({i['sha']}) | {sh} | {note} |")

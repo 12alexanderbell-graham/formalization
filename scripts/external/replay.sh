@@ -466,6 +466,10 @@ run_leanchecker() {
     if [ "$rc" != 0 ]; then
       echo "FAIL module: $m (exit $rc$( [ "$rc" = 124 ] && echo ', timeout')$( [ "$rc" = 137 ] && echo ', killed: memory watchdog or OOM'))"
       tail -5 "lc_logs/retry_$m.log"; LC_FAIL=$((LC_FAIL + 1))
+    else
+      # run 2026-12-19T1427Z (annex LIV): the order line says "a module not reported below was never reached", but a
+      # pass printed nothing, so a cut-off log could not tell a passed module from an unreached one (lc_cover.py)
+      echo "PASS module: $m (single-module retry)"
     fi
   done
   kill "$LC_WD" 2>/dev/null || true
