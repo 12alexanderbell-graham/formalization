@@ -9,6 +9,9 @@
 #   KERNEL_SKIP=1 scripts/external/dispatch.sh O-x ...     (one-kernel replay of a validation/kernel_heavy.txt line; never PASSED)
 #   LC_FROM_RUN=<run id> LC_SHARDS=<that run's n> [LC_ONLY_SHARDS='5 8'] KERNEL_SKIP=1 scripts/external/dispatch.sh O-x ...
 #                                                          (leanchecker shards only, on that run's build artifact)
+#   LC_FROM_RUN=<id> LC_SHARDS=32 LC_ONLY_SHARDS='25 29' LC_RETRY_MINUTES=290 scripts/external/dispatch.sh O-x
+#                                                          (a heavy module's small shard with a long second attempt;
+#                                                           shard numbers from scripts/external/shard_of.py; run 2026-12-19T1227Z)
 #   Kernel-heavy dispatches (KERNEL_SKIP=1 or LC_FROM_RUN) pass heavy_gate.py first: at most 2 such runs active
 #   (HEAVY_QUEUE_OK=1 overrides; run 2026-12-17T2027Z).
 #
@@ -92,7 +95,7 @@ ls_=${LC_SHARDS:-4}
 # ("lc_shards 40 outside 1-32", run 49684578297) after the dispatch had already been reported. Refuse before dispatch.
 if ! [ "$ls_" -ge 1 ] 2>/dev/null || [ "$ls_" -gt 32 ]; then echo "REFUSED: LC_SHARDS=$ls_ outside 1-32 (external.yml limit)"; exit 1; fi
 gh api -X POST "repos/$repo/actions/workflows/external.yml/dispatches" -f ref=main -f "inputs[only]=$*" -f "inputs[coverage_only]=$co" -f "inputs[lc_shards]=$ls_" -f "inputs[nanoda_share]=${NANODA_SHARE:-67}" -f "inputs[kernel_skip]=$([ "${KERNEL_SKIP:-0}" = 1 ] && echo true || echo false)" \
-  -f "inputs[lc_from_run]=${LC_FROM_RUN:-}" -f "inputs[lc_only_shards]=${LC_ONLY_SHARDS:-}" || exit 1
+  -f "inputs[lc_from_run]=${LC_FROM_RUN:-}" -f "inputs[lc_only_shards]=${LC_ONLY_SHARDS:-}" -f "inputs[lc_retry_minutes]=${LC_RETRY_MINUTES:-110}" || exit 1
 for i in $(seq 1 12); do
   sleep 5
   id=$(gh api "repos/$repo/actions/workflows/external.yml/runs?event=workflow_dispatch&per_page=5" \

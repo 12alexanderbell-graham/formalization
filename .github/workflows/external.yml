@@ -67,6 +67,18 @@ on:
         description: 'Space-separated shard numbers to run (empty: all); with lc_from_run, give the earlier run''s lc_shards too'
         required: false
         default: ''
+      # Run 2026-12-19T1227Z (annex LIV): O-qrh-hecke shard 1 of run 50469321226: the first attempt stopped at 42 min
+      # after 360 of 733 modules, so the second attempt spent 74 of its 110 minutes on the other 371 before the
+      # one-at-a-time retry; `OAI.NumberTheory.DirichletL.Detector` (alone, 12-13 GB resident, 11.7 GB swap, never
+      # rejected) then had 36 of its promised 90 minutes, and `Descent.WholePriorityRays` was never reached. The
+      # retry budget LC_RETRY_TIMEOUT was not what the step could give. For a targeted re-run (lc_only_shards, with
+      # lc_shards fine enough that the heavy module's shard is small), this input sets the second attempt's step
+      # limit; each one-at-a-time retry gets (minutes - 20) * 60 s. Default 110 (= the old 5400 s retry). Same
+      # check, same command: only the time a lone module may take grows.
+      lc_retry_minutes:
+        description: 'Minutes for the second leanchecker attempt (60-290; default 110; above 110 only with lc_only_shards)'
+        required: false
+        default: '110'
   push:
     paths:
       - validation/external_replays.txt
@@ -112,6 +124,10 @@ jobs:
             [ "$k" -ge 1 ] && [ "$k" -le "$n" ] || { echo "lc_only_shards: $k outside 1-$n"; exit 1; }; done
           echo "shards=$(ONLY_SH="$only_sh" python3 -c "import json,os; o=[int(x) for x in os.environ['ONLY_SH'].split()]; print(json.dumps([k for k in range(1, $n + 1) if not o or k in o]))")" >> "$GITHUB_OUTPUT"
           echo "leanchecker shards per line: $n${only_sh:+ (running only shards $only_sh)}"
+          rm_="${{ github.event.inputs.lc_retry_minutes }}"; rm_="${rm_:-110}"
+          case "$rm_" in *[!0-9]*) echo "lc_retry_minutes '$rm_' is not a number"; exit 1;; esac
+          [ "$rm_" -ge 60 ] && [ "$rm_" -le 290 ] || { echo "lc_retry_minutes $rm_ outside 60-290"; exit 1; }
+          [ "$rm_" -le 110 ] || [ -n "$only_sh" ] || { echo "lc_retry_minutes above 110 needs lc_only_shards (a targeted re-run)"; exit 1; }
           fr="${{ github.event.inputs.lc_from_run }}"
           if [ -n "$fr" ]; then
             case "$fr" in *[!0-9]*) echo "lc_from_run '$fr' is not a run id"; exit 1;; esac
@@ -467,7 +483,7 @@ jobs:
         # about 9 GB each on a 16 GB runner, then "runner has received a shutdown signal"; O-mub, O-planarpacking,
         # O-sunflower likewise). The second attempt now runs one leanchecker process at a time (same modules, same
         # check, half the peak memory) and gets the longer time that needs.
-        timeout-minutes: 110
+        timeout-minutes: ${{ fromJSON(github.event.inputs.lc_retry_minutes || '110') }}
         run: |
           echo "first attempt: ${{ steps.lc.outcome }}; running the same shard again, one leanchecker process at a time"
           # Run 2026-12-09T1228Z (annex LIV): the first attempt's leanchecker processes survive its step timeout
@@ -495,4 +511,4 @@ jobs:
           # retry, which gets 90 minutes here instead of 30 (O-tracelower shard 2: one module, alone, timed out three
           # times at 1800 s under swap; replay.sh LC_RETRY_TIMEOUT). A rejection still fails; only the time limit grows.
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"   # run 2026-12-16T1827Z: see the replay step
-          KERNEL_SKIP=${{ github.event.inputs.kernel_skip == 'true' && '1' || '0' }} LC_RETRY_TIMEOUT=5400 LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
+          KERNEL_SKIP=${{ github.event.inputs.kernel_skip == 'true' && '1' || '0' }} LC_RETRY_TIMEOUT=$(( (${{ github.event.inputs.lc_retry_minutes || '110' }} - 20) * 60 )) LC_RESUME=1 LC_JOBS=1 LC_SHARD=${{ matrix.shard }}/${{ needs.list.outputs.nshards }} EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
