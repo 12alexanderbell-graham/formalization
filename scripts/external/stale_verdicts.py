@@ -31,6 +31,14 @@ How: a row is matched to its manifest lines by the challenge names in backticks 
                   says is not formalized, so no closure can change them. Printed on one line, apart from the queue.
                   Why: seven such rows (O40, O107, O122, O137, O152, and O41/O67 before their rows said so) were
                   listed in CLOSURE QUEUE every run, so the actionable rows were mixed with final ones.
+                  Run 2026-12-19T1027Z: only rows whose text records a derivation attempt ("derivation tried",
+                  "not derivable", "does not follow from the frozen" or "... library") stay here; the others are listed as
+  DISCLOSED GAP, DERIVATION NOT TRIED   a disclosure says the release's Lean does not STATE a claim, not that the
+                  claim cannot be derived from what it does state. Why: O41's Corollary 1.2 (m/2 <= chi_f <= chi) sat
+                  here from 2026-12-16 as "no closure can change them"; it followed from the frozen alpha(G) <= 2 by
+                  double counting and colour classes in about 40 minutes (`runs/2026-12-19T1027Z/O/hadwiger/`).
+                  Try the derivation (frozen statement + library + elementary steps), then record its outcome in
+                  the row with one of the phrases above.
 A report, not a judge: the row's own text decides (a closed count k/k can coexist with an open coverage item).
 Called by scripts/start_run.sh. Exit 0 always.
 """
@@ -88,7 +96,7 @@ def main():
                 heavy.add(ln.split(' | ')[0].strip())
     out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [],
            'KERNEL MEMORY (do not re-dispatch; validation/kernel_heavy.txt)': [], 'CLOSURE QUEUE': [],
-           'SETTLED, DISCLOSED GAP ONLY': [], 'STALE WAIT TEXT': []}
+           'SETTLED, DISCLOSED GAP ONLY': [], 'DISCLOSED GAP, DERIVATION NOT TRIED': [], 'STALE WAIT TEXT': []}
     for line in open(a.table, encoding='utf-8'):
         if not re.match(r'^\| O\d+ \|', line):
             continue
@@ -132,10 +140,13 @@ def main():
         elif verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values()):
             head = verdict[2:].split('**', 1)[0]  # the bold verdict phrase
             key = 'SETTLED, DISCLOSED GAP ONLY' if 'the remaining gap is the disclosed one' in head else 'CLOSURE QUEUE'
+            if key == 'SETTLED, DISCLOSED GAP ONLY' and not re.search(
+                    r'derivation tried|not derivable|does not follow from the (?:frozen|library)', line):
+                key = 'DISCLOSED GAP, DERIVATION NOT TRIED'
             out[key].append((row, detail, verdict))
     for k, rows in out.items():
         print(f'{k}: {len(rows)}')
-        if k in ('CLOSURE QUEUE', 'SETTLED, DISCLOSED GAP ONLY'):
+        if k in ('CLOSURE QUEUE', 'SETTLED, DISCLOSED GAP ONLY', 'DISCLOSED GAP, DERIVATION NOT TRIED'):
             print('  ' + ' '.join(r for r, _, _ in rows))
             continue
         for row, detail, verdict in rows:
