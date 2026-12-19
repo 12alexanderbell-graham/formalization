@@ -1969,3 +1969,4 @@
 - O26: Chobanyan's transference (`runs/2026-12-19T0827Z/O/steinitz/Chobanyan.lean`) and the readers' same-constant closures (`ClosureTransfer.lean`); manifest O-steinitz + `Closure.Chobanyan`, `Closure.SteinitzTransfer`; replay 50471425829.
 - Annex LIV: `fetch_build.sh` tar detection without a pipe (SIGPIPE race under pipefail), exit 5 on an empty build.
 - O1: replay 50469321226 PASSED (match, axioms, nanoda); annex LIV `coverage_check.lean` one line per NOT CLOSED claim (the ELSEWHERE notes were lost by wrapping); COVERAGE_ONLY re-check of O-qrh-hecke dispatched.
+- O26: written DONE (statement level) (50471425829: COVERAGE 11/11, leanchecker 4/4); COVERAGE_ONLY re-check of O-qrh-hecke 50473186530.
