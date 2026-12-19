@@ -945,3 +945,12 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## Excerpt audit (run 2026-12-19T1827Z)
 
 - No Lean module this run. Tools: `scripts/external/excerpt_audit.py` (DONE rows whose readers' excerpt `excerpt_gap.py` never compared with the whole introduction), `scripts/external/excerpt_audit_test.sh` (planted control); O62 referee `runs/2026-12-19T1827Z/O/kadison/referee/`; `runs/2026-12-19T1827Z/O/mub/PrintBounds.lean.txt` (print one module's declarations of an outside build: a few minutes where `lib_names.sh` times out).
+
+## Reader C refuted and corrected (run 2026-12-19T2027Z)
+
+- `runs/2026-12-19T2027Z/O/elasticityC/Mollify2.lean` (`Closure.ElasticityMollify2`, `DensityCore2`): mollify-and-dilate `L²` convergence for dilation factors in [1/2, 2], multipliers |c| ≤ 2.
+- `runs/2026-12-19T2027Z/O/elasticityC/RefuteC.lean` (`Closure.ElasticityRefuteC`): `smoothBdd_ball`, `density`, `vanish`, `dnrel_iff`, `refute_C_main`, `refute_C_abstract`.
+- `runs/2026-12-19T2027Z/O/finitistic/referee/ReaderCprime.lean` (`Closure.FinCPrime`): reader C' of O58 (projective resolutions), as `Prop` definitions.
+- `runs/2026-12-19T2027Z/O/finitistic/PdBridge.lean` (`Closure.FinPdBridge`): `res_iff`, `pdProj_le_iff`, `pdProj_lt_top_iff`.
+- `runs/2026-12-19T2027Z/O/finitistic/FreeRes.lean` (`Closure.FinFreeRes`): `split_of_projective`, `finsuppProdSplit`, `free_res_one`, `free_of_pd`, `pdProj_le_pdFree`, `pdFree_lt_top_iff`.
+- `runs/2026-12-19T2027Z/O/finitistic/CPrimeCor.lean` (`Closure.FinCPrimeCor`): `closure_CPrime_cor`; `CThm.lean` (`Closure.FinCThm`): `closure_C_thm`.

@@ -2013,3 +2013,9 @@
 - Row notes: O60 O61 O63 O66 (NOTDONE-BUT-CI hand-check), O62, O107 (library search of the O-mub build, `audit/O107_Results_Bounds.txt`).
 - `validation/EXTERNAL_REPLAY_STATUS.md` regenerated (PASSED 332, PARTIAL 2, FAILED 8); `done_audit.py` output `runs/2026-12-19T1827Z/audit/done_audit.txt`.
 - PROMPT working note; oldest note moved to PROMPT_NOTES.md.
+
+## 2026-12-19, run 2026-12-19T2027Z
+- O140 reader C: `reading_main`, `reading_abstract` refuted in Lean (`runs/2026-12-19T2027Z/O/elasticityC/RefuteC.lean`, `Mollify2.lean`); manifest O-elasticity; replay 50537408179.
+- O58 reader C: referee (`runs/2026-12-19T2027Z/O/finitistic/referee/`), C' Corollary 1.2 and C's Theorem 1.1 closed from the frozen statements (`PdBridge.lean`, `FreeRes.lean`, `CPrimeCor.lean`, `CThm.lean`); `validation/ADJUDICATED.txt` line; manifest O-finitistic, O-finitistic-asym; replay 50539207659 (50538400546 superseded).
+- Rows O140, O58 of `validation/EXTERNAL_O.md`.
+- Annex LIV: `tool_index.py` + `validation/TOOLS_EXTRA.txt`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
