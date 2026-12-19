@@ -20,6 +20,8 @@ if [ "$(cat /proc/sys/vm/max_map_count 2>/dev/null || echo 262144)" -lt 262144 ]
   sysctl -q -w vm.max_map_count=262144 2>/dev/null || echo "WARNING: vm.max_map_count < 262144 and not raisable: a large import may fail with 'failed to read file ... .olean.private'"
 fi
 LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
+# Outside packages of the build (run 2026-12-19T0827Z, as in lib_probe.sh): appended to LP so every call below sees them.
+for d in "$ART"/packages/*/.lake/build/lib/lean; do if [ -d "$d" ]; then LP="$LP:$d"; fi; done
 TC=$(cat "$PIN/lean-toolchain"); export PATH="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin:$PATH"
 for root in "$ART"/lib/lean/*/; do
   r=$(basename "$root"); mkdir -p "$S/$r"

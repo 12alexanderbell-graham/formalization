@@ -24,6 +24,11 @@ while [ $# -gt 0 ]; do
 done
 export PATH="$HOME/.elan/bin:$PATH"
 LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
+# Run 2026-12-19T0827Z (annex LIV): a build whose library imports outside packages (O-qrh-*: PrimeNumberTheoremAnd,
+# rellich-kondrachov) carries their oleans under $ART/packages/<pkg>/.lake/build/lib/lean (fetch_build.sh prints them);
+# without them on LEAN_PATH every probe of that build failed with "unknown module prefix 'RellichKondrachov'"
+# (run 2026-12-19T0627Z's O1 estimate). Add every such directory.
+PKGS=""; for d in "$ART"/packages/*/.lake/build/lib/lean; do if [ -d "$d" ]; then PKGS="$PKGS:$d"; fi; done
 TC=$(cat "$PIN/lean-toolchain"); LEAN="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin/lean"
 root=$(echo "$MODS" | awk '{print $1}' | cut -d. -f1)
 T=$(mktemp -d); f="$T/Probe.lean"
@@ -57,7 +62,7 @@ T=$(mktemp -d); f="$T/Probe.lean"
   if [ -n "$SUBS" ]; then printf '#lib_probe_sub "%s"' "$root"; for s in $SUBS; do printf ' "%s"' "$s"; done; echo; fi
   for p in $PRINTS; do echo "#print $p"; done
 } > "$f"
-LEAN_PATH="$LP:$ART/lib/lean" "$LEAN" "$f" 2>&1 | grep -v '^warning' | sed "s|$f:[0-9]*:[0-9]*: ||"
+LEAN_PATH="$LP:$ART/lib/lean$PKGS" "$LEAN" "$f" 2>&1 | grep -v '^warning' | sed "s|$f:[0-9]*:[0-9]*: ||"
 rc=${PIPESTATUS[0]}
 rm -rf "$T"
 exit "$rc"
