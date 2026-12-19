@@ -1947,3 +1947,4 @@
 - Library searches recorded: O39, O54, O77 (interior regularity found in the library, boundary regularity not), O117.
 - Annex LIV: `scripts/external/hyp_use.py` (where a library proof uses each hypothesis; control); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
 - O143: readers A's and B's "no locally CAT(0) metric" readings closed modulo one named classical theorem (metric Cartan–Hadamard; `Cat0Local.lean`, `Cat0LocalA.lean`, reader A's action conjunct outright); line O-conjpoints + `Closure.CPCat0Local`, `Closure.CPCat0LocalA`; replay 50438733146; EXTERNAL_BLOCKERS line.
+- O40: library searched (O-erdosap build): OpenAI's `manuscriptQuantitativeDensityTheorem` proves r_k(N) ≤ C N exp(−c (log log N)^{1+η}), weaker than the quasipolynomial Theorem 1.1 the readers stated; Theorem 1.1 not derivable from the library (classification against scope document 159 pending).

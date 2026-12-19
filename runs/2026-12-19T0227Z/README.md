@@ -39,6 +39,8 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
    - **O54**: `WeakAlgebra.closure_wstar` needs a predual that `H →L[ℂ] H` lacks in Mathlib, so reader C's blocker stands.
    - **O117**: every library statement takes `IsOrdinaryChordalSLE` as a hypothesis.
 
+   - **O40**: OpenAI's library proves `manuscriptQuantitativeDensityTheorem`, `r_k(N) ≤ C·N·exp(−c·(log log N)^(1+η))`, and derives the Erdős corollary from it. That is strictly weaker than the quasipolynomial Theorem 1.1 all three blind readers stated (`exp(−c·(log N)^ε)`), so Theorem 1.1 is not derivable from OpenAI's Lean. The release proves its corollary through a weaker density theorem than its headline. Classification is pending: does scope document 159 present the library theorem as Theorem 1.1? (Runs do not read openai/math files until Alexander answers.)
+
    Rows updated in `validation/EXTERNAL_O.md`.
 5. Manifest O-conjpoints + `Closure.CPCat0Axis`, `Closure.CPCat0Closure`, `Closure.CPFiberOrder`, then `Closure.CPCat0Local` (replay 50438305411, cancelled as superseded) and `Closure.CPCat0LocalA` (replay **50438733146**, CI section). Replays: 50433694938 (first two modules) was cancelled as superseded; **50434494902** has all three (CI section). After that dispatch, `Cat0Axis.lean`'s module docstring gained the words "general tool" (comment only), so that `tool_index.py` lists it.
 
