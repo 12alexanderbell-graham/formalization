@@ -110,6 +110,10 @@ def main():
         # "leanchecker pending" from 2026-12-02 to 2026-12-18. Such rows had other open items, so no list above named
         # them. Listed apart (a row may also be in another list): re-read the row and correct the wait text.
         cur = verdict.split('Earlier:')[0][:400]  # the head: older runs' text further on is history
+        # Run 2026-12-19T1027Z: a row corrected by a dated note ("the replay wait written in this row is stale") keeps
+        # its older wait words (history is never rewritten), so the note ends the listing; a later wait text written
+        # after the note (a new dispatch) is listed again because it sits before the note in the head.
+        cur = cur.split('the replay wait written in this row is stale')[0]
         if (verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values())
                 and re.search(r'leanchecker (?:running|pending)|replays? (?:pending|dispatched)', cur)):
             out['STALE WAIT TEXT'].append((row, detail, verdict))
