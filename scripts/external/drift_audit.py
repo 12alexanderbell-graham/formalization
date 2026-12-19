@@ -11,8 +11,8 @@ text at the outside pin. A Mathlib name that means something WEAKER at the pin l
 reader did not mean (O45 reader C: `IsMulTorsionFree`, EXTERNAL_BLOCKERS). `pin_drift.sh` / `drift.yml` measure this
 (run 2026-12-02T0028Z), but nothing made the measurement a condition of DONE: the sweeps were dispatched by hand and
 stopped on 2026-12-03 (last: Readings.radial, selfsimilar, qacparity), while readings kept being added. On
-2026-12-19, 231 Readings modules were on the manifest and reports existed for about 140 of them; every DONE row
-written since 2026-12-03 rested on readings never measured at the pin. This script makes it mechanical.
+2026-12-19, 207 readings files were on the OpenAI lines of the manifest and 64 of them had never been measured; 25
+DONE rows had a reading never measured or with an unclassified name. This script makes it mechanical.
 
 Sources:
   reports         runs/*/drift/**/*.md except CLASSIFICATION.md (`pin_drift.sh` output). Newest run folder wins per
@@ -22,7 +22,10 @@ Sources:
   classifications every `| family | definitions | classification | reason |` table of runs/*/drift/CLASSIFICATION.md.
                   A definition name is classified by name, for every family (a name that changed meaning at the pin
                   changed it for every reading that uses it). `changed` beats `kept`, `kept` beats `kept (presumed)`, which is counted
-                  as classified but listed separately (not verified mechanically).
+                  as classified but listed separately (not verified mechanically). A row whose first cell is a
+                  readings FILE (`runs/.../X.lean`) classified `pin-native` marks a file written and compiled at the
+                  outside pin (it does not build under this repository's Mathlib, so pin_drift.sh cannot measure it,
+                  and its readers' meaning is the pin's): OK without a report.
 
 Per (line, Readings module): OK | NO REPORT | STALE (blob changed) | UNCLASSIFIED <names> | CHANGED <names>.
 A row (validation/EXTERNAL_O.md, matched to lines as done_audit.py does) has a drift item open when any of its lines'
@@ -80,19 +83,21 @@ def reports():
 def classifications():
     """{name: (class, file)}; class in changed | kept | presumed."""
     out = {}
-    rank = {'presumed': 0, 'kept': 1, 'changed': 2}  # a verified `kept` settles a name another table only presumed
+    rank = {'presumed': 0, 'kept': 1, 'changed': 2, 'pin-native': 3}  # a verified `kept` settles a name another table only presumed
     for p in sorted(glob.glob(os.path.join(ROOT, 'runs/*/drift/CLASSIFICATION.md'))):
         for l in open(p, encoding='utf-8'):
             if not l.startswith('| ') or l.startswith('|---'):
                 continue
-            c = [x.strip() for x in l.strip().strip('|').split('|')]
+            c = [x.strip() for x in re.split(r'(?<!\\)\|', l.strip().strip('|'))]  # `\|` inside a cell is not a column
             if len(c) == 3:  # `| definition | classification | reason |` (the 2026-12-02 summary table)
                 defs, cls = c[0], c[1].lower()
             elif len(c) >= 4:  # `| family (report) | definition | classification | reason |`
                 defs, cls = c[1], c[2].lower()
             else:
                 continue
-            if 'changed' in cls:
+            if 'pin-native' in cls:  # a readings FILE written and compiled at the outside pin: nothing can drift
+                k = 'pin-native'
+            elif 'changed' in cls:
                 k = 'changed'
             elif 'presumed' in cls:
                 k = 'presumed'
@@ -165,6 +170,9 @@ def main():
     for ln, (rev, toks) in man.items():
         for mod, path in toks:
             r = rep.get((path, rev))
+            if cls.get(path, ('',))[0] == 'pin-native':
+                status[(ln, mod)] = ('OK', 'pin-native: ' + cls[path][1])
+                continue
             if r is None:
                 status[(ln, mod)] = ('NO REPORT', path)
                 continue

@@ -1997,3 +1997,11 @@
 - Annex LIV: `validation/ADJUDICATED.txt` (claims settled by a referee, with the corrected reading closed) read by `done_audit.py`; `done_audit.py` parses universe-explicit refutations (O52 `B_nonlinear_false.{u}`).
 - `validation/EXTERNAL_REPLAY_STATUS.md` regenerated from every run (PASSED 331).
 - PROMPT working note; oldest note moved to PROMPT_NOTES.md; TOOLS.md `densityC_bridge`.
+
+## 2026-12-19, run 2026-12-19T1627Z
+- Pin-drift sweep of every reading of OpenAI's lines: `drift.yml` 50511833801 and 50512752957, 237 reports in `runs/2026-12-19T1627Z/drift/ci/`; 16 new direct names classified (`runs/2026-12-19T1627Z/drift/CLASSIFICATION.md`), three readings files pin-native. DONE rows with open drift: 0.
+- Annex LIV: `scripts/external/drift_audit.py` (printed by `start_run.sh`), control `scripts/external/drift_audit_test.sh`; `drift.yml` measures each reading at its own line's revision; `pin_drift.sh` reports record the readings blob and outside revision.
+- `done_audit.py` on the full status page (`runs/2026-12-19T1627Z/audit/done_audit.txt`): O10 cleared; DONE-OPEN O44, O105, O140.
+- COVERAGE_ONLY 50512207359 for O-sunflower and O-mub (their builds timed out before the solution module).
+- PROMPT working note; oldest note moved to PROMPT_NOTES.md.
+- O44: `runs/2026-12-19T1627Z/O/seymour/TriangleIn.lean` (`Closure.SeymourTriangleIn`), referee `O/seymour/referee/REFEREE_IN.md`, two `validation/ADJUDICATED.txt` lines, manifest O-seymour + the module; replay dispatched.

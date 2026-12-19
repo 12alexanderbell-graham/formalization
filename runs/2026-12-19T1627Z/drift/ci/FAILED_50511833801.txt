@@ -1,0 +1,3 @@
+FAILED Readings.DilutedC=runs/2026-12-09T1628Z/O/diluted/C/reading.lean
+FAILED Readings.LangPinned=runs/2026-12-16T2027Z/O/lang/closure/Pinned.lean
+FAILED Readings.DilutedA=runs/2026-12-09T1628Z/O/diluted/A/reading.lean
