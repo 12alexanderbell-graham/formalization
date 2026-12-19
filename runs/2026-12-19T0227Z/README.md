@@ -25,20 +25,27 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
      - `pair_pow`.
 
      The library's `closedGeodesic_essential` (a closed geodesic of a metric without conjugate points is not null-homotopic) then applies. Result: **`closure_B_reading_no_cat0_action_outright`**. About 35 minutes, 270 lines.
-3. **Library searches recorded** (`lib_search_queue.py` rows; artifacts hold only the solution's import closure):
+3. **O143's local-CAT(0) claims reduced to one named classical theorem.**
+   - `Cat0Local.lean` (`Closure.CPCat0Local`): `MetricCartanHadamardB` names the metric Cartan–Hadamard theorem with the deck action, in reader B's terms. It says: a compact connected space with a locally CAT(0) length metric inducing its topology has, at every base point, a proper cocompact isometric action of `π₁` on a nonempty proper CAT(0) space (Bridson–Haefliger II.4.1, I.8.4). **`closure_B_reading_no_local_cat0`** derives reader B's `reading_no_local_cat0` from it and the outright action closure.
+   - `Cat0LocalA.lean` (`Closure.CPCat0LocalA`):
+     - **`cat0_of_cat0On`**: reader A's CAT(0) gives reader B's (any midpoint is the segment's midpoint, by reader A's inequality at `t = 1/2`);
+     - `isoHom` and **`no_hasAction_A`**: reader A's action conjunct, outright;
+     - **`closure_A_reading_strong_obstruction`**: reader A's strong obstruction, modulo `MetricCartanHadamardA` (the same theorem in reader A's terms).
+
+   Standard axioms, compiled at the pin. Both named Props are classical theorems, but neither Mathlib nor the release has them (`EXTERNAL_BLOCKERS.md`). Coverage does not count conditional closures. About 25 minutes.
+4. **Library searches recorded** (`lib_search_queue.py` rows; artifacts hold only the solution's import closure):
    - **O39**: OpenAI defines `PurePoint` and proves only "complete eigenbasis ⇒ pure point", with no eigenbasis theorem.
    - **O77**: the library proves interior regularity of weak Neumann eigenfunctions (`weak_eigenfunction_representative`) but not boundary regularity, so the gap narrows to boundary regularity.
    - **O54**: `WeakAlgebra.closure_wstar` needs a predual that `H →L[ℂ] H` lacks in Mathlib, so reader C's blocker stands.
    - **O117**: every library statement takes `IsOrdinaryChordalSLE` as a hypothesis.
 
    Rows updated in `validation/EXTERNAL_O.md`.
-4. Manifest O-conjpoints + `Closure.CPCat0Axis`, `Closure.CPCat0Closure`, `Closure.CPFiberOrder`. Replays: 50433694938 (first two modules) was cancelled as superseded; **50434494902** has all three (CI section). After that dispatch, `Cat0Axis.lean`'s module docstring gained the words "general tool" (comment only), so that `tool_index.py` lists it.
+5. Manifest O-conjpoints + `Closure.CPCat0Axis`, `Closure.CPCat0Closure`, `Closure.CPFiberOrder`, then `Closure.CPCat0Local` (replay 50438305411, cancelled as superseded) and `Closure.CPCat0LocalA` (replay **50438733146**, CI section). Replays: 50433694938 (first two modules) was cancelled as superseded; **50434494902** has all three (CI section). After that dispatch, `Cat0Axis.lean`'s module docstring gained the words "general tool" (comment only), so that `tool_index.py` lists it.
 
 ## O143: what stays open
 
-The expected coverage is 7/12: readers A and B thm_main and abstract, reader A's two sentences, and reader B's CAT(0) action. Five claims stay open:
-- Reader B's `reading_no_local_cat0` (no locally CAT(0) length metric). A proof needs the metric Cartan–Hadamard theorem (the universal cover of a compact locally CAT(0) length space is CAT(0), Bridson–Haefliger II.4.1). That theorem is not in Mathlib or the release; with it, `no_proper_cocompact` would finish the claim.
-- Reader A's `reading_thm_main_strong_obstruction`: its action conjunct should follow by the same argument (reader A's `IsCAT0On` gives the CN inequality at `t = 1/2`; not done), but its local-CAT(0) conjunct needs the same theorem.
+COVERAGE is 7/12 on CI: readers A and B thm_main and abstract, reader A's two sentences, and reader B's CAT(0) action. Five claims stay open:
+- Reader B's `reading_no_local_cat0` and reader A's `reading_thm_main_strong_obstruction` are closed modulo one named classical theorem each (`MetricCartanHadamardB`, `MetricCartanHadamardA`: metric Cartan–Hadamard with the deck action, Bridson–Haefliger II.4.1). Everything else in them is outright, including reader A's action conjunct. Proving the theorem would close both.
 - Readers A's and B's no-focal-points readings: no Lean statement in the release. The library's argument rests on CN, which a metric without focal points does not give.
 - Reader C's reading: refuted on 2026-12-03 (a reader defect).
 
