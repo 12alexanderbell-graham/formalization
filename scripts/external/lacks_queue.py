@@ -89,6 +89,25 @@ def main():
         m = re.match(r'\| (O\d+) ', line)
         if m and m.group(1) in notdone:
             rowtext[m.group(1)] = line
+    # Run 2026-12-19T0627Z (annex LIV): O122's five listed clauses ("Mathlib has no lemma saying that a tree in which
+    # every vertex has exactly d neighbours ...") sit in modules that PROVE the lemma (`TreeCore.lean`, since
+    # 2026-12-03; recorded in EXTERNAL_O.md as "Bridges proved"); a run reading the queue had to rediscover that.
+    # Tag a module whose path appears in a record line that says it proved or fixed something.
+    recs = []
+    for rp in (path, os.path.join(root, 'validation', 'EXTERNAL_BLOCKERS.md')):
+        if os.path.exists(rp):
+            sect = ''
+            for ln in open(rp, encoding='utf-8'):
+                if ln.startswith('#'):
+                    sect = ln
+                # a line under a "## Bridges proved ..." header counts as a record of proof
+                recs.append(('PROVED ' if re.search(r'[Pp]roved|PROVED', sect) else '') + ln)
+
+    def proved_here(rel):
+        key = rel
+        return any(re.search(re.escape(key) + r'[^|;]{0,60}?\b(proves|PROVED|FIXED)\b', ln) or
+                   re.search(r'\b(PROVED|FIXED|[Bb]ridges proved)\b[^|;]{0,40}?' + re.escape(key), ln) for ln in recs)
+
     mods = 0
     seen = set()
     for name, files in sorted(lines.items()):
@@ -106,10 +125,11 @@ def main():
             if not hits:
                 continue
             mods += 1
+            tag = ' [RECORDED AS PROVED in this module: check the record before working it]' if proved_here(rel) else ''
             for ln in hits:
                 x = PAT.search(ln)
                 s0 = max(0, x.start() - 120)
-                print(f'{",".join(sorted(fams))} ({rel}): …{ln[s0:x.end() + 60].strip()}…')
+                print(f'{",".join(sorted(fams))} ({rel}){tag}: …{ln[s0:x.end() + 60].strip()}…')
     print(f'# {mods} closure modules of NOT DONE rows carry a "Mathlib lacks" clause in their text (check the pin\'s Mathlib '
           f'and the outside library: grep the pin, lib_probe.sh -t)')
 

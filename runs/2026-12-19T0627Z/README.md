@@ -19,7 +19,7 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
 
 - `PROMPT.md` line 3: `start_run.sh` takes about three minutes; run it with `nohup … > log &` and read the log (this run's foreground call was killed at the two-minute tool limit).
 - PROMPT working note: a library's headline theorem can be about a different object than the paper's (print the parameters of its explicit object before accepting or rejecting it); a class theorem plus a transfer lemma is a composition to try before filing a disclosed gap. Oldest note moved to `PROMPT_NOTES.md`.
-- `lacks_queue.py` false positive noted for a later fix: O122's five module clauses ("Mathlib has no lemma saying …") sit in modules that prove the lemma (`TreeCore.lean`, `TreeCoreLib.lean`); O122's open readings are the disclosed pointwise-equivariance ones.
+- `lacks_queue.py` tags a module clause `[RECORDED AS PROVED in this module]` when EXTERNAL_O or EXTERNAL_BLOCKERS cites the module's full path next to PROVED/FIXED/proves, or under a "Bridges proved" header: O122's five clauses ("Mathlib has no lemma saying …") sit in modules that prove the lemma (`TreeCore.lean`, copied into `TreeCoreLib.lean`); three modules tagged now (O122 `TreeCore.lean`, O130 `ClosureA2.lean`, O45 `ClosureA.lean`); copies of a proving module are not tagged. O122's open readings are the disclosed pointwise-equivariance ones.
 
 ## Messages
 
