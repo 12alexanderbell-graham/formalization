@@ -38,6 +38,6 @@ Environment: repository reachable; no `add_repo` tool in this session, clone alr
 
 ## CI
 
-- O-erdosap leanchecker shards: **50406703024** (12 shards on the build of 50339316982): pending at the time of writing.
-- O-conjpoints and O-ionization-radii: **50409308238**: both replays PASSED (match, standard axioms, nanoda); COVERAGE O-conjpoints 0/12 with readers A and B's `thm_main`/abstract listed CONDITIONAL on `CPBridge.BridgeA_noConj` / `BridgeB_noConj`; O-ionization-radii 1/13 as before (`Closure.IonNonVacuity` builds, standard axioms). Leanchecker: see below.
-- O-conjpoints with the reader-B outright closure: **50413963103**: pending at the time of writing.
+- O-erdosap leanchecker shards: **50406703024** (12 shards on the build of 50339316982): shard 5 PASSED, the others running at 00:16Z (none had failed).
+- O-conjpoints and O-ionization-radii: **50409308238**: both replays PASSED (match, standard axioms, nanoda); COVERAGE O-conjpoints 0/12 with readers A and B's `thm_main`/abstract listed CONDITIONAL on `CPBridge.BridgeA_noConj` / `BridgeB_noConj`; O-ionization-radii 1/13 as before (`Closure.IonNonVacuity` builds, standard axioms). **Leanchecker 4/4 PASSED on both lines** (so `bridgeA_nonpos`, `bridgeB_nonpos`, `radii_hypothesis_satisfiable` are checked by two kernels).
+- O-conjpoints with the reader-B outright closure: **50413963103**: replay step still running at 00:16Z; LOCK released at 00:17Z so the 00:27Z run can take the next step (STATE step 1 reads this run).
