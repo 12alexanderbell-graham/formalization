@@ -102,6 +102,10 @@ python3 scripts/external/fixed_blockers.py | tail -8 || true
 # 2026-12-03, so readings added later (64 of 207 files) had never been measured at the pin, DONE rows included.
 echo "== pin drift: readings not measured at their line's pin, or with unclassified direct names (a row is not DONE while listed)"
 python3 scripts/external/drift_audit.py | cut -c1-400 | head -40 || true
+# Run 2026-12-19T1827Z (annex LIV): the excerpt check (excerpt_gap.py, part of the coverage policy) ran once, on the 45
+# families DONE on 2026-12-09; 66 rows promoted later never had it, while O69 was held NOT DONE for lacking it.
+echo "== excerpt check: DONE rows never compared with the whole introduction (excerpt_gap.py; needs the manuscripts)"
+python3 scripts/external/excerpt_audit.py | cut -c1-600 | head -6 || true
 # Run 2026-12-17T2227Z (annex LIV): run 2026-12-17T2227Z rebuilt a finite-alphabet stack machine that run 2026-12-10T2028Z
 # had built (`StackMachineG`); 2,400+ Lean files under runs/ had no catalogue. Regenerate it and print the count.
 echo "== general Lean tools (validation/TOOLS.md; search before building: tool_index.py <word> ...)"
