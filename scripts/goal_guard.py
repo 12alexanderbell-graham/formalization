@@ -47,6 +47,36 @@ if "## Standing instructions" in _prompt and "## Working notes (maintained by ru
 else:
     errors.append("PROMPT.md: missing '## Standing instructions' or '## Working notes' heading")
 need("TARGETS.md", "## THE RESULT")
+
+
+def state_shape(errs):
+    """Run 2026-12-19T1427Z (annex LIV): run 2026-12-19T1227Z's rewrite of STATE.md's next-step section cut the open
+    question above it mid-word ("on the same lean4expo## Exact next step"): the rest of the question to Alexander was
+    lost and the heading no longer started a line, so start_run.sh's next-step reader printed nothing and warned
+    "names run none". Nothing checked the file's shape, and records commits carry the skip-ci marker, so CI never saw
+    it. Now: the sections every run reads are headings at the start of a line, and no heading is glued to text."""
+    p = root / "STATE.md"
+    if not p.exists():
+        return
+    lines = p.read_text(encoding="utf-8").splitlines()
+    for h in ("## Open questions for Alexander", "## Exact next step"):
+        if h not in lines:
+            errs.append(f"STATE.md: no line '{h}' (a heading glued to the text before it, or the section was dropped)")
+    for k, l in enumerate(lines):
+        if re.search(r"[^\s`'\"(#]#{2,3} [A-Z]", l) and not l.lstrip().startswith("#"):
+            errs.append(f"STATE.md:{k + 1}: a markdown heading glued to text ({l[max(0, l.find('## ') - 30):][:70]!r}); "
+                        "a cut edit? restore the text from git history")
+
+
+if sys.argv[1:] == ["--state-shape"]:
+    _e = []
+    state_shape(_e)
+    if _e:
+        print("STATE SHAPE FAILED:\n" + "\n".join("  " + e for e in _e))
+        sys.exit(1)
+    print("state shape: ok")
+    sys.exit(0)
+state_shape(errors)
 need("governance/02_OPERATIVE_CORE.md", "**The result (Alexander, 2026-10-31):**")
 need("STATE.md", "THE RESULT")
 # reader-facing hand-written records say that they are unchecked (run 2026-11-04T1428Z; red team H,

@@ -203,6 +203,17 @@ def conflict_marker_errors() -> list[str]:
     return bad
 
 
+def state_shape_errors() -> list[str]:
+    """Run 2026-12-19T1427Z (annex LIV): records commits carry the skip-ci marker, so CI's goal guard never saw run
+    2026-12-19T1227Z's cut STATE.md (an open question truncated mid-word, the next-step heading glued to it). Any
+    commit that stages STATE.md runs goal_guard.py --state-shape (milliseconds)."""
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+    if "STATE.md" not in staged:
+        return []
+    r = subprocess.run([sys.executable, "scripts/goal_guard.py", "--state-shape"], capture_output=True, text=True)
+    return [] if r.returncode == 0 else [r.stdout.strip()]
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--selftest"]:
         return selftest()
@@ -214,6 +225,7 @@ def main(argv: list[str]) -> int:
     errs = check(argv[1][2:], text)
     if os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += conflict_marker_errors()
+        errs += state_shape_errors()
     auditor_notice(text)
     if argv[1] == "--final" and os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += index_errors()
