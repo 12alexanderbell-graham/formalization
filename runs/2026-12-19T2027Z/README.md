@@ -32,4 +32,4 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
 - external.yml **50539207659** (O-finitistic, O-finitistic-asym): both PASSED (match; every new module 0 non-standard; nanoda OK; COVERAGE 3/6 and 2/6, with `ReaderC.reading_O58_thm1` closed by `reading_C_thm_closed`; leanchecker 4/4 and 4/4). With the adjudication of C's corollary, every O58 reading claim is settled: **O58 DONE (statement level)** (excerpt check pending).
 - external.yml 50538400546 (first O-finitistic-asym dispatch): FAIL on `Closure.FinCPrime` axioms (C' as `sorry`'d theorems), as expected; replaced by 50539207659.
 - external.yml 50512207359: coverage (O-sunflower) still running.
-- `done_audit.py --recent` started at 21:45Z, not finished at the end of the run (next step 1).
+- `done_audit.py --recent` (started 21:45Z, stopped at the end of the run after about O141, `audit/done_audit_partial.txt`): O58 STILL OPEN 0 (5/6 closed + 1 ADJUDICATED); O140 STILL OPEN 1 (`ReaderC.reading_unique_solution`), its two refutations counted as REFUTED in Lean.
