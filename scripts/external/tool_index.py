@@ -41,6 +41,23 @@ def entries(all_files=False):
                 title = next((ln.strip() for ln in doc.splitlines() if ln.strip()), '')
             ns = sorted(set(re.findall(r'^namespace\s+(\S+)', t, flags=re.M)))
             out.append((os.path.relpath(p, ROOT), re.sub(r'\s+', ' ', title)[:160], ns, doc))
+    # Run 2026-12-19T2027Z (annex LIV): a tool whose module is already on a replayed manifest line cannot gain the words
+    # "general tool" without changing replayed bytes, so runs hand-edited TOOLS.md and every regeneration dropped the row
+    # (ModelBridgeCT2, runs 1827Z and 2027Z). Such tools are registered in validation/TOOLS_EXTRA.txt
+    # ("<path> | <title>"), never by editing TOOLS.md or the module.
+    extra = os.path.join(ROOT, 'validation', 'TOOLS_EXTRA.txt')
+    if not all_files and os.path.exists(extra):
+        have = {e[0] for e in out}
+        for ln in open(extra, encoding='utf-8'):
+            if not ln.strip() or ln.lstrip().startswith('#') or '|' not in ln:
+                continue
+            path, title = (x.strip() for x in ln.split('|', 1))
+            fp = os.path.join(ROOT, path)
+            if path in have or not os.path.exists(fp):
+                continue
+            t = open(fp, encoding='utf-8').read()
+            ns = sorted(set(re.findall(r'^namespace\s+(\S+)', t, flags=re.M)))
+            out.append((path, title[:160], ns, title))
     return sorted(out)
 
 

@@ -61,5 +61,8 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-18T2227Z/O/conjpoints/Forward.lean` | O143 forward bridge, reader B: `BridgeB_noConj` proved (run 2026-12-18T2227Z) | CPBridge |
 | `runs/2026-12-18T2227Z/O/conjpoints/Mixed.lean` | A variation of solutions of an autonomous ODE solves the linearized ODE (general tool) | MixedODE |
 | `runs/2026-12-19T0227Z/O/conjpoints/Cat0Axis.lean` | O143: OpenAI's shear obstruction on every proper CAT(0) space; general tool: axes of isometries in CN spaces from geodesic segments (run 2026-12-19T0227Z) | CPCat0 |
+| `runs/2026-12-19T1427Z/O/smoothmodel/ModelBridgeCT2.lean` | Chartwise Bochner densities (`ν (e.symm '' A) = ofReal (∫ x in I '' A, f)`, no integrability assumed) give the `Measure.map (extChartAt I x) (ν.restrict source) | ReaderCT2, SmoothBridgeC |
+| `runs/2026-12-19T2027Z/O/elasticityC/Mollify2.lean` | Mollify-and-dilate convergence in L² for dilation factors in [1/2, 2] and multipliers /c/ ≤ 2 (`DensityCore2.tendsto_approx`; generalizes runs/2026-12-03T0228Z/ | DensityCore2 |
+| `runs/2026-12-19T2027Z/O/elasticityC/RefuteC.lean` | Test fields are dense (gradient L² norm) among fields whose zero extension has a weak gradient on ℝ³, on the unit ball (`density`, mollify + dilate by t > 1); O | ElasticityRefuteC |
 | `runs/2026-12-19T2027Z/O/finitistic/FreeRes.lean` | Free resolutions of modules of finite projective dimension (O58 reader C, run 2026-12-19T2027Z; general tool) | TargetO.FinFreeRes |
 | `runs/2026-12-19T2027Z/O/finitistic/PdBridge.lean` | Projective resolutions of modules in `Type` versus Mathlib's Ext-based projective dimension | TargetO.FinPdBridge |

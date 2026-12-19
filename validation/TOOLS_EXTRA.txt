@@ -1,0 +1,5 @@
+# Tools registered without editing their module (its bytes are on a replayed manifest line). Read by scripts/external/tool_index.py.
+# Format: <path> | <title>
+runs/2026-12-19T1427Z/O/smoothmodel/ModelBridgeCT2.lean | Chartwise Bochner densities (`ν (e.symm '' A) = ofReal (∫ x in I '' A, f)`, no integrability assumed) give the `Measure.map (extChartAt I x) (ν.restrict source) = (volume.withDensity f).restrict target` form, for any model with corners (`densityC_bridge`); O128 reader C (run 2026-12-19T1427Z)
+runs/2026-12-19T2027Z/O/elasticityC/RefuteC.lean | Test fields are dense (gradient L² norm) among fields whose zero extension has a weak gradient on ℝ³, on the unit ball (`density`, mollify + dilate by t > 1); O140 reader C refuted (run 2026-12-19T2027Z)
+runs/2026-12-19T2027Z/O/elasticityC/Mollify2.lean | Mollify-and-dilate convergence in L² for dilation factors in [1/2, 2] and multipliers |c| ≤ 2 (`DensityCore2.tendsto_approx`; generalizes runs/2026-12-03T0228Z/density/Mollify.lean) (run 2026-12-19T2027Z)
