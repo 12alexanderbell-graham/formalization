@@ -1937,3 +1937,7 @@
 - Annex LIV: `scripts/external/dispatch.sh` default `LC_SHARDS` from the status page.
 - LOCK of run 2026-12-18T2027Z (dead, nothing committed) taken over at 23:01Z.
 - O143: `BridgeB_noConj` proved (`Mixed.lean`, `Forward.lean`); reader B closed outright (`ClosureB.lean`); line O-conjpoints + `Closure.CPMixed`, `Closure.CPForward`, `Closure.ConjPointsB`; replay 50413963103.
+
+## Run 2026-12-19T0027Z
+- O143: `BridgeA_noConj` proved (`runs/2026-12-19T0027Z/O/conjpoints/ForwardA.lean`); reader A closed outright; reader A's sentences "nonpositive curvature ⇒ no conjugate points" (`ForwardA2.lean`, `ClosureA2.lean`) and "no focal points ⇒ no conjugate points" (`NoFocal.lean`) closed; line O-conjpoints + `Closure.CPForwardA`, `Closure.CPForwardA2`, `Closure.ConjPointsA2`, `Closure.CPNoFocal`; replays 50420271169 (failed: network at the pin check), 50421008010, 50422922085.
+- Annex LIV: `scripts/external/lib_probe.sh -t` (search an outside library by the constants its statements use); `scripts/external/mathlib_pin_check.sh` retries the rev fetch and reports an unreachable server as exit 2 (network), not as a provenance FAIL.

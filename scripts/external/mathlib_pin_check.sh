@@ -54,8 +54,24 @@ timeout 600 git -C "$G" fetch -q --filter=tree:0 origin +refs/heads/master:refs/
 if git -C "$G" merge-base --is-ancestor "$REV" origin/master 2>/dev/null; then
   echo "mathlib ok: $REV is on upstream master"; verdict $bad
 fi
-timeout 600 git -C "$G" fetch -q --filter=blob:none origin "$REV" 2>/dev/null \
-  || { echo "FAIL mathlib: $REV cannot be fetched from $UP"; verdict 1; }
+# Run 2026-12-19T0027Z (annex LIV): one failed fetch of the rev was reported as a provenance FAIL (replay
+# 50420271169, O-conjpoints: the same rev had been fetched and checked 30 minutes earlier in 50413963103, and again
+# later). A network failure is not evidence about the rev: retry three times, and if every fetch fails say so with
+# exit 2 (replay.sh then prints "could not be checked (network?)"), never the provenance verdict.
+fetched=0
+for attempt in 1 2 3; do
+  if timeout 600 git -C "$G" fetch -q --filter=blob:none origin "$REV" 2>/dev/null; then fetched=1; break; fi
+  echo "PIN CHECK: fetch of $REV failed (attempt $attempt of 3)"; sleep $((attempt * 20))
+done
+if [ "$fetched" = 0 ]; then
+  # A rev the server does not have is refused at once; a timeout is the network. Tell them apart by asking the
+  # server whether any ref names the rev, and keep the FAIL for the case where the server answered and has no
+  # such commit reachable (ls-remote succeeded).
+  if git -C "$G" ls-remote origin >/dev/null 2>&1; then
+    echo "FAIL mathlib: $REV cannot be fetched from $UP (the server answered; three fetches failed)"; verdict 1
+  fi
+  echo "PIN CHECK: could not reach $UP to fetch $REV"; exit 2
+fi
 MB=$(git -C "$G" merge-base "$REV" origin/master) || { echo "FAIL mathlib: $REV shares no history with master"; verdict 1; }
 N=$(git -C "$G" rev-list --count "$MB..$REV")
 FILES=$(git -C "$G" diff --name-only "$MB" "$REV")

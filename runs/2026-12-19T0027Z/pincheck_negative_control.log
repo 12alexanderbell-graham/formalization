@@ -1,0 +1,8 @@
+toolchain: leanprover/lean4:v4.34.1 (official release)
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11699 (manifest url https://github.com/leanprover-community/mathlib4.git; replay.sh fetches it from https://github.com/leanprover-community/mathlib4.git)
+PIN CHECK: fetch of d13f23b723b8a846827a245b89c10fc7d3f11699 failed (attempt 1 of 3)
+PIN CHECK: fetch of d13f23b723b8a846827a245b89c10fc7d3f11699 failed (attempt 2 of 3)
+PIN CHECK: fetch of d13f23b723b8a846827a245b89c10fc7d3f11699 failed (attempt 3 of 3)
+FAIL mathlib: d13f23b723b8a846827a245b89c10fc7d3f11699 cannot be fetched from https://github.com/leanprover-community/mathlib4.git (the server answered; three fetches failed)
+PIN CHECK FAILED: /tmp/claude-0/-home-claude-formalization/a23883d5-0b2b-5790-8bda-6746a54c29d8/scratchpad/badpin
+exit 1
