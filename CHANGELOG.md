@@ -1948,3 +1948,9 @@
 - Annex LIV: `scripts/external/hyp_use.py` (where a library proof uses each hypothesis; control); PROMPT working note; oldest note moved to PROMPT_NOTES.md.
 - O143: readers A's and B's "no locally CAT(0) metric" readings closed modulo one named classical theorem (metric Cartan–Hadamard; `Cat0Local.lean`, `Cat0LocalA.lean`, reader A's action conjunct outright); line O-conjpoints + `Closure.CPCat0Local`, `Closure.CPCat0LocalA`; replay 50438733146; EXTERNAL_BLOCKERS line.
 - O40: library searched (O-erdosap build): OpenAI's `manuscriptQuantitativeDensityTheorem` proves r_k(N) ≤ C N exp(−c (log log N)^{1+η}), weaker than the quasipolynomial Theorem 1.1 the readers stated; Theorem 1.1 not derivable from the library (classification against scope document 159 pending).
+
+## Run 2026-12-19T0427Z
+- O130: `BridgeA_Boundary` proved from OpenAI's library at the pin; reader A's Theorem 1.1 closed outright (`runs/2026-12-19T0427Z/O/cannon/ClosureA2.lean`, `Closure.CannonA2`); replay 50445169959 PASSED, COVERAGE 2/10.
+- O130: `cor:torsion-free` closed outright for readers A and B (`TorsionFreeA.lean`, `TorsionFreeB.lean`; Mathlib's covering-space π₁ at the pin); manifest O-cannon + `Closure.CannonTFA`, `Closure.CannonTFB`; replay 50445807089.
+- O130 library search recorded: no virtual-structure declaration in the release; no hedge names.
+- Annex LIV: `lacks_queue.py` scans closure modules of NOT DONE rows (26 listed); PROMPT working note; oldest note moved to PROMPT_NOTES.md.

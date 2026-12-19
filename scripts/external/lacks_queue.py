@@ -22,7 +22,7 @@ import re
 import sys
 
 PAT = re.compile(r'Mathlib lacks|not in Mathlib|absent from Mathlib|Mathlib has no|missing from Mathlib|'
-                 r'lacks from Mathlib|absent in Mathlib')
+                 r'lacks from Mathlib|absent in Mathlib|Mathlib has neither|nothing in Mathlib')
 
 
 def main():
@@ -71,6 +71,47 @@ def main():
             print(f'{fam} ({os.path.relpath(f, root)}): …{ln[s0:x.end() + 60].strip()}…')
     print(f'# {adj} adjudication files of NOT DONE rows rest on a "Mathlib lacks" clause (a reading conditional on its own '
           f'hypotheses needs no frozen statement: try to prove it outright)')
+
+    # Run 2026-12-19T0427Z (annex LIV): O130's two open links rested on "not in Mathlib" clauses written in the
+    # docstrings of the closure MODULE (`BridgeA_Boundary`: "Bridson-Haefliger III.H.3 ... Mathlib has neither";
+    # the torsion-free corollaries: "Mathlib has `IsCoveringMap` but not the deck-group/pi_1 identification"). Both
+    # closed in one run from OpenAI's library and Mathlib at the pin (`IsQuotientCoveringMap.fundamentalGroupEquiv`).
+    # Also scan the .lean modules of every manifest line named in a NOT DONE row.
+    lines = {}
+    mpath = os.path.join(root, 'validation', 'external_replays.txt')
+    if os.path.exists(mpath):
+        for ln in open(mpath, encoding='utf-8'):
+            parts = [x.strip() for x in ln.split('|')]
+            if len(parts) >= 8 and not ln.startswith('#'):
+                lines[parts[0]] = [kv.split('=', 1)[1] for kv in parts[7].split() if '=' in kv]
+    rowtext = {}
+    for line in open(path, encoding='utf-8'):
+        m = re.match(r'\| (O\d+) ', line)
+        if m and m.group(1) in notdone:
+            rowtext[m.group(1)] = line
+    mods = 0
+    seen = set()
+    for name, files in sorted(lines.items()):
+        fams = [f for f, t in rowtext.items() if re.search(re.escape(name) + r'(?![\w-])', t)]
+        if not fams:
+            continue
+        for rel in files:
+            if rel in seen or not rel.endswith('.lean') or 'Readings' in os.path.basename(rel):
+                continue
+            seen.add(rel)
+            fp = os.path.join(root, rel)
+            if not os.path.exists(fp):
+                continue
+            hits = [ln for ln in open(fp, encoding='utf-8') if PAT.search(ln)]
+            if not hits:
+                continue
+            mods += 1
+            for ln in hits:
+                x = PAT.search(ln)
+                s0 = max(0, x.start() - 120)
+                print(f'{",".join(sorted(fams))} ({rel}): …{ln[s0:x.end() + 60].strip()}…')
+    print(f'# {mods} closure modules of NOT DONE rows carry a "Mathlib lacks" clause in their text (check the pin\'s Mathlib '
+          f'and the outside library: grep the pin, lib_probe.sh -t)')
 
 
 if __name__ == '__main__':
