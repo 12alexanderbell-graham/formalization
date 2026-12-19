@@ -59,12 +59,12 @@ theorem Findim_zero (h : bigFinitisticDimension R = 0) : ReaderCPrime.Findim R =
 
 /-- **Reader C' (corrected reading) of Corollary 1.2, closed from the frozen statement.** -/
 theorem closure_CPrime_cor (frozen : type_of% @extreme_left_right_asymmetry) :
-    type_of% @ReaderCPrime.reading_O58_cor2 := by
+    ReaderCPrime.reading_O58_cor2 := by
   obtain ⟨L, _, _, hfd, h1, h2, h3, h4, _⟩ := frozen
   exact ⟨L, inferInstance, inferInstance, hfd, findim_top h1, Findim_top h2, findim_zero h3,
     Findim_zero h4⟩
 
-theorem reading_CPrime_cor_closed : type_of% @ReaderCPrime.reading_O58_cor2 :=
+theorem reading_CPrime_cor_closed : ReaderCPrime.reading_O58_cor2 :=
   closure_CPrime_cor extreme_left_right_asymmetry
 
 end TargetO.FinCPrimeCor
