@@ -232,6 +232,84 @@ theorem reading_of_frozen (hfrozen : type_of% @LFunction_ne_zero_of_seven_eighth
     rw [heq (by simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]; exact ⟨hs0, hs1⟩)]
     exact hfrozen χ hs (fun h => hs1 h.2)
 
+/-! ## The principal pole (needed by reader B, who claims `F 1 ≠ 0` whenever `F` is continuous at 1)
+
+`regularizedLatticeL w s = (s - 1) · latticeL w s` off `{0, 1}` and is differentiable at 1, with value
+`π · 2 · dualScalar N · ∑ w` there; for the principal residue `∑ w` counts the unit classes among the
+coordinates, so it is a positive integer. Hence `(s - 1) F(s)` has a nonzero limit at 1 and `F` is not
+continuous there. -/
+
+open OAI.SevenEighths.HeckeTheta in
+theorem sum_coefficients_ne_zero (χ : Character) (h : χ.residue = 1) : ∑ a, coefficients χ a ≠ 0 := by
+  classical
+  have hterm : ∀ a, coefficients χ a =
+      ((if IsUnit (Ideal.Quotient.mk χ.modulus (coordinateElement ↑↑a.1 ↑↑a.2)) then 1 else 0 : ℕ) : ℂ) := by
+    intro a
+    rw [coefficients, elementCoeff, h]
+    split_ifs with hu
+    · simp [MulChar.one_apply hu]
+    · simp [MulChar.map_nonunit _ hu]
+  simp_rw [hterm]
+  rw [← Nat.cast_sum, Nat.cast_ne_zero, Finset.sum_boole]
+  simp only [ne_eq, Nat.cast_id, Finset.card_eq_zero, Finset.filter_eq_empty_iff, Finset.mem_univ,
+    true_implies, not_forall, not_not]
+  have hN := χ.period_pos
+  refine ⟨(⟨1 % χ.period, Nat.mod_lt _ hN⟩, ⟨0, hN⟩), ?_⟩
+  have : Ideal.Quotient.mk χ.modulus (coordinateElement ((1 % χ.period : ℕ) : ℤ) ((0 : ℕ) : ℤ)) = 1 := by
+    rw [← map_one (Ideal.Quotient.mk χ.modulus), Ideal.Quotient.eq]
+    have hdiv : (1 % χ.period : ℕ) + χ.period * (1 / χ.period) = 1 := Nat.mod_add_div 1 χ.period
+    have : coordinateElement ((1 % χ.period : ℕ) : ℤ) ((0 : ℕ) : ℤ) - 1 =
+        -((χ.period : O) * ((1 / χ.period : ℕ) : O)) := by
+      simp only [coordinateElement, Nat.cast_zero, Int.cast_zero, zero_mul, add_zero, Int.cast_natCast]
+      have h' : ((1 % χ.period : ℕ) : O) + (χ.period : O) * ((1 / χ.period : ℕ) : O) = 1 := by
+        exact_mod_cast congrArg (Nat.cast : ℕ → O) hdiv
+      linear_combination h'
+    rw [this]
+    exact χ.modulus.neg_mem (χ.modulus.mul_mem_right _ χ.period_mem)
+  simpa using this ▸ isUnit_one
+
+open OAI.SevenEighths.HeckeTheta in
+theorem regularized_one_ne_zero (χ : Character) (h : χ.residue = 1) :
+    regularizedLatticeL (coefficients χ) 1 ≠ 0 := by
+  rw [regularizedLatticeL, regularizedCompleted, pair_g₀]
+  simp only [sub_self, zero_mul, zero_add, Complex.cpow_one, Complex.Gamma_one, inv_one, mul_one]
+  have hN : (0 : ℝ) < χ.period := by exact_mod_cast χ.period_pos
+  have hd : dualScalar χ.period ≠ 0 := by
+    rw [dualScalar]
+    refine mul_ne_zero ?_ ?_ <;> rw [Complex.ofReal_ne_zero] <;> exact (Real.rpow_pos_of_pos (by positivity) _).ne'
+  have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have := sum_coefficients_ne_zero χ h
+  simp only [ne_eq, mul_eq_zero, not_or, OfNat.ofNat_ne_zero, not_false_eq_true, true_and]
+  exact ⟨hpi, hd, this⟩
+
+/-- For the principal character, no `F` holomorphic off 1 with the series on Re s > 1 is continuous at 1. -/
+theorem not_continuousAt_principal {η : Ideal O → ℂ} (hη : IdealChar 𝔣 η) (h𝔣 : 𝔣 ≠ ⊥) {F : ℂ → ℂ}
+    (hF : DifferentiableOn ℂ F {1}ᶜ)
+    (hser : ∀ s : ℂ, 1 < s.re →
+      HasSum (fun I : {I : Ideal O // I ≠ ⊥} => η I.1 / ((Ideal.absNorm I.1 : ℕ) : ℂ) ^ s) (F s))
+    (hp : ∀ I : Ideal O, I ≠ ⊥ → I ⊔ 𝔣 = ⊤ → η I = 1) : ¬ ContinuousAt F 1 := by
+  intro hc
+  set χ := toCharacter hη h𝔣
+  have hres : χ.residue = 1 := (residue_eq_one_iff hη h𝔣).mpr hp
+  have heq : Set.EqOn F (LFunction χ) {0, 1}ᶜ :=
+    eqOn_LFunction χ hF (fun s hs => hasSum_LFunction hη h𝔣 hs (hser s hs))
+  set G := OAI.SevenEighths.HeckeTheta.regularizedLatticeL (coefficients χ)
+  have hG : ContinuousAt G 1 :=
+    (OAI.SevenEighths.HeckeTheta.regularizedLatticeL_differentiableAt _ one_ne_zero).continuousAt
+  have hH : ContinuousAt (fun s => 6 * ((s - 1) * F s)) 1 :=
+    continuousAt_const.mul ((continuousAt_id.sub continuousAt_const).mul hc)
+  have hGH : Set.EqOn (fun s => 6 * ((s - 1) * F s)) G {0, 1}ᶜ := by
+    intro s hs
+    simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hs
+    have hFs := heq (by simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]; exact hs)
+    simp only [G]
+    rw [OAI.SevenEighths.HeckeTheta.regularizedLatticeL_eq _ hs.1 hs.2, hFs, LFunction, continuedLattice]
+    ring
+  have h1 := eq_at_one hH hG hGH
+  simp only [sub_self, zero_mul, mul_zero] at h1
+  exact regularized_one_ne_zero χ hres h1.symm
+
 end TargetO.QRHHecke
 
 #print axioms TargetO.QRHHecke.reading_of_frozen
+#print axioms TargetO.QRHHecke.not_continuousAt_principal
