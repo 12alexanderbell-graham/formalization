@@ -49,4 +49,4 @@ The expected coverage is 7/12: readers A and B thm_main and abstract, reader A's
 ## CI
 
 - 50433694938: cancelled (superseded by 50434494902).
-- **50434494902: replay PASSED** (match, standard axioms in every closure module including `CPCat0.closure_B_reading_no_cat0_action_outright`, nanoda OK), **COVERAGE 6/12 → 7/12** (adds `ReaderB.Conj.reading_no_cat0_action` by `CPCat0.closure_B_reading_no_cat0_action_outright`), read 03:16Z; leanchecker 4 shards running at 03:16Z (final line below if read before the end of the run).
+- **50434494902: replay PASSED** (match, standard axioms in every closure module including `CPCat0.closure_B_reading_no_cat0_action_outright`, nanoda OK), **COVERAGE 6/12 → 7/12** (adds `ReaderB.Conj.reading_no_cat0_action` by `CPCat0.closure_B_reading_no_cat0_action_outright`), read 03:16Z; **leanchecker 4/4 PASSED** (read 03:24Z). So reader B's CAT(0) closure is checked by two kernels.
