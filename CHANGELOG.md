@@ -1970,3 +1970,11 @@
 - Annex LIV: `fetch_build.sh` tar detection without a pipe (SIGPIPE race under pipefail), exit 5 on an empty build.
 - O1: replay 50469321226 PASSED (match, axioms, nanoda); annex LIV `coverage_check.lean` one line per NOT CLOSED claim (the ELSEWHERE notes were lost by wrapping); COVERAGE_ONLY re-check of O-qrh-hecke dispatched.
 - O26: written DONE (statement level) (50471425829: COVERAGE 11/11, leanchecker 4/4); COVERAGE_ONLY re-check of O-qrh-hecke 50473186530.
+
+## 2026-12-19, run 2026-12-19T1027Z
+- CI read: O-qrh-hecke COVERAGE_ONLY 50473186530 (0/6 on the line, six ELSEWHERE notes); `done_audit.py` O1 family gate STILL OPEN 0; leanchecker shards 2-4 of 50469321226 PASSED, shard 1 running.
+- Nine target-O rows (O22 O31 O32 O38 O39 O64 O89 O109 O110): dated note that their replay wait is stale (latest replays PASSED, leanchecker 4/4; manifest and closures unchanged since).
+- Annex LIV: `stale_verdicts.py` stops STALE WAIT TEXT at that note; splits DISCLOSED GAP, DERIVATION NOT TRIED (8 rows) from SETTLED.
+- Coverage-only 50477326967 for 13 lines of ten never-searched disclosed rows (fresh two-day builds); O7, O53, O65, O103 libraries searched, no hit (recorded per row).
+- O41: Corollary 1.2 closed outright for readers A, B, C (`runs/2026-12-19T1027Z/O/hadwiger/ClosureCor.lean`, `Closure.HadwigerCor`, standard axioms at the pin); manifest O-hadwiger + the module; replay 50480276228.
+- PROMPT working note (settled lists vs the derivation rule; decidability instances of `open Classical` readings); oldest note moved to PROMPT_NOTES.md.
