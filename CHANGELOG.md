@@ -1965,3 +1965,4 @@
 - O1: Hecke link closed at the pin for readers A, B, C (`runs/2026-12-19T0827Z/O/qrh/HeckeCore.lean`, `ClosureHecke.lean`; `Closure.QRHHeckeCore`, `Closure.QRHHecke`); readers' headline theorems from the three frozen statements (`ClosureFamily.lean`, `Closure.QRHFamily`); manifest O-qrh-hecke + the three modules and `@ComparatorChallenges.DirichletSevenEighths`, `@ComparatorChallenges.QuasiRiemannHypothesis`; replay 50469321226 (50468406957 cancelled).
 - O113: leanchecker 4/4 of 50457318739 recorded.
 - Annex LIV: `lib_probe.sh` and `pin_compile.sh` put the build's outside packages on `LEAN_PATH`; PROMPT working note; oldest note moved to PROMPT_NOTES.md.
+- Annex LIV: `stale_verdicts.py` lists STALE WAIT TEXT rows (10); O26 transference lead queued (STATE next step 2).

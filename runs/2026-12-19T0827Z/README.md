@@ -21,6 +21,8 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
 ## Annex LIV
 
 - `lib_probe.sh` and `pin_compile.sh` put every `$ART/packages/*/.lake/build/lib/lean` (a build's outside packages, which `fetch_build.sh` already unpacks and prints) on `LEAN_PATH`. Cause: both scripts used only `$ART/lib/lean`, so every probe or compile against a library that imports outside packages (the three O-qrh lines: PrimeNumberTheoremAnd, rellich-kondrachov) failed; run 0627Z read that failure as a missing dependency and estimated the O1 bridge at 3-5 hours without seeing the library. Experiment: the next run that probes a build with packages gets past the import.
+- `stale_verdicts.py` lists **STALE WAIT TEXT**: a NOT DONE row whose head (before "Earlier:", first 400 characters) says "leanchecker running/pending" or "replay pending/dispatched" while every matched line is PASSED. Cause: O1's head said "leanchecker running; replay pending" for 22 days and O112's "leanchecker pending" for 16; both rows had other open items, so no list named them. First output: 10 rows (O22, O26, O31, O32, O38, O39, O64, O89, O109, O110), queued in STATE. Experiment: the next run corrects them and the list shrinks to rows waiting on real CI.
+- O26 lead found while reading the CLOSURE QUEUE: its three open claims (every reader's same-constant reading) are Chobanyan's transference, provable outright; plan and estimate in STATE next step 2.
 - PROMPT working note: estimate a bridge only after the probe works; the O1 bridge recipe (`IdealChar` + identity theorem on ℂ ∖ {0,1} + `eq_at_one`; the pole from a regularized function). Oldest note moved to `PROMPT_NOTES.md`.
 
 ## Messages

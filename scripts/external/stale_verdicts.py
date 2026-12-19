@@ -18,6 +18,9 @@ How: a row is matched to its manifest lines by the challenge names in backticks 
                   holder re-reads the row and writes DONE (statement level) if nothing else is open.
   WAITING ON CI   statement complete, some matched line RUNNING/NONE: nothing to do but read later.
   RE-DISPATCH     statement complete or replay mentioned, some matched line FAILED or PARTIAL.
+  STALE WAIT TEXT (run 2026-12-19T0827Z) the row's current text (before "Earlier:") says leanchecker running/pending
+                  or replay pending/dispatched while every matched line is PASSED: correct the row (it may be listed
+                  under another heading too).
   CLOSURE QUEUE   (run 2026-12-10T0828Z, annex LIV) NOT DONE, statement not complete, and every matched line
                   PASSED: the proof side is finished and only statement-level items are open (readings not
                   closed, or claims with no Lean statement). These are the next closure rounds (PROMPT working
@@ -85,7 +88,7 @@ def main():
                 heavy.add(ln.split(' | ')[0].strip())
     out = {'CANDIDATE DONE': [], 'WAITING ON CI': [], 'RE-DISPATCH': [],
            'KERNEL MEMORY (do not re-dispatch; validation/kernel_heavy.txt)': [], 'CLOSURE QUEUE': [],
-           'SETTLED, DISCLOSED GAP ONLY': []}
+           'SETTLED, DISCLOSED GAP ONLY': [], 'STALE WAIT TEXT': []}
     for line in open(a.table, encoding='utf-8'):
         if not re.match(r'^\| O\d+ \|', line):
             continue
@@ -101,6 +104,15 @@ def main():
             continue
         stats = {ln: st.get(ln, 'NONE') for ln in lines}
         detail = ', '.join(f'{ln} {s}' for ln, s in stats.items())
+        # Run 2026-12-19T0827Z (annex LIV): a row's CURRENT text (before its first "Earlier:") can still say it waits
+        # on CI long after every matched line PASSED: O1 said "leanchecker running; `QuasiRiemannHypothesis` replay
+        # pending" from 2026-11-27 to 2026-12-19 (all three lines PASSED with leanchecker 4/4 on 2026-11-27), O112
+        # "leanchecker pending" from 2026-12-02 to 2026-12-18. Such rows had other open items, so no list above named
+        # them. Listed apart (a row may also be in another list): re-read the row and correct the wait text.
+        cur = verdict.split('Earlier:')[0][:400]  # the head: older runs' text further on is history
+        if (verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values())
+                and re.search(r'leanchecker (?:running|pending)|replays? (?:pending|dispatched)', cur)):
+            out['STALE WAIT TEXT'].append((row, detail, verdict))
         if any(s in ('FAILED', 'PARTIAL') for s in stats.values()):
             if complete(verdict) or re.search(r'replay', verdict[:400]):
                 bad = [ln for ln, s in stats.items() if s in ('FAILED', 'PARTIAL')]
