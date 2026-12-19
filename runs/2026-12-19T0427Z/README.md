@@ -18,12 +18,12 @@ Bottleneck chosen: STATE step 5's O130 lead (`BridgeA_Boundary`, open since 2026
    - `visual_distance_le`, `preDist_le_twice_visual_distance`, `tendsto_decay`, `product2_ray_sum`, `product2_prefix`: reader A's neighbourhoods and metric balls are mutually cofinal (`visual_eq`);
    - `TopologicalSpace.nhds_mkOfNhds` identifies reader A's topology with the transported one (`topo_eq`).
 
-   **`closure_A_reading_main`**: reader A's Theorem 1.1 outright. Replay **50445169959 PASSED** (match, axioms, nanoda), `COVERAGE 2/10` (was 1/10); leanchecker shards running at the time of writing (CI section).
+   **`closure_A_reading_main`**: reader A's Theorem 1.1 outright. Replay **50445169959 PASSED** (match, axioms, nanoda, leanchecker 4/4), `COVERAGE 2/10` (was 1/10).
 2. **Torsion-free corollary, readers A and B, closed outright.** The 2026-12-03 closure filed both as needing "covering-space theory: Mathlib has `IsCoveringMap` but not the deck-group/π₁ identification". Mathlib at OpenAI's pin has it: `Topology.IsQuotientMap.isQuotientCoveringMap_of_properlyDiscontinuousSMul` and `IsQuotientCoveringMap.fundamentalGroupEquiv` (`π₁(X) ≃* Gᵐᵒᵖ` for a simply connected cover, `Mathlib/Topology/Homotopy/Lifting.lean`).
    - `TorsionFreeA.lean` (`Closure.CannonTFA`): `quotient_package` (general: a free, proper, cocompact action by homeomorphisms on the upper half-space gives a compact quotient, a covering map with orbit fibres and `π₁ ≅ G`; `H³` convex, hence contractible); **`closure_A_reading_cor_torsion_free`**. About 15 minutes.
    - `TorsionFreeB.lean` (`Closure.CannonTFB`): `quotient_package_B` (reader B's orbit setoid is Mathlib's `orbitRel`; Hausdorff by `t2Space_of_properlyDiscontinuousSMul_of_t2Space`, second countable by `ContinuousConstSMul.secondCountableTopology`, charts: a ball of `H³` inside a sheet of the covering, homeomorphic to `ℝ³` by `OpenPartialHomeomorph.univBall`); **`closure_B_readingCorollaryTorsionFree`**. Reader B's bridges of 2026-12-03 copied verbatim (the challenge and the library cannot be imported together). About 15 minutes.
 
-   All three modules compiled at the pin against the O-cannon artifact with standard axioms. Manifest line O-cannon + `Closure.CannonA2`, `Closure.CannonTFA`, `Closure.CannonTFB`; replay **50445807089** (all three; expected COVERAGE 4/10).
+   All three modules compiled at the pin against the O-cannon artifact with standard axioms. Manifest line O-cannon + `Closure.CannonA2`, `Closure.CannonTFA`, `Closure.CannonTFB`; replay **50445807089 PASSED** (all three; COVERAGE 4/10, leanchecker 4/4).
 3. **Library searches recorded for O130**: `lib_probe.sh -s 'irtual Agol Wise esidual Special pecial urfaceGroup orsion Manifold'` on the O-cannon build: no declaration, so the virtual-structure corollary has no Lean statement in the release. `lib_hedge_scan.sh OAI.Geometry.Cannon.Main`: no hedge names.
 
 ## O130: what stays open
@@ -32,11 +32,11 @@ Theorem 1.1: readers A and B closed outright; reader C's reading proved equivale
 
 ## Annex LIV
 
-- **`lacks_queue.py` now also scans the closure modules of NOT DONE rows** (manifest lines named in the row): both O130 links rested on "not in Mathlib" sentences written in the closure module's docstring, and both closed in this run from OpenAI's library and the pin's Mathlib. The scan lists 26 such modules (e.g. O45's "lifting homotopy groups through covering maps", O122's "uniqueness of the d-regular tree", O134's excluded-minor theorem). Added patterns "Mathlib has neither", "nothing in Mathlib". Experiment: a later run takes one listed module clause, greps the pin's Mathlib and `lib_probe.sh -t` the release, and records the result next to the clause.
+- **`lacks_queue.py` now also scans the closure modules of NOT DONE rows** (manifest lines named in the row): both O130 links rested on "not in Mathlib" sentences written in the closure module's docstring, and both closed in this run from OpenAI's library and the pin's Mathlib. The scan lists 26 such modules (e.g. O45's "lifting homotopy groups through covering maps", O122's "uniqueness of the d-regular tree", O134's excluded-minor theorem). Added patterns "Mathlib has neither", "nothing in Mathlib". Experiment: a later run takes one listed module clause, greps the pin's Mathlib and `lib_probe.sh -t` the release, and records the result next to the clause. First data (this run, pin grep only): O171's "no p-adic logarithm on ℂ_[p]" stands (`Mathlib/NumberTheory/Padics/Complex.lean` defines `ℂ_[p]`, no logarithm); O137's "no multi-marginal transport" stands (no coupling or transport file); O45's "lifting homotopy groups through covering maps" is half wrong at the pin (`Homotopy/Lifting.lean` lifts maps from simply connected, locally path-connected domains, so a cube map lifts), but "contractible ⇒ the n-th homotopy groups vanish rel boundary" is absent (no homotopy invariance of `HomotopyGroup`): estimated several hundred lines, not started.
 - Previous experiment (`hyp_use.py`, run 0227Z): not exercised this run (no library hypothesis was called too strong).
 - PROMPT working note added (pin environment from a stub; Mathlib's covering-space π₁ at the pin; Lean traps of this run).
 
 ## CI
 
-- 50445169959 (O-cannon + `Closure.CannonA2`): replay PASSED (match, standard axioms, nanoda), COVERAGE 2/10; leanchecker 4 shards running.
-- 50445807089 (O-cannon + all three modules): running.
+- 50445169959 (O-cannon + `Closure.CannonA2`): replay PASSED (match, standard axioms, nanoda), COVERAGE 2/10; leanchecker 4/4 PASSED.
+- 50445807089 (O-cannon + all three modules): replay PASSED (match, standard axioms, nanoda OK), **COVERAGE 4/10** (closed: A `reading_main`, A `reading_cor_torsion_free`, B `readingTheorem1_1`, B `readingCorollaryTorsionFree`); **leanchecker 4/4 PASSED**. Every closed claim is on two kernels.
