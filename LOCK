@@ -1,0 +1,1 @@
+Run 2026-12-19T2227Z (scheduled), lock holder from 22:40Z (no lock held at start; 2027Z released). Plan: done_audit --recent to the end, replay_status, O140 ReaderC.reading_unique_solution (trace fact), O14 when 50512207359 finishes. Remove at end.
