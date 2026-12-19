@@ -23,6 +23,8 @@ Report per row: verdict head, lines, status, coverage as CI printed it. Flags (f
   DONE-NOGATE    the row says DONE and no line of the family printed a Lean gate line (pre-gate text verdict only):
                  needs a COVERAGE_ONLY re-check (dispatch.sh) before the row can stand
   DONE-NOTPASSED the row says DONE but some matched line's latest replay is not PASSED
+  DONE-NOEXCERPT the row says DONE but excerpt_gap.py never compared its readers' excerpt with the whole introduction
+                 (run 2026-12-19T1827Z; excerpt_audit.py): it counts as NOT DONE in any total until that check runs
   NOTDONE-NOGATE the row says NOT DONE, every matched line is PASSED and no line with readings printed a Lean gate
                  line (run 2026-12-17T1627Z, annex LIV): its hand-written open items were never checked per claim; the
                  audit prints the COVERAGE_ONLY dispatch for those lines. 51 of the 68 CLOSURE QUEUE rows were in this
@@ -272,7 +274,16 @@ def main():
     by_chal, readings = read_manifest('validation/external_replays.txt')
     ROWMAP.update(read_row_claims())
     print(f'per-row claim map: {len(ROWMAP)} rows (validation/ROW_CLAIMS.txt)')
-    flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'NOTDONE-BUT-CI': [], 'NOTDONE-NOGATE': []}
+    flags = {'DONE-OPEN': [], 'DONE-NOGATE': [], 'DONE-NOTPASSED': [], 'DONE-NOEXCERPT': [], 'NOTDONE-BUT-CI': [],
+             'NOTDONE-NOGATE': []}
+    # Run 2026-12-19T1827Z (annex LIV): the coverage policy counts every numbered statement of the introduction
+    # (what excerpt_gap.py lists); excerpt_audit.py lists DONE rows whose excerpt was never compared with it.
+    try:
+        import excerpt_audit as ea
+        excerpt_checked = set(ea.checked_families())
+    except Exception as e:  # loud, not silent: the flag below is then not computed
+        print(f'WARNING: excerpt_audit unavailable ({e}); DONE-NOEXCERPT not computed')
+        excerpt_checked = None
     nogate_lines = []
     names = {}  # every challenge named on any line of the row's number (the index table names more)
     for row in open('validation/EXTERNAL_O.md', encoding='utf-8'):
@@ -365,6 +376,8 @@ def main():
             flags['DONE-NOGATE'].append(rid)
         if done and not allpassed:
             flags['DONE-NOTPASSED'].append(rid)
+        if done and excerpt_checked is not None and rid not in excerpt_checked:
+            flags['DONE-NOEXCERPT'].append(rid)
         if not done and allpassed and (still is not None and not still or still is None and allok):
             flags['NOTDONE-BUT-CI'].append(rid)
         if not done and allpassed and still is None and any(readings.get(ln) for ln in lines):
