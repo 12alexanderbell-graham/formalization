@@ -2027,3 +2027,4 @@
 - O14: 50512207359 coverage timed out while building (FixedBase not built); re-dispatched 50548629205. O113 non-vacuity scoped (run README item 5).
 - `done_audit.py --recent` to the end (`runs/2026-12-19T2227Z/audit/done_audit.txt`); `validation/EXTERNAL_REPLAY_STATUS.md` regenerated.
 - Row O140 of `validation/EXTERNAL_O.md`; `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
+- CI read: 50552479111 (O-elasticity) PASSED, COVERAGE 8/10, leanchecker 4/4: every O140 reading claim decided in Lean (8 closed, 2 refuted).
