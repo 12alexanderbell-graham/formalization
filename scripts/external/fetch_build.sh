@@ -40,7 +40,12 @@ for page in 0 1 2 3; do
       free=$(df -B1 --output=avail "$(dirname "$DEST")" | tail -1)
       echo "artifact size $((size / 1000000)) MB zipped; free here $((free / 1000000)) MB"
       gh api "repos/$repo/actions/artifacts/$art/zip" > "$tmp"
-      if unzip -l "$tmp" | grep -q ' ext-build\.tar$'; then
+      # Run 2026-12-19T0827Z (annex LIV): this test was `unzip -l "$tmp" | grep -q ' ext-build\.tar$'`; under
+      # `set -o pipefail`, `grep -q` exits at its match and unzip may die of SIGPIPE before printing its footer, so the
+      # test failed at random: the O-steinitz artifact (23 MB) went to the plain-unzip branch, `lib/lean` stayed empty,
+      # and the script printed "0 oleans" with exit 0. Compare the entry list without a pipe.
+      entries=$'\n'"$(unzip -Z1 "$tmp")"$'\n'
+      if [[ "$entries" == *$'\n'ext-build.tar$'\n'* ]]; then
         # Run 2026-12-09T0428Z: artifacts made after that run hold ext-build.tar (.lake/build plus the outside
         # packages' builds); unpack it so $DEST is the build directory as before, packages under $DEST/packages/.
         unzip -p "$tmp" ext-build.tar | tar -x -C "$DEST" --exclude='.lake/build/ir' --exclude='.lake/packages/*/.lake/build/ir' \
@@ -55,7 +60,9 @@ for page in 0 1 2 3; do
         [ -d "$DEST/.lake/packages" ] && mv "$DEST/.lake/packages" "$DEST/packages"; rmdir "$DEST/.lake" 2>/dev/null || true
         for pkd in "$DEST"/packages/*/.lake/build/lib/lean; do [ -d "$pkd" ] && echo "outside package build: LEAN_PATH entry $pkd"; done
       fi
-      echo "build ready: LEAN_PATH entry $DEST/lib/lean ($(find "$DEST/lib/lean" -name '*.olean' | wc -l) oleans)"
+      n=$(find "$DEST/lib/lean" -name '*.olean' 2>/dev/null | wc -l)
+      if [ "$n" -eq 0 ]; then echo "no .olean under $DEST/lib/lean after unpacking artifact $art: not a build (fail loudly)" >&2; exit 5; fi
+      echo "build ready: LEAN_PATH entry $DEST/lib/lean ($n oleans)"
       exit 0
     fi
   done
