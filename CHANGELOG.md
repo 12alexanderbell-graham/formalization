@@ -2020,3 +2020,10 @@
 - Rows O140, O58 of `validation/EXTERNAL_O.md`.
 - Annex LIV: `tool_index.py` + `validation/TOOLS_EXTRA.txt`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
 - CI read: 50537408179 (O-elasticity) PASSED, leanchecker 4/4; 50539207659 (O-finitistic, O-finitistic-asym) PASSED, leanchecker 4/4 each: **O58 DONE (statement level)** (excerpt check pending); 50538400546 failed as expected (sorry'd C').
+
+## 2026-12-19, run 2026-12-19T2227Z
+- General tool: `runs/2026-12-19T2227Z/O/elasticityC/H10Density.lean`, `H10Local.lean`, `H10Assemble.lean` (`H10Density.density_smooth`: density of C_c^∞(Ω) in the fields vanishing off a smooth bounded Ω whose zero extension is H¹(ℝ³); `local_inward`, `piece_approx`, `tendsto_T`, `tendsto_translate`, `wg_mul`, `grad_conv`).
+- O140 reader C: `reading_unique_solution` closed outright (`runs/2026-12-19T2227Z/O/elasticityC/CUnique.lean`, `closure_C_unique`; `densityC`, `trace_zero`, `coerc`, `korn_pair`, `weakSol_eq_zero`); manifest O-elasticity gains the four modules; replay 50552479111.
+- O14: 50512207359 coverage timed out while building (FixedBase not built); re-dispatched 50548629205. O113 non-vacuity scoped (run README item 5).
+- `done_audit.py --recent` to the end (`runs/2026-12-19T2227Z/audit/done_audit.txt`); `validation/EXTERNAL_REPLAY_STATUS.md` regenerated.
+- Row O140 of `validation/EXTERNAL_O.md`; `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.

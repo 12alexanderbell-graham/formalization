@@ -954,3 +954,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-19T2027Z/O/finitistic/PdBridge.lean` (`Closure.FinPdBridge`): `res_iff`, `pdProj_le_iff`, `pdProj_lt_top_iff`.
 - `runs/2026-12-19T2027Z/O/finitistic/FreeRes.lean` (`Closure.FinFreeRes`): `split_of_projective`, `finsuppProdSplit`, `free_res_one`, `free_of_pd`, `pdProj_le_pdFree`, `pdFree_lt_top_iff`.
 - `runs/2026-12-19T2027Z/O/finitistic/CPrimeCor.lean` (`Closure.FinCPrimeCor`): `closure_CPrime_cor`; `CThm.lean` (`Closure.FinCThm`): `closure_C_thm`.
+
+## Zero-trace density and reader C's uniqueness (run 2026-12-19T2227Z)
+
+- `runs/2026-12-19T2227Z/O/elasticityC/H10Density.lean` (`Closure.ElasticityH10Density`): `WG`, `wg_of_indicator`, `grad_conv`, `T`, `contDiff_T`, `fderiv_T`, `T_eq_zero`, `tendsto_translate`, `tendsto_T`, `wg_mul`.
+- `runs/2026-12-19T2227Z/O/elasticityC/H10Local.lean` (`Closure.ElasticityH10Local`): `local_inward`, `bumpR`, `support_T_subset`, `piece_approx`.
+- `runs/2026-12-19T2227Z/O/elasticityC/H10Assemble.lean` (`Closure.ElasticityH10Assemble`): `LocalDefining`, `memLp_mul_of_cont`, `density_smooth`.
+- `runs/2026-12-19T2227Z/O/elasticityC/CUnique.lean` (`Closure.ElasticityCUnique`): `densityC`, `weakSol_zero`, `trace_zero`, `coerc_core`, `coerc`, `korn_pair`, `bil_self_zero`, `strain_zero`, `weakSol_eq_zero`, `closure_C_unique`.
