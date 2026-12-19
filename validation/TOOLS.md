@@ -66,3 +66,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-19T2027Z/O/elasticityC/RefuteC.lean` | Test fields are dense (gradient L² norm) among fields whose zero extension has a weak gradient on ℝ³, on the unit ball (`density`, mollify + dilate by t > 1); O | ElasticityRefuteC |
 | `runs/2026-12-19T2027Z/O/finitistic/FreeRes.lean` | Free resolutions of modules of finite projective dimension (O58 reader C, run 2026-12-19T2027Z; general tool) | TargetO.FinFreeRes |
 | `runs/2026-12-19T2027Z/O/finitistic/PdBridge.lean` | Projective resolutions of modules in `Type` versus Mathlib's Ext-based projective dimension | TargetO.FinPdBridge |
+| `runs/2026-12-19T2227Z/O/elasticityC/CUnique.lean` | Korn's identity ∫ ∂ᵥa ∂_w b = ∫ ∂_w a ∂ᵥb for C_c^∞ functions (`korn_pair`); pointwise coercivity of isotropic elasticity energy under μ > 0, 3λ + 2μ > 0 (`coer | ElasticityCUnique |
+| `runs/2026-12-19T2227Z/O/elasticityC/H10Assemble.lean` | Density of C_c^∞(Ω) in the H¹(ℝ³) fields vanishing off an open bounded Ω with local C^∞ defining functions at its boundary (`H10Density.density_smooth`: values  | H10Density |
+| `runs/2026-12-19T2227Z/O/elasticityC/H10Density.lean` | Translate-and-mollify approximation on `ℝ³` (run 2026-12-19T2227Z, O140 toward reader C's `reading_unique_solution`) | H10Density |
+| `runs/2026-12-19T2227Z/O/elasticityC/H10Local.lean` | Inward translation at a boundary point given by a local defining function (`local_inward`) and translate-and-mollify approximation of one localized H¹ piece (`p | H10Density |
