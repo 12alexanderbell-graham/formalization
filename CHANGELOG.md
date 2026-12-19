@@ -2005,3 +2005,4 @@
 - COVERAGE_ONLY 50512207359 for O-sunflower and O-mub (their builds timed out before the solution module).
 - PROMPT working note; oldest note moved to PROMPT_NOTES.md.
 - O44: `runs/2026-12-19T1627Z/O/seymour/TriangleIn.lean` (`Closure.SeymourTriangleIn`), referee `O/seymour/referee/REFEREE_IN.md`, two `validation/ADJUDICATED.txt` lines, manifest O-seymour + the module; replay dispatched.
+- Annex LIV: `done_audit.py` counts an ADJUDICATED claim only after a replay of a line carrying its closure module PASSED in a run newer than the module's manifest commit (`replayed_since`). `validation/ROW_CLAIMS.txt`: O105. Re-dispatched O-vc-harda (50516503536).

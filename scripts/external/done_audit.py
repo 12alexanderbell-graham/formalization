@@ -131,6 +131,29 @@ def refuted_claims(lines):
     return out
 
 
+_ADDED, _CREATED = {}, {}
+
+
+def replayed_since(line, module, st):
+    """True iff `line`'s latest replay PASSED in a run created after the first commit putting `module=` on the manifest."""
+    s0, run = st.get(line, ('NONE', None))
+    if s0 != 'PASSED' or not run:
+        return False
+    if module not in _ADDED:
+        r = subprocess.run(['git', 'log', '--format=%cI', '-S', module + '=', '--', 'validation/external_replays.txt'],
+                           capture_output=True, text=True, cwd=ROOT)
+        ts = [t for t in r.stdout.split() if t]
+        _ADDED[module] = ts[-1] if ts else None
+    if run not in _CREATED:
+        js = gh(f'repos/{REPO}/actions/runs/{run}')
+        _CREATED[run] = json.loads(js)['created_at'] if js else None
+    a, c = _ADDED[module], _CREATED[run]
+    if not a or not c:
+        return False
+    from datetime import datetime
+    return datetime.fromisoformat(c.replace('Z', '+00:00')) > datetime.fromisoformat(a)
+
+
 def gh(path):
     r = subprocess.run(['gh', 'api', path], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
@@ -307,8 +330,17 @@ def main():
             # rule (PROMPT, item 2) is adjudication by a referee who sees only the source and the readings; its record
             # is validation/ADJUDICATED.txt. A claim listed there counts as settled only if the referee file exists and
             # the corrected reading's closure module is an extra module of one of the family's manifest lines.
+            # Run 2026-12-19T1627Z (annex LIV): listing the module on the manifest is not compiling it. O44's corrected
+            # closure counted as settled the moment it was added to O-seymour, while that line's latest PASSED replay
+            # (2026-11-27) predated the module. Require a line carrying the module whose latest replay PASSED in a run
+            # created after the commit that put the module on the manifest.
             adj = {x: v for x, v in ADJ.get(rid, {}).items() if x in opn - els - ref and
-                   os.path.exists(os.path.join(ROOT, v[0])) and any(v[1] in EXTRAS.get(l2, []) for l2 in lines)}
+                   os.path.exists(os.path.join(ROOT, v[0])) and
+                   any(v[1] in EXTRAS.get(l2, []) and replayed_since(l2, v[1], st) for l2 in lines)}
+            pend = {x: v for x, v in ADJ.get(rid, {}).items() if x in opn - els - ref - set(adj)}
+            if pend:
+                info.append('  ADJUDICATED, closure not yet replayed (still open): ' + '; '.join(
+                    f'{x} ({v[1]})' for x, v in sorted(pend.items())))
             still = opn - els - ref - set(adj)
             info.append(f'FAMILY Lean gate (union over lines) {len(closed)}/{len(claims)}; open: {" ".join(sorted(opn))}')
             if els:
