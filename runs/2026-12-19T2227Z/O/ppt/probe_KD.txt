@@ -1,0 +1,197 @@
+def OAI.ZeroKey.distillableSecretKey.{u} : {a b : ℕ} →
+  [Nonempty (Fin a)] →
+    [Nonempty (Fin b)] → (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) → OAI.ZeroKey.Density R → ENNReal :=
+fun {a b} [Nonempty (Fin a)] [Nonempty (Fin b)] R hR => sSup {r | r = 0 ∨ ∃ s, s.Secure ∧ r = s.lowerRate}
+structure OAI.ZeroKey.CompletedKeyScheme.{u} {a b : ℕ} [Nonempty (Fin a)] [Nonempty (Fin b)]
+  (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (hR : OAI.ZeroKey.Density R) : Type (u + 1)
+number of parameters: 6
+fields:
+  OAI.ZeroKey.CompletedKeyScheme.length : ℕ → ℕ
+  OAI.ZeroKey.CompletedKeyScheme.trial : (k : ℕ) →
+      OAI.ZeroKey.CompletedKeyTrial (OAI.ZeroKey.positiveCopies R k) ⋯ (self.length k)
+constructor:
+  OAI.ZeroKey.CompletedKeyScheme.mk.{u} {a b : ℕ} [Nonempty (Fin a)] [Nonempty (Fin b)]
+    {R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ} {hR : OAI.ZeroKey.Density R} (length : ℕ → ℕ)
+    (trial : (k : ℕ) → OAI.ZeroKey.CompletedKeyTrial (OAI.ZeroKey.positiveCopies R k) ⋯ (length k)) :
+    OAI.ZeroKey.CompletedKeyScheme R hR
+structure OAI.ZeroKey.CompletedKeyTrial.{u} {a b : ℕ} [Nonempty (Fin a)] [Nonempty (Fin b)]
+  (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (hR : OAI.ZeroKey.Density R) (ell : ℕ) : Type (u + 1)
+number of parameters: 7
+fields:
+  OAI.ZeroKey.CompletedKeyTrial.messages : OAI.ZeroKey.ClassicalRecordSpace
+  OAI.ZeroKey.CompletedKeyTrial.eveDim : ℕ
+  OAI.ZeroKey.CompletedKeyTrial.purification : Matrix (Fin a × Fin b) (Fin self.eveDim) ℂ
+  OAI.ZeroKey.CompletedKeyTrial.prepares : self.purification * self.purification.conjTranspose = R
+  OAI.ZeroKey.CompletedKeyTrial.referenceMeasure : MeasureTheory.Measure (ℕ → self.messages.Carrier)
+  OAI.ZeroKey.CompletedKeyTrial.sigmaFinite : MeasureTheory.SigmaFinite self.referenceMeasure
+  OAI.ZeroKey.CompletedKeyTrial.actual : OAI.ZeroKey.KeyDensity self.referenceMeasure (OAI.ZeroKey.KeyWord ell)
+      (Fin self.eveDim)
+  OAI.ZeroKey.CompletedKeyTrial.completed : OAI.ZeroKey.IsCompletedKeyOutput R hR self.purification ⋯ self.messages
+      self.referenceMeasure self.actual
+  OAI.ZeroKey.CompletedKeyTrial.ideal : OAI.ZeroKey.EveDensity self.referenceMeasure (Fin self.eveDim)
+constructor:
+  OAI.ZeroKey.CompletedKeyTrial.mk.{u} {a b : ℕ} [Nonempty (Fin a)] [Nonempty (Fin b)]
+    {R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ} {hR : OAI.ZeroKey.Density R} {ell : ℕ}
+    (messages : OAI.ZeroKey.ClassicalRecordSpace) (eveDim : ℕ) (purification : Matrix (Fin a × Fin b) (Fin eveDim) ℂ)
+    (prepares : purification * purification.conjTranspose = R)
+    (referenceMeasure : MeasureTheory.Measure (ℕ → messages.Carrier))
+    (sigmaFinite : MeasureTheory.SigmaFinite referenceMeasure)
+    (actual : OAI.ZeroKey.KeyDensity referenceMeasure (OAI.ZeroKey.KeyWord ell) (Fin eveDim))
+    (completed : OAI.ZeroKey.IsCompletedKeyOutput R hR purification prepares messages referenceMeasure actual)
+    (ideal : OAI.ZeroKey.EveDensity referenceMeasure (Fin eveDim)) : OAI.ZeroKey.CompletedKeyTrial R hR ell
+def OAI.ZeroKey.IsCompletedKeyOutput.{u} : {a b ell e : ℕ} →
+  [Nonempty (Fin a)] →
+    [Nonempty (Fin b)] →
+      (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) →
+        OAI.ZeroKey.Density R →
+          (P : Matrix (Fin a × Fin b) (Fin e) ℂ) →
+            P * P.conjTranspose = R →
+              (messages : OAI.ZeroKey.ClassicalRecordSpace) →
+                (ν : MeasureTheory.Measure (ℕ → messages.Carrier)) →
+                  [MeasureTheory.SigmaFinite ν] → OAI.ZeroKey.KeyDensity ν (OAI.ZeroKey.KeyWord ell) (Fin e) → Prop :=
+fun {a b ell e} [Nonempty (Fin a)] [Nonempty (Fin b)] R _hR P _hP messages ν [MeasureTheory.SigmaFinite ν] τ =>
+  ∃ p,
+    ∃ (_ : ∀ (j : ℕ), (p j).discussion.transcriptLaw.AbsolutelyContinuous ν),
+      Filter.Tendsto
+        (fun j =>
+          OAI.ZeroKey.cqDistance
+            (fun a_1 b_1 =>
+              OAI.ZeroKey.positiveEntryDensity
+                (OAI.ZeroKey.publicPurifiedEntries (p j).discussion.probeLaw (p j).discussion.sampler.publicRecord
+                  (p j).protocol.completeReference P a_1 b_1)
+                ν)
+            τ.block ν)
+        Filter.atTop (nhds 0)
+structure OAI.ZeroKey.KeyDensity.{v11165_0, v11171_0, v11171_1} {Ω : Type v11165_0} [inst11165_0 : MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) (K : Type v11171_0) (ι : Type v11171_1) [Fintype K] [Fintype ι] [DecidableEq ι] :
+  Type (max (max v11165_0 v11171_0) v11171_1)
+number of parameters: 8
+fields:
+  OAI.ZeroKey.KeyDensity.block : K → K → Ω → Matrix ι ι ℂ
+  OAI.ZeroKey.KeyDensity.measurable : ∀ (a b : K), Measurable (self.block a b)
+  OAI.ZeroKey.KeyDensity.positive : ∀ (a b : K) (t : Ω), (self.block a b t).PosSemidef
+  OAI.ZeroKey.KeyDensity.integrable : ∀ (a b : K), MeasureTheory.Integrable (fun t => (self.block a b t).trace.re) μ
+  OAI.ZeroKey.KeyDensity.normalized : ∑ a, ∑ b, ∫ (t : Ω), (self.block a b t).trace.re ∂μ = 1
+constructor:
+  OAI.ZeroKey.KeyDensity.mk.{v11165_0, v11171_0, v11171_1} {Ω : Type v11165_0} [inst11165_0 : MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} {K : Type v11171_0} {ι : Type v11171_1} [Fintype K] [Fintype ι] [DecidableEq ι]
+    (block : K → K → Ω → Matrix ι ι ℂ) (measurable : ∀ (a b : K), Measurable (block a b))
+    (positive : ∀ (a b : K) (t : Ω), (block a b t).PosSemidef)
+    (integrable : ∀ (a b : K), MeasureTheory.Integrable (fun t => (block a b t).trace.re) μ)
+    (normalized : ∑ a, ∑ b, ∫ (t : Ω), (block a b t).trace.re ∂μ = 1) : OAI.ZeroKey.KeyDensity μ K ι
+structure OAI.ZeroKey.EveDensity.{v11165_0, v11179_0} {Ω : Type v11165_0} [inst11165_0 : MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) (ι : Type v11179_0) [Fintype ι] [DecidableEq ι] : Type (max v11165_0 v11179_0)
+number of parameters: 6
+fields:
+  OAI.ZeroKey.EveDensity.block : Ω → Matrix ι ι ℂ
+  OAI.ZeroKey.EveDensity.measurable : Measurable self.block
+  OAI.ZeroKey.EveDensity.positive : ∀ (t : Ω), (self.block t).PosSemidef
+  OAI.ZeroKey.EveDensity.integrable : MeasureTheory.Integrable (fun t => (self.block t).trace.re) μ
+  OAI.ZeroKey.EveDensity.normalized : ∫ (t : Ω), (self.block t).trace.re ∂μ = 1
+constructor:
+  OAI.ZeroKey.EveDensity.mk.{v11165_0, v11179_0} {Ω : Type v11165_0} [inst11165_0 : MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} {ι : Type v11179_0} [Fintype ι] [DecidableEq ι] (block : Ω → Matrix ι ι ℂ)
+    (measurable : Measurable block) (positive : ∀ (t : Ω), (block t).PosSemidef)
+    (integrable : MeasureTheory.Integrable (fun t => (block t).trace.re) μ)
+    (normalized : ∫ (t : Ω), (block t).trace.re ∂μ = 1) : OAI.ZeroKey.EveDensity μ ι
+def OAI.ZeroKey.KeyDensity.idealError.{v11165_0, v11165_1, v11165_2} : {Ω : Type v11165_0} →
+  {ι : Type v11165_1} →
+    {K : Type v11165_2} →
+      [inst11165_0 : MeasurableSpace Ω] →
+        [inst11165_1 : Fintype ι] →
+          [inst11165_2 : DecidableEq ι] →
+            [inst11165_3 : Fintype K] →
+              [inst11165_4 : DecidableEq K] →
+                {μ : MeasureTheory.Measure Ω} → OAI.ZeroKey.KeyDensity μ K ι → OAI.ZeroKey.EveDensity μ ι → ℝ :=
+fun {Ω} {ι} {K} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι] [Fintype K] [DecidableEq K] {μ} τ sigma =>
+  OAI.ZeroKey.cqDistance τ.block (fun a b t => OAI.ZeroKey.idealFiniteBlocks (sigma.block t) a b) μ
+def OAI.ZeroKey.cqDistance.{v9682_0, v9682_1, v9682_2} : {Ω : Type v9682_0} →
+  {ι : Type v9682_1} →
+    {K : Type v9682_2} →
+      [inst9682_0 : MeasurableSpace Ω] →
+        [inst9682_1 : Fintype ι] →
+          [inst9682_2 : DecidableEq ι] →
+            [inst9682_3 : Fintype K] →
+              (K → K → Ω → Matrix ι ι ℂ) → (K → K → Ω → Matrix ι ι ℂ) → MeasureTheory.Measure Ω → ℝ :=
+fun {Ω} {ι} {K} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι] [Fintype K] W V μ =>
+  ∑ a, ∑ b, ∫ (t : Ω), OAI.ZeroKey.traceNorm (W a b t - V a b t) ∂μ
+def OAI.ZeroKey.positiveEntryDensity.{v10089_0, u_1} : {ι : Type v10089_0} →
+  {Ω : Type u_1} →
+    [inst : MeasurableSpace Ω] →
+      (ι → ι → MeasureTheory.ComplexMeasure Ω) → MeasureTheory.Measure Ω → Ω → Matrix ι ι ℂ :=
+fun {ι} {Ω} [MeasurableSpace Ω] W μ t =>
+  have D := fun i j => (W i j).rnDeriv μ t;
+  if D.PosSemidef then D else 0
+def OAI.ZeroKey.publicPurifiedEntries.{v10089_0, v10089_1, u_1, u_2, u_3} : {ι : Type v10089_0} →
+  {κ : Type v10089_1} →
+    [inst10089_0 : Fintype ι] →
+      {Ω : Type u_1} →
+        {T : Type u_2} →
+          {K : Type u_3} →
+            [inst : MeasurableSpace Ω] →
+              [inst_1 : MeasurableSpace T] →
+                MeasureTheory.Measure Ω →
+                  (Ω → T) →
+                    (K → K → Ω → Matrix ι ι ℂ) → Matrix ι κ ℂ → K → K → κ → κ → MeasureTheory.ComplexMeasure T :=
+fun {ι} {κ} [Fintype ι] {Ω} {T} {K} [MeasurableSpace Ω] [MeasurableSpace T] μ record W P a b x y =>
+  ∑ i,
+    ∑ j,
+      (OAI.ZeroKey.purificationFilter P x i * star (OAI.ZeroKey.purificationFilter P y j)) •
+        (μ.withDensityᵥ fun ω => W a b ω i j).map record
+structure OAI.ZeroKey.Discussion.{v8064_0, v8064_1} (O : Type v8064_0) (M : Type v8064_1) [MeasurableSpace O]
+  [MeasurableSpace M] : Type (max v8064_0 v8064_1)
+number of parameters: 4
+fields:
+  OAI.ZeroKey.Discussion.alice : (n : ℕ) → (Fin n → M) → Bool
+  OAI.ZeroKey.Discussion.alice_measurable : ∀ (n : ℕ), Measurable (self.alice n)
+  OAI.ZeroKey.Discussion.kernelA : (n : ℕ) → ProbabilityTheory.Kernel (OAI.UnrestrictedQuantum.LocalHistory O M n) O
+  OAI.ZeroKey.Discussion.kernelB : (n : ℕ) → ProbabilityTheory.Kernel (OAI.UnrestrictedQuantum.LocalHistory O M n) O
+  OAI.ZeroKey.Discussion.markovA : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (self.kernelA n)
+  OAI.ZeroKey.Discussion.markovB : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (self.kernelB n)
+  OAI.ZeroKey.Discussion.sendA : (n : ℕ) → OAI.UnrestrictedQuantum.LocalHistory O M n × O → M
+  OAI.ZeroKey.Discussion.sendB : (n : ℕ) → OAI.UnrestrictedQuantum.LocalHistory O M n × O → M
+  OAI.ZeroKey.Discussion.sendA_measurable : ∀ (n : ℕ), Measurable (self.sendA n)
+  OAI.ZeroKey.Discussion.sendB_measurable : ∀ (n : ℕ), Measurable (self.sendB n)
+constructor:
+  OAI.ZeroKey.Discussion.mk.{v8064_0, v8064_1} {O : Type v8064_0} {M : Type v8064_1} [MeasurableSpace O]
+    [MeasurableSpace M] (alice : (n : ℕ) → (Fin n → M) → Bool) (alice_measurable : ∀ (n : ℕ), Measurable (alice n))
+    (kernelA kernelB : (n : ℕ) → ProbabilityTheory.Kernel (OAI.UnrestrictedQuantum.LocalHistory O M n) O)
+    (markovA : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (kernelA n))
+    (markovB : ∀ (n : ℕ), ProbabilityTheory.IsMarkovKernel (kernelB n))
+    (sendA sendB : (n : ℕ) → OAI.UnrestrictedQuantum.LocalHistory O M n × O → M)
+    (sendA_measurable : ∀ (n : ℕ), Measurable (sendA n)) (sendB_measurable : ∀ (n : ℕ), Measurable (sendB n)) :
+    OAI.ZeroKey.Discussion O M
+structure OAI.ZeroKey.ClassicalRecordSpace.{u} : Type (u + 1)
+number of parameters: 0
+fields:
+  OAI.ZeroKey.ClassicalRecordSpace.Carrier : Type u
+  OAI.ZeroKey.ClassicalRecordSpace.measurableSpace : MeasurableSpace self.Carrier
+  OAI.ZeroKey.ClassicalRecordSpace.standardBorel : StandardBorelSpace self.Carrier
+  OAI.ZeroKey.ClassicalRecordSpace.nonempty : Nonempty self.Carrier
+constructor:
+  OAI.ZeroKey.ClassicalRecordSpace.mk.{u} (Carrier : Type u) (measurableSpace : MeasurableSpace Carrier)
+    (standardBorel : StandardBorelSpace Carrier) (nonempty : Nonempty Carrier) : OAI.ZeroKey.ClassicalRecordSpace
+@[reducible] def OAI.ZeroKey.KeyWord._f : (x : ℕ) → Nat.below x → Type :=
+fun x f =>
+  (match (motive := (x : ℕ) → Nat.below x → Type) x with
+    | 0 => fun x => Unit
+    | n.succ => fun x => Bool × x.1)
+    f
+@[reducible] def OAI.ZeroKey.positiveCopies._f : {a b : ℕ} →
+  Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ →
+    (x : ℕ) →
+      Nat.below x →
+        Matrix (Fin (OAI.ZeroKey.copyDim a x) × Fin (OAI.ZeroKey.copyDim b x))
+          (Fin (OAI.ZeroKey.copyDim a x) × Fin (OAI.ZeroKey.copyDim b x)) ℂ :=
+fun {a b} R x f =>
+  (match (motive :=
+      (x : ℕ) →
+        Nat.below x →
+          Matrix (Fin (OAI.ZeroKey.copyDim a x) × Fin (OAI.ZeroKey.copyDim b x))
+            (Fin (OAI.ZeroKey.copyDim a x) × Fin (OAI.ZeroKey.copyDim b x)) ℂ)
+      x with
+    | 0 => fun x => R
+    | k.succ => fun x => OAI.ZeroKey.groupTensor x.1 R)
+    f
+def OAI.ZeroKey.copyDim : ℕ → ℕ → ℕ :=
+fun a x => Nat.brecOn x (OAI.ZeroKey.copyDim._f a)
