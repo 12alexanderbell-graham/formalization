@@ -34,9 +34,13 @@ LEAN_PATH="$S:$LP" lean --root="$S" -o "$S/${MOD//.//}.olean" "$S/$rel" > "$S/bu
 grep -q "error" "$S/build.log" && { grep error "$S/build.log" | head; echo "FAIL: readings do not build here"; exit 1; }
 LEAN_PATH="$S:$LP" lean --run scripts/external/drift_fingerprints.lean collect "$MOD" > "$S/ours.tsv"
 (cd "$PIN" && lake env lean --run "$root/scripts/external/drift_fingerprints.lean" names "$S/ours.tsv" Mathlib) > "$S/pin.tsv"
-python3 - "$S/ours.tsv" "$S/pin.tsv" "$MOD" "$FILE" "$REV" "$TC" "${REPORT:-/dev/stdout}" <<'PY'
+# Run 2026-12-19T1627Z (annex LIV): the report names what it measured, so drift_audit.py can tell a current report
+# from a stale one: the readings file's git blob hash and the outside revision whose manifest gave the pin
+# (OUTREV, set by drift.yml; the 2026-12-02/03 sweeps used the first OpenAI line's revision for every line).
+BLOB=$(git hash-object "$FILE")
+python3 - "$S/ours.tsv" "$S/pin.tsv" "$MOD" "$FILE" "$REV" "$TC" "${REPORT:-/dev/stdout}" "$BLOB" "${OUTREV:-unknown}" <<'PY'
 import re, sys
-ours, pin, mod, path, rev, tc, rep = sys.argv[1:]
+ours, pin, mod, path, rev, tc, rep, blob, outrev = sys.argv[1:]
 a = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(ours)}
 b = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(pin)}
 aux = re.compile(r'_proof_|_private|_hyg|\.match_\d|_@|\._sunfold|\.proof_\d|\._simp_|\.eq_\d')
@@ -45,6 +49,7 @@ diff = [(n, a[n][1], int(a[n][3]), b.get(n, ['', 'MISSING'])[1]) for n in a
 direct = sorted([d for d in diff if d[2] <= 1])
 with open(rep, 'w') as f:
     f.write(f'# Pin drift: {mod} ({path})\n\nReaders\' Mathlib: this repository. Outside pin: {tc}, Mathlib {rev}.\n')
+    f.write(f'Readings blob: {blob}. Outside revision: {outrev}.\n')
     f.write(f'Constants used (transitively): {len(a)}; fingerprint differs or missing at the pin: {len(diff)} '
             f'(compiler auxiliaries excluded); used DIRECTLY by the readings: {len(direct)}.\n\n')
     f.write('Direct differences (read each before a closure of these readings counts at the pin):\n\n')

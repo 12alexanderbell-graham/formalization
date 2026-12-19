@@ -48,13 +48,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: This repository's Mathlib (readers' side)
         run: lake exe cache get
-      - name: OpenAI's manifest and toolchain at the release pin (outside side)
-        run: |
-          mkdir -p "$RUNNER_TEMP/oai/lean"
-          rev=$(grep 'openai/math.git' validation/external_replays.txt | head -1 | awk -F' [|] ' '{print $3}')
-          for f in lake-manifest.json lean-toolchain; do
-            curl -sSfL "https://raw.githubusercontent.com/openai/math/$rev/lean/$f" -o "$RUNNER_TEMP/oai/lean/$f"
-          done
       - name: Reports for this shard
         env:
           ONLY: ${{ inputs.only }}
@@ -77,16 +70,28 @@ jobs:
                       mod, path = tok.split('=', 1)
                       if path.endswith('_pin.lean') and os.path.exists(path[:-len('_pin.lean')] + '.lean'):
                           tok = mod + '=' + path[:-len('_pin.lean')] + '.lean'
-                      if tok not in seen and (not only or mod in only): seen.append(tok)
+                      # run 2026-12-19T1627Z (annex LIV): each reading is measured against the pin of ITS line's
+                      # revision (27 OpenAI lines are at d8a83e95f, 303 at 3344da5); until then every report used
+                      # the first OpenAI line's revision.
+                      rev = l.split(' | ')[2].strip()
+                      if (tok, rev) not in seen and (not only or mod in only): seen.append((tok, rev))
           k, n = int(os.environ['SHARD']), int(os.environ['NSHARD'])
-          for i, tok in enumerate(seen):
-              if i % n == k - 1: print(tok)
+          for i, (tok, rev) in enumerate(seen):
+              if i % n == k - 1: print(rev, tok)
           PY
           cat entries.txt
-          while read -r e; do
+          while read -r rev e; do
             [ -n "$e" ] || continue
+            out="$RUNNER_TEMP/oai-$rev/lean"
+            if [ ! -f "$out/lean-toolchain" ]; then
+              mkdir -p "$out"
+              for f in lake-manifest.json lean-toolchain; do
+                curl -sSfL "https://raw.githubusercontent.com/openai/math/$rev/lean/$f" -o "$out/$f"
+              done
+            fi
             key=$(echo "${e#*=}" | sed 's|^runs/||; s|/closure/Readings.lean$||; s|/reading.lean$||; s|[/]|_|g')
-            timeout 1500 bash scripts/external/pin_drift.sh "$RUNNER_TEMP/oai/lean" "$e" "drift-out/$key.md" || echo "FAILED $e" | tee -a drift-out/FAILED.txt
+            [ "$rev" = 3344da59991ed94f9ba711217b29c1d760badfa6 ] || key="${key}_at_${rev:0:9}"
+            OUTREV=$rev timeout 1500 bash scripts/external/pin_drift.sh "$out" "$e" "drift-out/$key.md" || echo "FAILED $rev $e" | tee -a drift-out/FAILED.txt
           done < entries.txt
       - uses: actions/upload-artifact@v4
         if: always()
