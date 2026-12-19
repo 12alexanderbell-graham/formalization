@@ -1995,5 +1995,5 @@
 - O45: `runs/2026-12-19T1427Z/O/zerodiv/ClosureCPin.lean` (`Closure.ZeroDivCPin`); manifest O-zerodiv + the module; replay 50502357090.
 - O137: derivation tried, not derivable (row).
 - Annex LIV: `validation/ADJUDICATED.txt` (claims settled by a referee, with the corrected reading closed) read by `done_audit.py`; `done_audit.py` parses universe-explicit refutations (O52 `B_nonlinear_false.{u}`).
-- `validation/EXTERNAL_REPLAY_STATUS.md` regenerated from every run (PASSED 330).
+- `validation/EXTERNAL_REPLAY_STATUS.md` regenerated from every run (PASSED 331).
 - PROMPT working note; oldest note moved to PROMPT_NOTES.md; TOOLS.md `densityC_bridge`.

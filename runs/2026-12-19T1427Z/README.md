@@ -24,3 +24,10 @@ Environment: repository reachable; no `add_repo` tool in this session, so the ex
 - `validation/ADJUDICATED.txt` + `done_audit.py`. Check: the next `done_audit.py` lists O128's C claim as ADJUDICATED, not STILL OPEN; no other row changes.
 - `goal_guard.py --state-shape` in the commit hook. Check: no STATE.md heading glued to text again.
 - PROMPT working note (adjudication of over-claiming readings; Mathlib name drift at an outside pin; re-run shard coverage; Lean traps); oldest note moved to `PROMPT_NOTES.md`.
+
+## CI read at the end (15:35Z)
+
+- O-smoothmodel 50500952144: PASSED (match, standard axioms, nanoda, leanchecker 4/4); O128 row DONE (statement level).
+- O-zerodiv 50502357090: PASSED (match, standard axioms, nanoda, leanchecker 4/4); O45 10/12 settled (8 closed by the gate, 2 adjudicated), NOT DONE on C's two simplicial-complex readings.
+- `validation/EXTERNAL_REPLAY_STATUS.md` regenerated from every run of external.yml (464): PASSED 331, PARTIAL 2 non-heavy (T2-zeta23, O-erdosap) plus the five kernel-heavy lines, FAILED 9, NONE 0; O-qrh-hecke PASSED "1:ok(cover)".
+- Coverage-only 50477326967: O-mub and O-sunflower still running (since 10:54Z and 10:40Z).
