@@ -112,8 +112,11 @@ def main():
         cur = verdict.split('Earlier:')[0][:400]  # the head: older runs' text further on is history
         # Run 2026-12-19T1027Z: a row corrected by a dated note ("the replay wait written in this row is stale") keeps
         # its older wait words (history is never rewritten), so the note ends the listing; a later wait text written
-        # after the note (a new dispatch) is listed again because it sits before the note in the head.
-        cur = cur.split('the replay wait written in this row is stale')[0]
+        # after the note (a new dispatch) is listed again because it sits before the note in the head; the bold
+        # verdict head itself (O89, O109, O110: "**NOT DONE, replay pending ...**") is covered by the note after it.
+        if 'the replay wait written in this row is stale' in cur:
+            cur = cur.split('the replay wait written in this row is stale')[0]
+            cur = re.sub(r'^\*\*[^*]+\*\*', '', cur)
         if (verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values())
                 and re.search(r'leanchecker (?:running|pending)|replays? (?:pending|dispatched)', cur)):
             out['STALE WAIT TEXT'].append((row, detail, verdict))
