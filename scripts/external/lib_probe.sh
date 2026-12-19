@@ -3,7 +3,7 @@
 # (run 2026-12-18T0227Z, annex LIV).
 #
 #   PIN=<pin env from pin_env.sh> ART=<fetch_build.sh dest> scripts/external/lib_probe.sh '<Mod> [<Mod> ...]' \
-#       [-s '<substring> ...'] [-p '<Name> ...']
+#       [-s '<substring> ...'] [-p '<Name> ...'] [-t '<Const> <Const> ...']
 #   e.g. PIN=/home/claude/pin_oai ART=/home/claude/art/iso scripts/external/lib_probe.sh \
 #          'OAI.Geometry.IsometricImmersion.Main' -s 'all_jets prescribedFactor_' -p 'OAI.SmoothLocal.Geometry.square'
 #
@@ -18,9 +18,9 @@
 set -uo pipefail
 : "${PIN:?set PIN to a pin_env.sh project}"; : "${ART:?set ART to a fetch_build.sh directory}"
 MODS=$1; shift
-SUBS=""; PRINTS=""
+SUBS=""; PRINTS=""; TYPES=""
 while [ $# -gt 0 ]; do
-  case "$1" in -s) SUBS=$2; shift 2 ;; -p) PRINTS=$2; shift 2 ;; *) echo "unknown argument $1"; exit 2 ;; esac
+  case "$1" in -s) SUBS=$2; shift 2 ;; -p) PRINTS=$2; shift 2 ;; -t) TYPES=$2; shift 2 ;; *) echo "unknown argument $1"; exit 2 ;; esac
 done
 export PATH="$HOME/.elan/bin:$PATH"
 LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
@@ -38,6 +38,22 @@ T=$(mktemp -d); f="$T/Probe.lean"
   echo '    if s.startsWith root.getString && ps.any (fun p => (s.splitOn p).length > 1) then'
   echo '      let t ← liftTermElabM <| Meta.ppExpr ci.type'
   echo '      logInfo m!"{n} : {t}"'
+  # -t (run 2026-12-19T0027Z, annex LIV): search by STATEMENT, not by name. Prints `name : type` for every
+  # declaration of the outside project whose type uses, for EACH query, a constant whose full name is the query or
+  # ends with `.<query>` (e.g. -t 'ContDiffOn geodesicPhase' finds RiemannianCoordinates.geodesicPhase_variation_smooth).
+  # Why: run 2026-12-18T2227Z built a C^2 -> C^inf bootstrap lemma for O143 because no library NAME suggested one;
+  # the library's geodesicPhase_variation_smooth (a statement about ContDiffOn of geodesicPhase solutions) and
+  # chart_geodesic already did it, and run 2026-12-19T0027Z closed the bridge without the bootstrap.
+  echo 'elab "#lib_probe_types " root:str qs:str* : command => do'
+  echo '  let env ← getEnv'
+  echo '  let qs := qs.map (·.getString)'
+  echo '  for (n, ci) in env.constants.toList do'
+  echo '    if n.toString.startsWith root.getString && !n.isInternalDetail then'
+  echo '      let used := ci.type.getUsedConstants.map (·.toString)'
+  echo '      if qs.all (fun q => used.any (fun u => u == q || u.endsWith ("." ++ q))) then'
+  echo '        let t ← liftTermElabM <| Meta.ppExpr ci.type'
+  echo '        logInfo m!"{n} : {t}"'
+  if [ -n "$TYPES" ]; then printf '#lib_probe_types "%s"' "$root"; for s in $TYPES; do printf ' "%s"' "$s"; done; echo; fi
   if [ -n "$SUBS" ]; then printf '#lib_probe_sub "%s"' "$root"; for s in $SUBS; do printf ' "%s"' "$s"; done; echo; fi
   for p in $PRINTS; do echo "#print $p"; done
 } > "$f"
