@@ -27,4 +27,8 @@ The second kernel of the three O176 PASSES (STATE step 1). A yes makes the Sha a
 
 **Refused by auto mode:** cancelling run 50584079620 (the main matrix, whose 44 queued leanchecker jobs repeat the dedicated runs 50594124960 and 50600043331 and hold 8 runners for about 3 hours). Not routed around; recorded in the PROMPT note (dispatch the dedicated leanchecker only where the matrix will not run it).
 
-Not done: O-bsd replay (50586816780) still building at the end of this record; BSD closures (Hasse, Mordell–Weil not found yet); O-sunflower replay 50591419080 still running.
+9. **O-bsd replay 50586816780** (read 11:24Z): closure 14,695 modules built; match 5/0; standard axioms (direct walk 470,764 constants); lean4export ran 95 minutes at 11.2 GB and the 320-minute step ended before nanoda: re-dispatched with resume (**50618942174**, 32 leanchecker shards).
+10. **Lone heavy shards, first results (11:45Z):** `Activation.Primer` (15/31) and `Flats.Deploy.Script` (19/31) PASSED leanchecker alone; O-shafin's lost half-shard 5/32 PASSED. Still running at the end: CRT, ShaFiniteness, FunctionFieldBSD, CompactSupportDuality.Wild alone. O-shafin's shard 12/16 also timed out on CRT (not re-dispatched for that line yet).
+11. **Library probe of the O-bsd build** (`O/bsd/ProbeBSD.lean`): first failed on the kernel's memory-map limit (fixed in `lib_probe.sh`), then still loading after 30 minutes on 2 cores at the end of this run; no result recorded.
+
+Not done: BSD closures (Hasse, Mordell–Weil not found yet); O-sunflower replay 50591419080 still running.
