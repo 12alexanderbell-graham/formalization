@@ -1,0 +1,231 @@
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/BSD/RADCOM.olean" "OAI.NumberTheory.BSD.RADCOM.*"
+axiom OAI.NumberTheory.BSD.RADCOM.independent : ∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    ∀ (L : ℂ → ℂ) (hL : OAI.NumberTheory.EllipticRank.IsLFunction E L) (m : ℕ),
+      ↑m ≤ analyticOrderAt L 1 →
+        ∃ (P : Fin m → E.toAffine.Point), ∀ (v : Fin m → ℤ), IsOfFinAddOrder (∑ i : Fin m, v i • P i) → v = 0
+axiom OAI.NumberTheory.BSD.RADCOM.main : OAI.NumberTheory.BSD.MainStatement
+axiom OAI.NumberTheory.BSD.RADCOM.lower : OAI.NumberTheory.BSD.Lower
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/BSD/Statement.olean" "OAI.NumberTheory.BSD.*"
+def OAI.NumberTheory.BSD.Lower : Prop
+  := ∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    ∀ (L : ℂ → ℂ) (a : OAI.NumberTheory.EllipticRank.IsLFunction E L) (m : ℕ),
+      ↑m ≤ analyticOrderAt L 1 → ↑m ≤ OAI.NumberTheory.EllipticRank.pointRank E
+def OAI.NumberTheory.BSD.MainStatement : Prop
+  := ∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    (∃! L : ℂ → ℂ, OAI.NumberTheory.EllipticRank.IsLFunction E L) ∧
+      ∀ (L : ℂ → ℂ) (a : OAI.NumberTheory.EllipticRank.IsLFunction E L),
+        ∃ (a : ℕ), analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/BSD/WeakBSD.olean" "_private.OAI.NumberTheory.BSD.WeakBSD.*"
+theorem _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.Transcendence.Modularity.EC.pair.eq_1 : ∀
+  (W : WeierstrassCurve ℚ) (q : Nat.Primes),
+  OAI.NumberTheory.Transcendence.Modularity.EC.pair W q =
+    OAI.NumberTheory.Transcendence.Modularity.EC.localPair ℤ_[↑q] ℚ_[↑q] PadicInt.instCommRing (instFieldPadic ↑q)
+      PadicInt.algebra (W.baseChange ℚ_[↑q]) (OAI.NumberTheory.Transcendence.Modularity.EC.pair._proof_2 q)
+      (OAI.NumberTheory.Transcendence.Modularity.EC.pair._proof_3 q)
+      (OAI.NumberTheory.Transcendence.Modularity.EC.pair._proof_4 q)
+theorem _private.OAI.NumberTheory.BSD.WeakBSD.0.OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.poly.eq_1 : ∀
+  (A : OAI.NumberTheory.RankCircuits.XL.Classic.Atlas) (q : Nat.Primes),
+  OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.poly A q =
+    1 - Polynomial.C (OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.trace A q) * Polynomial.X +
+      Polynomial.C (OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.det A q) * Polynomial.X ^ 2
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/EllipticRank/Statement.olean" "OAI.NumberTheory.EllipticRank.*"
+def OAI.NumberTheory.EllipticRank.IsLFunction : WeierstrassCurve ℚ → (ℂ → ℂ) → Prop
+  := fun (E : WeierstrassCurve ℚ) (L : ℂ → ℂ) =>
+  Differentiable ℂ L ∧ ∀ (s : ℂ), 3 / 2 < s.re → HasProd (OAI.NumberTheory.EllipticRank.localFactor E s) (L s)
+axiom OAI.NumberTheory.EllipticRank.IsLFunction._proof_2 : (1 + 1).AtLeastTwo
+axiom OAI.NumberTheory.EllipticRank.localFactor._proof_2 : ∀ (p : Nat.Primes), IsDomain ℤ_[↑p]
+def OAI.NumberTheory.EllipticRank.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ
+  := fun (E : WeierstrassCurve ℚ) (s : ℂ) (p : Nat.Primes) =>
+  have poly := WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]);
+  (Polynomial.eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+axiom OAI.NumberTheory.EllipticRank.localFactor._proof_5 : ∀ (p : Nat.Primes), CharZero ℚ_[↑p]
+def OAI.NumberTheory.EllipticRank.Upper : Prop
+  := ∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    (∃! L : ℂ → ℂ, OAI.NumberTheory.EllipticRank.IsLFunction E L) ∧
+      ∀ (L : ℂ → ℂ) (a : OAI.NumberTheory.EllipticRank.IsLFunction E L),
+        (∀ (s : ℂ), 3 / 2 < s.re → L s ≠ 0) ∧
+          ∃ (a : ℕ), analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E ≤ ↑a
+axiom OAI.NumberTheory.EllipticRank.IsLFunction._proof_1 : (2 + 1).AtLeastTwo
+def OAI.NumberTheory.EllipticRank.pointRank : WeierstrassCurve ℚ → Cardinal.{0}
+  := fun (E : WeierstrassCurve ℚ) => Module.rank ℤ E.toAffine.Point
+axiom OAI.NumberTheory.EllipticRank.localFactor._proof_4 : ∀ (p : Nat.Primes), IsFractionRing ℤ_[↑p] ℚ_[↑p]
+axiom OAI.NumberTheory.EllipticRank.localFactor._proof_1 : ∀ (p : Nat.Primes), Fact (Nat.Prime ↑p)
+axiom OAI.NumberTheory.EllipticRank.localFactor._proof_3 : ∀ (p : Nat.Primes), IsDiscreteValuationRing ℤ_[↑p]
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/RankCircuits/LT/Coda.olean" "OAI.NumberTheory.RankCircuits.LT.modularity"
+axiom OAI.NumberTheory.RankCircuits.LT.modularity : OAI.NumberTheory.RankCircuits.XL.Modularity
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/EulerProof.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.LFunction_eq" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair_trace"
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.redPair_trace : ∀ {q : Nat.Primes}
+  (M : OAI.NumberTheory.Transcendence.Modularity.EC ℤ_[↑q] PadicInt.instCommRing),
+  OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField ℤ_[↑q])
+      (IsLocalRing.ResidueField.field ℤ_[↑q])
+      (WeierstrassCurve.map
+        (OAI.NumberTheory.Transcendence.Modularity.EC.toWeierstrassCurve ℤ_[↑q] PadicInt.instCommRing M)
+        (IsLocalRing.residue ℤ_[↑q])) =
+    (OAI.NumberTheory.Transcendence.Modularity.EC.modelTrace q M, ↑↑q)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.LFunction_eq : ∀ (W : WeierstrassCurve ℚ) [W.IsElliptic],
+  W.LFunction =
+    @OAI.NumberTheory.Transcendence.Modularity.euler ℤ Int.instCommRing
+      (fun (q : Nat.Primes) => (OAI.NumberTheory.Transcendence.Modularity.EC.pair W q).1) fun (q : Nat.Primes) =>
+      (OAI.NumberTheory.Transcendence.Modularity.EC.pair W q).2
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/Model.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.transport" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.redPair_eq" "OAI.NumberTheory.Transcendence.Modularity.EC.isModel_integralModel" "OAI.NumberTheory.Transcendence.Modularity.EC.model" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair_good" "OAI.NumberTheory.Transcendence.Modularity.EC.localPair" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.localPair_eq" "OAI.NumberTheory.Transcendence.Modularity.EC.isModel" "OAI.NumberTheory.Transcendence.Modularity.EC.localPair_transport" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair_mul" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair_additive" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.iso" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.change"
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.transport : {R K : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        {M : WeierstrassCurve R} →
+          {E : WeierstrassCurve K} →
+            {S L : Type} →
+              [inst_3 : CommRing S] →
+                [inst_4 : Field L] →
+                  [inst_5 : Algebra S L] →
+                    (i : R ≃+* S) →
+                      (j : K ≃+* L) →
+                        (algebraMap S L).comp i.toRingHom = j.toRingHom.comp (algebraMap R K) →
+                          OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M →
+                            OAI.NumberTheory.Transcendence.Modularity.EC.IsModel S L inst_3 inst_4 inst_5
+                              (E.map j.toRingHom) (M.map i.toRingHom)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.redPair_eq : ∀ {R K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] {M N : WeierstrassCurve R} {E : WeierstrassCurve K}
+  [IsIntegrallyClosedIn R K] (h : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M)
+  (h' : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E N) {k : Type} [inst_4 : Field k]
+  (i : R →+* k),
+  OAI.NumberTheory.Transcendence.Modularity.EC.redPair k inst_4 (M.map i) =
+    OAI.NumberTheory.Transcendence.Modularity.EC.redPair k inst_4 (N.map i)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.isModel_integralModel : (R : Type) →
+  {K : Type} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          (E : WeierstrassCurve K) →
+            [inst_3 : IsDomain R] →
+              [inst_4 : IsDiscreteValuationRing R] →
+                [inst_5 : IsFractionRing R K] →
+                  [E.IsElliptic] →
+                    (F : WeierstrassCurve K) →
+                      [inst_7 : WeierstrassCurve.IsMinimal R F] →
+                        (∃ (v : WeierstrassCurve.VariableChange K), v • E = F) →
+                          OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E
+                            (WeierstrassCurve.integralModel R F)
+def OAI.NumberTheory.Transcendence.Modularity.EC.model : (R : Type) →
+  {K : Type} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          WeierstrassCurve K →
+            [inst_3 : IsDomain R] → [IsDiscreteValuationRing R] → [IsFractionRing R K] → WeierstrassCurve R
+  := fun (R : Type) {K : Type} [CommRing R] [Field K] [Algebra R K] (E : WeierstrassCurve K) [IsDomain R]
+    [IsDiscreteValuationRing R] [IsFractionRing R K] =>
+  WeierstrassCurve.integralModel R (WeierstrassCurve.minimal R E)
+inductive OAI.NumberTheory.Transcendence.Modularity.EC.IsModel : {R K : Type} →
+  [inst : CommRing R] → [inst_1 : Field K] → [Algebra R K] → WeierstrassCurve K → WeierstrassCurve R → Prop
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.redPair_additive : ∀ (R : Type) {K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : IsDomain R] [inst_4 : IsDiscreteValuationRing R]
+  [inst_5 : IsFractionRing R K] (F : WeierstrassCurve K) [inst_6 : WeierstrassCurve.IsMinimal R F],
+  WeierstrassCurve.HasAdditiveReduction R F →
+    OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField.field R)
+        (WeierstrassCurve.reduction R F) =
+      (0, 0)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.redPair_good : ∀ (R : Type) {K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : IsDomain R] [inst_4 : IsDiscreteValuationRing R]
+  [inst_5 : IsFractionRing R K] (F : WeierstrassCurve K) [inst_6 : WeierstrassCurve.IsMinimal R F],
+  WeierstrassCurve.HasGoodReduction R F →
+    OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField.field R)
+        (WeierstrassCurve.reduction R F) =
+      (↑(Nat.card (IsLocalRing.ResidueField R)) + 1 - ↑(Nat.card (WeierstrassCurve.reduction R F).toAffine.Point),
+        ↑(Nat.card (IsLocalRing.ResidueField R)))
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.localPair_transport : ∀ {R K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : IsDomain R] [inst_4 : IsDiscreteValuationRing R]
+  [inst_5 : IsFractionRing R K] (E : WeierstrassCurve K) [E.IsElliptic] {S L : Type} [inst_7 : CommRing S]
+  [inst_8 : Field L] [inst_9 : Algebra S L] [inst_10 : IsDomain S] [inst_11 : IsDiscreteValuationRing S]
+  [inst_12 : IsFractionRing S L] (i : R ≃+* S) (j : K ≃+* L),
+  (algebraMap S L).comp i.toRingHom = j.toRingHom.comp (algebraMap R K) →
+    OAI.NumberTheory.Transcendence.Modularity.EC.localPair S L inst_7 inst_8 inst_9 (E.map j.toRingHom) inst_10 inst_11
+        inst_12 =
+      OAI.NumberTheory.Transcendence.Modularity.EC.localPair R K inst inst_1 inst_2 E inst_3 inst_4 inst_5
+def OAI.NumberTheory.Transcendence.Modularity.EC.localPair : (R : Type) →
+  {K : Type} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          WeierstrassCurve K → [inst_3 : IsDomain R] → [IsDiscreteValuationRing R] → [IsFractionRing R K] → ℤ × ℤ
+  := fun (R : Type) {K : Type} [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] (E : WeierstrassCurve K)
+    [inst_3 : IsDomain R] [inst_4 : IsDiscreteValuationRing R] [inst_5 : IsFractionRing R K] =>
+  OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField.field R)
+    (WeierstrassCurve.map
+      (OAI.NumberTheory.Transcendence.Modularity.EC.model R K inst inst_1 inst_2 E inst_3 inst_4 inst_5)
+      (IsLocalRing.residue R))
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.iso : ∀ {R K : Type} [inst : CommRing R] [inst_1 : Field K]
+  [inst_2 : Algebra R K] {E : WeierstrassCurve K} {M : WeierstrassCurve R}
+  (self : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M),
+  ∃ (v : WeierstrassCurve.VariableChange K), v • E = M.map (algebraMap R K)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.isModel : (R : Type) →
+  {K : Type} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          (E : WeierstrassCurve K) →
+            [inst_3 : IsDomain R] →
+              [inst_4 : IsDiscreteValuationRing R] →
+                [inst_5 : IsFractionRing R K] →
+                  [E.IsElliptic] →
+                    OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E
+                      (OAI.NumberTheory.Transcendence.Modularity.EC.model R K inst inst_1 inst_2 E inst_3 inst_4 inst_5)
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.change : ∀ {R K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] {M N : WeierstrassCurve R} {E : WeierstrassCurve K}
+  [IsIntegrallyClosedIn R K] (h : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M)
+  (h' : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E N),
+  ∃ (w : WeierstrassCurve.VariableChange R), w • M = N
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.localPair_eq : ∀ {R K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] {M : WeierstrassCurve R} {E : WeierstrassCurve K} [inst_3 : IsDomain R]
+  [inst_4 : IsDiscreteValuationRing R] [inst_5 : IsFractionRing R K] [E.IsElliptic]
+  (h : OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M),
+  OAI.NumberTheory.Transcendence.Modularity.EC.localPair R K inst inst_1 inst_2 E inst_3 inst_4 inst_5 =
+    OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField.field R)
+      (M.map (IsLocalRing.residue R))
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.redPair_mul : ∀ (R : Type) {K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : IsDomain R] [inst_4 : IsDiscreteValuationRing R]
+  [inst_5 : IsFractionRing R K] (F : WeierstrassCurve K) [inst_6 : WeierstrassCurve.IsMinimal R F],
+  WeierstrassCurve.HasMultiplicativeReduction R F →
+    OAI.NumberTheory.Transcendence.Modularity.EC.redPair (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField.field R)
+        (WeierstrassCurve.reduction R F) =
+      (if WeierstrassCurve.HasSplitMultiplicativeReduction R F then 1 else -1, 0)
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/Model.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.mk" "OAI.NumberTheory.Transcendence.Modularity.EC.Economical" "OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.eco"
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.eco : {R K : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        {E : WeierstrassCurve K} →
+          {M : WeierstrassCurve R} →
+            OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M →
+              OAI.NumberTheory.Transcendence.Modularity.EC.Economical R K inst inst_1 inst_2 M
+def OAI.NumberTheory.Transcendence.Modularity.EC.Economical : {R : Type} →
+  (K : Type) → [inst : CommRing R] → [inst_1 : Field K] → [Algebra R K] → WeierstrassCurve R → Prop
+  := fun {R : Type} (K : Type) [CommRing R] [Field K] [Algebra R K] (M : WeierstrassCurve R) =>
+  ∀ (v : WeierstrassCurve.VariableChange K) (N : WeierstrassCurve R),
+    v • M.map (algebraMap R K) = N.map (algebraMap R K) → ∃ (b : R), (algebraMap R K) b = ↑v.u⁻¹
+ctor OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.mk : {R K : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        {E : WeierstrassCurve K} →
+          {M : WeierstrassCurve R} →
+            (∃ (v : WeierstrassCurve.VariableChange K), v • E = M.map (algebraMap R K)) →
+              OAI.NumberTheory.Transcendence.Modularity.EC.Economical R K inst inst_1 inst_2 M →
+                OAI.NumberTheory.Transcendence.Modularity.EC.IsModel R K inst inst_1 inst_2 E M
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/Model.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.localPolynomial_eq"
+axiom OAI.NumberTheory.Transcendence.Modularity.EC.localPolynomial_eq : ∀ (R : Type) {K : Type} [inst : CommRing R]
+  [inst_1 : Field K] [inst_2 : Algebra R K] (E : WeierstrassCurve K) [inst_3 : IsDomain R]
+  [inst_4 : IsDiscreteValuationRing R] [inst_5 : IsFractionRing R K],
+  WeierstrassCurve.localPolynomial R E =
+    1 -
+        Polynomial.C
+            (OAI.NumberTheory.Transcendence.Modularity.EC.localPair R K inst inst_1 inst_2 E inst_3 inst_4 inst_5).1 *
+          Polynomial.X +
+      Polynomial.C
+          (OAI.NumberTheory.Transcendence.Modularity.EC.localPair R K inst inst_1 inst_2 E inst_3 inst_4 inst_5).2 *
+        Polynomial.X ^ 2
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/RedPair.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair"
