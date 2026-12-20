@@ -34,6 +34,12 @@ PATTERNS = {
     'implemented_by': r'\bimplemented_by\b|@\[extern\b|\bextern\b',
     'unsafe/opaque/partial': r'^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(?:unsafe|opaque|partial)\b',
     'set_option debug/kernel': r'set_option\s+(?:debug\.|maxRecDepth|backward\.)',
+    # Run 2026-12-20T1027Z (annex LIV): a module whose leanchecker cannot finish on the runner (O176: ShaFiniteness,
+    # ShaFiniteness.Adelic.CRT, FunctionFieldBSD; 13 GB resident, swap, step limit) was recorded as "checked by the
+    # Lean kernel at compile time and by nanoda". That holds only if its source never switches the compile-time
+    # kernel off inline (`set_option debug.skipKernelTC true in ...`); replay.sh refused that option only in the
+    # lakefile. Reported on its own line, every hit printed by replay.sh, so the claim is read from the log.
+    'kernel skip in source': r'\bskipKernelTC\b|\bdebug\.skipKernel',
     'custom syntax': r'^\s*(?:@\[[^\]]*\]\s*)?(?:scoped\s+|local\s+)?(?:macro|elab|syntax|notation|infix|infixl|infixr|prefix|postfix|macro_rules|elab_rules)\b',
     '#exit': r'^\s*#exit\b',
     # Run 2026-11-27T1628Z (annex LIV): OpenAI's KadisonSimilarity challenge runs

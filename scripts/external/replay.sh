@@ -1078,7 +1078,12 @@ if [ -n "$READ_FILES" ]; then
   fi
 fi
 # 5. advisory scan
-python3 "$HERE/scan_escapes.py" "$WORK" "$SOL" | tail -2
+# Run 2026-12-20T1027Z (annex LIV): every inline kernel skip is printed (not only the counts), and the count line
+# below is the record for "this module was checked by the Lean kernel when it compiled" (scan_escapes.py).
+python3 "$HERE/scan_escapes.py" "$WORK" "$SOL" > scan_escapes.txt || true
+{ grep '^kernel skip in source' scan_escapes.txt || true; } | sed 's/^/KERNEL SKIP IN SOURCE: /' | head -200 || true
+echo "kernel skips in source: $(grep -c '^kernel skip in source' scan_escapes.txt || true) (0 = every closure module compiled with the Lean kernel on)"
+tail -2 scan_escapes.txt
 # Run 2026-12-10T0028Z (annex LIV): COVERAGE_ONLY=1 (external.yml input coverage_only) re-checks the coverage of a
 # line whose replay verdict is on record: no nanoda (the workflow passes NANODA=0), no leanchecker shards. It must
 # never read as a replay pass, and it fails unless the statement-level coverage is COMPLETE.

@@ -17,10 +17,10 @@ N=${1:-40}; DRY=${2:-}
 root="$(git rev-parse --show-toplevel)"; cd "$root"
 repo="$(git remote get-url origin | sed -E 's#.*github.com[:/]##; s#\.git$##')"
 runs=$(gh api "repos/$repo/actions/workflows/external.yml/runs?per_page=$N" \
-  --jq '.workflow_runs[] | "\(.id) \(.status)/\(.conclusion)"')
+  --jq '.workflow_runs[] | "\(.id) \(.status)/\(.conclusion) \(.display_title)"')
 seen=" "
 lines_of() { sed -E 's/^(replay|leanchecker) \(([^,)]*).*/\2/' | sort -u; }
-while read -r r st; do
+while read -r r st title; do
   all=$(gh api "repos/$repo/actions/runs/$r/jobs?per_page=100&filter=latest" \
     --jq '.jobs[] | "\(.id)\t\(.name)\t\(.conclusion)\t\([.steps[] | select(.conclusion==null)] | length)"')
   newer="$seen"
@@ -38,12 +38,19 @@ while read -r r st; do
   # after its `ext-build-A-lat-papers2to4` artifact (retention two days) had expired: the shard rebuilt 3,026
   # modules inside the 42-minute leanchecker step, timed out, failed again in the resumed build, and cost 2 h 19 min
   # of runner time and one more run before anyone could see that no re-run could pass. Unexpired artifacts of the run:
-  live=" $(gh api "repos/$repo/actions/runs/$r/artifacts?per_page=100" </dev/null 2>/dev/null \
-    --jq '.artifacts[] | select(.expired == false) | .name' | tr '\n' ' ') "
+  # Run 2026-12-20T1027Z (annex LIV): a leanchecker-only dispatch (dispatch.sh with LC_FROM_RUN; title "External
+  # replay: leanchecker shards of run N (...)") restores the build of run N and uploads none of its own, so its
+  # own artifact list is always empty: 50594124960 (O-shaav, one shard timed out, not lost) was printed as
+  # "RE-DISPATCH ... build artifact gone", which would have sent a run to rebuild 5,494 modules (about two hours)
+  # while ext-build-O-shaav of 50584079620 had two days left. Read the source run's artifacts too, and check them
+  # only for a lost shard (a shard that concluded its failure is left alone below whatever the artifacts say).
+  src=$(echo "$title" | sed -nE 's/.*leanchecker shards of run ([0-9]+).*/\1/p')
+  live=" $(for a in $r $src; do gh api "repos/$repo/actions/runs/$a/artifacts?per_page=100" </dev/null 2>/dev/null \
+    --jq '.artifacts[] | select(.expired == false) | .name'; done | tr '\n' ' ') "
   while IFS=$'\t' read -r jid name lost; do
     case "$name" in leanchecker*) [ "$lost" -gt 0 ] || ok=0 ;; *) ok=0 ;; esac
     case "$name" in leanchecker*) l=$(echo "$name" | lines_of)
-      case "$live" in *" ext-build-$l "*) ;; *) ok=0; gone="$gone $l" ;; esac ;; esac
+      [ "$lost" -gt 0 ] && case "$live" in *" ext-build-$l "*) ;; *) ok=0; gone="$gone $l" ;; esac ;; esac
     # Run 2026-12-09T0028Z (annex LIV): a lost shard re-run after the line's build artifact expired (two days) and
     # its cache entry was evicted fails with "Artifact not found" and an empty cache key (O-minuncut-capxc shard 4,
     # 47481310220, re-run on 2026-12-09); re-running it again can never pass. Name such lines for a fresh dispatch. (grep without -q: under pipefail
