@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-# Analytic glue for the BSD closures (run 2026-12-20T1227Z; row O176). Mathlib only.
+# Analytic glue for the BSD closures (run 2026-12-20T1227Z; row O176). Mathlib only; a general tool.
 
 * `hasProd_compl_div`: removing finitely many nonzero factors from a convergent product in `ℂ` divides its value
   (Mathlib's `Finset.hasProd_compl_iff` needs a topological group; `ℂ` under `*` is not one).

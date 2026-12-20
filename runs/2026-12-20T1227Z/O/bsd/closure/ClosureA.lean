@@ -1,6 +1,6 @@
 import Mathlib
 import Readings.BSDA
-import Closure.Factors
+import Closure.BSDFactors
 import OAI.NumberTheory.BSD.Statement
 /-!
 # O176, BSD: reader A's three claims from OpenAI's library statement `MainStatement` (run 2026-12-20T1227Z)

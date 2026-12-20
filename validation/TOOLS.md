@@ -72,3 +72,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-19T2227Z/O/elasticityC/H10Local.lean` | Inward translation at a boundary point given by a local defining function (`local_inward`) and translate-and-mollify approximation of one localized H¹ piece (`p | H10Density |
 | `runs/2026-12-20T0027Z/O/ppt/KeyPos.lean` | OpenAI secret-key formalism (`OAI.ZeroKey`): a FiniteProtocol / KeyImplementation / CompletedKeyScheme built from degenerate parts (silent `Discussion Unit Unit | TargetO.PPTKeyPos |
 | `runs/2026-12-20T0827Z/O/bsd/h1/ShaH1.lean` | Mathlib's `continuousCohomology 1` of a `TopRep` = continuous crossed homomorphisms mod principal ones; restriction maps on cocycles; OpenAI's comparator Sha ≃  | ShaH1 |
+| `runs/2026-12-20T1227Z/O/bsd/closure/Analytic.lean` | Analytic glue for the BSD closures (run 2026-12-20T1227Z; row O176). Mathlib only; a general tool. | BSDClosure |
+| `runs/2026-12-20T1227Z/O/bsd/closure/LocalFactor.lean` | Local polynomial of an integral Weierstrass model at a prime not dividing its discriminant | BSDClosure |
+| `runs/2026-12-20T1227Z/O/bsd/closure/PointCount.lean` | Points of a Weierstrass curve with nonzero discriminant over a finite field (run 2026-12-20T1227Z) | BSDClosure |

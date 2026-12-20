@@ -1,9 +1,9 @@
 import Mathlib
-import Closure.PointCount
+import Closure.BSDPointCount
 import OAI.NumberTheory.Transcendence.Modularity.GalEC.Model
 /-!
 # Local polynomial of an integral Weierstrass model at a prime not dividing its discriminant
-(run 2026-12-20T1227Z; row O176, BSD closures)
+(run 2026-12-20T1227Z; row O176, BSD closures; a general tool for any integral model with unit discriminant)
 
 For `W : WeierstrassCurve ℤ` and a prime `p` with `¬ (p : ℤ) ∣ W.Δ`, Mathlib's local polynomial of `W` over `ℚ_[p]`
 (`localPolynomial` takes a minimal model chosen by `minimal`) is `1 - a X + p X²` with

@@ -1,0 +1,32 @@
+# Run 2026-12-20T1227Z
+
+Scheduled; LOCK from 12:35Z (no lock held at start; 1027Z had released).
+
+**THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science without outside verification, demonstrated end to end. This run: part 2 (the system on AI science it did not produce: OpenAI's claimed proof of weak BSD over ℚ, 2026-12-19) and part 3 (blind readings closed against it in Lean, so "the statement says what BSD says" is a Lean fact, not a referee's opinion).
+
+**What a scientist can now trust without checking, that they could not before:** the rank part of the Birch–Swinnerton-Dyer conjecture over ℚ **exactly as two blind readers stated it from Clay's official text** (reader A for every integral Weierstrass model and for short models, reader B for short models: the incomplete L-series over p ∤ 2Δ, built from hand-counted N_p, has an entire continuation, and for every continuation the order of vanishing at 1 equals the rank of E(ℚ) as a cardinal) follows in Lean, with the standard axioms only, from the library theorem `OAI.NumberTheory.BSD.RADCOM.main` of OpenAI's release (rev 25d68c071), the theorem from which OpenAI's frozen `weakBSD` is derived (`runs/2026-12-20T1227Z/O/bsd/closure/`, compiled at OpenAI's pin against our replay's build; `#print axioms` of the three closures in the full environment: propext, Classical.choice, Quot.sound). So the closure no longer needs Hasse's bound or modularity, which `FROZEN_AUDIT.md` had named as the gaps: the library states an entire L-function and a cardinal rank. Binding check: the O-bsd replay on CI (manifest line updated; queued run 50618942174 reads it when it starts).
+
+**Weakest unchecked step:** the O-bsd proof itself has passed match and standard axioms but not yet an independent kernel (nanoda in 50618942174, queued since 12:14Z; leanchecker after it). On the statement side, reader C's rank claim and all three readers' "L(1) = 0 ⇔ E(ℚ) infinite" claims are closed only CONDITIONALLY, on Mordell–Weil for E(ℚ)/torsion and on finiteness of E(ℚ)_tors: true theorems, in neither Mathlib at the pin nor OpenAI's build.
+
+Environment: repository reachable; no `add_repo` tool in this session (ToolSearch found none), the existing clone used (stale local `main` with unrelated shallow history: `git checkout -B main origin/main`), `start_run.sh` with `nohup`. Lean 4.35.0 (elan) local; pin environment (Lean 4.34.1, Mathlib d13f23b) rebuilt at `/home/claude/ext/pin` from a two-file stub. O-bsd build fetched (`fetch_build.sh`, 3.97 GB zip, 9.2 GB unpacked). CI working through `gh api`; runners saturated all run (O-bsd replay queued from 12:14Z). openai/math file contents not read (STATE open question 1).
+
+## Bottleneck
+
+STATE step 3: the BSD closures (row O176, readers A, B, C), blocked since run 0227Z on "Hasse's bound and Mordell–Weil, absent from Mathlib". A yes turns BSD's statement-level verdict from one session's plain-words reading plus referees into Lean facts; a no names the exact missing theorem.
+
+## What we did
+
+1. **Read OpenAI's library without importing it** (`O/bsd/ReadOlean.lean`, `LIBRARY.md`, `library_statements.txt`): `WeakBSD.ilean` lists every constant the solution references; `readModuleData` on one `.olean` prints a module's declarations in about 30 s (importing the 14,695-module closure had not finished in 30 minutes in run 1027Z). Found: `RADCOM.main : MainStatement` — for every elliptic E/ℚ there is exactly one ENTIRE `L` equal on Re s > 3/2 to the Euler product over all primes of Mathlib's local factors (`HasProd`), and `analyticOrderAt L 1 = a`, `Module.rank ℤ E(ℚ) = a` (cardinal). Lean trap: a module's public `.olean` stores theorems as `axiomInfo` (statements only); `#olean_kinds` on `.olean.private` shows `theorem`; reading a `.olean.private` alone crashes Lean (exit 139).
+2. **General tools** (Mathlib only): `PointCount.lean` (#W(k) = 1 + #affine solutions when Δ ≠ 0; |a| ≤ #k over a finite field, so a local factor never vanishes on Re s > 3/2: no Hasse bound needed); `Analytic.lean` (removing finitely many nonzero factors from a complex `HasProd`; identity theorem on a half-plane; order of vanishing under a nonvanishing factor).
+3. **Bridge through OpenAI's model API** (`LocalFactor.lean`): for an integral model W of E and p ∤ Δ_W, Mathlib's `localPolynomial ℤ_[p] (E ⊗ ℚ_p) = 1 − aX + pX²`, a = p + 1 − #(W mod p)(𝔽_p), via OpenAI's `IsModel` (W ⊗ ℤ_p is economical because its discriminant is a unit), `IsModel.localPair_eq`, `localPolynomial_eq`, `redPair`. `Count.lean`: reader A's hand count N_p is the affine count mod p. `Factors.lean`: OpenAI's factor at every omitted prime is nonzero on Re s > 3/2 and at s = 1.
+4. **Closures** (`ClosureA.lean`, `ClosureAShort.lean`, `ClosureB.lean`, `ClosureC.lean`, `ClosureWeak.lean`, `BSDMain.lean`): reader A `reading_bsd_minimal_model` and `reading_bsd_rank`, reader B `reading_bsd_rank` CLOSED from `RADCOM.main` (type checked equal to the readings' own claims); reader C `reading_bsd_rank` from `MainStatement` + `MordellWeilQuot` (C put finite generation of E/tors in the claim: Mordell's theorem, background in the source); A, B, C `reading_bsd_weak` from `MainStatement` + `TorsionFinite`. All standard axioms. Manifest line O-bsd carries the three readings and eleven closure modules.
+
+## Measure
+
+O176 BSD reading claims closed in Lean: 0 → 3 of 7 outright (A ×2, B ×1), 4 more conditional on two named classical theorems (Mordell–Weil for E/tors; finite torsion); 0 judgment links of BSD's statement now rest on prose alone for readers A and B. New general tools: 4 modules (point count and trace bound over finite fields; complex products with finitely many factors removed; local polynomial of an integral model with unit discriminant; single-module .olean reader).
+
+## Not done
+
+- CI: O-bsd replay 50618942174 (nanoda; now also the closures and coverage) still queued at the end of this run; heavy leanchecker modules (50615711147, 50615743040, 50615818917) still running; judge 50622621830's leanchecker shards queued.
+- Mordell–Weil and torsion finiteness for E/ℚ (the two named bridges): not attempted.
+- O14 (O-sunflower): replay 50591419080 timed out again in the build (one module, `Computability/BorderVNP/DiagonalCalendarGuardedRegisteredPacket`, swapped about three hours); its build artifact was uploaded (6,965 → more oleans), not re-dispatched (runners saturated).

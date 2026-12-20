@@ -1,5 +1,5 @@
 import Mathlib
-import Closure.ClosureB
+import Closure.BSDClosureB
 import OAI.NumberTheory.BSD.RADCOM
 /-!
 # O176, BSD: readers' claims closed outright from OpenAI's proved library theorem `RADCOM.main`

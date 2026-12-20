@@ -1,6 +1,6 @@
 import Mathlib
 import Readings.BSDA
-import Closure.PointCount
+import Closure.BSDPointCount
 /-!
 # Reader A's `N_p` is the affine point count of the reduction (run 2026-12-20T1227Z; row O176)
 

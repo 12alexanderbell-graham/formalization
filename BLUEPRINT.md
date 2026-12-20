@@ -987,3 +987,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Leanchecker modules that did not finish on the runner: `runs/2026-12-20T1027Z/lc/heavy_modules.txt`; re-runs 50615711147, 50615743040, 50615818917.
 - `scripts/external/rerun_lost.sh` (source-run artifacts), `scripts/external/scan_escapes.py` + `replay.sh` (inline kernel skips printed), `validation/TOOLS_EXTRA.txt` (ShaH1).
 - Reviews compared: `runs/2026-12-20T1027Z/O/bsd/REVIEWS.md`.
+
+## O176 BSD statement fidelity from OpenAI's library (run 2026-12-20T1227Z)
+- `OAI.NumberTheory.BSD.RADCOM.main : MainStatement` (entire L, order at 1 = cardinal rank): `runs/2026-12-20T1227Z/O/bsd/LIBRARY.md`.
+- Closures (readers A, B CLOSED; C rank and weak claims CONDITIONAL): `runs/2026-12-20T1227Z/O/bsd/closure/` (`BSDMain.lean`, `ClosureA.lean`, `ClosureAShort.lean`, `ClosureB.lean`, `ClosureC.lean`, `ClosureWeak.lean`).
+- Tools: `PointCount.lean`, `Analytic.lean`, `LocalFactor.lean`, `Count.lean`, `Factors.lean`, `runs/2026-12-20T1227Z/O/bsd/ReadOlean.lean`.

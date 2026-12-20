@@ -1,5 +1,5 @@
 import Mathlib
-import Closure.ClosureA
+import Closure.BSDClosureA
 /-!
 # O176, BSD: reader A's short-model claim (`reading_bsd_rank`) from OpenAI's `MainStatement`
 (run 2026-12-20T1227Z)

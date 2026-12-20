@@ -2069,3 +2069,9 @@
 - Library search by statement in the O-shafin build (`runs/2026-12-20T1027Z/O/bsd/ProbeMW.lean`): no Mordell–Weil, no Hasse bound there. Published reviews of family 386 read and compared (`runs/2026-12-20T1027Z/O/bsd/REVIEWS.md`).
 - Refused by auto mode: cancelling the duplicate main-matrix run 50584079620 (recorded, not routed around).
 - Records: run README, `validation/EXTERNAL_O.md` row O176, STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT, PROMPT working note (oldest to `PROMPT_NOTES.md`).
+
+## Run 2026-12-20T1227Z
+
+- O176 BSD closures (`runs/2026-12-20T1227Z/O/bsd/closure/`): readers A and B rank claims CLOSED from `OAI.NumberTheory.BSD.RADCOM.main` (`BSDMain.lean`); reader C rank and A/B/C weak claims CONDITIONAL on Mordell–Weil for E/tors and finite torsion (`ClosureC.lean`, `ClosureWeak.lean`). General tools: `PointCount.lean`, `Analytic.lean`, `LocalFactor.lean`, `Count.lean`, `Factors.lean`.
+- Library read without importing the closure: `.ilean` reference lists, then `ReadOlean.lean` (`readModuleData`, about 30 s per module); `LIBRARY.md`, `library_statements.txt`.
+- Manifest line O-bsd: three readings and eleven closure modules. EXTERNAL_O row O176, EXTERNAL_BLOCKERS (two named bridges), STATE, STATE_HISTORY, LEDGER, BLUEPRINT, TOOLS.md, PROMPT working note (oldest to PROMPT_NOTES.md).

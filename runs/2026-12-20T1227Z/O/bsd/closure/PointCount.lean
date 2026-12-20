@@ -2,7 +2,7 @@ import Mathlib
 /-!
 # Points of a Weierstrass curve with nonzero discriminant over a finite field (run 2026-12-20T1227Z)
 
-General tool for the BSD closures (row O176): `#W(k) = 1 + #{(x, y) : W(x, y) = 0}` when `Δ ≠ 0`, and
+General tool (a general tool for any Weierstrass curve over a finite field) for the BSD closures (row O176): `#W(k) = 1 + #{(x, y) : W(x, y) = 0}` when `Δ ≠ 0`, and
 `#{(x, y)} ≤ 2 #k` (each `x` gives at most two `y`). So the trace `a = #k + 1 - #W(k)` satisfies `|a| ≤ #k`,
 which is what keeps a local factor `1 - a T + #k T²` nonzero for `|T| < #k^{-3/2}` (no Hasse bound needed).
 Mathlib only.

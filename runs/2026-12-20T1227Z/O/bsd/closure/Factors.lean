@@ -1,8 +1,8 @@
 import Mathlib
-import Closure.PointCount
-import Closure.LocalFactor
-import Closure.Count
-import Closure.Analytic
+import Closure.BSDPointCount
+import Closure.BSDLocalFactor
+import Closure.BSDCount
+import Closure.BSDAnalytic
 import OAI.NumberTheory.EllipticRank.Statement
 /-!
 # OpenAI's local factors: equal to reader A's at good primes, harmless at the others

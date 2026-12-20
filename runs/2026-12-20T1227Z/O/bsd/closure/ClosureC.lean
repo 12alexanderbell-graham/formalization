@@ -1,6 +1,6 @@
 import Mathlib
 import Readings.BSDC
-import Closure.ClosureB
+import Closure.BSDClosureB
 /-!
 # O176, BSD: reader C's rank claim from OpenAI's `MainStatement` and Mordell–Weil for `E(ℚ)/E(ℚ)_tors`
 (run 2026-12-20T1227Z)

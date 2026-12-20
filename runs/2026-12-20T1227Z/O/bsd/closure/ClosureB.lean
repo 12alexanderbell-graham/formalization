@@ -1,6 +1,6 @@
 import Mathlib
 import Readings.BSDB
-import Closure.ClosureAShort
+import Closure.BSDClosureAShort
 /-!
 # O176, BSD: reader B's rank claim (`reading_bsd_rank`) from OpenAI's `MainStatement` (run 2026-12-20T1227Z)
 
