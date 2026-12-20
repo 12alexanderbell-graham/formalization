@@ -1,0 +1,96 @@
+def ContinuousCohomology.tateShafarevich : {K : Type u} →
+  {V : Type v} →
+    [inst : Field K] →
+      (f : V → Type u) →
+        [inst_1 : (v : V) → Field (f v)] →
+          [(v : V) → Algebra K (f v)] →
+            (A : TopRep ℤ (Field.absoluteGaloisGroup K)) → (n : ℕ) → AddSubgroup ↑(continuousCohomology n A).toModuleCat
+def OAI.NumberTheory.ShaCohomology.cochain : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {X : TopRep ℤ G} → ↑(ContinuousCohomology.cocycles X 1).toModuleCat → C(G, C(G, ↑X))
+theorem OAI.NumberTheory.ShaCohomology.conjugate : ∀ {K M : Type} [inst : Field K] [inst_1 : Field M]
+  (i j : AlgebraicClosure K →+* AlgebraicClosure M),
+  (∀ (x : K), i ((algebraMap K (AlgebraicClosure K)) x) = j ((algebraMap K (AlgebraicClosure K)) x)) →
+    ∃ τ, ∀ (x : AlgebraicClosure K), i (↑τ x) = j x
+theorem OAI.NumberTheory.ShaCohomology.crossed : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} (z : ↑(ContinuousCohomology.cocycles X 1).toModuleCat) (g h : G),
+  (OAI.NumberTheory.ShaCohomology.eval z) (g * h) =
+    (OAI.NumberTheory.ShaCohomology.eval z) g + (X.ρ g) ((OAI.NumberTheory.ShaCohomology.eval z) h)
+theorem OAI.NumberTheory.ShaCohomology.diff : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} (z : ↑(ContinuousCohomology.cocycles X 1).toModuleCat) (g h : G),
+  ((OAI.NumberTheory.ShaCohomology.cochain z) g) h =
+    (OAI.NumberTheory.ShaCohomology.eval z) h - (OAI.NumberTheory.ShaCohomology.eval z) g
+theorem OAI.NumberTheory.ShaCohomology.eq_of_sub : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} {x y : ↑(continuousCohomology 1 X).toModuleCat} (P : ↑X),
+  (∀ (g : G),
+      (OAI.NumberTheory.ShaCohomology.eval (OAI.NumberTheory.ShaCohomology.rep x)) g -
+          (OAI.NumberTheory.ShaCohomology.eval (OAI.NumberTheory.ShaCohomology.rep y)) g =
+        (X.ρ g) P - P) →
+    x = y
+def OAI.NumberTheory.ShaCohomology.eval : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] → {X : TopRep ℤ G} → ↑(ContinuousCohomology.cocycles X 1).toModuleCat → C(G, ↑X)
+theorem OAI.NumberTheory.ShaCohomology.injective_i : ∀ (C : CochainComplex (TopModuleCat ℤ) ℕ),
+  Function.Injective ⇑(TopModuleCat.Hom.hom (HomologicalComplex.iCycles C 1))
+def OAI.NumberTheory.ShaCohomology.instCoeFunAbsoluteGaloisGroupForallAlgebraicClosure_oAI : {K : Type} →
+  [inst : Field K] → CoeFun (Field.absoluteGaloisGroup K) fun x => AlgebraicClosure K → AlgebraicClosure K
+def OAI.NumberTheory.ShaCohomology.lift : {K L : Type} →
+  [inst : Field K] → [inst_1 : Field L] → (K →+* L) → AlgebraicClosure K →+* AlgebraicClosure L
+theorem OAI.NumberTheory.ShaCohomology.lift_action : ∀ {K L : Type} [inst : Field K] [inst_1 : Field L] (f : K →+* L)
+  (g : Field.absoluteGaloisGroup L) (x : AlgebraicClosure K),
+  (OAI.NumberTheory.ShaCohomology.lift f) (↑((Field.absoluteGaloisGroup.map f) g) x) =
+    ↑g ((OAI.NumberTheory.ShaCohomology.lift f) x)
+theorem OAI.NumberTheory.ShaCohomology.lift_base : ∀ {K L : Type} [inst : Field K] [inst_1 : Field L] (f : K →+* L)
+  (x : K),
+  (OAI.NumberTheory.ShaCohomology.lift f) ((algebraMap K (AlgebraicClosure K)) x) =
+    (algebraMap L (AlgebraicClosure L)) (f x)
+theorem OAI.NumberTheory.ShaCohomology.local_coboundary : ∀ {K L M : Type} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Field M] {A : TopRep ℤ (Field.absoluteGaloisGroup K)} (x : ↑(continuousCohomology 1 A).toModuleCat)
+  (f : K →+* L),
+  (TopModuleCat.Hom.hom
+          (ContinuousCohomology.map (Field.absoluteGaloisGroup.map f)
+            (CategoryTheory.CategoryStruct.id (TopRep.res (↑(Field.absoluteGaloisGroup.map f)) A)) 1))
+        x =
+      0 →
+    ∀ (b : L →+* M) (i : AlgebraicClosure K →+* AlgebraicClosure M),
+      (∀ (u : K), i ((algebraMap K (AlgebraicClosure K)) u) = (algebraMap M (AlgebraicClosure M)) (b (f u))) →
+        ∀ (r : Field.absoluteGaloisGroup M → Field.absoluteGaloisGroup K),
+          (∀ (g : Field.absoluteGaloisGroup M) (u : AlgebraicClosure K), i (↑(r g) u) = ↑g (i u)) →
+            ∃ Q,
+              ∀ (g : Field.absoluteGaloisGroup M),
+                (OAI.NumberTheory.ShaCohomology.eval (OAI.NumberTheory.ShaCohomology.rep x)) (r g) = (A.ρ (r g)) Q - Q
+theorem OAI.NumberTheory.ShaCohomology.local_zero : ∀ {G H : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] [inst_3 : Group H] [inst_4 : TopologicalSpace H] [inst_5 : IsTopologicalGroup H]
+  {X : TopRep ℤ G} (x : ↑(continuousCohomology 1 X).toModuleCat) (φ : H →ₜ* G),
+  (TopModuleCat.Hom.hom (ContinuousCohomology.map φ (CategoryTheory.CategoryStruct.id (TopRep.res (↑φ) X)) 1)) x = 0 →
+    ∃ P,
+      ∀ (g : H), (OAI.NumberTheory.ShaCohomology.eval (OAI.NumberTheory.ShaCohomology.rep x)) (φ g) = (X.ρ (φ g)) P - P
+theorem OAI.NumberTheory.ShaCohomology.pi_properties : ∀ (C : CochainComplex (TopModuleCat ℤ) ℕ),
+  Function.Surjective ⇑(TopModuleCat.Hom.hom (HomologicalComplex.homologyπ C 1)) ∧
+    ∀ (z : ↑(HomologicalComplex.cycles C 1).toModuleCat),
+      (TopModuleCat.Hom.hom (HomologicalComplex.homologyπ C 1)) z = 0 ↔
+        ∃ a, (TopModuleCat.Hom.hom (HomologicalComplex.toCycles C 0 1)) a = z
+theorem OAI.NumberTheory.ShaCohomology.pi_rep : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} (x : ↑(continuousCohomology 1 X).toModuleCat),
+  (TopModuleCat.Hom.hom (ContinuousCohomology.π X 1)) (OAI.NumberTheory.ShaCohomology.rep x) = x
+def OAI.NumberTheory.ShaCohomology.rep : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {X : TopRep ℤ G} → ↑(continuousCohomology 1 X).toModuleCat → ↑(ContinuousCohomology.cocycles X 1).toModuleCat
+theorem OAI.NumberTheory.ShaCohomology.translate : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} (z : ↑(ContinuousCohomology.cocycles X 1).toModuleCat) (g h : G),
+  (X.ρ g) ((OAI.NumberTheory.ShaCohomology.eval z) h) = ((OAI.NumberTheory.ShaCohomology.cochain z) g) (g * h)
+theorem OAI.NumberTheory.ShaCohomology.zero_iff : ∀ {G : Type} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {X : TopRep ℤ G} (z : ↑(ContinuousCohomology.cocycles X 1).toModuleCat),
+  (TopModuleCat.Hom.hom (ContinuousCohomology.π X 1)) z = 0 ↔
+    ∃ P, ∀ (g : G), (OAI.NumberTheory.ShaCohomology.eval z) g = (X.ρ g) P - P
+/home/claude/formalization/runs/2026-12-20T0827Z/O/bsd/probe/ListCoh.lean:7:10: warning: Variable name `ci` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ci
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

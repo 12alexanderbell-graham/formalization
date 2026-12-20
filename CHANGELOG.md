@@ -2057,3 +2057,6 @@
 - `scripts/external/lakefile_conf.py --dflags`; `scripts/external/compile_closure.sh` uses it; control (7) in `scripts/external/replay_header_test.sh`.
 - Dispatches: O-sunflower replay 50591419080 (resumed); O-shaav leanchecker 50594124960 (`LC_FROM_RUN=50584079620 LC_SHARDS=16`).
 - `validation/EXTERNAL_O.md` row O176; STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT, PROMPT working note (oldest moved to `PROMPT_NOTES.md`).
+
+## 2026-12-20, run 2026-12-20T0827Z (scheduled; auditor under run 0627Z's live `LOCK`, 48.4)
+- O176 Sha statements: Mathlib's `continuousCohomology 1` proved to be the crossed-homomorphism H¹ in the sense the statements need (surjectivity, restriction on cocycles, local vanishing both ways), and the comparator Sha ≃ textbook Sha; ShaAV and ShaFiniteness each proved equivalent to finiteness of the textbook Sha, compiled at the pin, standard axioms (`runs/2026-12-20T0827Z/O/bsd/h1/`). Remaining Sha link: local coefficients A(k̄) vs A(k̄_v) (Sonnet referee `O/bsd/referee/`). Proposed lines O-shaav-h1, O-shafin-h1 (`runs/2026-12-20T0827Z/MANIFEST_LINES.txt`) and record updates (run README).

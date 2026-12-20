@@ -1,0 +1,39 @@
+def OAI.NumberTheory.ShaCohomology.eval.{u_1} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {X : TopRep ℤ G} → ↑(ContinuousCohomology.cocycles X 1).toModuleCat → C(G, ↑X) :=
+fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {X} z => (OAI.NumberTheory.ShaCohomology.cochain z) 1
+@[reducible] def OAI.NumberTheory.ShaCohomology.cochain.{u_1} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {X : TopRep ℤ G} → ↑(ContinuousCohomology.cocycles X 1).toModuleCat → C(G, C(G, ↑X)) :=
+fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {X} z =>
+  ↑((TopModuleCat.Hom.hom (HomologicalComplex.iCycles X.homogeneousCochains 1)) z)
+def OAI.NumberTheory.ShaCohomology.rep.{u_1} : {G : Type} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {X : TopRep ℤ G} → ↑(continuousCohomology 1 X).toModuleCat → ↑(ContinuousCohomology.cocycles X 1).toModuleCat :=
+fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {X} x => ⋯.choose
+def Field.absoluteGaloisGroup.map.{u_1, u_2} : {K : Type u_1} →
+  {L : Type u_2} →
+    [inst : Field K] → [inst_1 : Field L] → (K →+* L) → Field.absoluteGaloisGroup L →ₜ* Field.absoluteGaloisGroup K :=
+fun {K} {L} [Field K] [Field L] f => Field.absoluteGaloisGroup.mapOfAlgebra K L
+def Field.absoluteGaloisGroup.mapOfAlgebra.{u_1, u_2} : (K : Type u_1) →
+  (L : Type u_2) →
+    [inst : Field K] →
+      [inst_1 : Field L] →
+        [inst_2 : Algebra K L] →
+          [inst_3 : Algebra (AlgebraicClosure K) (AlgebraicClosure L)] →
+            [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)] →
+              Field.absoluteGaloisGroup L →ₜ* Field.absoluteGaloisGroup K :=
+fun K L [Field K] [Field L] [Algebra K L] [Algebra (AlgebraicClosure K) (AlgebraicClosure L)]
+    [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)] =>
+  let __spread.0 := (AlgEquiv.restrictNormalHom (AlgebraicClosure K)).comp (AlgEquiv.restrictScalarsHom K);
+  { toMonoidHom := __spread.0, continuous_toFun := ⋯ }
+'OAI.NumberTheory.ShaCohomology.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ShaCohomology.local_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ShaCohomology.eq_of_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ShaCohomology.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
