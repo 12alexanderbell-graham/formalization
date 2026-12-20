@@ -980,3 +980,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-20T0627Z/O/bsd/FROZEN_AUDIT_3.md`: the definitions behind `ComparatorChallenges.FunctionFieldBSD`, `ComparatorChallenges.TateDivisorsSurface` and `ComparatorChallenges.ShaAV`, printed at the pin from the challenge .oleans (probe files in `probe/`), read; Opus referees in `referee/`.
 - O-shaav (`SAV.AbVar.finite_tateShafarevich`): replay 50584079620 PASSED match, axioms, nanoda; leanchecker 50594124960.
 - `scripts/external/compile_closure.sh` options from `lakefile_conf.py --dflags`.
+
+## O176 second kernel per module; O-ffbsd and O-bsd replays (run 2026-12-20T1027Z)
+
+- O-ffbsd (`OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer`): replay 50584079620 PASSED match (244/0), axioms, nanoda. O-bsd (`WeierstrassCurve.Affine.Rat.weakBSD`): match (5/0) and axioms passed in 50586816780, nanoda pending (50618942174).
+- Leanchecker modules that did not finish on the runner: `runs/2026-12-20T1027Z/lc/heavy_modules.txt`; re-runs 50615711147, 50615743040, 50615818917.
+- `scripts/external/rerun_lost.sh` (source-run artifacts), `scripts/external/scan_escapes.py` + `replay.sh` (inline kernel skips printed), `validation/TOOLS_EXTRA.txt` (ShaH1).
+- Reviews compared: `runs/2026-12-20T1027Z/O/bsd/REVIEWS.md`.
