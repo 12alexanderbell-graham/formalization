@@ -1,0 +1,1 @@
+Run 2026-12-20T0427Z (scheduled), lock holder from 04:35Z (no lock held at start; 0227Z released). Plan: O176 replay failures (O-shafin, O-ffbsd, O-shaav, O-tatediv) read and fixed; BSD closures. Remove at end.
