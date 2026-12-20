@@ -29,3 +29,12 @@ Searched 2026-12-20 ~10:55Z (WebSearch, two queries plus one extended). What exi
   instance is canonical; `pull` is a definition (FROZEN_AUDIT_3.md).
 - **What both miss:** whether the mathematics is right is the kernels' (Lean kernel at compile, nanoda, leanchecker
   partly), not ours or theirs.
+
+## Timing, disclosed
+
+Run 0627Z read the blind rule as holding until the closures exist ("the statement verdicts are not closures"), and
+STATE's next step put this read after the second kernel passes. This run read the reviews earlier, on the reading that
+every judgment a review could contaminate (blind readings, frozen audits, referee verdicts) was committed, and that the
+open items are Lean closures and kernel runs, which a review cannot change. The pages read contain no analysis of any
+Lean statement (the table above), so nothing from them can enter a later judgment; any later referee of O176 must
+still be shown only source text and printed definitions, never this file.
