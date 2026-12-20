@@ -499,4 +499,76 @@ theorem entry_univ (c : ℂ) :
     withDensityᵥ_apply (integrable_const c) MeasurableSet.univ, Measure.restrict_univ, integral_const,
     probReal_univ, one_smul]
 
+/-! ## The purified entries of the protocol: the ideal key -/
+
+/-- Eve's (trivial) purification of `|ψ⟩⟨ψ|`: the column `ψ`. -/
+noncomputable def pur (n : ℕ) : Matrix (Fin n × Fin n) (Fin 1) ℂ := fun p _ => psi n p
+
+theorem pur_mul (n : ℕ) : pur n * (pur n).conjTranspose = outer (psi n) (psi n) := by
+  ext p q
+  simp [pur, outer, Matrix.mul_apply, Matrix.conjTranspose_apply]
+
+theorem pf_pur (n : ℕ) (x : Fin 1) (i : Fin n × Fin n) : purificationFilter (pur n) x i = (n : ℂ) * psi n i := by
+  simp only [purificationFilter, Matrix.smul_apply, Matrix.transpose_apply, pur, Fintype.card_prod,
+    Fintype.card_fin, Nat.cast_mul, smul_eq_mul]
+  rw [Real.sqrt_mul_self (Nat.cast_nonneg n), Complex.ofReal_natCast]
+
+theorem psi_normSq (n : ℕ) [NeZero n] (u : Fin n) : psi n (u, u) * star (psi n (u, u)) = (n : ℂ)⁻¹ := by
+  simp only [psi, ite_true, star_inv₀, Complex.star_def, Complex.conj_ofReal]
+  rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (Nat.cast_nonneg n), Complex.ofReal_natCast]
+
+section Entries
+
+variable {K : Type} [Fintype K] [DecidableEq K] (e : Fin d ≃ K)
+
+theorem proj_single_apply (a : K) (u v : Fin d) :
+    proj d e {a} u v = if u = v then (if e u = a then 1 else 0) else 0 := by
+  classical
+  simp only [proj, Matrix.diagonal_apply, Set.mem_singleton_iff]
+
+theorem key_sum (a b : K) :
+    ∑ i : Fin d × Fin d, ∑ j : Fin d × Fin d,
+      (purificationFilter (pur d) 0 i * star (purificationFilter (pur d) 0 j)) *
+        ((((d : ℂ)⁻¹) • proj d e {a}) i.1 j.1 * (((d : ℂ)⁻¹) • proj d e {b}) i.2 j.2) =
+      if a = b then (d : ℂ)⁻¹ else 0 := by
+  have hd : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne d)
+  -- only `j = i` contributes
+  have inner : ∀ i : Fin d × Fin d, ∑ j : Fin d × Fin d,
+      (purificationFilter (pur d) 0 i * star (purificationFilter (pur d) 0 j)) *
+        ((((d : ℂ)⁻¹) • proj d e {a}) i.1 j.1 * (((d : ℂ)⁻¹) • proj d e {b}) i.2 j.2) =
+      psi d i * star (psi d i) * ((if e i.1 = a then 1 else 0) * (if e i.2 = b then 1 else 0)) := by
+    intro i
+    rw [Finset.sum_eq_single i]
+    · simp only [pf_pur, Matrix.smul_apply, proj_single_apply, ite_true, smul_eq_mul, star_mul', star_natCast]
+      field_simp
+    · intro j _ hj
+      simp only [Matrix.smul_apply, proj_single_apply, smul_eq_mul]
+      by_cases h1 : i.1 = j.1
+      · have h2 : i.2 ≠ j.2 := fun h2 => hj (Prod.ext h1 h2).symm
+        simp [h2]
+      · simp [h1]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  simp only [inner]
+  rw [Fintype.sum_prod_type]
+  have diag : ∀ u : Fin d, ∑ v : Fin d, psi d (u, v) * star (psi d (u, v)) *
+      ((if e (u, v).1 = a then 1 else 0) * (if e (u, v).2 = b then 1 else 0)) =
+      (d : ℂ)⁻¹ * ((if e u = a then 1 else 0) * (if e u = b then 1 else 0)) := by
+    intro u
+    rw [Finset.sum_eq_single u]
+    · rw [psi_normSq]
+    · intro v _ hv
+      simp [psi, Ne.symm hv]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  simp only [diag]
+  rw [Finset.sum_eq_single (e.symm a)]
+  · by_cases hab : a = b
+    · subst hab; simp
+    · simp [hab]
+  · intro u _ hu
+    have : e u ≠ a := fun h => hu (by rw [← h, Equiv.symm_apply_apply])
+    simp [this]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+end Entries
+
 end TargetO.PPTKeyPos
