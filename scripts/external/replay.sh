@@ -115,12 +115,29 @@ def go(m):
         ext.add(m.split('.')[0]); return
     p = where[m] = cands[0]
     seen.add(m)
-    for line in open(p, encoding='utf-8'):
-        # 'import all M' (Lean module system) imports M with its private names: M is the module (run 2026-12-02T1228Z,
-        # annex LIV: O-ryserodd and O-ryserfixed stopped at BLOCKER: packages ['all']).
-        mm = re.match(r'\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.*)', line)
-        if mm:
-            for x in mm.group(1).split(): go(x)
+    for x in header_imports(open(p, encoding='utf-8').read()): go(x)
+# Run 2026-12-20T0227Z (annex LIV): every line of a file that began with `import` was read as an import, so a
+# docstring line "import of our choice frame access --" in OpenAI's BSD closure (25d68c071) became six "packages"
+# and the replay stopped at step 0 (BLOCKER ['--', 'access', 'choice', 'frame', 'of', 'our'], run 50570988468).
+# Imports are only in the header: read up to the first command, skipping comments (nested block comments too).
+def header_imports(txt):
+    # drop comments (block comments nest; doc comments are block comments), keep line structure
+    buf, i, n, depth = [], 0, len(txt), 0
+    while i < n:
+        if txt.startswith('/-', i): depth += 1; i += 2; continue
+        if depth and txt.startswith('-/', i): depth -= 1; i += 2; continue
+        if depth: buf.append('\n' if txt[i] == '\n' else ' '); i += 1; continue
+        if txt.startswith('--', i):
+            k = txt.find('\n', i); i = n if k < 0 else k; continue
+        buf.append(txt[i]); i += 1
+    out = []
+    for line in ''.join(buf).splitlines():
+        t = line.strip()
+        if not t or t in ('module', 'prelude'): continue
+        mm = re.match(r'(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(.*)', t)
+        if not mm: break
+        out += mm.group(1).split()
+    return out
 for m in mods: go(m)
 bad = sorted(ext - {'Mathlib', 'Lean', 'Init', 'Std', 'Lake', 'Batteries', 'Aesop', 'Qq', 'Plausible', 'ProofWidgets', 'LeanSearchClient', 'ImportGraph'})  # Mathlib and its own dependencies
 # Outside packages other than Mathlib (run 2026-11-27T0628Z, target O: OpenAI's quasi-RH closure imports
@@ -214,7 +231,12 @@ elif os.path.exists(l):
     txt = open(l, encoding='utf-8').read()
     for name, val in re.findall(r'⟨`([\w.]+)\s*,\s*([^⟩]+)⟩', txt):
         val = val.strip()
-        opts.append(f'"{name}" = {val}' if val in ('true', 'false') or val.isdigit() else f'"{name}" = "{val}"')
+        # Run 2026-12-20T0227Z (annex LIV): a quoted TOML key is ONE name component, so `"a.b.c" = false` made Lake pass
+        # -D«a.b.c»=false and Lean refused it ("invalid -D parameter, unknown configuration option
+        # '«backward.inferInstanceAs.wrap.reuseSubInstances»'": every module of OpenAI's 25d68c071 lines failed at line
+        # 1, run 50570988468). A dotted option name is a hierarchical Lean name: write the key bare (TOML dotted key).
+        key = name if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*', name) else f'"{name}"'
+        opts.append(f'{key} = {val}' if val in ('true', 'false') or val.isdigit() else f'{key} = "{val}"')
 print('[leanOptions]')
 for o in opts:
     print(o)

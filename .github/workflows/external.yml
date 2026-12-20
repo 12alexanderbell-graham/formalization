@@ -275,6 +275,7 @@ jobs:
           bash scripts/external/build_cgroup_test.sh
           bash scripts/external/build_watchdog_test.sh
           bash scripts/external/lean_error_test.sh   # run 2026-12-19T1227Z: replay.sh's Lean-error test (names with "error")
+          bash scripts/external/replay_header_test.sh   # run 2026-12-20T0227Z: header-only imports, dotted lakefile.lean options
           export REPLAY_CGROUP="$(sudo bash scripts/external/build_cgroup.sh $$)"
           KERNEL_SKIP_MODULES="$X_KSKIP_MODULES" REPLAY_BUDGET_S=19200 LC_SKIP=1 NANODA=$([ "$COVERAGE_ONLY" = 1 ] && echo 0 || echo 1) EXTRA="$X_EXTRA" bash scripts/external/replay.sh "outside/$X_SUB" work "$X_SOL" "$X_CHAL" $X_THMS
       # Run 2026-11-27T1428Z (annex LIV, see LEDGER): the build reaches the leanchecker shards as an artifact,
