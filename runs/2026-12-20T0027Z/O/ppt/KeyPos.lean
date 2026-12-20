@@ -173,7 +173,7 @@ noncomputable def silentExecB :
 
 /-- The incoming state of Alice after the discussion: still `x ↦ x / d`. -/
 noncomputable def incomingA :
-    IncomingObservableProcess (A := (matMemory d).Carrier) (L := MeasurableSpace.pi) silent.probeLaw historyFiltration
+    IncomingObservableProcess (A := (matMemory d).Carrier) (L := silent.sampler.localField true) silent.probeLaw historyFiltration
       fun n x => AdaptiveQuantum.globalLocalReferenceA silent.sampler silent.kernelA (silentExecA d) n
         (historyPrefix n x) where
   state _ := stateFun d
@@ -185,7 +185,7 @@ noncomputable def incomingA :
 
 /-- The incoming state of Bob. -/
 noncomputable def incomingB :
-    IncomingObservableProcess (A := (matMemory d).Carrier) (L := MeasurableSpace.pi) silent.probeLaw historyFiltration
+    IncomingObservableProcess (A := (matMemory d).Carrier) (L := silent.sampler.localField false) silent.probeLaw historyFiltration
       fun n x => AdaptiveQuantum.globalLocalReferenceB silent.sampler silent.kernelB (silentExecB d) n
         (historyPrefix n x) where
   state _ := stateFun d
@@ -313,6 +313,69 @@ noncomputable def basisRun : InstrumentRun (ι := Fin d) (basisInstrument d e) (
       · intro h; exact absurd (Finset.mem_univ _) h
     · simp [hij]
 
+/-- Alice's final readout. -/
+noncomputable def readoutA : (incomingA d).FiniteReadout (B := scalarMemory.Carrier) (K := K) where
+  instrument _ := basisInstrument d e
+  run _ := basisRun d e
+  positive_unit := show (0 : ℂ) ≤ 1 from zero_le_one
+  local_measurable _ := measurable_const
+
+/-- Bob's final readout. -/
+noncomputable def readoutB : (incomingB d).FiniteReadout (B := scalarMemory.Carrier) (K := K) where
+  instrument _ := basisInstrument d e
+  run _ := basisRun d e
+  positive_unit := show (0 : ℂ) ≤ 1 from zero_le_one
+  local_measurable _ := measurable_const
+
 end Readout
+
+/-! ## The initial reference is the reduced state of the probe -/
+
+theorem keepReference_probe :
+    keepReference (outer (localProbe (ι := Fin d)) (localProbe (ι := Fin d))) = ((d : ℂ)⁻¹) • 1 := by
+  ext x y
+  simp only [keepReference, outer, localProbe, vectorize, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
+    Fintype.card_fin]
+  by_cases hxy : x = y
+  · subst hxy
+    rw [Finset.sum_eq_single x]
+    · simp only [ite_true, mul_one, star_inv₀, Complex.star_def, Complex.conj_ofReal]
+      rw [← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (Nat.cast_nonneg d), Complex.ofReal_natCast]
+    · intro i _ hi; simp [hi]
+    · intro h; exact absurd (Finset.mem_univ _) h
+  · simp only [hxy, ite_false, mul_zero]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    by_cases hix : i = x
+    · subst hix; simp [hxy]
+    · simp [hix]
+
+theorem initial_reference :
+    (silentExecA d).reference 0 (Fin.elim0, Fin.elim0) = keepReference (outer localProbe localProbe) := by
+  rw [keepReference_probe]; rfl
+
+theorem initial_referenceB :
+    (silentExecB d).reference 0 (Fin.elim0, Fin.elim0) = keepReference (outer localProbe localProbe) := by
+  rw [keepReference_probe]; rfl
+
+section Protocol
+
+variable {K : Type} [Fintype K] [DecidableEq K] [MeasurableSpace K] [MeasurableSingletonClass K] [Nonempty K]
+  (e : Fin d ≃ K)
+
+/-- The measure-and-keep protocol. -/
+noncomputable def keyProtocol :
+    FiniteProtocol (ι := Fin d) (η := Fin d) (K := K) silent (fun _ => (matMemory d).Carrier)
+      (fun _ => (matMemory d).Carrier) (matMemory d).Carrier (matMemory d).Carrier scalarMemory.Carrier
+      scalarMemory.Carrier where
+  executionA := silentExecA d
+  executionB := silentExecB d
+  initialA := initial_reference d
+  initialB := initial_referenceB d
+  incomingA := incomingA d
+  incomingB := incomingB d
+  readoutA := readoutA d e
+  readoutB := readoutB d e
+
+end Protocol
 
 end TargetO.PPTKeyPos
