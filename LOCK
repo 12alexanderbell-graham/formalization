@@ -1,1 +1,0 @@
-Run 2026-12-20T1227Z (scheduled), lock holder from 12:35Z (no lock held at start; 1027Z released). Plan: O-bsd nanoda (50618942174), heavy leanchecker modules, BSD library probe and closures. Remove at end.
