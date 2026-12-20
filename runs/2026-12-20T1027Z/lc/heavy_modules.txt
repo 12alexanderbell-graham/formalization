@@ -5,6 +5,7 @@ O-shaav | 50594124960/156114393694 | 6/16 | OAI.NumberTheory.HeckeWeil.Flats.Dep
 O-shaav | 50594124960/156114393694 | 6/16 | OAI.NumberTheory.ShaFiniteness.Activation.Primer | never reached (after CRT); the same module PASSED leanchecker in O-shafin's build (50600043331 shard 4/16, batch 19 s)
 O-shafin | 50600043331/156132822874 | 6/16 | OAI.NumberTheory.ShaFiniteness | FAIL exit 124 (90-min single-module limit)
 O-shafin | 50600043331/156132822889 | 5/16 | (whole shard) | runner lost: no step conclusion, log BlobNotFound
+O-shafin | 50600043331/156132822899 | 12/16 | OAI.NumberTheory.ShaFiniteness.Adelic.CRT | FAIL exit 124 (90-min single-module limit; read 11:15Z); not in 50615743040 (its 32-shard number is 12): dispatch it there once O-shaav's lone CRT shard (50615711147, shard 31 of 31) shows whether 290 minutes suffice
 O-ffbsd | 50584079620/156139244934 | 3/16 | OAI.AlgebraicGeometry.FunctionFieldBSD | FAIL exit 137: watchdog kill at 12.5 GB resident + 22 GB swap, still growing
 O-ffbsd | 50584079620/156139244933 | 6/16 | OAI.AlgebraicGeometry.FunctionFieldBSD.CompactSupportDuality.Wild | FAIL exit 124 (90-min single-module limit)
 # Re-dispatched by run 2026-12-20T1027Z on the same builds, each heavy module in a small shard with a 290-minute second attempt:
