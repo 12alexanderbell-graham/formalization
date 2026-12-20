@@ -2035,3 +2035,10 @@
 - `done_audit.py --recent` to the end (`runs/2026-12-20T0027Z/audit/done_audit.txt`): DONE-OPEN 0.
 - `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
 - `scripts/goal_guard.py` (state shape): a STATE next step sized "large" or multi-run must name the plan, fields or hypotheses it rests on.
+
+## 2026-12-20, run 2026-12-20T0227Z
+- OpenAI release update 25d68c071 (2026-12-19; weak BSD, Sha finiteness over ℚ and for abelian varieties, function-field BSD, Tate for divisors on surfaces; index family 386): manifest lines O-bsd, O-ffbsd, O-shaav, O-shafin, O-tatediv (frozen proofs only); replays 50570988468 (tooling failures) and 50572225556. Row O176 of `validation/EXTERNAL_O.md`.
+- `scripts/external/challenge_config.py` + `challenge_config_test.sh`; `external.yml` step "Resolve @json fields" (replay and leanchecker jobs): a new family gets a replay line without the session reading the release's files.
+- `scripts/external/replay.sh`: imports from the module header only; dotted lakefile.lean options as bare TOML keys; control `replay_header_test.sh` (run by `external.yml` before every replay). Three lines of `validation/EXTERNAL_BLOCKERS.md`.
+- BSD blind readings: `runs/2026-12-20T0227Z/O/bsd/BRIEF.md` (source: Clay's official problem description, `source/birchswin.pdf`), readers A (Opus), B (Sonnet), C (Haiku), committed alone before any frozen statement was seen; all three compile at the pin.
+- PROMPT working note, oldest moved to `PROMPT_NOTES.md`.

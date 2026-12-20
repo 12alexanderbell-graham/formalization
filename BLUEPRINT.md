@@ -965,3 +965,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## Non-vacuity of OpenAI's distillable secret key (run 2026-12-20T0027Z)
 
 - `runs/2026-12-20T0027Z/O/ppt/KeyPos.lean` (`Closure.PPTKeyPos`): `Mat`, `matMemory`, `scalarMemory`, `unitRecord`, `silent`, `stateFun`, `idInstrument`, `idRun`, `silentExecA`, `silentExecB`, `incomingA`, `incomingB`, `proj`, `basisInstrument`, `basisRun`, `readoutA`, `readoutB`, `keepReference_probe`, `keyProtocol`, `psi`, `phiPlus`, `copyDim_eq`, `positiveCopies_phiPlus`, `prob_eq_dirac`, `signed_rnDeriv_eq`, `complex_rnDeriv_eq`, `cm_sum_apply`, `pur`, `key_sum`, `impl`, `entries_univ`, `output_eq`, `keyDensity`, `eveDensity`, `trial`, `trial_error`, `phiPlus_density`, `scheme`, `scheme_secure`, `scheme_lowerRate`, `one_le_distillableSecretKey_phiPlus`, `distillableSecretKey_phiPlus_pos`.
+
+## BSD blind readings and replay tooling (run 2026-12-20T0227Z)
+
+- `runs/2026-12-20T0227Z/O/bsd/{A,B,C}/reading.lean` (`ReaderBSDA/B/C`; not yet on a manifest line): `reading_bsd_rank`, `reading_bsd_weak` (A also `reading_bsd_minimal_model`); A's `shortCurve_Δ`, `taylorLeading_iff` proved. Closures against `WeierstrassCurve.Affine.Rat.weakBSD` pending the build artifact (row O176).
+- `scripts/external/challenge_config.py` (`@json` manifest fields), `scripts/external/replay_header_test.sh` (header-only imports, dotted lakefile.lean options).
