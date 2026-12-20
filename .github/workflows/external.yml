@@ -228,23 +228,21 @@ jobs:
             --jq '[.artifacts[] | select(.expired == false and .workflow_run.id != ${{ github.run_id }})] | sort_by(.size_in_bytes) | last | .workflow_run.id // empty')
           echo "earlier build of ${{ matrix.name }}: run ${rid:-none}"
           echo "run_id=$rid" >> "$GITHUB_OUTPUT"
-      - name: Download that build
+      # Run 2026-12-20T0027Z (annex LIV): download and unpack in one stream (scripts/external/stream_artifact.sh).
+      # actions/download-artifact put the whole tar on disk and `tar -xf` copied it next to itself: O-sunflower's
+      # 46 GB build needed 92 GB with 89 GB free and its resume (50548629205) lost the runner, no log.
+      - name: Download and unpack that build (streamed)
         id: prevart
         if: steps.prev.outputs.run_id != ''
         continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: ext-build-${{ matrix.name }}
-          path: resume
-          run-id: ${{ steps.prev.outputs.run_id }}
-          github-token: ${{ github.token }}
-      - name: Unpack that build into the work directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/external/stream_artifact.sh "ext-build-${{ matrix.name }}" "${{ steps.prev.outputs.run_id }}" work
+      - name: Trim that build when it was packed while lean still wrote it
         if: steps.prevart.outcome == 'success'
         continue-on-error: true
         run: |
-          mkdir -p work
-          if [ -f resume/ext-build.tar ]; then tar -xf resume/ext-build.tar -C work && rm -f resume/ext-build.tar
-          else mkdir -p work/.lake/build && cp -a resume/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
           echo "resumed from run ${{ steps.prev.outputs.run_id }}: $(find work/.lake/build -name '*.olean' | wc -l) oleans"
           # A build packed before the stop step existed (no .quiescent marker) was read while lean still wrote it:
           # drop every module whose .olean is within 40 minutes of the newest one, so Lake rebuilds them.
@@ -432,22 +430,15 @@ jobs:
         run: |
           mkdir outside && cd outside && git init -q && git remote add origin "$X_URL"
           git fetch -q --depth 1 origin "$X_REV" && git checkout -q FETCH_HEAD
-      - name: Download the replay job's build (artifact of this run)
+      # Run 2026-12-20T0027Z (annex LIV): one stream, never the whole tar on disk (scripts/external/stream_artifact.sh;
+      # see the replay job's resume step). Run 2026-12-17T1227Z: lc_from_run reads another run's artifact.
+      - name: Download and unpack the replay job's build (and the outside packages' builds; streamed)
         id: art
         continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ env.X_BUILD_ART }}-${{ matrix.name }}
-          path: handoff
-          run-id: ${{ github.event.inputs.lc_from_run || github.run_id }}   # run 2026-12-17T1227Z: see input lc_from_run
-          github-token: ${{ github.token }}
-      - name: Unpack the build (and the outside packages' builds; see the replay job)
-        if: steps.art.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p work
-          # Run 2026-12-10T1028Z: the archive (up to 27 GB) is deleted once unpacked, so the shard's disk holds one copy.
-          if [ -f handoff/ext-build.tar ]; then tar -xf handoff/ext-build.tar -C work && echo "unpacked: $(tar -tf handoff/ext-build.tar | grep -c '' ) entries" && rm -f handoff/ext-build.tar && echo "disk after unpacking: $(df -h . | awk 'NR==2{print $4}') free"
-          else mkdir -p work/.lake/build && cp -a handoff/. work/.lake/build/ && echo "old-format artifact: copied as .lake/build"; fi
+          bash scripts/external/stream_artifact.sh "${{ env.X_BUILD_ART }}-${{ matrix.name }}" "${{ github.event.inputs.lc_from_run || github.run_id }}" work
       - name: Stop when the earlier run's build artifact could not be downloaded (lc_from_run)
         if: steps.art.outcome != 'success' && github.event.inputs.lc_from_run
         run: |
