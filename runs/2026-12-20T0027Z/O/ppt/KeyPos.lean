@@ -695,6 +695,82 @@ theorem cq_self (μ : Measure (ℕ → unitRecord.Carrier)) (W : KeyWord (k + 1)
     cqDistance W W μ = 0 := by
   simp [cqDistance, sub_self, traceNorm_zero]
 
+/-- Trial `k`: `k + 1` copies of `Φ⁺`, `k + 1` key bits, error `0`. -/
+noncomputable def trial (h : Density (positiveCopies phiPlus k)) :
+    CompletedKeyTrial.{0} (positiveCopies phiPlus k) h (k + 1) where
+  messages := unitRecord
+  eveDim := 1
+  purification := pur (copyDim 2 k)
+  prepares := (pur_mul _).trans (positiveCopies_phiPlus k).symm
+  referenceMeasure := (impl k).discussion.transcriptLaw
+  sigmaFinite := inferInstance
+  actual := keyDensity k
+  completed := by
+    refine ⟨fun _ => impl k, fun _ => Measure.AbsolutelyContinuous.rfl, ?_⟩
+    have : (fun j : ℕ => cqDistance (fun a b => positiveEntryDensity (publicPurifiedEntries
+        (impl k).discussion.probeLaw (impl k).discussion.sampler.publicRecord (impl k).protocol.completeReference
+        (pur (copyDim 2 k)) a b) (impl k).discussion.transcriptLaw) (keyDensity k).block
+        (impl k).discussion.transcriptLaw) = fun _ => 0 := by
+      funext j
+      have hb : (fun a b => positiveEntryDensity (publicPurifiedEntries
+          (impl k).discussion.probeLaw (impl k).discussion.sampler.publicRecord (impl k).protocol.completeReference
+          (pur (copyDim 2 k)) a b) (impl k).discussion.transcriptLaw) = (keyDensity k).block := by
+        funext a b t
+        exact output_eq k a b t
+      rw [hb, cq_self]
+    rw [this]
+    exact tendsto_const_nhds
+  ideal := eveDensity k
+
+theorem trial_error (h : Density (positiveCopies phiPlus k)) : (trial k h).error = 0 := by
+  change cqDistance (fun a b _ => idealBlock k a b)
+    (fun a b t => idealFiniteBlocks ((eveDensity k).block t) a b) (impl k).discussion.transcriptLaw = 0
+  exact cq_self k _ _
+
 end Trial
 
+/-! ## The scheme and the theorem -/
+
+theorem phiPlus_density : Density phiPlus := by
+  refine ⟨?_, ?_⟩
+  · rw [phiPlus, ← pur_mul]; exact Matrix.posSemidef_self_mul_conjTranspose _
+  · simp only [phiPlus, Matrix.trace, Matrix.diag, outer, Fintype.sum_prod_type]
+    have : ∀ u : Fin 2, ∑ v : Fin 2, psi 2 (u, v) * star (psi 2 (u, v)) = (2 : ℂ)⁻¹ := by
+      intro u
+      rw [Finset.sum_eq_single u]
+      · exact_mod_cast psi_normSq 2 u
+      · intro v _ hv; simp [psi, Ne.symm hv]
+      · intro h; exact absurd (Finset.mem_univ _) h
+    simp only [this, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+    norm_num
+
+/-- The scheme: trial `k` gives `k + 1` key bits from `k + 1` copies with error `0`. -/
+noncomputable def scheme : CompletedKeyScheme.{0} phiPlus phiPlus_density where
+  length k := k + 1
+  trial k := trial k _
+
+theorem scheme_secure : scheme.Secure := by
+  unfold CompletedKeyScheme.Secure
+  have : scheme.error = fun _ => 0 := funext fun k => trial_error k _
+  rw [this]; exact tendsto_const_nhds
+
+theorem scheme_lowerRate : scheme.lowerRate = 1 := by
+  unfold CompletedKeyScheme.lowerRate
+  have : (fun k => ((scheme.length k : ℕ) : ENNReal) / ((k + 1 : ℕ) : ENNReal)) = fun _ => 1 := by
+    funext k
+    change ((k + 1 : ℕ) : ENNReal) / ((k + 1 : ℕ) : ENNReal) = 1
+    exact ENNReal.div_self (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero k)) (ENNReal.natCast_ne_top _)
+  rw [this, Filter.liminf_const]
+
+/-- **Non-vacuity of OpenAI's `distillableSecretKey`**: the maximally entangled two-qubit state has
+distillable secret key at least one bit per copy, in OpenAI's own definitions. -/
+theorem one_le_distillableSecretKey_phiPlus : 1 ≤ distillableSecretKey.{0} phiPlus phiPlus_density := by
+  unfold distillableSecretKey
+  exact le_sSup (Or.inr ⟨scheme, scheme_secure, scheme_lowerRate.symm⟩)
+
+theorem distillableSecretKey_phiPlus_pos : 0 < distillableSecretKey.{0} phiPlus phiPlus_density :=
+  lt_of_lt_of_le zero_lt_one one_le_distillableSecretKey_phiPlus
+
 end TargetO.PPTKeyPos
+
+#print axioms TargetO.PPTKeyPos.distillableSecretKey_phiPlus_pos
