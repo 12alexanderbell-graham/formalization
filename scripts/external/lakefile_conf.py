@@ -23,6 +23,31 @@ transparency", modules whose source built at d8a83e95f. Control: scripts/externa
 """
 import os, re, sys
 
+if sys.argv[1:2] == ['--dflags']:
+    # Run 2026-12-20T0627Z (annex LIV): `lakefile_conf.py --dflags <stdout of a run> <work>/our_lib_options.txt`
+    # prints the options OUR closure/Readings libraries are built with in the replay (the package's [leanOptions]
+    # plus every outside library's options merged) as `lean -D` flags, for compile_closure.sh's local compiles.
+    def pairs(body):
+        out, cur, q = [], '', False
+        for ch in body:
+            if ch == '"': q = not q
+            if ch == ',' and not q: out.append(cur); cur = ''
+            else: cur += ch
+        out.append(cur)
+        return [tuple(x.strip() for x in p.split('=', 1)) for p in out if '=' in p]
+    flags, sect = {}, None
+    for ln in open(sys.argv[2], encoding='utf-8').read().splitlines():
+        s = ln.strip()
+        if s.startswith('['): sect = s; continue
+        if sect == '[leanOptions]' and '=' in s and not s.startswith('#'):
+            k, v = (x.strip() for x in s.split('=', 1)); flags[k.strip('"')] = v.strip('"')
+    if os.path.exists(sys.argv[3]):
+        m = re.search(r'leanOptions\s*=\s*\{(.*)\}', open(sys.argv[3], encoding='utf-8').read(), flags=re.S)
+        for k, v in (pairs(m.group(1)) if m else []):
+            flags[k.strip('"')] = v.strip('"')
+    print(' '.join(f'-D{k}={v}' for k, v in flags.items()))
+    sys.exit(0)
+
 src, work = sys.argv[1], sys.argv[2]
 t, l = os.path.join(src, 'lakefile.toml'), os.path.join(src, 'lakefile.lean')
 TOP, LIBS, NAMES, LIBOPTS = [], [], [], {}

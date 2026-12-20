@@ -28,21 +28,18 @@ fi
 # lakefile (OpenAI: autoImplicit false), so a closure that compiled here with Lean's default autoImplicit failed
 # in the replay (O99 `fin2_eq`, O102 `pv_eq`: "Unknown identifier", closures then on sorryAx). Pass the same
 # options as -D flags to every file elaborated here. LEANOPTS="" disables.
+# Run 2026-12-20T0627Z (annex LIV): the options come from scripts/external/lakefile_conf.py, the parser replay.sh's
+# step 0b uses since run 0427Z, not from a second regular expression here. A closure module is one of OUR libraries,
+# which the replay builds with the package's [leanOptions] plus every outside library's options merged
+# (our_lib_options.txt), so a local compile uses exactly those. A lakefile the parser cannot read fails here as it
+# fails step 0 of the replay, instead of compiling locally with options the replay will not use.
 if [ -z "${LEANOPTS+x}" ]; then
-  LEANOPTS=$(python3 - "$OUT" <<'PY'
-import os, re, sys
-src = sys.argv[1]; t, l = os.path.join(src, 'lakefile.toml'), os.path.join(src, 'lakefile.lean'); opts = []
-if os.path.exists(t):
-    m = re.search(r'^\[leanOptions\]\s*\n(.*?)(?=^\[|\Z)', open(t, encoding='utf-8').read(), flags=re.M | re.S)
-    for ln in (m.group(1).splitlines() if m else []):
-        if '=' in ln and not ln.strip().startswith('#'):
-            k, v = (x.strip().strip('"') for x in ln.split('=', 1)); opts.append(f'-D{k}={v}')
-elif os.path.exists(l):
-    for k, v in re.findall(r'⟨`([\w.]+)\s*,\s*([^⟩]+)⟩', open(l, encoding='utf-8').read()):
-        opts.append(f'-D{k}={v.strip()}')
-print(' '.join(opts))
-PY
-)
+  lcw=$(mktemp -d)
+  if ! python3 "$(dirname "$0")/lakefile_conf.py" "$OUT" "$lcw" > "$lcw/top.toml" 2> "$lcw/err.txt"; then
+    cat "$lcw/err.txt"; echo "FAILED: lakefile_conf.py could not read the outside lakefile (LEANOPTS=\"\" to compile without its options)"; exit 3
+  fi
+  LEANOPTS=$(python3 "$(dirname "$0")/lakefile_conf.py" --dflags "$lcw/top.toml" "$lcw/our_lib_options.txt")
+  rm -rf "$lcw"
 fi
 echo "outside leanOptions: ${LEANOPTS:-none}"
 build() { # module file
