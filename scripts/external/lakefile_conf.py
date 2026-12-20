@@ -157,14 +157,32 @@ def norm(v):
     fail(f'lakefile.lean option value not understood: {v!r}')
 
 
+SEEN = set()   # every ⟨`name, value⟩ pair read through a field; a pair of the file outside them FAILS (below)
+
+
+def pairs_of(rhs, what):
+    out = []
+    for arr in parts(rhs, what):
+        items = re.findall(r'⟨\s*`([\w.]+)\s*,\s*([^⟩]+)⟩', arr)
+        if re.sub(r'⟨[^⟩]*⟩|,|\s', '', arr): fail(f'{what}: entries not of the form ⟨`name, value⟩')
+        SEEN.update((n, v.strip()) for n, v in items)
+        out += [(n, norm(v)) for n, v in items]
+    return out
+
+
 def options(body, what):
     rhs = field(body, 'leanOptions')
-    opts = []
+    opts = pairs_of(rhs, f'{what} leanOptions') if rhs is not None else []
+    # moreServerOptions reach only the language server (Lake: LeanLib.serverOptions), never `lake build`: not carried
+    # into the build, but named in the log (run 2026-12-20T0427Z: the old step 0b collected every pair of the file
+    # and so built every module with options that only the outside project's editor uses)
+    rhs = field(body, 'moreServerOptions')
     if rhs is not None:
-        for arr in parts(rhs, f'{what} leanOptions'):
-            items = re.findall(r'⟨\s*`([\w.]+)\s*,\s*([^⟩]+)⟩', arr)
-            if re.sub(r'⟨[^⟩]*⟩|,|\s', '', arr): fail(f'{what} leanOptions: entries not of the form ⟨`name, value⟩')
-            opts += [(n, norm(v)) for n, v in items]
+        srv = pairs_of(rhs, f'{what} moreServerOptions')
+        sys.stderr.write(f'outside lakefile.lean: {what} moreServerOptions (language server only, not used by the '
+                         f'build): ' + (', '.join(f'{n}={v}' for n, v in srv) or 'none') + '\n')
+    elif re.search(r'\bmoreServerOptions\b', body):
+        fail(f'{what} sets moreServerOptions in a form not read')
     args = {}
     for kw in ('moreLeanArgs', 'weakLeanArgs'):
         rhs = field(body, kw)
@@ -209,9 +227,11 @@ for kind, body in blocks:
             gl = []
             for a in parts(g, f'lean_lib {name} globs'):
                 for item in [x.strip() for x in a.split(',') if x.strip()]:
-                    mm = re.fullmatch(r'(?:Glob)?\.?(one|submodules|andSubmodules)?\s*`([\w.«»]+)', item)
-                    if not mm: fail(f'lean_lib {name} globs: {item!r} not read')
-                    suffix = {'submodules': '.+', 'andSubmodules': '.*'}.get(mm.group(1) or 'one', '')
+                    # `.one `X`, `.submodules `X`, `.andSubmodules `X` (optionally `Glob.`), a bare `X, and Lake's glob
+                    # literals `X.+ (submodules) and `X.* (X and its submodules) (Lake/Config/Glob.lean)
+                    mm = re.fullmatch(r'(?:Glob)?\.?(one|submodules|andSubmodules)?\s*`([\w.«»]+?)(\.[+*])?', item)
+                    if not mm or (mm.group(1) and mm.group(3)): fail(f'lean_lib {name} globs: {item!r} not read')
+                    suffix = mm.group(3) or {'submodules': '.+', 'andSubmodules': '.*'}.get(mm.group(1) or 'one', '')
                     gl.append(f'"{mm.group(2).strip("«»")}{suffix}"')
             tab.append('globs = [' + ', '.join(gl) + ']')
         for kw, lits in args.items():
@@ -223,6 +243,16 @@ for kind, body in blocks:
         NAMES.append(name)
         sys.stderr.write(f'outside lakefile.lean: lean_lib {name}: ' + ', '.join(x for x in tab[2:]) + '\n'
                          if len(tab) > 2 else f'outside lakefile.lean: lean_lib {name} (defaults)\n')
+def _decl(k, b):
+    m = re.match(r'\S+\s+(«[^»]+»|[\w.]+)', b)
+    flds = sorted(set(re.findall(r'(?m)^[ \t]+([A-Za-z_]\w*)\s*:=', b)))
+    return f"{k} {m.group(1) if m else ''} [{' '.join(flds)}]"
+sys.stderr.write('outside lakefile.lean: top-level declarations: '
+                 + ', '.join(_decl(k, b) for k, b in blocks if k not in ('import', 'open')) + '\n')
+stray = {pr for pr in ((n, v.strip()) for n, v in re.findall(r'⟨\s*`([\w.]+)\s*,\s*([^⟩]+)⟩', code))} - SEEN
+if stray:
+    fail('lakefile.lean has option pairs outside every leanOptions / moreServerOptions field read: '
+         + ', '.join(sorted(f'{n}={v}' for n, v in stray)))
 if '[leanOptions]' not in TOP:
     TOP.append('[leanOptions]')
 print('\n'.join(TOP))

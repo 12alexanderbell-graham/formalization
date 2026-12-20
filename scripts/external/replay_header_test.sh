@@ -41,7 +41,7 @@ printf 'import Lake\nopen Lake DSL\ndef opts : Array LeanOption := myOpts\npacka
 sh "$T/opts.sh" "$T/src" >/dev/null 2>&1 && { echo "FAIL (3) unreadable leanOptions accepted"; fail=1; }
 # (4) run 2026-12-20T0427Z: options of ONE library stay on that library (Lake: package options plus those of the last
 #     library whose roots or globs hold the module), in the outside order, with its roots and globs.
-printf 'import Lake\nopen Lake DSL\ndef common : Array LeanOption := #[⟨`autoImplicit, false⟩]\npackage p where\n  leanOptions := common\n\n@[default_target]\nlean_lib OAI where\n  leanOptions := common\n\nlean_lib OAISha where\n  roots := #[`OAI.Sha]\n  globs := #[.submodules `OAI.Sha, .andSubmodules `OAI.Bun, `OAI.One]\n  leanOptions := common ++ #[⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩]\n' > "$T/src/lakefile.lean"
+printf 'import Lake\nopen Lake DSL\ndef common : Array LeanOption := #[⟨`autoImplicit, false⟩]\npackage p where\n  leanOptions := common\n\n@[default_target]\nlean_lib OAI where\n  leanOptions := common\n\nlean_lib OAISha where\n  roots := #[`OAI.Sha]\n  globs := #[.submodules `OAI.Sha, .andSubmodules `OAI.Bun, `OAI.One, `OAI.Lit.+, `OAI.Star.*]\n  leanOptions := common ++ #[⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩]\n' > "$T/src/lakefile.lean"
 opts=$(sh "$T/opts.sh" "$T/src" 2>/dev/null); libs=$(cat "$T/work/outside_libs.toml" 2>/dev/null)
 echo "$opts" | grep -q reuseSubInstances && { echo "FAIL (4) a library option went to the package: $opts"; fail=1; }
 echo "$opts" | grep -qx 'autoImplicit = false' || { echo "FAIL (4) package option via a definition: $opts"; fail=1; }
@@ -51,9 +51,17 @@ leanOptions = { autoImplicit = false }
 [[lean_lib]]
 name = "OAISha"
 roots = ["OAI.Sha"]
-globs = ["OAI.Sha.+", "OAI.Bun.*", "OAI.One"]
+globs = ["OAI.Sha.+", "OAI.Bun.*", "OAI.One", "OAI.Lit.+", "OAI.Star.*"]
 leanOptions = { autoImplicit = false, backward.inferInstanceAs.wrap.reuseSubInstances = false }'
 [ "$libs" = "$exp" ] || { echo "FAIL (4) libraries: $libs"; fail=1; }
 [ "$(cat "$T/work/outside_lib_names.txt")" = "$(printf 'OAI\nOAISha')" ] || { echo "FAIL (4) names"; fail=1; }
+# (5) run 2026-12-20T0427Z: moreServerOptions reach only the language server (never `lake build`): not carried, named
+#     in the log; an option pair outside every field read FAILS (the old step 0b took every pair of the file).
+printf 'import Lake\nopen Lake DSL\npackage p where\n  leanOptions := #[⟨`autoImplicit, false⟩]\n  moreServerOptions := #[⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩]\n\nlean_lib OAI\n' > "$T/src/lakefile.lean"
+opts=$(sh "$T/opts.sh" "$T/src" 2>"$T/err"); libs=$(cat "$T/work/outside_libs.toml")
+echo "$opts$libs" | grep -q reuseSubInstances && { echo "FAIL (5) server-only option carried into the build: $opts $libs"; fail=1; }
+grep -q 'moreServerOptions (language server only' "$T/err" || { echo "FAIL (5) server-only option not named in the log"; fail=1; }
+printf 'import Lake\nopen Lake DSL\ndef unused : Array LeanOption := #[⟨`pp.all, true⟩]\npackage p where\n  leanOptions := #[⟨`autoImplicit, false⟩]\n' > "$T/src/lakefile.lean"
+sh "$T/opts.sh" "$T/src" >/dev/null 2>&1 && { echo "FAIL (5) an option pair outside every field read was accepted"; fail=1; }
 rm -rf "$T"
 [ $fail = 0 ] && echo "replay_header_test: OK" || exit 1

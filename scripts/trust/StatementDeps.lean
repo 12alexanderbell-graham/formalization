@@ -1083,8 +1083,13 @@ run_cmd do
       -- backticked `decel` in STATE.md resolved to it as an "unregistered headline"). Exempt only projections
       -- declared under `Checked.Trust.SecondReading*` (reader output, route-checked by check_provenance rule 4 and
       -- check_blind_route); a program structure's fields stay cited theorems, as since run 2026-11-07T0028Z.
+      -- Run 2026-12-20T0427Z (annex LIV): a BARE word in backticks is not a citation of a structure field either.
+      -- Target-O records quote outside definitions by their short names; the backticked `energy` (OpenAI's frozen
+      -- infimum of row O150, in STATE.md since run 2026-12-18T1827Z, now in STATE_HISTORY.md) resolved to the
+      -- field `Checked.Fidelity.DuffingSpec.DuffingSpec.energy` and failed the judge of a0203365 (run 50575419428)
+      -- as an "unregistered headline". A dotted citation (`DuffingSpec.energy`) of any field still counts.
       let readerField (n : Name) : Bool :=
-        env.isProjectionFn n && "Checked.Trust.SecondReading".isPrefixOf n.toString
+        env.isProjectionFn n && ("Checked.Trust.SecondReading".isPrefixOf n.toString || !v.contains '.')
       let thms := cands.filter fun n =>
         (n.toString == v || n.toString.endsWith ("." ++ v)) &&
         (env.find? n matches some (.thmInfo _)) && !readerField n
