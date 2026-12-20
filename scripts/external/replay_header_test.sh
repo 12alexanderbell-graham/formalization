@@ -55,6 +55,11 @@ globs = ["OAI.Sha.+", "OAI.Bun.*", "OAI.One", "OAI.Lit.+", "OAI.Star.*"]
 leanOptions = { autoImplicit = false, backward.inferInstanceAs.wrap.reuseSubInstances = false }'
 [ "$libs" = "$exp" ] || { echo "FAIL (4) libraries: $libs"; fail=1; }
 [ "$(cat "$T/work/outside_lib_names.txt")" = "$(printf 'OAI\nOAISha')" ] || { echo "FAIL (4) names"; fail=1; }
+# (6) run 2026-12-20T0427Z: a definition whose array closes in column 0 (OpenAI's radcomOptions, probe 50583203370)
+printf 'import Lake\nopen Lake DSL\n\nprivate def radcomOptions : Array LeanOption := #[\n  ⟨`backward.isDefEq.respectTransparency, false⟩,\n  ⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩\n]\n\npackage math where\n  leanOptions := #[⟨`autoImplicit, false⟩]\n\nlean_lib OAI.NumberTheory.BSD.RADCOM where\n  globs := #[`OAI.NumberTheory.BSD.RADCOM.+]\n  leanOptions := radcomOptions\n' > "$T/src/lakefile.lean"
+opts=$(sh "$T/opts.sh" "$T/src" 2>/dev/null); libs=$(cat "$T/work/outside_libs.toml" 2>/dev/null)
+echo "$libs" | grep -qx 'leanOptions = { backward.isDefEq.respectTransparency = false, backward.inferInstanceAs.wrap.reuseSubInstances = false }' || { echo "FAIL (6) column-0 close: $libs"; fail=1; }
+echo "$opts" | grep -q respectTransparency && { echo "FAIL (6) library option on the package: $opts"; fail=1; }
 # (5) run 2026-12-20T0427Z: moreServerOptions reach only the language server (never `lake build`): not carried, named
 #     in the log; an option pair outside every field read FAILS (the old step 0b took every pair of the file).
 printf 'import Lake\nopen Lake DSL\npackage p where\n  leanOptions := #[⟨`autoImplicit, false⟩]\n  moreServerOptions := #[⟨`backward.inferInstanceAs.wrap.reuseSubInstances, false⟩]\n\nlean_lib OAI\n' > "$T/src/lakefile.lean"

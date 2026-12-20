@@ -102,10 +102,18 @@ code = re.sub(r'("(?:[^"\\]|\\.)*")|/-.*?-/|--[^\n]*', lambda m: m.group(1) or '
 
 # top-level blocks: a line in column 0 starts one; indented lines continue it; attribute lines (@[...]) belong to
 # the declaration that follows
-blocks, attrs = [], ''
+blocks, attrs, depth = [], '', 0
 for line in code.splitlines():
     if not line.strip():
         if blocks: blocks[-1][1].append(line)
+        continue
+    # a line in column 0 inside an open bracket continues the declaration (`def opts := #[` … `]` at column 0)
+    bare = re.sub(r'"(?:[^"\\]|\\.)*"', '', line)
+    opened = depth
+    depth += bare.count('[') + bare.count('(') + bare.count('{') + bare.count('⟨') \
+        - bare.count(']') - bare.count(')') - bare.count('}') - bare.count('⟩')
+    if opened > 0 and blocks:
+        blocks[-1][1].append(line)
         continue
     if not line[0].isspace():
         if line.startswith('@['):
