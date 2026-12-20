@@ -1,0 +1,78 @@
+def OAI.ArithmeticGeometry.FunctionField.Neron.c : {B : Curve} →
+  [inst : B.Generic] → {A : AV (Curve.K B)} → Neron A → B.Place → ℕ :=
+fun {B : Curve} [B.Generic] {A : AV (Curve.K B)} (M : Neron A) (v : B.Place) =>
+  Nat.card (Component.Fixed M.obj.hom (B.X.fromSpecResidueField v.x))
+def OAI.ArithmeticGeometry.FunctionField.VolumeData.χ : {B : Curve} →
+  [inst : B.Generic] → {A : AV (Curve.K B)} → {M : Neron A} → VolumeData M → ℤ :=
+fun {B : Curve} [B.Generic] {A : AV (Curve.K B)} {M : Neron A} (v : VolumeData M) => ↑(v.dim 0) - ↑(v.dim 1)
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Curve.Place.G : {B : Curve} →
+  [inst : B.Generic] → [B.Completions] → B.Place → Type :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) => Gal(v.closure/v.K)
+def OAI.ArithmeticGeometry.FunctionField.Curve.Place.Geometric : {B : Curve} →
+  [inst : B.Generic] → [inst_1 : B.Completions] → (v : B.Place) → v.G → Prop :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) (σ : v.G) => v.ResidueAction v.q σ
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Curve.Place.geom : {B : Curve} →
+  [inst : B.Generic] → [B.Completions] → B.Place → AV (Curve.K B) → AlgebraicGeometry.Scheme :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) (A : AV (Curve.K B)) =>
+  CategoryTheory.Limits.pullback A.obj.hom
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Curve.K B) v.bar)))
+def OAI.ArithmeticGeometry.FunctionField.Curve.Place.invSpace : {ℓ : ℕ} →
+  [inst : Fact (Nat.Prime ℓ)] →
+    {B : Curve} →
+      [inst_1 : B.Generic] →
+        [inst_2 : B.Completions] →
+          (v : B.Place) → (A : AV (Curve.K B)) → (T : AdicOne ℓ) → Submodule ℚ_[ℓ] (T.HQ (v.geom A)) :=
+fun {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {B : Curve} [B.Generic] [B.Completions] (v : B.Place) (A : AV (Curve.K B))
+    (T : AdicOne ℓ) =>
+  { carrier := {x : T.HQ (v.geom A) | ∀ (σ : v.G), v.Inertia σ → (v.act A T σ) x = x}, add_mem' := ⋯, zero_mem' := ⋯,
+    smul_mem' := ⋯ }
+def OAI.ArithmeticGeometry.FunctionField.Curve.Place.act : {ℓ : ℕ} →
+  [inst : Fact (Nat.Prime ℓ)] →
+    {B : Curve} →
+      [inst_1 : B.Generic] →
+        [inst_2 : B.Completions] →
+          (v : B.Place) → (A : AV (Curve.K B)) → (T : AdicOne ℓ) → v.G → Module.End ℚ_[ℓ] (T.HQ (v.geom A)) :=
+fun {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {B : Curve} [B.Generic] [B.Completions] (v : B.Place) (A : AV (Curve.K B))
+    (T : AdicOne ℓ) (σ : v.G) =>
+  T.pullQ (v.semi A σ)
+/tmp/claude-0/-home-claude-formalization/952ac9f3-b0df-5706-ad3c-c5ca333b41da/scratchpad/pr/F7.lean:12:7: error(lean.unknownIdentifier): Unknown constant `AdicOne.HQ`
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Adic.HQ : {ℓ : ℕ} →
+  [inst : Fact (Nat.Prime ℓ)] → {i : ℕ} → Adic ℓ i → AlgebraicGeometry.Scheme → Type 1 :=
+fun {ℓ : ℕ} [Fact (Nat.Prime ℓ)] {i : ℕ} (h : Adic ℓ i) (X : AlgebraicGeometry.Scheme) =>
+  TensorProduct ℤ_[ℓ] ℚ_[ℓ] (h.HZ X)
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Curve.Place.bar : {B : Curve} →
+  [inst : B.Generic] → [B.Completions] → B.Place → Type :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) => ↥(algebraicClosure (Curve.K B) v.closure)
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Curve.Place.map : {B : Curve} →
+  [inst : B.Generic] →
+    [inst_1 : B.Completions] → (v : B.Place) → AlgebraicGeometry.Spec ↧v.K ⟶ AlgebraicGeometry.Spec ↧(Curve.K B) :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) =>
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Curve.Completions.localization v))
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Curve.Place.integers : {B : Curve} →
+  [inst : B.Generic] → [inst_1 : B.Completions] → (v : B.Place) → Subalgebra (Curve.Completions.Ohat v) v.closure :=
+fun {B : Curve} [B.Generic] [B.Completions] (v : B.Place) => integralClosure (Curve.Completions.Ohat v) v.closure
+def OAI.ArithmeticGeometry.FunctionField.Family0 : {K : Type} →
+  [inst : Field K] →
+    (P : Picard) →
+      (A : AV K) →
+        {T : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)} →
+          P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj T).left → Prop :=
+fun {K : Type} [Field K] (P : Picard) (A : AV K) {T : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)}
+    (L : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj T).left) =>
+  (P.pull
+          (CategoryTheory.Over.Hom.left
+            (CategoryTheory.CartesianMonoidalCategory.lift
+              (CategoryTheory.CategoryStruct.comp (CategoryTheory.SemiCartesianMonoidalCategory.toUnit T)
+                CategoryTheory.MonObj.one)
+              (CategoryTheory.CategoryStruct.id T))))
+        L =
+      0 ∧
+    ∀ (Ω : Type) [inst_1 : Field Ω] [IsAlgClosed Ω] (i : AlgebraicGeometry.Spec ↧Ω ⟶ AlgebraicGeometry.Spec ↧K)
+      (t : CategoryTheory.Over.mk i ⟶ T),
+      AlgTrivial P (CategoryTheory.Over.mk (CategoryTheory.Limits.pullback.snd A.obj.hom i)) ((reindex P A t) L)
+def OAI.ArithmeticGeometry.FunctionField.BasisModTor : {K : Type} →
+  [inst : Field K] → (A : AV K) → {n : ℕ} → (Fin n → A.points) → Prop :=
+fun {K : Type} [Field K] (A : AV K) {n : ℕ} (x : Fin n → A.points) =>
+  ∃ (b : Module.Basis (Fin n) ℤ (A.points ⧸ A.tor)), ∀ (i : Fin n), A.tor.mkQ (x i) = b i
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.HZar : {X : AlgebraicGeometry.Scheme} → Zar X → ℕ → Type :=
+fun {X : AlgebraicGeometry.Scheme} (F : Zar X) (i : ℕ) => CategoryTheory.Sheaf.H F i

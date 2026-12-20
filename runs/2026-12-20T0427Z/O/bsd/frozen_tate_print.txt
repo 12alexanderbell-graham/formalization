@@ -1,0 +1,24 @@
+theorem OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface : ∃ (P : Picard),
+  ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+    ∃ (T : Kummer P ℓ),
+      ∀ (k : Type) [inst_1 : Field k] [inst_2 : Finite k] (X : AlgebraicGeometry.Scheme)
+        (f : X ⟶ AlgebraicGeometry.Spec ↧k) [AlgebraicGeometry.Smooth f],
+        Projective f →
+          Order.krullDim ↥X ≤ 2 →
+            ∀ (Ω : Type) [inst_4 : Field Ω] [inst_5 : Algebra k Ω] [inst_6 : IsAlgClosure k Ω] (h : ↑ℓ ≠ 0),
+              Set.range ⇑(cycleQ f Ω T h) = {x : T.HQ (bar f Ω) | (T.pullQ (galMap f (geometric k Ω))) x = x} :=
+⋯
+theorem OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral : ∃ (P : Picard),
+  ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+    ∃ (T : Kummer P ℓ),
+      ∀ (k : Type) [inst_1 : Field k] [inst_2 : Finite k] (X : AlgebraicGeometry.Scheme)
+        (f : X ⟶ AlgebraicGeometry.Spec ↧k) [AlgebraicGeometry.Smooth f],
+        Projective f →
+          Order.krullDim ↥X ≤ 2 →
+            ∀ (Ω : Type) [inst_4 : Field Ω] [inst_5 : Algebra k Ω] [inst_6 : IsAlgClosure k Ω] (h : ↑ℓ ≠ 0),
+              Set.range ⇑(cycleZ f Ω T h) = {x : T.HZ (bar f Ω) | (T.pullZ (galMap f (geometric k Ω))) x = x} :=
+⋯
+'OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

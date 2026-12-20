@@ -2043,3 +2043,11 @@
 - BSD blind readings: `runs/2026-12-20T0227Z/O/bsd/BRIEF.md` (source: Clay's official problem description, `source/birchswin.pdf`), readers A (Opus), B (Sonnet), C (Haiku), committed alone before any frozen statement was seen; all three compile at the pin.
 - PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
 - Statement probes O-bsd-stmt, O-shafin-stmt (run 50573593384): frozen texts `runs/2026-12-20T0227Z/O/bsd/frozen_bsd_print.txt`, `frozen_shafin_print.txt`; audit `FROZEN_AUDIT.md`; Sha referee `referee/REFEREE_SHA.md` (EQUAL, proved); reader agreement `agree/Agree.lean`. Row O176 updated.
+
+## 2026-12-20, run 2026-12-20T0427Z
+- `scripts/external/lakefile_conf.py` (new; replay.sh step 0b): the outside project's Lean options per library, in its order, with roots and globs; moreLeanArgs/weakLeanArgs carried; moreServerOptions logged, not built with; any unreadable construct or stray option pair fails step 0; every declaration and option printed. `scripts/external/replay.sh` calls it and emits a fallback library per module root first. Controls (3)-(6) in `scripts/external/replay_header_test.sh`.
+- `validation/external_replays.txt`: statement probe lines O-shaav-stmt, O-ffbsd-stmt, O-tatediv-stmt (never a verdict).
+- Replays 50584079620 (O-shafin, O-tatediv, O-ffbsd, O-shaav), 50586816780 (O-bsd); probes 50584079620 (printed frozen texts `runs/2026-12-20T0427Z/O/bsd/frozen_*`; reading `FROZEN_AUDIT_2.md`).
+- `validation/EXTERNAL_O.md` row O176; `validation/EXTERNAL_BLOCKERS.md` line (step 0b options, FIXED).
+- `scripts/trust/StatementDeps.lean`: bare words are not citations of structure fields.
+- STATE (next step), STATE_HISTORY, LEDGER, BLUEPRINT, PROMPT working note (oldest moved to `PROMPT_NOTES.md`).

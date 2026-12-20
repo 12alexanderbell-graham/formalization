@@ -970,3 +970,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 
 - `runs/2026-12-20T0227Z/O/bsd/{A,B,C}/reading.lean` (`ReaderBSDA/B/C`; not yet on a manifest line): `reading_bsd_rank`, `reading_bsd_weak` (A also `reading_bsd_minimal_model`); A's `shortCurve_Δ`, `taylorLeading_iff` proved. Closures against `WeierstrassCurve.Affine.Rat.weakBSD` pending the build artifact (row O176).
 - `scripts/external/challenge_config.py` (`@json` manifest fields), `scripts/external/replay_header_test.sh` (header-only imports, dotted lakefile.lean options).
+
+## Outside lakefile options per library (run 2026-12-20T0427Z)
+
+- `scripts/external/lakefile_conf.py`: Lake's rule (package options plus the module's last library) for any outside project; called by `replay.sh` step 0b; controls in `replay_header_test.sh`. Frozen texts of ShaAV, FunctionFieldBSD, TateDivisorsSurface: `runs/2026-12-20T0427Z/O/bsd/frozen_*` (row O176).

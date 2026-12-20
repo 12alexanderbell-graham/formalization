@@ -1,0 +1,83 @@
+theorem SAV.AbVar.finite_tateShafarevich : ∀ (k : Type) [inst : Field k] [inst_1 : NumberField k] (A : SAV.AbVar k),
+  Finite ↥A.tateShafarevich :=
+⋯
+structure SAV.AbVar (k : Type) [Field k] : Type 1
+number of parameters: 2
+fields:
+  SAV.AbVar.sch : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k)
+  SAV.AbVar.proper : AlgebraicGeometry.IsProper self.sch.hom
+  SAV.AbVar.integral : AlgebraicGeometry.GeometricallyIntegral self.sch.hom
+  SAV.AbVar.group : CategoryTheory.GrpObj self.sch
+constructor:
+  SAV.AbVar.mk {k : Type} [Field k] (sch : CategoryTheory.Over (AlgebraicGeometry.Spec ↧k))
+    [proper : AlgebraicGeometry.IsProper sch.hom] [integral : AlgebraicGeometry.GeometricallyIntegral sch.hom]
+    [group : CategoryTheory.GrpObj sch] : SAV.AbVar k
+@[reducible] def SAV.spec : (k R : Type) →
+  [inst : Field k] → [inst_1 : CommRing R] → [Algebra k R] → CategoryTheory.Over (AlgebraicGeometry.Spec ↧k) :=
+fun k R [Field k] [CommRing R] [Algebra k R] =>
+  CategoryTheory.Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k R)))
+def SAV.specMap : {k : Type} →
+  [inst : Field k] →
+    {R S : Type} →
+      [inst_1 : CommRing R] →
+        [inst_2 : Algebra k R] →
+          [inst_3 : CommRing S] → [inst_4 : Algebra k S] → (R →ₐ[k] S) → (SAV.spec k S ⟶ SAV.spec k R) :=
+fun {k} [Field k] {R S} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] f =>
+  (AlgebraicGeometry.algSpec ↧k).map (CommAlgCat.ofHom f).op
+def SAV.AbVar.Point : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → (R : Type) → [inst_1 : CommRing R] → [Algebra k R] → Type :=
+fun {k} [Field k] A R [CommRing R] [Algebra k R] => Additive (SAV.spec k R ⟶ A.sch)
+@[instance_reducible] def SAV.AbVar.instAddCommGroupPoint : {k : Type} →
+  [inst : Field k] →
+    {R : Type} → [inst_1 : CommRing R] → [inst_2 : Algebra k R] → (A : SAV.AbVar k) → AddCommGroup (A.Point R) :=
+fun {k} [Field k] {R} [CommRing R] [Algebra k R] A => id inferInstance
+def SAV.AbVar.map : {k : Type} →
+  [inst : Field k] →
+    {R S : Type} →
+      [inst_1 : CommRing R] →
+        [inst_2 : Algebra k R] →
+          [inst_3 : CommRing S] → [inst_4 : Algebra k S] → (A : SAV.AbVar k) → (R →ₐ[k] S) → A.Point R →+ A.Point S :=
+fun {k} [Field k] {R S} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] A f =>
+  { toFun := fun P => Additive.ofMul (CategoryTheory.CategoryStruct.comp (SAV.specMap f) (Additive.toMul P)),
+    map_zero' := ⋯, map_add' := ⋯ }
+def SAV.AbVar.galoisRepresentation : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → TopRep ℤ (Field.absoluteGaloisGroup k) :=
+fun {k} [Field k] A =>
+  TopRep.of
+    {
+      toMonoidHom :=
+        {
+          toFun := fun σ =>
+            let __spread.0 := (A.map ↑σ).toIntLinearMap;
+            { toLinearMap := __spread.0, cont := ⋯ },
+          map_one' := ⋯, map_mul' := ⋯ } }
+def SAV.AbVar.tateShafarevich : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) → [NumberField k] → AddSubgroup ↑(continuousCohomology 1 A.galoisRepresentation).toModuleCat :=
+fun {k} [Field k] A [NumberField k] =>
+  ContinuousCohomology.tateShafarevich (fun v => v.Completion) A.galoisRepresentation 1 ⊓
+    ContinuousCohomology.tateShafarevich (fun v => IsDedekindDomain.HeightOneSpectrum.adicCompletion k v)
+      A.galoisRepresentation 1
+def ContinuousCohomology.tateShafarevich.{u, v, u_1} : {K : Type u} →
+  {V : Type v} →
+    [inst : Field K] →
+      (f : V → Type u) →
+        [inst_1 : (v : V) → Field (f v)] →
+          [(v : V) → Algebra K (f v)] →
+            (A : TopRep ℤ (Field.absoluteGaloisGroup K)) →
+              (n : ℕ) → AddSubgroup ↑(continuousCohomology n A).toModuleCat :=
+fun {K} {V} [Field K] f [(v : V) → Field (f v)] [(v : V) → Algebra K (f v)] A n =>
+  ⨅ v,
+    (↑(TopModuleCat.Hom.hom
+            (ContinuousCohomology.map (Field.absoluteGaloisGroup.map (algebraMap K (f v)))
+              (CategoryTheory.CategoryStruct.id (TopRep.res (↑(Field.absoluteGaloisGroup.map (algebraMap K (f v)))) A))
+              n))).toAddMonoidHom.ker
+@[instance_reducible] def SAV.AbVar.instTopologicalSpacePointAlgebraicClosure : {k : Type} →
+  [inst : Field k] → (A : SAV.AbVar k) → TopologicalSpace (A.Point (AlgebraicClosure k)) :=
+fun {k} [Field k] A => ⊥
+theorem SAV.AbVar.instDiscreteTopologyPointAlgebraicClosure : ∀ {k : Type} [inst : Field k] (A : SAV.AbVar k),
+  DiscreteTopology (A.Point (AlgebraicClosure k)) :=
+⋯
+theorem SAV.AbVar.instIsCommMonObjOverSchemeSpecOfSch : ∀ {k : Type} [inst : Field k] (A : SAV.AbVar k),
+  CategoryTheory.IsCommMonObj A.sch :=
+⋯

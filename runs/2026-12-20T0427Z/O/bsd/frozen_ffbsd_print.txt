@@ -1,0 +1,211 @@
+Comparator.birch_swinnerton_dyer : ∃ (P : Picard) (T : AllPrimes),
+  ∀ (B : Curve),
+    ∃ (x : B.Good) (x_1 : B.Completions) (d : B.Degrees P),
+      (∀ (v : B.Place), v.Setup) ∧
+        ∀ (A : AV (Curve.K B)),
+          ∃ (R : Restrictions A) (V : (M : Neron A) → VolumeData M),
+            Finite ↥(Sha A R) ∧
+              Module.Finite ℤ A.points ∧
+                Finite ↥A.tor ∧
+                  (∃ (D : AV (Curve.K B)) (F :
+                      P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left), Dual P A D F) ∧
+                    (∀ (D : AV (Curve.K B))
+                        (F : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left),
+                        Dual P A D F →
+                          A.rank = D.rank ∧
+                            (∃! h : A.points →+ D.points →+ ℝ, NT d A D F h) ∧
+                              ∀ (h : A.points →+ D.points →+ ℝ), NT d A D F h → ∃! reg : ℝ, Regulator A D h reg) ∧
+                      Nonempty (Neron A) ∧
+                        (∃! pol : B.Place → Polynomial ℚ, LocalPolynomials T A pol) ∧
+                          (∀ (pol : B.Place → Polynomial ℚ),
+                              LocalPolynomials T A pol →
+                                ∃ (num : Polynomial ℚ) (den : Polynomial ℚ), Continuation pol num den) ∧
+                            ∀ (D : AV (Curve.K B))
+                              (F : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left),
+                              Dual P A D F →
+                                ∀ (h : A.points →+ D.points →+ ℝ),
+                                  NT d A D F h →
+                                    ∀ (reg : ℝ),
+                                      Regulator A D h reg →
+                                        ∀ (pol : B.Place → Polynomial ℚ),
+                                          LocalPolynomials T A pol →
+                                            ∀ (num den : Polynomial ℚ),
+                                              Continuation pol num den →
+                                                ∀ (M : Neron A),
+                                                  have f := L B num den;
+                                                  have c := ↑(formula A R D reg M (V M));
+                                                  Meromorphic f ∧
+                                                    meromorphicOrderAt f 1 = ↑A.rank ∧
+                                                      c ≠ 0 ∧
+                                                        Filter.Tendsto (fun (s : ℂ) => f s / (s - 1) ^ A.rank)
+                                                          (nhdsWithin 1 {1}ᶜ) (nhds c)
+structure OAI.ArithmeticGeometry.FunctionField.Curve : Type 1
+number of parameters: 0
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Curve.k : Type
+  OAI.ArithmeticGeometry.FunctionField.Curve.field : Field self.k
+  OAI.ArithmeticGeometry.FunctionField.Curve.finite : Finite self.k
+  OAI.ArithmeticGeometry.FunctionField.Curve.X : AlgebraicGeometry.Scheme
+  OAI.ArithmeticGeometry.FunctionField.Curve.π : self.X ⟶ AlgebraicGeometry.Spec ↧self.k
+  OAI.ArithmeticGeometry.FunctionField.Curve.smooth : AlgebraicGeometry.Smooth self.π
+  OAI.ArithmeticGeometry.FunctionField.Curve.projective : Projective self.π
+  OAI.ArithmeticGeometry.FunctionField.Curve.connected : AlgebraicGeometry.GeometricallyConnected self.π
+  OAI.ArithmeticGeometry.FunctionField.Curve.dim : Order.krullDim ↥self.X = 1
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Curve.mk (k : Type) [field : Field k] [finite : Finite k]
+    (X : AlgebraicGeometry.Scheme) (π : X ⟶ AlgebraicGeometry.Spec ↧k) (smooth : AlgebraicGeometry.Smooth π)
+    (projective : Projective π) (connected : AlgebraicGeometry.GeometricallyConnected π) (dim : Order.krullDim ↥X = 1) :
+    Curve
+class OAI.ArithmeticGeometry.FunctionField.Curve.Good (B : Curve) : Prop
+number of parameters: 1
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Curve.Good.integral : AlgebraicGeometry.IsIntegral B.X
+  OAI.ArithmeticGeometry.FunctionField.Curve.Good.noetherian : AlgebraicGeometry.IsLocallyNoetherian B.X
+  OAI.ArithmeticGeometry.FunctionField.Curve.Good.codim : ∀ (v : B.Place), Order.coheight v.x = 1
+  OAI.ArithmeticGeometry.FunctionField.Curve.Good.finite : ∀ (v : B.Place), Finite ↑(B.X.residueField v.x)
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Curve.Good.mk {B : Curve} (integral : AlgebraicGeometry.IsIntegral B.X)
+    (noetherian : AlgebraicGeometry.IsLocallyNoetherian B.X) (codim : ∀ (v : B.Place), Order.coheight v.x = 1)
+    (finite : ∀ (v : B.Place), Finite ↑(B.X.residueField v.x)) : B.Good
+structure OAI.ArithmeticGeometry.FunctionField.Curve.Place (B : Curve) : Type
+number of parameters: 1
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Curve.Place.x : ↥B.X
+  OAI.ArithmeticGeometry.FunctionField.Curve.Place.closed : IsClosed {self.x}
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Curve.Place.mk {B : Curve} (x : ↥B.X) (closed : IsClosed {x}) : B.Place
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Sha : {B : Curve} →
+  [inst : B.Generic] →
+    [inst_1 : B.Completions] → (A : AV (Curve.K B)) → (R : Restrictions A) → AddSubgroup (H R.globalA.sheaf 1) :=
+fun {B : Curve} [B.Generic] [B.Completions] (A : AV (Curve.K B)) (R : Restrictions A) =>
+  ⨅ (v : B.Place), (R.restriction v).ker
+def OAI.ArithmeticGeometry.FunctionField.Dual : {K : Type} →
+  [inst : Field K] →
+    (P : Picard) → (A D : AV K) → P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left → Prop :=
+fun {K : Type} [Field K] (P : Picard) (A D : AV K)
+    (L : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left) =>
+  Family0 P A L ∧
+    (∀ (T : CategoryTheory.Over (AlgebraicGeometry.Spec ↧K))
+        (F : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj T).left),
+        Family0 P A F → ∃! f : T ⟶ D.obj, (reindex P A f) L = F) ∧
+      (reindex P A CategoryTheory.MonObj.mul) L =
+        (reindex P A (CategoryTheory.SemiCartesianMonoidalCategory.fst D.obj D.obj)) L +
+          (reindex P A (CategoryTheory.SemiCartesianMonoidalCategory.snd D.obj D.obj)) L
+structure OAI.ArithmeticGeometry.FunctionField.NT {B : Curve} [B.Generic] {P : Picard} (d : B.Degrees P)
+  (A D : AV (Curve.K B)) (L : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left)
+  (h : A.points →+ D.points →+ ℝ) : Prop
+number of parameters: 8
+fields:
+  OAI.ArithmeticGeometry.FunctionField.NT.existence : Nonempty
+      (Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L)
+  OAI.ArithmeticGeometry.FunctionField.NT.sections : ∀
+      (m : Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L)
+      (p :
+        CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧(Curve.K B))) ⟶
+          CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj),
+      ∃! s : CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over B.X) ⟶ m.obj, m.Extends p s
+  OAI.ArithmeticGeometry.FunctionField.NT.limit : ∀
+      (m : Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L) (x : A.points) (y : D.points)
+      (s : ℕ → (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over B.X) ⟶ m.obj)),
+      (∀ (n : ℕ),
+          m.Extends (CategoryTheory.CartesianMonoidalCategory.lift (Additive.toMul (n • x)) (Additive.toMul (n • y)))
+            (s n)) →
+        Filter.Tendsto (fun (n : ℕ) => Model.height d m (s n) / ↑n ^ 2) Filter.atTop (nhds ((h x) y))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.NT.mk {B : Curve} [B.Generic] {P : Picard} {d : B.Degrees P}
+    {A D : AV (Curve.K B)} {L : P.Pic (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj).left}
+    {h : A.points →+ D.points →+ ℝ}
+    (existence : Nonempty (Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L))
+    (sections :
+      ∀ (m : Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L)
+        (p :
+          CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧(Curve.K B))) ⟶
+            CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj),
+        ∃! s : CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over B.X) ⟶ m.obj, m.Extends p s)
+    (limit :
+      ∀ (m : Model (CategoryTheory.MonoidalCategoryStruct.tensorObj A.obj D.obj) L) (x : A.points) (y : D.points)
+        (s : ℕ → (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over B.X) ⟶ m.obj)),
+        (∀ (n : ℕ),
+            m.Extends (CategoryTheory.CartesianMonoidalCategory.lift (Additive.toMul (n • x)) (Additive.toMul (n • y)))
+              (s n)) →
+          Filter.Tendsto (fun (n : ℕ) => Model.height d m (s n) / ↑n ^ 2) Filter.atTop (nhds ((h x) y))) :
+    NT d A D L h
+def OAI.ArithmeticGeometry.FunctionField.Regulator : {K : Type} →
+  [inst : Field K] → (A D : AV K) → (A.points →+ D.points →+ ℝ) → ℝ → Prop :=
+fun {K : Type} [Field K] (A D : AV K) (h : A.points →+ D.points →+ ℝ) (r : ℝ) =>
+  ∃ (x : Fin A.rank → A.points) (y : Fin A.rank → D.points),
+    BasisModTor A x ∧ BasisModTor D y ∧ r = |(Matrix.of fun (i j : Fin A.rank) => (h (x i)) (y j)).det|
+def OAI.ArithmeticGeometry.FunctionField.LocalPolynomials : {B : Curve} →
+  [inst : B.Generic] → [B.Completions] → AllPrimes → AV (Curve.K B) → (B.Place → Polynomial ℚ) → Prop :=
+fun {B : Curve} [B.Generic] [B.Completions] (T : AllPrimes) (A : AV (Curve.K B)) (P : B.Place → Polynomial ℚ) =>
+  ∀ (v : B.Place) (ℓ : ℕ) [inst_2 : Fact (Nat.Prime ℓ)], ↑ℓ ≠ 0 → v.LocalPolynomial A (T ℓ) (P v)
+def OAI.ArithmeticGeometry.FunctionField.Continuation : {B : Curve} →
+  (B.Place → Polynomial ℚ) → Polynomial ℚ → Polynomial ℚ → Prop :=
+fun {B : Curve} (P : B.Place → Polynomial ℚ) (num den : Polynomial ℚ) =>
+  den ≠ 0 ∧
+    ∃ (c : ℝ),
+      ∀ (s : ℂ),
+        c < s.re →
+          (∀ (v : B.Place), atShift v.q (P v) s ≠ 0) ∧
+            atShift B.q den s ≠ 0 ∧
+              L B num den s ≠ 0 ∧ HasProd (fun (v : B.Place) => (atShift v.q (P v) s)⁻¹) (L B num den s)
+def OAI.ArithmeticGeometry.FunctionField.L : Curve → Polynomial ℚ → Polynomial ℚ → ℂ → ℂ :=
+fun (B : Curve) (num den : Polynomial ℚ) (s : ℂ) => atShift B.q num s / atShift B.q den s
+def OAI.ArithmeticGeometry.FunctionField.formula : {B : Curve} →
+  [inst : B.Generic] →
+    [inst_1 : B.Completions] →
+      (A : AV (Curve.K B)) → Restrictions A → AV (Curve.K B) → ℝ → (M : Neron A) → VolumeData M → ℝ :=
+fun {B : Curve} [B.Generic] [B.Completions] (A : AV (Curve.K B)) (R : Restrictions A) (D : AV (Curve.K B)) (reg : ℝ)
+    (M : Neron A) (V : VolumeData M) =>
+  ↑(Nat.card ↥(Sha A R)) * reg / (↑(Nat.card ↥A.tor) * ↑(Nat.card ↥D.tor)) * ↑B.q ^ V.χ * ∏ᶠ (v : B.Place), ↑(M.c v)
+structure OAI.ArithmeticGeometry.FunctionField.Neron {B : Curve} [B.Generic] (A : AV (Curve.K B)) : Type 1
+number of parameters: 3
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Neron.obj : CategoryTheory.Over B.X
+  OAI.ArithmeticGeometry.FunctionField.Neron.group : CategoryTheory.GrpObj self.obj
+  OAI.ArithmeticGeometry.FunctionField.Neron.comm : CategoryTheory.IsCommMonObj self.obj
+  OAI.ArithmeticGeometry.FunctionField.Neron.smooth : AlgebraicGeometry.Smooth self.obj.hom
+  OAI.ArithmeticGeometry.FunctionField.Neron.separated : AlgebraicGeometry.IsSeparated self.obj.hom
+  OAI.ArithmeticGeometry.FunctionField.Neron.qc : AlgebraicGeometry.QuasiCompact self.obj.hom
+  OAI.ArithmeticGeometry.FunctionField.Neron.incl : A.obj.left ⟶ self.obj.left
+  OAI.ArithmeticGeometry.FunctionField.Neron.generic : CategoryTheory.IsPullback self.incl A.obj.hom self.obj.hom
+      Curve.η
+  OAI.ArithmeticGeometry.FunctionField.Neron.addition : CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.Limits.pullback.map A.obj.hom A.obj.hom self.obj.hom self.obj.hom self.incl self.incl Curve.η ⋯
+          ⋯)
+        (CategoryTheory.Over.Hom.left CategoryTheory.MonObj.mul) =
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left CategoryTheory.MonObj.mul) self.incl
+  OAI.ArithmeticGeometry.FunctionField.Neron.mapping : ∀ (T : AlgebraicGeometry.Scheme) (t : T ⟶ B.X)
+      [AlgebraicGeometry.Smooth t] (g : CategoryTheory.Limits.pullback t Curve.η ⟶ self.obj.left),
+      CategoryTheory.CategoryStruct.comp g self.obj.hom =
+          CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst t Curve.η) t →
+        ∃! f : T ⟶ self.obj.left,
+          CategoryTheory.CategoryStruct.comp f self.obj.hom = t ∧
+            CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst t Curve.η) f = g
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Neron.mk {B : Curve} [B.Generic] {A : AV (Curve.K B)}
+    (obj : CategoryTheory.Over B.X) [group : CategoryTheory.GrpObj obj] [comm : CategoryTheory.IsCommMonObj obj]
+    (smooth : AlgebraicGeometry.Smooth obj.hom) (separated : AlgebraicGeometry.IsSeparated obj.hom)
+    (qc : AlgebraicGeometry.QuasiCompact obj.hom) (incl : A.obj.left ⟶ obj.left)
+    (generic : CategoryTheory.IsPullback incl A.obj.hom obj.hom Curve.η)
+    (addition :
+      CategoryTheory.CategoryStruct.comp
+          (CategoryTheory.Limits.pullback.map A.obj.hom A.obj.hom obj.hom obj.hom incl incl Curve.η ⋯ ⋯)
+          (CategoryTheory.Over.Hom.left CategoryTheory.MonObj.mul) =
+        CategoryTheory.CategoryStruct.comp (CategoryTheory.Over.Hom.left CategoryTheory.MonObj.mul) incl)
+    (mapping :
+      ∀ (T : AlgebraicGeometry.Scheme) (t : T ⟶ B.X) [AlgebraicGeometry.Smooth t]
+        (g : CategoryTheory.Limits.pullback t Curve.η ⟶ obj.left),
+        CategoryTheory.CategoryStruct.comp g obj.hom =
+            CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst t Curve.η) t →
+          ∃! f : T ⟶ obj.left,
+            CategoryTheory.CategoryStruct.comp f obj.hom = t ∧
+              CategoryTheory.CategoryStruct.comp (CategoryTheory.Limits.pullback.fst t Curve.η) f = g) :
+    Neron A
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.AV.points : {K : Type} → [inst : Field K] → AV K → Type :=
+fun {K : Type} [Field K] (A : AV K) =>
+  Additive (CategoryTheory.MonoidalCategoryStruct.tensorUnit (CategoryTheory.Over (AlgebraicGeometry.Spec ↧K)) ⟶ A.obj)
+def OAI.ArithmeticGeometry.FunctionField.AV.rank : {K : Type} → [inst : Field K] → AV K → ℕ :=
+fun {K : Type} [Field K] (A : AV K) => Module.finrank ℤ A.points
+def OAI.ArithmeticGeometry.FunctionField.AV.tor : {K : Type} → [inst : Field K] → (A : AV K) → Submodule ℤ A.points :=
+fun {K : Type} [Field K] (A : AV K) => Submodule.torsion ℤ A.points
