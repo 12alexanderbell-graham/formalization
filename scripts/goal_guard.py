@@ -66,6 +66,20 @@ def state_shape(errs):
         if re.search(r"[^\s`'\"(#]#{2,3} [A-Z]", l) and not l.lstrip().startswith("#"):
             errs.append(f"STATE.md:{k + 1}: a markdown heading glued to text ({l[max(0, l.find('## ') - 30):][:70]!r}); "
                         "a cut edit? restore the text from git history")
+    # Run 2026-12-20T0027Z (annex LIV): two runs in a row sized a next step from the length of a type or the name of a
+    # theorem ("large, needs the trace theorem": 35 minutes; "several runs": 45 minutes for O113's non-vacuity), and
+    # the next run read the size as a reason to postpone. A next step that calls work large or multi-run must carry the
+    # plan it rests on: the fields or hypotheses listed, or a plain-words plan.
+    if "## Exact next step" in lines:
+        for k in range(lines.index("## Exact next step") + 1, len(lines)):
+            l = lines[k]
+            if l.startswith("## "):
+                break
+            if re.search(r"\b(several|many|multiple) runs\b|\bmulti-run\b|\b(too |very )?large\b", l, re.I) \
+                    and not re.search(r"plan|field|hypothes", l, re.I):
+                errs.append(f"STATE.md:{k + 1}: a next step sized as large or multi-run without the plan it rests on "
+                            "(list the fields or hypotheses the claim uses, or give the plain-words plan; PROMPT notes "
+                            "of runs 2026-12-19T2227Z and 2026-12-20T0027Z)")
 
 
 if sys.argv[1:] == ["--state-shape"]:

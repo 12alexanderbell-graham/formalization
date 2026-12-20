@@ -24,6 +24,7 @@ STATE's steps 1-2 wait on CI (done_audit, O14's build), so the run took step 3: 
 ## Annex LIV (experiments for a later run to evaluate)
 
 - `stream_artifact.sh` in `external.yml`: check that O-sunflower 50559827452 and the next large leanchecker hand-off unpack (log line "unpacked into work: N oleans").
+- `goal_guard.py --state-shape` (commit hook on STATE.md, CI): a STATE next step that calls work "large", "several runs" or "multi-run" must also name the plan, fields or hypotheses it rests on (control: a planted "needs Cartan–Hadamard, absent from Mathlib: several runs." fails; the current STATE passes). Root cause addressed: sizes written from a type's length or a theorem's name, read by the next run as a reason to postpone. Check: no false alarms on the next few STATE rewrites.
 - PROMPT working note: non-vacuity of an outside definition over large structures is built from the degenerate instance of each free parameter; size it after listing the fields. Here "several runs" took 45 minutes (the second inflated estimate in two runs; 2227Z's note was about "large" claims needing a named theorem). Check: the next estimate in STATE comes with the field list or the plain-words plan.
 
 ## CI read at the end
