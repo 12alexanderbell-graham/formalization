@@ -193,6 +193,14 @@ jobs:
           mkdir outside && cd outside && git init -q && git remote add origin "$X_URL"
           git fetch -q --depth 1 origin "$X_REV" && git checkout -q FETCH_HEAD
           echo "fetched $X_URL at $(git rev-parse HEAD)"
+      # Run 2026-12-20T0227Z (annex LIV): a line may write its solution module and theorem names as @json; they are
+      # then read from the challenge's own comparator config in the checked-out project (scripts/external/challenge_config.py),
+      # so a new family of an outside release gets a replay without the session reading the release's files.
+      - name: Resolve @json fields from the challenge's comparator config
+        if: env.X_SOL == '@json' || env.X_THMS == '@json'
+        run: |
+          bash scripts/external/challenge_config_test.sh
+          python3 scripts/external/challenge_config.py "outside/$X_SUB" "$X_CHAL" "$X_SOL" "$X_THMS" >> "$GITHUB_ENV"
       # A closure too large to build within one job (S-cycleclique: 444 modules, still building after
       # 348 min in run 45862470764) continues from the previous job's build outputs: the build directory is
       # saved even when the replay step fails or times out, and restored by the next dispatch of the same
@@ -430,6 +438,14 @@ jobs:
         run: |
           mkdir outside && cd outside && git init -q && git remote add origin "$X_URL"
           git fetch -q --depth 1 origin "$X_REV" && git checkout -q FETCH_HEAD
+      # Run 2026-12-20T0227Z (annex LIV): a line may write its solution module and theorem names as @json; they are
+      # then read from the challenge's own comparator config in the checked-out project (scripts/external/challenge_config.py),
+      # so a new family of an outside release gets a replay without the session reading the release's files.
+      - name: Resolve @json fields from the challenge's comparator config
+        if: env.X_SOL == '@json' || env.X_THMS == '@json'
+        run: |
+          bash scripts/external/challenge_config_test.sh
+          python3 scripts/external/challenge_config.py "outside/$X_SUB" "$X_CHAL" "$X_SOL" "$X_THMS" >> "$GITHUB_ENV"
       # Run 2026-12-20T0027Z (annex LIV): one stream, never the whole tar on disk (scripts/external/stream_artifact.sh;
       # see the replay job's resume step). Run 2026-12-17T1227Z: lc_from_run reads another run's artifact.
       - name: Download and unpack the replay job's build (and the outside packages' builds; streamed)
