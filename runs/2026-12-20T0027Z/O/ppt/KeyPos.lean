@@ -378,4 +378,125 @@ noncomputable def keyProtocol :
 
 end Protocol
 
+/-! ## The state: `Φ⁺` and its copies -/
+
+/-- The maximally entangled vector on `Fin d × Fin d`, `δ_{i j} / √d`. -/
+noncomputable def psi (n : ℕ) : Fin n × Fin n → ℂ := fun p => if p.1 = p.2 then ((Real.sqrt n : ℝ) : ℂ)⁻¹ else 0
+
+/-- `Φ⁺ = |ψ⟩⟨ψ|` on `ℂ² ⊗ ℂ²`. -/
+noncomputable def phiPlus : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ := outer (psi 2) (psi 2)
+
+theorem copyDim_succ (k : ℕ) : copyDim 2 (k + 1) = copyDim 2 k * 2 := rfl
+
+theorem copyDim_eq (k : ℕ) : copyDim 2 k = 2 ^ (k + 1) := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [copyDim_succ, ih]; ring
+
+instance (k : ℕ) : NeZero (copyDim 2 k) := ⟨by rw [copyDim_eq]; positivity⟩
+
+theorem positiveCopies_zero {a b : ℕ} (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) :
+    positiveCopies R 0 = R := rfl
+
+theorem positiveCopies_succ {a b : ℕ} (R : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (k : ℕ) :
+    positiveCopies R (k + 1) = groupTensor (positiveCopies R k) R := rfl
+
+theorem psi_mul (n : ℕ) (p : Fin (n * 2) × Fin (n * 2)) :
+    psi (n * 2) p = psi n ((groupIndex n n 2 2 p).1) * psi 2 ((groupIndex n n 2 2 p).2) := by
+  simp only [psi, groupIndex, Equiv.coe_fn_mk]
+  have hs : ((Real.sqrt ((n * 2 : ℕ) : ℝ) : ℝ) : ℂ)⁻¹ = ((Real.sqrt n : ℝ) : ℂ)⁻¹ * ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ := by
+    rw [← mul_inv, ← Complex.ofReal_mul, ← Real.sqrt_mul (Nat.cast_nonneg n), Nat.cast_mul, Nat.cast_ofNat]
+  have key : p.1 = p.2 ↔ (finProdFinEquiv.symm p.1).1 = (finProdFinEquiv.symm p.2).1 ∧
+      (finProdFinEquiv.symm p.1).2 = (finProdFinEquiv.symm p.2).2 := by
+    rw [← Prod.ext_iff, finProdFinEquiv.symm.injective.eq_iff]
+  by_cases h : p.1 = p.2
+  · have h' := key.mp h
+    simp only [h, ite_true, h'.1, h'.2, hs, Nat.cast_ofNat]
+  · have h' := mt key.mpr h
+    rw [not_and_or] at h'
+    simp only [h, ite_false]
+    rcases h' with h' | h' <;> simp only [h', ite_false, zero_mul, mul_zero]
+
+theorem groupTensor_outer {n : ℕ} (u : Fin n × Fin n → ℂ) (v : Fin 2 × Fin 2 → ℂ) :
+    groupTensor (outer u u) (outer v v) =
+      outer (fun p => u ((groupIndex n n 2 2 p).1) * v ((groupIndex n n 2 2 p).2))
+        (fun p => u ((groupIndex n n 2 2 p).1) * v ((groupIndex n n 2 2 p).2)) := by
+  ext p q
+  simp only [groupTensor, outer, Matrix.submatrix_apply, Matrix.kroneckerMap_apply, star_mul']
+  ring
+
+theorem positiveCopies_phiPlus (k : ℕ) : positiveCopies phiPlus k = outer (psi (copyDim 2 k)) (psi (copyDim 2 k)) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [positiveCopies_succ, ih, phiPlus, groupTensor_outer]
+    congr 1 <;> funext p <;> exact (psi_mul (copyDim 2 k) p).symm
+
+/-! ## Measures on a one-point space -/
+
+section OnePoint
+
+variable {T : Type} [MeasurableSpace T] [Subsingleton T]
+
+theorem set_cases (S : Set T) : S = ∅ ∨ S = Set.univ := by
+  by_cases h : S.Nonempty
+  · obtain ⟨t, ht⟩ := h
+    exact Or.inr (Set.eq_univ_of_forall fun u => Subsingleton.elim t u ▸ ht)
+  · exact Or.inl (Set.not_nonempty_iff_eq_empty.mp h)
+
+theorem prob_eq_dirac (ν : Measure T) [IsProbabilityMeasure ν] (t : T) : ν = Measure.dirac t := by
+  ext S hS
+  rcases set_cases S with h | h
+  · subst h; simp
+  · subst h; simp
+
+theorem signed_rnDeriv_eq (ν : Measure T) [IsProbabilityMeasure ν] (s : SignedMeasure T) (t : T) :
+    s.rnDeriv ν t = s Set.univ := by
+  have hac : s ≪ᵥ ν.toENNRealVectorMeasure := by
+    intro S hS
+    by_cases hm : MeasurableSet S
+    · rw [Measure.toENNRealVectorMeasure_apply_measurable hm] at hS
+      rcases set_cases S with h | h
+      · subst h; exact s.empty
+      · subst h; simp at hS
+    · exact s.not_measurable hm
+  have h := congrArg (fun v : SignedMeasure T => v Set.univ) (s.withDensityᵥ_rnDeriv_eq ν hac)
+  have key : ∀ f : T → ℝ, StronglyMeasurable f → ∫ x, f x ∂ν = f t := fun f hf => by
+    rw [prob_eq_dirac ν t]; exact integral_dirac' f t hf
+  have hi : ∫ x, s.rnDeriv ν x ∂ν = s.rnDeriv ν t := key _ (s.measurable_rnDeriv _).stronglyMeasurable
+  rw [withDensityᵥ_apply (s.integrable_rnDeriv ν) MeasurableSet.univ, Measure.restrict_univ, hi] at h
+  exact h
+
+theorem complex_rnDeriv_eq (ν : Measure T) [IsProbabilityMeasure ν] (c : ComplexMeasure T) (t : T) :
+    c.rnDeriv ν t = c Set.univ := by
+  apply Complex.ext
+  · change (ComplexMeasure.re c).rnDeriv ν t = (c Set.univ).re
+    rw [signed_rnDeriv_eq]; rfl
+  · change (ComplexMeasure.im c).rnDeriv ν t = (c Set.univ).im
+    rw [signed_rnDeriv_eq]; rfl
+
+end OnePoint
+
+theorem cm_sum_apply {T : Type} [MeasurableSpace T] {ι : Type} (s : Finset ι) (f : ι → ComplexMeasure T)
+    (S : Set T) : (∑ i ∈ s, f i) S = ∑ i ∈ s, f i S := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rfl
+  | insert a s h ih => rw [Finset.sum_insert h, Finset.sum_insert h, ← ih]; rfl
+
+instance : IsProbabilityMeasure silent.probeLaw := by
+  unfold Discussion.probeLaw
+  infer_instance
+
+instance : IsProbabilityMeasure silent.transcriptLaw := by
+  unfold Discussion.transcriptLaw
+  infer_instance
+
+/-- The mass of one purified entry: a constant density integrates to itself. -/
+theorem entry_univ (c : ℂ) :
+    ((silent.probeLaw.withDensityᵥ fun _ => c).map silent.sampler.publicRecord) Set.univ = c := by
+  rw [VectorMeasure.map_apply _ (measurable_of_subsingleton_codomain _) MeasurableSet.univ, Set.preimage_univ,
+    withDensityᵥ_apply (integrable_const c) MeasurableSet.univ, Measure.restrict_univ, integral_const,
+    probReal_univ, one_smul]
+
 end TargetO.PPTKeyPos
