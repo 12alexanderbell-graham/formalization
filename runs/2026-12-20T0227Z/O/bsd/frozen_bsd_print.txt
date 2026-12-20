@@ -1,0 +1,10 @@
+theorem WeierstrassCurve.Affine.Rat.weakBSD : ∀ (E : WeierstrassCurve.Affine ℚ) [WeierstrassCurve.IsElliptic E],
+  WeierstrassCurve.Affine.NumberField.WeakBSD E :=
+⋯
+def WeierstrassCurve.Affine.NumberField.WeakBSD.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → [DecidableEq K] → WeierstrassCurve.Affine K → Prop :=
+fun {K} [Field K] [NumberField K] [DecidableEq K] E =>
+  ∃ L, HasseWeil.HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = ↑(Module.finrank ℤ E.Point)
+def HasseWeil.HasMeromorphicContinuation.{u_1} : {K : Type u_1} →
+  [inst : Field K] → [NumberField K] → WeierstrassCurve K → (ℂ → ℂ) → Prop :=
+fun {K} [Field K] [NumberField K] E L => Meromorphic L ∧ ∀ (s : ℂ), 3 / 2 < s.re → L s = E.LSeries s

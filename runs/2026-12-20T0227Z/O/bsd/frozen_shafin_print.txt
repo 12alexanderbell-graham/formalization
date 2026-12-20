@@ -1,0 +1,44 @@
+theorem WeierstrassCurve.Affine.Rat.finite_tateShafarevich : ∀ (E : WeierstrassCurve.Affine ℚ)
+  [WeierstrassCurve.IsElliptic E], Finite ↥E.tateShafarevich :=
+⋯
+def WeierstrassCurve.Affine.tateShafarevich.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    (W : WeierstrassCurve.Affine K) →
+      [NumberField K] → AddSubgroup ↑(continuousCohomology 1 W.galoisRepresentation).toModuleCat :=
+fun {K} [Field K] W [NumberField K] =>
+  ContinuousCohomology.tateShafarevich (fun v => v.Completion) W.galoisRepresentation 1 ⊓
+    ContinuousCohomology.tateShafarevich (fun v => IsDedekindDomain.HeightOneSpectrum.adicCompletion K v)
+      W.galoisRepresentation 1
+def ContinuousCohomology.tateShafarevich.{u, v, u_1} : {K : Type u} →
+  {V : Type v} →
+    [inst : Field K] →
+      (f : V → Type u) →
+        [inst_1 : (v : V) → Field (f v)] →
+          [(v : V) → Algebra K (f v)] →
+            (A : TopRep ℤ (Field.absoluteGaloisGroup K)) →
+              (n : ℕ) → AddSubgroup ↑(continuousCohomology n A).toModuleCat :=
+fun {K} {V} [Field K] f [(v : V) → Field (f v)] [(v : V) → Algebra K (f v)] A n =>
+  ⨅ v,
+    (↑(TopModuleCat.Hom.hom
+            (ContinuousCohomology.map (Field.absoluteGaloisGroup.map (algebraMap K (f v)))
+              (CategoryTheory.CategoryStruct.id (TopRep.res (↑(Field.absoluteGaloisGroup.map (algebraMap K (f v)))) A))
+              n))).toAddMonoidHom.ker
+def WeierstrassCurve.Affine.galoisRepresentation.{u_1} : {K : Type u_1} →
+  [inst : Field K] → WeierstrassCurve.Affine K → TopRep ℤ (Field.absoluteGaloisGroup K) :=
+fun {K} [Field K] W =>
+  TopRep.of
+    {
+      toMonoidHom :=
+        {
+          toFun := fun σ =>
+            let __spread.0 := (WeierstrassCurve.Affine.Point.map ↑σ).toIntLinearMap;
+            { toLinearMap := __spread.0, cont := ⋯ },
+          map_one' := ⋯, map_mul' := ⋯ } }
+@[instance_reducible] def WeierstrassCurve.Affine.instTopologicalSpacePointAlgebraicClosureBaseChange_comparatorChallenges.{u_1} : {K :
+    Type u_1} →
+  [inst : Field K] → (W : WeierstrassCurve.Affine K) → TopologicalSpace (W.baseChange (AlgebraicClosure K)).Point :=
+fun {K} [Field K] W => ⊥
+theorem WeierstrassCurve.Affine.instDiscreteTopologyPointAlgebraicClosureBaseChange_comparatorChallenges.{u_1} : ∀
+  {K : Type u_1} [inst : Field K] (W : WeierstrassCurve.Affine K),
+  DiscreteTopology (W.baseChange (AlgebraicClosure K)).Point :=
+⋯

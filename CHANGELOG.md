@@ -2042,3 +2042,4 @@
 - `scripts/external/replay.sh`: imports from the module header only; dotted lakefile.lean options as bare TOML keys; control `replay_header_test.sh` (run by `external.yml` before every replay). Three lines of `validation/EXTERNAL_BLOCKERS.md`.
 - BSD blind readings: `runs/2026-12-20T0227Z/O/bsd/BRIEF.md` (source: Clay's official problem description, `source/birchswin.pdf`), readers A (Opus), B (Sonnet), C (Haiku), committed alone before any frozen statement was seen; all three compile at the pin.
 - PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
+- Statement probes O-bsd-stmt, O-shafin-stmt (run 50573593384): frozen texts `runs/2026-12-20T0227Z/O/bsd/frozen_bsd_print.txt`, `frozen_shafin_print.txt`; audit `FROZEN_AUDIT.md`; Sha referee `referee/REFEREE_SHA.md` (EQUAL, proved); reader agreement `agree/Agree.lean`. Row O176 updated.

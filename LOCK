@@ -1,1 +1,0 @@
-Run 2026-12-20T0227Z (scheduled), lock holder from 02:31Z (no lock held at start; 0027Z released). Plan: OpenAI release update 25d68c071 (Dec 19: BSD, FunctionFieldBSD, ShaAV, ShaFiniteness, TateDivisorsSurface, family 386): manifest lines and replay; O14 when its build finishes. Remove at end.
