@@ -75,5 +75,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-20T1227Z/O/bsd/closure/Analytic.lean` | Analytic glue for the BSD closures (run 2026-12-20T1227Z; row O176). Mathlib only; a general tool. | BSDClosure |
 | `runs/2026-12-20T1227Z/O/bsd/closure/LocalFactor.lean` | Local polynomial of an integral Weierstrass model at a prime not dividing its discriminant | BSDClosure |
 | `runs/2026-12-20T1227Z/O/bsd/closure/PointCount.lean` | Points of a Weierstrass curve with nonzero discriminant over a finite field (run 2026-12-20T1227Z) | BSDClosure |
-| `runs/2026-12-20T1427Z/O/bsd/torsion/TorsionFinite.lean` | E(ℚ)_tors finite for every elliptic curve over ℚ by an explicit height argument (naive height, duplication, resultant identities), Mathlib only; Mathlib also has `WeierstrassCurve.Affine.finite_torsion` (run 2026-12-20T1427Z) | TorsionFiniteQ |
-| `runs/2026-12-20T1427Z/O/bsd/mw/WeakMW.lean` | Mordell–Weil over ℚ from weak Mordell–Weil (finite index of 2·E(ℚ)) via Mathlib's descent theorem and naive height (run 2026-12-20T1427Z) | BSDClosureMW |
+| `runs/2026-12-20T1427Z/O/bsd/torsion/TorsionFinite.lean` | `E(ℚ)_tors` is finite, for every elliptic curve `E` over ℚ (run 2026-12-20T1427Z) | TorsionFiniteQ |
+| `runs/2026-12-20T1627Z/O/bsd/mw/Kummer.lean` | Weak Mordell–Weil over ℚ for `y² = x³ + ax + b`, `a, b ∈ ℤ` (run 2026-12-20T1627Z; O176 BSD, reader C) | KummerQ |
+| `runs/2026-12-20T1627Z/O/bsd/selmer/SelmerFinite.lean` | Finiteness of the Selmer group `K⟮S, n⟯` (run 2026-12-20T1627Z; Mathlib TODO at OpenAI's pin d13f23b) | SelmerFinite, SelmerFinite.NumberField |

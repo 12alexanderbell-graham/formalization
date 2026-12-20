@@ -997,3 +997,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Weak claims of readers A, B, C CLOSED: `runs/2026-12-20T1427Z/O/bsd/torsion/WeakMain.lean` (Mathlib `finite_torsion` + `RADCOM.main`).
 - Reader C rank: CONDITIONAL on weak Mordell–Weil only: `runs/2026-12-20T1427Z/O/bsd/mw/WeakMW.lean`.
 - Independent proof of E(ℚ)_tors finite: `runs/2026-12-20T1427Z/O/bsd/torsion/TorsionFinite.lean`.
+
+## O176 BSD: weak Mordell–Weil and reader C's rank claim (run 2026-12-20T1627Z)
+- Finiteness of K⟮S, n⟯ (Dedekind domain with finite class group and finite Rˣ/(Rˣ)ⁿ; number fields): `runs/2026-12-20T1627Z/O/bsd/selmer/SelmerFinite.lean` (`Closure.BSDSelmerFinite`).
+- Weak Mordell–Weil over ℚ for y² = x³ + ax + b: `runs/2026-12-20T1627Z/O/bsd/mw/Kummer.lean` (`Closure.BSDKummer`: `exists_half`, `collinear_product`, `val_sub_root_sq`, `mem_selmer`, `sq_mod_of_factors`, `half_of_kappa_eq_one`, `kappa_sub_eq_one`, `weak_mordell_weil`).
+- `WeakMWC`, `MordellWeilQuot` proved: `runs/2026-12-20T1627Z/O/bsd/mw/WeakMWProof.lean`; reader C rank closed: `runs/2026-12-20T1627Z/O/bsd/mw/RankMain.lean`.

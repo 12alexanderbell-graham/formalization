@@ -2084,3 +2084,9 @@
 - Annex LIV: `scripts/external/mathlib_concept.py` (Mathlib files at the pin containing all given words, with matching declarations); `start_run.sh` prints it under the "Mathlib lacks X" rows. Cause: run 1227Z filed finite torsion as absent from Mathlib after a shape search. Sweep of 21 concepts behind open "Mathlib lacks" clauses: no other plainly wrong (O143's "no Levi-Civita connection" is out of date at the pin, but its bridges need Jacobi fields; O97's product-manifold gap was fixed by our ManifoldPi.lean on 2026-12-02).
 - Annex LIV: `stale_verdicts.py` skips rows already written DONE (O27 was printed as CANDIDATE DONE every run).
 - EXTERNAL_O row O176, EXTERNAL_BLOCKERS (two O176 lines), STATE, STATE_HISTORY, LEDGER, BLUEPRINT, TOOLS.md, PROMPT working note (oldest to PROMPT_NOTES.md).
+
+## Run 2026-12-20T1627Z
+- Target O, O176 BSD: `runs/2026-12-20T1627Z/O/bsd/selmer/SelmerFinite.lean` (K⟮S, n⟯ finite for number fields, Mathlib TODO); `runs/2026-12-20T1627Z/O/bsd/mw/Kummer.lean` (weak Mordell–Weil over ℚ for y² = x³ + ax + b, a, b ∈ ℤ); `WeakMWProof.lean` (`WeakMWC`, `MordellWeilQuot` proved); `RankMain.lean` (reader C's rank claim closed from `RADCOM.main`). Mathlib-only modules compiled at the pin, standard axioms. Manifest O-bsd +4 modules; coverage-only dispatch 50656227404.
+- CI read: coverage 50641580802 `COVERAGE 6/7` (job 156267241220).
+- Annex LIV: `scripts/size_claims.py`, printed by `start_run.sh` (items sized "several runs"/"large" before a piece list).
+- EXTERNAL_O row O176, EXTERNAL_BLOCKERS (reader C rank FIXED), STATE, STATE_HISTORY, LEDGER, BLUEPRINT, TOOLS.md, PROMPT working note (oldest to PROMPT_NOTES.md).

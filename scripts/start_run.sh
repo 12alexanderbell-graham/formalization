@@ -89,6 +89,10 @@ echo "   library search without importing the closure: python3 scripts/external/
 # (IsOfFinAddOrder next to Affine.Point); Mathlib states it as finite_torsion (AddCommGroup.torsion) under
 # NumberTheory/Height. Before writing "Mathlib lacks X", and before proving a named bridge, search the concept.
 echo "   Mathlib at the pin, by concept (all words, 2 s): python3 scripts/external/mathlib_concept.py <word> [<word> ...]  (e.g. torsion WeierstrassCurve)"
+# Run 2026-12-20T1627Z (annex LIV): open items sized "several runs"/"large" before their pieces were listed (four
+# such estimates in two days were each finished in under 75 minutes).
+echo "== open items sized as long work (list the pieces with mathlib_concept.py before deferring; scripts/size_claims.py)"
+python3 scripts/size_claims.py 2>&1 | head -12
 python3 scripts/external/lacks_queue.py | tail -1 || true
 # Run 2026-12-18T0027Z (annex LIV): O27 reader B's reading was filed twice as "not a consequence of the frozen statement"
 # with OpenAI's witness kept fixed; changing the witness (its closure) closed it. Queue such clauses (count only).
