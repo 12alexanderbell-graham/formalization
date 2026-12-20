@@ -1,0 +1,269 @@
+structure OAI.ArithmeticGeometry.FunctionField.Gm (X : AlgebraicGeometry.Scheme) : Type 2
+number of parameters: 1
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Gm.sheaf : OAI.ArithmeticGeometry.FunctionField.EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Gm.sections : (U : X.Etale) →
+      ↑(self.sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑(U.left.presheaf.obj (Opposite.op ⊤)))ˣ
+  OAI.ArithmeticGeometry.FunctionField.Gm.res : ∀ {U V : X.Etale} (f : U ⟶ V)
+      (s : ↑(self.sheaf.obj.obj (Opposite.op V))),
+      Additive.toMul ((self.sections U) ((CategoryTheory.ConcreteCategory.hom (self.sheaf.obj.map f.op)) s)) =
+        (OAI.ArithmeticGeometry.FunctionField.unitMap f.left) (Additive.toMul ((self.sections V) s))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Gm.mk {X : AlgebraicGeometry.Scheme}
+    (sheaf : OAI.ArithmeticGeometry.FunctionField.EtSh X)
+    (sections : (U : X.Etale) → ↑(sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑(U.left.presheaf.obj (Opposite.op ⊤)))ˣ)
+    (res :
+      ∀ {U V : X.Etale} (f : U ⟶ V) (s : ↑(sheaf.obj.obj (Opposite.op V))),
+        Additive.toMul ((sections U) ((CategoryTheory.ConcreteCategory.hom (sheaf.obj.map f.op)) s)) =
+          (OAI.ArithmeticGeometry.FunctionField.unitMap f.left) (Additive.toMul ((sections V) s))) :
+    OAI.ArithmeticGeometry.FunctionField.Gm X
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Gm.sheaf : {X : AlgebraicGeometry.Scheme} →
+  OAI.ArithmeticGeometry.FunctionField.Gm X → OAI.ArithmeticGeometry.FunctionField.EtSh X :=
+fun X self => self.1
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Gm.sections : {X : AlgebraicGeometry.Scheme} →
+  (self : OAI.ArithmeticGeometry.FunctionField.Gm X) →
+    (U : X.Etale) → ↑(self.sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑(U.left.presheaf.obj (Opposite.op ⊤)))ˣ :=
+fun X self => self.2
+structure OAI.ArithmeticGeometry.FunctionField.Extension {X : AlgebraicGeometry.Scheme}
+  (g : OAI.ArithmeticGeometry.FunctionField.Gm X) (L : OAI.ArithmeticGeometry.FunctionField.Line X) : Type 2
+number of parameters: 3
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Extension.E : OAI.ArithmeticGeometry.FunctionField.EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Extension.incl : g.sheaf ⟶ self.E
+  OAI.ArithmeticGeometry.FunctionField.Extension.proj : self.E ⟶
+      (OAI.ArithmeticGeometry.FunctionField.Const X).obj (OAI.ArithmeticGeometry.FunctionField.small ℤ)
+  OAI.ArithmeticGeometry.FunctionField.Extension.zero : CategoryTheory.CategoryStruct.comp self.incl self.proj = 0
+  OAI.ArithmeticGeometry.FunctionField.Extension.ses : { X₁ := g.sheaf, X₂ := self.E,
+        X₃ := (OAI.ArithmeticGeometry.FunctionField.Const X).obj (OAI.ArithmeticGeometry.FunctionField.small ℤ),
+        f := self.incl, g := self.proj, zero := ⋯ }.ShortExact
+  OAI.ArithmeticGeometry.FunctionField.Extension.lift : (i : ↥X) →
+      ↑(self.E.obj.obj (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i))))
+  OAI.ArithmeticGeometry.FunctionField.Extension.one : ∀ (i : ↥X),
+      (CategoryTheory.ConcreteCategory.hom
+            (self.proj.hom.app (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i)))))
+          (self.lift i) =
+        (CategoryTheory.ConcreteCategory.hom
+            (OAI.ArithmeticGeometry.FunctionField.generator (OAI.ArithmeticGeometry.FunctionField.small ℤ)
+              (OAI.ArithmeticGeometry.FunctionField.et (L.U i))))
+          { down := 1 }
+  OAI.ArithmeticGeometry.FunctionField.Extension.diff : ∀ (i j : ↥X),
+      (CategoryTheory.ConcreteCategory.hom (self.E.obj.map (OAI.ArithmeticGeometry.FunctionField.leEt ⋯).op))
+            (self.lift j) -
+          (CategoryTheory.ConcreteCategory.hom (self.E.obj.map (OAI.ArithmeticGeometry.FunctionField.leEt ⋯).op))
+            (self.lift i) =
+        (CategoryTheory.ConcreteCategory.hom
+            (self.incl.hom.app (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i ⊓ L.U j)))))
+          ((g.sections (OAI.ArithmeticGeometry.FunctionField.et (L.U i ⊓ L.U j))).symm
+            (Additive.ofMul (OAI.ArithmeticGeometry.FunctionField.etUnit (L.g i j))))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Extension.mk {X : AlgebraicGeometry.Scheme}
+    {g : OAI.ArithmeticGeometry.FunctionField.Gm X} {L : OAI.ArithmeticGeometry.FunctionField.Line X}
+    (E : OAI.ArithmeticGeometry.FunctionField.EtSh X) (incl : g.sheaf ⟶ E)
+    (proj : E ⟶ (OAI.ArithmeticGeometry.FunctionField.Const X).obj (OAI.ArithmeticGeometry.FunctionField.small ℤ))
+    (zero : CategoryTheory.CategoryStruct.comp incl proj = 0)
+    (ses :
+      { X₁ := g.sheaf, X₂ := E,
+          X₃ := (OAI.ArithmeticGeometry.FunctionField.Const X).obj (OAI.ArithmeticGeometry.FunctionField.small ℤ),
+          f := incl, g := proj, zero := zero }.ShortExact)
+    (lift : (i : ↥X) → ↑(E.obj.obj (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i)))))
+    (one :
+      ∀ (i : ↥X),
+        (CategoryTheory.ConcreteCategory.hom
+              (proj.hom.app (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i)))))
+            (lift i) =
+          (CategoryTheory.ConcreteCategory.hom
+              (OAI.ArithmeticGeometry.FunctionField.generator (OAI.ArithmeticGeometry.FunctionField.small ℤ)
+                (OAI.ArithmeticGeometry.FunctionField.et (L.U i))))
+            { down := 1 })
+    (diff :
+      ∀ (i j : ↥X),
+        (CategoryTheory.ConcreteCategory.hom (E.obj.map (OAI.ArithmeticGeometry.FunctionField.leEt ⋯).op)) (lift j) -
+            (CategoryTheory.ConcreteCategory.hom (E.obj.map (OAI.ArithmeticGeometry.FunctionField.leEt ⋯).op))
+              (lift i) =
+          (CategoryTheory.ConcreteCategory.hom
+              (incl.hom.app (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i ⊓ L.U j)))))
+            ((g.sections (OAI.ArithmeticGeometry.FunctionField.et (L.U i ⊓ L.U j))).symm
+              (Additive.ofMul (OAI.ArithmeticGeometry.FunctionField.etUnit (L.g i j))))) :
+    OAI.ArithmeticGeometry.FunctionField.Extension g L
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Extension.E : {X : AlgebraicGeometry.Scheme} →
+  {g : OAI.ArithmeticGeometry.FunctionField.Gm X} →
+    {L : OAI.ArithmeticGeometry.FunctionField.Line X} →
+      OAI.ArithmeticGeometry.FunctionField.Extension g L → OAI.ArithmeticGeometry.FunctionField.EtSh X :=
+fun X g L self => self.1
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Extension.incl : {X : AlgebraicGeometry.Scheme} →
+  {g : OAI.ArithmeticGeometry.FunctionField.Gm X} →
+    {L : OAI.ArithmeticGeometry.FunctionField.Line X} →
+      (self : OAI.ArithmeticGeometry.FunctionField.Extension g L) → g.sheaf ⟶ self.E :=
+fun X g L self => self.2
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Extension.lift : {X : AlgebraicGeometry.Scheme} →
+  {g : OAI.ArithmeticGeometry.FunctionField.Gm X} →
+    {L : OAI.ArithmeticGeometry.FunctionField.Line X} →
+      (self : OAI.ArithmeticGeometry.FunctionField.Extension g L) →
+        (i : ↥X) → ↑(self.E.obj.obj (Opposite.op (OAI.ArithmeticGeometry.FunctionField.et (L.U i)))) :=
+fun X g L self => self.6
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Extension.proj : {X : AlgebraicGeometry.Scheme} →
+  {g : OAI.ArithmeticGeometry.FunctionField.Gm X} →
+    {L : OAI.ArithmeticGeometry.FunctionField.Line X} →
+      (self : OAI.ArithmeticGeometry.FunctionField.Extension g L) →
+        self.E ⟶ (OAI.ArithmeticGeometry.FunctionField.Const X).obj (OAI.ArithmeticGeometry.FunctionField.small ℤ) :=
+fun X g L self => self.3
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Kummer.c1 : {P : OAI.ArithmeticGeometry.FunctionField.Picard} →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] →
+      (self : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) →
+        {X : AlgebraicGeometry.Scheme} → IsUnit ↑ℓ → P.Pic X →+ self.HZ X :=
+fun P ℓ [Fact (Nat.Prime ℓ)] self => self.12
+def OAI.ArithmeticGeometry.FunctionField.Kummer.c1Q : {X : AlgebraicGeometry.Scheme} →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] →
+      {P : OAI.ArithmeticGeometry.FunctionField.Picard} →
+        (T : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) → IsUnit ↑ℓ → P.Pic X →+ T.HQ X :=
+fun {X} {ℓ} [Fact (Nat.Prime ℓ)] {P} T h => ((TensorProduct.mk ℤ_[ℓ] ℚ_[ℓ] (T.HZ X)) 1).toAddMonoidHom.comp (T.c1 h)
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Kummer.g : {P : OAI.ArithmeticGeometry.FunctionField.Picard} →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] →
+      OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ →
+        (X : AlgebraicGeometry.Scheme) → OAI.ArithmeticGeometry.FunctionField.Gm X :=
+fun P ℓ [Fact (Nat.Prime ℓ)] self => self.2
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Kummer.incl : {P : OAI.ArithmeticGeometry.FunctionField.Picard} →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] →
+      (self : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) →
+        (X : AlgebraicGeometry.Scheme) → (n : ℕ) → self.F X n ⟶ (self.g X).sheaf :=
+fun P ℓ [Fact (Nat.Prime ℓ)] self => self.3
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Kummer.picIso : {P :
+    OAI.ArithmeticGeometry.FunctionField.Picard} →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] →
+      (self : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) →
+        (X : AlgebraicGeometry.Scheme) → P.Pic X ≃+ OAI.ArithmeticGeometry.FunctionField.H (self.g X).sheaf 1 :=
+fun P ℓ [Fact (Nat.Prime ℓ)] self => self.10
+def OAI.ArithmeticGeometry.FunctionField.et : {X : AlgebraicGeometry.Scheme} → X.Opens → X.Etale :=
+fun {X} U => CategoryTheory.MorphismProperty.Over.mk ⊤ U.ι ⋯
+def OAI.ArithmeticGeometry.FunctionField.etUnit : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    (↑(X.presheaf.obj (Opposite.op U)))ˣ →*
+      (↑((OAI.ArithmeticGeometry.FunctionField.et U).left.presheaf.obj (Opposite.op ⊤)))ˣ :=
+fun {X} {U} => Units.map ↑(CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE U.ι U ⊤ ⋯))
+def OAI.ArithmeticGeometry.FunctionField.leEt : {X : AlgebraicGeometry.Scheme} →
+  {U V : X.Opens} → U ≤ V → (OAI.ArithmeticGeometry.FunctionField.et U ⟶ OAI.ArithmeticGeometry.FunctionField.et V) :=
+fun {X} {U V} h => CategoryTheory.MorphismProperty.Over.homMk (X.homOfLE h) ⋯ ⋯
+theorem OAI.ArithmeticGeometry.FunctionField.unit : ∀ {X : AlgebraicGeometry.Scheme} {k : Type} [inst : Field k]
+  (f : X ⟶ AlgebraicGeometry.Spec ↧k) {ℓ : ℕ}, ↑ℓ ≠ 0 → IsUnit ↑ℓ :=
+⋯
+def OAI.ArithmeticGeometry.FunctionField.unitMap : {X Y : AlgebraicGeometry.Scheme} →
+  (X ⟶ Y) → (↑(Y.presheaf.obj (Opposite.op ⊤)))ˣ →* (↑(X.presheaf.obj (Opposite.op ⊤)))ˣ :=
+fun {X Y} f => Units.map ↑(CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop f))
+structure OAI.ArithmeticGeometry.FunctionField.Kummer (P : OAI.ArithmeticGeometry.FunctionField.Picard) (ℓ : ℕ)
+  [Fact (Nat.Prime ℓ)] : Type 2
+number of parameters: 3
+parents:
+  OAI.ArithmeticGeometry.FunctionField.Kummer.toAdic : OAI.ArithmeticGeometry.FunctionField.Adic ℓ 2
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Adic.F : (X : AlgebraicGeometry.Scheme) →
+      ℕ → OAI.ArithmeticGeometry.FunctionField.EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Adic.lower : (X : AlgebraicGeometry.Scheme) →
+      (n : ℕ) → self.F X (n + 1) ⟶ self.F X n
+  OAI.ArithmeticGeometry.FunctionField.Adic.invImage : {X Y : AlgebraicGeometry.Scheme} →
+      (f : X ⟶ Y) → OAI.ArithmeticGeometry.FunctionField.InverseImage f
+  OAI.ArithmeticGeometry.FunctionField.Adic.coeff : {X Y : AlgebraicGeometry.Scheme} →
+      (f : X ⟶ Y) → (n : ℕ) → (self.invImage f).star.obj (self.F Y n) ⟶ self.F X n
+  OAI.ArithmeticGeometry.FunctionField.Adic.HZ : AlgebraicGeometry.Scheme → Type 1
+  OAI.ArithmeticGeometry.FunctionField.Adic.group : (X : AlgebraicGeometry.Scheme) → AddCommGroup (self.HZ X)
+  OAI.ArithmeticGeometry.FunctionField.Adic.scalars : (X : AlgebraicGeometry.Scheme) → Module ℤ_[ℓ] (self.HZ X)
+  OAI.ArithmeticGeometry.FunctionField.Adic.proj : {X : AlgebraicGeometry.Scheme} →
+      (n : ℕ) → self.HZ X →+ OAI.ArithmeticGeometry.FunctionField.H (self.F X n) 2
+  OAI.ArithmeticGeometry.FunctionField.Adic.smul : ∀ {X : AlgebraicGeometry.Scheme} (a : ℤ_[ℓ]) (n : ℕ) (x : self.HZ X),
+      (self.proj n) (a • x) = ((PadicInt.toZModPow n) a).val • (self.proj n) x
+  OAI.ArithmeticGeometry.FunctionField.Adic.compat : ∀ {X : AlgebraicGeometry.Scheme} (x : self.HZ X) (n : ℕ),
+      (CategoryTheory.Sheaf.H.map (self.lower X n) 2) ((self.proj (n + 1)) x) = (self.proj n) x
+  OAI.ArithmeticGeometry.FunctionField.Adic.limit : ∀ {X : AlgebraicGeometry.Scheme}
+      (y : (n : ℕ) → OAI.ArithmeticGeometry.FunctionField.H (self.F X n) 2),
+      (∀ (n : ℕ), (CategoryTheory.Sheaf.H.map (self.lower X n) 2) (y (n + 1)) = y n) →
+        ∃! x, ∀ (n : ℕ), (self.proj n) x = y n
+  OAI.ArithmeticGeometry.FunctionField.Adic.pullZ : {X Y : AlgebraicGeometry.Scheme} →
+      (X ⟶ Y) → self.HZ Y →ₗ[ℤ_[ℓ]] self.HZ X
+  OAI.ArithmeticGeometry.FunctionField.Adic.pullZ_proj : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (x : self.HZ Y)
+      (n : ℕ), (self.proj n) ((self.pullZ f) x) = (self.invImage f).pull (self.coeff f n) 2 ((self.proj n) x)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.g : (X : AlgebraicGeometry.Scheme) →
+      OAI.ArithmeticGeometry.FunctionField.Gm X
+  OAI.ArithmeticGeometry.FunctionField.Kummer.incl : (X : AlgebraicGeometry.Scheme) →
+      (n : ℕ) → self.F X n ⟶ (self.g X).sheaf
+  OAI.ArithmeticGeometry.FunctionField.Kummer.zero : ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+      CategoryTheory.CategoryStruct.comp (self.incl X n) (ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf) = 0
+  OAI.ArithmeticGeometry.FunctionField.Kummer.mono : ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+      CategoryTheory.Mono (self.incl X n)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.kernel : ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+      { X₁ := self.F X n, X₂ := (self.g X).sheaf, X₃ := (self.g X).sheaf, f := self.incl X n,
+          g := ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf, zero := ⋯ }.Exact
+  OAI.ArithmeticGeometry.FunctionField.Kummer.ses : ∀ {X : AlgebraicGeometry.Scheme},
+      IsUnit ↑ℓ →
+        ∀ (n : ℕ),
+          { X₁ := self.F X n, X₂ := (self.g X).sheaf, X₃ := (self.g X).sheaf, f := self.incl X n,
+              g := ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf, zero := ⋯ }.ShortExact
+  OAI.ArithmeticGeometry.FunctionField.Kummer.transition : ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+      CategoryTheory.CategoryStruct.comp (self.lower X n) (self.incl X n) = ℓ • self.incl X (n + 1)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.canonical : ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (n : ℕ)
+      (U : Y.Etale) (s : ↑((self.F Y n).obj.obj (Opposite.op U))),
+      Additive.toMul
+          (((self.g X).sections ((OAI.ArithmeticGeometry.FunctionField.baseChange f).obj U))
+            ((CategoryTheory.ConcreteCategory.hom
+                ((self.incl X n).hom.app (Opposite.op ((OAI.ArithmeticGeometry.FunctionField.baseChange f).obj U))))
+              ((CategoryTheory.ConcreteCategory.hom ((self.invImage f).onSections (self.coeff f n) U)) s))) =
+        (OAI.ArithmeticGeometry.FunctionField.unitMap (CategoryTheory.Limits.pullback.fst U.hom f))
+          (Additive.toMul
+            (((self.g Y).sections U)
+              ((CategoryTheory.ConcreteCategory.hom ((self.incl Y n).hom.app (Opposite.op U))) s)))
+  OAI.ArithmeticGeometry.FunctionField.Kummer.picIso : (X : AlgebraicGeometry.Scheme) →
+      P.Pic X ≃+ OAI.ArithmeticGeometry.FunctionField.H (self.g X).sheaf 1
+  OAI.ArithmeticGeometry.FunctionField.Kummer.picIso_cl : ∀ {X : AlgebraicGeometry.Scheme}
+      (L : OAI.ArithmeticGeometry.FunctionField.Line X), ∃ e, (self.picIso X) (P.cl L) = ⋯.extClass
+  OAI.ArithmeticGeometry.FunctionField.Kummer.c1 : {X : AlgebraicGeometry.Scheme} → IsUnit ↑ℓ → P.Pic X →+ self.HZ X
+  OAI.ArithmeticGeometry.FunctionField.Kummer.c1_proj : ∀ {X : AlgebraicGeometry.Scheme} (h : IsUnit ↑ℓ) (x : P.Pic X)
+      (n : ℕ), (self.proj n) ((self.c1 h) x) = CategoryTheory.Abelian.Ext.comp ((self.picIso X) x) ⋯.extClass ⋯
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Kummer.mk {P : OAI.ArithmeticGeometry.FunctionField.Picard} {ℓ : ℕ}
+    [Fact (Nat.Prime ℓ)] (toAdic : OAI.ArithmeticGeometry.FunctionField.Adic ℓ 2)
+    (g : (X : AlgebraicGeometry.Scheme) → OAI.ArithmeticGeometry.FunctionField.Gm X)
+    (incl : (X : AlgebraicGeometry.Scheme) → (n : ℕ) → toAdic.F X n ⟶ (g X).sheaf)
+    (zero :
+      ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+        CategoryTheory.CategoryStruct.comp (incl X n) (ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf) = 0)
+    (mono : ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ), CategoryTheory.Mono (incl X n))
+    (kernel :
+      ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+        { X₁ := toAdic.F X n, X₂ := (g X).sheaf, X₃ := (g X).sheaf, f := incl X n,
+            g := ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf, zero := ⋯ }.Exact)
+    (ses :
+      ∀ {X : AlgebraicGeometry.Scheme},
+        IsUnit ↑ℓ →
+          ∀ (n : ℕ),
+            { X₁ := toAdic.F X n, X₂ := (g X).sheaf, X₃ := (g X).sheaf, f := incl X n,
+                g := ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf, zero := ⋯ }.ShortExact)
+    (transition :
+      ∀ (X : AlgebraicGeometry.Scheme) (n : ℕ),
+        CategoryTheory.CategoryStruct.comp (toAdic.lower X n) (incl X n) = ℓ • incl X (n + 1))
+    (canonical :
+      ∀ {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) (n : ℕ) (U : Y.Etale)
+        (s : ↑((toAdic.F Y n).obj.obj (Opposite.op U))),
+        Additive.toMul
+            (((g X).sections ((OAI.ArithmeticGeometry.FunctionField.baseChange f).obj U))
+              ((CategoryTheory.ConcreteCategory.hom
+                  ((incl X n).hom.app (Opposite.op ((OAI.ArithmeticGeometry.FunctionField.baseChange f).obj U))))
+                ((CategoryTheory.ConcreteCategory.hom ((toAdic.invImage f).onSections (toAdic.coeff f n) U)) s))) =
+          (OAI.ArithmeticGeometry.FunctionField.unitMap (CategoryTheory.Limits.pullback.fst U.hom f))
+            (Additive.toMul
+              (((g Y).sections U) ((CategoryTheory.ConcreteCategory.hom ((incl Y n).hom.app (Opposite.op U))) s))))
+    (picIso : (X : AlgebraicGeometry.Scheme) → P.Pic X ≃+ OAI.ArithmeticGeometry.FunctionField.H (g X).sheaf 1)
+    (picIso_cl :
+      ∀ {X : AlgebraicGeometry.Scheme} (L : OAI.ArithmeticGeometry.FunctionField.Line X),
+        ∃ e, (picIso X) (P.cl L) = ⋯.extClass)
+    (c1 : {X : AlgebraicGeometry.Scheme} → IsUnit ↑ℓ → P.Pic X →+ toAdic.HZ X)
+    (c1_proj :
+      ∀ {X : AlgebraicGeometry.Scheme} (h : IsUnit ↑ℓ) (x : P.Pic X) (n : ℕ),
+        (toAdic.proj n) ((c1 h) x) = CategoryTheory.Abelian.Ext.comp ((picIso X) x) ⋯.extClass ⋯) :
+    OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ
+field notation resolution order:
+  OAI.ArithmeticGeometry.FunctionField.Kummer, OAI.ArithmeticGeometry.FunctionField.Adic
+'OAI.ArithmeticGeometry.FunctionField.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.ArithmeticGeometry.FunctionField.instHasExtEtSh' depends on axioms: [propext, Classical.choice, Quot.sound]

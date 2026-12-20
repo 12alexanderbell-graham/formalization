@@ -1,0 +1,34 @@
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Adic.HQ : {ℓ : ℕ} →
+  [inst : Fact (Nat.Prime ℓ)] → {i : ℕ} → Adic ℓ i → AlgebraicGeometry.Scheme → Type 1 :=
+fun {ℓ} [Fact (Nat.Prime ℓ)] {i} h X => TensorProduct ℤ_[ℓ] ℚ_[ℓ] (h.HZ X)
+def OAI.ArithmeticGeometry.FunctionField.Adic.pullQ : {X Y : AlgebraicGeometry.Scheme} →
+  {ℓ : ℕ} → [inst : Fact (Nat.Prime ℓ)] → {i : ℕ} → (h : Adic ℓ i) → (X ⟶ Y) → h.HQ Y →ₗ[ℚ_[ℓ]] h.HQ X :=
+fun {X Y} {ℓ} [Fact (Nat.Prime ℓ)] {i} h f => LinearMap.baseChange ℚ_[ℓ] (h.pullZ f)
+def OAI.ArithmeticGeometry.FunctionField.Curve.Generic.K : (B : Curve) → [self : B.Generic] → Type :=
+fun B [self : B.Generic] => self.2
+def OAI.ArithmeticGeometry.FunctionField.Curve.Generic.η : {B : Curve} →
+  [self : B.Generic] → AlgebraicGeometry.Spec ↧(Curve.K B) ⟶ B.X :=
+fun B [self : B.Generic] => self.4
+'OAI.ArithmeticGeometry.FunctionField.instHasExtEtSh' depends on axioms: [propext, Classical.choice, Quot.sound]
+instHasExtEtSh : ∀ (X : AlgebraicGeometry.Scheme), CategoryTheory.HasExt (EtSh X)
+@instHasExtZar : ∀ {X : AlgebraicGeometry.Scheme}, CategoryTheory.HasExt (Zar X)
+@instIsCommMonObjOverSchemeSpecOfObj : ∀ {K : Type} [inst : Field K] (A : AV K), CategoryTheory.IsCommMonObj A.obj
+@CategoryTheory.Sheaf.H : {C : Type u_4} →
+  [inst : CategoryTheory.Category.{u_3, u_4} C] →
+    {J : CategoryTheory.GrothendieckTopology C} →
+      CategoryTheory.Sheaf J AddCommGrpCat →
+        [inst_1 : CategoryTheory.HasSheafify J AddCommGrpCat] →
+          [CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)] → ℕ → Type u_1
+@[reducible] def CategoryTheory.Sheaf.H.{w', w, v, u} : {C : Type u} →
+  [inst : CategoryTheory.Category.{v, u} C] →
+    {J : CategoryTheory.GrothendieckTopology C} →
+      CategoryTheory.Sheaf J AddCommGrpCat →
+        [inst_1 : CategoryTheory.HasSheafify J AddCommGrpCat] →
+          [CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)] → ℕ → Type w' :=
+fun {C} [CategoryTheory.Category.{v, u} C] {J} F [CategoryTheory.HasSheafify J AddCommGrpCat]
+    [CategoryTheory.HasExt (CategoryTheory.Sheaf J AddCommGrpCat)] n =>
+  CategoryTheory.Abelian.Ext ((CategoryTheory.constantSheaf J AddCommGrpCat).obj ↧(ULift.{w, 0} ℤ)) F n
+def OAI.ArithmeticGeometry.FunctionField.LocalPolynomials : {B : Curve} →
+  [inst : B.Generic] → [B.Completions] → AllPrimes → AV (Curve.K B) → (B.Place → Polynomial ℚ) → Prop :=
+fun {B} [B.Generic] [B.Completions] T A P =>
+  ∀ (v : B.Place) (ℓ : ℕ) [inst_2 : Fact (Nat.Prime ℓ)], (↑ℓ : Curve.K B) ≠ 0 → v.LocalPolynomial A (T ℓ) (P v)

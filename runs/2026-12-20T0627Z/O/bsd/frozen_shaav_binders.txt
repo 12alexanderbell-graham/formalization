@@ -1,0 +1,155 @@
+def SAV.AbVar.tateShafarevich : {k : Type} →
+  [inst : Field k] →
+    (A : SAV.AbVar k) → [NumberField k] → AddSubgroup ↑(continuousCohomology 1 A.galoisRepresentation).toModuleCat :=
+fun {k : Type} [Field k] (A : SAV.AbVar k) [NumberField k] =>
+  ContinuousCohomology.tateShafarevich (fun (v : NumberField.InfinitePlace k) => v.Completion) A.galoisRepresentation
+      1 ⊓
+    ContinuousCohomology.tateShafarevich
+      (fun (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)) =>
+        IsDedekindDomain.HeightOneSpectrum.adicCompletion k v)
+      A.galoisRepresentation 1
+def SAV.AbVar.tateShafarevich : {k : Type} →
+  [inst : Field k] →
+    (A : @SAV.AbVar k inst) →
+      [@NumberField k inst] →
+        @AddSubgroup
+          (@ModuleCat.carrier Int Int.instRing
+            (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+              (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+                (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+                (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))
+          (@AddCommGroup.toAddGroup
+            (@ModuleCat.carrier Int Int.instRing
+              (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+                (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+                  (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+                  (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (@SAV.AbVar.galoisRepresentation k inst A))))
+            (@ModuleCat.isAddCommGroup Int Int.instRing
+              (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+                (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+                  (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+                  (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                  (@SAV.AbVar.galoisRepresentation k inst A))))) :=
+fun {k : Type} [inst : Field k] (A : @SAV.AbVar k inst) [@NumberField k inst] =>
+  @min
+    (@AddSubgroup
+      (@ModuleCat.carrier Int Int.instRing
+        (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+          (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+            (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+            (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))
+      (@AddCommGroup.toAddGroup
+        (@ModuleCat.carrier Int Int.instRing
+          (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+            (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+              (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+              (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))
+        (@ModuleCat.isAddCommGroup Int Int.instRing
+          (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+            (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+              (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+              (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))))
+    (@AddSubgroup.instMin
+      (@ModuleCat.carrier Int Int.instRing
+        (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+          (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+            (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+            (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))
+      (@AddCommGroup.toAddGroup
+        (@ModuleCat.carrier Int Int.instRing
+          (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+            (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+              (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+              (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))
+        (@ModuleCat.isAddCommGroup Int Int.instRing
+          (@TopModuleCat.toModuleCat Int Int.instRing instTopologicalSpaceInt
+            (@continuousCohomology Int (@Field.absoluteGaloisGroup k inst) Int.instRing
+              (@Field.instGroupAbsoluteGaloisGroup k inst) instTopologicalSpaceInt
+              (@Field.instTopologicalSpaceAbsoluteGaloisGroup k inst) ⋯
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@SAV.AbVar.galoisRepresentation k inst A))))))
+    (@ContinuousCohomology.tateShafarevich k (@NumberField.InfinitePlace k inst) inst
+      (fun (v : @NumberField.InfinitePlace k inst) => @NumberField.InfinitePlace.Completion k inst v)
+      (fun (v : @NumberField.InfinitePlace k inst) =>
+        @NormedField.toField (@NumberField.InfinitePlace.Completion k inst v)
+          (@NumberField.InfinitePlace.Completion.instNormedField k inst v))
+      (fun (v : @NumberField.InfinitePlace k inst) =>
+        @NumberField.InfinitePlace.Completion.instAlgebra k inst v k
+          (@Semifield.toCommSemiring k (@Field.toSemifield k inst))
+          (@WithAbs.instAlgebra Real Real.semiring Real.partialOrder k k
+            (@Semifield.toCommSemiring k (@Field.toSemifield k inst))
+            (@CommSemiring.toSemiring k (@Semifield.toCommSemiring k (@Field.toSemifield k inst)))
+            (@Algebra.id k (@Semifield.toCommSemiring k (@Field.toSemifield k inst))) v.1)
+          ⋯)
+      (@SAV.AbVar.galoisRepresentation k inst A) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+    (@ContinuousCohomology.tateShafarevich k
+      (@IsDedekindDomain.HeightOneSpectrum (@NumberField.RingOfIntegers k inst)
+        (@NumberField.instCommRingRingOfIntegers k inst))
+      inst
+      (fun
+          (v :
+            @IsDedekindDomain.HeightOneSpectrum (@NumberField.RingOfIntegers k inst)
+              (@NumberField.instCommRingRingOfIntegers k inst)) =>
+        @IsDedekindDomain.HeightOneSpectrum.adicCompletion (@NumberField.RingOfIntegers k inst)
+          (@NumberField.instCommRingRingOfIntegers k inst) ⋯ k inst (@NumberField.RingOfIntegers.instAlgebra_1 k inst) ⋯
+          v)
+      (@IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField (@NumberField.RingOfIntegers k inst)
+        (@NumberField.instCommRingRingOfIntegers k inst) ⋯ k inst (@NumberField.RingOfIntegers.instAlgebra_1 k inst) ⋯)
+      (fun
+          (v :
+            @IsDedekindDomain.HeightOneSpectrum (@NumberField.RingOfIntegers k inst)
+              (@NumberField.instCommRingRingOfIntegers k inst)) =>
+        @IsDedekindDomain.HeightOneSpectrum.instAlgebraAdicCompletion (@NumberField.RingOfIntegers k inst)
+          (@NumberField.instCommRingRingOfIntegers k inst) ⋯ k k inst
+          (@Semifield.toCommSemiring k (@Field.toSemifield k inst)) (@NumberField.RingOfIntegers.instAlgebra_1 k inst) ⋯
+          v (@Algebra.id k (@Semifield.toCommSemiring k (@Field.toSemifield k inst))))
+      (@SAV.AbVar.galoisRepresentation k inst A) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+def SAV.AbVar.galoisRepresentation : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → TopRep ℤ (Field.absoluteGaloisGroup k) :=
+fun {k : Type} [Field k] (A : SAV.AbVar k) =>
+  TopRep.of
+    {
+      toMonoidHom :=
+        {
+          toFun := fun (σ : Field.absoluteGaloisGroup k) =>
+            let __spread.0 := (A.map ↑σ).toIntLinearMap;
+            { toLinearMap := __spread.0, cont := ⋯ },
+          map_one' := ⋯, map_mul' := ⋯ } }
+def Field.absoluteGaloisGroup.map.{u_1, u_2} : {K : Type u_1} →
+  {L : Type u_2} →
+    [inst : Field K] → [inst_1 : Field L] → (K →+* L) → Field.absoluteGaloisGroup L →ₜ* Field.absoluteGaloisGroup K :=
+fun {K : Type u_1} {L : Type u_2} [Field K] [Field L] (f : K →+* L) => Field.absoluteGaloisGroup.mapOfAlgebra K L
+@[reducible] def ContinuousCohomology.map.{u, v, u_1} : {k : Type u} →
+  {G H : Type v} →
+    [inst : Ring k] →
+      [inst_1 : TopologicalSpace k] →
+        [inst_2 : Group G] →
+          [inst_3 : TopologicalSpace G] →
+            [inst_4 : IsTopologicalGroup G] →
+              [inst_5 : Group H] →
+                [inst_6 : TopologicalSpace H] →
+                  [inst_7 : IsTopologicalGroup H] →
+                    {X : TopRep k G} →
+                      {Y : TopRep k H} →
+                        (φ : H →ₜ* G) →
+                          (TopRep.res (↑φ) X ⟶ Y) → (n : ℕ) → continuousCohomology n X ⟶ continuousCohomology n Y :=
+fun {k : Type u} {G H : Type v} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] {X : TopRep k G} {Y : TopRep k H} (φ : H →ₜ* G)
+    (f : TopRep.res (↑φ) X ⟶ Y) (n : ℕ) =>
+  HomologicalComplex.homologyMap (ContinuousCohomology.cochainsMap φ f) n
+@[reducible] def TopRep.res.{u, v, u_1, u_2} : {k : Type u} →
+  [inst : TopologicalSpace k] →
+    [inst_1 : Ring k] →
+      {G : Type v} → [inst_2 : Group G] → {H : Type u_1} → [inst_3 : Monoid H] → (H →* G) → TopRep k G → TopRep k H :=
+fun {k : Type u} [TopologicalSpace k] [Ring k] {G : Type v} [Group G] {H : Type u_1} [Monoid H] (φ : H →* G)
+    (A : TopRep k G) =>
+  TopRep.of (A.ρ.restrict φ)
+@NumberField.InfinitePlace.Completion : {K : Type u_1} → [inst : Field K] → NumberField.InfinitePlace K → Type u_1

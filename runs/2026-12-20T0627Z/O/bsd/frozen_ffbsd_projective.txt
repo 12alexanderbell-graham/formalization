@@ -1,0 +1,60 @@
+def OAI.ArithmeticGeometry.FunctionField.Projective : {X Y : AlgebraicGeometry.Scheme} →
+  @Quiver.Hom AlgebraicGeometry.Scheme
+      (@CategoryTheory.CategoryStruct.toQuiver AlgebraicGeometry.Scheme
+        (@CategoryTheory.Category.toCategoryStruct AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.instCategory))
+      X Y →
+    Prop :=
+fun {X Y} f =>
+  ∃ ι,
+    ∃ (_ : Finite ι),
+      ∃ g,
+        @AlgebraicGeometry.IsClosedImmersion X
+          (@CategoryTheory.Limits.prod AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.instCategory Y
+            (@AlgebraicGeometry.Proj (@MvPolynomial ι Int Int.instCommSemiring)
+              (@Submodule Int (@MvPolynomial ι Int Int.instCommSemiring)
+                (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                (@AddMonoidAlgebra.instAddCommMonoid Int
+                  (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring))
+                (@AddMonoidAlgebra.instModule Int Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@Semiring.toModule Int (@CommSemiring.toSemiring Int Int.instCommSemiring))))
+              (@AddMonoidAlgebra.commRing Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Int.instCommRing (@Finsupp.instAddCommMonoid ι Nat Nat.instAddCommMonoid))
+              (@Submodule.setLike Int (@MvPolynomial ι Int Int.instCommSemiring)
+                (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                (@AddMonoidAlgebra.instAddCommMonoid Int
+                  (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring))
+                (@AddMonoidAlgebra.instModule Int Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@Semiring.toModule Int (@CommSemiring.toSemiring Int Int.instCommSemiring))))
+              ⋯ (@MvPolynomial.homogeneousSubmodule ι Int Int.instCommSemiring)
+              (@MvPolynomial.gradedAlgebra ι Int Int.instCommSemiring))
+            ⋯)
+          (@CategoryTheory.Limits.prod.lift AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.instCategory X Y
+            (@AlgebraicGeometry.Proj (@MvPolynomial ι Int Int.instCommSemiring)
+              (@Submodule Int (@MvPolynomial ι Int Int.instCommSemiring)
+                (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                (@AddMonoidAlgebra.instAddCommMonoid Int
+                  (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring))
+                (@AddMonoidAlgebra.instModule Int Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@Semiring.toModule Int (@CommSemiring.toSemiring Int Int.instCommSemiring))))
+              (@AddMonoidAlgebra.commRing Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                Int.instCommRing (@Finsupp.instAddCommMonoid ι Nat Nat.instAddCommMonoid))
+              (@Submodule.setLike Int (@MvPolynomial ι Int Int.instCommSemiring)
+                (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                (@AddMonoidAlgebra.instAddCommMonoid Int
+                  (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring))
+                (@AddMonoidAlgebra.instModule Int Int (@Finsupp ι Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@CommSemiring.toSemiring Int Int.instCommSemiring)
+                  (@Semiring.toModule Int (@CommSemiring.toSemiring Int Int.instCommSemiring))))
+              ⋯ (@MvPolynomial.homogeneousSubmodule ι Int Int.instCommSemiring)
+              (@MvPolynomial.gradedAlgebra ι Int Int.instCommSemiring))

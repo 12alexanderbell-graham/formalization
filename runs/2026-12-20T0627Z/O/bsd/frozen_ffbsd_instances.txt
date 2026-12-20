@@ -1,0 +1,4 @@
+OAI.ArithmeticGeometry.FunctionField.Curve.Completions: B.canonical : B.Generic
+OAI.ArithmeticGeometry.FunctionField.Restrictions: B.canonical : B.Generic
+OAI.ArithmeticGeometry.FunctionField.Sha: B.canonical : B.Generic
+OAI.ArithmeticGeometry.FunctionField.LocalPolynomials: B.canonical : B.Generic

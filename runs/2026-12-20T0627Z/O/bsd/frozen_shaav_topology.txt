@@ -1,0 +1,82 @@
+Field.instTopologicalSpaceAbsoluteGaloisGroup ℚ
+@inferInstance (TopologicalSpace (@Field.absoluteGaloisGroup Rat Rat.instField))
+  (@Field.instTopologicalSpaceAbsoluteGaloisGroup Rat
+    Rat.instField) : TopologicalSpace (@Field.absoluteGaloisGroup Rat Rat.instField)
+def Field.absoluteGaloisGroup.{u_1} : (K : Type u_1) → [Field K] → Type u_1 :=
+fun K [Field K] => Gal(AlgebraicClosure K/K)
+def SAV.AbVar.galoisRepresentation : {k : Type} →
+  [inst : Field k] → SAV.AbVar k → TopRep ℤ (Field.absoluteGaloisGroup k) :=
+fun {k} [Field k] A =>
+  TopRep.of
+    {
+      toMonoidHom :=
+        {
+          toFun := fun σ =>
+            let __spread.0 := (A.map ↑σ).toIntLinearMap;
+            { toLinearMap := __spread.0, cont := ⋯ },
+          map_one' := ⋯, map_mul' := ⋯ } }
+structure TopRep.{w, u, v} (k : Type u) (G : Type v) [Ring k] [TopologicalSpace k] [Monoid G] :
+  Type (max (max u v) (w + 1))
+number of parameters: 5
+fields:
+  TopRep.V : Type w
+  TopRep.hV1 : AddCommGroup ↑self
+  TopRep.hV2 : Module k ↑self
+  TopRep.hV3 : TopologicalSpace ↑self
+  TopRep.hV4 : IsTopologicalAddGroup ↑self
+  TopRep.hV5 : ContinuousSMul k ↑self
+  TopRep.ρ : ContRepresentation k G ↑self
+constructor:
+  TopRep._mkInternal.{w, u, v} {k : Type u} {G : Type v} [Ring k] [TopologicalSpace k] [Monoid G] (V : Type w)
+    [hV1 : AddCommGroup V] [hV2 : Module k V] [hV3 : TopologicalSpace V] [hV4 : IsTopologicalAddGroup V]
+    [hV5 : ContinuousSMul k V] (ρ : ContRepresentation k G V) : TopRep k G
+@[reducible] def TopRep.of.{w, u, v} : {k : Type u} →
+  {G : Type v} →
+    {X : Type w} →
+      [inst : TopologicalSpace k] →
+        [inst_1 : Ring k] →
+          [inst_2 : Monoid G] →
+            [inst_3 : AddCommGroup X] →
+              [inst_4 : Module k X] →
+                [inst_5 : TopologicalSpace X] →
+                  [inst_6 : IsTopologicalAddGroup X] → [ContinuousSMul k X] → ContRepresentation k G X → TopRep k G :=
+fun {k} {G} {X} [TopologicalSpace k] [Ring k] [Monoid G] [inst_3 : AddCommGroup X] [inst_4 : Module k X]
+    [inst_5 : TopologicalSpace X] [inst_6 : IsTopologicalAddGroup X] [inst_7 : ContinuousSMul k X] ρ =>
+  { V := X, hV1 := inst_3, hV2 := inst_4, hV3 := inst_5, hV4 := inst_6, hV5 := inst_7, ρ := ρ }
+@[reducible] def continuousCohomology.{u_1, u_2, u_3} : {k : Type u_1} →
+  {G : Type u_2} →
+    [inst : Ring k] →
+      [inst_1 : Group G] →
+        [inst_2 : TopologicalSpace k] →
+          [inst_3 : TopologicalSpace G] → [IsTopologicalGroup G] → ℕ → TopRep k G → TopModuleCat k :=
+fun {k} {G} [Ring k] [Group G] [TopologicalSpace k] [TopologicalSpace G] [IsTopologicalGroup G] n A =>
+  HomologicalComplex.homology A.homogeneousCochains n
+@[reducible] def ContinuousCohomology.map.{u, v, u_1} : {k : Type u} →
+  {G H : Type v} →
+    [inst : Ring k] →
+      [inst_1 : TopologicalSpace k] →
+        [inst_2 : Group G] →
+          [inst_3 : TopologicalSpace G] →
+            [inst_4 : IsTopologicalGroup G] →
+              [inst_5 : Group H] →
+                [inst_6 : TopologicalSpace H] →
+                  [inst_7 : IsTopologicalGroup H] →
+                    {X : TopRep k G} →
+                      {Y : TopRep k H} →
+                        (φ : H →ₜ* G) →
+                          (TopRep.res (↑φ) X ⟶ Y) → (n : ℕ) → continuousCohomology n X ⟶ continuousCohomology n Y :=
+fun {k} {G H} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group H]
+    [TopologicalSpace H] [IsTopologicalGroup H] {X} {Y} φ f n =>
+  HomologicalComplex.homologyMap (ContinuousCohomology.cochainsMap φ f) n
+def Field.absoluteGaloisGroup.mapOfAlgebra.{u_1, u_2} : (K : Type u_1) →
+  (L : Type u_2) →
+    [inst : Field K] →
+      [inst_1 : Field L] →
+        [inst_2 : Algebra K L] →
+          [inst_3 : Algebra (AlgebraicClosure K) (AlgebraicClosure L)] →
+            [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)] →
+              Field.absoluteGaloisGroup L →ₜ* Field.absoluteGaloisGroup K :=
+fun K L [Field K] [Field L] [Algebra K L] [Algebra (AlgebraicClosure K) (AlgebraicClosure L)]
+    [IsScalarTower K (AlgebraicClosure K) (AlgebraicClosure L)] =>
+  let __spread.0 := (AlgEquiv.restrictNormalHom (AlgebraicClosure K)).comp (AlgEquiv.restrictScalarsHom K);
+  { toMonoidHom := __spread.0, continuous_toFun := ⋯ }
