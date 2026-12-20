@@ -113,6 +113,9 @@ for line in code.splitlines():
             attrs += a
             line = line[len(a):]
             if not line.strip(): continue
+        # declaration modifiers do not change the kind (`private def radcomOptions …`)
+        mods = re.match(r'((?:(?:private|protected|noncomputable|meta|partial|unsafe)\s+)*)(.*)', line)
+        line = mods.group(2)
         blocks.append([line.split()[0] if line.split() else '', [line]])
         attrs = ''
     elif blocks:
