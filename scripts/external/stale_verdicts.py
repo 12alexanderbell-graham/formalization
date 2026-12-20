@@ -135,6 +135,10 @@ def main():
                        if bad and all(ln in heavy for ln in bad) else 'RE-DISPATCH')
                 out[key].append((row, detail, verdict))
         elif complete(verdict):
+            # Run 2026-12-20T1427Z (annex LIV): O27, written DONE on 2026-12-18, was still printed as CANDIDATE DONE
+            # every run ("6/6" in its text); a row whose verdict already opens with DONE is not a candidate.
+            if verdict.startswith('**DONE'):
+                continue
             key = 'CANDIDATE DONE' if all(s == 'PASSED' for s in stats.values()) else 'WAITING ON CI'
             out[key].append((row, detail, verdict))
         elif verdict.startswith('**NOT DONE') and all(s == 'PASSED' for s in stats.values()):
