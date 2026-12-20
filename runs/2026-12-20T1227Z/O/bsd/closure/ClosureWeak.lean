@@ -70,16 +70,22 @@ theorem closure_B_weak (hmain : OAI.NumberTheory.BSD.MainStatement) (hT : Torsio
   rw [order_eq_of_taylorLeading hF.1 hT']
   exact rank_ne_zero_iff_infinite (hT _) r hr
 
-/-- **Reader C, `reading_bsd_weak`, from `MainStatement`, `MordellWeilQuot` and `TorsionFinite`.** -/
-theorem closure_C_weak (hmain : OAI.NumberTheory.BSD.MainStatement) (hMW : MordellWeilQuot) (hT : TorsionFinite) :
+/-- **Reader C, `reading_bsd_weak`, from `MainStatement` and `TorsionFinite`** (no Mordell–Weil: the weak claim
+does not contain C's finite-generation conjunct). -/
+theorem closure_C_weak (hmain : OAI.NumberTheory.BSD.MainStatement) (hT : TorsionFinite) :
     type_of% @ReaderBSDC.reading_bsd_weak := by
   intro a b hE
-  obtain ⟨hex, hall⟩ := closure_C_rank hmain hMW a b
-  refine ⟨hex, fun F hF => ?_⟩
-  obtain ⟨hfin, c, hc, g, hg, hev⟩ := hall F hF
-  have hT' : ReaderBSDA.TaylorLeading F (ReaderBSDC.mwRank (ReaderBSDC.wmodel a b)) := ⟨c, hc, g, hg, hev⟩
-  rw [order_eq_of_taylorLeading hF.1 hT']
-  refine rank_ne_zero_iff_infinite (hT _) _ ?_
-  rw [← rank_quot_torsion, ReaderBSDC.mwRank, Module.finrank_eq_rank]
+  have hA : ReaderBSDA.disc a b ≠ 0 := by
+    intro h0
+    have hΔ : (ReaderBSDA.shortCurve a b).Δ = 0 := by rw [ReaderBSDA.shortCurve_Δ, h0]; simp
+    exact (hE.isUnit.ne_zero) (by simpa [ReaderBSDC.wmodel, ReaderBSDA.shortCurve] using hΔ)
+  obtain ⟨⟨Λ, hΛ⟩, hall⟩ := closure_A_rank hmain a b hA
+  refine ⟨⟨Λ, hΛ.1, fun s hs => tendsto_partialL a b s (Λ s) (hΛ.2 s hs)⟩, fun F hF => ?_⟩
+  have heq : F = Λ := eq_of_eqOn_halfPlane hF.1 hΛ.1 (3 / 2) fun s hs =>
+    tendsto_nhds_unique (hF.2 s hs) (tendsto_partialL a b s (Λ s) (hΛ.2 s hs))
+  subst heq
+  obtain ⟨r, hr, hTL⟩ := hall F hΛ
+  rw [order_eq_of_taylorLeading hF.1 hTL]
+  exact rank_ne_zero_iff_infinite (hT _) r hr
 
 end BSDClosure
