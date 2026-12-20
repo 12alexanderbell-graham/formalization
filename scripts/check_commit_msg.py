@@ -149,12 +149,19 @@ def full_replay_errors() -> list[str]:
     if os.environ.get("CHECK_COMMIT_MSG_FULL_REPLAY") == "1":
         return []
     staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
-    hit = [p for p in staged if REPLAY_PATHS.match(p)]
+    # Run 2026-12-20T1227Z (annex LIV): GitHub applies the push trigger's path filter to the WHOLE push, and the skip
+    # token only to the head commit. That run committed scripts/external/* with the marker, then a final commit
+    # without it, and pushed both together: external.yml started on every manifest line (run 50634182428, cancelled
+    # while its list job was still queued). So the unpushed commits count too.
+    unpushed = subprocess.run(["git", "diff", "--name-only", "@{upstream}...HEAD"], capture_output=True,
+                              text=True).stdout.split()
+    hit = [p for p in dict.fromkeys(staged + unpushed) if REPLAY_PATHS.match(p)]
     if not hit:
         return []
-    return ["final commit stages " + ", ".join(hit[:5]) + ": without the skip-ci marker this push replays every "
-            "external manifest line (external.yml push trigger). Commit these with the marker and dispatch "
-            "`only: <line>`, or set CHECK_COMMIT_MSG_FULL_REPLAY=1 if a full re-replay is meant."]
+    return ["final commit stages (or follows unpushed commits that change) " + ", ".join(hit[:5]) + ": without the "
+            "skip-ci marker this push replays every external manifest line (external.yml push trigger; the path "
+            "filter sees the whole push). Push those commits first, then make this one, or commit with the marker "
+            "and dispatch `only: <line>`; CHECK_COMMIT_MSG_FULL_REPLAY=1 if a full re-replay is meant."]
 
 
 def auditor_notice(text: str) -> None:

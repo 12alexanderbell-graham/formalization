@@ -23,6 +23,8 @@ STATE step 3: the BSD closures (row O176, readers A, B, C), blocked since run 02
 
 5. **Annex LIV, the search tool itself:** `scripts/external/ilean_refs.py` (a module's definitions and references from its `.ilean`) and `scripts/external/read_olean.sh` (one module's declarations, or the real kinds from `.olean.private`, about 30 s), printed by `start_run.sh` under the "Mathlib lacks X" rows; PROMPT working note. Experiment: the next library-search row is sized after these tools, not after an import. Also: reader C's weak claim reduced to `TorsionFinite` alone; O-sunflower re-dispatched (**50633640528**); drift dispatch for the three BSD readings.
 
+6. **Own mistake, fixed at the root:** the final push (scripts commit with the skip marker + records commit without it) started external.yml on every manifest line (50634182428); cancelled while only its `list` job was queued. GitHub filters the push trigger's paths over the whole push; the hook looked at the staged files only. `scripts/check_commit_msg.py` now also checks the unpushed commits (tested in a throwaway worktree).
+
 ## Measure
 
 O176 BSD reading claims closed in Lean: 0 → 3 of 7 outright (A ×2, B ×1), 4 more conditional on two named classical theorems (Mordell–Weil for E/tors; finite torsion); 0 judgment links of BSD's statement now rest on prose alone for readers A and B. New general tools: 4 modules (point count and trace bound over finite fields; complex products with finitely many factors removed; local polynomial of an integral model with unit discriminant; single-module .olean reader).
