@@ -12,3 +12,7 @@ O-ffbsd | 50584079620/156139244933 | 6/16 | OAI.AlgebraicGeometry.FunctionFieldB
 #   50615711147 O-shaav LC_SHARDS=31 shards 15 19 31 (Primer, Deploy.Script, CRT each alone)
 #   50615743040 O-shafin LC_SHARDS=32 shards 5 21 (lost 5/16) and 6 (ShaFiniteness)
 #   50615818917 O-ffbsd LC_SHARDS=32 shards 19 (FunctionFieldBSD) and 22 (CompactSupportDuality.Wild)
+# Results read 11:45Z: 50615711147 shard 15/31 PASSED (holds ShaFiniteness.Activation.Primer) and shard 19/31 PASSED
+# (holds HeckeWeil.Flats.Deploy.Script): both modules replayed by leanchecker; O-shaav now lacks only Adelic.CRT (shard 31,
+# running). 50615743040 shard 5/32 PASSED (half of the lost 5/16; 21/32 running). Lone heavy shards still running:
+# O-shaav 31/31 (CRT), O-shafin 6/32 (ShaFiniteness), O-ffbsd 19/32 (FunctionFieldBSD), 22/32 (CompactSupportDuality.Wild).
