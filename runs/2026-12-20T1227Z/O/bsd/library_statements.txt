@@ -229,3 +229,57 @@ axiom OAI.NumberTheory.Transcendence.Modularity.EC.localPolynomial_eq : ∀ (R :
           (OAI.NumberTheory.Transcendence.Modularity.EC.localPair R K inst inst_1 inst_2 E inst_3 inst_4 inst_5).2 *
         Polynomial.X ^ 2
 -- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/RedPair.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair"
+def OAI.NumberTheory.Transcendence.Modularity.EC.redPair : {k : Type} → [Field k] → WeierstrassCurve k → ℤ × ℤ
+  := fun {k : Type} [inst : Field k] (W : WeierstrassCurve k) =>
+  if W.Δ ≠ 0 then (↑(Nat.card k) + 1 - ↑(Nat.card W.toAffine.Point), ↑(Nat.card k))
+  else
+    if W.c₄ ≠ 0 then
+      (if Polynomial.Splits (OAI.NumberTheory.Transcendence.Modularity.EC.tangentPoly k inst.toCommRing W) then 1
+        else -1,
+        0)
+    else (0, 0)
+-- #olean_types "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/RedPair.olean" "OAI.NumberTheory.Transcendence.Modularity.EC.redPair"
+def OAI.NumberTheory.Transcendence.Modularity.EC.redPair : {k : Type} → [Field k] → WeierstrassCurve k → ℤ × ℤ
+  := fun {k : Type} [inst : Field k] (W : WeierstrassCurve k) =>
+  if W.Δ ≠ 0 then (↑(Nat.card k) + 1 - ↑(Nat.card W.toAffine.Point), ↑(Nat.card k))
+  else
+    if W.c₄ ≠ 0 then
+      (if Polynomial.Splits (OAI.NumberTheory.Transcendence.Modularity.EC.tangentPoly k inst.toCommRing W) then 1
+        else -1,
+        0)
+    else (0, 0)
+-- #olean_kinds "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/BSD/RADCOM.olean.private"
+theorem OAI.NumberTheory.BSD.RADCOM.main
+theorem OAI.NumberTheory.BSD.RADCOM.independent
+theorem OAI.NumberTheory.BSD.RADCOM.lower
+-- #olean_kinds "/home/claude/ext/art/bsd/lib/lean/OAI/NumberTheory/Transcendence/Modularity/GalEC/Model.olean.private"
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.isModel_integralModel
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.redPair_good
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.redPair_eq
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.redPair_bad_aux
+theorem WeierstrassCurve.reduction.congr_simp
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.economical_integralModel
+def OAI.NumberTheory.Transcendence.Modularity.EC.localPair
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.redPair_additive
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.model_sq
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.c₄_reduction_eq_zero
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.localPolynomial_eq
+def OAI.NumberTheory.Transcendence.Modularity.EC.Economical
+other OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.rec
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.change
+def OAI.NumberTheory.Transcendence.Modularity.EC.model
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.Economical.change
+other OAI.NumberTheory.Transcendence.Modularity.EC.IsModel
+other OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.mk
+def OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.casesOn
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.iso
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.transport
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.localPair_eq
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.isModel
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.eco
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.economical_of_semistable
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.redPair_mul
+theorem WeierstrassCurve.HasSplitMultiplicativeReduction.congr_simp
+theorem WeierstrassCurve.minimal.congr_simp
+def OAI.NumberTheory.Transcendence.Modularity.EC.IsModel.recOn
+theorem OAI.NumberTheory.Transcendence.Modularity.EC.localPair_transport
