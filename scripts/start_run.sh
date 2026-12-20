@@ -81,7 +81,10 @@ echo "== target-O verdict rows behind the CI record (lock holder: re-read, then 
 python3 scripts/external/stale_verdicts.py || true
 # Run 2026-12-17T0227Z (annex LIV): "Mathlib lacks X" was treated as terminal; three such links (O123, O52, O127)
 # closed in under an hour each once examined. List them as a queue (count only; the script prints the clauses).
+# Run 2026-12-20T1227Z (annex LIV): the library search itself was the bottleneck (importing a 14,695-module closure
+# did not load in 30 minutes); read the solution module's .ilean references and print single modules instead.
 echo "== rows resting on \"Mathlib lacks X\" (re-examine: outside library search + length estimate)"
+echo "   library search without importing the closure: python3 scripts/external/ilean_refs.py <art> <solution module> [--grep W]; PIN=... ART=... scripts/external/read_olean.sh <Module> '<Name>' (30 s)"
 python3 scripts/external/lacks_queue.py | tail -1 || true
 # Run 2026-12-18T0027Z (annex LIV): O27 reader B's reading was filed twice as "not a consequence of the frozen statement"
 # with OpenAI's witness kept fixed; changing the witness (its closure) closed it. Queue such clauses (count only).
