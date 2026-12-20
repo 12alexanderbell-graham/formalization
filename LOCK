@@ -1,1 +1,0 @@
-Run 2026-12-20T1427Z (scheduled), lock holder from 14:35Z (no lock held at start; 1227Z released). Plan: read O-bsd replay 50618942174 (nanoda, coverage), BSD bridge TorsionFinite, heavy leanchecker modules. Remove at end.
