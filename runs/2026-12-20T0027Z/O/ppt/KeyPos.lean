@@ -571,4 +571,130 @@ theorem key_sum (a b : K) :
 
 end Entries
 
+theorem entry_univ' (f : (ℕ → Unit) → ℂ) :
+    ((silent.probeLaw.withDensityᵥ f).map silent.sampler.publicRecord) Set.univ = f default := by
+  have : f = fun _ => f default := funext fun ω => congrArg f (Subsingleton.elim ω default)
+  rw [this, entry_univ]
+
+theorem readout_value {K : Type} [Fintype K] [DecidableEq K] [MeasurableSpace K] [MeasurableSingletonClass K]
+    [Nonempty K] (e : Fin d ≃ K) (a : K) (ω : ℕ → Unit) :
+    (keyProtocol d e).readoutA.value a ω = ((d : ℂ)⁻¹) • proj d e {a} ∧
+      (keyProtocol d e).readoutB.value a ω = ((d : ℂ)⁻¹) • proj d e {a} := by
+  constructor <;>
+  · change stateFun d (projMap d e {a} 1) = _
+    rw [stateFun_apply, projMap_apply]
+    change ((d : ℂ)⁻¹) • ((1 : ℂ) • proj d e {a}) = _
+    rw [one_smul]
+
+/-! ## The trials and the scheme -/
+
+section Trial
+
+variable (k : ℕ)
+
+/-- Label the `2^(k+1)` basis vectors by key words of length `k + 1`. -/
+noncomputable def keyEquiv : Fin (copyDim 2 k) ≃ KeyWord (k + 1) :=
+  Fintype.equivOfCardEq (by rw [Fintype.card_fin, card_keyWord, copyDim_eq])
+
+instance : Nonempty (KeyWord (k + 1)) := ⟨keyEquiv k ⟨0, Nat.pos_of_ne_zero (NeZero.ne _)⟩⟩
+
+/-- The key implementation of trial `k`. -/
+noncomputable def impl : KeyImplementation.{0} (copyDim 2 k) (copyDim 2 k) (k + 1) unitRecord where
+  outcomes := unitRecord
+  discussion := silent
+  memoryA _ := matMemory (copyDim 2 k)
+  memoryB _ := matMemory (copyDim 2 k)
+  incomingMemoryA := matMemory (copyDim 2 k)
+  incomingMemoryB := matMemory (copyDim 2 k)
+  outgoingMemoryA := scalarMemory
+  outgoingMemoryB := scalarMemory
+  protocol := keyProtocol (copyDim 2 k) (keyEquiv k)
+
+/-- The ideal key blocks with a trivial Eve: `δ_ab / 2^(k+1)`. -/
+noncomputable def idealBlock (a b : KeyWord (k + 1)) : Matrix (Fin 1) (Fin 1) ℂ :=
+  idealFiniteBlocks (1 : Matrix (Fin 1) (Fin 1) ℂ) a b
+
+theorem idealBlock_posSemidef (a b : KeyWord (k + 1)) : (idealBlock k a b).PosSemidef := by
+  unfold idealBlock idealFiniteBlocks
+  split_ifs
+  · refine Matrix.PosSemidef.one.smul ?_
+    have h := Complex.zero_le_real.mpr (inv_nonneg.mpr (Nat.cast_nonneg (α := ℝ) (Fintype.card (KeyWord (k + 1)))))
+    simpa using h
+  · exact Matrix.PosSemidef.zero
+
+theorem entries_univ (a b : KeyWord (k + 1)) (x y : Fin 1) :
+    (publicPurifiedEntries (impl k).discussion.probeLaw (impl k).discussion.sampler.publicRecord
+      (impl k).protocol.completeReference (pur (copyDim 2 k)) a b x y) Set.univ = idealBlock k a b x y := by
+  have hx : x = 0 := Subsingleton.elim x 0
+  have hy : y = 0 := Subsingleton.elim y 0
+  subst hx; subst hy
+  unfold publicPurifiedEntries
+  rw [cm_sum_apply]
+  simp_rw [cm_sum_apply]
+  change ∑ i : Fin (copyDim 2 k) × Fin (copyDim 2 k), ∑ j : Fin (copyDim 2 k) × Fin (copyDim 2 k),
+      (purificationFilter (pur (copyDim 2 k)) 0 i * star (purificationFilter (pur (copyDim 2 k)) 0 j)) •
+        ((silent.probeLaw.withDensityᵥ fun ω =>
+          (keyProtocol (copyDim 2 k) (keyEquiv k)).completeReference a b ω i j).map
+          silent.sampler.publicRecord) Set.univ = _
+  simp only [entry_univ', smul_eq_mul, FiniteProtocol.completeReference, Matrix.kroneckerMap_apply,
+    (readout_value _ (keyEquiv k) a default).1, (readout_value _ (keyEquiv k) b default).2]
+  rw [key_sum]
+  simp only [idealBlock, idealFiniteBlocks, Matrix.one_apply, card_keyWord, Fin.isValue]
+  by_cases hab : a = b
+  · simp only [hab, ite_true, copyDim_eq, Nat.cast_pow, Nat.cast_ofNat, one_div]
+    simp
+  · simp [hab]
+
+instance : Subsingleton unitRecord.Carrier := inferInstanceAs (Subsingleton Unit)
+
+instance : IsProbabilityMeasure (impl k).discussion.transcriptLaw := by
+  unfold Discussion.transcriptLaw Discussion.probeLaw
+  infer_instance
+
+theorem output_eq (a b : KeyWord (k + 1)) (t : ℕ → unitRecord.Carrier) :
+    positiveEntryDensity (fun x y => publicPurifiedEntries (impl k).discussion.probeLaw
+      (impl k).discussion.sampler.publicRecord (impl k).protocol.completeReference (pur (copyDim 2 k)) a b x y)
+      (impl k).discussion.transcriptLaw t = idealBlock k a b := by
+  have hD : (fun x y : Fin 1 => (publicPurifiedEntries (impl k).discussion.probeLaw
+      (impl k).discussion.sampler.publicRecord (impl k).protocol.completeReference (pur (copyDim 2 k)) a b x y).rnDeriv
+        (impl k).discussion.transcriptLaw t) = idealBlock k a b := by
+    funext x y
+    rw [complex_rnDeriv_eq, entries_univ]
+  unfold positiveEntryDensity
+  simp only [hD, idealBlock_posSemidef, ite_true]
+
+/-- The key state of trial `k`: the ideal key, Eve trivial. -/
+noncomputable def keyDensity : KeyDensity (impl k).discussion.transcriptLaw (KeyWord (k + 1)) (Fin 1) where
+  block a b _ := idealBlock k a b
+  measurable _ _ := measurable_const
+  positive a b _ := idealBlock_posSemidef k a b
+  integrable _ _ := integrable_const _
+  normalized := by
+    have htr : ∀ a b : KeyWord (k + 1), (idealBlock k a b).trace.re =
+        if a = b then ((Fintype.card (KeyWord (k + 1)) : ℝ))⁻¹ else 0 := by
+      intro a b
+      unfold idealBlock idealFiniteBlocks
+      split_ifs <;> simp
+    have hc : (Fintype.card (KeyWord (k + 1)) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+    simp only [integral_const, probReal_univ, one_smul, htr, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    exact mul_inv_cancel₀ hc
+
+/-- Eve's state: trivial. -/
+noncomputable def eveDensity : EveDensity (impl k).discussion.transcriptLaw (Fin 1) where
+  block _ := 1
+  measurable := measurable_const
+  positive _ := Matrix.PosSemidef.one
+  integrable := integrable_const _
+  normalized := by simp
+
+theorem traceNorm_zero : traceNorm (0 : Matrix (Fin 1) (Fin 1) ℂ) = 0 := by
+  simp [traceNorm]
+
+theorem cq_self (μ : Measure (ℕ → unitRecord.Carrier)) (W : KeyWord (k + 1) → KeyWord (k + 1) → (ℕ → unitRecord.Carrier) → Matrix (Fin 1) (Fin 1) ℂ) :
+    cqDistance W W μ = 0 := by
+  simp [cqDistance, sub_self, traceNorm_zero]
+
+end Trial
+
 end TargetO.PPTKeyPos
