@@ -1,0 +1,22 @@
+== query [WeierstrassCurve.Affine.Point, AddGroup.FG]
+== query [WeierstrassCurve.Affine.Point, AddMonoid.FG]
+== query [WeierstrassCurve.Affine.Point, Module.Finite]
+== query [WeierstrassCurve.Affine.Point, Module.finrank]
+== query [WeierstrassCurve.Affine.Point, Module.rank]
+== query [WeierstrassCurve, Real.sqrt]
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.rec : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.cos : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Base}
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.recOn : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.casesOn : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.mk : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Base}
+OAI.NumberTheory.RankCircuits.HW.exists_env : OAI.NumberTheory.RankCircuits.EC.Existence →
+== query [Meromorphic]
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.meromorphic_id : ∀ {f g : ℂ → ℂ} {x : ℂ},
+== query [meromorphicOrderAt]
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.casesOn : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.order_zero_iff : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.recOn : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+OAI.NumberTheory.ShaFiniteness.Jets.FF.ratio_ord : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo}
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.order : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.rec : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.mk : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}

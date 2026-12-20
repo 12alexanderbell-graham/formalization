@@ -1,0 +1,173 @@
+== query [WeierstrassCurve.Affine.Point, AddGroup.FG]
+== query [WeierstrassCurve.Affine.Point, AddMonoid.FG]
+== query [WeierstrassCurve.Affine.Point, Module.Finite]
+== query [WeierstrassCurve.Affine.Point, Module.finrank]
+== query [WeierstrassCurve.Affine.Point, Module.rank]
+== query [WeierstrassCurve, Real.sqrt]
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.rec : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+  {W : WeierstrassCurve ℤ} →
+    {r : ℕ} →
+      {motive : E.Matches W r → Sort u} →
+        ((rank_or : r = 0 ∨ r = E.r ∧ E.Untwisted) →
+            (cos : ∀ p ∉ E.bad, 2 * √↑↑p * Real.cos (E.angle p) = ↑(OAI.NumberTheory.RankCircuits.EC.curveTrace W p)) →
+              motive ⋯) →
+          (t : E.Matches W r) → motive t
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.cos : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Base}
+  {W : WeierstrassCurve ℤ} {r : ℕ},
+  E.Matches W r → ∀ p ∉ E.bad, 2 * √↑↑p * Real.cos (E.angle p) = ↑(OAI.NumberTheory.RankCircuits.EC.curveTrace W p)
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.recOn : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+  {W : WeierstrassCurve ℤ} →
+    {r : ℕ} →
+      {motive : E.Matches W r → Sort u} →
+        (t : E.Matches W r) →
+          ((rank_or : r = 0 ∨ r = E.r ∧ E.Untwisted) →
+              (cos :
+                  ∀ p ∉ E.bad, 2 * √↑↑p * Real.cos (E.angle p) = ↑(OAI.NumberTheory.RankCircuits.EC.curveTrace W p)) →
+                motive ⋯) →
+            motive t
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.casesOn : {E : OAI.NumberTheory.RankCircuits.EC.Base} →
+  {W : WeierstrassCurve ℤ} →
+    {r : ℕ} →
+      {motive : E.Matches W r → Sort u} →
+        (t : E.Matches W r) →
+          ((rank_or : r = 0 ∨ r = E.r ∧ E.Untwisted) →
+              (cos :
+                  ∀ p ∉ E.bad, 2 * √↑↑p * Real.cos (E.angle p) = ↑(OAI.NumberTheory.RankCircuits.EC.curveTrace W p)) →
+                motive ⋯) →
+            motive t
+OAI.NumberTheory.RankCircuits.EC.Base.Matches.mk : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Base}
+  {W : WeierstrassCurve ℤ} {r : ℕ},
+  r = 0 ∨ r = E.r ∧ E.Untwisted →
+    (∀ p ∉ E.bad, 2 * √↑↑p * Real.cos (E.angle p) = ↑(OAI.NumberTheory.RankCircuits.EC.curveTrace W p)) → E.Matches W r
+OAI.NumberTheory.RankCircuits.HW.exists_env : OAI.NumberTheory.RankCircuits.EC.Existence →
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (r : ℕ),
+    ↑r ≤ OAI.NumberTheory.RankCircuits.HW.pointRank E →
+      ∃ e,
+        (r = 0 ∨ r = e.r ∧ e.Untwisted) ∧
+          ∀ᶠ (p : Nat.Primes) in Filter.cofinite,
+            OAI.NumberTheory.RankCircuits.HW.Nice E p (e.angle p) ∧ ∃ a, 2 * √↑↑p * Real.cos (e.angle p) = ↑a
+== query [Meromorphic]
+OAI.NumberTheory.Transcendence.MixedTate.Elliptic.meromorphic_id : ∀ {f g : ℂ → ℂ} {x : ℂ},
+  Meromorphic f → Meromorphic g → f =ᶠ[nhdsWithin x {x}ᶜ] g → ∀ (z : ℂ), f =ᶠ[nhdsWithin z {z}ᶜ] g
+== query [meromorphicOrderAt]
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.casesOn : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+  {d : ℤ} →
+    {z : OAI.NumberTheory.RankCircuits.EC.Z} →
+      {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ} →
+        {D : OAI.NumberTheory.ShaFiniteness.Jets.Divisor} →
+          {motive : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D → Sort u} →
+            (t : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D) →
+              ((sec : E.T.Sec d z f) →
+                  (effective : 0 ≤ D) →
+                    (deg : OAI.NumberTheory.ShaFiniteness.Jets.Divisor.degree D = d) →
+                      (abel :
+                          OAI.NumberTheory.ShaFiniteness.Jets.Divisor.abelSum D =
+                            -OAI.NumberTheory.RankCircuits.EC.pr z) →
+                        (order :
+                            ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                              meromorphicOrderAt (E.T.trace d z f x) 0 = ↑(D (OAI.NumberTheory.RankCircuits.EC.pr x))) →
+                          (norm :
+                              ∀ (w : OAI.NumberTheory.RankCircuits.EC.World),
+                                ∃ c,
+                                  0 < c ∧
+                                    ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                                      f x ≠ 0 →
+                                        w.v (f x) / E.weight w d z x =
+                                          c *
+                                            OAI.NumberTheory.ShaFiniteness.Jets.Divisor.green E w D
+                                              (OAI.NumberTheory.RankCircuits.EC.pr x)) →
+                            motive ⋯) →
+                motive t
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.order_zero_iff : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}
+  {z : OAI.NumberTheory.RankCircuits.EC.Z} {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ},
+  E.T.Sec d z f → ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z), meromorphicOrderAt (E.T.trace d z f x) 0 = 0 ↔ f x ≠ 0
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.recOn : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+  {d : ℤ} →
+    {z : OAI.NumberTheory.RankCircuits.EC.Z} →
+      {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ} →
+        {D : OAI.NumberTheory.ShaFiniteness.Jets.Divisor} →
+          {motive : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D → Sort u} →
+            (t : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D) →
+              ((sec : E.T.Sec d z f) →
+                  (effective : 0 ≤ D) →
+                    (deg : OAI.NumberTheory.ShaFiniteness.Jets.Divisor.degree D = d) →
+                      (abel :
+                          OAI.NumberTheory.ShaFiniteness.Jets.Divisor.abelSum D =
+                            -OAI.NumberTheory.RankCircuits.EC.pr z) →
+                        (order :
+                            ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                              meromorphicOrderAt (E.T.trace d z f x) 0 = ↑(D (OAI.NumberTheory.RankCircuits.EC.pr x))) →
+                          (norm :
+                              ∀ (w : OAI.NumberTheory.RankCircuits.EC.World),
+                                ∃ c,
+                                  0 < c ∧
+                                    ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                                      f x ≠ 0 →
+                                        w.v (f x) / E.weight w d z x =
+                                          c *
+                                            OAI.NumberTheory.ShaFiniteness.Jets.Divisor.green E w D
+                                              (OAI.NumberTheory.RankCircuits.EC.pr x)) →
+                            motive ⋯) →
+                motive t
+OAI.NumberTheory.ShaFiniteness.Jets.FF.ratio_ord : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo}
+  {f : OAI.NumberTheory.ShaFiniteness.Jets.FF E} {d : ℤ} {z : OAI.NumberTheory.RankCircuits.EC.Z}
+  {n m : OAI.NumberTheory.RankCircuits.EC.Z → ℂ},
+  E.T.Sec d z n →
+    E.T.Sec d z m →
+      (∀ᶠ (x : OAI.NumberTheory.RankCircuits.EC.Z) in OAI.NumberTheory.RankCircuits.EC.generic,
+          f.eval (OAI.NumberTheory.RankCircuits.EC.pr x) = n x / m x) →
+        ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+          f.ord (OAI.NumberTheory.RankCircuits.EC.pr x) =
+            meromorphicOrderAt (E.T.trace d z n x) 0 - meromorphicOrderAt (E.T.trace d z m x) 0
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.order : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}
+  {z : OAI.NumberTheory.RankCircuits.EC.Z} {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ}
+  {D : OAI.NumberTheory.ShaFiniteness.Jets.Divisor},
+  OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D →
+    ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+      meromorphicOrderAt (E.T.trace d z f x) 0 = ↑(D (OAI.NumberTheory.RankCircuits.EC.pr x))
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.rec : {E : OAI.NumberTheory.RankCircuits.EC.Geo} →
+  {d : ℤ} →
+    {z : OAI.NumberTheory.RankCircuits.EC.Z} →
+      {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ} →
+        {D : OAI.NumberTheory.ShaFiniteness.Jets.Divisor} →
+          {motive : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D → Sort u} →
+            ((sec : E.T.Sec d z f) →
+                (effective : 0 ≤ D) →
+                  (deg : OAI.NumberTheory.ShaFiniteness.Jets.Divisor.degree D = d) →
+                    (abel :
+                        OAI.NumberTheory.ShaFiniteness.Jets.Divisor.abelSum D =
+                          -OAI.NumberTheory.RankCircuits.EC.pr z) →
+                      (order :
+                          ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                            meromorphicOrderAt (E.T.trace d z f x) 0 = ↑(D (OAI.NumberTheory.RankCircuits.EC.pr x))) →
+                        (norm :
+                            ∀ (w : OAI.NumberTheory.RankCircuits.EC.World),
+                              ∃ c,
+                                0 < c ∧
+                                  ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                                    f x ≠ 0 →
+                                      w.v (f x) / E.weight w d z x =
+                                        c *
+                                          OAI.NumberTheory.ShaFiniteness.Jets.Divisor.green E w D
+                                            (OAI.NumberTheory.RankCircuits.EC.pr x)) →
+                          motive ⋯) →
+              (t : OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D) → motive t
+OAI.NumberTheory.ShaFiniteness.Jets.Realizes.mk : ∀ {E : OAI.NumberTheory.RankCircuits.EC.Geo} {d : ℤ}
+  {z : OAI.NumberTheory.RankCircuits.EC.Z} {f : OAI.NumberTheory.RankCircuits.EC.Z → ℂ}
+  {D : OAI.NumberTheory.ShaFiniteness.Jets.Divisor},
+  E.T.Sec d z f →
+    0 ≤ D →
+      OAI.NumberTheory.ShaFiniteness.Jets.Divisor.degree D = d →
+        OAI.NumberTheory.ShaFiniteness.Jets.Divisor.abelSum D = -OAI.NumberTheory.RankCircuits.EC.pr z →
+          (∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+              meromorphicOrderAt (E.T.trace d z f x) 0 = ↑(D (OAI.NumberTheory.RankCircuits.EC.pr x))) →
+            (∀ (w : OAI.NumberTheory.RankCircuits.EC.World),
+                ∃ c,
+                  0 < c ∧
+                    ∀ (x : OAI.NumberTheory.RankCircuits.EC.Z),
+                      f x ≠ 0 →
+                        w.v (f x) / E.weight w d z x =
+                          c *
+                            OAI.NumberTheory.ShaFiniteness.Jets.Divisor.green E w D
+                              (OAI.NumberTheory.RankCircuits.EC.pr x)) →
+              OAI.NumberTheory.ShaFiniteness.Jets.Realizes E d z f D

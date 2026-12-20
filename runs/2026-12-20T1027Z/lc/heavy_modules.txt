@@ -1,0 +1,13 @@
+# O176 second kernel (leanchecker) modules that did not finish on a 16 GB GitHub runner, from the job logs
+# (run 2026-12-20T1027Z). No module was rejected by leanchecker. line | run/job | shard | module | how it ended
+O-shaav | 50594124960/156114393694 | 6/16 | OAI.NumberTheory.ShaFiniteness.Adelic.CRT | single-module retry cut by the 110-min step limit (13.3 GB resident, 10.4 GB swap, MemAvailable ~450 MB for 80 min)
+O-shaav | 50594124960/156114393694 | 6/16 | OAI.NumberTheory.HeckeWeil.Flats.Deploy.Script | never reached (after CRT in the retry order)
+O-shaav | 50594124960/156114393694 | 6/16 | OAI.NumberTheory.ShaFiniteness.Activation.Primer | never reached (after CRT); the same module PASSED leanchecker in O-shafin's build (50600043331 shard 4/16, batch 19 s)
+O-shafin | 50600043331/156132822874 | 6/16 | OAI.NumberTheory.ShaFiniteness | FAIL exit 124 (90-min single-module limit)
+O-shafin | 50600043331/156132822889 | 5/16 | (whole shard) | runner lost: no step conclusion, log BlobNotFound
+O-ffbsd | 50584079620/156139244934 | 3/16 | OAI.AlgebraicGeometry.FunctionFieldBSD | FAIL exit 137: watchdog kill at 12.5 GB resident + 22 GB swap, still growing
+O-ffbsd | 50584079620/156139244933 | 6/16 | OAI.AlgebraicGeometry.FunctionFieldBSD.CompactSupportDuality.Wild | FAIL exit 124 (90-min single-module limit)
+# Re-dispatched by run 2026-12-20T1027Z on the same builds, each heavy module in a small shard with a 290-minute second attempt:
+#   50615711147 O-shaav LC_SHARDS=31 shards 15 19 31 (Primer, Deploy.Script, CRT each alone)
+#   50615743040 O-shafin LC_SHARDS=32 shards 5 21 (lost 5/16) and 6 (ShaFiniteness)
+#   50615818917 O-ffbsd LC_SHARDS=32 shards 19 (FunctionFieldBSD) and 22 (CompactSupportDuality.Wild)
