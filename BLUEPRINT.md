@@ -961,3 +961,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-19T2227Z/O/elasticityC/H10Local.lean` (`Closure.ElasticityH10Local`): `local_inward`, `bumpR`, `support_T_subset`, `piece_approx`.
 - `runs/2026-12-19T2227Z/O/elasticityC/H10Assemble.lean` (`Closure.ElasticityH10Assemble`): `LocalDefining`, `memLp_mul_of_cont`, `density_smooth`.
 - `runs/2026-12-19T2227Z/O/elasticityC/CUnique.lean` (`Closure.ElasticityCUnique`): `densityC`, `weakSol_zero`, `trace_zero`, `coerc_core`, `coerc`, `korn_pair`, `bil_self_zero`, `strain_zero`, `weakSol_eq_zero`, `closure_C_unique`.
+
+## Non-vacuity of OpenAI's distillable secret key (run 2026-12-20T0027Z)
+
+- `runs/2026-12-20T0027Z/O/ppt/KeyPos.lean` (`Closure.PPTKeyPos`): `Mat`, `matMemory`, `scalarMemory`, `unitRecord`, `silent`, `stateFun`, `idInstrument`, `idRun`, `silentExecA`, `silentExecB`, `incomingA`, `incomingB`, `proj`, `basisInstrument`, `basisRun`, `readoutA`, `readoutB`, `keepReference_probe`, `keyProtocol`, `psi`, `phiPlus`, `copyDim_eq`, `positiveCopies_phiPlus`, `prob_eq_dirac`, `signed_rnDeriv_eq`, `complex_rnDeriv_eq`, `cm_sum_apply`, `pur`, `key_sum`, `impl`, `entries_univ`, `output_eq`, `keyDensity`, `eveDensity`, `trial`, `trial_error`, `phiPlus_density`, `scheme`, `scheme_secure`, `scheme_lowerRate`, `one_le_distillableSecretKey_phiPlus`, `distillableSecretKey_phiPlus_pos`.

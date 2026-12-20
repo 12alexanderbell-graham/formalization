@@ -1,0 +1,31 @@
+# Run 2026-12-20T0027Z
+
+Scheduled; LOCK from 00:35Z (no lock held at start; 2227Z had released).
+
+**THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science without outside verification, demonstrated end to end. This run: part 3 (what the gates check) on the external test, target O: a headline that the system had verified only as "zero" (OpenAI's K_D = 0 for the ten-dimensional state, O113) is now shown not to rest on a definition that is zero for every state; and part 1 infrastructure: the replay can again resume builds larger than about 40 GB.
+
+**What a scientist can now trust without checking, that they could not before:** that OpenAI's formal definition of distillable secret key (`OAI.ZeroKey.distillableSecretKey`) can be positive: in that definition, with no change to it, the maximally entangled two-qubit state has key at least one bit per copy (`TargetO.PPTKeyPos.one_le_distillableSecretKey_phiPlus`, standard axioms, compiled at OpenAI's pin against their library). So the release's title theorem K_D(ρ) = 0, composed in Lean by run 2026-12-19T0627Z, says something: before this run nothing excluded a definition that is 0 for every state.
+
+**Weakest unchecked step:** for O113, the reading of K_D itself (no blind reading exists: the manuscript's definitions lie beyond the excerpt, STATE open question 1), and the upper side of the definition (nothing shows OpenAI's K_D is not larger than the physical one, e.g. K_D(Φ⁺) ≤ 1). Overall: unchanged, the excerpt check of 67 DONE rows (needs the manuscripts) and the 252 declarations of the five kernel-heavy lines that only nanoda has checked.
+
+Environment: repository reachable; no `add_repo` tool in this session (ToolSearch found none), so the existing clone was used (`git pull`: up to date, then `start_run.sh` in the background, about 3 minutes). Lean 4.35.0 (elan, local). Pin environment (Lean 4.34.1, Mathlib d13f23b) built at `/home/claude/ext/pin_oai` from the two-file stub. CI working, read through `gh api`. openai/math not read (`gh api` on it answers "not enabled for this session"; nothing routed around it). Auto mode refused nothing.
+
+## Bottleneck
+
+STATE's steps 1-2 wait on CI (done_audit, O14's build), so the run took step 3: O113's open judgment link "the release proves no state with K_D > 0, so non-vacuity of OpenAI's `distillableSecretKey` is unchecked". A yes (a positive witness) makes the zero theorem informative; a no (K_D ≡ 0) would be a finding: the title claim would be empty in Lean. Scoped by run 2227Z as "several runs".
+
+## What we did
+
+1. **O113: K_D(Φ⁺) ≥ 1 in OpenAI's definitions** (`O/ppt/KeyPos.lean`, 776 lines, module `Closure.PPTKeyPos`; `#print axioms TargetO.PPTKeyPos.distillableSecretKey_phiPlus_pos`: propext, Classical.choice, Quot.sound; compiled at the pin against the O-dimtenchannel build of 50457318739). Plan, in the module docstring: trial k takes the k + 1 copies `positiveCopies Φ⁺ k` (proved equal to |ψ⟩⟨ψ| with ψ(i, i') = δ_{ii'}/√d, d = 2^(k+1), by induction through `groupTensor`); the protocol has no discussion (`silent : Discussion Unit Unit`, point-mass kernels), each party's memory is `d × d` matrices with the Loewner order, the state functional is x ↦ x/d (so the initial reference is the probe's reduced state, `keepReference_probe`), each round's instrument is the identity, and the final readout is the computational-basis measurement relabelled by `Fin 2^(k+1) ≃ KeyWord (k+1)`; Eve's purification is the column ψ (dimension 1). The purified entries are exactly the ideal key δ_ab/2^(k+1) (`key_sum`, `entries_univ`, `output_eq`; on the one-point transcript space a complex measure's Radon-Nikodym derivative is its total mass, `complex_rnDeriv_eq`), so every trial has error 0 (`trial_error`), `length k = k + 1`, `lowerRate = 1` (`scheme_lowerRate`) and `1 ≤ distillableSecretKey Φ⁺` by `le_sSup`. About 45 minutes of Lean. Checked on the way: OpenAI's `causality` field is the martingale condition (integrals over `F n`-measurable sets), not over all sets, so the protocol class does not exclude measuring during the discussion.
+2. Manifest O-dimtenchannel gains `Closure.PPTKeyPos`; replay **50563668378** dispatched (match, axioms, nanoda, leanchecker).
+3. **Infrastructure (annex LIV): build artifacts are streamed.** O14's COVERAGE_ONLY resume 50548629205 lost its runner with no log; the job annotation says "No space left on device". The build artifact it resumed from (50512207359) holds a 46 GB tar (that run's log); `actions/download-artifact` wrote it to disk and the unpack step ran `tar -xf` beside it: about 92 GB on a disk with about 89 GB free after the 20 GB swap file. Every line whose build passes about 40 GB could never resume again. `scripts/external/stream_artifact.sh` downloads the zip with curl and runs `unzip -p | tar -x` (zip plus one copy of the build; a half-unpacked build is removed so Lake rebuilds it); `external.yml` uses it for the replay job's resume and for the leanchecker shards' hand-off. Tested here on the O-seymour artifact and on a truncated zip (both pipe statuses nonzero). Re-dispatched O-sunflower: **50559827452** streamed and unpacked the 46 GB build in 5.5 minutes and is building. `validation/EXTERNAL_BLOCKERS.md` line.
+4. `done_audit.py --recent` run to the end (`audit/done_audit.txt`): DONE-OPEN 0, DONE-NOGATE 0, DONE-NOTPASSED 0, NOTDONE-NOGATE 0, DONE-NOEXCERPT 67, NOTDONE-BUT-CI 15 (unchanged; O113 among them, still NOT DONE on its judgment links). STATE step 1 confirmed.
+
+## Annex LIV (experiments for a later run to evaluate)
+
+- `stream_artifact.sh` in `external.yml`: check that O-sunflower 50559827452 and the next large leanchecker hand-off unpack (log line "unpacked into work: N oleans").
+- PROMPT working note: non-vacuity of an outside definition over large structures is built from the degenerate instance of each free parameter; size it after listing the fields. Here "several runs" took 45 minutes (the second inflated estimate in two runs; 2227Z's note was about "large" claims needing a named theorem). Check: the next estimate in STATE comes with the field list or the plain-words plan.
+
+## CI read at the end
+
+(filled at the end of the run)

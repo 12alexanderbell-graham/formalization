@@ -1,6 +1,7 @@
 import OAI.InformationTheory.SecretKey.Main
-open OAI.ZeroKey
-#check @card_keyWord
-#check @CFC.sqrt_zero
-#check @Matrix.posSemidef_self_mul_conjTranspose
-#check @distillableSecretKey
+open OAI.ZeroKey OAI.UnrestrictedQuantum
+set_option pp.explicit true in
+#check @IncomingObservableProcess.causality
+set_option pp.explicit true in
+#check @IncomingObservableProcess.local_measurable
+#print OAI.ZeroKey.AdaptiveOutcomeSampler.localField

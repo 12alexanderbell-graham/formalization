@@ -2028,3 +2028,9 @@
 - `done_audit.py --recent` to the end (`runs/2026-12-19T2227Z/audit/done_audit.txt`); `validation/EXTERNAL_REPLAY_STATUS.md` regenerated.
 - Row O140 of `validation/EXTERNAL_O.md`; `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
 - CI read: 50552479111 (O-elasticity) PASSED, COVERAGE 8/10, leanchecker 4/4: every O140 reading claim decided in Lean (8 closed, 2 refuted).
+
+## 2026-12-20, run 2026-12-20T0027Z
+- O113: `runs/2026-12-20T0027Z/O/ppt/KeyPos.lean` (`Closure.PPTKeyPos`): K_D(Φ⁺) ≥ 1 in OpenAI's definitions (`one_le_distillableSecretKey_phiPlus`, `distillableSecretKey_phiPlus_pos`); manifest O-dimtenchannel; replay 50563668378. Row O113 of `validation/EXTERNAL_O.md`.
+- `scripts/external/stream_artifact.sh`; `.github/workflows/external.yml` (streamed resume and hand-off); `validation/EXTERNAL_BLOCKERS.md` line (O14 resume). O-sunflower re-dispatched 50559827452.
+- `done_audit.py --recent` to the end (`runs/2026-12-20T0027Z/audit/done_audit.txt`): DONE-OPEN 0.
+- `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.

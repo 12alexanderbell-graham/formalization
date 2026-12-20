@@ -70,3 +70,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-19T2227Z/O/elasticityC/H10Assemble.lean` | Density of C_c^∞(Ω) in the H¹(ℝ³) fields vanishing off an open bounded Ω with local C^∞ defining functions at its boundary (`H10Density.density_smooth`: values  | H10Density |
 | `runs/2026-12-19T2227Z/O/elasticityC/H10Density.lean` | Translate-and-mollify approximation on `ℝ³` (run 2026-12-19T2227Z, O140 toward reader C's `reading_unique_solution`) | H10Density |
 | `runs/2026-12-19T2227Z/O/elasticityC/H10Local.lean` | Inward translation at a boundary point given by a local defining function (`local_inward`) and translate-and-mollify approximation of one localized H¹ piece (`p | H10Density |
+| `runs/2026-12-20T0027Z/O/ppt/KeyPos.lean` | OpenAI secret-key formalism (`OAI.ZeroKey`): a FiniteProtocol / KeyImplementation / CompletedKeyScheme built from degenerate parts (silent `Discussion Unit Unit | TargetO.PPTKeyPos |
