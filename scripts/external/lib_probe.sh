@@ -29,6 +29,17 @@ LP=$(cd "$PIN" && lake env printenv LEAN_PATH)
 # without them on LEAN_PATH every probe of that build failed with "unknown module prefix 'RellichKondrachov'"
 # (run 2026-12-19T0627Z's O1 estimate). Add every such directory.
 PKGS=""; for d in "$ART"/packages/*/.lake/build/lib/lean; do if [ -d "$d" ]; then PKGS="$PKGS:$d"; fi; done
+# Run 2026-12-20T1027Z (annex LIV): Lean maps every imported .olean (and, from Lean 4.34, its .olean.private and
+# .olean.server) into memory; OpenAI's O-bsd build (14,695 modules) plus Mathlib passed the kernel's default limit of
+# 65,530 mappings and the probe stopped at once with "failed to read file '...Chime.olean.private'", a message
+# that reads like a broken artifact. Raise the limit when we may, else say why the probe cannot load.
+need=$(( ( $(find "$ART/lib/lean" -name '*.olean' 2>/dev/null | wc -l) + 9000 ) * 4 ))
+cur=$(cat /proc/sys/vm/max_map_count 2>/dev/null || echo 0)
+if [ "$cur" -gt 0 ] && [ "$cur" -lt "$need" ]; then
+  { echo "$need" > /proc/sys/vm/max_map_count; } 2>/dev/null \
+    && echo "lib_probe: vm.max_map_count raised $cur -> $need (one mapping per .olean part)" >&2 \
+    || echo "lib_probe: WARNING vm.max_map_count $cur < about $need: a large build fails with 'failed to read file ... .olean.private'" >&2
+fi
 TC=$(cat "$PIN/lean-toolchain"); LEAN="$HOME/.elan/toolchains/$(echo "$TC" | sed 's|/|--|; s|:|---|')/bin/lean"
 root=$(echo "$MODS" | awk '{print $1}' | cut -d. -f1)
 T=$(mktemp -d); f="$T/Probe.lean"
