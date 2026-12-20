@@ -2034,3 +2034,4 @@
 - `scripts/external/stream_artifact.sh`; `.github/workflows/external.yml` (streamed resume and hand-off); `validation/EXTERNAL_BLOCKERS.md` line (O14 resume). O-sunflower re-dispatched 50559827452.
 - `done_audit.py --recent` to the end (`runs/2026-12-20T0027Z/audit/done_audit.txt`): DONE-OPEN 0.
 - `validation/TOOLS_EXTRA.txt`, `TOOLS.md`; PROMPT working note, oldest moved to `PROMPT_NOTES.md`.
+- `scripts/goal_guard.py` (state shape): a STATE next step sized "large" or multi-run must name the plan, fields or hypotheses it rests on.
