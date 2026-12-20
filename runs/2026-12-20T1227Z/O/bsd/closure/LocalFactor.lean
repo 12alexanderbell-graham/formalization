@@ -113,4 +113,33 @@ theorem localPolynomial_good (h : ¬ (p : ℤ) ∣ W.Δ) :
   have : Finite (IsLocalRing.ResidueField ℤ_[p]) := Finite.of_equiv _ hk.symm.toEquiv
   rw [EC.redPair, if_pos hΔk, card_residueField, card_point_congr W hk hΔk]
 
+/-- `W ⊗ ℤ_[p]` is a model over `ℤ_[p]` of every curve `E` over `ℚ` with `φ • E = W ⊗ ℚ`. -/
+lemma isModel_of_iso (E : WeierstrassCurve ℚ) (φ : VariableChange ℚ) (hW : φ • E = W.baseChange ℚ)
+    (h : ¬ (p : ℤ) ∣ W.Δ) :
+    EC.IsModel (R := ℤ_[p]) (K := ℚ_[p]) (E.baseChange ℚ_[p]) (W.map (Int.castRingHom ℤ_[p])) := by
+  refine EC.IsModel.mk ⟨φ.map (algebraMap ℚ ℚ_[p]), ?_⟩ (economical W p h)
+  rw [map_comp_int, WeierstrassCurve.baseChange, map_variableChange, hW, WeierstrassCurve.baseChange,
+    WeierstrassCurve.map_map]
+  congr 1
+
+lemma isElliptic_baseChange (E : WeierstrassCurve ℚ) [E.IsElliptic] : (E.baseChange ℚ_[p]).IsElliptic :=
+  ⟨by rw [WeierstrassCurve.baseChange, map_Δ]; exact E.isUnit_Δ.map _⟩
+
+/-- **Local polynomial of a curve over `ℚ` at a prime not dividing the discriminant of an integral model `W` of it**:
+`1 - a X + p X²` with `a = p + 1 - #(W mod p)(𝔽_p)`. -/
+theorem localPolynomial_of_iso (E : WeierstrassCurve ℚ) [E.IsElliptic] (φ : VariableChange ℚ)
+    (hW : φ • E = W.baseChange ℚ) (h : ¬ (p : ℤ) ∣ W.Δ) :
+    localPolynomial ℤ_[p] (E.baseChange ℚ_[p]) =
+      1 - C ((p : ℤ) + 1 - Nat.card (W.map (Int.castRingHom (ZMod p))).toAffine.Point) * X + C (p : ℤ) * X ^ 2 := by
+  have := isElliptic_baseChange p E
+  rw [EC.localPolynomial_eq, (isModel_of_iso W p E φ hW h).localPair_eq, reduction_eq]
+  have hk : IsLocalRing.ResidueField ℤ_[p] ≃+* ZMod p := PadicInt.residueField
+  have hΔk : (W.map (Int.castRingHom (IsLocalRing.ResidueField ℤ_[p]))).Δ ≠ 0 := by
+    rw [← map_comp_int W (hk.symm : ZMod p →+* _), map_Δ]
+    refine (_root_.map_ne_zero _).2 ?_
+    rw [map_Δ]; intro h0; apply h
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 h0
+  have : Finite (IsLocalRing.ResidueField ℤ_[p]) := Finite.of_equiv _ hk.symm.toEquiv
+  rw [EC.redPair, if_pos hΔk, card_residueField, card_point_congr W hk hΔk]
+
 end BSDClosure
