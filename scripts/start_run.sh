@@ -85,6 +85,10 @@ python3 scripts/external/stale_verdicts.py || true
 # did not load in 30 minutes); read the solution module's .ilean references and print single modules instead.
 echo "== rows resting on \"Mathlib lacks X\" (re-examine: outside library search + length estimate)"
 echo "   library search without importing the closure: python3 scripts/external/ilean_refs.py <art> <solution module> [--grep W]; PIN=... ART=... scripts/external/read_olean.sh <Module> '<Name>' (30 s)"
+# Run 2026-12-20T1427Z (annex LIV): run 1227Z filed E(Q)_tors finiteness as absent from Mathlib after a SHAPE search
+# (IsOfFinAddOrder next to Affine.Point); Mathlib states it as finite_torsion (AddCommGroup.torsion) under
+# NumberTheory/Height. Before writing "Mathlib lacks X", and before proving a named bridge, search the concept.
+echo "   Mathlib at the pin, by concept (all words, 2 s): python3 scripts/external/mathlib_concept.py <word> [<word> ...]  (e.g. torsion WeierstrassCurve)"
 python3 scripts/external/lacks_queue.py | tail -1 || true
 # Run 2026-12-18T0027Z (annex LIV): O27 reader B's reading was filed twice as "not a consequence of the frozen statement"
 # with OpenAI's witness kept fixed; changing the witness (its closure) closed it. Queue such clauses (count only).
