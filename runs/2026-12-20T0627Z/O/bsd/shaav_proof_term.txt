@@ -1,0 +1,14 @@
+theorem SAV.AbVar.finite_tateShafarevich : ∀ (k : Type) [inst : Field k] [inst_1 : NumberField k] (A : SAV.AbVar k),
+  Finite ↥A.tateShafarevich :=
+fun k [Field k] [NumberField k] A =>
+  have this := SAV.main k A;
+  Finite.of_injective (SAV.AbVar.toSha✝ A) fun ⦃x y⦄ h =>
+    have hz :=
+      Eq.mpr
+        (id
+          (congrArg (fun _a => _a = 0) (map_sub (A.mkClass k) (SAV.AbVar.crossedRep✝ A x) (SAV.AbVar.crossedRep✝ A y))))
+        (Eq.mpr (id (congrArg (fun _a => _a) (propext sub_eq_zero))) (congrArg Subtype.val h));
+    Exists.casesOn ((SAV.AbVar.mkClass_eq_zero A (SAV.AbVar.crossedRep✝ A x - SAV.AbVar.crossedRep✝ A y)).mp hz)
+      fun P hp =>
+      Subtype.ext (OAI.NumberTheory.ShaCohomology.eq_of_sub P fun g => congrArg (fun z => ↑z g) (Eq.symm hp))
+(probe: the eval for direct constants found no value through ConstantInfo.value?; not investigated)

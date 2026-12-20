@@ -1,0 +1,43 @@
+class AlgebraicGeometry.GeometricallyIntegral.{u_1} {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) : Prop
+number of parameters: 3
+fields:
+  AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral : AlgebraicGeometry.geometrically
+      AlgebraicGeometry.IsIntegral f
+constructor:
+  AlgebraicGeometry.GeometricallyIntegral.mk.{u_1} {X Y : AlgebraicGeometry.Scheme} {f : X ⟶ Y}
+    (geometrically_isIntegral : AlgebraicGeometry.geometrically AlgebraicGeometry.IsIntegral f) :
+    AlgebraicGeometry.GeometricallyIntegral f
+@[reducible] def TopRep.homogeneousCochains.{u_1, u_2, u_3} : {k : Type u_1} →
+  {G : Type u_2} →
+    [inst : Ring k] →
+      [inst_1 : Group G] →
+        [inst_2 : TopologicalSpace k] →
+          [inst_3 : TopologicalSpace G] → [IsTopologicalGroup G] → TopRep k G → CochainComplex (TopModuleCat k) ℕ :=
+fun {k} {G} [Ring k] [Group G] [TopologicalSpace k] [TopologicalSpace G] [IsTopologicalGroup G] X =>
+  ((TopRep.invariantsFunctor k G).mapHomologicalComplex (ComplexShape.up ℕ)).obj X.resolution'
+def ContinuousCohomology.cochainsMap.{u, v, u_1} : {k : Type u} →
+  {G H : Type v} →
+    [inst : Ring k] →
+      [inst_1 : TopologicalSpace k] →
+        [inst_2 : Group G] →
+          [inst_3 : TopologicalSpace G] →
+            [inst_4 : IsTopologicalGroup G] →
+              [inst_5 : Group H] →
+                [inst_6 : TopologicalSpace H] →
+                  [inst_7 : IsTopologicalGroup H] →
+                    {X : TopRep k G} →
+                      {Y : TopRep k H} →
+                        (φ : H →ₜ* G) → (TopRep.res (↑φ) X ⟶ Y) → (X.homogeneousCochains ⟶ Y.homogeneousCochains) :=
+fun {k} {G H} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group H]
+    [TopologicalSpace H] [IsTopologicalGroup H] {X} {Y} φ f =>
+  { f := fun i => TopRep.invariantsResMap (↑φ) (ContinuousCohomology.resolutionMap φ f (i + 1)), comm' := ⋯ }
+def SAV.AbVar.map : {k : Type} →
+  [inst : Field k] →
+    {R S : Type} →
+      [inst_1 : CommRing R] →
+        [inst_2 : Algebra k R] →
+          [inst_3 : CommRing S] → [inst_4 : Algebra k S] → (A : SAV.AbVar k) → (R →ₐ[k] S) → A.Point R →+ A.Point S :=
+fun {k} [Field k] {R S} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] A f =>
+  { toFun := fun P => Additive.ofMul (CategoryTheory.CategoryStruct.comp (SAV.specMap f) (Additive.toMul P)),
+    map_zero' := ⋯, map_add' := ⋯ }
+AlgebraicGeometry.instCartesianMonoidalCategoryOverScheme

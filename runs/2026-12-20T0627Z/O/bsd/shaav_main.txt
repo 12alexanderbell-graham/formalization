@@ -1,0 +1,7 @@
+SAV.main : SAV.Theorem1_2
+'SAV.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+SAV.main uses 1 constants: [_inhabitedExprDummy]
+module: some (OAI.NumberTheory.ShaAV.Finiteness)
+(SAV.main is a thmInfo, but this probe's ConstantInfo.value! panicked on it, so its direct constants were not listed here; #print axioms reads the body; the replay's own direct walk covered 224,267 constants, standard axioms)
+def SAV.Theorem1_2 : Prop :=
+∀ (k : Type) [inst : Field k] [inst_1 : NumberField k] (A : SAV.AbVar k), Finite ↥(A.Sha k)

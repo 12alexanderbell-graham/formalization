@@ -2051,3 +2051,9 @@
 - `validation/EXTERNAL_O.md` row O176; `validation/EXTERNAL_BLOCKERS.md` line (step 0b options, FIXED).
 - `scripts/trust/StatementDeps.lean`: bare words are not citations of structure fields.
 - STATE (next step), STATE_HISTORY, LEDGER, BLUEPRINT, PROMPT working note (oldest moved to `PROMPT_NOTES.md`).
+
+## 2026-12-20, run 2026-12-20T0627Z
+- `runs/2026-12-20T0627Z/O/bsd/`: printed definitions (`frozen_ffbsd_defs*.txt`, `frozen_ffbsd_instances.txt`, `frozen_ffbsd_projective.txt`, `frozen_tate_defs*.txt`, `frozen_shaav_binders.txt`, `frozen_shaav_topology.txt`, `frozen_shaav_mathlib.txt`), O-shaav proof structure (`shaav_proof_term.txt`, `shaav_main.txt`), probes (`probe/`), reading `FROZEN_AUDIT_3.md`, Opus referees (`referee/`).
+- `scripts/external/lakefile_conf.py --dflags`; `scripts/external/compile_closure.sh` uses it; control (7) in `scripts/external/replay_header_test.sh`.
+- Dispatches: O-sunflower replay 50591419080 (resumed); O-shaav leanchecker 50594124960 (`LC_FROM_RUN=50584079620 LC_SHARDS=16`).
+- `validation/EXTERNAL_O.md` row O176; STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT, PROMPT working note (oldest moved to `PROMPT_NOTES.md`).

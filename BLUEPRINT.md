@@ -974,3 +974,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## Outside lakefile options per library (run 2026-12-20T0427Z)
 
 - `scripts/external/lakefile_conf.py`: Lake's rule (package options plus the module's last library) for any outside project; called by `replay.sh` step 0b; controls in `replay_header_test.sh`. Frozen texts of ShaAV, FunctionFieldBSD, TateDivisorsSurface: `runs/2026-12-20T0427Z/O/bsd/frozen_*` (row O176).
+
+## O176 definitions printed; O-shaav replay (run 2026-12-20T0627Z)
+
+- `runs/2026-12-20T0627Z/O/bsd/FROZEN_AUDIT_3.md`: the definitions behind `ComparatorChallenges.FunctionFieldBSD`, `ComparatorChallenges.TateDivisorsSurface` and `ComparatorChallenges.ShaAV`, printed at the pin from the challenge .oleans (probe files in `probe/`), read; Opus referees in `referee/`.
+- O-shaav (`SAV.AbVar.finite_tateShafarevich`): replay 50584079620 PASSED match, axioms, nanoda; leanchecker 50594124960.
+- `scripts/external/compile_closure.sh` options from `lakefile_conf.py --dflags`.
