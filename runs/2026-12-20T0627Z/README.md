@@ -23,11 +23,15 @@ The five O176 replays (OpenAI's newest claims, all open conjectures) were runnin
 5. **O-sunflower** (O14): coverage 50559827452 timed out at 320 minutes building `Computability/BorderVNP/*` (up to 9 GB per module), its build uploaded; full replay re-dispatched, resuming (**50591419080**).
 6. **Annex LIV: `compile_closure.sh` reads outside options with `lakefile_conf.py`** (`--dflags`: the package's options plus every library option merged, exactly what the replay gives our closure libraries), not a second regular expression; an unreadable lakefile fails the local compile as it fails step 0. Control (7) in `replay_header_test.sh`; checked end to end on a planted lakefile at the pin (autoImplicit off reached the closure).
 
+7. **Later the same run: O-shafin PASSED** (07:17Z; match 18 declarations, 0 differences; standard axioms; nanoda 69,592,354 lines; `WeierstrassCurve.Affine.Rat.finite_tateShafarevich`) **and O-tatediv PASSED** (07:47Z; match 117 declarations, 0 differences; standard axioms; nanoda 44,258,204 lines; `tate_divisors_surface` and `…_integral`). Their leanchecker dispatched on the same build (50600043331). O-shaav's leanchecker: 14 of 16 shards PASSED by 09:05Z (shard 6 running since 07:01Z).
+8. **Auditor run 2026-12-20T0827Z** (working under this LOCK) proved in Lean that Mathlib's continuous H¹ is crossed homomorphisms mod principal ones and that both Sha statements are equivalent to finiteness of the textbook Sha; as lock holder this run applied its manifest lines (O-shaav-h1, O-shafin-h1; coverage dispatched), its EXTERNAL_O text, its TOOLS.md entry and its PROMPT note.
+9. Alexander notified (push) at the end of the run: three open-conjecture claims through match, axioms and nanoda, second kernel pending.
+
 Not done: no closures of the BSD readings (O-bsd still building, 50586816780); O-shafin, O-ffbsd, O-tatediv still building (50584079620). No reviews or commentary of the release read (blind rule; the statement verdicts are not closures, so the rule still holds).
 
 ## Measure
 
-1 outside claim of an open conjecture passed match, standard axioms and one independent kernel (second kernel running); 3 statements of O176 with every definition printed (was 2 of 5 fully printed); 6 referee reports on O176 from two models (was 2 from one); 0 judgment links closed in Lean; 1 duplicate option parser removed from our tools.
+3 outside claims of open conjectures (ShaAV, ShaFiniteness, Tate rational and integral) passed match, standard axioms and one independent kernel (second kernel running; O-shaav 14 of 16 shards passed); 3 statements of O176 with every definition printed (was 2 of 5 fully printed); 6 referee reports on O176 from two models (was 2 from one); 0 judgment links closed in Lean; 1 duplicate option parser removed from our tools.
 
 ## Annex LIV
 
