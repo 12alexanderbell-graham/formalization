@@ -2,6 +2,8 @@ import Mathlib
 /-!
 # Finiteness of the Selmer group `K⟮S, n⟯` (run 2026-12-20T1627Z; Mathlib TODO at OpenAI's pin d13f23b)
 
+A general tool.
+
 Mathlib defines `IsDedekindDomain.selmerGroup` (`Mathlib/RingTheory/DedekindDomain/SelmerGroup.lean`) and lists
 "proofs of finiteness for global fields" as a TODO. Proved here, Mathlib only (standard axioms at the pin):
 
