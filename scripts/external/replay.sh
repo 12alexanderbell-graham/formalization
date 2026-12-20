@@ -210,37 +210,10 @@ echo "$TOOLCHAIN" > lean-toolchain
   echo 'name = "externalreplay"'
   echo 'defaultTargets = []'
   # The outside project's own Lean options (autoImplicit etc.), not ours: a proof written with
-  # autoImplicit on fails to elaborate with it off (T2 run 45869342368: "Unknown identifier X").
-  python3 - "$SRC" <<'PY2'
-import os, re, sys
-src = sys.argv[1]
-t, l = os.path.join(src, 'lakefile.toml'), os.path.join(src, 'lakefile.lean')
-opts = []
-if os.path.exists(t):
-    txt = open(t, encoding='utf-8').read()
-    m = re.search(r'^\[leanOptions\]\s*\n(.*?)(?=^\[|\Z)', txt, flags=re.M | re.S)
-    if m:
-        opts = [ln for ln in m.group(1).splitlines() if '=' in ln and not ln.strip().startswith('#')]
-    # Top-level moreLeanArgs (e.g. --tstack=400000 in target R's editions): without it deep
-    # elaboration can overflow the stack and a sound proof would FAIL on our side (run 2026-11-27T0628Z).
-    head = re.split(r'^\[', txt, maxsplit=1, flags=re.M)[0]
-    mla = re.search(r'^moreLeanArgs\s*=\s*\[.*?\]\s*$', head, flags=re.M)
-    if mla:
-        print(mla.group(0))
-elif os.path.exists(l):
-    txt = open(l, encoding='utf-8').read()
-    for name, val in re.findall(r'⟨`([\w.]+)\s*,\s*([^⟩]+)⟩', txt):
-        val = val.strip()
-        # Run 2026-12-20T0227Z (annex LIV): a quoted TOML key is ONE name component, so `"a.b.c" = false` made Lake pass
-        # -D«a.b.c»=false and Lean refused it ("invalid -D parameter, unknown configuration option
-        # '«backward.inferInstanceAs.wrap.reuseSubInstances»'": every module of OpenAI's 25d68c071 lines failed at line
-        # 1, run 50570988468). A dotted option name is a hierarchical Lean name: write the key bare (TOML dotted key).
-        key = name if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*', name) else f'"{name}"'
-        opts.append(f'{key} = {val}' if val in ('true', 'false') or val.isdigit() else f'{key} = "{val}"')
-print('[leanOptions]')
-for o in opts:
-    print(o)
-PY2
+  # autoImplicit on fails to elaborate with it off (T2 run 45869342368: "Unknown identifier X"). PER LIBRARY as Lake applies them (run
+  # 2026-12-20T0427Z: lakefile_conf.py; it fails the replay on any option construct it cannot convert). Its stderr
+  # lines in the log name every option used.
+  python3 "$HERE/lakefile_conf.py" "$SRC" .   # cwd is $WORK (which may be a relative path)
   # outside packages of the closure (extra_requires.txt, step 0), BEFORE mathlib: Lake gives the last
   # require's transitive versions precedence, and with Mathlib first `lake update` failed on mismatched
   # Batteries/Cli pins and Mathlib's cache (O-qrh run 45961206551)
@@ -254,8 +227,20 @@ PY2
   echo 'name = "mathlib"'
   echo 'git = "https://github.com/leanprover-community/mathlib4.git"'
   echo "rev = \"$MATHLIB_REV\""
-  for l in $(cat closure_libs.txt) $(for e in ${EXTRA:-}; do echo "${e%%=*}" | cut -d. -f1; done | sort -u); do
-    echo '[[lean_lib]]'; echo "name = \"$l\""; done
+  # Lake builds a module with its package's options plus those of the LAST library whose roots or globs hold it.
+  # First a fallback library per module root (lowest precedence; named apart from the outside libraries), then the
+  # outside project's own libraries in its order with their options (outside_libs.toml, run 2026-12-20T0427Z).
+  # Our own libraries (EXTRA: readings, closures) get every outside library option merged, as before this change.
+  ours=$(for e in ${EXTRA:-}; do echo "${e%%=*}" | cut -d. -f1; done | sort -u)
+  for l in $( { tr ' ' '\n' < closure_libs.txt; echo "$ours"; } | awk 'NF && !s[$0]++'); do
+    if grep -qxF "$l" outside_lib_names.txt; then
+      echo '[[lean_lib]]'; echo "name = \"replayRoot_$l\""; echo "roots = [\"$l\"]"
+    else
+      echo '[[lean_lib]]'; echo "name = \"$l\""
+      if echo "$ours" | grep -qxF "$l" && ! tr " " "\n" < closure_libs.txt | grep -qxF "$l"; then cat our_lib_options.txt; fi
+    fi
+  done
+  cat outside_libs.toml
 } > lakefile.toml
 # Red team of run 2026-12-17T0827Z (finding 3): an outside project's own options are copied above; one that skips the
 # Lean kernel (debug.skipKernelTC in leanOptions or moreLeanArgs) would make the build's kernel check a no-op. Refuse.
