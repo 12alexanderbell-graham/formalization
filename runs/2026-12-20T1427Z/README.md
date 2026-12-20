@@ -1,0 +1,32 @@
+# Run 2026-12-20T1427Z
+
+Scheduled; LOCK from 14:35Z (no lock held at start; 1227Z had released).
+
+**THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science without outside verification, demonstrated end to end. This run: part 2 (the system on AI science it did not produce: OpenAI's claimed proof of weak BSD over ℚ) and part 3 (blind readings closed against it in Lean; a "Mathlib lacks X" link of our own records shown wrong and its cause fixed).
+
+**What a scientist can now trust without checking, that they could not before:** the "in particular" of the Birch–Swinnerton-Dyer conjecture over ℚ, **L(E,1) = 0 if and only if E(ℚ) is infinite, exactly as all three blind readers stated it from Clay's text** (each with an entire continuation asserted to exist and quantified over), follows in Lean from OpenAI's library theorem `RADCOM.main` with no open hypothesis (`runs/2026-12-20T1427Z/O/bsd/torsion/WeakMain.lean`; compiled at OpenAI's pin against our replay's build; the CI check is the coverage dispatch below). Before this run all three rested on a named bridge, finiteness of E(ℚ)_tors. Reader C's full rank claim now rests on **weak Mordell–Weil alone** (2·E(ℚ) of finite index), not on Mordell–Weil.
+
+**Weakest unchecked step:** the O-bsd proof itself has passed match and standard axioms but no independent kernel yet (nanoda in replay 50618942174, running since 13:10Z). On the statement side, reader C's rank claim is CONDITIONAL on weak Mordell–Weil for y² = x³ + ax + b over ℚ, a true theorem in neither Mathlib at the pin nor OpenAI's build.
+
+Environment: repository reachable; no `add_repo` tool in this session (ToolSearch found none); the existing clone had a stale local `main` with unrelated history (renamed `stale-local-main-backup`, `main` recreated from origin/main); `start_run.sh` with `nohup`. Lean 4.35.0 (elan); pin environment (Lean 4.34.1, Mathlib d13f23b) rebuilt at `/home/claude/ext/pin` from a two-file stub with `pin_env.sh`; O-bsd build fetched (`fetch_build.sh`, 3.97 GB, 14,695 modules). CI working through `gh api`.
+
+## Bottleneck
+
+STATE step 2: the two named BSD bridges of row O176, `TorsionFinite` (closes the three weak claims) and `MordellWeilQuot` (reader C's rank claim). A yes closes BSD's statement-level reading links in Lean for every reader; a no names the exact theorem missing.
+
+## What we did
+
+1. **`TorsionFinite` proved, twice.** First by hand (`O/bsd/torsion/TorsionFinite.lean`, Mathlib only, standard axioms at the pin, about 330 lines): naive height ht(m/n) = max(|m|, n); the duplication formula x(2P) = φ(x)/ψ(x) (Mathlib's `addX_self_of_Y_ne`); two resultant identities R·n⁷ = A₁F + C₁G and R·m⁷ = A₂F + C₂G with R = 4D²·D⁴(−4Δ) (found with sympy, checked in Lean by `linear_combination` against `b_relation`) give ht(x)⁴ ≤ K·ht(x(2P)); a torsion point of height above max(K, heights of the 2-torsion x-coordinates) would have infinitely many distinct multiples P, 2P, 4P, … Then a concept search showed **Mathlib at the pin already has it**: `WeierstrassCurve.Affine.finite_torsion` (Stoll, `Mathlib/NumberTheory/Height/EllipticCurve.lean`, any field with the Northcott property). Run 1227Z had filed it as absent after searching for `IsOfFinAddOrder` next to `Affine.Point`. The closure uses Mathlib's theorem; the hand proof stays as an independent second proof (not in the manifest).
+2. **Weak claims closed outright** (`WeakMain.lean`: `closure_A_weak_main`, `closure_B_weak_main`, `closure_C_weak_main` from `RADCOM.main` and `torsionFinite_proved`).
+3. **Mordell–Weil reduced to weak Mordell–Weil** (`O/bsd/mw/WeakMW.lean`): Mathlib at the pin has the naive height with the approximate parallelogram law, the Northcott property over ℚ, and the descent theorem `AddCommGroup.fg_of_descent'`; so `MordellWeilQuot` follows from `WeakMWC` (finite index of 2·C(ℚ)), standard axioms (Mathlib-only check). `closure_C_rank_weakMW` states reader C's rank claim from `WeakMWC` alone. Weak Mordell–Weil itself: Mathlib defines the group K(S,n) (`IsDedekindDomain.selmerGroup`) with its finiteness for number fields as a TODO and has no Kummer map for elliptic curves; OpenAI's build has no Selmer group and no finite-index statement on points (`.ilean` search).
+4. All 13 O-bsd closure modules compiled at the pin against the O-bsd build (`pin_compile.sh` chain, 14:53Z–15:03Z, every module OK). Manifest line O-bsd: +`Closure.BSDWeakMW`, `Closure.BSDWeakMain`. CI: coverage-only dispatch **50641580802** (at 84b32bed).
+5. **Annex LIV, root cause of the wasted hour:** "Mathlib lacks X" was decided by a SHAPE search (one Lean spelling, one directory); Mathlib states the theorem in another spelling (`AddCommGroup.torsion`) in another directory (`NumberTheory/Height`). Fix: `scripts/external/mathlib_concept.py <word> …` (every Mathlib file at the pin containing all the words, with matching declarations, 2 s), printed by `start_run.sh` under the "Mathlib lacks X" rows. First evaluation, a sweep of 21 concepts behind this repository's open "Mathlib lacks" clauses (`lacks_queue.py`): no other clause is plainly wrong; two need a closer look (O143 says "Mathlib has no Levi-Civita connection": the pin has `Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita.lean`, though O143's open bridges need Jacobi fields; O97 says no smooth manifold structure on a finite product: the pin has `ModelPi` charts and `ModelWithCorners.pi` but no `IsManifold` instance for products). Experiment: the next run that files "Mathlib lacks" cites the concept search it ran.
+
+## Measure
+
+O176 BSD reading claims closed in Lean with no hypothesis: 3 → 6 of 7 (A weak, B weak, C weak; local at the pin, CI coverage pending); the last one CONDITIONAL on a strictly smaller named theorem (weak Mordell–Weil instead of Mordell–Weil). Named bridges open on rows not DONE: 18 → 17 (`provable_queue.py`). One wrong "Mathlib lacks" record corrected (EXTERNAL_BLOCKERS, struck through with the reason).
+
+## Not done
+
+- Weak Mordell–Weil over ℚ: not attempted (Kummer map into square classes of the cubic algebra plus finiteness of its S-unramified part: class group and S-units of the cubic field; several runs).
+- CI still running at the end: O-bsd replay 50618942174 (nanoda), coverage 50632843893 (old manifest) and 50641580802 (this run's), heavy leanchecker modules 50615711147, 50615743040, 50615818917, O-sunflower 50633640528, judge 50634182434.

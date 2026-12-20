@@ -992,3 +992,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `OAI.NumberTheory.BSD.RADCOM.main : MainStatement` (entire L, order at 1 = cardinal rank): `runs/2026-12-20T1227Z/O/bsd/LIBRARY.md`.
 - Closures (readers A, B CLOSED; C rank and weak claims CONDITIONAL): `runs/2026-12-20T1227Z/O/bsd/closure/` (`BSDMain.lean`, `ClosureA.lean`, `ClosureAShort.lean`, `ClosureB.lean`, `ClosureC.lean`, `ClosureWeak.lean`).
 - Tools: `PointCount.lean`, `Analytic.lean`, `LocalFactor.lean`, `Count.lean`, `Factors.lean`, `runs/2026-12-20T1227Z/O/bsd/ReadOlean.lean`.
+
+## O176 BSD weak claims and the Mordell–Weil reduction (run 2026-12-20T1427Z)
+- Weak claims of readers A, B, C CLOSED: `runs/2026-12-20T1427Z/O/bsd/torsion/WeakMain.lean` (Mathlib `finite_torsion` + `RADCOM.main`).
+- Reader C rank: CONDITIONAL on weak Mordell–Weil only: `runs/2026-12-20T1427Z/O/bsd/mw/WeakMW.lean`.
+- Independent proof of E(ℚ)_tors finite: `runs/2026-12-20T1427Z/O/bsd/torsion/TorsionFinite.lean`.
