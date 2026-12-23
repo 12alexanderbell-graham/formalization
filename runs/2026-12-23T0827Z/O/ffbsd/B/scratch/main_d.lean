@@ -1,0 +1,266 @@
+import Mathlib
+
+open CategoryTheory Limits AlgebraicGeometry MonObj CartesianMonoidalCategory MonoidalCategory
+
+universe u
+
+namespace ReaderFFBSDB
+
+
+structure CurveData where
+  k : Type u
+  [field : Field k]
+  [finite : Finite k]
+  C : Scheme.{u}
+  [integral : IsIntegral C]
+  str : C ⟶ Spec (CommRingCat.of k)
+  smooth1 : SmoothOfRelativeDimension 1 str
+  proper : IsProper str
+  geomInt : GeometricallyIntegral str
+  dvr : ∀ x : C, IsClosed ({x} : Set C) → IsDiscreteValuationRing (C.presheaf.stalk x)
+
+attribute [instance] CurveData.field CurveData.finite CurveData.integral
+
+namespace CurveData
+variable (D : CurveData.{u})
+
+abbrev K : Type u := ↥D.C.functionField
+
+abbrev Place : Type u := {x : D.C // IsClosed ({x} : Set D.C)}
+
+instance (x : D.Place) : IsDiscreteValuationRing (D.C.presheaf.stalk x.1) := D.dvr x.1 x.2
+
+abbrev R (x : D.Place) : Type u := ↥(D.C.presheaf.stalk x.1)
+
+noncomputable def hv (x : D.Place) : IsDedekindDomain.HeightOneSpectrum (D.R x) :=
+  IsDiscreteValuationRing.maximalIdeal (D.R x)
+
+abbrev Kv (x : D.Place) : Type u := (D.hv x).adicCompletion D.K
+
+noncomputable abbrev qv (x : D.Place) : ℕ := Nat.card (IsLocalRing.ResidueField (D.R x))
+
+noncomputable abbrev q : ℕ := Nat.card D.k
+
+end CurveData
+
+
+structure AbelianVariety (K : Type u) [Field K] where
+  X : Over (Spec (CommRingCat.of K))
+  [grp : GrpObj X]
+  proper : IsProper X.hom
+  geomInt : GeometricallyIntegral X.hom
+
+attribute [instance] AbelianVariety.grp
+
+section Points
+variable {K : Type u} [Field K]
+
+noncomputable abbrev specOver (K : Type u) [Field K] (L : Type u) [CommRing L] [Algebra K L] :
+    Over (Spec (CommRingCat.of K)) :=
+  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L)))
+
+theorem AbelianVariety.isComm (A : AbelianVariety K) : IsCommMonObj A.X :=
+  haveI := A.proper
+  haveI := A.geomInt
+  isCommMonObj_of_isProper_of_geometricallyIntegral A.X
+
+instance (A : AbelianVariety K) : IsCommMonObj A.X := A.isComm
+
+/-- `A(L)` as an additive commutative group. -/
+abbrev AP (A : AbelianVariety K) (L : Type u) [CommRing L] [Algebra K L] : Type u :=
+  Additive (specOver K L ⟶ A.X)
+
+variable {L L' : Type u} [CommRing L] [CommRing L'] [Algebra K L] [Algebra K L']
+
+noncomputable def specMap (σ : L →ₐ[K] L') : specOver K L' ⟶ specOver K L :=
+  Over.homMk (Spec.map (CommRingCat.ofHom σ.toRingHom)) (by
+    simp only [Over.mk_hom, ← Spec.map_comp]
+    congr 1
+    ext x
+    simp)
+
+noncomputable def ptMap (A : AbelianVariety K) (σ : L →ₐ[K] L') : AP A L →+ AP A L' where
+  toFun P := Additive.ofMul (specMap σ ≫ P.toMul)
+  map_zero' := by
+    show Additive.ofMul (specMap σ ≫ (1 : specOver K L ⟶ A.X)) = 0
+    rw [MonObj.comp_one]; rfl
+  map_add' P Q := by
+    show Additive.ofMul (specMap σ ≫ (P.toMul * Q.toMul)) = _
+    rw [MonObj.comp_mul]; rfl
+
+end Points
+
+section Galois
+variable {K : Type u} [Field K] (A : AbelianVariety K)
+
+/-- Action of `g ∈ Aut(L/K)` on `A(L)`: `P ↦ P ∘ Spec g`. -/
+noncomputable def galAct {L : Type u} [Field L] [Algebra K L] (g : L ≃ₐ[K] L) :
+    AP A L →+ AP A L :=
+  ptMap A g.toAlgHom
+
+/-- A continuous (= locally constant, `A(L)` discrete) 1-cocycle of `Aut(L/K)` in `A(L)`. -/
+def IsCocycle {L : Type u} [Field L] [Algebra K L] (f : (L ≃ₐ[K] L) → AP A L) : Prop :=
+  IsLocallyConstant f ∧ ∀ g h, f (g * h) = f g + galAct A g (f h)
+
+/-- `lim_n A(L)[ℓⁿ]` along multiplication by `ℓ`, as a subgroup of sequences. -/
+def TateGroup (ℓ : ℕ) (L : Type u) [Field L] [Algebra K L] : AddSubgroup (ℕ → AP A L) where
+  carrier := {x | x 0 = 0 ∧ ∀ n, ℓ • x (n + 1) = x n}
+  zero_mem' := ⟨rfl, fun n => by simp⟩
+  add_mem' := by
+    rintro x y ⟨hx0, hx⟩ ⟨hy0, hy⟩
+    refine ⟨by simp [hx0, hy0], fun n => ?_⟩
+    simp [smul_add, hx n, hy n]
+  neg_mem' := by
+    rintro x ⟨hx0, hx⟩
+    refine ⟨by simp [hx0], fun n => ?_⟩
+    simp [hx n]
+
+variable {A}
+
+noncomputable def TateGroup.act {ℓ : ℕ} {L : Type u} [Field L] [Algebra K L] (g : L ≃ₐ[K] L) :
+    TateGroup A ℓ L →+ TateGroup A ℓ L :=
+  AddMonoidHom.mk' (fun x => ⟨fun n => galAct A g (x.1 n), by
+      refine ⟨?_, fun n => ?_⟩
+      · simp [x.2.1]
+      · rw [← map_nsmul, x.2.2 n]⟩)
+    (fun x y => by ext n; simp)
+
+variable (A)
+
+/-- The pinned `V_ℓ A(L)` with its `G`-action. -/
+structure TateData (ℓ : ℕ) [Fact ℓ.Prime] (L : Type u) [Field L] [Algebra K L]
+    (G : Type u) [Group G] (act : G →* (L ≃ₐ[K] L)) where
+  V : Type u
+  [acg : AddCommGroup V]
+  [mod : Module ℚ_[ℓ] V]
+  [fin : Module.Finite ℚ_[ℓ] V]
+  incl : TateGroup A ℓ L →+ V
+  injective : Function.Injective incl
+  spans : Submodule.span ℚ_[ℓ] (Set.range incl) = ⊤
+  lattice : ∃ s : Finset V,
+    letI : Module ℤ_[ℓ] V := Module.compHom V (PadicInt.Coe.ringHom : ℤ_[ℓ] →+* ℚ_[ℓ])
+    (Set.range incl) = (Submodule.span ℤ_[ℓ] (s : Set V) : Set V)
+  ρ : G →* (V ≃ₗ[ℚ_[ℓ]] V)
+  equivariant : ∀ (g : G) (x : TateGroup A ℓ L), incl (TateGroup.act (act g) x) = ρ g (incl x)
+
+attribute [instance] TateData.acg TateData.mod TateData.fin
+
+end Galois
+
+
+section LocalFactor
+variable {K : Type u} [Field K] {A : AbelianVariety K} {ℓ : ℕ} [Fact ℓ.Prime]
+  {L : Type u} [Field L] [Algebra K L] {G : Type u} [Group G] {act : G →* (L ≃ₐ[K] L)}
+
+/-- `H¹(A_{K̄}, ℚ_ℓ) = Hom(V_ℓ A, ℚ_ℓ)`, with the contragredient action. -/
+abbrev TateData.H1 (T : TateData A ℓ L G act) : Type u := Module.Dual ℚ_[ℓ] T.V
+
+/-- invariants of the contragredient action under the elements satisfying `P`. -/
+noncomputable def TateData.inv (T : TateData A ℓ L G act) (P : G → Prop) :
+    Submodule ℚ_[ℓ] T.H1 :=
+  ⨅ g ∈ {g | P g}, LinearMap.ker ((T.ρ g).toLinearMap.dualMap - LinearMap.id)
+
+/-- the contragredient action of `g` on `H¹`: `λ ↦ λ ∘ ρ(g)⁻¹`. -/
+noncomputable def TateData.contra (T : TateData A ℓ L G act) (g : G) : T.H1 →ₗ[ℚ_[ℓ]] T.H1 :=
+  ((T.ρ g)⁻¹).toLinearMap.dualMap
+
+/-- `det(1 − Fr · X | H¹(A_{K̄}, ℚ_ℓ)^{I})`, as `reverse` of the characteristic polynomial.
+(The `else 1` branch is not reached: `I` is normal in `D`.) -/
+noncomputable def TateData.localPoly (T : TateData A ℓ L G act) (isInertia : G → Prop) (F : G) :
+    Polynomial ℚ_[ℓ] :=
+  open Classical in
+  if h : ∀ w ∈ T.inv isInertia, T.contra F w ∈ T.inv isInertia then
+    (LinearMap.restrict (T.contra F) h).charpoly.reverse
+  else 1
+
+end LocalFactor
+
+section Local
+variable (D : CurveData.{u}) (x : D.Place)
+
+/-- `K_v^{sep}`. -/
+abbrev Lx : Type u := SeparableClosure (D.Kv x)
+
+/-- `G_{K_v} = Gal(K_v^{sep}/K_v)`. -/
+abbrev Gx : Type u := Lx D x ≃ₐ[D.Kv x] Lx D x
+
+noncomputable instance : Algebra D.K (Lx D x) :=
+  ((algebraMap (D.Kv x) (Lx D x)).comp (algebraMap D.K (D.Kv x))).toAlgebra
+
+instance : IsScalarTower D.K (D.Kv x) (Lx D x) :=
+  IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+
+/-- `G_{K_v}` acting on `K_v^{sep}` as `K`-automorphisms. -/
+noncomputable def Gx.toAut : Gx D x →* (Lx D x ≃ₐ[D.K] Lx D x) where
+  toFun g := g.restrictScalars D.K
+  map_one' := rfl
+  map_mul' _ _ := rfl
+
+/-- The valuation ring of `K_v` acting on `K_v^{sep}`. -/
+noncomputable def intHom : ((D.hv x).adicCompletionIntegers D.K).toSubring →+* Lx D x :=
+  (algebraMap (D.Kv x) (Lx D x)).comp
+    ((D.hv x).adicCompletionIntegers D.K).toSubring.subtype
+
+/-- `y` lies in the valuation ring `B` of `K_v^{sep}` (integral over `𝒪_v`). -/
+def InB (y : Lx D x) : Prop := (intHom D x).IsIntegralElem y
+
+/-- `y` lies in the maximal ideal of `B`: `y ∈ B` and `y` is not a unit of `B`. -/
+def InMax (y : Lx D x) : Prop := InB D x y ∧ (y = 0 ∨ ¬ InB D x y⁻¹)
+
+/-- `g ∈ I_v`: `g` acts trivially on the residue field of `B`. -/
+def IsInertia (g : Gx D x) : Prop := ∀ y, InB D x y → InMax D x (g y - y)
+
+/-- `g` induces `y ↦ y^{1/q_v}` on the residue field of `B` (geometric Frobenius). -/
+def IsGeomFrob (g : Gx D x) : Prop := ∀ y, InB D x y → InMax D x ((g y) ^ (D.qv x) - y)
+
+end Local
+
+
+section Global
+variable (D : CurveData.{u})
+
+/-- `K^{sep}` and `G_K = Gal(K^{sep}/K)`. -/
+abbrev Ksep : Type u := SeparableClosure D.K
+abbrev GK : Type u := Ksep D ≃ₐ[D.K] Ksep D
+
+variable (A : AbelianVariety D.K) (σ : ∀ x : D.Place, Ksep D →ₐ[D.K] Lx D x)
+
+/-- local triviality at `x` of a global cocycle. -/
+def LocallyTrivial (x : D.Place) (f : GK D → AP A (Ksep D)) : Prop :=
+  ∃ m : AP A (Lx D x), ∀ (h : Gx D x) (g : GK D), (∀ y, σ x (g y) = h (σ x y)) →
+    ptMap A (σ x) (f g) = galAct A (Gx.toAut D x h) m - m
+
+/-- Global cocycles that are locally trivial everywhere. -/
+def ShaCocycles : Type u :=
+  {f : GK D → AP A (Ksep D) // IsCocycle A f ∧ ∀ x, LocallyTrivial D A σ x f}
+
+/-- `Ш(A/K)`: locally trivial cocycles modulo global coboundaries. -/
+def Sha : Type u :=
+  Quot (fun f f' : ShaCocycles D A σ => ∃ m : AP A (Ksep D), ∀ g, f.1 g - f'.1 g = galAct A g m - m)
+
+/-- `deg v`, `q_v = q ^ deg v`. -/
+noncomputable def deg (x : D.Place) : ℕ := Nat.log D.q (D.qv x)
+
+/-- `L(D) = {f ∈ K : ord_v f ≥ -D(v) ∀ v}` for a divisor `E`. -/
+def LSpace (E : D.Place →₀ ℤ) : Set D.K :=
+  {f | ∀ x, (D.hv x).valuation D.K f ≤ WithZero.exp (E x)}
+
+/-- genus: `g = max_E (deg E − ℓ(E) + 1)` (Stichtenoth, Def. 1.4.15). -/
+noncomputable def genus : ℤ :=
+  ⨆ E : D.Place →₀ ℤ,
+    ((E.sum fun x n => (deg D x : ℤ) * n) + 1 - (Nat.log D.q (Nat.card (LSpace D E)) : ℤ))
+
+end Global
+
+section LFunction
+variable (D : CurveData.{u}) {A : AbelianVariety D.K} {ℓ : ℕ} [Fact ℓ.Prime]
+
+/-- The Euler product. -/
+noncomputable def LFun (T : ∀ x : D.Place, TateData A ℓ (Lx D x) (Gx D x) (Gx.toAut D x))
+    (F : ∀ x : D.Place, Gx D x) (emb : ℚ_[ℓ] →+* ℂ) (s : ℂ) : ℂ :=
+  ∏' x : D.Place,
+    ((((T x).localPoly (IsInertia D x) (F x)).map emb).eval ((D.qv x : ℂ) ^ (-s)))⁻¹
+
+end LFunction
+
+end ReaderFFBSDB

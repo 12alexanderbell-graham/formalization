@@ -1,0 +1,26 @@
+import Mathlib
+open CategoryTheory Limits AlgebraicGeometry MonObj
+universe u
+#check @Scheme.fromSpecStalk
+#check @Scheme.Hom.fiber
+#check @Scheme.Hom.fiberToSpecResidueField
+#check @Over.pullback
+#check @Over.mapPullbackAdj
+#check @SmoothOfRelativeDimension
+#check @IsDiscreteValuationRing.maximalIdeal
+#check @DualNumber.lift
+#check @TrivSqZeroExt.fstHom
+#check @AddCommGroup.torsion
+#check @SeparableClosure
+#check @AlgEquiv.restrictScalars
+#check @Algebra.trdeg
+#check @meromorphicOrderAt
+#check @Scheme.Spec_stalkSpecializes_fromSpecStalk
+#check @Scheme.Hom.stalkMap
+#check @topologicalKrullDim
+#check @Scheme.residueField
+#check @Scheme.fromSpecResidueField
+#check @Module.End.IsFinitelyGenerated
+#check @LinearMap.charpoly
+#check @PadicInt.Coe.ringHom
+#check @IsLocallyConstant
