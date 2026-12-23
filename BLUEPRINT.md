@@ -1034,3 +1034,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - OpenAI's internal statement and the comparison layer: `runs/2026-12-23T1227Z/O/tate/library/LIBRARY.md` (`Mu.SurfaceDivisor`; `EtID.toH`). Pieces of reader B's closure, hardest first: Pic, μ and boundary, towers, Galois action, site (done: `transport/ExtTransport.lean`), surface.
 - O70: `COVERAGE 11/11` (CI 51332719250). Open: excerpt check (STATE open question 1).
 - Target M: `validation/EXTERNAL_M.md` (source unreleased).
+
+## O176 TateDivisorsSurface reader B: single-scheme pieces (run 2026-12-23T1427Z)
+- `runs/2026-12-23T1427Z/O/tate/closure/TateBMu.lean` (Mathlib only): reader B's Kummer complex carried to Mathlib's small étale site.
+- `TateBKummer.lean`: `gmIso` (every OpenAI `Gm Y` is reader B's 𝔾_m), `muIso`, `kummerHom`, `boundary` (Kummer boundaries agree).
+- `TateBTower.lean`: `tlEquiv` (OpenAI's `HZ` is reader B's ℓ-adic tower), `picEquiv`, `c1_eq` (cycle class at one scheme). Open: pullbacks, Galois action, `HQ`, surface hypotheses (STATE step 1).
