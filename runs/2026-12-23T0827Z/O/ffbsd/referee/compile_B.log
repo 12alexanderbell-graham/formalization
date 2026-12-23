@@ -1,0 +1,19 @@
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:341:11: warning: Definition `ReaderFFBSDB.LieStr.mod` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:352:35: warning: This simp argument is unused:
+  add_add_add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:354:92: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:376:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:450:8: warning: declaration uses `sorry`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:460:8: warning: declaration uses `sorry`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/ffbsd/B/reading.lean:466:8: warning: declaration uses `sorry`
+exit 0
