@@ -1025,3 +1025,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Reader A at universe 0: `ShaAVMainA.lean` (`readerA_claim0`). Open: every universe (EXTERNAL_BLOCKERS).
 - Reader C: right action (`ShaAVReaderC.lean`); referee `O/shaav/referee/REFEREE.md`; C' `O/shaav/Cprime/reading.lean`, closed by `ShaAVMainCp.lean`.
 - TateDivisorsSurface: blind readings `runs/2026-12-23T0627Z/O/tate/{A,B,C}/reading.lean`. Open: OpenAI's library statement, closures (STATE step 2).
+
+## O176 FunctionFieldBSD readings; Tate referee; target M (run 2026-12-23T0827Z)
+- FunctionFieldBSD: brief `runs/2026-12-23T0827Z/O/ffbsd/BRIEF.md`; blind readings `O/ffbsd/{A,B,C}/reading.lean`; referee `O/ffbsd/referee/REFEREE.md`; OpenAI's `TheoremA` and its definitions `O/ffbsd/library/LIBRARY.md`. Open: closures from `TheoremA` (STATE step 1).
+- TateDivisorsSurface referee: `runs/2026-12-23T0827Z/O/tate/referee/REFEREE.md`; reader C refuted: `CRefute.lean`. Open: OpenAI's library statement (`Assembly.TateSurface`, `StatementComparison.TateForDivisors`), closures of A and B.
+- Target M: `validation/EXTERNAL_M.md` (source unreleased).

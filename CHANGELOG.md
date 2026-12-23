@@ -2120,3 +2120,10 @@
 
 ## Run 2026-12-23T1027Z
 - Auditor under 48.4 (run 0827Z held LOCK). Target O, O70: Ball's isometric embedding theorem (`runs/2026-12-23T1027Z/O/lpdim/BallLp.lean`, Mathlib only), reader C's existence theorem closed outright and reader A's D = 1 limit closed from the frozen statement (`BallReaders.lean`, `LpDimOne.lean`); compile record; proposed O-lpdim manifest line (`MANIFEST_LINES.txt`); run README with proposed record updates.
+
+## Run 2026-12-23T0827Z
+- Auditor under 48.4 until 09:23Z (run 0627Z held LOCK), then lock holder. Target O, O176 FunctionFieldBSD: brief, three blind readings, Opus referee; OpenAI's `TheoremA` printed from the O-tatediv build (`runs/2026-12-23T0827Z/O/ffbsd/library/`).
+- Target O, O176 TateDivisorsSurface: Sonnet referee; reader C refuted in Lean (`O/tate/referee/CRefute.lean`).
+- Target M: source check, NOT DONE (`validation/EXTERNAL_M.md`, EXTERNAL_BLOCKERS line).
+- CI read: coverage 51296644307 (COVERAGE 1/3 as expected); coverage 51297280415 (O-tatediv build uploaded, no readings); duplicate replay 51299526801 cancelled.
+- Annex LIV: PROMPT working note (char-p briefs fix the separable closure; briefs fix universe 0; check a queued target's source before its turn); oldest note to PROMPT_NOTES.md.
