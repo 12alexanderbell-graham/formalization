@@ -1002,3 +1002,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Finiteness of K⟮S, n⟯ (Dedekind domain with finite class group and finite Rˣ/(Rˣ)ⁿ; number fields): `runs/2026-12-20T1627Z/O/bsd/selmer/SelmerFinite.lean` (`Closure.BSDSelmerFinite`).
 - Weak Mordell–Weil over ℚ for y² = x³ + ax + b: `runs/2026-12-20T1627Z/O/bsd/mw/Kummer.lean` (`Closure.BSDKummer`: `exists_half`, `collinear_product`, `val_sub_root_sq`, `mem_selmer`, `sq_mod_of_factors`, `half_of_kappa_eq_one`, `kappa_sub_eq_one`, `weak_mordell_weil`).
 - `WeakMWC`, `MordellWeilQuot` proved: `runs/2026-12-20T1627Z/O/bsd/mw/WeakMWProof.lean`; reader C rank closed: `runs/2026-12-20T1627Z/O/bsd/mw/RankMain.lean`.
+
+## O176 ShaFiniteness: blind readings and the local condition (run 2026-12-23T0027Z)
+- Readings: `runs/2026-12-23T0027Z/O/sha/{A,B,C}/reading.lean` (`Readings.ShaA/B/C`).
+- Frozen-shape local condition inside each reading, equal under `LocalInj`: `runs/2026-12-23T0027Z/O/sha/closure/ShaDecA.lean`, `ShaDecB.lean`, `ShaDecC.lean` (`DecTriv`, `ShaDec`, `LocalInj`, `sha_finite_of_shaDec`, `shaDec_finite_of_sha`).
+- Change of embedding: `runs/2026-12-23T0027Z/O/sha/closure/ConjTriv.lean` (`ConjTriv.principal_conj`).
+- Open: transport from `InfinitePlace.Completion ℚ`/`adicCompletion ℚ v` (T2, T3) and `LocalInj` (T4).

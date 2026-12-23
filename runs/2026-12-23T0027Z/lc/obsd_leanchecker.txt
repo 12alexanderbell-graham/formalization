@@ -1,0 +1,13 @@
+# O-bsd second kernel (leanchecker), run 50618942174, 32 shards, read 2026-12-23T00:45Z by job ID. No module was
+# rejected by leanchecker. 29 shards PASSED. line | job | shard | module | how it ended
+O-bsd | 156305722975 | 1/32 | OAI.NumberTheory.BSD.RADCOM.ST.Frob | FAIL exit 124 (90-min single-module limit; MemAvailable ~0.5 GB, swap 6-12 GB throughout); the shard's other modules PASSED (ST.Upgrade, C14.Stage.Shelf, C15.Endpoint.Desk in the single-module retry)
+O-bsd | 156305724656 | 26/32 | OAI.NumberTheory.EllipticRank | FAIL exit 124 (90-min single-module limit; swap 11.8 GB); ST.Shape.Density, T.Width.Hub, T.Strip PASSED
+O-bsd | 156305722889 | 8/32 | OAI.NumberTheory.BSD.RADCOM | step cut at 110 min while running (swap up to 16.5 GB); Flats.Sort, Flats.Speed.Box PASSED
+O-bsd | 156305722889 | 8/32 | OAI.NumberTheory.BSD.RADCOM.C02.BoxSquare, OAI.NumberTheory.BSD.RADCOM.C13.Cube.Grade, OAI.NumberTheory.HeckeWeil.Prism.Bell.Tap, OAI.NumberTheory.BSD.RADCOM.C13.Sparse, OAI.NumberTheory.HeckeWeil.Prism.Root | never reached (after RADCOM in the retry order)
+# Lone 290-minute attempts of run 2026-12-20T1027Z (read by job ID): all three FAILED exit 124 with heavy swap.
+O-shaav | 156186596895 | 31/31 | OAI.NumberTheory.ShaFiniteness.Adelic.CRT | FAIL exit 124 at 290 min (MemAvailable ~0.8 GB, swap 13 GB)
+O-shafin | 156186673280 | 6/32 | OAI.NumberTheory.ShaFiniteness | FAIL exit 124 at 290 min (swap 21 GB)
+O-ffbsd | 156186726245 | 19/32 | OAI.AlgebraicGeometry.FunctionFieldBSD | FAIL exit 124 at 290 min
+# Build artifacts of these runs are gone (two-day retention; this run started three days later), so a lone re-run
+# needs a full rebuild first. Not re-dispatched: the three lone 290-minute attempts show the 16 GB runner cannot
+# finish these modules; STATE open question 2 (second kernel or a larger runner) decides.

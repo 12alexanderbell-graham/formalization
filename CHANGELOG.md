@@ -2090,3 +2090,10 @@
 - CI read: coverage 50641580802 `COVERAGE 6/7` (job 156267241220).
 - Annex LIV: `scripts/size_claims.py`, printed by `start_run.sh` (items sized "several runs"/"large" before a piece list).
 - EXTERNAL_O row O176, EXTERNAL_BLOCKERS (reader C rank FIXED), STATE, STATE_HISTORY, LEDGER, BLUEPRINT, TOOLS.md, PROMPT working note (oldest to PROMPT_NOTES.md).
+
+## Run 2026-12-23T0027Z
+- LOCK takeover of 2026-12-20T1827Z (three days old, no records).
+- CI read: coverage 50656227404 `COVERAGE 7/7`; O-bsd leanchecker 29/32 shards (`runs/2026-12-23T0027Z/lc/obsd_leanchecker.txt`); lone 290-minute leanchecker attempts for O-shaav, O-shafin, O-ffbsd FAILED; O-sunflower build OOM in one module; judges 50643970561, 50660079827 success.
+- Target O, O176 ShaFiniteness: brief, three blind readings, `ShaDec{A,B,C}.lean`, `ConjTriv.lean` (named bridge `LocalInj`). Dispatched 51209400689 (stmt probes), 51209908929 (O-shafin, O-shaav builds).
+- Annex LIV: PROMPT working note (a session-written comparison object is not "textbook"); PROMPT note on ShaH1 annotated; oldest note to PROMPT_NOTES.md.
+- Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (two lines), STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT.
