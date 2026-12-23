@@ -21,7 +21,7 @@ generators) is not yet identified with reader B's `constMap`: both are now shown
 (`InverseImage.canonical`; `TateBConst.rB_canonical`), but the transport between the two sites
 (`SheafHTransport.constIso` on generators) is not proved; until it is,
 `pullZ_proj_eq` does not yet say "OpenAI's `pullZ` is reader B's `pullH`". These modules are compiled locally at the pin
-only; CI coverage-only 51390203936 (line O-tatediv-b, extended) was dispatched at 17:08Z. No reading claim of reader B is
+only; CI coverage-only 51393077401 (line O-tatediv-b, extended with seven modules) was dispatched at 17:24Z. No reading claim of reader B is
 closed.
 
 Environment: repository reachable (no `add_repo` tool in this session; the clone's local `main` was stale and
@@ -65,7 +65,7 @@ axioms do not pin, a fidelity defect of the frozen statement.
    `InverseImage.canonical`, on reader B's site: generators to generators), `constMap_rB`, `inv_constMap`.
 7. Axioms (`O/tate/closure/axioms.txt`, from `Axioms.lean`): all nineteen listed declarations: propext, Classical.choice,
    Quot.sound. Manifest line O-tatediv-b extended with the seven modules (`check_manifest.py` OK); coverage-only dispatch
-   51390203936 (17:08Z, five modules) cancelled and re-dispatched with all seven (run id in `STATE.md` step 2).
+   51390203936 (17:08Z, five modules) cancelled and re-dispatched with all seven: 51393077401.
 
 ## Measure
 
