@@ -20,8 +20,9 @@ statement defines ℓ-adic H¹ as a limit of étale cohomology with constant coe
 sheaf cohomology (`Sha A R = ⨅ v, (R.restriction v).ker` on `H R.globalA.sheaf 1`), while every reader uses the Tate
 module and Galois cocycles; the comparison theorems (H¹_et(A_K̄, ℤ/ℓⁿ) with Hom(A[ℓⁿ], ℤ/ℓⁿ); étale H¹ of Spec K with
 Galois H¹) are not in Mathlib at the pin. Readers A and C also quantify over an abstract function field, OpenAI over
-curves: a curve model of a function field is not in Mathlib either. Whether OpenAI's library proves any of these is
-the next probe.
+curves: a curve model of a function field is not in Mathlib either. OpenAI's own internal statement `TheoremA` (read
+this run, standard axioms) is the textbook one in OpenAI's vocabulary, so a closure from it, not from the comparator,
+is the route; whether OpenAI's library also proves the two comparison theorems is the next probe.
 
 Environment: repository reachable; no `add_repo` tool in this session (the working copy was a clone at a detached head;
 `git checkout main`, fast-forward). `start_run.sh` with `nohup`. elan installed (4.35.0); pin environment (Lean 4.34.1,
@@ -58,19 +59,28 @@ names what the brief or the readers miss.
    WITH GAPS (added `KummerEpi`), B FAITHFUL, **C FALSE AS STATED, proved in Lean**: `O/tate/referee/CRefute.lean` (reader
    C byte-identical, `CREFUTE_CHECK.txt`, then `RefC.integral_false` and `RefC.rational_false`: each claim implies False
    for any surface X/k and ℓ ≠ char k, by a degenerate `MuData`), standard axioms at the pin.
-5. **CI read**: coverage 51296644307 (O-shaav-h1, job 158461286943): every closure module standard axioms, `COVERAGE 1/3`
+5. **OpenAI's own statement** (`O/ffbsd/library/`, after the readings and the referee, from the O-tatediv build of
+   51297280415): `OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA` (standard axioms): `BSD.Covers` (every GrpObj in
+   `Over (Sp k)`, proper and geometrically integral, is an `AGp` abelian variety: the readers' definition) and, for
+   every `Base` (curve over a finite field) and abelian variety, `BSD.Claim`: étale Ш of Spec K finite, Mordell–Weil,
+   duals and heights, Néron model, unique local polynomials det(1 − (T/q_v)·Frob_geom | H¹_et(A_{K̄_v}, ℚ_ℓ)^{I_v}) for
+   every ℓ ≠ p, rational continuation, and the leading term `#Ш · reg / (tors · tors) · q^{χ(Lie)} · ∏ c_v` with a
+   log-p regulator of an absolute-degree height. `LIBRARY.md` reads it against the brief and lists the closure pieces.
+6. **CI read**: coverage 51296644307 (O-shaav-h1, job 158461286943): every closure module standard axioms, `COVERAGE 1/3`
    as expected (B closed; A UNIVERSE-SPECIALIZED; C adjudicated, C' closed).
 
 ## Measure
 
-FunctionFieldBSD blind readings 0 → 3 (one faithful on every claim by referee). TateDivisorsSurface: reader defects
+FunctionFieldBSD blind readings 0 → 3 (one faithful on every claim by referee); OpenAI's internal statement printed and read against the brief (0 → 1). TateDivisorsSurface: reader defects
 proved in Lean 0 → 1 (C, both claims). Targets with a recorded verdict: M added (NOT DONE, source unreleased).
 
 ## Not done
 
-- No FunctionFieldBSD or Tate closure: the build (`ext-build-O-tatediv`, 51297280415) had not been uploaded when this
-  record was written. Next step: print OpenAI's own statements next to both comparators (PROMPT note: the library often
-  proves a textbook form), then close reader A (FFBSD) and reader B (Tate).
+- No FunctionFieldBSD or Tate closure: the build arrived at 11:38Z (2 h 10 min after its dispatch). Next step (STATE 1):
+  closures of FFBSD readers B and A from `TheoremA`, after searching OpenAI's library for the étale/Tate-module and
+  étale/Galois comparisons; Tate's library statement not yet printed (STATE 2).
+- No message to Alexander about target M beyond this run's notification: whether to formalize a skeleton of our own
+  from the report's prose is his decision (`EXTERNAL_M.md`).
 
 ## Annex LIV
 
