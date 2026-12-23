@@ -1,0 +1,6 @@
+# Local reproduction of CI's failure of Readings.TateB (coverage 51371811361, job 158718854872: 'Readings/TateB.lean:202:4: No goals to be solved')
+# Lean 4.34.1, Mathlib d13f23b (OpenAI 25d68c071 pin), runs/2026-12-23T0627Z/O/tate/B/reading.lean unchanged.
+# (1) lean -DautoImplicit=false (the package options, as pin_compile.sh): OK Readings.TateB (lean exit 0), 18:34-18:48Z this run (chain log).
+# (2) lean -DautoImplicit=false -Dbackward.isDefEq.respectTransparency=false -Dbackward.inferInstanceAs.wrap.reuseSubInstances=false (what replay.sh gave our libraries: RADCOM's options merged), output:
+Readings/TateB.lean:202:4: error: No goals to be solved
+exit 1
