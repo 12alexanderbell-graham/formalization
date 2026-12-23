@@ -17,3 +17,4 @@
 'TateBSurface.closure_B_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateBSurface.closure_B_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateBSurface.surfaceBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateASurface.surface_A' depends on axioms: [propext, Classical.choice, Quot.sound]

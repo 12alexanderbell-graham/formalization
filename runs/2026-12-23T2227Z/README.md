@@ -56,13 +56,25 @@ Answer: yes.
 4. Local compile at the pin of run 2027Z's modules (`ExtComp`, `TateBFunctor`, `TateBCycle`, `TateBInv`, `TateBCycleQ`,
    `TateBClose`: not in the fetched artifact) and of this run's three; `#print axioms` of every theorem of this run
    (`axioms.txt`); local coverage (`coverage_local.txt`).
-5. Manifest line O-tatediv-b extended with the three modules (`check_manifest.py` OK); coverage-only dispatch below.
+5. Manifest line O-tatediv-b extended with the three modules (`check_manifest.py` OK); coverage-only **51464585236**
+   (dispatched 23:33Z; expect both claims `UNIVERSE-SPECIALIZED TateBSurface.closure_B_…` with no CONDITIONAL, every
+   module standard axioms, `COVERAGE 0/2`, exit 1 by the coverage-only rule).
+6. CI by job ID: run 2027Z's coverage-only 51445162163, job 158972706144: both claims printed
+   `UNIVERSE-SPECIALIZED CONDITIONAL TateBClose.closure_B_… on #[TateBClose.SurfaceBridge]`, every axioms list standard
+   (`0 non-standard`), `COVERAGE 0/2`, exit 1 by the coverage-only rule: run 2027Z's checker fix confirmed on CI.
+7. **The general tool on a second reader:** `O/tate/closure/TateASurface.lean`: `surface_A`: blind reader A's
+   `IsSmoothProjectiveSurface f` (its own `ProjSpace`, `Proj k[x₀..x_N]`) gives OpenAI's `Smooth f`, `Projective f` and
+   `krullDim X ≤ 2` at universe 0, by `TateBProj.projective_comp` and `TateBDim.krullDim_le` (standard axioms, local
+   compile with reader A's reading built as `Readings.TateA`; not on a manifest line: reader A has none yet). So the
+   surface part of piece (d) is closed for reader A too; reader A's cohomology (the big étale site) is not attempted.
 
 ## Measure
 
 O176 TateDivisorsSurface reader B: reading claims closed from the frozen statements 2 of 2 CONDITIONAL on one bridge →
 2 of 2 with no bridge, universe 0 (statement-level coverage still reports them UNIVERSE-SPECIALIZED, so `COVERAGE 0/2`
-by the strict count). Named bridge Props of O176 proved nowhere: `SurfaceBridge` removed (`LocalInj` remains).
+by the strict count). Named bridge Props of O176 proved nowhere: `SurfaceBridge` removed (`LocalInj` remains). Blind readers of
+TateDivisorsSurface whose surface hypotheses are shown in Lean to give OpenAI's: 0 → 2 (A and B; C was false as stated,
+run 0827Z).
 
 ## Annex LIV
 
