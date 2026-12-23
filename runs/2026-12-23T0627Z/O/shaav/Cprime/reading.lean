@@ -116,14 +116,15 @@ def Sha [NumberField k] (V : AbelianVariety k)
         LocTriv k V (v.adicCompletion k) (ef v) f) ∧
       (∀ w : NumberField.InfinitePlace k, LocTriv k V w.Completion (ei w) f)}
 
-/-- The claim `ShaAV`. -/
-theorem reading_shaav_finite :
+/-- The claim `ShaAV` (C': stated as a `Prop` definition, no `sorry` in a closure module, as the C' of O58,
+`runs/2026-12-19T2027Z/O/finitistic/referee/ReaderCprime.lean`; reader C's text has `theorem … := sorry`, same statement). -/
+def reading_shaav_finite : Prop :=
     ∀ (k : Type) [Field k] [NumberField k] (V : AbelianVariety k)
       (ef : ∀ v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k),
         AlgebraicClosure k →ₐ[k] AlgebraicClosure (v.adicCompletion k))
       (ei : ∀ w : NumberField.InfinitePlace k,
         AlgebraicClosure k →ₐ[k] AlgebraicClosure w.Completion),
-      (Sha k V ef ei).Finite := sorry
+      (Sha k V ef ei).Finite
 
 end
 

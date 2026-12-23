@@ -127,7 +127,7 @@ theorem readerCp_of_main : ∀ (k : Type) [Field k] [NumberField k] (V : Abelian
 end
 
 /-- The same, with exactly the type of C''s claim. -/
-theorem readerCp_claim : type_of% @ReaderShaAVCp.reading_shaav_finite := readerCp_of_main
+theorem readerCp_claim : ReaderShaAVCp.reading_shaav_finite := readerCp_of_main
 
 end ShaAVMainCp
 
