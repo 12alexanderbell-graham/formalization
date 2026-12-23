@@ -2110,3 +2110,10 @@
 - Target O, O176 ShaAV: brief, three blind readings, OpenAI's library statement printed (textbook Ш).
 - Annex LIV: PROMPT working note (`rfl` probes at the concrete objects before any transport); `check_headline_mentions.py`: `ident` memoised (commit hook 2 min 15 s → 11 s); oldest note to PROMPT_NOTES.md.
 - Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaFiniteness line), STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT.
+
+## Run 2026-12-23T0627Z
+- CI read: judge 51259636783 "checked (strict)" FAILED (records: bare `ident` in STATE resolved to `Checked.FSRev.RIdent.ident`); kernel shards and work job success; coverage 51272816920 failed on our C' module (fixed).
+- Target O, O176 ShaAV: `ShaAVMainB.lean` (reader B closed, no bridge), `ShaAVMainA.lean` (reader A at universe 0), `ShaAVReaderC.lean` (reader C's right action), referee, `Cprime/reading.lean` and `ShaAVMainCp.lean` (C' closed); ADJUDICATED line; manifest O-shaav-h1 extended; coverage 51296644307 dispatched.
+- Target O, O176 TateDivisorsSurface: brief and three blind readings.
+- Annex LIV: `scripts/trust/check_bare_cites.py` and its call in `scripts/check_commit_msg.py`; PROMPT working note; oldest note to PROMPT_NOTES.md.
+- Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaAV universe line), STATE (last update, daily review, next step), STATE_HISTORY, LEDGER, BLUEPRINT.

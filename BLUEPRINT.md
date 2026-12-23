@@ -1019,3 +1019,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Reader B from `main`: `runs/2026-12-23T0427Z/O/sha/closure/ShaMainB.lean` (`ShaMainB.readerB_claim`).
 - Embedding independence of OpenAI's local condition: `ShaMainC.res_zero_of`; reader C from `main` for every real embedding: `ShaMainC.readerC_claim`.
 - ShaAV: blind readings `runs/2026-12-23T0427Z/O/shaav/{A,B,C}/reading.lean`; library statement `LIBRARY.md`. Open: closures from `SAV.main` (STATE step 1).
+
+## O176 ShaAV readings closed from `SAV.main`; Tate readings (run 2026-12-23T0627Z)
+- Reader B: `runs/2026-12-23T0627Z/O/shaav/closure/ShaAVMainB.lean` (`ShaAVMainB.readerB_claim`), no bridge.
+- Reader A at universe 0: `ShaAVMainA.lean` (`readerA_claim0`). Open: every universe (EXTERNAL_BLOCKERS).
+- Reader C: right action (`ShaAVReaderC.lean`); referee `O/shaav/referee/REFEREE.md`; C' `O/shaav/Cprime/reading.lean`, closed by `ShaAVMainCp.lean`.
+- TateDivisorsSurface: blind readings `runs/2026-12-23T0627Z/O/tate/{A,B,C}/reading.lean`. Open: OpenAI's library statement, closures (STATE step 2).
