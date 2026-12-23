@@ -1,0 +1,24 @@
+# Compiled at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612; /home/claude/ext/pin from
+# lake exe cache get) with scripts/external/pin_compile.sh, ART = ext-build-O-shafin of replay 51209908929 (OpenAI 25d68c071),
+# S = /home/claude/ext/S fresh, 2026-12-23 04:35Z-05:00Z. Chain first (same outputs as run 0227Z's compile_at_pin.txt):
+OK Readings.ShaA, Readings.ShaB, Readings.ShaC, Closure.ShaDecA, Closure.ShaDecB, Closure.ShaDecC, Closure.DecConj, Closure.ShaMainA (lean exit 0)
+# This run's modules (lint warnings omitted):
+'ShaMainB.readerB_of_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShaMainB.readerB_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.ShaMainB (lean exit 0)
+'ShaMainC.res_zero_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShaMainC.readerC_of_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShaMainC.readerC_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.ShaMainC (lean exit 0)
+# Type check against the readings (a module importing ShaMainA/B/C):
+#   example : type_of% @ReaderShaA.reading_sha_finite := ShaMainA.readerA_of_main
+#   example : type_of% @ReaderShaB.reading_sha_finite := ShaMainB.readerB_claim
+#   example : type_of% @ReaderShaC.reading_sha_finite := ShaMainC.readerC_claim
+OK Closure.CheckABC (lean exit 0)
+# #closure_coverage ComparatorChallenges.ShaFiniteness WeierstrassCurve.Affine.Rat.finite_tateShafarevich on a module
+# importing Readings.ShaA/B/C and Closure.ShaMainA/B/C (COVERAGE=… pin_compile.sh):
+COVERAGE input: 3 reading claims, 69 closure theorems, 0 frozen/outside theorems
+COVERAGE closed     ReaderShaA.reading_sha_finite  by ShaMainA.readerA_of_main
+COVERAGE closed     ReaderShaB.reading_sha_finite  by ShaMainB.readerB_claim
+COVERAGE closed     ReaderShaC.reading_sha_finite  by ShaMainC.readerC_of_main
+COVERAGE 3/3 reading claims closed (statement level)
