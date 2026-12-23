@@ -2146,3 +2146,9 @@
 - Manifest line O-tatediv-b extended with the seven modules; coverage-only 51390203936 (five modules) cancelled and re-dispatched with all seven (51393077401).
 - CI read: judge 51342382973 success; coverage-only 51371811361 and judge 51372258544 "work" still in progress at 17:10Z.
 - Annex LIV: PROMPT working note (identity lemmas for `congrU`'s unit and counit, componentwise statements, `congrArg` chains); oldest note to PROMPT_NOTES.md; TOOLS.md entries for the general modules.
+
+## Run 2026-12-23T1827Z
+- Lock holder from 18:33Z. CI defect first: coverage of O-tatediv-b failed at reader B's reading under OpenAI's RADCOM options merged into our libraries (`Readings/TateB.lean:202:4`); reproduced locally (`runs/2026-12-23T1827Z/ci/readings_options_repro.txt`); `lakefile_conf.py` now gives our libraries the package options only, control `replay_header_test.sh` (7); 51393077401 cancelled, 51408124650 dispatched.
+- Target O, O176 TateDivisorsSurface reader B, piece (c) (`runs/2026-12-23T1827Z/O/tate/closure/`): `TateBKappa.lean` (`kappa_eq`: OpenAI's constant comparison is reader B's `constMap`), `ExtSandwich.lean` (general: carrying a pullback of `Ext` along equivalences; boundary maps under an exact pullback), `TateBPullZ.lean` (`pullZ_muH`, `pullZ_tl`: OpenAI's `pullZ` is reader B's `pullH`), `TateBDeltaPull.lean` (`delta_pull`); standard axioms at the pin.
+- Manifest line O-tatediv-b extended with the four modules; coverage-only 51423860718.
+- Annex LIV: PROMPT working note (abstract lemma + `exact` across defeq-only objects; one compile at a time); oldest note to PROMPT_NOTES.md; three 1627Z tools moved from a hand edit of TOOLS.md to TOOLS_EXTRA.txt; EXTERNAL_BLOCKERS line for the options defect.

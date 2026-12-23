@@ -1045,3 +1045,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `TateBGal.lean`: `galMap_eq` (OpenAI's `galMap` is reader B's `conj`). `TateBGmPull.lean`: `congrU` unit/counit on sections, `transpose_sections` (reader B's 𝔾_m pullback on sections).
 - `TateBCoeff.lean`: `coeff_eq` (OpenAI's `Kummer.coeff` is reader B's `muMap`). `TateBPullH.lean`: `pull_eq`, `pullZ_proj_eq` (OpenAI's `pull`/`pullZ` through reader B's pullback, up to `kappa`). Open: `kappa` against `constMap`, `pullZ` against `pullH`, `cycleZ` against `clZ`, Galois invariants, `HQ`, piece (d) (STATE step 1).
 - `ConstGen.lean` (Mathlib only, general): maps out of a constant sheaf are determined by generators; `constantSheafAdj` on generators. `TateBConst.lean`: `rB_canonical`, `constMap_rB`, `inv_constMap` (reader B's constant comparison normalized as OpenAI's `InverseImage.canonical`).
+
+## O176 TateDivisorsSurface reader B: piece (c), steps (i)-(iii) (run 2026-12-23T1827Z)
+- `runs/2026-12-23T1827Z/O/tate/closure/TateBKappa.lean`: `cI_generator`, `X_eq`, `kappa_eq` (OpenAI's `kappa` is reader B's `constMap` carried), `pullZ_proj_eqB`.
+- `ExtSandwich.lean` (general): `sw`, `sw_sw`, `sw_mapExactFunctor`, `mapExactFunctor_unit`, `tr_pullExt`, `pullExt_extClass`. `TateBPullZ.lean`: `pullZ_muH`, `pullTl`, `pullZ_tl`. `TateBDeltaPull.lean`: `kummerMap`, `delta_pull`. Open: `cycleZ` against `clZ`, Galois invariants, `HQ`, piece (d) (STATE step 1).

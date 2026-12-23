@@ -84,3 +84,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-23T1627Z/O/tate/closure/TateBGmPull.lean` | `congrU`'s unit and counit are the identity on sections (`unitInv_app`, `unitHom_app`, `counitHom_app`, `counitInv_app`); 𝔾_m pullback on sections (run 2026-12- | TateBGmPull |
 | `runs/2026-12-23T1627Z/O/tate/closure/TateBPull.lean` | Any left adjoint of the pushforward along Mathlib's étale base change (OpenAI's `InverseImage`) is Mathlib's sheaf pullback on the universe-lifted site, carried | TateBPull |
 | `runs/2026-12-23T1627Z/O/tate/closure/TateBPullH.lean` | `InverseImage.pull` through any isomorphic exact functor (`pull_eq`, via `mapExactFunctor_comp_mk₀_natTransApp`) (run 2026-12-23T1627Z, O176) | TateBPullH |
+| `runs/2026-12-23T1827Z/O/tate/closure/ExtSandwich.lean` | Transporting a pullback on `Ext` along equivalences (run 2026-12-23T1827Z, general tool, Mathlib only) | ExtSandwich |
