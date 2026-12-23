@@ -1,4 +1,4 @@
-import Closure.TateBCoeff
+import Closure.TateBPullH
 import Closure.TateBGal
 #print axioms TateBPull.starIso
 #print axioms TateBPull.homEquiv_starIso
@@ -10,3 +10,5 @@ import Closure.TateBGal
 #print axioms TateBCoeff.coeffB_incl
 #print axioms TateBCoeff.coeff_eq
 #print axioms TateBCoeff.gmIso_inv_sections
+#print axioms TateBPullH.pull_eq
+#print axioms TateBPullH.pullZ_proj_eq
