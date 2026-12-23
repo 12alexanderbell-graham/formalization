@@ -221,6 +221,20 @@ def state_shape_errors() -> list[str]:
     return [] if r.returncode == 0 else [r.stdout.strip()]
 
 
+def bare_cite_errors() -> list[str]:
+    """Run 2026-12-23T0627Z (annex LIV): a bare backticked word in a records file that names exactly one unregistered
+    Checked theorem fails CI's records step (StatementDeps), but records commits skip CI, so it surfaced a run later
+    (`energy` 2026-12-20, `ident` 2026-12-23: judge 51259636783 "checked (strict)" failed). Lines added to STATE.md,
+    FINDINGS.md or STATE_HISTORY.md are checked here (scripts/trust/check_bare_cites.py --added, under a second)."""
+    if os.environ.get("CHECK_BARE_CITES") == "0":
+        return []
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+    if not any(f in staged for f in ("STATE.md", "FINDINGS.md", "STATE_HISTORY.md")):
+        return []
+    r = subprocess.run([sys.executable, "scripts/trust/check_bare_cites.py", "--added"], capture_output=True, text=True)
+    return [] if r.returncode == 0 else r.stdout.strip().splitlines()
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--selftest"]:
         return selftest()
@@ -233,6 +247,7 @@ def main(argv: list[str]) -> int:
     if os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += conflict_marker_errors()
         errs += state_shape_errors()
+        errs += bare_cite_errors()
     auditor_notice(text)
     if argv[1] == "--final" and os.environ.get("CHECK_COMMIT_MSG_NO_INDEX") != "1":
         errs += index_errors()
