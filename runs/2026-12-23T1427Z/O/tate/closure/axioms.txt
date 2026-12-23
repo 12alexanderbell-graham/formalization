@@ -1,0 +1,25 @@
+'TateBKummer.gmIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBKummer.muIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBKummer.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBTower.tlEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBTower.picEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBTower.c1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TateBKummer.boundary : ∀ {Y : AlgebraicGeometry.Scheme} {P : OAI.ArithmeticGeometry.FunctionField.Picard} {ℓ : ℕ}
+  [inst : Fact (Nat.Prime ℓ)] (T : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) (n m : ℕ)
+  (hB : (ReaderTateB.kummer Y (ℓ ^ n)).ShortExact) (hT : (TateBKummer.kT T n).ShortExact)
+  (x : ReaderTateB.Hn Y (ReaderTateB.Gm Y) m),
+  (TateBKummer.muH T n (m + 1)) (CategoryTheory.Abelian.Ext.comp x hB.extClass ⋯) =
+    CategoryTheory.Abelian.Ext.comp ((TateBKummer.gmH (T.g Y) m) x) hT.extClass ⋯
+@TateBTower.c1_eq : ∀ {Y : AlgebraicGeometry.Scheme} {P : OAI.ArithmeticGeometry.FunctionField.Picard} {ℓ : ℕ}
+  [inst : Fact (Nat.Prime ℓ)] (T : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) (h : IsUnit ↑ℓ)
+  (hB : ∀ (n : ℕ), (ReaderTateB.kummer Y (ℓ ^ n)).ShortExact) (x : ReaderTateB.Pic Y)
+  (hmem : (fun n => CategoryTheory.Abelian.Ext.comp x ⋯.extClass ⋯) ∈ ReaderTateB.Tl Y ℓ),
+  (TateBTower.tlEquiv T) ⟨fun n => CategoryTheory.Abelian.Ext.comp x ⋯.extClass ⋯, hmem⟩ =
+    (T.c1 h) ((TateBTower.picEquiv T) x)
+@TateBTower.tlEquiv : {Y : AlgebraicGeometry.Scheme} →
+  {P : OAI.ArithmeticGeometry.FunctionField.Picard} →
+    {ℓ : ℕ} →
+      [inst : Fact (Nat.Prime ℓ)] →
+        (T : OAI.ArithmeticGeometry.FunctionField.Kummer P ℓ) → ↥(ReaderTateB.Tl Y ℓ) ≃ₗ[ℤ_[ℓ]] T.HZ Y
+OK Probe.Axioms1427 (lean exit 0)
+DONE

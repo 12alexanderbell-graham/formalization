@@ -1,0 +1,110 @@
+def OAI.ArithmeticGeometry.FunctionField.unitMap : {X Y : Scheme} → (X ⟶ Y) → (↑Γ(Y, ⊤))ˣ →* (↑Γ(X, ⊤))ˣ :=
+fun {X Y : Scheme} (f : X ⟶ Y) => Units.map ↑(CommRingCat.Hom.hom (Scheme.Hom.appTop f))
+def OAI.ArithmeticGeometry.FunctionField.cycleQ : {X : Scheme} →
+  {k : Type} →
+    [inst : Field k] →
+      (f : X ⟶ Spec ↧k) →
+        (Ω : Type) →
+          [inst_1 : Field Ω] →
+            [inst_2 : Algebra k Ω] →
+              {ℓ : ℕ} →
+                [inst_3 : Fact (Nat.Prime ℓ)] →
+                  {P : Picard} → (T : Kummer P ℓ) → ↑ℓ ≠ 0 → TensorProduct ℤ ℚ_[ℓ] (P.Pic X) →ₗ[ℚ_[ℓ]] T.HQ (bar f Ω) :=
+fun {X : Scheme} {k : Type} [Field k] (f : X ⟶ Spec ↧k) (Ω : Type) [Field Ω] [Algebra k Ω] {ℓ : ℕ} [Fact (Nat.Prime ℓ)]
+    {P : Picard} (T : Kummer P ℓ) (h : ↑ℓ ≠ 0) =>
+  T.pullQ (CategoryTheory.Limits.pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))) ∘ₗ
+    LinearMap.liftBaseChange ℚ_[ℓ] (T.c1Q ⋯).toIntLinearMap
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.bar : {X : Scheme} →
+  {k : Type} → [inst : Field k] → (X ⟶ Spec ↧k) → (Ω : Type) → [inst_1 : Field Ω] → [Algebra k Ω] → Scheme :=
+fun {X : Scheme} {k : Type} [Field k] (f : X ⟶ Spec ↧k) (Ω : Type) [Field Ω] [Algebra k Ω] =>
+  CategoryTheory.Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k Ω)))
+def OAI.ArithmeticGeometry.FunctionField.galMap : {X : Scheme} →
+  {k : Type} →
+    [inst : Field k] →
+      (f : X ⟶ Spec ↧k) → {Ω : Type} → [inst_1 : Field Ω] → [inst_2 : Algebra k Ω] → Gal(Ω/k) → (bar f Ω ⟶ bar f Ω) :=
+fun {X : Scheme} {k : Type} [Field k] (f : X ⟶ Spec ↧k) {Ω : Type} [Field Ω] [Algebra k Ω] (σ : Gal(Ω/k)) =>
+  CategoryTheory.Limits.pullback.map f (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) f
+    (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) (CategoryTheory.CategoryStruct.id X)
+    (Spec.map (CommRingCat.ofHom ↑σ)) (CategoryTheory.CategoryStruct.id (Spec ↧k)) ⋯ ⋯
+def OAI.ArithmeticGeometry.FunctionField.geometric : (k Ω : Type) →
+  [inst : Field k] → [Finite k] → [inst_2 : Field Ω] → [inst_3 : Algebra k Ω] → [IsAlgClosure k Ω] → Gal(Ω/k) :=
+fun (k Ω : Type) [Field k] [Finite k] [Field Ω] [Algebra k Ω] [IsAlgClosure k Ω] =>
+  (FiniteField.frobeniusAlgEquivOfAlgebraic k Ω).symm
+/home/claude/ext/s1427/Probe/PrintDefs.lean:10:7: error(lean.unknownIdentifier): Unknown constant `OAI.ArithmeticGeometry.FunctionField.Kummer.HQ`
+/home/claude/ext/s1427/Probe/PrintDefs.lean:11:7: error(lean.unknownIdentifier): Unknown constant `OAI.ArithmeticGeometry.FunctionField.Kummer.pullQ`
+structure OAI.ArithmeticGeometry.FunctionField.InverseImage {X Y : Scheme} (f : X ⟶ Y) : Type 2
+number of parameters: 3
+fields:
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.continuous : (baseChange f).IsContinuous Y.smallEtaleTopology
+      X.smallEtaleTopology
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.star : CategoryTheory.Functor (EtSh Y) (EtSh X)
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.adj : self.star ⊣
+      (baseChange f).sheafPushforwardContinuous AddCommGrpCat Y.smallEtaleTopology X.smallEtaleTopology
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.add : self.star.Additive
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.lex : CategoryTheory.Limits.PreservesFiniteLimits self.star
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.rex : CategoryTheory.Limits.PreservesFiniteColimits self.star
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.constant : (M : AddCommGrpCat) →
+      self.star.obj ((Const Y).obj M) ≅ (Const X).obj M
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.canonical : ∀ (M : AddCommGrpCat) (U : Y.Etale),
+      CategoryTheory.CategoryStruct.comp (generator M U)
+          (((self.adj.homEquiv ((Const Y).obj M) ((Const X).obj M)) (self.constant M).hom).hom.app (Opposite.op U)) =
+        generator M ((baseChange f).obj U)
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.InverseImage.mk {X Y : Scheme} {f : X ⟶ Y}
+    [continuous : (baseChange f).IsContinuous Y.smallEtaleTopology X.smallEtaleTopology]
+    (star : CategoryTheory.Functor (EtSh Y) (EtSh X))
+    (adj : star ⊣ (baseChange f).sheafPushforwardContinuous AddCommGrpCat Y.smallEtaleTopology X.smallEtaleTopology)
+    [add : star.Additive] [lex : CategoryTheory.Limits.PreservesFiniteLimits star]
+    [rex : CategoryTheory.Limits.PreservesFiniteColimits star]
+    (constant : (M : AddCommGrpCat) → star.obj ((Const Y).obj M) ≅ (Const X).obj M)
+    (canonical :
+      ∀ (M : AddCommGrpCat) (U : Y.Etale),
+        CategoryTheory.CategoryStruct.comp (generator M U)
+            (((adj.homEquiv ((Const Y).obj M) ((Const X).obj M)) (constant M).hom).hom.app (Opposite.op U)) =
+          generator M ((baseChange f).obj U)) :
+    InverseImage f
+def OAI.ArithmeticGeometry.FunctionField.InverseImage.pull : {X Y : Scheme} →
+  {f : X ⟶ Y} → (p : InverseImage f) → {A : EtSh Y} → {B : EtSh X} → (p.star.obj A ⟶ B) → (i : ℕ) → H A i → H B i :=
+fun {X Y : Scheme} {f : X ⟶ Y} (p : InverseImage f) {A : EtSh Y} {B : EtSh X} (a : p.star.obj A ⟶ B) (i : ℕ)
+    (x : H A i) =>
+  (CategoryTheory.Abelian.Ext.mk₀ (p.constant (small ℤ)).inv).comp
+    ((CategoryTheory.Abelian.Ext.mapExactFunctor p.star x).comp (CategoryTheory.Abelian.Ext.mk₀ a) ⋯) ⋯
+def OAI.ArithmeticGeometry.FunctionField.baseChange : {X Y : Scheme} →
+  (X ⟶ Y) → CategoryTheory.Functor Y.Etale X.Etale :=
+fun {X Y : Scheme} (f : X ⟶ Y) => CategoryTheory.MorphismProperty.Over.pullback @Etale ⊤ f
+structure OAI.ArithmeticGeometry.FunctionField.Extension {X : Scheme} (g : Gm X) (L : Line X) : Type 2
+number of parameters: 3
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Extension.E : EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Extension.incl : g.sheaf ⟶ self.E
+  OAI.ArithmeticGeometry.FunctionField.Extension.proj : self.E ⟶ (Const X).obj (small ℤ)
+  OAI.ArithmeticGeometry.FunctionField.Extension.zero : CategoryTheory.CategoryStruct.comp self.incl self.proj = 0
+  OAI.ArithmeticGeometry.FunctionField.Extension.ses : { X₁ := g.sheaf, X₂ := self.E, X₃ := (Const X).obj (small ℤ),
+        f := self.incl, g := self.proj, zero := ⋯ }.ShortExact
+  OAI.ArithmeticGeometry.FunctionField.Extension.lift : (i : ↥X) → ↑(self.E.obj.obj (Opposite.op (et (L.U i))))
+  OAI.ArithmeticGeometry.FunctionField.Extension.one : ∀ (i : ↥X),
+      (CategoryTheory.ConcreteCategory.hom (self.proj.hom.app (Opposite.op (et (L.U i))))) (self.lift i) =
+        (CategoryTheory.ConcreteCategory.hom (generator (small ℤ) (et (L.U i)))) { down := 1 }
+  OAI.ArithmeticGeometry.FunctionField.Extension.diff : ∀ (i j : ↥X),
+      (CategoryTheory.ConcreteCategory.hom (self.E.obj.map (leEt ⋯).op)) (self.lift j) -
+          (CategoryTheory.ConcreteCategory.hom (self.E.obj.map (leEt ⋯).op)) (self.lift i) =
+        (CategoryTheory.ConcreteCategory.hom (self.incl.hom.app (Opposite.op (et (L.U i ⊓ L.U j)))))
+          ((g.sections (et (L.U i ⊓ L.U j))).symm (Additive.ofMul (etUnit (L.g i j))))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Extension.mk {X : Scheme} {g : Gm X} {L : Line X} (E : EtSh X)
+    (incl : g.sheaf ⟶ E) (proj : E ⟶ (Const X).obj (small ℤ)) (zero : CategoryTheory.CategoryStruct.comp incl proj = 0)
+    (ses : { X₁ := g.sheaf, X₂ := E, X₃ := (Const X).obj (small ℤ), f := incl, g := proj, zero := zero }.ShortExact)
+    (lift : (i : ↥X) → ↑(E.obj.obj (Opposite.op (et (L.U i)))))
+    (one :
+      ∀ (i : ↥X),
+        (CategoryTheory.ConcreteCategory.hom (proj.hom.app (Opposite.op (et (L.U i))))) (lift i) =
+          (CategoryTheory.ConcreteCategory.hom (generator (small ℤ) (et (L.U i)))) { down := 1 })
+    (diff :
+      ∀ (i j : ↥X),
+        (CategoryTheory.ConcreteCategory.hom (E.obj.map (leEt ⋯).op)) (lift j) -
+            (CategoryTheory.ConcreteCategory.hom (E.obj.map (leEt ⋯).op)) (lift i) =
+          (CategoryTheory.ConcreteCategory.hom (incl.hom.app (Opposite.op (et (L.U i ⊓ L.U j)))))
+            ((g.sections (et (L.U i ⊓ L.U j))).symm (Additive.ofMul (etUnit (L.g i j))))) :
+    Extension g L
+'OAI.ArithmeticGeometry.FunctionField.Surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAILED Probe.PrintDefs (lean exit 1)
