@@ -1,0 +1,147 @@
+def OAI.ArithmeticGeometry.FunctionField.Surface : Prop :=
+∃ (P : Picard),
+  ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+    ∃ (T : Kummer P ℓ),
+      ∀ (k : Type) [inst_1 : Field k] [inst_2 : Finite k] (X : Scheme) (f : X ⟶ Spec ↧k) [Smooth f],
+        Projective f →
+          Order.krullDim ↥X ≤ 2 →
+            ∀ (Ω : Type) [inst_4 : Field Ω] [inst_5 : Algebra k Ω] [inst_6 : IsAlgClosure k Ω] (h : ↑ℓ ≠ 0),
+              Set.range ⇑(cycleQ f Ω T h) = {x : T.HQ (bar f Ω) | (T.pullQ (galMap f (geometric k Ω))) x = x}
+structure OAI.ArithmeticGeometry.FunctionField.Kummer (P : Picard) (ℓ : ℕ) [Fact (Nat.Prime ℓ)] : Type 2
+number of parameters: 3
+parents:
+  OAI.ArithmeticGeometry.FunctionField.Kummer.toAdic : Adic ℓ 2
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Adic.F : (X : Scheme) → ℕ → EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Adic.lower : (X : Scheme) → (n : ℕ) → self.F X (n + 1) ⟶ self.F X n
+  OAI.ArithmeticGeometry.FunctionField.Adic.invImage : {X Y : Scheme} → (f : X ⟶ Y) → InverseImage f
+  OAI.ArithmeticGeometry.FunctionField.Adic.coeff : {X Y : Scheme} →
+      (f : X ⟶ Y) → (n : ℕ) → (self.invImage f).star.obj (self.F Y n) ⟶ self.F X n
+  OAI.ArithmeticGeometry.FunctionField.Adic.HZ : Scheme → Type 1
+  OAI.ArithmeticGeometry.FunctionField.Adic.group : (X : Scheme) → AddCommGroup (self.HZ X)
+  OAI.ArithmeticGeometry.FunctionField.Adic.scalars : (X : Scheme) → Module ℤ_[ℓ] (self.HZ X)
+  OAI.ArithmeticGeometry.FunctionField.Adic.proj : {X : Scheme} → (n : ℕ) → self.HZ X →+ H (self.F X n) 2
+  OAI.ArithmeticGeometry.FunctionField.Adic.smul : ∀ {X : Scheme} (a : ℤ_[ℓ]) (n : ℕ) (x : self.HZ X),
+      (self.proj n) (a • x) = ((PadicInt.toZModPow n) a).val • (self.proj n) x
+  OAI.ArithmeticGeometry.FunctionField.Adic.compat : ∀ {X : Scheme} (x : self.HZ X) (n : ℕ),
+      (CategoryTheory.Sheaf.H.map (self.lower X n) 2) ((self.proj (n + 1)) x) = (self.proj n) x
+  OAI.ArithmeticGeometry.FunctionField.Adic.limit : ∀ {X : Scheme} (y : (n : ℕ) → H (self.F X n) 2),
+      (∀ (n : ℕ), (CategoryTheory.Sheaf.H.map (self.lower X n) 2) (y (n + 1)) = y n) →
+        ∃! x : self.HZ X, ∀ (n : ℕ), (self.proj n) x = y n
+  OAI.ArithmeticGeometry.FunctionField.Adic.pullZ : {X Y : Scheme} → (X ⟶ Y) → self.HZ Y →ₗ[ℤ_[ℓ]] self.HZ X
+  OAI.ArithmeticGeometry.FunctionField.Adic.pullZ_proj : ∀ {X Y : Scheme} (f : X ⟶ Y) (x : self.HZ Y) (n : ℕ),
+      (self.proj n) ((self.pullZ f) x) = (self.invImage f).pull (self.coeff f n) 2 ((self.proj n) x)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.g : (X : Scheme) → Gm X
+  OAI.ArithmeticGeometry.FunctionField.Kummer.incl : (X : Scheme) → (n : ℕ) → self.F X n ⟶ (self.g X).sheaf
+  OAI.ArithmeticGeometry.FunctionField.Kummer.zero : ∀ (X : Scheme) (n : ℕ),
+      CategoryTheory.CategoryStruct.comp (self.incl X n) (ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf) = 0
+  OAI.ArithmeticGeometry.FunctionField.Kummer.mono : ∀ (X : Scheme) (n : ℕ), CategoryTheory.Mono (self.incl X n)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.kernel : ∀ (X : Scheme) (n : ℕ),
+      { X₁ := self.F X n, X₂ := (self.g X).sheaf, X₃ := (self.g X).sheaf, f := self.incl X n,
+          g := ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf, zero := ⋯ }.Exact
+  OAI.ArithmeticGeometry.FunctionField.Kummer.ses : ∀ {X : Scheme},
+      IsUnit ↑ℓ →
+        ∀ (n : ℕ),
+          { X₁ := self.F X n, X₂ := (self.g X).sheaf, X₃ := (self.g X).sheaf, f := self.incl X n,
+              g := ℓ ^ n • CategoryTheory.CategoryStruct.id (self.g X).sheaf, zero := ⋯ }.ShortExact
+  OAI.ArithmeticGeometry.FunctionField.Kummer.transition : ∀ (X : Scheme) (n : ℕ),
+      CategoryTheory.CategoryStruct.comp (self.lower X n) (self.incl X n) = ℓ • self.incl X (n + 1)
+  OAI.ArithmeticGeometry.FunctionField.Kummer.canonical : ∀ {X Y : Scheme} (f : X ⟶ Y) (n : ℕ) (U : Y.Etale)
+      (s : ↑((self.F Y n).obj.obj (Opposite.op U))),
+      Additive.toMul
+          (((self.g X).sections ((baseChange f).obj U))
+            ((CategoryTheory.ConcreteCategory.hom ((self.incl X n).hom.app (Opposite.op ((baseChange f).obj U))))
+              ((CategoryTheory.ConcreteCategory.hom ((self.invImage f).onSections (self.coeff f n) U)) s))) =
+        (unitMap (CategoryTheory.Limits.pullback.fst U.hom f))
+          (Additive.toMul
+            (((self.g Y).sections U)
+              ((CategoryTheory.ConcreteCategory.hom ((self.incl Y n).hom.app (Opposite.op U))) s)))
+  OAI.ArithmeticGeometry.FunctionField.Kummer.picIso : (X : Scheme) → P.Pic X ≃+ H (self.g X).sheaf 1
+  OAI.ArithmeticGeometry.FunctionField.Kummer.picIso_cl : ∀ {X : Scheme} (L : Line X),
+      ∃ (e : Extension (self.g X) L), (self.picIso X) (P.cl L) = ⋯.extClass
+  OAI.ArithmeticGeometry.FunctionField.Kummer.c1 : {X : Scheme} → IsUnit ↑ℓ → P.Pic X →+ self.HZ X
+  OAI.ArithmeticGeometry.FunctionField.Kummer.c1_proj : ∀ {X : Scheme} (h : IsUnit ↑ℓ) (x : P.Pic X) (n : ℕ),
+      (self.proj n) ((self.c1 h) x) = CategoryTheory.Abelian.Ext.comp ((self.picIso X) x) ⋯.extClass ⋯
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Kummer.mk {P : Picard} {ℓ : ℕ} [Fact (Nat.Prime ℓ)] (toAdic : Adic ℓ 2)
+    (g : (X : Scheme) → Gm X) (incl : (X : Scheme) → (n : ℕ) → toAdic.F X n ⟶ (g X).sheaf)
+    (zero :
+      ∀ (X : Scheme) (n : ℕ),
+        CategoryTheory.CategoryStruct.comp (incl X n) (ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf) = 0)
+    (mono : ∀ (X : Scheme) (n : ℕ), CategoryTheory.Mono (incl X n))
+    (kernel :
+      ∀ (X : Scheme) (n : ℕ),
+        { X₁ := toAdic.F X n, X₂ := (g X).sheaf, X₃ := (g X).sheaf, f := incl X n,
+            g := ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf, zero := ⋯ }.Exact)
+    (ses :
+      ∀ {X : Scheme},
+        IsUnit ↑ℓ →
+          ∀ (n : ℕ),
+            { X₁ := toAdic.F X n, X₂ := (g X).sheaf, X₃ := (g X).sheaf, f := incl X n,
+                g := ℓ ^ n • CategoryTheory.CategoryStruct.id (g X).sheaf, zero := ⋯ }.ShortExact)
+    (transition :
+      ∀ (X : Scheme) (n : ℕ), CategoryTheory.CategoryStruct.comp (toAdic.lower X n) (incl X n) = ℓ • incl X (n + 1))
+    (canonical :
+      ∀ {X Y : Scheme} (f : X ⟶ Y) (n : ℕ) (U : Y.Etale) (s : ↑((toAdic.F Y n).obj.obj (Opposite.op U))),
+        Additive.toMul
+            (((g X).sections ((baseChange f).obj U))
+              ((CategoryTheory.ConcreteCategory.hom ((incl X n).hom.app (Opposite.op ((baseChange f).obj U))))
+                ((CategoryTheory.ConcreteCategory.hom ((toAdic.invImage f).onSections (toAdic.coeff f n) U)) s))) =
+          (unitMap (CategoryTheory.Limits.pullback.fst U.hom f))
+            (Additive.toMul
+              (((g Y).sections U) ((CategoryTheory.ConcreteCategory.hom ((incl Y n).hom.app (Opposite.op U))) s))))
+    (picIso : (X : Scheme) → P.Pic X ≃+ H (g X).sheaf 1)
+    (picIso_cl : ∀ {X : Scheme} (L : Line X), ∃ (e : Extension (g X) L), (picIso X) (P.cl L) = ⋯.extClass)
+    (c1 : {X : Scheme} → IsUnit ↑ℓ → P.Pic X →+ toAdic.HZ X)
+    (c1_proj :
+      ∀ {X : Scheme} (h : IsUnit ↑ℓ) (x : P.Pic X) (n : ℕ),
+        (toAdic.proj n) ((c1 h) x) = CategoryTheory.Abelian.Ext.comp ((picIso X) x) ⋯.extClass ⋯) :
+    Kummer P ℓ
+field notation resolution order:
+  OAI.ArithmeticGeometry.FunctionField.Kummer, OAI.ArithmeticGeometry.FunctionField.Adic
+structure OAI.ArithmeticGeometry.FunctionField.Picard : Type 1
+number of parameters: 0
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Picard.Pic : Scheme → Type
+  OAI.ArithmeticGeometry.FunctionField.Picard.group : (X : Scheme) → AddCommGroup (self.Pic X)
+  OAI.ArithmeticGeometry.FunctionField.Picard.pull : {X Y : Scheme} → (X ⟶ Y) → self.Pic Y →+ self.Pic X
+  OAI.ArithmeticGeometry.FunctionField.Picard.cl : {X : Scheme} → Line X → self.Pic X
+  OAI.ArithmeticGeometry.FunctionField.Picard.surj : ∀ {X : Scheme}, Function.Surjective self.cl
+  OAI.ArithmeticGeometry.FunctionField.Picard.iso : ∀ {X : Scheme} (L M : Line X),
+      self.cl L = self.cl M ↔ Coboundary (ratio L M)
+  OAI.ArithmeticGeometry.FunctionField.Picard.sub : ∀ {X : Scheme} (L M : Line X),
+      ∃ (N : Line X), N.toAtlas = ratio L M ∧ self.cl N = self.cl L - self.cl M
+  OAI.ArithmeticGeometry.FunctionField.Picard.pull_cl : ∀ {X Y : Scheme} (f : X ⟶ Y) (L : Line Y),
+      ∃ (M : Line X), M.toAtlas = inverseImage f L ∧ (self.pull f) (self.cl L) = self.cl M
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Picard.mk (Pic : Scheme → Type) [group : (X : Scheme) → AddCommGroup (Pic X)]
+    (pull : {X Y : Scheme} → (X ⟶ Y) → Pic Y →+ Pic X) (cl : {X : Scheme} → Line X → Pic X)
+    (surj : ∀ {X : Scheme}, Function.Surjective cl)
+    (iso : ∀ {X : Scheme} (L M : Line X), cl L = cl M ↔ Coboundary (ratio L M))
+    (sub : ∀ {X : Scheme} (L M : Line X), ∃ (N : Line X), N.toAtlas = ratio L M ∧ cl N = cl L - cl M)
+    (pull_cl :
+      ∀ {X Y : Scheme} (f : X ⟶ Y) (L : Line Y),
+        ∃ (M : Line X), M.toAtlas = inverseImage f L ∧ (pull f) (cl L) = cl M) :
+    Picard
+structure OAI.ArithmeticGeometry.FunctionField.Gm (X : Scheme) : Type 2
+number of parameters: 1
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Gm.sheaf : EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Gm.sections : (U : X.Etale) →
+      ↑(self.sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑Γ(U.left, ⊤))ˣ
+  OAI.ArithmeticGeometry.FunctionField.Gm.res : ∀ {U V : X.Etale} (f : U ⟶ V)
+      (s : ↑(self.sheaf.obj.obj (Opposite.op V))),
+      Additive.toMul ((self.sections U) ((CategoryTheory.ConcreteCategory.hom (self.sheaf.obj.map f.op)) s)) =
+        (unitMap f.left) (Additive.toMul ((self.sections V) s))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Gm.mk {X : Scheme} (sheaf : EtSh X)
+    (sections : (U : X.Etale) → ↑(sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑Γ(U.left, ⊤))ˣ)
+    (res :
+      ∀ {U V : X.Etale} (f : U ⟶ V) (s : ↑(sheaf.obj.obj (Opposite.op V))),
+        Additive.toMul ((sections U) ((CategoryTheory.ConcreteCategory.hom (sheaf.obj.map f.op)) s)) =
+          (unitMap f.left) (Additive.toMul ((sections V) s))) :
+    Gm X
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.Kummer.toAdic : {P : Picard} →
+  {ℓ : ℕ} → [inst : Fact (Nat.Prime ℓ)] → Kummer P ℓ → Adic ℓ 2 :=
+fun (P : Picard) (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (self : Kummer P ℓ) => self.1
+OK Probe.PrintComparator (lean exit 0)

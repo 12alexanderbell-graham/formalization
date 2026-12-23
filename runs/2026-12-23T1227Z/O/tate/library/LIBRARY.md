@@ -71,3 +71,31 @@ exists, machine-checked, in OpenAI's library (`EtID.toH`). What remains is compa
 6. **Surface and base change**: reader B's `IsProjectiveOver` (closed immersion into `Proj k[x₀..xₙ]`) against
    `IsProjective`; `SmoothOfRelativeDimension 2` against `Smooth` + `krullDim ≤ 2` (OpenAI's `DimensionSmooth`);
    reader B's `X ×_k K` (Mathlib pullback) against an `X : SchFT Ω` with `Mu.Geo`.
+
+## Added later in the run: the frozen comparator is in Mathlib's vocabulary (Lean facts, `PrintComparator*.txt`)
+
+`OAI.ArithmeticGeometry.FunctionField.Surface` (the comparator `StatementComparison.TateForDivisors.surface` derives from
+`Mu.SurfaceDivisor`) is `∃ P : Picard, ∀ ℓ prime, ∃ T : Kummer P ℓ, ∀ k : Type finite, X : Scheme, f : X ⟶ Spec k`
+with `[Smooth f]`, `Projective f`, `krullDim X ≤ 2`, `∀ Ω` algebraic closure, `(ℓ : k) ≠ 0`:
+`Set.range (cycleQ f Ω T h) = {x : T.HQ (bar f Ω) | T.pullQ (galMap f (geometric k Ω)) x = x}`. Its objects:
+
+- `EtSh X = Sheaf X.smallEtaleTopology AddCommGrpCat` and `H F i = Sheaf.H F i`: exactly the target of
+  `SheafHTransport.hEquivU` (`../transport/ExtTransport.lean`);
+- `Gm X`: a sheaf with `sections U : F(U) ≃+ Additive Γ(U, 𝒪)ˣ`, compatible with restriction (`res`): pinned up to
+  isomorphism by its sections;
+- `Kummer P ℓ` (data, existentially quantified, but pinned by its axioms): `F X n` with `incl : F X n ⟶ 𝔾_m` mono and
+  exact against `ℓⁿ` (so `F X n ≅ μ_{ℓⁿ}`), `ses` for ℓ invertible, `transition`, `canonical` (pullback on sections);
+  `HZ X` with `proj n : HZ X →+ H (F X n) 2` and `Adic.limit` (`∃!` lift of every compatible family: `HZ X` is the inverse
+  limit), `pullZ` with `pullZ_proj`; **`picIso X : P.Pic X ≃+ H (g X).sheaf 1`** and `c1_proj`: the n-th component of
+  `c1 x` is `Ext.comp (picIso x) (Kummer extClass)`;
+- `Projective f`: a closed immersion `prod.lift f g` with `g : X ⟶ Proj (MvPolynomial.homogeneousSubmodule ι ℤ)`.
+
+**Plan change (judgment): close reader B from the comparator, not from `Mu.SurfaceDivisor`.** The Pic piece (hardest
+above) disappears: the comparator's Pic is identified with `H¹(𝔾_m)` by `picIso`, and reader B's Pic IS `H¹(𝔾_m)`.
+Pieces, hardest first: (a) the Kummer boundary: reader B's `delta` against `Ext.comp _ extClass` through `hEquivU`
+(`hEquiv_map`; a naturality of `hEquiv` for `extClass` is the next lemma to prove); (b) rigidity: `g X ≅ congrU (Gm X)`
+from `sections`/`res`, `F X n ≅ congrU (mu X (ℓⁿ))` from `incl`/`kernel`/`mono`, `HZ X ≅ Tl` from `Adic.limit`/`Adic.compat`;
+(c) pullbacks: `pullZ`, `coeff`, `invImage` against reader B's `pullH`/`muMap`, and `galMap f (geometric k Ω)` against
+reader B's `conj σ`; then `range = Gal-invariants` from `range = Frobenius-invariants` plus invariance of cycle classes
+under every σ; (d) surface: reader B's `IsProjectiveOver` (closed immersion into `Proj k[x₀..xₙ]`) against `Projective`
+(into `Spec k × Proj ℤ[x]`: base change of `Proj`), `SmoothOfRelativeDimension 2` against `Smooth` and `krullDim ≤ 2`.

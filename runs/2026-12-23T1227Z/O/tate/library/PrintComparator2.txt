@@ -1,0 +1,27 @@
+structure OAI.ArithmeticGeometry.FunctionField.Gm (X : Scheme) : Type 2
+number of parameters: 1
+fields:
+  OAI.ArithmeticGeometry.FunctionField.Gm.sheaf : EtSh X
+  OAI.ArithmeticGeometry.FunctionField.Gm.sections : (U : X.Etale) →
+      ↑(self.sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑Γ(U.left, ⊤))ˣ
+  OAI.ArithmeticGeometry.FunctionField.Gm.res : ∀ {U V : X.Etale} (f : U ⟶ V)
+      (s : ↑(self.sheaf.obj.obj (Opposite.op V))),
+      Additive.toMul ((self.sections U) ((CategoryTheory.ConcreteCategory.hom (self.sheaf.obj.map f.op)) s)) =
+        (unitMap f.left) (Additive.toMul ((self.sections V) s))
+constructor:
+  OAI.ArithmeticGeometry.FunctionField.Gm.mk {X : Scheme} (sheaf : EtSh X)
+    (sections : (U : X.Etale) → ↑(sheaf.obj.obj (Opposite.op U)) ≃+ Additive (↑Γ(U.left, ⊤))ˣ)
+    (res :
+      ∀ {U V : X.Etale} (f : U ⟶ V) (s : ↑(sheaf.obj.obj (Opposite.op V))),
+        Additive.toMul ((sections U) ((CategoryTheory.ConcreteCategory.hom (sheaf.obj.map f.op)) s)) =
+          (unitMap f.left) (Additive.toMul ((sections V) s))) :
+    Gm X
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.EtSh : Scheme → Type 2 :=
+fun (X : Scheme) => CategoryTheory.Sheaf X.smallEtaleTopology AddCommGrpCat
+@[reducible] def OAI.ArithmeticGeometry.FunctionField.H : {X : Scheme} → EtSh X → ℕ → Type 1 :=
+fun {X : Scheme} (F : EtSh X) (i : ℕ) => CategoryTheory.Sheaf.H F i
+def OAI.ArithmeticGeometry.FunctionField.Projective : {X Y : Scheme} → (X ⟶ Y) → Prop :=
+fun {X Y : Scheme} (f : X ⟶ Y) =>
+  ∃ (ι : Type) (_ : Finite ι) (g : X ⟶ Proj (MvPolynomial.homogeneousSubmodule ι ℤ)),
+    IsClosedImmersion (CategoryTheory.Limits.prod.lift f g)
+OK Probe.PrintComparator2 (lean exit 0)
