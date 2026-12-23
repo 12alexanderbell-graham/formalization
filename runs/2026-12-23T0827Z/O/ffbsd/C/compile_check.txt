@@ -1,0 +1,4 @@
+runs/2026-12-23T0827Z/O/ffbsd/C/reading.lean:413:8: warning: declaration uses `sorry`
+runs/2026-12-23T0827Z/O/ffbsd/C/reading.lean:427:8: warning: declaration uses `sorry`
+runs/2026-12-23T0827Z/O/ffbsd/C/reading.lean:437:8: warning: declaration uses `sorry`
+exit 0
