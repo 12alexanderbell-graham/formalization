@@ -1,0 +1,133 @@
+class OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA : Prop
+number of parameters: 0
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.coverage : BSD.Covers
+  OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.lines : ∀ (B : Base) (L : B.X.Line),
+      BSD.FiniteCoh B (OAI.NumberTheory.Transcendence.LineBundle.toMod L)
+  OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.bsd : ∀ (B : Base)
+      (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)), A.AbVar → BSD.Claim B A
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.mk (coverage : BSD.Covers)
+    (lines : ∀ (B : Base) (L : B.X.Line), BSD.FiniteCoh B (OAI.NumberTheory.Transcendence.LineBundle.toMod L))
+    (bsd : ∀ (B : Base) (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)), A.AbVar → BSD.Claim B A) :
+    TheoremA
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim (B : Base)
+  (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) : Prop
+number of parameters: 2
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.sha : Finite (B.Sha A)
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.mw : Module.Finite ℤ A.ratPt
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.torsion : torOrd A.ratPt ≠ 0
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.dual : ∃ (D :
+      OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D), A.IsDual D bie
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.heights : ∀
+      (D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D),
+      A.IsDual D bie → BSD.Heights B A D bie
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.neron : Nonempty (NeronModel B.η.hom A)
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.finiteness : ∀ (𝒜 : NeronModel B.η.hom A), BSD.Finiteness B A 𝒜
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.polynomials : ∃! P : B.V → Polynomial ℚ, BSD.LocalPolynomials B A P
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.rational : ∀ (P : B.V → Polynomial ℚ),
+      BSD.LocalPolynomials B A P → ∃ (num : Polynomial ℚ) (den : Polynomial ℚ), BSD.Continuation B P num den
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.leading : ∀
+      (D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D),
+      A.IsDual D bie →
+        ∀ (h : A.ratPt →+ D.ratPt →+ ℚ),
+          IsHeight B A D bie h →
+            ∀ (reg : ℝ),
+              BSD.Regulator B A D h reg →
+                ∀ (P : B.V → Polynomial ℚ),
+                  BSD.LocalPolynomials B A P →
+                    ∀ (num den : Polynomial ℚ),
+                      BSD.Continuation B P num den →
+                        ∀ (𝒜 : NeronModel B.η.hom A),
+                          BSD.Leading (BSD.lValue B num den) (BSD.rank B A) ↑(BSD.formula B A D 𝒜 reg)
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Claim.mk {B : Base}
+    {A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)} (sha : Finite (B.Sha A))
+    (mw : Module.Finite ℤ A.ratPt) (torsion : torOrd A.ratPt ≠ 0)
+    (dual : ∃ (D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D), A.IsDual D bie)
+    (heights :
+      ∀ (D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D),
+        A.IsDual D bie → BSD.Heights B A D bie)
+    (neron : Nonempty (NeronModel B.η.hom A)) (finiteness : ∀ (𝒜 : NeronModel B.η.hom A), BSD.Finiteness B A 𝒜)
+    (polynomials : ∃! P : B.V → Polynomial ℚ, BSD.LocalPolynomials B A P)
+    (rational :
+      ∀ (P : B.V → Polynomial ℚ),
+        BSD.LocalPolynomials B A P → ∃ (num : Polynomial ℚ) (den : Polynomial ℚ), BSD.Continuation B P num den)
+    (leading :
+      ∀ (D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D),
+        A.IsDual D bie →
+          ∀ (h : A.ratPt →+ D.ratPt →+ ℚ),
+            IsHeight B A D bie h →
+              ∀ (reg : ℝ),
+                BSD.Regulator B A D h reg →
+                  ∀ (P : B.V → Polynomial ℚ),
+                    BSD.LocalPolynomials B A P →
+                      ∀ (num den : Polynomial ℚ),
+                        BSD.Continuation B P num den →
+                          ∀ (𝒜 : NeronModel B.η.hom A),
+                            BSD.Leading (BSD.lValue B num den) (BSD.rank B A) ↑(BSD.formula B A D 𝒜 reg)) :
+    BSD.Claim B A
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights (B : Base)
+  (A D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (bie : A.Bi D) : Prop
+number of parameters: 4
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights.sameRank : BSD.rank B A = BSD.rank B D
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights.witness : HeightWitness B A D bie
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights.height : ∃! h : A.ratPt →+ D.ratPt →+ ℚ, IsHeight B A D bie h
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights.regulator : ∀ (h : A.ratPt →+ D.ratPt →+ ℚ),
+      IsHeight B A D bie h → ∃! r : ℝ, BSD.Regulator B A D h r
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Heights.mk {B : Base}
+    {A D : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)} {bie : A.Bi D}
+    (sameRank : BSD.rank B A = BSD.rank B D) (witness : HeightWitness B A D bie)
+    (height : ∃! h : A.ratPt →+ D.ratPt →+ ℚ, IsHeight B A D bie h)
+    (regulator : ∀ (h : A.ratPt →+ D.ratPt →+ ℚ), IsHeight B A D bie h → ∃! r : ℝ, BSD.Regulator B A D h r) :
+    BSD.Heights B A D bie
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.LocalPolynomials : (B : Base) →
+  OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K) → (B.V → Polynomial ℚ) → Prop :=
+fun (B : Base) (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (P : B.V → Polynomial ℚ) =>
+  ∀ (v : B.V), IsLocalPoly A v.K v.q (P v)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.rank : (B : Base) →
+  OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K) → ℕ :=
+fun (B : Base) (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) => Module.finrank ℤ A.ratPt
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Covers : Prop :=
+∀ (k : Type) [inst : Field k] (X : CategoryTheory.Over (AlgebraicGeometry.Sp k)) [grp : CategoryTheory.GrpObj X]
+  [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.GeometricallyIntegral X.hom],
+  ∃ (G : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp k)), G.AbVar ∧ ∃ (e : G.over = X), e ▸ G.overGrp = grp
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.FiniteCoh : (B : Base) → B.X.Mod → Prop :=
+fun (B : Base) (M : B.X.Mod) =>
+  (∀ (i : ℕ), Module.Finite B.k ↑(OAI.NumberTheory.Transcendence.ModSh.H M ↑i)) ∧
+    ∀ (i : ℕ), 1 < i → Subsingleton ↑(OAI.NumberTheory.Transcendence.ModSh.H M ↑i)
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Finiteness (B : Base)
+  (A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)) (𝒜 : NeronModel B.η.hom A) : Prop
+number of parameters: 3
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Finiteness.lie : BSD.FiniteCoh B 𝒜.G.lieBundle
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Finiteness.components : ∀ (v : B.V), componentNumber 𝒜.G v.x ≠ 0
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Finiteness.support : {v : B.V | componentNumber 𝒜.G v.x ≠ 1}.Finite
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Finiteness.mk {B : Base}
+    {A : OAI.NumberTheory.Transcendence.AGp (AlgebraicGeometry.Sp B.K)} {𝒜 : NeronModel B.η.hom A}
+    (lie : BSD.FiniteCoh B 𝒜.G.lieBundle) (components : ∀ (v : B.V), componentNumber 𝒜.G v.x ≠ 0)
+    (support : {v : B.V | componentNumber 𝒜.G v.x ≠ 1}.Finite) : BSD.Finiteness B A 𝒜
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.Base : Type 1
+number of parameters: 0
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.k : Type
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.field : Field self.k
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.finite : Finite self.k
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.p : ℕ
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.char : CharP self.k self.p
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.X : AlgebraicGeometry.Scheme
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.π : self.X ⟶ AlgebraicGeometry.Sp self.k
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.projective : AlgebraicGeometry.IsProjective self.π
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.smoothDim : AlgebraicGeometry.SmoothOfRelativeDimension 1 self.π
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.geomConn : AlgebraicGeometry.GeometricallyConnected self.π
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.mk (k : Type) [field : Field k] [finite : Finite k] (p : ℕ)
+    [char : CharP k p] (X : AlgebraicGeometry.Scheme) (π : X ⟶ AlgebraicGeometry.Sp k)
+    [projective : AlgebraicGeometry.IsProjective π] [smoothDim : AlgebraicGeometry.SmoothOfRelativeDimension 1 π]
+    [geomConn : AlgebraicGeometry.GeometricallyConnected π] : Base
+'OAI.AlgebraicGeometry.FunctionFieldBSD.TheoremA.bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Probe.PrintTheoremA (lean exit 0)

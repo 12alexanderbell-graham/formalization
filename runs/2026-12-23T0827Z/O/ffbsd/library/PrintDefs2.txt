@@ -1,0 +1,60 @@
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.shaKer : (B : Base) →
+  (A : AGp (AlgebraicGeometry.Sp B.K)) →
+    AddSubgroup ↑((A.et (CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Sp B.K))).H 1) :=
+fun (B : Base) (A : AGp (AlgebraicGeometry.Sp B.K)) => ⨅ (v : B.V), (B.resH1 A v).ker
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.LocalPoly.H : {K : Type} →
+  [inst : Field K] →
+    AGp (AlgebraicGeometry.Sp K) →
+      (Kv : Type) → [inst_1 : Field Kv] → [Algebra K Kv] → (ℓ : ℕ) → [Fact (Nat.Prime ℓ)] → Type 1 :=
+fun {K : Type} [Field K] (A : AGp (AlgebraicGeometry.Sp K)) (Kv : Type) [Field Kv] [Algebra K Kv] (ℓ : ℕ)
+    [Fact (Nat.Prime ℓ)] =>
+  Et.cohomQ (LocalPoly.geom A Kv) ℓ 1
+def OAI.AlgebraicGeometry.FunctionFieldBSD.LocalPoly.invSpace : {K : Type} →
+  [inst : Field K] →
+    (A : AGp (AlgebraicGeometry.Sp K)) →
+      (Kv : Type) →
+        [inst_1 : Field Kv] →
+          [inst_2 : Algebra K Kv] → (ℓ : ℕ) → [inst_3 : Fact (Nat.Prime ℓ)] → Submodule ℚ_[ℓ] (LocalPoly.H A Kv ℓ) :=
+fun {K : Type} [Field K] (A : AGp (AlgebraicGeometry.Sp K)) (Kv : Type) [Field Kv] [Algebra K Kv] (ℓ : ℕ)
+    [Fact (Nat.Prime ℓ)] =>
+  { carrier := {x : LocalPoly.H A Kv ℓ | ∀ (σ : LocalPoly.Gal Kv), LocalPoly.inertia σ → (LocalPoly.act A ℓ σ) x = x},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def OAI.AlgebraicGeometry.FunctionFieldBSD.LocalPoly.geomFrob : {Kv : Type} →
+  [inst : Field Kv] → ℕ → LocalPoly.Gal Kv → Prop :=
+fun {Kv : Type} [Field Kv] (q : ℕ) (σ : LocalPoly.Gal Kv) =>
+  ∀ (x : AlgebraicClosure Kv), (∃ (n : ℕ), 0 < n ∧ x ^ n = 1) → σ x ^ q = x
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.LocalPoly.Gal : (Kv : Type) → [Field Kv] → Type :=
+fun (Kv : Type) [Field Kv] => Gal(AlgebraicClosure Kv/Kv)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.LocalPoly.act : {K Kv : Type} →
+  [inst : Field K] →
+    [inst_1 : Field Kv] →
+      [inst_2 : Algebra K Kv] →
+        (A : AGp (AlgebraicGeometry.Sp K)) →
+          (ℓ : ℕ) → [inst_3 : Fact (Nat.Prime ℓ)] → LocalPoly.Gal Kv → Module.End ℚ_[ℓ] (LocalPoly.H A Kv ℓ) :=
+fun {K Kv : Type} [Field K] [Field Kv] [Algebra K Kv] (A : AGp (AlgebraicGeometry.Sp K)) (ℓ : ℕ) [Fact (Nat.Prime ℓ)]
+    (σ : LocalPoly.Gal Kv) =>
+  Et.pullQ ℓ 1 (LocalPoly.semi A σ)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.absDeg : (B : Base) → B.X.Pic → ℤ :=
+fun (B : Base) (L : B.X.Pic) => ↑B.deg * L.degree B.π
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.lieEuler : (B : Base) →
+  (G : AGp B.X) → [AlgebraicGeometry.Smooth G.alg.π] → ℤ :=
+fun (B : Base) (G : AGp B.X) [AlgebraicGeometry.Smooth G.alg.π] => G.lieBundle.euler B.π
+structure AlgebraicGeometry.SFT.{u} (S : AlgebraicGeometry.Scheme) : Type (u + 1)
+number of parameters: 1
+fields:
+  AlgebraicGeometry.SFT.X : AlgebraicGeometry.Scheme
+  AlgebraicGeometry.SFT.π : self.X ⟶ S
+  AlgebraicGeometry.SFT.sft : AlgebraicGeometry.IsSFT self.π
+constructor:
+  AlgebraicGeometry.SFT.mk.{u} {S : AlgebraicGeometry.Scheme} (X : AlgebraicGeometry.Scheme) (π : X ⟶ S)
+    [sft : AlgebraicGeometry.IsSFT π] : AlgebraicGeometry.SFT S
+def OAI.NumberTheory.Transcendence.AGp.pt : {S : AlgebraicGeometry.Scheme} →
+  {R : Type} → [inst : CommRing R] → AGp S → S.pt R → Type :=
+fun {S : AlgebraicGeometry.Scheme} {R : Type} [CommRing R] (G : AGp S) (s : S.pt R) => G.alg.pt s
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.Ô : {B : Base} → B.V → Type :=
+fun {B : Base} (v : B.V) => AdicCompletion (IsLocalRing.maximalIdeal v.O) v.O
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.k : {B : Base} → B.V → Type :=
+fun {B : Base} (v : B.V) => ↑(B.X.residueField v.x)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.η : (B : Base) → B.X.pt B.K :=
+fun (B : Base) => B.X.ptOs (genericPoint ↥B.X)
+OK Probe.PrintDefs2 (lean exit 0)

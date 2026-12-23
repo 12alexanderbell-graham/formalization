@@ -1,0 +1,134 @@
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.Sha : (B : Base) →
+  AGp (AlgebraicGeometry.Sp B.K) → Type 1 :=
+fun (B : Base) (A : AGp (AlgebraicGeometry.Sp B.K)) => ↥(B.shaKer A)
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V (B : Base) : Type
+number of parameters: 1
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.x : ↥B.X
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.closed : IsClosed {self.x}
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.mk {B : Base} (x : ↥B.X) (closed : IsClosed {x}) : B.V
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.K : Base → Type :=
+fun (B : Base) => ↑B.X.functionField
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.q : Base → ℕ :=
+fun (B : Base) => Nat.card B.k
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.q : {B : Base} → B.V → ℕ :=
+fun {B : Base} (v : B.V) => Nat.card v.k
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Base.V.K : {B : Base} → B.V → Type :=
+fun {B : Base} (v : B.V) => FractionRing v.Ô
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.IsLocalPoly {K : Type} [Field K] (A : AGp (AlgebraicGeometry.Sp K))
+  (Kv : Type) [Field Kv] [Algebra K Kv] (q : ℕ) (P : Polynomial ℚ) : Prop
+number of parameters: 8
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.IsLocalPoly.exists_geom : ∃ (σ : LocalPoly.Gal Kv), LocalPoly.geomFrob q σ
+  OAI.AlgebraicGeometry.FunctionFieldBSD.IsLocalPoly.finite : ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+      ↑ℓ ≠ 0 → Module.Finite ℚ_[ℓ] (LocalPoly.H A Kv ℓ)
+  OAI.AlgebraicGeometry.FunctionFieldBSD.IsLocalPoly.detEq : ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+      ↑ℓ ≠ 0 →
+        ∀ (σ : LocalPoly.Gal Kv),
+          LocalPoly.geomFrob q σ →
+            ∃ (hs : ∀ x ∈ LocalPoly.invSpace A Kv ℓ, (LocalPoly.act A ℓ σ) x ∈ LocalPoly.invSpace A Kv ℓ),
+              ∀ (T : ℚ_[ℓ]),
+                Polynomial.eval T (Polynomial.map (algebraMap ℚ ℚ_[ℓ]) P) =
+                  LinearMap.det (1 - (T / ↑q) • LinearMap.restrict (LocalPoly.act A ℓ σ) hs)
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.IsLocalPoly.mk {K : Type} [Field K] {A : AGp (AlgebraicGeometry.Sp K)}
+    {Kv : Type} [Field Kv] [Algebra K Kv] {q : ℕ} {P : Polynomial ℚ}
+    (exists_geom : ∃ (σ : LocalPoly.Gal Kv), LocalPoly.geomFrob q σ)
+    (finite : ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)], ↑ℓ ≠ 0 → Module.Finite ℚ_[ℓ] (LocalPoly.H A Kv ℓ))
+    (detEq :
+      ∀ (ℓ : ℕ) [inst : Fact (Nat.Prime ℓ)],
+        ↑ℓ ≠ 0 →
+          ∀ (σ : LocalPoly.Gal Kv),
+            LocalPoly.geomFrob q σ →
+              ∃ (hs : ∀ x ∈ LocalPoly.invSpace A Kv ℓ, (LocalPoly.act A ℓ σ) x ∈ LocalPoly.invSpace A Kv ℓ),
+                ∀ (T : ℚ_[ℓ]),
+                  Polynomial.eval T (Polynomial.map (algebraMap ℚ ℚ_[ℓ]) P) =
+                    LinearMap.det (1 - (T / ↑q) • LinearMap.restrict (LocalPoly.act A ℓ σ) hs)) :
+    IsLocalPoly A Kv q P
+def OAI.AlgebraicGeometry.FunctionFieldBSD.IsHeight : (B : Base) →
+  (A D : AGp (AlgebraicGeometry.Sp B.K)) → A.Bi D → (A.ratPt →+ D.ratPt →+ ℚ) → Prop :=
+fun (B : Base) (A D : AGp (AlgebraicGeometry.Sp B.K)) (P : A.Bi D) (h : A.ratPt →+ D.ratPt →+ ℚ) =>
+  ∀ (G H : AGp B.X),
+    G.Good →
+      H.Good →
+        ∀ (a : AGp.Cart B.η.hom A G) (d : AGp.Cart B.η.hom D H) (L : G.Bi H),
+          (AlgebraicGeometry.Scheme.Hom.picMap (a.prod d).alg.hom) L = P →
+            (AlgebraicGeometry.Scheme.Hom.picMap (G.prod H).zeroHom.hom) L = 0 →
+              ∀ (x : A.ratPt) (y : D.ratPt) (z : B.X ⟶ (G.prod H).alg.X),
+                CategoryTheory.CategoryStruct.comp z (G.prod H).alg.π = CategoryTheory.CategoryStruct.id B.X →
+                  CategoryTheory.CategoryStruct.comp B.η.hom z =
+                      CategoryTheory.CategoryStruct.comp (AGp.pairPt x y).val.hom (a.prod d).alg.hom →
+                    (h x) y = ↑(B.absDeg ((AlgebraicGeometry.Scheme.Hom.picMap z) L))
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.Regulator : (B : Base) →
+  (A D : AGp (AlgebraicGeometry.Sp B.K)) → (A.ratPt →+ D.ratPt →+ ℚ) → ℝ → Prop :=
+fun (B : Base) (A D : AGp (AlgebraicGeometry.Sp B.K)) (h : A.ratPt →+ D.ratPt →+ ℚ) (r : ℝ) =>
+  ∃ (n : ℕ) (x : Fin n → A.ratPt) (y : Fin n → D.ratPt),
+    BasisMod x ∧ BasisMod y ∧ r = |(Matrix.of fun (i j : Fin n) => Real.log ↑B.p * ↑((h (x i)) (y j))).det|
+def OAI.AlgebraicGeometry.FunctionFieldBSD.BSD.formula : (B : Base) →
+  (A : AGp (AlgebraicGeometry.Sp B.K)) → AGp (AlgebraicGeometry.Sp B.K) → NeronModel B.η.hom A → ℝ → ℝ :=
+fun (B : Base) (A D : AGp (AlgebraicGeometry.Sp B.K)) (𝒜 : NeronModel B.η.hom A) (reg : ℝ) =>
+  ↑(Nat.card (B.Sha A)) * reg / (↑(torOrd A.ratPt) * ↑(torOrd D.ratPt)) * ↑B.q ^ B.lieEuler 𝒜.G *
+    ∏ᶠ (v : B.V), ↑(componentNumber 𝒜.G v.x)
+structure OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel {B S : AlgebraicGeometry.Scheme} (i : S ⟶ B) (A : AGp S) :
+  Type 1
+number of parameters: 4
+fields:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel.G : AGp B
+  OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel.cart : AGp.Cart i A self.G
+  OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel.smooth : AlgebraicGeometry.Smooth self.G.alg.π
+  OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel.mapping : NeronMapping i self.G.alg.π
+constructor:
+  OAI.AlgebraicGeometry.FunctionFieldBSD.NeronModel.mk {B S : AlgebraicGeometry.Scheme} {i : S ⟶ B} {A : AGp S}
+    (G : AGp B) (cart : AGp.Cart i A G) (smooth : AlgebraicGeometry.Smooth G.alg.π) (mapping : NeronMapping i G.alg.π) :
+    NeronModel i A
+structure OAI.NumberTheory.Transcendence.AGp (S : AlgebraicGeometry.Scheme) : Type 1
+number of parameters: 1
+fields:
+  OAI.NumberTheory.Transcendence.AGp.alg : AlgebraicGeometry.SFT S
+  OAI.NumberTheory.Transcendence.AGp.grp : {R : Type} →
+      [inst : CommRing R] → (s : S.pt R) → AddCommGroup (self.alg.pt s)
+  OAI.NumberTheory.Transcendence.AGp.naturality : ∀ {R R' : Type} [inst : CommRing R] [inst_1 : CommRing R']
+      {s : S.pt R} {s' : S.pt R'} (φ : R →+* R') (h : s.map φ = s') (x y : self.alg.pt s),
+      AGp.transferPt self.alg φ h (x + y) = AGp.transferPt self.alg φ h x + AGp.transferPt self.alg φ h y
+constructor:
+  OAI.NumberTheory.Transcendence.AGp.mk {S : AlgebraicGeometry.Scheme} (alg : AlgebraicGeometry.SFT S)
+    (grp : {R : Type} → [inst : CommRing R] → (s : S.pt R) → AddCommGroup (alg.pt s))
+    (naturality :
+      ∀ {R R' : Type} [inst : CommRing R] [inst_1 : CommRing R'] {s : S.pt R} {s' : S.pt R'} (φ : R →+* R')
+        (h : s.map φ = s') (x y : alg.pt s),
+        AGp.transferPt alg φ h (x + y) = AGp.transferPt alg φ h x + AGp.transferPt alg φ h y) :
+    AGp S
+structure OAI.NumberTheory.Transcendence.AGp.AbVar {S : AlgebraicGeometry.Scheme} (G : AGp S) : Prop
+number of parameters: 2
+parents:
+  OAI.NumberTheory.Transcendence.AGp.AbVar.toGood : G.Good
+fields:
+  OAI.NumberTheory.Transcendence.AGp.Good.smooth : AlgebraicGeometry.Smooth G.alg.π
+  OAI.NumberTheory.Transcendence.AGp.Good.geo : AlgebraicGeometry.GeometricallyConnected G.alg.π
+  OAI.NumberTheory.Transcendence.AGp.AbVar.projective : AlgebraicGeometry.IsProjective G.alg.π
+constructor:
+  OAI.NumberTheory.Transcendence.AGp.AbVar.mk {S : AlgebraicGeometry.Scheme} {G : AGp S} (toGood : G.Good)
+    (projective : AlgebraicGeometry.IsProjective G.alg.π) : G.AbVar
+field notation resolution order:
+  OAI.NumberTheory.Transcendence.AGp.AbVar, OAI.NumberTheory.Transcendence.AGp.Good
+@[reducible] def OAI.NumberTheory.Transcendence.AGp.ratPt : {k : Type} →
+  [inst : CommRing k] → AGp (AlgebraicGeometry.Sp k) → Type :=
+fun {k : Type} [CommRing k] (A : AGp (AlgebraicGeometry.Sp k)) => A.pt (AlgebraicGeometry.Sp.pt (RingHom.id k))
+def OAI.AlgebraicGeometry.FunctionFieldBSD.torOrd.{u_1} : (X : Type u_1) → [AddCommGroup X] → ℕ :=
+fun (X : Type u_1) [AddCommGroup X] => Nat.card ↥(Submodule.torsion ℤ X)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.componentNumber : {B : AlgebraicGeometry.Scheme} → AGp B → ↥B → ℕ :=
+fun {B : AlgebraicGeometry.Scheme} (G : AGp B) (v : ↥B) => Nat.card (Components.Rat G.alg.π (B.fromSpecResidueField v))
+def OAI.AlgebraicGeometry.FunctionFieldBSD.HeightWitness : (B : Base) →
+  (A D : AGp (AlgebraicGeometry.Sp B.K)) → A.Bi D → Prop :=
+fun (B : Base) (A D : AGp (AlgebraicGeometry.Sp B.K)) (P : A.Bi D) =>
+  ∃ (G : AGp B.X) (H : AGp B.X) (_ : G.Good) (_ : H.Good) (a : AGp.Cart B.η.hom A G) (d : AGp.Cart B.η.hom D H) (L :
+    G.Bi H),
+    (AlgebraicGeometry.Scheme.Hom.picMap (a.prod d).alg.hom) L = P ∧
+      (AlgebraicGeometry.Scheme.Hom.picMap (G.prod H).zeroHom.hom) L = 0 ∧
+        ∀ (x : A.ratPt) (y : D.ratPt),
+          ∃ (m : ℕ) (n : ℕ) (_ : 0 < m) (_ : 0 < n) (z : B.X ⟶ (G.prod H).alg.X),
+            CategoryTheory.CategoryStruct.comp z (G.prod H).alg.π = CategoryTheory.CategoryStruct.id B.X ∧
+              CategoryTheory.CategoryStruct.comp B.η.hom z =
+                CategoryTheory.CategoryStruct.comp (AGp.pairPt (m • x) (n • y)).val.hom (a.prod d).alg.hom
+OK Probe.PrintDefs (lean exit 0)
