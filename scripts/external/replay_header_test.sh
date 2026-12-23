@@ -61,10 +61,13 @@ opts=$(sh "$T/opts.sh" "$T/src" 2>/dev/null); libs=$(cat "$T/work/outside_libs.t
 echo "$libs" | grep -qx 'leanOptions = { backward.isDefEq.respectTransparency = false, backward.inferInstanceAs.wrap.reuseSubInstances = false }' || { echo "FAIL (6) column-0 close: $libs"; fail=1; }
 echo "$opts" | grep -q respectTransparency && { echo "FAIL (6) library option on the package: $opts"; fail=1; }
 # (7) run 2026-12-20T0627Z: compile_closure.sh's local -D flags are what the replay gives OUR closure libraries
-#     (package [leanOptions] plus every outside library option merged, our_lib_options.txt), from the same parser.
+#     (package [leanOptions] only since run 2026-12-23T1827Z; our_lib_options.txt stays empty), from the same parser.
 printf '%s\n' "$opts" > "$T/top.toml"
 d=$(python3 "$H/lakefile_conf.py" --dflags "$T/top.toml" "$T/work/our_lib_options.txt")
-[ "$d" = "-DautoImplicit=false -Dbackward.isDefEq.respectTransparency=false -Dbackward.inferInstanceAs.wrap.reuseSubInstances=false" ] || { echo "FAIL (7) closure -D flags: $d"; fail=1; }
+# Run 2026-12-23T1827Z: our libraries get the package options only (a library's options stayed on our readings and
+# closures, and failed reader B of TateDivisorsSurface in CI under RADCOM's options): the flags are the package's.
+[ "$d" = "-DautoImplicit=false" ] || { echo "FAIL (7) closure -D flags (package options only): $d"; fail=1; }
+[ -s "$T/work/our_lib_options.txt" ] && { echo "FAIL (7) our libraries given outside library options: $(cat "$T/work/our_lib_options.txt")"; fail=1; }
 grep -q 'lakefile_conf.py" --dflags' "$H/compile_closure.sh" || { echo "FAIL (7) compile_closure.sh does not take its options from lakefile_conf.py"; fail=1; }
 # (5) run 2026-12-20T0427Z: moreServerOptions reach only the language server (never `lake build`): not carried, named
 #     in the log; an option pair outside every field read FAILS (the old step 0b took every pair of the file).

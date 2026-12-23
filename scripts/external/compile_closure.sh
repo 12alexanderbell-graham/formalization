@@ -30,8 +30,8 @@ fi
 # options as -D flags to every file elaborated here. LEANOPTS="" disables.
 # Run 2026-12-20T0627Z (annex LIV): the options come from scripts/external/lakefile_conf.py, the parser replay.sh's
 # step 0b uses since run 0427Z, not from a second regular expression here. A closure module is one of OUR libraries,
-# which the replay builds with the package's [leanOptions] plus every outside library's options merged
-# (our_lib_options.txt), so a local compile uses exactly those. A lakefile the parser cannot read fails here as it
+# which the replay builds with the package's [leanOptions] only (since run 2026-12-23T1827Z; before, every outside
+# library's options were merged in, our_lib_options.txt), so a local compile uses exactly those. A lakefile the parser cannot read fails here as it
 # fails step 0 of the replay, instead of compiling locally with options the replay will not use.
 if [ -z "${LEANOPTS+x}" ]; then
   lcw=$(mktemp -d)

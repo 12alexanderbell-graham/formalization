@@ -7,8 +7,8 @@
                                    library's options), in the outside order, srcDir dropped (step 0 copies every
                                    module to the work root)
     <work>/outside_lib_names.txt:  their names, one per line
-    <work>/our_lib_options.txt:    every library option of the outside project merged (for our own Readings/closure
-                                   libraries, which were built that way before this script)
+    <work>/our_lib_options.txt:    options for our own Readings/closure libraries beyond the package's: always empty
+                                   since run 2026-12-23T1827Z (they were every outside library option merged)
     stderr: what was read, so the replay log shows the options every module was built with
   Exit 3 (with "FAIL: ...") on any option construct it cannot convert: a dropped option fails only the modules that
   need it, deep in a build, and reads as a defect of the outside proof.
@@ -294,7 +294,16 @@ if '[leanOptions]' not in TOP:
 print('\n'.join(TOP))
 open(os.path.join(work, 'outside_libs.toml'), 'w').write('\n'.join(LIBS) + ('\n' if LIBS else ''))
 open(os.path.join(work, 'outside_lib_names.txt'), 'w').write('\n'.join(NAMES) + ('\n' if NAMES else ''))
-# Our own libraries (Readings, closures) were built with every outside library's options merged in (the old step 0b);
-# they keep that, so a reading elaborates as before (e.g. autoImplicit off when the outside sets it on a library).
-open(os.path.join(work, 'our_lib_options.txt'), 'w').write(
-    ('leanOptions = { ' + ', '.join(f'{key(n)} = {v}' for n, v in LIBOPTS.items()) + ' }\n') if LIBOPTS else '')
+# Run 2026-12-23T1827Z (annex LIV): our own libraries (Readings, closures) get the package's [leanOptions] only, as
+# Lake gives any library with no options of its own; they no longer get every outside library's options merged in.
+# Why: at OpenAI 25d68c071 the merge put RADCOM's `backward.isDefEq.respectTransparency = false` and
+# `backward.inferInstanceAs.wrap.reuseSubInstances = false` on every reading and closure, options OpenAI sets for one
+# library to keep Lean 4.32 behaviour. A blind reading compiled by its reader and by pin_compile.sh with the package
+# options only (TateDivisorsSurface reader B) then failed in CI ("Readings/TateB.lean:202:4: No goals to be solved",
+# coverage 51371811361 and 51297280415's successor), so every O-tatediv-b coverage run failed before any closure was
+# judged, and every closure was judged under options its local compile never used. A library's options are not part
+# of what a reading or a closure means; the merged dict is still logged (stderr) and kept out of the build.
+if LIBOPTS:
+    sys.stderr.write('outside library options NOT given to our libraries (Lake: package options only): '
+                     + ', '.join(f'{key(n)} = {v}' for n, v in LIBOPTS.items()) + '\n')
+open(os.path.join(work, 'our_lib_options.txt'), 'w').close()
