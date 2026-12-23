@@ -734,6 +734,9 @@ def load_obj():
     return out
 
 
+# Run 2026-12-23T0427Z (annex LIV): `ident` is pure and the selftest calls it on every line of the base files in each of
+# its 138 cases (3.6 million calls, 98% of a 2-minute run, profile in runs/2026-12-23T0427Z/README.md); memoised.
+@functools.lru_cache(maxsize=None)
 def ident(line):
     """identity of a line for 'new': the STATE.md update prefixes are dropped, so moving the last update line to
     'Previous update' is no new line"""

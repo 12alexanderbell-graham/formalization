@@ -2103,3 +2103,10 @@
 - Target O, O176 ShaFiniteness: `DecConj.lean` (T1+T2), `ShaTrans{A,B,C}.lean` (T3: each reading conditional on `LocalInj`), `LocalInjRed.lean` (T4 reduction, `OrbitTors` proved), `ShaMainA.lean` (reader A closed from OpenAI's `main`, no bridge). Manifest O-shafin-h1 extended; coverage 51234791742 dispatched.
 - Annex LIV: PROMPT working note (list an outside library's own statements before proving a bridge to its frozen statement); oldest note to PROMPT_NOTES.md.
 - Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaFiniteness line), STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT.
+
+## Run 2026-12-23T0427Z
+- CI read: leanchecker shard 1/32 of O-shafin and O-shaav PASSED; judge 51239593481 checked and kernel shards success; coverage 51234791742 `COVERAGE 0/3` (its manifest predates ShaMainA).
+- Target O, O176 ShaFiniteness: `ShaMainB.lean`, `ShaMainC.lean` (readers B and C closed from OpenAI's `main`, no bridge); local `COVERAGE 3/3`; manifest O-shafin-h1 extended; coverage 51253333355 dispatched.
+- Target O, O176 ShaAV: brief, three blind readings, OpenAI's library statement printed (textbook Ш).
+- Annex LIV: PROMPT working note (`rfl` probes at the concrete objects before any transport); `check_headline_mentions.py`: `ident` memoised (commit hook 2 min 15 s → 11 s); oldest note to PROMPT_NOTES.md.
+- Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaFiniteness line), STATE (next step, daily review), STATE_HISTORY, LEDGER, BLUEPRINT.

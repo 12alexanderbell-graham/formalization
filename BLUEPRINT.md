@@ -1014,3 +1014,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Frozen Sha (crossed form) onto each reader's `ShaDec`; each reading from OpenAI's theorem conditional on `LocalInj`: `ShaTransA.lean`, `ShaTransB.lean`, `ShaTransC.lean` (`readerX_of_localInj`, `readerX_of_frozen`).
 - `LocalInj` ⟸ `OrbitTors` (PROVED, every field) + `DivMod` + `DivAlg` (OPEN): `LocalInjRed.lean`.
 - Reader A closed from `OAI.NumberTheory.ShaFiniteness.main`, no bridge: `ShaMainA.lean` (`ShaMainA.readerA_of_main`). Open: readers B, C by the same route.
+
+## O176 ShaFiniteness closed for all readers; ShaAV readings (run 2026-12-23T0427Z)
+- Reader B from `main`: `runs/2026-12-23T0427Z/O/sha/closure/ShaMainB.lean` (`ShaMainB.readerB_claim`).
+- Embedding independence of OpenAI's local condition: `ShaMainC.res_zero_of`; reader C from `main` for every real embedding: `ShaMainC.readerC_claim`.
+- ShaAV: blind readings `runs/2026-12-23T0427Z/O/shaav/{A,B,C}/reading.lean`; library statement `LIBRARY.md`. Open: closures from `SAV.main` (STATE step 1).
