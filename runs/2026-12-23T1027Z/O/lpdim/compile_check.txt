@@ -1,0 +1,11 @@
+Run 2026-12-23T1027Z, local compiles (lean -DautoImplicit=false), every file exit 0, every #print axioms line
+[propext, Classical.choice, Quot.sound]:
+1. This repository's Lean 4.35.0 / Mathlib v4.35.0: BallLp.lean (BallLp.ball_isometric), BallReaders.lean
+   (readerA_admissible, readerC_hasEmbeddingDim, closure_C_exists) against runs/2026-12-02T0028Z/O/lpdim/closure/Readings.lean.
+2. Lean 4.34.1 / Mathlib d13f23b (the O176 pin's Mathlib, /home/claude/ext/pin made from a two-line lakefile; the
+   O-lpdim pin 3344da5's own Mathlib revision was not read): the same two files, and LpDimOne.lean
+   (closure_A_limitOne) after run 2026-12-02T0028Z's Closure.lean, both against a LOCAL STUB of
+   ComparatorChallenges.SubpolynomialLp reconstructed from Closure.lean's uses (GoodDimension, dimension,
+   source_main with a sorry). Closure.lean compiles against the stub, so the stub agrees with the frozen statement
+   in every part Closure.lean uses, but it is NOT OpenAI's file: closure_A_limitOne is checked only once the
+   proposed O-lpdim manifest line (runs/2026-12-23T1027Z/MANIFEST_LINES.txt) is replayed at the pin.
