@@ -1,0 +1,41 @@
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.cycleQ : {k Ω : Type} →
+  [inst : Field k] →
+    [inst_1 : Field Ω] →
+      [inst_2 : Algebra k Ω] →
+        {Y : AlgebraicGeometry.SchFT k} →
+          {X : AlgebraicGeometry.SchFT Ω} →
+            (ℓ : ℕ) →
+              [inst_3 : Fact (Nat.Prime ℓ)] →
+                (c : Mu.Geo Y X) →
+                  ↑ℓ ≠ 0 → (S : Set Gal(Ω/k)) → TensorProduct ℤ ℚ_[ℓ] Y.X.Pic →ₗ[ℚ_[ℓ]] ↥(Mu.invQ ℓ c S) :=
+fun {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] {Y : AlgebraicGeometry.SchFT k} {X : AlgebraicGeometry.SchFT Ω}
+    (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (c : Mu.Geo Y X) (h : ↑ℓ ≠ 0) (S : Set Gal(Ω/k)) =>
+  LinearMap.codRestrict (Mu.invQ ℓ c S) (Mu.pullQ ℓ 2 c.hom) ⋯ ∘ₗ
+    LinearMap.liftBaseChange ℚ_[ℓ] (Mu.c1Q ⋯).toIntLinearMap
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.Geo : {k Ω : Type} →
+  [inst : Field k] →
+    [inst_1 : Field Ω] → [Algebra k Ω] → AlgebraicGeometry.SchFT k → AlgebraicGeometry.SchFT Ω → Type :=
+fun {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] (Y : AlgebraicGeometry.SchFT k) (X : AlgebraicGeometry.SchFT Ω) =>
+  AlgebraicGeometry.SFT.Cart (AlgebraicGeometry.Sp.map (algebraMap k Ω)) X Y
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.geometric : (k Ω : Type) →
+  [inst : Field k] → [inst_1 : Field Ω] → [Finite k] → [inst_3 : Algebra k Ω] → [Algebra.IsAlgebraic k Ω] → Gal(Ω/k) :=
+fun (k Ω : Type) [Field k] [Field Ω] [Finite k] [Algebra k Ω] [Algebra.IsAlgebraic k Ω] =>
+  (FiniteField.frobeniusAlgEquivOfAlgebraic k Ω)⁻¹
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.cycleZ : {k Ω : Type} →
+  [inst : Field k] →
+    [inst_1 : Field Ω] →
+      [inst_2 : Algebra k Ω] →
+        {Y : AlgebraicGeometry.SchFT k} →
+          {X : AlgebraicGeometry.SchFT Ω} →
+            (ℓ : ℕ) →
+              [inst_3 : Fact (Nat.Prime ℓ)] →
+                (c : Mu.Geo Y X) →
+                  ↑ℓ ≠ 0 → (S : Set Gal(Ω/k)) → TensorProduct ℤ ℤ_[ℓ] Y.X.Pic →ₗ[ℤ_[ℓ]] ↥(Mu.invZ ℓ c S) :=
+fun {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] {Y : AlgebraicGeometry.SchFT k} {X : AlgebraicGeometry.SchFT Ω}
+    (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (c : Mu.Geo Y X) (h : ↑ℓ ≠ 0) (S : Set Gal(Ω/k)) =>
+  LinearMap.codRestrict (Mu.invZ ℓ c S) (Mu.pullZ ℓ 2 c.hom) ⋯ ∘ₗ
+    LinearMap.liftBaseChange ℤ_[ℓ] (Mu.c1Z ⋯).toIntLinearMap
+/tmp/claude-0/-home-claude-formalization/557ba2c6-7051-59ca-928f-256ab256b2b8/scratchpad/pc/Probe/PrintCycle.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Mu.inv`
+@[reducible] def AlgebraicGeometry.SchFT.{u} : (R : Type u) → [CommRing R] → Type (u + 1) :=
+fun (R : Type u) [CommRing R] => AlgebraicGeometry.SFT (AlgebraicGeometry.Sp R)
+FAILED Probe.PrintCycle (lean exit 1)

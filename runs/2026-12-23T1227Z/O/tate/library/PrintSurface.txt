@@ -1,0 +1,9 @@
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceDivisor : Prop :=
+∀ (k : Type) [inst : Field k] [inst_1 : Finite k] (Y : AlgebraicGeometry.SchFT k) [AlgebraicGeometry.Smooth Y.π]
+  [AlgebraicGeometry.IsProjective Y.π],
+  Order.krullDim ↥Y.X ≤ 2 →
+    ∀ (Ω : Type) [inst_4 : Field Ω] [inst_5 : Algebra k Ω] [inst_6 : IsAlgClosure k Ω] (X : AlgebraicGeometry.SchFT Ω)
+      (c : Mu.Geo Y X) (ℓ : ℕ) [inst_7 : Fact (Nat.Prime ℓ)] (h : ↑ℓ ≠ 0),
+      Function.Surjective ⇑(Mu.cycleQ ℓ c h {Mu.geometric k Ω})
+'OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.SurfaceDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Probe.PrintSurface (lean exit 0)

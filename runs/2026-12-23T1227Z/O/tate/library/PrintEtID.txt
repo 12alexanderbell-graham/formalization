@@ -1,0 +1,154 @@
+@[reducible] def OAI.NumberTheory.Transcendence.EtID.Ab : AlgebraicGeometry.Scheme → Type 2 :=
+fun (X : AlgebraicGeometry.Scheme) => CategoryTheory.Sheaf X.smallEtaleTopology AddCommGrpCat
+structure OAI.NumberTheory.Transcendence.EtID.MathlibIdentification : Prop
+number of parameters: 0
+fields:
+  OAI.NumberTheory.Transcendence.EtID.MathlibIdentification.exists_id : Nonempty EtID.Identification
+  OAI.NumberTheory.Transcendence.EtID.MathlibIdentification.negative : ∀ (X : AlgebraicGeometry.Scheme) (R : Type)
+      [inst : Ring R], ∀ i < 0, Subsingleton ↑(Et.cohom R X i)
+  OAI.NumberTheory.Transcendence.EtID.MathlibIdentification.negative_rel : ∀ {X Y : AlgebraicGeometry.Scheme}
+      (f : Y ⟶ X) (R : Type) [inst : Ring R], ∀ i < 0, Subsingleton ↑((EtID.rel f R).H i)
+constructor:
+  OAI.NumberTheory.Transcendence.EtID.MathlibIdentification.mk (exists_id : Nonempty EtID.Identification)
+    (negative : ∀ (X : AlgebraicGeometry.Scheme) (R : Type) [inst : Ring R], ∀ i < 0, Subsingleton ↑(Et.cohom R X i))
+    (negative_rel :
+      ∀ {X Y : AlgebraicGeometry.Scheme} (f : Y ⟶ X) (R : Type) [inst : Ring R],
+        ∀ i < 0, Subsingleton ↑((EtID.rel f R).H i)) :
+    EtID.MathlibIdentification
+structure OAI.NumberTheory.Transcendence.EtID.Identification : Type 2
+number of parameters: 0
+fields:
+  OAI.NumberTheory.Transcendence.EtID.Identification.s : EtID.Representatives
+  OAI.NumberTheory.Transcendence.EtID.Identification.abs : EtID.Absolute self.s
+  OAI.NumberTheory.Transcendence.EtID.Identification.pair : {X Y : AlgebraicGeometry.Scheme} →
+      (i : Y ⟶ X) →
+        [AlgebraicGeometry.IsClosedImmersion i] → (R : Type) → [inst : Ring R] → EtID.Relative self.s self.abs i R
+  OAI.NumberTheory.Transcendence.EtID.Identification.post : ∀ {X Y : AlgebraicGeometry.Scheme} (i : Y ⟶ X)
+      [inst : AlgebraicGeometry.IsClosedImmersion i] {R S : Type} [inst_1 : Ring R] [inst_2 : Ring S] (a : R →+ S),
+      ∃ (t : (self.pair i R).seq.K ⟶ (self.pair i S).seq.K),
+        CategoryTheory.CategoryStruct.comp t (self.pair i S).seq.ι =
+            CategoryTheory.CategoryStruct.comp (self.pair i R).seq.ι (self.s.mapC X a) ∧
+          ∀ (n : ℕ) (x : ↑((EtID.rel i R).H ↑n)),
+            ((self.pair i S).iso n) (((EtID.relPost i a).H ↑n) x) =
+              (CategoryTheory.Sheaf.H.map t n) (((self.pair i R).iso n) x)
+  OAI.NumberTheory.Transcendence.EtID.Identification.pull : ∀ {X Y X' Y' : AlgebraicGeometry.Scheme} {i : Y ⟶ X}
+      {i' : Y' ⟶ X'} [inst : AlgebraicGeometry.IsClosedImmersion i] [inst_1 : AlgebraicGeometry.IsClosedImmersion i']
+      (R : Type) [inst_2 : Ring R] (f : X ⟶ X') (g : Y ⟶ Y')
+      (w : CategoryTheory.CategoryStruct.comp i f = CategoryTheory.CategoryStruct.comp g i'),
+      ∃ (t : (EtID.pullAb f).obj (self.pair i' R).seq.K ⟶ (self.pair i R).seq.K),
+        CategoryTheory.CategoryStruct.comp t (self.pair i R).seq.ι =
+            CategoryTheory.CategoryStruct.comp ((EtID.pullAb f).map (self.pair i' R).seq.ι) (self.s.pullC R f) ∧
+          ∀ (n : ℕ) (x : ↑((EtID.rel i' R).H ↑n)),
+            ((self.pair i R).iso n) (((EtID.relPull R f g w).H ↑n) x) =
+              EtID.pullH (self.s.c f) t n (((self.pair i' R).iso n) x)
+constructor:
+  OAI.NumberTheory.Transcendence.EtID.Identification.mk (s : EtID.Representatives) (abs : EtID.Absolute s)
+    (pair :
+      {X Y : AlgebraicGeometry.Scheme} →
+        (i : Y ⟶ X) → [AlgebraicGeometry.IsClosedImmersion i] → (R : Type) → [inst : Ring R] → EtID.Relative s abs i R)
+    (post :
+      ∀ {X Y : AlgebraicGeometry.Scheme} (i : Y ⟶ X) [inst : AlgebraicGeometry.IsClosedImmersion i] {R S : Type}
+        [inst_1 : Ring R] [inst_2 : Ring S] (a : R →+ S),
+        ∃ (t : (pair i R).seq.K ⟶ (pair i S).seq.K),
+          CategoryTheory.CategoryStruct.comp t (pair i S).seq.ι =
+              CategoryTheory.CategoryStruct.comp (pair i R).seq.ι (s.mapC X a) ∧
+            ∀ (n : ℕ) (x : ↑((EtID.rel i R).H ↑n)),
+              ((pair i S).iso n) (((EtID.relPost i a).H ↑n) x) =
+                (CategoryTheory.Sheaf.H.map t n) (((pair i R).iso n) x))
+    (pull :
+      ∀ {X Y X' Y' : AlgebraicGeometry.Scheme} {i : Y ⟶ X} {i' : Y' ⟶ X'} [inst : AlgebraicGeometry.IsClosedImmersion i]
+        [inst_1 : AlgebraicGeometry.IsClosedImmersion i'] (R : Type) [inst_2 : Ring R] (f : X ⟶ X') (g : Y ⟶ Y')
+        (w : CategoryTheory.CategoryStruct.comp i f = CategoryTheory.CategoryStruct.comp g i'),
+        ∃ (t : (EtID.pullAb f).obj (pair i' R).seq.K ⟶ (pair i R).seq.K),
+          CategoryTheory.CategoryStruct.comp t (pair i R).seq.ι =
+              CategoryTheory.CategoryStruct.comp ((EtID.pullAb f).map (pair i' R).seq.ι) (s.pullC R f) ∧
+            ∀ (n : ℕ) (x : ↑((EtID.rel i' R).H ↑n)),
+              ((pair i R).iso n) (((EtID.relPull R f g w).H ↑n) x) = EtID.pullH (s.c f) t n (((pair i' R).iso n) x)) :
+    EtID.Identification
+structure OAI.NumberTheory.Transcendence.EtID.Representatives : Type 2
+number of parameters: 0
+fields:
+  OAI.NumberTheory.Transcendence.EtID.Representatives.c : {X Y : AlgebraicGeometry.Scheme} →
+      (f : X ⟶ Y) → EtID.PullConstant f
+  OAI.NumberTheory.Transcendence.EtID.Representatives.C : (X : AlgebraicGeometry.Scheme) →
+      (R : Type) → [Ring R] → EtID.Ab X
+  OAI.NumberTheory.Transcendence.EtID.Representatives.iso : (X : AlgebraicGeometry.Scheme) →
+      (R : Type) → [inst : Ring R] → (EtID.const X).obj (EtID.small R) ≅ self.C X R
+constructor:
+  OAI.NumberTheory.Transcendence.EtID.Representatives.mk
+    (c : {X Y : AlgebraicGeometry.Scheme} → (f : X ⟶ Y) → EtID.PullConstant f)
+    (C : (X : AlgebraicGeometry.Scheme) → (R : Type) → [Ring R] → EtID.Ab X)
+    (iso : (X : AlgebraicGeometry.Scheme) → (R : Type) → [inst : Ring R] → (EtID.const X).obj (EtID.small R) ≅ C X R) :
+    EtID.Representatives
+structure OAI.NumberTheory.Transcendence.EtID.Relative {X Y : AlgebraicGeometry.Scheme} (s : EtID.Representatives)
+  (abs : EtID.Absolute s) (i : Y ⟶ X) (R : Type) [Ring R] : Type 2
+number of parameters: 7
+fields:
+  OAI.NumberTheory.Transcendence.EtID.Relative.seq : EtID.Sequence s i R
+  OAI.NumberTheory.Transcendence.EtID.Relative.iso : (n : ℕ) → ↑((EtID.rel i R).H ↑n) ≃+ EtID.H self.seq.K n
+  OAI.NumberTheory.Transcendence.EtID.Relative.forget : ∀ (n : ℕ) (x : ↑((Cx.fiber (Et.pull R i)).H ↑n)),
+      (abs.iso X R n) (((Cx.fiber.π (Et.pull R i)).H ↑n) x) = (CategoryTheory.Sheaf.H.map self.seq.ι n) ((self.iso n) x)
+  OAI.NumberTheory.Transcendence.EtID.Relative.boundary : ∀ (n : ℕ) (x : ↑(Et.cohom R Y ↑n)) (y : EtID.H self.seq.Q n),
+      (abs.iso Y R n) x = EtID.pullH (s.c i) self.seq.α n y →
+        (self.iso (n + 1)) ((Cx.fiber.δ (Et.pull R i) ⋯) x) = CategoryTheory.Abelian.Ext.comp y ⋯.extClass ⋯
+constructor:
+  OAI.NumberTheory.Transcendence.EtID.Relative.mk {X Y : AlgebraicGeometry.Scheme} {s : EtID.Representatives}
+    {abs : EtID.Absolute s} {i : Y ⟶ X} {R : Type} [Ring R] (seq : EtID.Sequence s i R)
+    (iso : (n : ℕ) → ↑((EtID.rel i R).H ↑n) ≃+ EtID.H seq.K n)
+    (forget :
+      ∀ (n : ℕ) (x : ↑((Cx.fiber (Et.pull R i)).H ↑n)),
+        (abs.iso X R n) (((Cx.fiber.π (Et.pull R i)).H ↑n) x) = (CategoryTheory.Sheaf.H.map seq.ι n) ((iso n) x))
+    (boundary :
+      ∀ (n : ℕ) (x : ↑(Et.cohom R Y ↑n)) (y : EtID.H seq.Q n),
+        (abs.iso Y R n) x = EtID.pullH (s.c i) seq.α n y →
+          (iso (n + 1)) ((Cx.fiber.δ (Et.pull R i) ⋯) x) = CategoryTheory.Abelian.Ext.comp y ⋯.extClass ⋯) :
+    EtID.Relative s abs i R
+structure OAI.NumberTheory.Transcendence.EtID.Sequence {X Y : AlgebraicGeometry.Scheme} (s : EtID.Representatives)
+  (i : Y ⟶ X) (R : Type) [Ring R] : Type 2
+number of parameters: 6
+fields:
+  OAI.NumberTheory.Transcendence.EtID.Sequence.K : EtID.Ab X
+  OAI.NumberTheory.Transcendence.EtID.Sequence.Q : EtID.Ab X
+  OAI.NumberTheory.Transcendence.EtID.Sequence.ι : self.K ⟶ s.C X R
+  OAI.NumberTheory.Transcendence.EtID.Sequence.π : s.C X R ⟶ self.Q
+  OAI.NumberTheory.Transcendence.EtID.Sequence.zero : CategoryTheory.CategoryStruct.comp self.ι self.π = 0
+  OAI.NumberTheory.Transcendence.EtID.Sequence.ses : { X₁ := self.K, X₂ := s.C X R, X₃ := self.Q, f := self.ι,
+        g := self.π, zero := ⋯ }.ShortExact
+  OAI.NumberTheory.Transcendence.EtID.Sequence.α : (EtID.pullAb i).obj self.Q ⟶ s.C Y R
+  OAI.NumberTheory.Transcendence.EtID.Sequence.restrict : CategoryTheory.CategoryStruct.comp
+        ((EtID.pullAb i).map self.π) self.α =
+      s.pullC R i
+  OAI.NumberTheory.Transcendence.EtID.Sequence.isIso : CategoryTheory.IsIso
+      (((EtID.adj i).homEquiv self.Q (s.C Y R)) self.α)
+  OAI.NumberTheory.Transcendence.EtID.Sequence.compare : ∀ (n : ℕ), Function.Bijective (EtID.pullH (s.c i) self.α n)
+constructor:
+  OAI.NumberTheory.Transcendence.EtID.Sequence.mk {X Y : AlgebraicGeometry.Scheme} {s : EtID.Representatives}
+    {i : Y ⟶ X} {R : Type} [Ring R] (K Q : EtID.Ab X) (ι : K ⟶ s.C X R) (π : s.C X R ⟶ Q)
+    (zero : CategoryTheory.CategoryStruct.comp ι π = 0)
+    (ses : { X₁ := K, X₂ := s.C X R, X₃ := Q, f := ι, g := π, zero := zero }.ShortExact)
+    (α : (EtID.pullAb i).obj Q ⟶ s.C Y R)
+    (restrict : CategoryTheory.CategoryStruct.comp ((EtID.pullAb i).map π) α = s.pullC R i)
+    (isIso : CategoryTheory.IsIso (((EtID.adj i).homEquiv Q (s.C Y R)) α))
+    (compare : ∀ (n : ℕ), Function.Bijective (EtID.pullH (s.c i) α n)) : EtID.Sequence s i R
+def OAI.NumberTheory.Transcendence.EtID.toMath.{u_1} : {X : AlgebraicGeometry.Scheme} →
+  {K : CxSh (EtSite X)} →
+    {A : EtID.Native X} → K.AsSingle 0 A → (n : ℕ) → ↑(K.Rsections.H ↑n) ≃+ EtID.H ((EtID.E X).obj A) n :=
+fun {X : AlgebraicGeometry.Scheme} {K : CxSh (EtSite X)} {A : EtID.Native X} (k : K.AsSingle 0 A) (n : ℕ) =>
+  (k.isoH ↑n).trans (EtID.toH A n)
+def OAI.NumberTheory.Transcendence.EtID.iso : (X : AlgebraicGeometry.Scheme) →
+  (M : AddCommGrpCat) → (EtID.const X).obj M ≅ (EtID.E X).obj (EtID.con X M) :=
+fun (X : AlgebraicGeometry.Scheme) (M : AddCommGrpCat) =>
+  (AbSh.constantIso ⋯).app M ≪≫
+    (EtID.abEquiv X).functor.mapIso (ToposInterop.Standard.pullConstant (EtID.send X) M).symm
+def OAI.NumberTheory.Transcendence.EtID.toH : {X : AlgebraicGeometry.Scheme} →
+  (A : EtID.Native X) → (n : ℕ) → ↑(AbSh.H A ↑n) ≃+ EtID.H ((EtID.E X).obj A) n :=
+fun {X : AlgebraicGeometry.Scheme} (A : EtID.Native X) (n : ℕ) =>
+  AbSh.compareExt (EtID.equivAb X) (EtID.iso X (EtID.small ℤ)) A n
+@[reducible] def OAI.NumberTheory.Transcendence.EtID.Native : AlgebraicGeometry.Scheme → Type 2 :=
+fun (X : AlgebraicGeometry.Scheme) => AbSh (EtSite X)
+'OAI.NumberTheory.Transcendence.EtID.toH' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Probe.PrintEtID (lean exit 0)
+
+real	0m7.361s
+user	0m3.073s
+sys	0m2.257s

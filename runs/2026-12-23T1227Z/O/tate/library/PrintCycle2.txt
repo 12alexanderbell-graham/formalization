@@ -1,0 +1,23 @@
+def AlgebraicGeometry.Scheme.Pic : Scheme → Type :=
+fun (X : Scheme) => Additive (X.Line ⧸ X.principalLine.range)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.c1Q : {X : Scheme} →
+  {ℓ : ℕ} → [inst : Fact (Nat.Prime ℓ)] → Mu.Good ℓ X → X.Pic →+ Mu.HQ ℓ X 2 :=
+fun {X : Scheme} {ℓ : ℕ} [Fact (Nat.Prime ℓ)] (h : Mu.Good ℓ X) => (Mu.toQ ℓ X 2).toAddMonoidHom.comp (Mu.c1Z h)
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.pullQ : (ℓ : ℕ) →
+  [inst : Fact (Nat.Prime ℓ)] → {X Y : Scheme} → (i : ℤ) → (X ⟶ Y) → Mu.HQ ℓ Y i →ₗ[ℚ_[ℓ]] Mu.HQ ℓ X i :=
+fun (ℓ : ℕ) [Fact (Nat.Prime ℓ)] {X Y : Scheme} (i : ℤ) (f : X ⟶ Y) => (Mu.pullTower ℓ i f).rat
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.invQ : {k Ω : Type} →
+  [inst : Field k] →
+    [inst_1 : Field Ω] →
+      [inst_2 : Algebra k Ω] →
+        {Y : SchFT k} →
+          {X : SchFT Ω} →
+            (ℓ : ℕ) → [inst_3 : Fact (Nat.Prime ℓ)] → Mu.Geo Y X → Set Gal(Ω/k) → Submodule ℚ_[ℓ] (Mu.HQ ℓ X.X 2) :=
+fun {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] {Y : SchFT k} {X : SchFT Ω} (ℓ : ℕ) [Fact (Nat.Prime ℓ)]
+    (c : Mu.Geo Y X) (S : Set Gal(Ω/k)) =>
+  { carrier := {x : Mu.HQ ℓ X.X 2 | ∀ σ ∈ S, (Mu.pullQ ℓ 2 (Mu.galMap c σ)) x = x}, add_mem' := ⋯, zero_mem' := ⋯,
+    smul_mem' := ⋯ }
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.H : ℕ → Scheme → ℤ → Type 1 :=
+fun (n : ℕ) (X : Scheme) (i : ℤ) => ↑((Mu.mu n X).H i)
+/tmp/claude-0/-home-claude-formalization/557ba2c6-7051-59ca-928f-256ab256b2b8/scratchpad/pc/Probe/PrintCycle2.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Mu.adicQ`
+FAILED Probe.PrintCycle2 (lean exit 1)
