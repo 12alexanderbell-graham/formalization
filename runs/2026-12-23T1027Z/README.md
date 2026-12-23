@@ -72,6 +72,12 @@ theorem; one of the two new closures is on CI only after the replay). Named clas
 - `validation/TOOLS.md`: `Closure.LpDimBall` (`BallLp.ball_isometric`: Ball's theorem; `isClosed_P`: nonnegative
   combinations of a bounded-base cone's normalised vectors are closed; `hull_subset`: Carathéodory with padding to a
   fixed number of terms through `ι ⊕ Fin r ≃ Fin m`).
+- Annex LIV, `scripts/external/provable_queue.py`: apply `runs/2026-12-23T1027Z/proposed/provable_queue.diff`. Cause:
+  the queue counts a bridge proved only by `theorem X : Name :=`, so `MordellWeilQuot` (row O176), proved on
+  2026-12-20 as `mordellWeilQuot_proved` with the definition unfolded in its type, was printed OPEN by every
+  `start_run.sh` since (STATE step 8 noted it by hand). The patch also counts a binder-free theorem whose type is,
+  up to whitespace, the bridge's definition body. Tested: OPEN 18 → 17, the only change is `MordellWeilQuot`
+  (`--all` shows `proved MordellWeilQuot … by mordellWeilQuot_proved`).
 - PROMPT working note (proposed): **a reading claim "not closable from the frozen statement" because the frozen
   statement covers fewer cases is often a classical theorem the source presupposes (here: the least `d` exists): look
   it up and prove it before filing the claim as a coverage gap; run 2026-12-23T1027Z proved Ball's theorem in about an
