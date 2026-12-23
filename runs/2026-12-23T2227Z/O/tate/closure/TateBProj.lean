@@ -1,6 +1,24 @@
 import Readings.TateB
 import OAI.ArithmeticGeometry.FunctionField.LineBundles
 
+/-!
+# O176 TateDivisorsSurface, reader B, piece (d)(a): reader B's projectivity gives OpenAI's `Projective`
+(run 2026-12-23T2227Z; general tool: `Proj R[x] ⟶ Spec R ⨯ Proj ℤ[x]` is a closed immersion, any ring `R`)
+
+Reader B: `IsProjectiveOver f` := a closed immersion `i : X ⟶ ℙⁿ_k = Proj k[x₀..xₙ]` (Mathlib's `Proj`) with
+`i ≫ PPstr = f`. OpenAI (`OAI.ArithmeticGeometry.FunctionField.Projective`): some finite `ι` and
+`g : X ⟶ Proj ℤ[x_ι]` with `prod.lift f g` a closed immersion into `Spec k ⨯ Proj ℤ[x_ι]`.
+
+General fact proved here, over any commutative ring `R` and finite `ι`: with `g := Proj.map` of the graded map
+`ℤ[x] → R[x]` (Mathlib's functoriality of `Proj`, `Proj.map`), `h := prod.lift str g : Proj R[x] ⟶ Spec R ⨯ Proj ℤ[x]`
+is a closed immersion (`isClosedImmersion_h`). Proof, chart by chart: over the affine opens
+`U i = Spec R ⨯ D₊(xᵢ)` (covering, since the `xᵢ` generate the irrelevant ideal) the preimage is `D₊(xᵢ)` of
+`Proj R[x]`, affine, and the ring map `Γ(U i) → Γ(D₊(xᵢ)) ≅ R[x]_(xᵢ)` is surjective: its image contains the constants
+(through `Spec R`) and the image of `ℤ[x]_(xᵢ)` (through `Proj ℤ[x]`), which generate `R[x]_(xᵢ)` as a ring
+(`generated`, from Mathlib's `Away.adjoin_mk_prod_pow_eq_top`). Then `prod.lift f (i ≫ g) = i ≫ h`
+(`projective_of`).
+-/
+
 open CategoryTheory Limits AlgebraicGeometry Opposite MvPolynomial HomogeneousLocalization
 
 set_option backward.isDefEq.respectTransparency.types false
@@ -56,7 +74,7 @@ theorem irrelevant_le_span (p : MvPolynomial ι R)
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hm0
   exact ⟨i, Set.mem_univ _, hi⟩
 
-theorem hφ : HomogeneousIdeal.irrelevant (𝒜 R) ≤ (HomogeneousIdeal.irrelevant (𝒜 ℤ)).map (φ ι R) := by
+theorem irrelevant_map : HomogeneousIdeal.irrelevant (𝒜 R) ≤ (HomogeneousIdeal.irrelevant (𝒜 ℤ)).map (φ ι R) := by
   rw [← toIdeal_le_toIdeal_iff, HomogeneousIdeal.toIdeal_map]
   intro p hp
   refine (Ideal.span_le.mpr ?_) (irrelevant_le_span ι R p hp)
@@ -66,7 +84,7 @@ theorem hφ : HomogeneousIdeal.irrelevant (𝒜 R) ≤ (HomogeneousIdeal.irrelev
   exact Ideal.mem_map_of_mem _ (X_mem_irrelevant ι ℤ i)
 
 /-- The map `Proj R[x] → Proj ℤ[x]` induced by `ℤ → R`. -/
-def g : Proj (𝒜 R) ⟶ Proj (𝒜 ℤ) := Proj.map (φ ι R) (hφ ι R)
+def g : Proj (𝒜 R) ⟶ Proj (𝒜 ℤ) := Proj.map (φ ι R) (irrelevant_map ι R)
 
 theorem X_deg (S : Type) [CommRing S] (i : ι) : (X i : MvPolynomial ι S) ∈ 𝒜 S 1 := isHomogeneous_X S i
 
@@ -122,7 +140,7 @@ theorem a_fst (i : ι) : (a ι R i ≫ h ι R) ≫ prod.fst = Spec.map (ψ ι R 
 theorem a_snd (i : ι) : (a ι R i ≫ h ι R) ≫ prod.snd =
     Spec.map (CommRingCat.ofHom (Away.map (φ ι R) (X i))) ≫ b ι i := by
   rw [Category.assoc, h, prod.lift_snd, g]
-  exact Proj.awayι_comp_map (φ ι R) (hφ ι R) one_pos (X i) (X_deg ι ℤ i)
+  exact Proj.awayι_comp_map (φ ι R) (irrelevant_map ι R) one_pos (X i) (X_deg ι ℤ i)
 
 /-- For an open immersion, `appLE` from its image to `⊤` is bijective. -/
 theorem appLE_bijective {Y Z : Scheme.{0}} (f : Y ⟶ Z) [IsOpenImmersion f] (V : Z.Opens)
@@ -173,6 +191,97 @@ theorem generated [Fintype ι] (i : ι) (T : Subring (Away (𝒜 R) ((φ ι R) (
     simp [φ]
   exact hle (Algebra.mem_top (x := x))
 
+theorem appLE_top {Y Z : Scheme.{0}} (f : Y ⟶ Z) (e : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ ⊤) :
+    f.appLE ⊤ ⊤ e = f.appTop :=
+  Scheme.Hom.appLE_eq_app f
+
+theorem top_le_b (i : ι) : ⊤ ≤ b ι i ⁻¹ᵁ Proj.basicOpen (𝒜 ℤ) (X i) := by
+  rw [range_b, Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.preimage_opensRange]
+
+/-- The chart `Spec R[x]_(xᵢ) → Spec R × Spec ℤ[x]_(xᵢ)` of the comparison morphism is surjective on rings. -/
+theorem surj_j [Fintype ι] (i : ι) :
+    Function.Surjective ((a ι R i ≫ h ι R).appLE (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens) ⊤
+      (top_le ι R i)).hom := by
+  intro w
+  let Γi := (Scheme.ΓSpecIso (CommRingCat.of (Away (𝒜 R) ((φ ι R) (X i))))).inv.hom
+  let T := ((a ι R i ≫ h ι R).appLE (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens) ⊤
+      (top_le ι R i)).hom.range
+  have key : ∀ x, Γi x ∈ T := by
+    intro x
+    refine generated ι R i (T.comap Γi) (fun r => ?_) (fun s => ?_) x
+    · -- the constants come from `Spec R`
+      let c : Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv r
+      refine ⟨(prod.fst : Spec (.of R) ⨯ Proj (𝒜 ℤ) ⟶ _).appLE ⊤ _ le_top c, ?_⟩
+      have e1 := congrArg (fun q => q.hom c) (Scheme.Hom.appLE_comp_appLE (a ι R i ≫ h ι R) prod.fst ⊤
+        (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens) ⊤ le_top (top_le ι R i))
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1
+      refine e1.trans ?_
+      rw [appLE_congr (a_fst ι R i), appLE_top]
+      exact (congrArg (fun q => q.hom r) (Scheme.ΓSpecIso_inv_naturality (ψ ι R i))).symm
+    · -- the chart ring of `Proj ℤ[x]`
+      let m := CommRingCat.ofHom (Away.map (φ ι R) (X i))
+      let z : Γ(Spec (.of (Away (𝒜 ℤ) (X i))), ⊤) := (Scheme.ΓSpecIso _).inv s
+      obtain ⟨y, hy⟩ := (appLE_bijective (b ι i) _ (range_b ι i) (top_le_b ι i)).2 z
+      refine ⟨(sn ι R).appLE (Proj.basicOpen (𝒜 ℤ) (X i)) (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens) le_rfl y, ?_⟩
+      have e1 := congrArg (fun q => q.hom y) (Scheme.Hom.appLE_comp_appLE (a ι R i ≫ h ι R) (sn ι R)
+        (Proj.basicOpen (𝒜 ℤ) (X i)) (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens) ⊤ le_rfl (top_le ι R i))
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e1
+      have e3 := congrArg (fun q => q.hom y) (Scheme.Hom.appLE_comp_appLE (Spec.map m) (b ι i)
+        (Proj.basicOpen (𝒜 ℤ) (X i)) ⊤ ⊤ (top_le_b ι i) le_top)
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e3
+      refine e1.trans ?_
+      rw [appLE_congr (a_snd ι R i), ← e3, hy, appLE_top]
+      exact (congrArg (fun q => q.hom s) (Scheme.ΓSpecIso_inv_naturality m)).symm
+  obtain ⟨v, hv⟩ := key ((Scheme.ΓSpecIso _).hom.hom w)
+  refine ⟨v, hv.trans ?_⟩
+  exact congrArg (fun q => q.hom w) (Scheme.ΓSpecIso _).hom_inv_id
+
+theorem surj_app [Fintype ι] (i : ι) :
+    Function.Surjective ((h ι R).app (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens)).hom := by
+  intro y
+  have hb := appLE_bijective (a ι R i) (h ι R ⁻¹ᵁ (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens))
+    ((preimage_U ι R i).trans (range_a ι R i)) (top_le ι R i)
+  obtain ⟨z, hz⟩ := surj_j ι R i (((a ι R i).appLE (h ι R ⁻¹ᵁ (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens))
+    ⊤ (top_le ι R i)).hom y)
+  refine ⟨z, hb.1 ?_⟩
+  rw [← hz, Scheme.Hom.comp_appLE]
+  rfl
+
+theorem surj_of_eq {Y Z : Scheme.{0}} (f : Y ⟶ Z) (W W' : Z.Opens) (hW : W' = W)
+    (hs : Function.Surjective (f.app W).hom) : Function.Surjective (f.app W').hom := by
+  subst hW; exact hs
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **`Proj R[x] → Spec R × Proj ℤ[x]` is a closed immersion** (it is in fact an isomorphism). -/
+theorem isClosedImmersion_h [Fintype ι] : IsClosedImmersion (h ι R) := by
+  refine HasAffineProperty.of_iSup_eq_top (P := @IsClosedImmersion) (U ι R) (iSup_U ι R) (fun i => ?_)
+  refine ⟨?_, ?_⟩
+  · show IsAffine (h ι R ⁻¹ᵁ (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens)).toScheme
+    rw [preimage_U]
+    exact Proj.isAffineOpen_basicOpen _ _ ((φ ι R).2 (X_deg ι ℤ i)) one_pos
+  · show Function.Surjective (h ι R ∣_ (U ι R i : (Spec (.of R) ⨯ Proj (𝒜 ℤ)).Opens)).appTop.hom
+    simp only [morphismRestrict_appTop, CommRingCat.hom_comp,
+      RingHom.surjective_respectsIso.cancel_right_isIso]
+    exact surj_of_eq (h ι R) _ _ (Scheme.Opens.ι_image_top _) (surj_app ι R i)
+
 end
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+/-- A closed subscheme of `Proj k[x]`, over `k`, is projective in OpenAI's sense. -/
+theorem projective_comp (k : Type) [Field k] (n : ℕ) (X : Scheme.{0})
+    (i : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion i] :
+    OAI.ArithmeticGeometry.FunctionField.Projective (i ≫ str (Fin (n + 1)) k) := by
+  refine ⟨Fin (n + 1), inferInstance, i ≫ g (Fin (n + 1)) k, ?_⟩
+  rw [← prod.comp_lift]
+  have := isClosedImmersion_h (Fin (n + 1)) k
+  exact inferInstanceAs (IsClosedImmersion (i ≫ h (Fin (n + 1)) k))
+
+/-- **Piece (d)(a): reader B's projectivity gives OpenAI's.** A closed immersion `i : X ⟶ ℙⁿ_k` over `k` gives
+`g := i ≫ (ℙⁿ_k → Proj ℤ[x])` with `prod.lift f g = i ≫ h` a closed immersion. -/
+theorem projective_of (k : Type) [Field k] (X : Scheme.{0}) (f : X ⟶ Spec (.of k))
+    (hf : ReaderTateB.IsProjectiveOver f) : OAI.ArithmeticGeometry.FunctionField.Projective f := by
+  obtain ⟨n, i, hi, rfl⟩ := hf
+  exact @projective_comp k _ n X i hi
 
 end TateBProj

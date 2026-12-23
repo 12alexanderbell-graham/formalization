@@ -1,0 +1,20 @@
+import Closure.TateBSurface
+#print axioms TateBDim.krullDim_le
+#print axioms TateBProj.adjoin_X
+#print axioms TateBProj.iSup_basicOpen
+#print axioms TateBProj.irrelevant_le_span
+#print axioms TateBProj.irrelevant_map
+#print axioms TateBProj.preimage_U
+#print axioms TateBProj.a_fst
+#print axioms TateBProj.a_snd
+#print axioms TateBProj.appLE_bijective
+#print axioms TateBProj.top_le
+#print axioms TateBProj.generated
+#print axioms TateBProj.surj_j
+#print axioms TateBProj.surj_app
+#print axioms TateBProj.isClosedImmersion_h
+#print axioms TateBProj.projective_comp
+#print axioms TateBProj.projective_of
+#print axioms TateBSurface.surfaceBridge
+#print axioms TateBSurface.closure_B_integral
+#print axioms TateBSurface.closure_B_rational

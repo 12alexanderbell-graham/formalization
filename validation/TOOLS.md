@@ -85,3 +85,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-23T1627Z/O/tate/closure/TateBPull.lean` | Any left adjoint of the pushforward along Mathlib's étale base change (OpenAI's `InverseImage`) is Mathlib's sheaf pullback on the universe-lifted site, carried | TateBPull |
 | `runs/2026-12-23T1627Z/O/tate/closure/TateBPullH.lean` | `InverseImage.pull` through any isomorphic exact functor (`pull_eq`, via `mapExactFunctor_comp_mk₀_natTransApp`) (run 2026-12-23T1627Z, O176) | TateBPullH |
 | `runs/2026-12-23T1827Z/O/tate/closure/ExtSandwich.lean` | Transporting a pullback on `Ext` along equivalences (run 2026-12-23T1827Z, general tool, Mathlib only) | ExtSandwich |
+| `runs/2026-12-23T2027Z/O/tate/closure/ExtComp.lean` | A pullback on `Ext` with coefficient maps is functorial (run 2026-12-23T2027Z, general tool, Mathlib only) | ExtComp |
+| `runs/2026-12-23T2027Z/O/tate/closure/TateBFunctor.lean` | Composing pullbacks along a chosen left adjoint (Mathlib's `Functor.sheafPullback`): `theta : pull (a ≫ b) ≅ pull b ⋙ pull a` by `Adjunction.leftAdjointUniq` ag | TateBFunctor |
+| `runs/2026-12-23T2227Z/O/tate/closure/TateBProj.lean` | O176 TateDivisorsSurface, reader B, piece (d)(a): reader B's projectivity gives OpenAI's `Projective` | TateBProj |

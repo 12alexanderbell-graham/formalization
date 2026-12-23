@@ -18,6 +18,13 @@ build" after searching OpenAI's .ilean files for `IsOfFinAddOrder` next to `Weie
 `AddCommGroup.torsion`, not `IsOfFinAddOrder`), next to the approximate parallelogram law that reduces Mordell-Weil
 to weak Mordell-Weil. A shape search misses a theorem stated in another shape or directory; a concept search over
 the words of the claim (here: torsion + WeierstrassCurve) finds it in one second.
+
+Run 2026-12-23T2227Z (annex LIV): with common words the file list drowns the answer. `Proj map` matches thousands of
+files (every file with "map" and "proj"), and the declaration that settles the question, `Proj.map` (functoriality of
+`Proj`, `AlgebraicGeometry/ProjectiveSpectrum/Functor.lean`: `noncomputable def map : Proj ℬ ⟶ Proj 𝒜`), was not in
+the part a run reads; run 2026-12-23T2027Z filed "the base change of Proj" as a missing piece. The output now STARTS
+with the declarations whose own line contains EVERY word (at most 60, files whose path contains a word first), then
+the full listing as before.
 """
 import os
 import re
@@ -38,6 +45,8 @@ words = [w.lower() for w in args]
 decl = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*"
                   r"(theorem|lemma|def|instance|abbrev|structure|class)\b(.*)")
 hits = 0
+best = []
+out = []
 for dp, _, fs in os.walk(root):
     for f in sorted(fs):
         if not f.endswith(".lean"):
@@ -52,13 +61,21 @@ for dp, _, fs in os.walk(root):
             continue
         hits += 1
         rel = os.path.relpath(p, os.path.dirname(root))
-        print(f"== {rel}")
+        out.append(f"== {rel}")
         lines = text.split("\n")
+        inpath = any(w in rel.lower() for w in words)
         for i, line in enumerate(lines):
             m = decl.match(line)
             if not m:
                 continue
+            if all(w in line.lower() for w in words):
+                best.append((0 if inpath else 1, rel, i + 1, line.strip()[:160]))
             doc = " ".join(lines[max(0, i - 4):i]).lower()
             if words[0] in line.lower() or (words[0] in doc and "-/" in doc):
-                print(f"  {i + 1}: {line.strip()[:160]}")
+                out.append(f"  {i + 1}: {line.strip()[:160]}")
+best.sort()
+print(f"# BEST: {len(best)} declarations whose line contains every word (first 60; files whose path has a word first)")
+for _, rel, n, line in best[:60]:
+    print(f"  {rel}:{n}: {line}")
+print("\n".join(out))
 print(f"# {hits} Mathlib files contain all of: {' '.join(args)}")
