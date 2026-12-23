@@ -1,0 +1,15 @@
+/home/claude/formalization/runs/2026-12-23T0627Z/O/tate/B/reading.lean:545:0: warning: automatically included section variable(s) unused in theorem `ReaderTateB.galLevel_trans`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/formalization/runs/2026-12-23T0627Z/O/tate/B/reading.lean:584:0: warning: automatically included section variable(s) unused in theorem `ReaderTateB.kummerBar`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/formalization/runs/2026-12-23T0627Z/O/tate/B/reading.lean:655:8: warning: declaration uses `sorry`
+/home/claude/formalization/runs/2026-12-23T0627Z/O/tate/B/reading.lean:665:8: warning: declaration uses `sorry`
+exit 0

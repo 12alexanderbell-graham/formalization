@@ -1,0 +1,1 @@
+CRefute.lean lines 1-236 are byte-identical to runs/2026-12-23T0627Z/O/tate/C/reading.lean (diff checked by run 2026-12-23T0827Z; only a trailing blank line differs); compiled at the pin: integral_false, rational_false depend on [propext, Classical.choice, Quot.sound]

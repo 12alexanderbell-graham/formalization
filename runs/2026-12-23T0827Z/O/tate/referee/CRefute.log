@@ -1,0 +1,12 @@
+/home/claude/formalization/runs/2026-12-23T0827Z/O/tate/referee/CRefute.lean:160:8: warning: declaration uses `sorry`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/tate/referee/CRefute.lean:171:8: warning: declaration uses `sorry`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/tate/referee/CRefute.lean:260:9: warning: Variable name `Y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/claude/formalization/runs/2026-12-23T0827Z/O/tate/referee/CRefute.lean:273:22: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+/home/claude/formalization/runs/2026-12-23T0827Z/O/tate/referee/CRefute.lean:288:22: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'RefC.integral_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefC.rational_false' depends on axioms: [propext, Classical.choice, Quot.sound]
