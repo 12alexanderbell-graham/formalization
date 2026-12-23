@@ -1,0 +1,14 @@
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.c1Z : {X : Scheme} →
+  {ℓ : ℕ} → [inst : Fact (Nat.Prime ℓ)] → Mu.Good ℓ X → X.Pic →+ Mu.HZ ℓ X 2 :=
+fun {X : Scheme} {ℓ : ℕ} [Fact (Nat.Prime ℓ)] (h : Mu.Good ℓ X) => Deep.ATower.liftAdd (fun (a : ℕ) => Mu.c1 ⋯) ⋯
+def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.Good : ℕ → Scheme → Prop :=
+fun (n : ℕ) (X : Scheme) => IsUnit ↑n
+@[implicit_reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.mu : ℕ → (X : Scheme) → AbSh (EtSite X) :=
+fun (n : ℕ) (X : Scheme) => (Mu.times n X).kernel
+@[reducible] def OAI.AlgebraicGeometry.FunctionFieldBSD.Mu.HQ : (ℓ : ℕ) → [Fact (Nat.Prime ℓ)] → Scheme → ℤ → Type 1 :=
+fun (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (X : Scheme) (i : ℤ) => (Mu.tower ℓ X i).Rat
+@[reducible] def AlgebraicGeometry.Scheme.Line : Scheme → Type :=
+fun (X : Scheme) => LineBundle X.𝒪
+@[reducible] def AlgebraicGeometry.Scheme.principalLine : (X : Scheme) → X.Rawˣ →* X.Line :=
+fun (X : Scheme) => LineBundle.principal X.𝒪
+OK Probe.PrintC1 (lean exit 0)

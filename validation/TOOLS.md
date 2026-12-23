@@ -79,3 +79,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-20T1627Z/O/bsd/mw/Kummer.lean` | Weak Mordell–Weil over ℚ for `y² = x³ + ax + b`, `a, b ∈ ℤ` (run 2026-12-20T1627Z; O176 BSD, reader C) | KummerQ |
 | `runs/2026-12-20T1627Z/O/bsd/selmer/SelmerFinite.lean` | Finiteness of the Selmer group `K⟮S, n⟯` (run 2026-12-20T1627Z; Mathlib TODO at OpenAI's pin d13f23b) | SelmerFinite, SelmerFinite.NumberField |
 | `runs/2026-12-23T1027Z/O/lpdim/BallLp.lean` | K. Ball's isometric embedding of n points of L_p into l_p^(n*n+1) (ball_isometric); isClosed_P: nonnegative combinations of a bounded-base cone's normalised vec | BallLp |
+| `runs/2026-12-23T1227Z/O/tate/transport/ExtTransport.lean` | `Ext` and sheaf cohomology along an equivalence (run 2026-12-23T1227Z, target O row O176) | ExtTransport, SheafHTransport |

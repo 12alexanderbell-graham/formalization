@@ -1,0 +1,21 @@
+# compile of runs/2026-12-23T1227Z/O/tate/transport/ExtTransport.lean (plus #print axioms, #check) at Lean 4.34.1, Mathlib d13f23b (OpenAI's O-tatediv pin), 2026-12-23T13:02Z
+'SheafHTransport.hEquivU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheafHTransport.hEquivU_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SheafHTransport.hEquiv_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtTransport.extEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SheafHTransport.hEquivU : (Y : AlgebraicGeometry.Scheme) →
+  (F : Sheaf (SheafHTransport.JU Y) AddCommGrpCat) → (n : ℕ) → F.H n ≃+ ((SheafHTransport.congrU Y).functor.obj F).H n
+@SheafHTransport.hEquiv_map : ∀ {C : Type u_3} [inst : Category.{u_1, u_3} C] (J : GrothendieckTopology C)
+  {D : Type u_4} [inst_1 : Category.{u_2, u_4} D] (K : GrothendieckTopology D) (e : C ≌ D)
+  [inst_2 : Functor.IsDenseSubsite K J e.inverse] [inst_3 : HasSheafify J AddCommGrpCat]
+  [inst_4 : HasSheafify K AddCommGrpCat] [inst_5 : HasExt (Sheaf J AddCommGrpCat)]
+  [inst_6 : HasExt (Sheaf K AddCommGrpCat)] {T : C} (hT : IsTerminal T) {F G : Sheaf J AddCommGrpCat} (f : F ⟶ G)
+  (n : ℕ) (x : F.H n),
+  (SheafHTransport.hEquiv J K e hT G n) ((Sheaf.H.map f n) x) =
+    (Sheaf.H.map ((Equivalence.sheafCongr J K e AddCommGrpCat).functor.map f) n)
+      ((SheafHTransport.hEquiv J K e hT F n) x)
+
+real	1m57.756s
+user	1m41.401s
+sys	0m12.241s
+exit 0
