@@ -2117,3 +2117,6 @@
 - Target O, O176 TateDivisorsSurface: brief and three blind readings.
 - Annex LIV: `scripts/trust/check_bare_cites.py` and its call in `scripts/check_commit_msg.py`; PROMPT working note; oldest note to PROMPT_NOTES.md.
 - Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaAV universe line), STATE (last update, daily review, next step), STATE_HISTORY, LEDGER, BLUEPRINT.
+
+## Run 2026-12-23T1027Z
+- Auditor under 48.4 (run 0827Z held LOCK). Target O, O70: Ball's isometric embedding theorem (`runs/2026-12-23T1027Z/O/lpdim/BallLp.lean`, Mathlib only), reader C's existence theorem closed outright and reader A's D = 1 limit closed from the frozen statement (`BallReaders.lean`, `LpDimOne.lean`); compile record; proposed O-lpdim manifest line (`MANIFEST_LINES.txt`); run README with proposed record updates.
