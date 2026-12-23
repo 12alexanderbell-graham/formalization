@@ -1,0 +1,4 @@
+COVERAGE input: 2 reading claims, 169 closure theorems, 2 frozen/outside theorems
+COVERAGE NOT CLOSED ReaderTateB.reading_tate_integral  [UNIVERSE-SPECIALIZED CONDITIONAL TateBClose.closure_B_integral on #[TateBClose.SurfaceBridge]]
+COVERAGE NOT CLOSED ReaderTateB.reading_tate_rational  [UNIVERSE-SPECIALIZED CONDITIONAL TateBClose.closure_B_rational on #[TateBClose.SurfaceBridge]]
+COVERAGE 0/2 reading claims closed (statement level)

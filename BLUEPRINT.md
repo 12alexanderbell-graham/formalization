@@ -1049,3 +1049,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O176 TateDivisorsSurface reader B: piece (c), steps (i)-(iii) (run 2026-12-23T1827Z)
 - `runs/2026-12-23T1827Z/O/tate/closure/TateBKappa.lean`: `cI_generator`, `X_eq`, `kappa_eq` (OpenAI's `kappa` is reader B's `constMap` carried), `pullZ_proj_eqB`.
 - `ExtSandwich.lean` (general): `sw`, `sw_sw`, `sw_mapExactFunctor`, `mapExactFunctor_unit`, `tr_pullExt`, `pullExt_extClass`. `TateBPullZ.lean`: `pullZ_muH`, `pullTl`, `pullZ_tl`. `TateBDeltaPull.lean`: `kummerMap`, `delta_pull`. Open: `cycleZ` against `clZ`, Galois invariants, `HQ`, piece (d) (STATE step 1).
+
+## O176 TateDivisorsSurface reader B: piece (c) (iii)-(v), functoriality, composing module (run 2026-12-23T2027Z)
+- `runs/2026-12-23T2027Z/O/tate/closure/TateBCycle.lean`: `c1_back`, `cycle_level`, `cycle_tl`, `picZ`, `cycleZ_eq`, `range_cycleZ`, `pullZ_galMap`, `integral_supset`. `TateBCycleQ.lean`: `tlQ`, `picQ`, `cycleQ_eq`, `range_cycleQ`, `pullQ_galMap`, `rational_supset`.
+- `ExtComp.lean` (general, Mathlib only): `mapExactFunctor_iso`, `pullExt_comp`. `TateBFunctor.lean`: `eps`, `pushIso`, `adjC`, `theta`, `transpose_theta`, `transpose_adjC`, `units_comp`, `gm_compat`. `TateBInv.lean`: `chain`, `rB_compat`, `const_compat`, `pullH_comp`, `picBar_conj`, `gal_cl`, `gal_clZ`, `gal_clQ`.
+- `TateBClose.lean`: `integral_of`, `rational_of`, `closure_integral`, `closure_rational`, `SurfaceBridge` (OPEN), `closure_B_integral`, `closure_B_rational`. Open: `SurfaceBridge` (piece (d)), universe (STATE step 1).
