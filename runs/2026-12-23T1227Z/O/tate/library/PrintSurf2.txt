@@ -1,0 +1,41 @@
+class AlgebraicGeometry.IsProjective {X S : Scheme} (f : X ⟶ S) : Prop
+number of parameters: 3
+fields:
+  AlgebraicGeometry.IsProjective.embedding : ∃ (ι : Type) (_ : Finite ι) (g : X ⟶ PSpace ι),
+      IsClosedImmersion (CategoryTheory.Limits.prod.lift f g)
+constructor:
+  AlgebraicGeometry.IsProjective.mk {X S : Scheme} {f : X ⟶ S}
+    (embedding :
+      ∃ (ι : Type) (_ : Finite ι) (g : X ⟶ PSpace ι), IsClosedImmersion (CategoryTheory.Limits.prod.lift f g)) :
+    IsProjective f
+structure AlgebraicGeometry.SFT.{u} (S : Scheme) : Type (u + 1)
+number of parameters: 1
+fields:
+  AlgebraicGeometry.SFT.X : Scheme
+  AlgebraicGeometry.SFT.π : self.X ⟶ S
+  AlgebraicGeometry.SFT.sft : IsSFT self.π
+constructor:
+  AlgebraicGeometry.SFT.mk.{u} {S : Scheme} (X : Scheme) (π : X ⟶ S) [sft : IsSFT π] : SFT S
+@[reducible] def AlgebraicGeometry.Sp.{u} : (R : Type u) → [CommRing R] → Scheme :=
+fun (R : Type u) [CommRing R] => Spec ↧R
+structure AlgebraicGeometry.SFT.Cart.{u} {S T : Scheme} (u : S ⟶ T) (A : SFT S) (B : SFT T) : Type u
+number of parameters: 5
+fields:
+  AlgebraicGeometry.SFT.Cart.hom : A.X ⟶ B.X
+  AlgebraicGeometry.SFT.Cart.pb : CategoryTheory.IsPullback self.hom A.π B.π u
+constructor:
+  AlgebraicGeometry.SFT.Cart.mk.{u} {S T : Scheme} {u : S ⟶ T} {A : SFT S} {B : SFT T} (hom : A.X ⟶ B.X)
+    (pb : CategoryTheory.IsPullback hom A.π B.π u) : SFT.Cart u A B
+@Scheme.Hom.SmoothAt.rdim_eq : ∀ {X : Scheme} {x : ↥X} {k : Type u_1} [inst : Field k] {f : X ⟶ Sp k}
+  [LocallyOfFiniteType f], Scheme.Hom.SmoothAt f x → ↑(Scheme.Hom.rdim f x) = Order.height x + Order.coheight x
+@Scheme.Hom.SmoothAt.rdim_le : ∀ {X : Scheme} {x : ↥X} {k : Type u_1} [inst : Field k] {f : X ⟶ Sp k}
+  [LocallyOfFiniteType f], Scheme.Hom.SmoothAt f x → ↑(Scheme.Hom.rdim f x) ≤ topologicalKrullDim ↥X
+structure AlgebraicGeometry.Scheme.Hom.SmoothAt.{u} {X S : Scheme} (f : X ⟶ S) (x : ↥X) : Prop
+number of parameters: 4
+fields:
+  AlgebraicGeometry.Scheme.Hom.SmoothAt.fpAt : Scheme.Hom.FPAt f x
+  AlgebraicGeometry.Scheme.Hom.SmoothAt.formal : (Scheme.Hom.mapOs f x).FormallySmooth
+constructor:
+  AlgebraicGeometry.Scheme.Hom.SmoothAt.mk.{u} {X S : Scheme} {f : X ⟶ S} {x : ↥X} (fpAt : Scheme.Hom.FPAt f x)
+    (formal : (Scheme.Hom.mapOs f x).FormallySmooth) : Scheme.Hom.SmoothAt f x
+OK Probe.PrintSurf2 (lean exit 0)

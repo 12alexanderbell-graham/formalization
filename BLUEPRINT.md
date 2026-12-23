@@ -1029,4 +1029,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O176 FunctionFieldBSD readings; Tate referee; target M (run 2026-12-23T0827Z)
 - FunctionFieldBSD: brief `runs/2026-12-23T0827Z/O/ffbsd/BRIEF.md`; blind readings `O/ffbsd/{A,B,C}/reading.lean`; referee `O/ffbsd/referee/REFEREE.md`; OpenAI's `TheoremA` and its definitions `O/ffbsd/library/LIBRARY.md`. Open: closures from `TheoremA` (STATE step 1).
 - TateDivisorsSurface referee: `runs/2026-12-23T0827Z/O/tate/referee/REFEREE.md`; reader C refuted: `CRefute.lean`. Open: OpenAI's library statement (`Assembly.TateSurface`, `StatementComparison.TateForDivisors`), closures of A and B.
+
+## O176 TateDivisorsSurface library map and the first closure piece; O70 on CI (run 2026-12-23T1227Z)
+- OpenAI's internal statement and the comparison layer: `runs/2026-12-23T1227Z/O/tate/library/LIBRARY.md` (`Mu.SurfaceDivisor`; `EtID.toH`). Pieces of reader B's closure, hardest first: Pic, μ and boundary, towers, Galois action, site (done: `transport/ExtTransport.lean`), surface.
+- O70: `COVERAGE 11/11` (CI 51332719250). Open: excerpt check (STATE open question 1).
 - Target M: `validation/EXTERNAL_M.md` (source unreleased).

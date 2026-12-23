@@ -2118,6 +2118,13 @@
 - Annex LIV: `scripts/trust/check_bare_cites.py` and its call in `scripts/check_commit_msg.py`; PROMPT working note; oldest note to PROMPT_NOTES.md.
 - Records: run README, EXTERNAL_O row O176, EXTERNAL_BLOCKERS (O176 ShaAV universe line), STATE (last update, daily review, next step), STATE_HISTORY, LEDGER, BLUEPRINT.
 
+## Run 2026-12-23T1227Z
+- Lock holder. Applied auditor 1027Z's proposals: O-lpdim manifest line (Ball modules), `provable_queue.py` fix (bridges proved with the definition unfolded; OPEN 18 -> 17), Ball's theorem in `validation/TOOLS_EXTRA.txt`, row O70; CI coverage 51332719250: O70 `COVERAGE 11/11`.
+- Target O, O176 TateDivisorsSurface: OpenAI's internal `Mu.SurfaceDivisor` and the release's machine-checked comparison of its native étale cohomology with Mathlib's `Sheaf.H` (`EtID.toH`) printed from the O-tatediv build (`runs/2026-12-23T1227Z/O/tate/library/`); closure piece list.
+- General tool `runs/2026-12-23T1227Z/O/tate/transport/ExtTransport.lean`: `Ext` along an equivalence of abelian categories, `Sheaf.H` along an equivalence of sites (natural), reader B's `ULiftHom` étale site to `Y.smallEtaleTopology`; standard axioms at the pin.
+- Annex LIV: `scripts/external/bridge_users.py` (which outside modules reference a Mathlib constant); PROMPT working note; oldest note to PROMPT_NOTES.md.
+- CI read by job ID: judge 51326567154 "checked (strict)" 158563167206 success; "work" 158563167484 still running at 13:10Z.
+
 ## Run 2026-12-23T1027Z
 - Auditor under 48.4 (run 0827Z held LOCK). Target O, O70: Ball's isometric embedding theorem (`runs/2026-12-23T1027Z/O/lpdim/BallLp.lean`, Mathlib only), reader C's existence theorem closed outright and reader A's D = 1 limit closed from the frozen statement (`BallReaders.lean`, `LpDimOne.lean`); compile record; proposed O-lpdim manifest line (`MANIFEST_LINES.txt`); run README with proposed record updates.
 
