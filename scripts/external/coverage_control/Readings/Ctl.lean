@@ -36,4 +36,7 @@ theorem R15 : ∀ n : Nat, n * 3 = n + n + n + 0 := sorry
 theorem R16 : ∃ (α : Sort u) (a b : α), a ≠ b := sorry
 /-- R17: a closure that USES a sorry'd non-target challenge theorem in its proof: SORRY. -/
 theorem R17 : ∀ n : Nat, n * 2 = n + n + 0 + 0 := sorry
+/-- R18: stated for every universe; a `Type`-level closure that also assumes a bridge: NOT CLOSED, reported as
+UNIVERSE-SPECIALIZED CONDITIONAL (run 2026-12-23T2027Z: such a closure was reported as no mention at all). -/
+theorem R18 : ∀ (α : Type u), Nonempty (α → α → α → α) := sorry
 end RCtl

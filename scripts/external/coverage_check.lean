@@ -288,6 +288,11 @@ elab_rules : command
           let (hit', residual', via') ← attempt false
           if hit' && residual'.isEmpty && via'.isEmpty && !closureUsesSorry env targetLeaf c then
             notes := notes.push s!"UNIVERSE-SPECIALIZED {c} (proves the claim only at particular universes)"
+          -- Run 2026-12-23T2027Z (annex LIV): a closure proved only at particular universes AND assuming a bridge
+          -- was reported as no mention at all (`NOT CLOSED ... []`: O176 Tate reader B's `closure_B_integral`),
+          -- so a conditional closure was invisible on the coverage line. Report it (control R18).
+          else if hit' && !residual'.isEmpty && !closureUsesSorry env targetLeaf c then
+            notes := notes.push s!"UNIVERSE-SPECIALIZED CONDITIONAL {c} on {← residual'.mapM fun e => do return toString (← ppExpr e)}"
         if hit then
           if !residual.isEmpty then
             notes := notes.push s!"CONDITIONAL {c} on {← residual.mapM fun e => do return toString (← ppExpr e)}"
