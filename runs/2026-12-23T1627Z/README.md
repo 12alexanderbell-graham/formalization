@@ -17,7 +17,9 @@ reader B's `muMap` with only OpenAI's constant comparison `kappa` left abstract 
 OpenAI's pin.
 
 **Weakest unchecked step:** `kappa` (OpenAI's `(T.invImage g).constant ℤ`, pinned by `InverseImage.canonical` on
-generators) is not yet identified with reader B's `constMap` (through `SheafHTransport.constIso`); until it is,
+generators) is not yet identified with reader B's `constMap`: both are now shown to send generators to generators
+(`InverseImage.canonical`; `TateBConst.rB_canonical`), but the transport between the two sites
+(`SheafHTransport.constIso` on generators) is not proved; until it is,
 `pullZ_proj_eq` does not yet say "OpenAI's `pullZ` is reader B's `pullH`". These modules are compiled locally at the pin
 only; CI coverage-only 51390203936 (line O-tatediv-b, extended) was dispatched at 17:08Z. No reading claim of reader B is
 closed.
@@ -55,15 +57,22 @@ axioms do not pin, a fidelity defect of the frozen statement.
 5. **`O/tate/closure/TateBPullH.lean`**: **`pull_eq`** (OpenAI's `InverseImage.pull` through `pullB g`, with the one
    remaining datum `kappa p = (p.constant ℤ).inv ≫ starIso`; Mathlib's `mapExactFunctor_comp_mk₀_natTransApp`) and
    **`pullZ_proj_eq`** (each level of `T.pullZ g` through `pullB g`, `coeffB` and `kappa`).
-6. Axioms (`O/tate/closure/axioms.txt`, from `Axioms.lean`): all twelve listed declarations: propext, Classical.choice,
-   Quot.sound. Manifest line O-tatediv-b extended with the five modules (`check_manifest.py` OK); coverage-only dispatch
-   51390203936.
+6. After the records commit 7600c8c8 the lock was re-taken (17:13Z) for step 1(i), the constant datum:
+   **`O/tate/closure/ConstGen.lean`** (Mathlib only, general: on any site with a terminal object, maps out of a sheafified
+   constant presheaf are determined by generators, and `constantSheafAdj` in both directions on generators) and
+   **`O/tate/closure/TateBConst.lean`** (Mathlib and reader B only): `rB g` (reader B's inverse of `constMap g`, from its
+   `isIso_constMap`), **`rB_canonical`** (reader B's constant comparison satisfies OpenAI's normalization
+   `InverseImage.canonical`, on reader B's site: generators to generators), `constMap_rB`, `inv_constMap`.
+7. Axioms (`O/tate/closure/axioms.txt`, from `Axioms.lean`): all nineteen listed declarations: propext, Classical.choice,
+   Quot.sound. Manifest line O-tatediv-b extended with the seven modules (`check_manifest.py` OK); coverage-only dispatch
+   51390203936 (17:08Z, five modules) cancelled and re-dispatched with all seven (run id in `STATE.md` step 2).
 
 ## Measure
 
 O176 TateDivisorsSurface reader B: closure pieces proved (plan of run 1227Z, four pieces): (a) and (b) complete since run
 1427Z; (c) pullbacks and Galois action: inverse image, coefficient maps and Galois maps proved, `pullZ` reduced to one
-constant datum `kappa`; (d) surface hypotheses open. Reading claims closed: unchanged (0 of 2).
+constant datum `kappa`, and reader B's side of `kappa`'s normalization proved (`rB_canonical`); (d) surface hypotheses
+open. Reading claims closed: unchanged (0 of 2).
 
 ## Annex LIV
 
@@ -77,8 +86,9 @@ equation of composites whose objects only agree up to unfolding, (3) chain them 
 
 ## Next
 
-STATE step 1 (rewritten): `kappa` against reader B's `constMap` (both are pinned by their values on generators; Mathlib's
-`constantSheafAdj` at a terminal object), then `pullZ` against reader B's `pullH` through `muH` (formal: `comp_mapExactFunctor`,
+STATE step 1 (rewritten): `SheafHTransport.constIso` sends generators to generators (`ConstGen.homEquiv_generator`,
+`Adjunction.homEquiv_leftAdjointUniq_hom_app`), so `kappa` is reader B's `constMap` carried (by
+`ConstGen.toSheafify_const_hom_ext`, `homEquiv_star`, `InverseImage.canonical` and `TateBConst.rB_canonical`), then `pullZ` against reader B's `pullH` through `muH` (formal: `comp_mapExactFunctor`,
 `ExtTransport.extEquiv_apply`, the natural isos of `congrU`), then `cycleZ` against `clZ` (Kummer boundary under
 pullback), the Galois invariants (range = Frobenius invariants ⇒ range = all invariants needs `pullH` functorial for
 `conj σ ≫ fst = fst`), `HQ`, and piece (d).

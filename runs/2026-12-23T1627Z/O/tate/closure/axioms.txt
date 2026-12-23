@@ -10,4 +10,11 @@
 'TateBCoeff.gmIso_inv_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateBPullH.pull_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateBPullH.pullZ_proj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Test.Ax3 (lean exit 0)
+'ConstGen.toSheafify_const_hom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstGen.generator_homEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstGen.homEquiv_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstGen.generator_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBConst.rB_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBConst.constMap_rB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBConst.inv_constMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Test.Ax4 (lean exit 0)
