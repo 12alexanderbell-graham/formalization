@@ -2140,3 +2140,9 @@
 - Target M: source check, NOT DONE (`validation/EXTERNAL_M.md`, EXTERNAL_BLOCKERS line).
 - CI read: coverage 51296644307 (COVERAGE 1/3 as expected); coverage 51297280415 (O-tatediv build uploaded, no readings); duplicate replay 51299526801 cancelled.
 - Annex LIV: PROMPT working note (char-p briefs fix the separable closure; briefs fix universe 0; check a queued target's source before its turn); oldest note to PROMPT_NOTES.md.
+
+## Run 2026-12-23T1627Z
+- Lock holder from 16:30Z. Target O, O176 TateDivisorsSurface reader B, piece (c) (`runs/2026-12-23T1627Z/O/tate/closure/`): `TateBPull.lean` (OpenAI's inverse image is reader B's pullback), `TateBGal.lean` (`galMap` is `conj`), `TateBGmPull.lean` (𝔾_m pullback on sections), `TateBCoeff.lean` (`Kummer.coeff` is reader B's `muMap`), `TateBPullH.lean` (`pull`, `pullZ` through reader B's pullback up to one constant datum); standard axioms at the pin.
+- Manifest line O-tatediv-b extended with the five modules; coverage-only dispatch 51390203936.
+- CI read: judge 51342382973 success; coverage-only 51371811361 and judge 51372258544 "work" still in progress at 17:10Z.
+- Annex LIV: PROMPT working note (identity lemmas for `congrU`'s unit and counit, componentwise statements, `congrArg` chains); oldest note to PROMPT_NOTES.md; TOOLS.md entries for the general modules.

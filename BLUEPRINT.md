@@ -1039,3 +1039,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-23T1427Z/O/tate/closure/TateBMu.lean` (Mathlib only): reader B's Kummer complex carried to Mathlib's small étale site.
 - `TateBKummer.lean`: `gmIso` (every OpenAI `Gm Y` is reader B's 𝔾_m), `muIso`, `kummerHom`, `boundary` (Kummer boundaries agree).
 - `TateBTower.lean`: `tlEquiv` (OpenAI's `HZ` is reader B's ℓ-adic tower), `picEquiv`, `c1_eq` (cycle class at one scheme). Open: pullbacks, Galois action, `HQ`, surface hypotheses (STATE step 1).
+
+## O176 TateDivisorsSurface reader B: piece (c), maps between schemes (run 2026-12-23T1627Z)
+- `runs/2026-12-23T1627Z/O/tate/closure/TateBPull.lean`: `starIso` (every OpenAI `InverseImage g` is reader B's pullback carried to Mathlib's site), `homEquiv_starIso`, `homEquiv_star`.
+- `TateBGal.lean`: `galMap_eq` (OpenAI's `galMap` is reader B's `conj`). `TateBGmPull.lean`: `congrU` unit/counit on sections, `transpose_sections` (reader B's 𝔾_m pullback on sections).
+- `TateBCoeff.lean`: `coeff_eq` (OpenAI's `Kummer.coeff` is reader B's `muMap`). `TateBPullH.lean`: `pull_eq`, `pullZ_proj_eq` (OpenAI's `pull`/`pullZ` through reader B's pullback, up to `kappa`). Open: `kappa` against `constMap`, `pullZ` against `pullH`, `cycleZ` against `clZ`, Galois invariants, `HQ`, piece (d) (STATE step 1).
