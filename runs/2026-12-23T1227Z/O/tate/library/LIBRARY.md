@@ -93,7 +93,7 @@ with `[Smooth f]`, `Projective f`, `krullDim X ≤ 2`, `∀ Ω` algebraic closur
 **Plan change (judgment): close reader B from the comparator, not from `Mu.SurfaceDivisor`.** The Pic piece (hardest
 above) disappears: the comparator's Pic is identified with `H¹(𝔾_m)` by `picIso`, and reader B's Pic IS `H¹(𝔾_m)`.
 Pieces, hardest first: (a) the Kummer boundary: reader B's `delta` against `Ext.comp _ extClass` through `hEquivU`
-(`hEquiv_map`; a naturality of `hEquiv` for `extClass` is the next lemma to prove); (b) rigidity: `g X ≅ congrU (Gm X)`
+(`hEquiv_map`, and `hEquiv_comp_extClass`, proved later in this run: `hEquiv` commutes with composition with the `Ext¹` class of a short exact sequence); (b) rigidity: `g X ≅ congrU (Gm X)`
 from `sections`/`res`, `F X n ≅ congrU (mu X (ℓⁿ))` from `incl`/`kernel`/`mono`, `HZ X ≅ Tl` from `Adic.limit`/`Adic.compat`;
 (c) pullbacks: `pullZ`, `coeff`, `invImage` against reader B's `pullH`/`muMap`, and `galMap f (geometric k Ω)` against
 reader B's `conj σ`; then `range = Gal-invariants` from `range = Frobenius-invariants` plus invariance of cycle classes

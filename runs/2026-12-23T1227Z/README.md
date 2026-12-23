@@ -46,12 +46,16 @@ the library) turns a multi-run development into object-by-object identifications
 4. **First closure piece, a general tool** (`O/tate/transport/ExtTransport.lean`, Mathlib only, about 40 minutes):
    `ExtTransport.extEquiv` (Ext along an equivalence of abelian categories, equal to `Ext.mapExactFunctor`),
    `SheafHTransport.hEquiv` and `hEquiv_map` (Sheaf.H along an equivalence of sites with a terminal object, natural in
-   the sheaf; the constant sheaf is carried to the constant sheaf by uniqueness of left adjoints), `hEquivU`/`hEquivU_map`
+   the sheaf; the constant sheaf is carried to the constant sheaf by uniqueness of left adjoints), `hEquiv_comp_extClass` (natural for connecting maps: composition with the `Ext¹` class of a short exact sequence), `hEquivU`/`hEquivU_map`
    (reader B's `ULiftHom.{u+1} Y.Etale` site to `Y.smallEtaleTopology`). Compile record `compile_check.txt`: exit 0,
    standard axioms, Lean 4.34.1 / Mathlib d13f23b.
+
+5. **The frozen comparator printed** (`O/tate/library/PrintComparator*.txt`): `Surface` is stated in Mathlib's vocabulary
+   (`Sheaf.H` on `X.smallEtaleTopology`, a 𝔾_m pinned by its sections, `picIso : P.Pic X ≃+ H¹(𝔾_m)`, `HZ` an inverse limit),
+   so reader B is closed from it, not from `Mu.SurfaceDivisor`, and the Pic piece disappears (plan in `LIBRARY.md`).
 
 ## Measure
 
 O70 on CI at OpenAI's pin: `COVERAGE 11/11` (the first CI coverage that includes reader C's existence theorem and reader A's D = 1 limit; before, both were closed locally only, against a reconstructed stub). O176 TateDivisorsSurface reader B: closure pieces
-proved in Lean 0/6 → 1/6 (site and universe of cohomology); reading claims closed: unchanged (0). Named bridges listed
+proved in Lean 0/6 → 1/6 (site and universe of cohomology), plus the transport half of the boundary piece (`hEquiv_comp_extClass`); after the comparator was printed the plan has 4 pieces (`O/tate/library/LIBRARY.md`, last section); reading claims closed: unchanged (0). Named bridges listed
 OPEN by `provable_queue.py`: 18 → 17 (a counting defect fixed, not a new proof).

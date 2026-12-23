@@ -111,6 +111,15 @@ lemma extEquiv_comp_mk₀ (e : C ≌ D) {X Y Y' : C} (n : ℕ) (x : Ext.{w₁} X
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   rw [extEquiv_apply, extEquiv_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
 
+/-- Naturality of `extEquiv` for the class of a short exact sequence (connecting maps). -/
+lemma extEquiv_comp_extClass (e : C ≌ D) {X : C} {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ)
+    (x : Ext.{w₁} X S.X₃ n) :
+    haveI : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+    extEquiv e (n + 1) (x.comp hS.extClass rfl) =
+      (extEquiv e n x).comp (hS.map_of_exact e.functor).extClass rfl := by
+  have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+  rw [extEquiv_apply, extEquiv_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_extClass]
+
 end ExtTransport
 
 namespace SheafHTransport
@@ -131,6 +140,17 @@ lemma hEquiv_map {T : C} (hT : IsTerminal T) {F G : Sheaf J AddCommGrpCat.{w}} (
   rw [Sheaf.H.map_apply, Sheaf.H.map_apply]
   simp only [hEquiv, AddEquiv.trans_apply, ExtTransport.preIso, AddEquiv.coe_mk, Equiv.coe_fn_mk]
   rw [ExtTransport.extEquiv_comp_mk₀, Ext.comp_assoc _ _ _ (zero_add n) (add_zero n) (by simp)]
+
+/-- **Naturality for connecting maps**: the transport of sheaf cohomology commutes with composition with the
+`Ext¹` class of a short exact sequence of sheaves (the connecting map `Hⁿ(S.X₃) → Hⁿ⁺¹(S.X₁)`). -/
+lemma hEquiv_comp_extClass {T : C} (hT : IsTerminal T) {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
+    (hS : S.ShortExact) (n : ℕ) (x : Sheaf.H.{w'} S.X₃ n) :
+    haveI : (e.sheafCongr J K AddCommGrpCat.{w}).functor.Additive :=
+      Functor.additive_of_preserves_binary_products _
+    hEquiv J K e hT S.X₁ (n + 1) (x.comp hS.extClass rfl) =
+      (hEquiv J K e hT S.X₃ n x).comp (hS.map_of_exact (e.sheafCongr J K AddCommGrpCat.{w}).functor).extClass rfl := by
+  simp only [hEquiv, AddEquiv.trans_apply, ExtTransport.preIso, AddEquiv.coe_mk, Equiv.coe_fn_mk]
+  rw [ExtTransport.extEquiv_comp_extClass, Ext.comp_assoc _ _ _ (zero_add n) rfl (by simp)]
 
 end SheafHTransport
 
