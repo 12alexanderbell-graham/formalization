@@ -1,0 +1,11 @@
+'TateBPull.starIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBPull.homEquiv_starIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBPull.homEquiv_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBPull.adjT_homEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBGal.galMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBGmPull.transpose_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBGmPull.gmIso_toSheafify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBCoeff.coeffB_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBCoeff.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateBCoeff.gmIso_inv_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Test.Ax2 (lean exit 0)
