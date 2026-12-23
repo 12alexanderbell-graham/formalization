@@ -1008,3 +1008,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Frozen-shape local condition inside each reading, equal under `LocalInj`: `runs/2026-12-23T0027Z/O/sha/closure/ShaDecA.lean`, `ShaDecB.lean`, `ShaDecC.lean` (`DecTriv`, `ShaDec`, `LocalInj`, `sha_finite_of_shaDec`, `shaDec_finite_of_sha`).
 - Change of embedding: `runs/2026-12-23T0027Z/O/sha/closure/ConjTriv.lean` (`ConjTriv.principal_conj`).
 - Open: transport from `InfinitePlace.Completion ℚ`/`adicCompletion ℚ v` (T2, T3) and `LocalInj` (T4).
+
+## O176 ShaFiniteness: transport and the library's own statement (run 2026-12-23T0227Z)
+- Decomposition groups of isomorphic fields under any embeddings are conjugate: `runs/2026-12-23T0227Z/O/sha/closure/DecConj.lean` (`DecConj.exists_conj`, `locTriv_iff`, `locTriv_map_iff`).
+- Frozen Sha (crossed form) onto each reader's `ShaDec`; each reading from OpenAI's theorem conditional on `LocalInj`: `ShaTransA.lean`, `ShaTransB.lean`, `ShaTransC.lean` (`readerX_of_localInj`, `readerX_of_frozen`).
+- `LocalInj` ⟸ `OrbitTors` (PROVED, every field) + `DivMod` + `DivAlg` (OPEN): `LocalInjRed.lean`.
+- Reader A closed from `OAI.NumberTheory.ShaFiniteness.main`, no bridge: `ShaMainA.lean` (`ShaMainA.readerA_of_main`). Open: readers B, C by the same route.
