@@ -37,7 +37,7 @@ noncomputable def vp (p : ℝ) (a : Fin n → ℝ) : Fin n × Fin n → ℝ := f
 def ell (W : Fin n × Fin n → ℝ) : ℝ := ∑ ij, W ij
 
 lemma continuous_ell : Continuous (ell : (Fin n × Fin n → ℝ) → ℝ) :=
-  continuous_finsetSum _ fun ij _ => continuous_apply ij
+  continuous_finset_sum _ fun ij _ => continuous_apply ij
 
 lemma ell_sum_smul {m : ℕ} (c : Fin m → ℝ) (w : Fin m → Fin n × Fin n → ℝ) :
     ell (∑ k, c k • w k) = ∑ k, c k * ell (w k) := by
@@ -114,7 +114,7 @@ lemma normalise {p : ℝ} (hp : 0 < p) (i0 : Fin n) (a : Fin n → ℝ) (hL : 0 
     rw [hellb] at hle
     simp only [vp, hb0, sub_zero] at hle
     by_contra h
-    push Not at h
+    push_neg at h
     have := Real.one_lt_rpow h hp
     linarith
   · rw [hvb, smul_smul, mul_inv_cancel₀ hL.ne', one_smul]
@@ -155,7 +155,7 @@ lemma isClosed_P {p : ℝ} (hp : 0 ≤ p) (m : ℕ) : IsClosed (P (n := n) p m) 
   set L := ell V + 1
   let Ψ : (Fin m → ℝ) × (Fin m → Fin n → ℝ) → (Fin n × Fin n → ℝ) := fun q => ∑ k, q.1 k • vp p (q.2 k)
   have hΨ : Continuous Ψ := by
-    refine continuous_finsetSum _ fun k _ => ?_
+    refine continuous_finset_sum _ fun k _ => ?_
     exact ((continuous_apply k).comp continuous_fst).smul
       ((continuous_vp hp).comp ((continuous_apply k).comp continuous_snd))
   let T := (univ.pi fun _ : Fin m => Icc (0 : ℝ) L) ×ˢ (univ.pi fun _ : Fin m => S1 (n := n) p)
@@ -171,7 +171,7 @@ lemma isClosed_P {p : ℝ} (hp : 0 ≤ p) (m : ℕ) : IsClosed (P (n := n) p m) 
       rw [ell_sum_smul]
       exact Finset.sum_congr rfl fun k _ => by rw [(ha k).1, mul_one]
     have : c k ≤ ∑ k, c k := Finset.single_le_sum (fun k _ => hc k) (Finset.mem_univ k)
-    simp only [mem_ofPred_eq, hell] at hWL
+    simp only [mem_setOf_eq, hell] at hWL
     linarith
   obtain ⟨q, hq, hqV⟩ := closure_minimal h2 (hT.image hΨ).isClosed h1
   exact ⟨q.1, fun k => (hq.1 k (mem_univ _)).1, q.2, fun k => hq.2 k (mem_univ _), hqV.symm⟩
@@ -269,7 +269,7 @@ theorem ball_isometric {p : ℝ} (hp : 1 < p) (hn : 2 ≤ n) {Ω : Type*} [Measu
     have hφK : ∀ a : Fin n → ℝ, φ (vp p a) ≤ 0 := by
       intro a
       by_contra hpos
-      push Not at hpos
+      push_neg at hpos
       have hmem : (u / φ (vp p a)) • vp p a ∈ closure (convexHull ℝ K) :=
         subset_closure (subset_convexHull ℝ K (smul_vp_mem hp0 _ (div_nonneg hu.le hpos.le) a))
       have := hφs _ hmem
