@@ -34,7 +34,7 @@ ShaAV blind readings closed from OpenAI's library with no unproved link: 0 → 1
 
 ## Not done
 
-- CI coverage 51296644307 (read by job ID next run).
+- CI coverage 51296644307, read at 10:15Z (job 158461286943): `COVERAGE 1/3`, all five closure modules standard axioms, as local. Judge 51299061392 (final commit 13ce587e): "checked (strict)" passed the records and frozen steps (job 158469499573); generated-output steps still running at 10:15Z.
 - Reader A above universe 0 (blocker above).
 - Tate closures; FunctionFieldBSD belongs to auditor 0827Z. The O-tatediv build artifact had expired: coverage-only dispatch 51297280415 rebuilds and uploads `ext-build-O-tatediv` for the next run's library probe (its coverage step will fail by the coverage-only rule: no readings on the line yet).
 
