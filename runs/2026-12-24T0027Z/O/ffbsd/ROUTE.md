@@ -29,16 +29,29 @@ Pieces (hardest last):
   on the section `n`), **`cls_eq_zero_iff`** (`cls φ n = 0 ↔ φ n` is a coboundary) and `cls_add`. With
   `N = ℤ × ℤ`, `φ (a, b) = a f + b f'`, this gives `cls (1,0) = cls (0,1) ↔ f − f'` is a coboundary: the class map
   is well defined and injective on cocycle classes.
-- **(P2') next** one map independent of the auxiliary `N`: `Φ f := cls φ_f 1` (`N = ℤ`) equals `cls φ_{f,f'} (1,0)`
+- **(P2') DONE this run** (`GalExt.lean`: `cls_comp`, `cls1_eq_iff`) one map independent of the auxiliary `N`: `Φ f := cls φ_f 1` (`N = ℤ`) equals `cls φ_{f,f'} (1,0)`
   by `conn_natural` along the map of short exact sequences `E φ_f → E φ_{f,f'}` (identity on `A`, `n ↦ (n, 0)`);
   then `Φ f = Φ f' ↔ f − f'` coboundary.
-- **(P3)** the stalk of `A.et (𝟙 _)` at `pt K Ω` with OpenAI's Galois action against reader B's `A(K^sep)` with
-  `galAct` (`Gal(Ω/K) ≃ Gal(K^sep/K)` by restriction, `K^sep` = separable closure inside `Ω`; the stalk is a
-  colimit over separable charts, `Edge.Gen.chart_refine`); `rfl` probes first (PROMPT notes).
-- **(P4)** local compatibility: a cocycle locally trivial at `v` (reader B's embeddings `σ_v : K^sep → K_v^sep`)
-  maps to `0` under `B.resH1 A v`: `conn_arrow` along `Sp K_v → Sp K` turns `resH1 v (Φ f)` into the class of the
-  pulled-back extension on `EtSite (Sp K_v)`, whose stalk at a geometric point of `K_v` is the restriction of the
-  extension module to the decomposition group; then `cls_eq_zero_iff` at `K_v`.
-- **(P5)** assemble: `Φ` maps reader B's Ш injectively into `B.Sha A`, so `Finite (B.Sha A)` gives reader B's
-  `reading_ffbsd_sha`; the abelian variety and curve links of `library/LIBRARY.md` (pieces 3-4) are needed to apply
-  `TheoremA` to reader B's data.
+- **(P3) next, the named structure `FFBSDGal.Bridge`** (`GalSha.lean`): for `A = A.et (𝟙 _)` of OpenAI's `AGp`, a
+  continuous `r : Gal(Ω/K) ≃* Gal(K^sep/K)` and `e : stalk ≃+ AP AB (Ksep D)` intertwining `rho` with reader B's
+  `galAct`. Pieces, as read from OpenAI's sources: (P3a) the stalk at a geometric point `x` is `A.pt (s.pt x.locPoint)`,
+  points over `x.O`, OpenAI's strict henselization (`Deep/Et/Loc.lean`: a direct limit of the étale chart rings,
+  `StrictHenselian x.O`, local hom `x.val : x.O →+* Ω`); for `x = pt K Ω`, show `x.O` is a field, separable algebraic
+  over `K` and separably closed, so `IsSepClosure K x.O` and `x.O ≃ₐ[K] SeparableClosure K` (Mathlib:
+  `Algebra.Etale.iff_exists_algEquiv_prod`, `RingTheory/Etale/Field.lean`; `IsSepClosure.equiv`); (P3b) `r` by
+  restriction along `x.val` and that equivalence; (P3c) `e`: OpenAI's points `A.pt` of the `AGp` given by `BSD.Covers`
+  from reader B's `AbelianVariety` against `Additive (specOver K Ksep ⟶ AB.X)` (LIBRARY piece 3), and the action
+  `(gen σ).act` on stalks (through `OverPoint.mapLoc`) against `galAct`. Probed this run (`sha/ProbeAGp.lean`):
+  `BSD.Covers` gives `G` with `G.over = X` and `e ▸ G.overGrp = grp`; `G.pt s = Scheme.Hom.fiberPt G.alg.π s` (the
+  lifts of `s : Sp R ⟶ S`), so as sets the stalk is the Over-morphisms `Sp x.O ⟶ X`; the group laws must be matched
+  through OpenAI's `AGp.overGrp` (not yet read). The basis behind `x.O` is an arbitrary `AffineBasis` (chosen by
+  `Classical.ofNonempty`, `Deep/Et/Basis.lean`): only its axioms (stages étale over `X`, transitions, `dominates`)
+  can be used for P3a.
+- **(P4) the landing hypothesis of `readerB_sha_finite_of_bridge`**: a cocycle locally trivial at every place (reader
+  B's `LocallyTrivial`, with its embeddings `σ_v : K^sep → K_v^sep` and decomposition groups) has its class in
+  `B.shaKer A`, i.e. `B.resH1 A v (b.cls f hf) = 0`: `ShortExact.conn_arrow` along `Sp K_v → Sp K` (`Base.resH1` is
+  `(A.etPull _ _).H 1`) turns it into the class of the pulled-back extension on `EtSite (Sp K_v)`, then
+  `cls1_eq_zero_iff` at `K_v` with the bridge of `K_v`.
+- **(P5) DONE this run as a scaffold** (`GalSha.lean`: `finite_quot_of_bridge`, `readerB_sha_finite_of_bridge`):
+  given P3 and P4, `Finite (ReaderFFBSDB.Sha D A σ)` from `Finite (B.Sha A)` (`TheoremA.bsd`); applying `TheoremA` to
+  reader B's data also needs the curve link (LIBRARY piece 4: reader B's `CurveData` against OpenAI's `Base`).

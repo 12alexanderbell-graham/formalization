@@ -91,3 +91,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-23T2227Z/O/tate/closure/TateBProj.lean` | O176 TateDivisorsSurface, reader B, piece (d)(a): reader B's projectivity gives OpenAI's `Projective` | TateBProj |
 | `runs/2026-12-24T0027Z/O/ffbsd/sha/GalExt.lean` | Galois 1-cocycles to OpenAI's étale `H¹(Spec k, A)`: for continuous cocycles `φ : N →+ (Gal(Ω/k) → M)` on the stalk of any abelian sheaf `A`, the extension `0 → | FFBSDGal |
 | `runs/2026-12-24T0027Z/O/ffbsd/sha/GalRealize.lean` | Every discrete continuous `Gal(Ω/k)`-module is the stalk at `pt k Ω` of an abelian sheaf on OpenAI's `EtSite (Sp k)`, equivariantly, in ANY characteristic (`rea | FFBSDGal, `Edge.Gen`) |
+| `runs/2026-12-24T0027Z/O/ffbsd/sha/GalSha.lean` | Finiteness transfer from OpenAI's étale H¹ to a reader's Galois-cocycle quotient: given a `Bridge` (continuous `Gal(Ω/k) ≃* G'` and a stalk iso intertwining Ope | FFBSDGal |

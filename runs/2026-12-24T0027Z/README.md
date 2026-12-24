@@ -1,11 +1,13 @@
 # Run 2026-12-24T0027Z
 
-Scheduled. Lock holder from 00:29Z (no `LOCK` at start; `EXTERNAL_LOCK`: none).
+Scheduled. Lock holder from 00:29Z (no `LOCK` at start; `EXTERNAL_LOCK`: none); released at 00:50Z by a final-records
+commit written too early (the session misjudged the clock), taken back at 00:51Z, released again by the last commit.
 
 **THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science
 without outside verification, demonstrated end to end. This run: part 2 and part 3 (the system on AI science it did not
-produce, OpenAI's 2026-12-19 release, row O176, FunctionFieldBSD): the first two pieces of the Ш link between OpenAI's
-étale Ш and a blind reader's Galois-cocycle Ш are Lean facts.
+produce, OpenAI's 2026-12-19 release, row O176, FunctionFieldBSD): blind reader B's Ш claim now follows in Lean from
+OpenAI's finiteness of its étale Ш given two NAMED bridges (the stalk identification and the local landing); every other
+step of that link is a Lean fact.
 
 **What a scientist can now trust without checking, that they could not before:** that OpenAI's own étale cohomology of
 `Spec k` (Godement cohomology on its `EtSite (Sp k)`), for ANY field k (characteristic p included), receives the textbook
@@ -19,12 +21,19 @@ facts, standard axioms, compiled locally at OpenAI's pin against its library (`O
 * **`FFBSDGal.shortExact`**: for a family `φ : N →+ (Gal(Ω/k) → M)` of continuous cocycles on the stalk `M` of any
   abelian sheaf `A`, `0 → A → E φ → N → 0` is short exact at every point (stalk `M × N`, twisted action);
 * **`FFBSDGal.cls_eq_zero_iff`**: the connecting class `cls φ n` is zero iff `φ n` is a coboundary
-  (`∃ m, ∀ σ, ρ σ m + φ n σ = m`), from OpenAI's long exact sequence and its sections lemma; **`cls_add`**.
+  (`∃ m, ∀ σ, ρ σ m + φ n σ = m`), from OpenAI's long exact sequence and its sections lemma; **`cls_add`**;
+* **`FFBSDGal.cls_comp`** (naturality in `N`, OpenAI's `conn_natural`) and **`FFBSDGal.cls1_eq_iff`**: one class map
+  on single cocycles, `cls1 c = cls1 c'` iff `c - c'` is a coboundary (well defined and injective on classes);
+* **`FFBSDGal.readerB_sha_finite_of_bridge`** (`GalSha.lean`): reader B's own `Sha` (run 0827Z's reading, unchanged,
+  universe 0) is finite whenever (P3) a `Bridge` identifies OpenAI's stalk and Galois group with reader B's
+  `A(K^sep)`, `galAct` and `Gal(K^sep/K)`, and (P4) every everywhere locally trivial cocycle's class lies in a finite
+  subgroup (for OpenAI's `B.Sha A`, finite by `TheoremA`); through the general `finite_quot_of_bridge`.
 
-**Weakest unchecked step:** these modules are compiled locally only (no manifest line builds them on CI yet: they are
-not yet a closure of a reading), and the identification of OpenAI's stalk `A.et`-at-`pt K Ω` with reader B's
-`A(K^sep)` (piece P3 of `O/ffbsd/ROUTE.md`) and the local compatibility (P4) are not Lean facts, so no reading claim of
-FunctionFieldBSD is closed; the row stays NOT DONE.
+**Weakest unchecked step:** the two named bridges: the identification of OpenAI's stalk of `A.et (𝟙 _)` at `pt K Ω`
+(points over its strict henselization `OverPoint.O`) with reader B's `A(K^sep)` (piece P3 of `O/ffbsd/ROUTE.md`, which
+needs LIBRARY piece 3, the abelian-variety link) and the local landing (P4) are not Lean facts, so no reading claim of
+FunctionFieldBSD is closed; the row stays NOT DONE. The new modules are compiled locally; CI coverage-only 51478651845
+(new line O-ffbsd-b) builds them at OpenAI's pin.
 
 Environment: repository reachable (no `add_repo` tool in this session; the clone held a stale divergent local `main`,
 moved to origin/main by `start_run.sh`). Lean 4.35.0/4.34.1 by elan; pin environment `/home/claude/ext/pin`
@@ -51,15 +60,25 @@ maps) carry it; the only missing tool was `realize` in characteristic p, now pro
    `sheets_additive`, `realizeSh`, `realizeSh_act`, **`realize_sep`**. Two compile loops.
 3. `O/ffbsd/sha/GalExt.lean`: `rho`, `IsCocycles`, `cocycle_one`, `actE0`, `actE`, `actE_lc`, `E`, `C`; transport
    from `pt k Ω` to every point (`app_path`, `inj_all`, `surj_all`, `exact_all`); `iE`, `pE`, **`shortExact`**;
-   `secN`, `cls`, **`cls_eq_zero_iff`**, `secN_add`, `cls_add`. About eight compile loops.
-4. CI by job ID: run 2227Z's coverage-only 51464585236 still running at 01:40Z (job 159038534473, in progress; job
-   159038202901 `list` success); the judge of run 2227Z's final commit, 51465660022: checked (strict) success
-   (159042081026), nanoda shards 0-3 success, leanchecker shards 0-3 success, `work` pending.
+   `secN`, `cls`, **`cls_eq_zero_iff`**, `secN_add`, `cls_add`; then (P2') `bStalk`, `bE`, `cE`, **`cls_comp`**,
+   `cls_sub`, `cls_congr`, `Cocycle`, `phi2`, `cls1`, `cls1_eq_left`, `cls1_eq_right`, **`cls1_eq_iff`**,
+   `cls1_eq_zero_iff`. About fourteen compile loops in all.
+4. `O/ffbsd/sha/GalSha.lean` (imports reader B's reading, built at the pin as `Readings.FFBSDB`): `Bridge`,
+   `IsCocycle'`, `Bridge.cocycle`, `Bridge.cls`, **`Bridge.cls_eq_iff`**, **`finite_quot_of_bridge`**,
+   **`readerB_sha_finite_of_bridge`**. Axioms of every theorem: `O/ffbsd/sha/axioms.txt` (standard only).
+5. Manifest line **O-ffbsd-b** (reader B's reading, `Closure.FFBSDGalRealize`, `Closure.FFBSDGalExt`,
+   `Closure.FFBSDGalSha`; `check_manifest.py` OK); coverage-only 51477835882 (dispatched before `GalSha` was added,
+   cancelled) and **51478651845** (expect `COVERAGE 0/3`, every module standard axioms).
+6. CI by job ID: run 2227Z's coverage-only 51464585236 still running at 00:47Z (job 159038534473; job 159038202901
+   `list` success); the judge of run 2227Z's final commit, 51465660022: checked (strict) success (159042081026),
+   nanoda shards 0-3 success, leanchecker shards 0-3 success, `work` pending at 00:47Z.
 
 ## Measure
 
-O176 FunctionFieldBSD: pieces of the Ш link proved in Lean 0/5 → 2/5 (P1, P2 of `ROUTE.md`); reading claims closed:
-unchanged (0 of 3 readers). General tools: +2 (`realize_sep`, `cls_eq_zero_iff`).
+O176 FunctionFieldBSD, Ш link: pieces proved in Lean 0/5 → 3/5 plus the assembly (P1, P2, P2' and P5 of `ROUTE.md`);
+reader B's Ш claim: not closed → closed CONDITIONAL on two named bridges (P3 `Bridge`, P4 landing); reading claims
+closed outright: unchanged (0 of 3 readers). General tools: +4 (`realize_sep`, `cls_eq_zero_iff`, `cls1_eq_iff`,
+`finite_quot_of_bridge`).
 
 ## Annex LIV
 
@@ -77,8 +96,9 @@ Second fix (a defect of this run): the final commit 4d3083c8 put the new PROMPT 
 CI's goal guard failed after the push (judge 51476394688, job 159078005769: "PROMPT.md:7: a working note above
 '## Standing instructions'"). Root cause: the guard runs only on CI. Fix: `start_run.sh`'s commit-msg hook now runs
 `goal_guard.py` (0.05 s) before `check_commit_msg.py`; control: a note planted at line 7 makes the hook exit 1 with the
-guard's message. The note was moved into the notes list in the next commit.
+guard's message. The note was moved into the notes list in the next commit (6de38913; its judge 51476951396: goal
+guard success).
 
 ## Next
 
-STATE step 1 (P2', P3, P4 of `O/ffbsd/ROUTE.md`).
+STATE step 1 (P3, P4 of `O/ffbsd/ROUTE.md`).
