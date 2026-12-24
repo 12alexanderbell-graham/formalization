@@ -1,0 +1,1 @@
+Run 2026-12-24T1427Z (scheduled), lock holder from 14:35Z (no lock held at start; 1227Z released). Plan: CI by job ID (coverage 51595337949, judges 51584033961 and 1227Z final), then O176 FunctionFieldBSD curve model step (a): Spec K -> P1_k of a separating t as genMap (runs/2026-12-24T1227Z/O/ffbsd/CURVE_ROUTE.md). Remove at end. Heartbeat: 14:35Z
