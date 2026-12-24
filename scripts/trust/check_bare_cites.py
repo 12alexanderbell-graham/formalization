@@ -63,10 +63,25 @@ def added_text(root):
     return "\n".join(l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++"))
 
 
+# Run 2026-12-24T0627Z (annex LIV): a DOTTED token whose prefix is a namespace segment anywhere in Checked's
+# constant names, and which names no Checked constant, fails CI too ("cite `v.K`: no such constant in Checked
+# (namespace v exists)"; judges 51500536965 and 51518687950, job "checked (strict)"): runs 0227Z and 0427Z quoted
+# OpenAI's local objects `v.K`, `v.loc` by their binder-prefixed short names. Checked's segments come from
+# auto-generated names a source search cannot list, so this mirror flags every dotted token whose first component is a
+# one-letter lowercase binder (`v.K`, `x.1`, `y.O`): quote such outside names unbackticked or fully qualified.
+BINDER = re.compile(r"[a-z][₀-₉']?\.[^\s]+")
+
+
 def find(text, thms, heads):
     bad = []
     for t in tokens(text):
         for v in variants(t):
+            if BINDER.fullmatch(v) and "/" not in v:
+                bad.append(f"dotted `{v}` in a records file starts with a one-letter binder: CI's records step reads it "
+                           f"as a citation in a Checked namespace and fails if that namespace segment exists "
+                           f"(StatementDeps, 'no such constant in Checked'). Write it without backticks or fully "
+                           f"qualified (e.g. OpenAI's v.K, or `Base.V.K`)")
+                continue
             if "." in v or "/" in v or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'!?₀-₉]*", v):
                 continue
             # StatementDeps errors only on a UNIQUE resolution, and exempts `Checked.Trust.Transcriptions*`
@@ -87,6 +102,8 @@ def main(argv):
         assert not find("memoised `check.ident` and `ident x`", {"ident": ["x"]}, set())
         assert not find("`ident`", {"ident": ["x"]}, {"ident"})
         assert not find("`ident`", {"ident": ["x", "y"]}, set()), "ambiguous names do not resolve in CI"
+        assert find("OpenAI's `v.K` here", {}, set()), "control: binder-prefixed dotted name must be found"
+        assert not find("`Base.V.loc` and `runs/x.md` and v.K", {}, set())
         print("selftest ok"); return 0
     text = added_text(root) if "--added" in argv else "\n".join(
         open(os.path.join(root, f), encoding="utf-8").read() for f in FILES if os.path.exists(os.path.join(root, f)))
