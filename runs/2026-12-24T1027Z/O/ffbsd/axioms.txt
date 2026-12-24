@@ -67,3 +67,8 @@
 'FFBSDTateChange.tate_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDTateChange.changeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDTateChange.changeEquiv_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateClosure.onV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateClosure.closureEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateClosure.j_onBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateClosure.map_onBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateClosure.closureEquiv_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
