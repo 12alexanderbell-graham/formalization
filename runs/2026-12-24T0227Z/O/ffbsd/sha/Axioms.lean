@@ -1,4 +1,5 @@
 import Closure.FFBSDLocSep
+import Closure.FFBSDGalArrow
 import Closure.FFBSDGalGen
 import Closure.FFBSDGalStalk
 import Closure.FFBSDGalPt
@@ -26,3 +27,10 @@ open FFBSDLoc
 #print axioms FFBSDGen.liftLoc_gen
 #print axioms FFBSDGen.gen_surj
 #print axioms FFBSDGen.gen_injective
+#print axioms FFBSDDec.dec
+#print axioms FFBSDDec.dec_spec
+#print axioms FFBSDDec.dec_continuous
+#print axioms FFBSDArrow.push_gen_comp
+#print axioms FFBSDArrow.act_pull
+#print axioms FFBSDArrow.arrow
+#print axioms FFBSDArrow.arrow_app

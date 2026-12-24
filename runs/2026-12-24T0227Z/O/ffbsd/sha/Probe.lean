@@ -1,12 +1,11 @@
-import Mathlib
-#check @AlgEquiv.ofInjectiveField
-#check @IntermediateField.finiteDimensional_adjoin
-#check @IntermediateField.exists_finset_adjoin_eq_of_mem_adjoin
-#check @IntermediateField.fg_of_noetherian
-#check @IntermediateField.FG
-#check @Normal.of_algEquiv
-#check @AlgEquiv.restrictScalars
-#check @IntermediateField.mem_fixingSubgroup_iff
-#check @IntermediateField.subset_adjoin
-#check @IntermediateField.adjoin_le_iff
-#check @IntermediateField.fixingSubgroup_le
+import Closure.FFBSDGalGen
+open OAI.NumberTheory.Transcendence CategoryTheory AlgebraicGeometry
+open OAI.NumberTheory.Transcendence.MumfordTate.H.AJ
+#check @Site.Gen.IsIso.act_bijective
+#check @Site.Gen.actAdd
+#print Site.Gen.actAdd
+#check @Site.Gen.actAdd_apply
+#check @Site.Gen.ofField_isIso
+#check @Edge.Gen.lc
+#check @AbSh.Arrow.ofHom
+#print AbSh.Arrow.ofHom

@@ -21,4 +21,11 @@
 'FFBSDGen.liftLoc_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGen.gen_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGen.gen_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDDec.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDDec.dec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDDec.dec_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDArrow.push_gen_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDArrow.act_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDArrow.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDArrow.arrow_app' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDAx0227 (lean exit 0)
