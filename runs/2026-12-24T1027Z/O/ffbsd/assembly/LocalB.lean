@@ -176,4 +176,38 @@ theorem reader_localPoly (P : Polynomial ℚ) (hP : IsLocalPoly G (vOf D x).K (v
     localPoly_eq_rev x G AB he hg ℓ a hℓ F σ hrel hs]
   exact hpoly
 
+open Polynomial in
+/-- From `P ⊗ ℚ_ℓ = L(X/q)` to `L = (P ⊗ ℚ_ℓ)(q X)` (`q ≠ 0`). -/
+theorem comp_inv {F' : Type*} [Field F'] (L Q : Polynomial F') {q : F'} (hq : q ≠ 0)
+    (h : Q = L.comp (C q⁻¹ * X)) : L = Q.comp (C q * X) := by
+  rw [h, comp_assoc]
+  simp only [Polynomial.mul_comp, C_comp, X_comp]
+  rw [← _root_.mul_assoc, ← C_mul, inv_mul_cancel₀ hq, C_1, _root_.one_mul, comp_X]
+
+/-- `q · q^{-s} = exp ((1 - s) log q)` for a positive natural `q`. -/
+theorem mul_cpow (q : ℕ) (hq : 0 < q) (s : ℂ) :
+    (q : ℂ) * (q : ℂ) ^ (-s) = Complex.exp ((1 - s) * (Real.log q : ℂ)) := by
+  have hq0 : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
+  rw [Complex.cpow_def_of_ne_zero hq0, ← Complex.ofReal_natCast, ← Complex.ofReal_log (by positivity)]
+  conv_lhs => rw [← Complex.exp_log (show ((q : ℝ) : ℂ) ≠ 0 by exact_mod_cast hq.ne')]
+  rw [← Complex.exp_add, Complex.ofReal_log (by positivity)]
+  congr 1
+  ring
+
+include he hg a hℓ in
+open Polynomial in
+/-- **Reader B's Euler factor at `x` is OpenAI's**: `L_x(q_x^{-s})` (reader B, any `TateData`, any geometric
+Frobenius, any embedding `ℚ_ℓ → ℂ`) is OpenAI's `BSD.atShift v.q P s`. -/
+theorem euler_factor (P : Polynomial ℚ) (hP : IsLocalPoly G (vOf D x).K (vOf D x).q P)
+    (F : Gx D x) (hF : IsGeomFrob D x F) (Tr : TateData AB ℓ (Lx D x) (Gx D x) (Gx.toAut D x))
+    (emb : ℚ_[ℓ] →+* ℂ) (s : ℂ) :
+    ((Tr.localPoly (IsInertia D x) F).map emb).eval ((D.qv x : ℂ) ^ (-s)) = BSD.atShift (vOf D x).q P s := by
+  have hq : 0 < (vOf D x).q := Nat.card_pos
+  have hq0 : ((vOf D x).q : ℚ_[ℓ]) ≠ 0 := by exact_mod_cast hq.ne'
+  have hL := comp_inv _ _ hq0 (reader_localPoly x G AB he hg ℓ a hℓ P hP F hF Tr)
+  rw [hL, Polynomial.map_comp, Polynomial.map_map, RingHom.ext_rat (emb.comp (algebraMap ℚ ℚ_[ℓ])) (algebraMap ℚ ℂ),
+    eval_comp, Polynomial.map_mul, map_C, map_X, eval_mul, eval_C, eval_X, map_natCast]
+  rw [show D.qv x = (vOf D x).q from rfl, mul_cpow _ hq]
+  rfl
+
 end FFBSDLocalB

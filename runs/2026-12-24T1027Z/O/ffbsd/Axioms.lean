@@ -89,3 +89,6 @@ import Closure.FFBSDLocalB
 #print axioms FFBSDLocalB.mem_inv_iff
 #print axioms FFBSDLocalB.localPoly_eq_rev
 #print axioms FFBSDLocalB.reader_localPoly
+#print axioms FFBSDLocalB.comp_inv
+#print axioms FFBSDLocalB.mul_cpow
+#print axioms FFBSDLocalB.euler_factor

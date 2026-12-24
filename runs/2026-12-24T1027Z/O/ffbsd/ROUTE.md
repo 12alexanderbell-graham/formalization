@@ -37,7 +37,8 @@ Done this run (`D : CurveData.{0}`, `x` a place, `v = FFBSDCurve.vOf D x`, `Ω =
 * **Assembly** (`assembly/LocalB.lean`): `Psi : V_ℓ G(Lx) ≃ Tate.V (FFBSDKappa.G G v.K).ratPt ℓ`, `Psi_rho`, `E_contra`,
   `mem_inv_iff`, `localPoly_eq_rev`, **`FFBSDLocalB.reader_localPoly`**: from `IsLocalPoly G v.K v.q P` (OpenAI's
   `v.loc` algebra), for every `ℓ` invertible in `K`, every `F` with `IsGeomFrob D x F` and EVERY reader-B `TateData`
-  `Tr` at `x`: `P ⊗ ℚ_ℓ = (Tr.localPoly (IsInertia D x) F)(X/q_v)`.
+  `Tr` at `x`: `P ⊗ ℚ_ℓ = (Tr.localPoly (IsInertia D x) F)(X/q_v)`; **`euler_factor`**: `((Tr.localPoly …).map emb).eval
+  (q_v^{-s}) = BSD.atShift v.q P s` for every `emb : ℚ_ℓ →+* ℂ` (the per-place half of step 1 below, done).
 
 Next, in order:
 

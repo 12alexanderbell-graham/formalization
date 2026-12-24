@@ -11,7 +11,8 @@ OpenAI's, the weakest unchecked step named by run 0827Z.
 (`det(1 − Fr·X | Hom(V_ℓ A, ℚ_ℓ)^I)` over `K_v^sep`, inertia and Frobenius through the residue field) IS OpenAI's
 normalized local polynomial at `X/q_v`, at every place, for every choice of reader B's `TateData` and of geometric
 Frobenius: Lean theorem **`FFBSDLocalB.reader_localPoly`** (from OpenAI's `IsLocalPoly`, which its frozen `TheoremA`
-asserts at every place). Behind it, that reader B's textbook local data at
+asserts at every place), and **`FFBSDLocalB.euler_factor`**: reader B's Euler factor `L_x(q_x^{-s})`, for any embedding
+`ℚ_ℓ → ℂ`, is OpenAI's `atShift v.q P s`. Behind it, that reader B's textbook local data at
 a place (the completion `K_v` as Mathlib builds it, `Gal(K_v^sep/K_v)`, inertia and geometric Frobenius defined through
 the residue field of the integral closure, and `V_ℓ A(K_v^sep)` with its Galois action) match OpenAI's (its own
 completion `v.K`, `Gal(AlgebraicClosure v.K / v.K)`, roots-of-unity inertia and Frobenius, OpenAI's Tate module), in
@@ -24,14 +25,15 @@ module, so reader B's claims over all `TateData` are not vacuous), **`FFBSDPtEqu
 B's points and `T_ℓ` are OpenAI's, Galois-equivariantly, over every `K`-algebra) **`FFBSDTateChange.changeEquiv_rho`**
 (`V_ℓ` does not change from `K_v^sep` to `AlgebraicClosure v.K`, equivariantly) and **`FFBSDTateClosure.closureEquiv_conj`**
 (OpenAI's local `V_ℓ` of the base change to `bar K Kv` IS `V_ℓ A(AlgebraicClosure Kv)`, its `conj σ` the inverse point
-action of `σ`), composed in `FFBSDLocalB` (`Psi`, `E_contra`, `mem_inv_iff`, `localPoly_eq_rev`). 84 declarations, axioms
+action of `σ`), composed in `FFBSDLocalB` (`Psi`, `E_contra`, `mem_inv_iff`, `localPoly_eq_rev`). 87 declarations, axioms
 `[propext, Classical.choice, Quot.sound]` (one: `[propext, Quot.sound]`), `O/ffbsd/axioms.txt`; compiled locally at
 OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b) against the O-ffbsd-b build of 51554140501; CI coverage-only
-51577217203 (ten modules, at 4a2b5ed0) and 51579163320 (all eleven, at fd7aa935) dispatched.
+51577217203 (ten modules, at 4a2b5ed0) and the final coverage-only run (all eleven, with `euler_factor`) dispatched; 51579163320 cancelled for it.
 
-**Weakest unchecked step behind it:** the Euler product: reader B's `LFun` (a `tprod` over its places of
-`localPoly.eval (q_v^{-s})⁻¹`) against OpenAI's (`∏' v, (atShift v.q (P v) s)⁻¹` over OpenAI's places) is not yet
-identified, so no reader's rank or leading claim is closed (`O/ffbsd/ROUTE.md` step 1). The row stays
+**Weakest unchecked step behind it:** the product itself: with every factor equal (`euler_factor`), reader B's `LFun`
+(a `tprod` over its places) against OpenAI's `∏'` over OpenAI's places still needs the reindexing by
+`FFBSDCurve.places` and the composition with `FFBSDLRank.order_and_leading`, so no reader's rank or leading claim is
+closed (`O/ffbsd/ROUTE.md` step 1). The row stays
 **NOT DONE**.
 
 ## Environment (XLIX)
@@ -84,7 +86,8 @@ Lean: elan installed by `start_run.sh` (Lean 4.35.0 for the repository); pin env
    `tate_bijective`, `tate_intertwine`, **`changeEquiv`**, `changeEquiv_rho`. `TateClosure.lean`: `onV`,
    **`closureEquiv`**, `j_onBar`, `map_onBar`, **`closureEquiv_conj`**.
    `O/ffbsd/assembly/LocalB.lean`: `towerKΩ` (with OpenAI's own `v.loc` algebra), `Psi`, **`Psi_rho`**, `E`,
-   **`E_contra`**, `fixed_iff_contra`, **`mem_inv_iff`**, **`localPoly_eq_rev`**, **`reader_localPoly`**; each module
+   **`E_contra`**, `fixed_iff_contra`, **`mem_inv_iff`**, **`localPoly_eq_rev`**, **`reader_localPoly`**, `comp_inv`,
+   `mul_cpow`, **`euler_factor`**; each module
    compiled in one to three loops.
 5. Manifest line O-ffbsd-b extended with eleven modules (`check_manifest.py` OK). Route: `O/ffbsd/ROUTE.md`.
 

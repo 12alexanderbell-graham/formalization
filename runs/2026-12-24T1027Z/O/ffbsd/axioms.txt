@@ -82,3 +82,6 @@
 'FFBSDLocalB.mem_inv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLocalB.localPoly_eq_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLocalB.reader_localPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocalB.comp_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocalB.mul_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocalB.euler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
