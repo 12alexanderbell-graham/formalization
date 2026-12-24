@@ -1103,4 +1103,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/PtEquiv.lean`: `FFBSDPtEquiv.sL`, `symm_left'`, `symm_add'`, `ptEquiv`, `ptEquiv_left`, `ptEquiv_map`, `sL_map`, `tmEquiv`, `tgEquiv`, `tateEquiv`, `tateEquiv_ev`, `tateEquiv_act`.
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateExists.lean`: `FFBSDTateExists.P`, `incl`, `incl_apply`, `incl_injective`, `range_incl`, `incl_spans`, `module_eq`, `incl_lattice`, `map_congr`, `rhoEnd`, `rho`, `rho_apply`, `incl_equivariant`, `tateData`, `tateData_rho`, `localPoly_eq_tateData`.
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateChange.lean`: `FFBSDTateChange.gm`, `gm_comp`, `gm_congr`, `tate_bijective`, `tate_intertwine`, `changeEquiv`, `changeEquiv_apply`, `changeEquiv_rho`.
-- Open: `V_ℓ` of G over the algebraic closure against OpenAI's Tate module of the base change; reader B's local factor; Euler product (`runs/2026-12-24T1027Z/O/ffbsd/ROUTE.md`).
+- `runs/2026-12-24T1027Z/O/ffbsd/tate/TateClosure.lean`: `FFBSDTateClosure.j`, `onV`, `onV_apply`, `closureEquiv`, `closureEquiv_apply`, `j_onBar`, `map_onBar`, `closureEquiv_conj`.
+- Open: composing the pieces into reader B's local factor at a place; Euler product (`runs/2026-12-24T1027Z/O/ffbsd/ROUTE.md`).

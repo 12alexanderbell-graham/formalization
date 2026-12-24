@@ -17,15 +17,18 @@ Mathlib's `v`-adic completion's integers are the algebraic adic completion, a co
 with `IsInertia ↔ inertia` and `IsGeomFrob ↔ geomFrob v.q`), **`FFBSDTateData.localPoly_eq`** (reader B's local factor
 does not depend on which `TateData` is chosen), **`FFBSDTateExists.tateData`** (one exists, built from OpenAI's Tate
 module, so reader B's claims over all `TateData` are not vacuous), **`FFBSDPtEquiv.ptEquiv_map`**, `tateEquiv_act` (reader
-B's points and `T_ℓ` are OpenAI's, Galois-equivariantly, over every `K`-algebra) and **`FFBSDTateChange.changeEquiv_rho`**
-(`V_ℓ` does not change from `K_v^sep` to `AlgebraicClosure v.K`, equivariantly). 69 declarations, axioms
+B's points and `T_ℓ` are OpenAI's, Galois-equivariantly, over every `K`-algebra) **`FFBSDTateChange.changeEquiv_rho`**
+(`V_ℓ` does not change from `K_v^sep` to `AlgebraicClosure v.K`, equivariantly) and **`FFBSDTateClosure.closureEquiv_conj`**
+(OpenAI's local `V_ℓ` of the base change to `bar K Kv` IS `V_ℓ A(AlgebraicClosure Kv)`, its `conj σ` the inverse point
+action of `σ`). 74 declarations, axioms
 `[propext, Classical.choice, Quot.sound]` (one: `[propext, Quot.sound]`), `O/ffbsd/axioms.txt`; compiled locally at
 OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b) against the O-ffbsd-b build of 51554140501; CI coverage-only
-51574824326 dispatched at ec1103b0 with all nine modules.
+51577217203 dispatched at 4a2b5ed0 with all ten modules.
 
-**Weakest unchecked step behind it:** `V_ℓ G(AlgebraicClosure v.K)` against OpenAI's `Tate.V (FFBSDKappa.G A v.K).ratPt`
-(OpenAI's points of the base change to `bar K v.K`, with the `conj σ` action): not proved yet, so reader B's local
-factor is not yet identified with OpenAI's `P(qX)`, and no reader's rank or leading claim is closed. The row stays
+**Weakest unchecked step behind it:** the assembly: every piece of the identification of reader B's local factor with
+OpenAI's `P(qX)` is now a Lean theorem, but they are not yet composed into one statement at a place (`O/ffbsd/ROUTE.md`
+step 1: the `K`-algebra structure on `AlgebraicClosure v.K` through OpenAI's `v.loc`, the composite isomorphism and its
+dual on the inertia invariants), so no reader's rank or leading claim is closed. The row stays
 **NOT DONE**.
 
 ## Environment (XLIX)
@@ -47,8 +50,8 @@ Lean: elan installed by `start_run.sh` (Lean 4.35.0 for the repository); pin env
    run's build.
 3. Judge 51554891173 of ffbba629 (run 0827Z's records): `checked (strict)`, nanoda, leanchecker green; `work` still
    running at the end of this run.
-4. This run's coverage-only dispatches 51569143842, 51571223900, 51572895043, 51574082257 were cancelled, each for the
-   next, which carries more modules; 51574824326 carries all nine.
+4. This run's coverage-only dispatches 51569143842, 51571223900, 51572895043, 51574082257, 51574824326 were cancelled,
+   each for the next, which carries more modules; 51577217203 carries all ten.
 
 ## Work
 
@@ -75,8 +78,9 @@ Lean: elan installed by `start_run.sh` (Lean 4.35.0 for the repository); pin env
    `tateEquiv`, **`tateEquiv_act`** (reader B's `TateGroup` is OpenAI's `TateModule`). `TateExists.lean`:
    **`tateData`** (from OpenAI's `Tate.V`, `FFPoly.finite_torsion`, `Tate.finiteT`, `exists_smul_toRat`;
    `module_eq`: the two `ℤ_ℓ`-module structures on `ℚ_ℓ ⊗ T_ℓ` agree), `localPoly_eq_tateData`. `TateChange.lean`:
-   `tate_bijective`, `tate_intertwine`, **`changeEquiv`**, `changeEquiv_rho`.
-5. Manifest line O-ffbsd-b extended with nine modules (`check_manifest.py` OK). Route: `O/ffbsd/ROUTE.md`.
+   `tate_bijective`, `tate_intertwine`, **`changeEquiv`**, `changeEquiv_rho`. `TateClosure.lean`: `onV`,
+   **`closureEquiv`**, `j_onBar`, `map_onBar`, **`closureEquiv_conj`**.
+5. Manifest line O-ffbsd-b extended with ten modules (`check_manifest.py` OK). Route: `O/ffbsd/ROUTE.md`.
 
 ## Annex LIV
 
@@ -93,7 +97,7 @@ Lean: elan installed by `start_run.sh` (Lean 4.35.0 for the repository); pin env
 
 ## Not done
 
-- `V_ℓ G(AlgebraicClosure v.K)` against OpenAI's `Tate.V (FFBSDKappa.G A v.K).ratPt` (route step 1), the assembly of
-  reader B's local factor (step 2) and the Euler product (step 3): no reader's rank or leading claim is closed.
-- The coverage-only run 51574824326 had not finished at the end of this run.
+- The assembly of reader B's local factor (route step 1) and the Euler product (step 2): no reader's rank or leading
+  claim is closed.
+- The coverage-only run 51577217203 had not finished at the end of this run.
 - No message to Alexander: no verified finding against the release and nothing seriously wrong.
