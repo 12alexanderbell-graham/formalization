@@ -23,3 +23,10 @@ Open, by size of what a DONE needs:
 Reusable from this run for any outside library over function fields: `FFBSDCompl.theta` (Mathlib's completion of a
 Dedekind domain's fraction field at a height-one prime into `AdicCompletion`), `FFBSDCurve.isProjective_of_isProper_of_isQuasiProjective`,
 `FFBSDLStalk.act_val`/`EY`/`land` (any `AGp` over any field), `FFBSDLand.exists_conj`.
+
+Searches done after the final records (`ilean_decls.py` on the O-ffbsd-b build of 51478651845, 05:45Z), for the next run:
+`'(?i)(ofFunctionField|curveOf|smoothModel|modelOf|FunctionField.*(curve|model|Base))'` finds no construction of a curve
+model from a function field in OpenAI's library (only `Base` and its places): reader A's Ш closure would need it built
+(or a route through `Base` that avoids it). For piece 4: `Et.cohomQ` (`Deep.Et.Adic:613`), `Et.finite_cohomQ`
+(`Deep.Et.FiniteCell:203`) and `Modularity.TateModule` (`Modularity.EC.Tate:21`, elliptic curves only) are the starting
+points; read `Et.cohomQ` and look for its comparison with torsion points before sizing the link.
