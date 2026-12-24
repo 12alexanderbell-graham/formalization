@@ -1126,4 +1126,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1427Z/O/ffbsd/curve/GeomConn.lean` (general tool): `FFCurveFin.irreducible_of_pb`, `geomConn`.
 - `runs/2026-12-24T1427Z/O/ffbsd/curve/NormFF.lean` (general tool, Mathlib only): `FFCurveFin.algU`, `secAlgEquiv`, `secNorm`, `isFractionRing_ic`, `normFFEquiv`, `normFFEquiv_algebraMap`, `secNorm_val`.
 - `runs/2026-12-24T1427Z/O/ffbsd/curve/Model.lean` (general tool): `FFCurveFin.model_of_sepT`, `exists_model`, `modelBase`, `modelBase_X`, `exists_modelBase`, `modelK`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/ModelConst.lean` (general tool): `FFCurveFin.germ_top_eq_alg`, `secIso_appLE`, `normFF_const`, `modelK_const`.
 - Open: places of `modelBase` against readers A and C (rest of piece (v)), transport (piece (vi)); reader B's background convergence and universe.

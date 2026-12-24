@@ -80,5 +80,5 @@ criterion: more pieces than the normalization, whose normality, map to ℙ¹ and
 `P1Const.lean`: `FFCurveFin.exists_sepT`, `ffEquiv`, `phiT_finite_sep`, `genMap_phiT_π`); (iv) done
 (`ConstAlg.lean`, `GeomConn.lean`: `isDomain_tensor`, `geomConn`, about 25 minutes, not one to two runs); (v) half done
 (`NormFF.lean`: `normFFEquiv`, the function field is `K`); assembled (`Model.lean`: **`modelBase`**, `modelK`,
-`exists_modelBase`). Open: (v) places (OpenAI's `B.V` against the readers' places along `modelK`, and `modelK` as a
-`k`-algebra map) and (vi).
+`exists_modelBase`; `ModelConst.lean`: `modelK_const`, constants to constants). Open: (v) places (OpenAI's `B.V`
+against the readers' places along `modelK`) and (vi).

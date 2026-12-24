@@ -120,6 +120,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/ConstAlg.lean` | A field algebraically closed in an extension: irreducible polynomials stay irreducible (general tool, Mathlib only) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/GeomConn.lean` | Geometric connectedness of the normalization over the constants (general tool) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/Model.lean` | Every global function field has a smooth projective model of relative dimension 1 over its base field | FFCurveFin |
+| `runs/2026-12-24T1427Z/O/ffbsd/curve/ModelConst.lean` | The function field identification of the model respects the constants (general tool) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/NormFF.lean` | The function field of the normalization of an integral scheme in a finite extension `K` is `K` | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/P1Const.lean` | `genMap (phiT t ht)` lies over the constants (general tool) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/P1FF.lean` | The function field of `ℙ¹_k`, and a global function field as a finite separable extension of it (general tool) | FFCurveFin |

@@ -22,7 +22,7 @@ geometrically connected over the constants), **`FFCurveFin.normFFEquiv`** (the f
 an integral scheme in a finite extension `K` is `K`, through the sections over any nonempty affine), and
 **`FFCurveFin.genMap_phiT_π`** (`Spec K → ℙ¹_k` lies over `k`). 50 declarations, axioms `[propext, Classical.choice,
 Quot.sound]` (`O/ffbsd/axioms.txt`); compiled locally at OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b)
-against the O-ffbsd-b build of 51595337949; CI coverage-only dispatched at this run's final module commit (every module; run ID in CHANGELOG and STATE).
+against the O-ffbsd-b build of 51595337949; CI coverage-only 51615165114 dispatched at 699e23ca (every module).
 
 **Weakest unchecked step behind it:** none inside these declarations (they are definitions and theorems about them,
 standard axioms); for the row, no reading claim of readers A or C is closed yet: the remaining link is piece (vi),
