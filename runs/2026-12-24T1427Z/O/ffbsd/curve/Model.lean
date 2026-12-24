@@ -2,6 +2,7 @@ import Closure.FFCurveNormSmooth
 import Closure.FFCurveP1FF
 import Closure.FFCurveP1Const
 import Closure.FFCurveGeomConn
+import Closure.FFCurveNormFF
 
 /-!
 # Every global function field has a smooth projective model of relative dimension 1 over its base field
@@ -74,5 +75,18 @@ theorem exists_modelBase [Algebra (RatFunc k) K] [IsScalarTower k (RatFunc k) K]
       (modelBase t ht hconst).X = (genMap (phiT t ht)).normalization := by
   obtain ⟨t, ht, h1, h2⟩ := exists_sepT k K
   exact ⟨t, ht, h1, h2, rfl⟩
+
+/-- **The function field of `modelBase` is `K`** (`normFFEquiv` over OpenAI's chart 0 of `ℙ¹_k`). -/
+noncomputable def modelK (t : K) (ht : Transcendental k t) [FiniteDimensional k⟮t⟯ K] [Algebra.IsSeparable k⟮t⟯ K]
+    (hconst : ∀ x : K, IsAlgebraic k x → x ∈ (algebraMap k K).range) :
+    (modelBase t ht hconst).X.functionField ≃+* K :=
+  letI := (phiT t ht).hom.toAlgebra
+  haveI := (phiT_finite_sep t ht).1
+  haveI := (phiT_finite_sep t ht).2
+  haveI : Nonempty ((genMap (phiT t ht)).fromNormalization ⁻¹ᵁ U0 k) := by
+    obtain ⟨y⟩ := U0_nonempty k
+    obtain ⟨x, hx⟩ := from_surjective (baseP1 k) (phiT t ht) rfl y.1
+    exact ⟨⟨x, show (genMap (phiT t ht)).fromNormalization x ∈ U0 k from hx ▸ y.2⟩⟩
+  normFFEquiv (phiT t ht) rfl (U0 k) (U0_affine k) ⟨_, (Classical.choice (U0_nonempty k)).2⟩
 
 end FFCurveFin

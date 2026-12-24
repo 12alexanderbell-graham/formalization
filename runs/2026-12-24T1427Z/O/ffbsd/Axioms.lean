@@ -3,6 +3,7 @@ import Closure.FFCurveP1FF
 import Closure.FFCurveP1Const
 import Closure.FFCurveConstAlg
 import Closure.FFCurveGeomConn
+import Closure.FFCurveNormFF
 import Closure.FFCurveModel
 #print axioms FFCurveFin.essFiniteType_ff
 #print axioms FFCurveFin.isTranscendenceBasis_X
@@ -37,8 +38,16 @@ import Closure.FFCurveModel
 #print axioms FFCurveFin.isDomain_tensor
 #print axioms FFCurveFin.irreducible_of_pb
 #print axioms FFCurveFin.geomConn
+#print axioms FFCurveFin.algU
+#print axioms FFCurveFin.secAlgEquiv
+#print axioms FFCurveFin.secNorm
+#print axioms FFCurveFin.isFractionRing_ic
+#print axioms FFCurveFin.normFFEquiv
+#print axioms FFCurveFin.normFFEquiv_algebraMap
+#print axioms FFCurveFin.secNorm_val
 #print axioms FFCurveFin.model_of_sepT
 #print axioms FFCurveFin.exists_model
 #print axioms FFCurveFin.modelBase
 #print axioms FFCurveFin.modelBase_X
 #print axioms FFCurveFin.exists_modelBase
+#print axioms FFCurveFin.modelK
