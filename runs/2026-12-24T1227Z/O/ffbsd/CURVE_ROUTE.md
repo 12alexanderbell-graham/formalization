@@ -48,7 +48,7 @@ basis, `FieldTheory/SeparablyGenerated.lean:312`), `IsIntegralClosure.finite` (s
    integrally closed, identify `Γ(Spec K, f⁻¹ U)` (`= Γ(Spec K, ⊤)` for nonempty `U`) with `K` over `Γ(Y, U)` through
    the function field (`Scheme.Hom.germ_stalkMap`, `functionField_isFractionRing_of_isAffineOpen`); for ℙ¹ the
    integral closedness of every affine `Γ` from smoothness (OpenAI's `normal_stalk_of_smooth`, then
-   `IsIntegrallyClosed.of_localization_maximal`) is what remains to apply it to ℙ¹ (**next**). The original plan for (ii): for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
+   `IsIntegrallyClosed.of_localization_maximal`) is what remains to apply it to ℙ¹: the integral-closedness half is done too (`FFCurveFin.affine_ic`, `isFinite_genMap_of_stalks`: locally noetherian with integrally closed stalks suffices), so **next** is only ℙ¹_k's stalks (from smoothness, OpenAI's `AlgebraicGeometry.ProjectiveLine` API and `normal_stalk_of_smooth`) and the map `Spec K → ℙ¹_k` of a separating `t` as a `genMap` (its `φ : K(ℙ¹) → K` and `K(ℙ¹) ≅ k(t)`). The original plan for (ii): for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
    `IsFinite` on the two standard affine charts of ℙ¹ (`HasAffineProperty.of_openCover`), each `Γ = k[t]` or `k[1/t]`
    noetherian and integrally closed with fraction field `k(t)`, `K/k(t)` finite separable; sections of the
    normalization are integral over the chart ring and inject into `K` (rebuilt `injective_app`, `isField_sections`);

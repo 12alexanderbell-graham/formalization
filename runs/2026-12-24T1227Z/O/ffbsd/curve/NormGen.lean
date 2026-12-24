@@ -14,7 +14,9 @@ Run 2026-12-24T1227Z, piece (ii-b) of the curve-model route (`../CURVE_ROUTE.md`
 * `finite_ic`: the integral closure of `Γ(Y, U)` in `Γ(Spec K, genMap⁻¹ U)` is finite for every affine `U` when
   nonempty affine sections are noetherian and integrally closed and `K / K(Y)` is finite separable (`finite_of_sep`
   through `secIso`; the empty case by `finite_integralClosure_of_subsingleton`);
-* **`isFinite_genMap`**: `(genMap φ).fromNormalization` is a finite morphism (`isFinite_fromNormalization`).
+* **`isFinite_genMap`**: `(genMap φ).fromNormalization` is a finite morphism (`isFinite_fromNormalization`);
+* `affine_ic`: on an integral scheme with integrally closed stalks every nonempty affine `Γ` is integrally closed;
+  **`isFinite_genMap_of_stalks`**: the same for `Y` locally noetherian with integrally closed stalks.
 
 OpenAI's `Scheme.Hom.finite_fromNormalization` proves finiteness only under `[CharZero k]`; with `Y = ℙ¹_k` and a
 separating transcendental `t` of a global function field `K`, this is the characteristic-`p` case the curve model of
@@ -112,5 +114,32 @@ theorem isFinite_genMap [QuasiCompact (genMap φ)] [QuasiSeparated (genMap φ)]
     [FiniteDimensional Y.functionField K] [Algebra.IsSeparable Y.functionField K] :
     IsFinite (genMap φ).fromNormalization :=
   isFinite_fromNormalization _ fun U hU => finite_ic φ U hU (hY U hU) hφ
+
+
+/-- **Sections of a scheme with integrally closed stalks are integrally closed** on every nonempty affine open of an
+integral scheme. -/
+theorem affine_ic {Y : Scheme} [IsIntegral Y] (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    (U : Y.Opens) (hU : IsAffineOpen U) [Nonempty U] : IsIntegrallyClosed Γ(Y, U) := by
+  refine IsIntegrallyClosed.of_localization_maximal fun p _ _ => ?_
+  let y : PrimeSpectrum Γ(Y, U) := ⟨p, inferInstance⟩
+  have hy : hU.fromSpec y ∈ U := by
+    have h := Set.mem_range_self (f := ⇑hU.fromSpec) y
+    rw [hU.range_fromSpec] at h
+    exact h
+  let := TopCat.Presheaf.algebra_section_stalk Y.presheaf ⟨hU.fromSpec y, hy⟩
+  have h2 : IsLocalization p.primeCompl (Y.presheaf.stalk (hU.fromSpec y)) := hU.isLocalization_stalk' y hy
+  have hs := hY (hU.fromSpec y)
+  exact IsIntegrallyClosed.of_equiv
+    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) (Y.presheaf.stalk (hU.fromSpec y))).toRingEquiv.symm
+
+/-- **`isFinite_genMap` for a normal, locally noetherian integral scheme** (stalks integrally closed). -/
+theorem isFinite_genMap_of_stalks [IsLocallyNoetherian Y] [QuasiCompact (genMap φ)] [QuasiSeparated (genMap φ)]
+    (hY : ∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y))
+    [Algebra Y.functionField K] (hφ : algebraMap Y.functionField K = φ.hom)
+    [FiniteDimensional Y.functionField K] [Algebra.IsSeparable Y.functionField K] :
+    IsFinite (genMap φ).fromNormalization :=
+  isFinite_genMap φ (fun U hU hne =>
+    have : Nonempty U := hne.to_subtype
+    ⟨IsLocallyNoetherian.component_noetherian ⟨U, hU⟩, affine_ic hY U hU⟩) hφ
 
 end FFCurveFin

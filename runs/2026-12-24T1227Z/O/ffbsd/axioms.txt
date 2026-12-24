@@ -14,3 +14,5 @@
 'FFCurveFin.app_secIso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFCurveFin.finite_ic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFCurveFin.isFinite_genMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.affine_ic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.isFinite_genMap_of_stalks' depends on axioms: [propext, Classical.choice, Quot.sound]
