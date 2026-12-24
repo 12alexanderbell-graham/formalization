@@ -1,4 +1,5 @@
 import Closure.FFBSDGalLink
+import Closure.FFBSDTateUnique
 #print axioms FFBSDComplSurj.exists_exp_lt
 #print axioms FFBSDComplSurj.cauchySeq_of_le
 #print axioms FFBSDComplSurj.exists_val_eq
@@ -30,3 +31,19 @@ import Closure.FFBSDGalLink
 #print axioms FFBSDGalLink.up
 #print axioms FFBSDGalLink.down
 #print axioms FFBSDGalLink.exists_geomFrob_iff
+#print axioms FFBSDTateUnique.lattice_of
+#print axioms FFBSDTateUnique.compat
+#print axioms FFBSDTateUnique.exists_pow_mul
+#print axioms FFBSDTateUnique.exists_pow
+#print axioms FFBSDTateUnique.extFun_spec
+#print axioms FFBSDTateUnique.ext
+#print axioms FFBSDTateUnique.ext_apply
+#print axioms FFBSDTateUnique.tateEquiv
+#print axioms FFBSDTateUnique.tateEquiv_apply
+#print axioms FFBSDTateData.equiv
+#print axioms FFBSDTateData.equiv_incl
+#print axioms FFBSDTateData.equiv_rho
+#print axioms FFBSDTateData.dualEquiv_contra
+#print axioms FFBSDTateData.mem_inv_iff
+#print axioms FFBSDTateData.charpoly_eq_of_intertwine
+#print axioms FFBSDTateData.localPoly_eq
