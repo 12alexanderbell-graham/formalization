@@ -1,7 +1,17 @@
 import Closure.FFBSDLocSep
+import Closure.FFBSDGalPt
 open FFBSDLoc
 #print axioms isField_O
 #print axioms isSeparable_O
 #print axioms isSepClosed_O
 #print axioms isSepClosure_O
 #print axioms val_algebraMap
+#print axioms FFBSDGalRes.continuous_of_spec
+#print axioms FFBSDGalRes.resEquiv
+#print axioms FFBSDGalRes.resEquiv_spec
+#print axioms FFBSDGalRes.resEquiv_continuous
+#print axioms FFBSDGalPt.rB
+#print axioms FFBSDGalPt.rB_continuous
+#print axioms FFBSDGalPt.rB_spec
+#print axioms FFBSDGalPt.rO_spec
+#print axioms FFBSDGalPt.rB_toKsep
