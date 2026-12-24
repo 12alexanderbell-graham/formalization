@@ -53,7 +53,11 @@ basis, `FieldTheory/SeparablyGenerated.lean:312`), `IsIntegralClosure.finite` (s
    noetherian and integrally closed with fraction field `k(t)`, `K/k(t)` finite separable; sections of the
    normalization are integral over the chart ring and inject into `K` (rebuilt `injective_app`, `isField_sections`);
    apply (i). Estimate: one run.
-3. **(iii)** `X := normalization`, `π := fromNormalization ≫ ℙ¹ → Spec k`: smooth (`smooth_of_dim_le_one`, dimension
+3. **(iii) done this run** (`curve/SmoothIC.lean`, `NormBase.lean`, `NormSmooth.lean`, `BaseP1.lean`): for every
+   OpenAI `Base` `B` (ℙ¹ over any finite field: `FFCurveFin.baseP1`) and `φ : K(B) → K` finite separable,
+   `FFCurveFin.isFinite_base`, `normSmooth`, `norm_dim` (`dim X = 1`), **`normDim1`**, **`normProjective`**. **Next**
+   for (ii)-(iii): the map `Spec K → ℙ¹_k` of a separating `t` as `genMap φ` with `K(ℙ¹_k) ≅ k(t)` (OpenAI's
+   `ProjectiveLine` coordinates, `Lands.coord`). The original plan for (iii): `X := normalization`, `π := fromNormalization ≫ ℙ¹ → Spec k`: smooth (`smooth_of_dim_le_one`, dimension
    from `dim_le_of_locallyQuasiFinite` and `dim ℙ¹ = 1`), of relative dimension 1, projective (`IsProjective.of_finite`,
    `IsProjective.comp`). Estimate: under one run.
 4. **(iv)** geometric connectedness of `π` from `k` algebraically closed in `K` (A's `hconst`, C's constant field):
