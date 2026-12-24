@@ -105,3 +105,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T0427Z/O/ffbsd/curve/LocBridge.lean` | P4-ii: OpenAI's local stalk is reader B's `A(O_y)`, and the local landing in OpenAI's `H¹` | FFBSDLStalk |
 | `runs/2026-12-24T0427Z/O/ffbsd/curve/LocStalk.lean` | P4-ii: OpenAI's restriction of stalks along `Spec L → Spec k`, as a ring map of strict localizations | FFBSDLStalk |
 | `runs/2026-12-24T0627Z/O/ffbsd/analytic/Half.lean` | Order and leading term at `s = 1` do not depend on the half-plane (run 2026-12-24T0627Z) | FFBSDHalf |
+| `runs/2026-12-24T0827Z/O/ffbsd/equiv/KummerSemi.lean` | O176 FunctionFieldBSD: a Kummer map `Dual V_ℓ → H¹` natural for EVERY scheme map compatible with `[n]` and translations | FFBSDKummerSemi |
+| `runs/2026-12-24T0827Z/O/ffbsd/equiv/LocalRev.lean` | O176 FunctionFieldBSD: OpenAI's normalized local polynomial is reader B's `charpoly.reverse` at `T/q` | FFBSDLocalRev |

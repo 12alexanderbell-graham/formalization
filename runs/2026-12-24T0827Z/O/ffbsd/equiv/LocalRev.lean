@@ -6,7 +6,7 @@ import Closure.FFBSDEquiv
 Run 2026-12-24T0827Z. Reader B's local factor (`TateData.localPoly`) is `(charpoly (contra F | H¹^I)).reverse`;
 OpenAI's `IsLocalPoly A Kv q P` asks `P(T) = det(1 - (T/q) • act σ | H¹^I)` for every geometric Frobenius `σ`.
 
-* `eval_reverse_charpoly` (general, Mathlib only): `f.charpoly.reverse.eval T = det (1 - T • f)` for every
+* `eval_reverse_charpoly` (general tool, Mathlib only): `f.charpoly.reverse.eval T = det (1 - T • f)` for every
   endomorphism of a finite-dimensional vector space.
 * **`isLocalPoly_iff_rev`**: `IsLocalPoly A Kv q P` iff a geometric Frobenius exists and, for every `ℓ ≠ char K` and
   every geometric Frobenius `σ`, `P ⊗ ℚ_ℓ = (charpoly (contra σ | (Dual V_ℓ)^I)).reverse ∘ (X/q)` as polynomials

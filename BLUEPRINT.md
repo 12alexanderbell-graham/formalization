@@ -1087,3 +1087,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T0627Z/O/ffbsd/analytic/LRank.lean`: `FFBSDLRank.euler`, `lValue_meromorphic`, `lValue_eq_euler`, `order_and_leading`, `exists_continuation`.
 - `runs/2026-12-24T0627Z/O/ffbsd/analytic/RankSplit.lean`: `FFBSDRankSplit.rank_iff`.
 - `runs/2026-12-24T0627Z/O/ffbsd/analytic/Kappa.lean`: `FFBSDKappa.G`, `geom_eq`, `nonzero`, `kappa`, `root_eq`, `finrank_eq`, `kappa_bijective`.
+
+## O176 FunctionFieldBSD: Galois-equivariant Kummer isomorphism and the local factor (run 2026-12-24T0827Z)
+- `runs/2026-12-24T0827Z/O/ffbsd/equiv/KummerSemi.lean` (general tool): `FFBSDKummerSemi.surj`, `red`, `char`, `char_eval`, `ok`, `raw`, `integral`, `integral_inj`, `integral_semi`, `bc`, `equiv`, `equiv_tmul`, `rational`, `rational_inj`, `rational_tmul`, `rational_semi`.
+- `runs/2026-12-24T0827Z/O/ffbsd/equiv/Equiv.lean`: `FFBSDEquiv.u`, `sg`, `sg_u`, `tw`, `tw_alg`, `comm_natCast`, `hp`, `conj`, `liftRat_conj`, `hf`, `kap`, `kappa_semi`, `kap_bijective`, `kappaEquiv`, `kappaEquiv_act`, `bar_stable`, `cart_conj`, `contra`, `dualInv`, `mem_invSpace_iff`, `map_dualInv`, `invEquiv`, `invEquiv_val`, `isLocalPoly_iff`.
+- `runs/2026-12-24T0827Z/O/ffbsd/equiv/LocalRev.lean` (general tool for the first two): `FFBSDLocalRev.eval_reverse_charpoly`, `eval_det_iff`, `isLocalPoly_iff_rev`.
+- Open: reader B's `TateData` against OpenAI's points and Galois group; Euler product (`runs/2026-12-24T0827Z/O/ffbsd/ROUTE.md`).
