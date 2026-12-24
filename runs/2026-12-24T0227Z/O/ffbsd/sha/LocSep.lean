@@ -3,7 +3,8 @@ import OAI.NumberTheory.Transcendence.Deep.Et.Loc
 /-!
 # OpenAI's strict localization at a geometric point of `Spec K` is a separable closure of `K`
 
-Run 2026-12-24T0227Z, O176 FunctionFieldBSD, piece P3a of `runs/2026-12-24T0027Z/O/ffbsd/ROUTE.md`.
+Run 2026-12-24T0227Z, O176 FunctionFieldBSD, piece P3a of `runs/2026-12-24T0027Z/O/ffbsd/ROUTE.md`. General tool:
+any geometric point of any `Sp K`.
 
 For a geometric point `x` of `Sp K` (`K` any field, any characteristic), OpenAI's strict localization `x.O`
 (`Deep/Et/Loc.lean`: the direct limit of the stage rings of an arbitrary `AffineBasis` of étale neighbourhoods, chosen

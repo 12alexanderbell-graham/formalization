@@ -1,4 +1,5 @@
 import Closure.FFBSDLocSep
+import Closure.FFBSDGalGen
 import Closure.FFBSDGalStalk
 import Closure.FFBSDGalPt
 open FFBSDLoc
@@ -21,3 +22,7 @@ open FFBSDLoc
 #print axioms FFBSDStalk.stalkEquiv
 #print axioms FFBSDStalk.stalkEquiv_act
 #print axioms FFBSDStalk.bridge
+#print axioms FFBSDGen.jOf
+#print axioms FFBSDGen.liftLoc_gen
+#print axioms FFBSDGen.gen_surj
+#print axioms FFBSDGen.gen_injective

@@ -1,14 +1,17 @@
-import Closure.FFBSDGalExt
-import OAI.NumberTheory.Transcendence.MixedTate.AV.CoverageGroupObj
-import OAI.AlgebraicGeometry.FunctionFieldBSD.EtaleCohomology.AGp
+import Closure.FFBSDGalStalk
 open OAI.NumberTheory.Transcendence CategoryTheory AlgebraicGeometry
 open OAI.NumberTheory.Transcendence.MumfordTate.H.AJ
-#check @AGp.etGerm
-#print AGp.etGerm
-#check @AGp.et
-#print AGp.Sec
-#check @AGp.Sec.atPt
-#print AGp.Sec.atPt
-#check @AGp.et_good_iff
-example (K : Type) [Field K] [IsLocallyNoetherian (Sp K)] (G : AGp (Sp K)) (x : (Sp K).GeomPt) : True := trivial
-#synth IsLocallyNoetherian (Sp ℚ)
+#check @Site.Gen.liftLoc
+#check @Site.Gen.liftLoc_injective
+#check @OverPoint.Lift.ext
+#check @OverPoint.Lift.fac
+#check @Edge.gen
+#print Edge.gen
+#check @Site.Gen.ofField
+#print Site.Gen.ofField
+#check @Site.Gen.ofLift
+#check @Site.Gen.liftLoc_ofLift
+#check @OverPoint.locPt_hom
+#check @Site.Gen.IsIso
+#check @Edge.all_iso
+#check @Site.Gen.inv

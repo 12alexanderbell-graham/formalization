@@ -6,7 +6,8 @@ import OAI.AlgebraicGeometry.FunctionFieldBSD.EtaleCohomology.AGp
 /-!
 # P3c: OpenAI's stalk at `pt K Ω` against reader B's `A(K^sep)`, and the bridge `FFBSDGal.Bridge`
 
-Run 2026-12-24T0227Z, O176 FunctionFieldBSD (`runs/2026-12-24T0027Z/O/ffbsd/ROUTE.md`, piece P3c).
+Run 2026-12-24T0227Z, O176 FunctionFieldBSD (`runs/2026-12-24T0027Z/O/ffbsd/ROUTE.md`, piece P3c). General tool
+(any `AGp G` over any field `K` whose `Over`-object is a reader's abelian variety):
 `K : Type` any field, `Ω` algebraically closed and algebraic over `K`, `x = Edge.pt K Ω`; `G : AGp (Sp K)` any of OpenAI's
 algebraic groups whose `Over`-object `G.over` is reader B's `AB.X` with the same group object (exactly what OpenAI's
 `BSD.Covers`, a field of `TheoremA`, provides).

@@ -1,0 +1,29 @@
+/home/claude/ext/s/Closure/FFBSDGalGen.lean:43:0: warning: automatically included section variable(s) unused in theorem `FFBSDGen.jOf_apply`:
+  [Algebra.IsAlgebraic K Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.IsAlgebraic K Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/s/Closure/FFBSDGalGen.lean:47:0: warning: automatically included section variable(s) unused in theorem `FFBSDGen.liftLoc_gen`:
+  [Algebra.IsAlgebraic K Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.IsAlgebraic K Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/s/Closure/FFBSDGalGen.lean:56:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/claude/ext/s/Closure/FFBSDGalGen.lean:57:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+OK Closure.FFBSDGalGen (lean exit 0)
