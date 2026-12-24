@@ -1,0 +1,6 @@
+'FFBSDLoc.isField_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLoc.isSeparable_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLoc.isSepClosed_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLoc.isSepClosure_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLoc.val_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.FFBSDAx0227 (lean exit 0)
