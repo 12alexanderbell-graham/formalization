@@ -1058,3 +1058,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 ## O176 TateDivisorsSurface reader B: piece (d), `SurfaceBridge` proved (run 2026-12-23T2227Z)
 - `runs/2026-12-23T2227Z/O/tate/closure/TateBProj.lean` (general tool, any ring `R`): `adjoin_X`, `iSup_basicOpen`, `φ`, `X_mem_irrelevant`, `irrelevant_le_span`, `irrelevant_map`, `g`, `str`, `h`, `sn`, `U`, `iSup_U`, `preimage_U`, `a`, `b`, `ψ`, `a_fst`, `a_snd`, `appLE_bijective`, `appLE_congr`, `range_a`, `range_b`, `top_le`, `generated`, `appLE_top`, `top_le_b`, `surj_j`, `surj_app`, `surj_of_eq`, `isClosedImmersion_h`, `projective_comp`, `projective_of`.
 - `TateBDim.lean`: `krullDim_le`. `TateBSurface.lean`: `surfaceBridge`, `closure_B_integral`, `closure_B_rational` (universe 0, no bridge). Open: universe (reader B states every universe).
+
+## O176 FunctionFieldBSD: the Ш link, pieces P1-P2 (run 2026-12-24T0027Z)
+- `runs/2026-12-24T0027Z/O/ffbsd/sha/GalRealize.lean` (general tool, any field, OpenAI's site): `fixes_of_sep`, `krull_chart_sep`, `exists_tuple_sep`, `sheets`, `sheets_additive`, `realizeSh`, `realizeSh_act`, `realize_sep`.
+- `runs/2026-12-24T0027Z/O/ffbsd/sha/GalExt.lean` (general tool, any abelian sheaf on `EtSite (Sp k)`): `rho`, `IsCocycles`, `cocycle_one`, `actE0`, `actE`, `actE_lc`, `E`, `C`, `app_path`, `inj_all`, `surj_all`, `exact_all`, `inl_equivariant`, `snd_equivariant`, `iE`, `iE_app`, `pE`, `pE_app`, `shortExact`, `C_fixed`, `secN`, `secN_app`, `cls`, `cls_eq_zero_iff`, `secN_add`, `cls_add`.
+- Next pieces (P2', P3, P4, P5): `runs/2026-12-24T0027Z/O/ffbsd/ROUTE.md`.

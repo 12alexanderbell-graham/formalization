@@ -87,4 +87,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-23T1827Z/O/tate/closure/ExtSandwich.lean` | Transporting a pullback on `Ext` along equivalences (run 2026-12-23T1827Z, general tool, Mathlib only) | ExtSandwich |
 | `runs/2026-12-23T2027Z/O/tate/closure/ExtComp.lean` | A pullback on `Ext` with coefficient maps is functorial (run 2026-12-23T2027Z, general tool, Mathlib only) | ExtComp |
 | `runs/2026-12-23T2027Z/O/tate/closure/TateBFunctor.lean` | Composing pullbacks along a chosen left adjoint (Mathlib's `Functor.sheafPullback`): `theta : pull (a ≫ b) ≅ pull b ⋙ pull a` by `Adjunction.leftAdjointUniq` ag | TateBFunctor |
+| `runs/2026-12-23T2227Z/O/tate/closure/TateASurface.lean` | O176 TateDivisorsSurface, reader A: the surface hypotheses give OpenAI's (run 2026-12-23T2227Z) | TateASurface |
 | `runs/2026-12-23T2227Z/O/tate/closure/TateBProj.lean` | O176 TateDivisorsSurface, reader B, piece (d)(a): reader B's projectivity gives OpenAI's `Projective` | TateBProj |
+| `runs/2026-12-24T0027Z/O/ffbsd/sha/GalExt.lean` | Galois 1-cocycles to OpenAI's étale `H¹(Spec k, A)`: for continuous cocycles `φ : N →+ (Gal(Ω/k) → M)` on the stalk of any abelian sheaf `A`, the extension `0 → | FFBSDGal |
+| `runs/2026-12-24T0027Z/O/ffbsd/sha/GalRealize.lean` | Every discrete continuous `Gal(Ω/k)`-module is the stalk at `pt k Ω` of an abelian sheaf on OpenAI's `EtSite (Sp k)`, equivariantly, in ANY characteristic (`rea | FFBSDGal, `Edge.Gen`) |
