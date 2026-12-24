@@ -44,4 +44,8 @@
 'FFCurveFin.modelBase_X' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFCurveFin.exists_modelBase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFCurveFin.modelK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.germ_top_eq_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.secIso_appLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.normFF_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFCurveFin.modelK_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.AxCheck (lean exit 0)

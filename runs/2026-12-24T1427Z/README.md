@@ -12,7 +12,7 @@ over a finite field `k` with `k` algebraically closed in `K` (reader A's hypothe
 `hconst`) is the function field of an OpenAI `Base` over `k`, the object OpenAI's frozen FunctionFieldBSD theorem
 quantifies over: Lean definition **`FFCurveFin.modelBase`** (the normalization of OpenAI's `ℙ¹_k` in `K` along a
 separating transcendental, projective, smooth of relative dimension 1 and geometrically connected over `k`, every
-field checked by Lean) with **`FFCurveFin.modelK`** (its function field is `K`) and **`FFCurveFin.exists_modelBase`**
+field checked by Lean) with **`FFCurveFin.modelK`** (its function field is `K`, constants to constants: **`FFCurveFin.modelK_const`**, reader A's `SmoothCurve.compat`) and **`FFCurveFin.exists_modelBase`**
 (a separating transcendental exists for every finite extension of `k(X)`). Neither Mathlib at the pin nor OpenAI's
 library has this. Along the way, general tools Mathlib lacks: **`FFCurveFin.exists_sepT`** (a separating transcendental
 of a global function field), **`FFCurveFin.isDomain_tensor`** (`Ω ⊗[k] K` is a domain for every algebraic `Ω / k` when
@@ -20,9 +20,9 @@ of a global function field), **`FFCurveFin.isDomain_tensor`** (`Ω ⊗[k] K` is 
 `algebraic_linearDisjoint`), **`FFCurveFin.geomConn`** (the normalization of an OpenAI base in such a `K` is
 geometrically connected over the constants), **`FFCurveFin.normFFEquiv`** (the function field of the normalization of
 an integral scheme in a finite extension `K` is `K`, through the sections over any nonempty affine), and
-**`FFCurveFin.genMap_phiT_π`** (`Spec K → ℙ¹_k` lies over `k`). 46 declarations, axioms `[propext, Classical.choice,
+**`FFCurveFin.genMap_phiT_π`** (`Spec K → ℙ¹_k` lies over `k`). 50 declarations, axioms `[propext, Classical.choice,
 Quot.sound]` (`O/ffbsd/axioms.txt`); compiled locally at OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b)
-against the O-ffbsd-b build of 51595337949; CI coverage-only 51613488857 dispatched at 9a3172cd (every module).
+against the O-ffbsd-b build of 51595337949; CI coverage-only dispatched at this run's final module commit (every module; run ID in CHANGELOG and STATE).
 
 **Weakest unchecked step behind it:** none inside these declarations (they are definitions and theorems about them,
 standard axioms); for the row, no reading claim of readers A or C is closed yet: the remaining link is piece (vi),
@@ -47,8 +47,8 @@ checkout (`lean/OAI/AlgebraicGeometry/`, `lean/OAI/NumberTheory/Transcendence/`)
    `COVERAGE 0/3` (380 closure theorems; reader B's Ш closure reported UNIVERSE-SPECIALIZED), exit 1 as expected.
 2. Judge 51584033961 (becb497e, run 1027Z's final commit): every job green, `work` included.
 3. Judge 51595548419 (cf5419c0, run 1227Z's final commit): every job but `work` green at 15:25Z; `work` running.
-4. This run's coverage-only 51612229370 (at a5352af6) was cancelled for 51613488857 (at 9a3172cd), which carries all
-   seven modules.
+4. This run's coverage-only 51612229370 (at a5352af6) and 51613488857 (at 9a3172cd) were cancelled, each for the next,
+   which carries more modules.
 
 ## Work
 
@@ -90,7 +90,11 @@ every module is a general tool.
 5. **Assembly** (`curve/Model.lean`): `model_of_sepT`, **`exists_model`** (with `genMap φ ≫ π = Sp.map (algebraMap k K)`),
    **`modelBase`** (an OpenAI `Base`: `k`, `ringChar k`, the normalization and its structure map, with `normProjective`, `normDim1`,
    `geomConn`), `modelBase_X`, **`exists_modelBase`**, **`modelK`**.
-6. Manifest line O-ffbsd-b extended with the seven modules (`check_manifest.py` OK).
+6. **`modelK` respects the constants** (`curve/ModelConst.lean`): `germ_top_eq_alg`, `secIso_appLE`, **`normFF_const`**
+   (for any OpenAI base and `φ` over `B.k`, `normFFEquiv` sends the germ of a constant `c` to `c`; through
+   `normFFEquiv_algebraMap`, `secNorm_val`, `appLE_comp_appLE`, `toNormalization ≫ fromNormalization = genMap`),
+   **`modelK_const`**. Five loops.
+7. Manifest line O-ffbsd-b extended with the eight modules (`check_manifest.py` OK).
 
 ## Annex LIV
 

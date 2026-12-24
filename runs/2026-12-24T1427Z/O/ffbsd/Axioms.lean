@@ -5,6 +5,7 @@ import Closure.FFCurveConstAlg
 import Closure.FFCurveGeomConn
 import Closure.FFCurveNormFF
 import Closure.FFCurveModel
+import Closure.FFCurveModelConst
 #print axioms FFCurveFin.essFiniteType_ff
 #print axioms FFCurveFin.isTranscendenceBasis_X
 #print axioms FFCurveFin.exists_sepT
@@ -51,3 +52,7 @@ import Closure.FFCurveModel
 #print axioms FFCurveFin.modelBase_X
 #print axioms FFCurveFin.exists_modelBase
 #print axioms FFCurveFin.modelK
+#print axioms FFCurveFin.germ_top_eq_alg
+#print axioms FFCurveFin.secIso_appLE
+#print axioms FFCurveFin.normFF_const
+#print axioms FFCurveFin.modelK_const
