@@ -2227,3 +2227,10 @@
 - Manifest line O-ffbsd-b extended with `Closure.FFBSDShaGen`; coverage-only 51656426557 dispatched at 5b158b6a.
 - Annex LIV: PROMPT working note (kernel cost: bisect exit 137 with `debug.skipKernelTC`; variable curve; one spelling per type); `scripts/external/term_diff.lean` (term-by-term type comparison tactic); oldest note to PROMPT_NOTES.md; TOOLS.md entry.
 
+
+## Run 2026-12-24T2027Z
+- Lock holder from 20:30Z. CI by job ID: coverage-only 51656426557 `COVERAGE 0/6`, `FFBSDShaGen` standard axioms, as expected; judges 51639518238 and 51657613412 green except `work` (running/pending).
+- Target O, O176 FunctionFieldBSD (`runs/2026-12-24T2027Z/O/ffbsd/sha/`): `ShaT4.lean` ((t4): **`FFBSDShaT4.shaMap_injective`**, `finite_sha_of`, over any reader-B curve; general tool `appR`/`subR`) and `ShaA.lean` ((t5): **`FFBSDShaA.reading_ffbsd_sha_A`**, reader A's Ш claim at universe 0); 20 declarations, standard axioms; local coverage UNIVERSE-SPECIALIZED.
+- Bisection of run 1827Z's `drafts/KsepK.lean` and of (t4): the kernel cost is reduction under projections against proof constants, spellings and instance paths (README, Work 1-2).
+- Manifest line O-ffbsd-b extended with `Closure.FFBSDShaT4`, `Closure.FFBSDShaA`; coverage-only 51668668738 cancelled for 51669449773 (642aff1c).
+- Annex LIV: PROMPT working note (kernel mechanism, six remedies); `scripts/external/term_diff.lean` prints differing proofs (`PROOFDIFF`); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.

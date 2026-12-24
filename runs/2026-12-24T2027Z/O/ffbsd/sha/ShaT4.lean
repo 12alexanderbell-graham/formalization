@@ -1,22 +1,23 @@
 import Closure.FFBSDShaGen
 
 /-!
-# Reader A's Ш injects into reader B's Ш, over ANY reader-B curve (row O176, piece (t4))
+# Reader A's Ш injects into reader B's Ш, over ANY reader-B curve; kernel-cheap `appR`, `subR` (row O176, piece (t4), general tool)
 
 Run 2026-12-24T2027Z, piece (t4) of `runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`. Run 1827Z's draft
-(`runs/2026-12-24T1827Z/O/ffbsd/sha/drafts/ShaGenT4.lean`) elaborated, but the KERNEL ran out of memory on it. This run
-found the mechanism (record: `runs/2026-12-24T2027Z/README.md`): Lean's kernel compares the ARGUMENTS of two
-applications of the same constant only when that constant has regular reducibility hints; for an `abbrev` or a
-structure projection (`DFunLike.coe`, `HAdd.hAdd`) it unfolds both sides at once (`lazy_delta_reduction_step`,
-`src/kernel/type_checker.cpp`). A `rfl`, `change` or `show … from rfl` whose two sides are not parallel (`galAct A g Y`
-against `ptMap A g.toAlgHom Y`) then unfolds down to the instances of the concrete function field
-`D.C.functionField` (a stalk, a colimit) when `Y` is a large term: run 1827Z's `show … from rfl` inside
-`globalK_gal` was killed; the same equation as a lemma over a VARIABLE `Y` checks at once (`galAct_eqK` below was
-measured that way), and so does every rewrite that uses it.
+(`runs/2026-12-24T1827Z/O/ffbsd/sha/drafts/ShaGenT4.lean`) and its retyping at `ReaderFFBSDB.Ksep D` (`drafts/KsepK.lean`)
+elaborated, but the KERNEL ran out of memory on them. This run found the mechanism (bisection in
+`runs/2026-12-24T2027Z/README.md`): Lean's kernel compares the ARGUMENTS of two applications of one constant only when
+that constant has regular reducibility hints; at an `abbrev` or a structure projection (`DFunLike.coe`, `HSub.hSub`)
+it unfolds both sides first (`lazy_delta_reduction_step`, `is_def_eq_core` in `src/kernel/type_checker.cpp`). So an
+equation whose sides differ anywhere below such a head (an abbreviation spelling `Ksep D` / `SeparableClosure D.K`, an
+instance path, or reader B's auxiliary proof `ReaderFFBSDB.GK._proof_3 D` against a freshly elaborated
+`AlgebraicClosure.instIsScalarTower D.K`) is checked by unfolding down to the instances of the concrete function field
+`D.C.functionField`.
 
 So every computation here is done over an arbitrary field `L` (section `Gen`: `cocG`, `isCocycle_cocG`,
-`cob_cocG`, `cob_of_cocG`), where no instance can be unfolded far, and the statements over a reader-B curve are
-`exact`s of them at `L := D.K` whose two sides meet at a constant with regular hints (`IsCocycle`, `cocB`).
+`cob_cocG`, `cob_of_cocG`), where no instance can be unfolded far; the statements over a reader-B curve are `exact`s
+of them that meet at a constant with regular hints (`IsCocycle`, `cocB`), or are closed through the regular wrappers
+`appR`, `subR` (general tool, below), or are proved from reader B's own terms (`eqvGen_rel`).
 
 * **`isCocycle_cocB`**: reader A's cocycle, moved along `galEquiv` and `globalEquiv`, is a reader-B cocycle.
 * **`locTriv_cocB`**: it is locally trivial at every place, for the local embeddings `sigmaG (E x)`.

@@ -1144,3 +1144,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1827Z/O/ffbsd/sha/ShaGen.lean` (general tool): `FFBSDShaGen.continuous_galEquiv_symm`, `nonempty_localEmb`, `relB_equivalence`, `ptsEquiv_push_push`, `kvsE`, `galvE`, `galvE_apply`, `kvsE_alg`, `phiG`, `phiG_comp`, `localE`, `localE_apply`, `galLoc_eq`, `galAct_eq`, `localE_gal`, `sigmaG`, `sigmaG_ks`, `sigmaG_comp`, `locPush_eq`, `localE_locPush`.
 - Drafts, not in the manifest: `sha/drafts/ShaGenT4.lean` ((t4): `cocB`, `isCocycle_cocB`, `locTriv_cocB`, `shaMap`, `shaMap_injective`, `finite_sha_of`; kernel out of memory), `sha/drafts/LocPushA_kernelOOM.lean` ((t3) over the concrete model), `sha/drafts/ShaA_concrete.lean` ((t5) statement).
 - Open: (t4) and (t5) of reader A's Ш (retype `ksEquiv`/`galEquiv`/`globalEquiv` at `Ksep D`, STATE next step 2); readers A's and C's rank; reader B's background convergence and universe.
+
+## O176 FunctionFieldBSD: (t4) and (t5) of reader A's Ш transport (run 2026-12-24T2027Z)
+- `runs/2026-12-24T2027Z/O/ffbsd/sha/ShaT4.lean` (general tool): `FFBSDShaT4.appR`, `appR_eq`, `subR`, `subR_eq`, `cocG`, `cocG_apply`, `isCocycle_cocG`, `cob_cocG`, `cob_of_cocG`, `sigE`, `sigE_apply`, `cocB`, `cocB_apply`, `isCocycle_cocB`, `locTriv_cocB`, `shaMap`, `eqvGen_rel`, `shaMap_injective`, `finite_sha_of`.
+- `runs/2026-12-24T2027Z/O/ffbsd/sha/ShaA.lean`: `FFBSDShaA.reading_ffbsd_sha_A` (reader A's Ш claim, universe 0; UNIVERSE-SPECIALIZED).
+- Open: universe of readers A and B; readers A's and C's rank; reader A's leading; reader B's background convergence.
