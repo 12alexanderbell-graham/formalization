@@ -9,4 +9,5 @@
 'FFBSDKappa.geom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDKappa.finrank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDKappa.kappa_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDRankSplit.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDLRankAx (lean exit 0)

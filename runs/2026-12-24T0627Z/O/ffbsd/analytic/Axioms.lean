@@ -1,4 +1,5 @@
 import Closure.FFBSDLRank
+import Closure.FFBSDRankSplit
 import Closure.FFBSDKappa
 #print axioms FFBSDHalf.eventuallyEq_of_eqOn_open
 #print axioms FFBSDHalf.order_eq_of_leading
@@ -11,3 +12,4 @@ import Closure.FFBSDKappa
 #print axioms FFBSDKappa.geom_eq
 #print axioms FFBSDKappa.finrank_eq
 #print axioms FFBSDKappa.kappa_bijective
+#print axioms FFBSDRankSplit.rank_iff
