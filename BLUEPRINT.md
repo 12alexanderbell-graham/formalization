@@ -1136,5 +1136,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1627Z/O/ffbsd/places/CurveA.lean`: `FFBSDCurveA.curveOf`, `nonempty_smoothCurve`, `placesA`.
 - `runs/2026-12-24T1627Z/O/ffbsd/places/CurveDataA.lean`: `FFBSDCurveA.curveData`, `curveData_K`, `placesB`, `vval_eq`, `placeA`, `placeAEquiv`, `placeAEquiv_apply`, `complA`, `complA_toKv`.
 - `runs/2026-12-24T1627Z/O/ffbsd/trans/TransA.lean` (general tool): `FFBSDTransA.sf`, `Fn`, `hF`, `avB`, `precompEquiv`, `hobj`, `ptsEquiv`, `ptsEquiv_apply`, `eqToHom_ptsMap`, `push_toMul`, `ptMap_avB_toMul`, `ptsEquiv_push`, `algKs`, `isSepClosure_Ks`, `ksEquiv`, `ksEquiv_alg`, `galL`, `galEquiv`, `galEquiv_apply`, `ptsMap_comp`, `push_comp`, `push_id`, `pushEquiv`, `phiS`, `phiS_comp`, `globalEquiv`, `globalEquiv_apply`, `push_congr`, `galPts_eq`, `galAct_eq`, `globalEquiv_gal`.
-- Open: reader A's Ш transport pieces t2-t5 (`runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`); readers A's and C's rank; reader B's background convergence and universe.
+- `runs/2026-12-24T1627Z/O/ffbsd/trans/ValMap.lean` (general tool, Mathlib only): `FFCurveFin.uniformContinuous_map`, `completionEquiv`, `completionEquiv_coe`.
+- `runs/2026-12-24T1627Z/O/ffbsd/trans/LocalA.lean`: `FFBSDLocalA.placeOfX`, `placeEquivK`, `placeEquivK_apply`, `placeOfX_val`, `complK`, `complK_toKv`, `kvsEquiv`, `galvEquiv`, `galvEquiv_apply`, `eD`, `phiL`, `kvsEquiv_alg`, `phiL_comp`, `localEquiv`, `localEquiv_apply`, `galLoc_eq`, `galActL_eq`, `localEquiv_gal`, `sigmaOf`, `sigmaOf_ks`, `locPush_eq`.
+- Open: `localEquiv_locPush` (t3), t4, t5 of reader A's Ш transport (`runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`); readers A's and C's rank; reader B's background convergence and universe.
 

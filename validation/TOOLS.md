@@ -129,3 +129,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T1627Z/O/ffbsd/places/Places.lean` | The closed points of an OpenAI `Base` are the places of its function field (general tool) | FFCurveFin |
 | `runs/2026-12-24T1627Z/O/ffbsd/places/ValEq.lean` | Two normalized discrete valuations with nested integers are equal (general tool, Mathlib only) | FFCurveFin |
 | `runs/2026-12-24T1627Z/O/ffbsd/trans/TransA.lean` | Reader A's abelian varieties and points move along a ring isomorphism of fields (row O176, general tool) | FFBSDTransA |
+| `runs/2026-12-24T1627Z/O/ffbsd/trans/ValMap.lean` | A valuation-preserving ring map of valued rings is uniformly continuous (general tool, Mathlib only) | FFCurveFin |

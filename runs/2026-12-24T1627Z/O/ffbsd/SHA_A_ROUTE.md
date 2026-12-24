@@ -45,3 +45,13 @@ isomorphism on `Hom` monoids), `MorphismProperty.IsStableUnderBaseChange.respect
 
 Reader C: its leading and Ш claims are DEFECT (referee, `scripts/external/referee_verdicts.py ffbsd`): never closed;
 its rank claim needs the same (t2)-(t3) for DVR-subring places (`FFCurveFin.vval_le_one_iff` gives the subrings).
+
+**Status at the end of run 2026-12-24T1627Z:** (t1) done (`trans/TransA.lean`); (t2) done (`trans/ValMap.lean`:
+`FFCurveFin.completionEquiv`; `trans/LocalA.lean`: `complK`, `kvsEquiv`, `galvEquiv`), about 20 minutes; (t3) done but
+for `localEquiv_locPush` (`localEquiv`, `localEquiv_gal`, `sigmaOf`, `sigmaOf_ks` are proved; the statement
+`localEquiv (locPush A e' P) = ptMap (sigmaOf e') (globalEquiv P)` ran out of memory at every closing step after
+`refine Eq.trans ?_ key`, where `key` is `ptsEquiv_push` at `sigmaOf e'`: the goal prints to 305 KB because
+`letI := FFBSDTransA.algKs …` is inlined into every type). Next: replace `algKs e` by a type synonym of `K^sep` with
+an `Algebra L` instance (or make `ksEquiv` land in a structure-free form) so the terms stay small, then prove
+`localEquiv_locPush` as `globalEquiv_gal` was proved; then (t4), (t5).
+
