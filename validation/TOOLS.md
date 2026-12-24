@@ -110,6 +110,10 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T1027Z/O/ffbsd/compl/ComplSurj.lean` | Mathlib's `v`-adic completion's integers ARE the algebraic adic completion (general tool, Mathlib only) | FFBSDComplSurj |
 | `runs/2026-12-24T1027Z/O/ffbsd/residue/Residue.lean` | Reader B's inertia and geometric Frobenius ARE OpenAI's | FFBSDResidue |
 | `runs/2026-12-24T1027Z/O/ffbsd/tate/TateUnique.lean` | A `ℚ_ℓ`-space spanned by an injective lattice image of a group is unique (general tool, Mathlib only) | FFBSDTateData, FFBSDTateUnique |
+| `runs/2026-12-24T1227Z/O/ffbsd/curve/BaseP1.lean` | ℙ¹ over any finite field as an OpenAI `Base` (general tool) | FFCurveFin |
+| `runs/2026-12-24T1227Z/O/ffbsd/curve/NormBase.lean` | The normalization of an OpenAI base curve in a finite separable extension of its function field is finite (general tool) | FFCurveFin |
 | `runs/2026-12-24T1227Z/O/ffbsd/curve/NormFin.lean` | Finiteness of a relative normalization, affine by affine (general tool, Mathlib only) | FFCurveFin |
 | `runs/2026-12-24T1227Z/O/ffbsd/curve/NormGen.lean` | The normalization of a normal integral scheme in a finite separable extension of its function field is finite | FFCurveFin |
+| `runs/2026-12-24T1227Z/O/ffbsd/curve/NormSmooth.lean` | The normalization of an OpenAI base curve in a finite separable extension: a smooth projective curve (general tool) | FFCurveFin |
 | `runs/2026-12-24T1227Z/O/ffbsd/curve/SepFinite.lean` | Finiteness of an integral extension inside a separable field extension (general tool, Mathlib only) | FFCurveFin |
+| `runs/2026-12-24T1227Z/O/ffbsd/curve/SmoothIC.lean` | Affine sections of a smooth scheme over a field are integrally closed (general tool) | FFCurveFin |

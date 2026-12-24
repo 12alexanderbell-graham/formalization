@@ -17,15 +17,19 @@ alone, from `TheoremA` with nothing extra: **`FFBSDEulerB.rank_order_B`**). Run 
 statement background (Weil's bound), not part of the claim, so reader B's rank claim now rests on no unchecked link
 of the claim itself. Second, a tool Mathlib and OpenAI's library lacked: **`FFCurveFin.isFinite_genMap_of_stalks`**:
 the normalization of a normal, locally noetherian integral scheme in a finite separable extension of its function field
-is finite, in any characteristic (OpenAI's `finite_fromNormalization` holds only under `[CharZero k]`); it is the first
-step of the smooth projective model that readers A and C need. 18 declarations, axioms `[propext, Classical.choice,
+is finite, in any characteristic (OpenAI's `finite_fromNormalization` holds only under `[CharZero k]`), and with it
+**`FFCurveFin.normProjective`**, **`normDim1`**: the normalization of any OpenAI base curve (ℙ¹ over any finite field:
+`FFCurveFin.baseP1`) in a finite separable extension `K` of its function field is a projective curve, smooth of
+relative dimension 1 over the constant field (`norm_dim`: of dimension 1): pieces (i)-(iii) of the smooth projective
+model that readers A and C need. 31 declarations, axioms `[propext, Classical.choice,
 Quot.sound]` (`O/ffbsd/axioms.txt`); compiled locally at OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b) against
-the O-ffbsd-b build of 51577217203; CI coverage-only 51592332595 dispatched at 58f27e2a (every module of this run).
+the O-ffbsd-b build of 51577217203; CI coverage-only 51595337949 dispatched at 03de81ec (every module of this run).
 
 **Weakest unchecked step behind it:** for reader B, the convergence on `Re s > 3/2` (background by referee judgment, not
 by proof) and the universe (closures at universe 0; reader B states every universe). For the row: readers A and C
 quantify over a function field, OpenAI over a curve; no A or C claim can move until the smooth projective model is built
-(`O/ffbsd/CURVE_ROUTE.md`, pieces (i), (ii) done; next: ℙ¹'s stalks and the map of a separating `t`). The row stays
+(`O/ffbsd/CURVE_ROUTE.md`, pieces (i)-(iii) done; next: the map `Spec K → ℙ¹_k` of a separating `t` as a `genMap`,
+then geometric connectedness over the constant field and the function field of the normalization). The row stays
 **NOT DONE**.
 
 ## Environment
@@ -46,8 +50,8 @@ sparse checkout. CI working.
 3. Judge 51554891173 (ffbba629, run 0827Z's records): every job green, `work` included.
 4. Judge 51584033961 (becb497e, run 1027Z's final commit): `checked (strict)`, nanoda and leanchecker shards green;
    `work` still running at 13:16Z.
-5. This run's coverage-only dispatches 51588401307, 51589850275, 51591606044 were cancelled, each for the next, which
-   carries more modules; 51592332595 carries all of them.
+5. This run's coverage-only dispatches 51588401307, 51589850275, 51591606044, 51592332595 were cancelled, each for the
+   next, which carries more modules; 51595337949 carries all of them.
 
 ## Work
 
@@ -69,10 +73,15 @@ sparse checkout. CI working.
    closures, open by open; `finite_integralClosure`, `finite_integralClosure_of_subsingleton`), `curve/NormGen.lean`
    (`genMap`, `preimage_eq_top`, `secIso`, **`app_secIso`**: `Γ(Spec K, genMap⁻¹ U) ≅ K` compatibly with the germ at
    the generic point; `finite_ic`, **`isFinite_genMap`**, `affine_ic` (integrally closed stalks give integrally closed
-   affine sections), **`isFinite_genMap_of_stalks`**). The `app_secIso` proof needed
+   affine sections), **`isFinite_genMap_of_stalks`**); `curve/SmoothIC.lean` (`affine_ic_of_smooth`, through OpenAI's
+   public `isIntegrallyClosed_of_smooth`), `curve/NormBase.lean` (**`isFinite_base`**: for every OpenAI `Base`),
+   `curve/NormSmooth.lean` (`normSmooth`, `normProper`, `genMap_apply`, `from_surjective`, **`norm_dim`**,
+   **`normDim1`**, **`normProjective`**: from OpenAI's public `smooth_of_dim_le_one`, `normal_normalization`,
+   `dim_le_of_locallyQuasiFinite`, `rdim_eq_dim`, `GoodCurve.quasiProjective` and run 0427Z's
+   `FFBSDCurve.isProjective_of_isProper_of_isQuasiProjective`), `curve/BaseP1.lean` (**`baseP1`**: ℙ¹ over any finite
+   field as a `Base`, OpenAI's `Line.B` proofs without `ZMod p`). Each compiled in one to four loops. The `app_secIso` proof needed
    `set_option backward.isDefEq.respectTransparency false` and `erw` across `(f ≫ g)⁻¹ U` against `g⁻¹ (f⁻¹ U)`.
-4. Manifest line O-ffbsd-b extended with `FFBSDEulerB`, `FFCurveSepFinite`, `FFCurveNormFin`, `FFCurveNormGen`
-   (`check_manifest.py` OK).
+4. Manifest line O-ffbsd-b extended with `FFBSDEulerB` and the eight `FFCurve*` modules (`check_manifest.py` OK).
 
 ## Annex LIV
 
@@ -94,9 +103,11 @@ sparse checkout. CI working.
 
 ## Not done
 
-- Readers A and C: no claim moved (the curve model is pieces (iii)-(vi) away, `CURVE_ROUTE.md`).
+- Readers A and C: no claim moved (the curve model is pieces (iv)-(vi) away, `CURVE_ROUTE.md`).
 - The convergence of the Euler product on `Re s > 3/2` (Weil's bound) is not proved; OpenAI's library has the Weil
   conjectures as a proved class (`Mu.Weil.functionBSD`), but the bound at every place, bad places included, is a
   separate route not sized here.
-- Coverage-only 51592332595 had not finished at the end of this run.
+- Coverage-only 51595337949 had not finished at the end of this run.
+- OpenAI's library states no bound on the roots of its local polynomials (no file that mentions `LocalPoly` uses a
+  norm), so the convergence route would need the good-reduction comparison and the weights at bad places from scratch.
 - No message to Alexander: no verified finding against the release and nothing seriously wrong.

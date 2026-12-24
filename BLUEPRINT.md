@@ -1112,4 +1112,8 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1227Z/O/ffbsd/curve/SepFinite.lean` (general tool, Mathlib only): `FFCurveFin.finite_of_sep`.
 - `runs/2026-12-24T1227Z/O/ffbsd/curve/NormFin.lean` (general tool, Mathlib only): `FFCurveFin.isFinite_fromNormalization`, `finite_integralClosure`, `finite_integralClosure_of_subsingleton`.
 - `runs/2026-12-24T1227Z/O/ffbsd/curve/NormGen.lean` (general tool, Mathlib only): `FFCurveFin.genMap`, `gen_mem`, `preimage_eq_top`, `secIso`, `app_secIso`, `finite_ic`, `isFinite_genMap`, `affine_ic`, `isFinite_genMap_of_stalks`.
-- Open: curve model pieces (ii, ℙ¹ instance) to (vi) (`runs/2026-12-24T1227Z/O/ffbsd/CURVE_ROUTE.md`); reader B's convergence on `Re s > 3/2` (background) and universe.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/SmoothIC.lean` (general tool): `FFCurveFin.affine_ic_of_smooth`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/NormBase.lean` (general tool): `FFCurveFin.isFinite_base`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/NormSmooth.lean` (general tool): `FFCurveFin.norm_dim_le` (with the structure map `FFCurveFin` abbreviation for `fromNormalization ≫ B.π`), `normSmooth`, `normProper`, `genMap_apply`, `from_surjective`, `norm_dim`, `normDim1`, `normProjective`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/BaseP1.lean` (general tool): `FFCurveFin.p1_dim_one`, `p1_geom`, `baseP1`.
+- Open: curve model, the separating-`t` map as a `genMap`, pieces (iv)-(vi) (`runs/2026-12-24T1227Z/O/ffbsd/CURVE_ROUTE.md`); reader B's convergence on `Re s > 3/2` (background) and universe.
