@@ -256,8 +256,180 @@ lemma secN_add (n n' : N) : secN (k := k) Ω (n + n') = secN Ω n + secN Ω n' :
 lemma cls_add (n n' : N) : cls φ hφ hlc (n + n') = cls φ hφ hlc n + cls φ hφ hlc n' := by
   rw [cls, cls, cls, secN_add, map_add, map_add]
 
+/-! ### Naturality in `N` (piece P2') -/
+
+attribute [local implicit_reducible] Sh.const
+
+section natural
+variable {N' : Type v} [AddCommGroup N'] (h : N' →+ N)
+
+include hφ in
+lemma comp_cocycles : IsCocycles (φ.comp h) := fun n σ τ => hφ (h n) σ τ
+
+include hlc in
+lemma comp_lc : ∀ n, IsLocallyConstant ((φ.comp h) n) := fun n => hlc (h n)
+
+/-- The stalk map `(m, n') ↦ (m, h n')` of `E (φ ∘ h) → E φ`. -/
+def bStalk : (A.stalk (Edge.pt k Ω) × N') →+ (A.stalk (Edge.pt k Ω) × N) :=
+  (AddMonoidHom.fst _ _).prod (h.comp (AddMonoidHom.snd _ _))
+
+lemma b_equivariant (σ : Gal(Ω/k))
+    (x : (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)).stalk (Edge.pt k Ω)) :
+    (bStalk (A := A) h : (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)).stalk (Edge.pt k Ω) →+
+        (E φ hφ hlc).stalk (Edge.pt k Ω))
+      ((Edge.gen σ).act (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)).sheets x) =
+      (Edge.gen σ).act (E φ hφ hlc).sheets (bStalk (A := A) h x) := by
+  refine Eq.trans ?_ (realizeSh_act (Ω := Ω) (actE φ hφ) (actE_lc φ hφ hlc) σ (bStalk h x)).symm
+  refine Eq.trans (congrArg (bStalk h)
+    (realizeSh_act (Ω := Ω) (actE (φ.comp h) (comp_cocycles φ hφ h))
+      (actE_lc (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)) σ x)) ?_
+  rfl
+
+lemma c_equivariant (σ : Gal(Ω/k)) (x : (C (k := k) Ω N').stalk (Edge.pt k Ω)) :
+    (h : (C (k := k) Ω N').stalk (Edge.pt k Ω) →+ (C (k := k) Ω N).stalk (Edge.pt k Ω))
+      ((Edge.gen σ).act (C (k := k) Ω N').sheets x) =
+      (Edge.gen σ).act (C (k := k) Ω N).sheets (h x) :=
+  (congrArg (⇑h) (C_fixed (k := k) Ω (N := N') x σ)).trans (C_fixed (k := k) Ω (N := N) (h x) σ).symm
+
+/-- The sheaf map `E (φ ∘ h) → E φ`. -/
+def bE : (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)).Hom (E φ hφ hlc) :=
+  ((Edge.Gen.hom (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)) (E φ hφ hlc) (bStalk h)).mp
+    (b_equivariant φ hφ hlc h)).choose
+
+lemma bE_app : (bE φ hφ hlc h).app (Edge.pt k Ω) = bStalk h :=
+  ((Edge.Gen.hom (E (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)) (E φ hφ hlc) (bStalk h)).mp
+    (b_equivariant φ hφ hlc h)).choose_spec.1
+
+variable (Ω) in
+/-- The sheaf map `N' → N`. -/
+def cE : (C (k := k) Ω N').Hom (C (k := k) Ω N) :=
+  ((Edge.Gen.hom (C (k := k) Ω N') (C (k := k) Ω N) h).mp (c_equivariant (k := k) (Ω := Ω) h)).choose
+
+variable (Ω) in
+lemma cE_app : (cE (k := k) Ω h).app (Edge.pt k Ω) = h :=
+  ((Edge.Gen.hom (C (k := k) Ω N') (C (k := k) Ω N) h).mp
+    (c_equivariant (k := k) (Ω := Ω) h)).choose_spec.1
+
+/-- **Naturality**: `cls (φ ∘ h) n' = cls φ (h n')`. -/
+theorem cls_comp (n' : N') :
+    cls (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h) n' = cls φ hφ hlc (h n') := by
+  have hf : (iE φ hφ hlc).comp (AbSh.Hom.id A) =
+      (bE φ hφ hlc h).comp (iE (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)) := by
+    apply Edge.Gen.hom_ext (Ω := Ω)
+    rw [AbSh.Hom.comp_app, AbSh.Hom.comp_app, iE_app, iE_app, bE_app, AbSh.Hom.id_app]
+    refine AddMonoidHom.ext fun x => Prod.ext rfl ?_
+    change (0 : N) = h 0
+    rw [map_zero]
+  have hg : (pE φ hφ hlc).comp (bE φ hφ hlc h) =
+      (cE Ω h).comp (pE (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)) := by
+    apply Edge.Gen.hom_ext (Ω := Ω)
+    rw [AbSh.Hom.comp_app, AbSh.Hom.comp_app, pE_app, pE_app, bE_app, cE_app]
+    rfl
+  have key : ∀ t : (C (k := k) Ω N).Sections, t (Edge.pt k Ω) () = h n' →
+      (C Ω N).hZero t = (C Ω N).hZero (secN Ω (h n')) := fun t ht =>
+    congrArg _ (Edge.Gen.sections_ext (Ω := Ω) (by rw [ht, secN_app]))
+  have := (shortExact (φ.comp h) (comp_cocycles φ hφ h) (comp_lc φ hlc h)).conn_natural
+    (shortExact φ hφ hlc) (AbSh.Hom.id A) (bE φ hφ hlc h) (cE Ω h) hf hg
+    (i := 0) (j := 1) rfl ((C Ω N').hZero (secN Ω n'))
+  rw [AbSh.Hom.H_hZero, key _ ?pf, AbSh.Hom.id_H] at this
+  · exact this.symm
+  case pf =>
+    change (cE Ω h).app _ (secN Ω n' _ ()) = h n'
+    rw [cE_app, secN_app]
+    rfl
+
+end natural
+
+lemma cls_sub (n n' : N) : cls φ hφ hlc (n - n') = cls φ hφ hlc n - cls φ hφ hlc n' := by
+  rw [eq_sub_iff_add_eq, ← cls_add, sub_add_cancel]
+
+/-- `cls` depends only on `φ` (the proofs are irrelevant, `φ` may be rewritten). -/
+lemma cls_congr {ψ : N →+ (Gal(Ω/k) → A.stalk (Edge.pt k Ω))} (e : φ = ψ) (hψ : IsCocycles ψ)
+    (hlcψ : ∀ n, IsLocallyConstant (ψ n)) (n : N) : cls φ hφ hlc n = cls ψ hψ hlcψ n := by
+  subst e; rfl
+
+end FFBSDGal
+
+/-! ### One class map for single cocycles, well defined and injective on classes -/
+
+namespace FFBSDGal
+universe w
+variable {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic k Ω]
+variable {A : AbSh.{1, w} (Edge.site k)}
+
+/-- A continuous 1-cocycle of `Gal(Ω/k)` in the stalk of `A` at `pt k Ω`, for OpenAI's action `rho`. -/
+structure Cocycle (A : AbSh.{1, w} (Edge.site k)) (Ω : Type) [Field Ω] [Algebra k Ω] [IsAlgClosed Ω] where
+  f : Gal(Ω/k) → A.stalk (Edge.pt k Ω)
+  lc : IsLocallyConstant f
+  cond : ∀ σ τ, f (σ * τ) = f σ + rho A σ (f τ)
+
+variable (c c' : Cocycle A Ω)
+
+/-- `(a, b) ↦ a • f + b • f'`, in the universe of the stalk. -/
+def phi2 : ULift.{w} ℤ × ULift.{w} ℤ →+ (Gal(Ω/k) → A.stalk (Edge.pt k Ω)) where
+  toFun x := x.1.down • c.f + x.2.down • c'.f
+  map_zero' := by simp
+  map_add' x y := by
+    change (x.1.down + y.1.down) • c.f + (x.2.down + y.2.down) • c'.f = _
+    rw [add_smul, add_smul]; abel
+
+omit [Algebra.IsAlgebraic k Ω] in
+lemma phi2_cocycles : IsCocycles (phi2 c c') := fun x σ τ => by
+  change x.1.down • c.f (σ * τ) + x.2.down • c'.f (σ * τ) =
+    (x.1.down • c.f σ + x.2.down • c'.f σ) + rho A σ (x.1.down • c.f τ + x.2.down • c'.f τ)
+  rw [c.cond, c'.cond, map_add, map_zsmul, map_zsmul, smul_add, smul_add]; abel
+
+omit [Algebra.IsAlgebraic k Ω] in
+lemma phi2_lc : ∀ x, IsLocallyConstant (phi2 c c' x) := fun x =>
+  (c.lc.comp (fun y => x.1.down • y)).add (c'.lc.comp (fun y => x.2.down • y))
+
+/-- The class of a single cocycle: `cls` of `phi2 c c` at `(1, 0)`. -/
+def cls1 : A.H 1 := cls (phi2 c c) (phi2_cocycles c c) (phi2_lc c c) (ULift.up 1, 0)
+
+/-- `phi2 c c' ∘ inl = phi2 c c ∘ inl` and `phi2 c c' ∘ inr = phi2 c' c' ∘ inl`. -/
+lemma phi2_inl : (phi2 c c').comp (AddMonoidHom.inl _ _) = (phi2 c c).comp (AddMonoidHom.inl _ _) := by
+  refine AddMonoidHom.ext fun n => ?_
+  change n.down • c.f + (0 : ULift.{w} ℤ).down • c'.f = n.down • c.f + (0 : ULift.{w} ℤ).down • c.f
+  simp
+
+lemma phi2_inr : (phi2 c c').comp (AddMonoidHom.inr _ _) = (phi2 c' c').comp (AddMonoidHom.inl _ _) := by
+  refine AddMonoidHom.ext fun n => ?_
+  change (0 : ULift.{w} ℤ).down • c.f + n.down • c'.f = n.down • c'.f + (0 : ULift.{w} ℤ).down • c'.f
+  simp
+
+lemma cls1_eq_left : cls1 c = cls (phi2 c c') (phi2_cocycles c c') (phi2_lc c c') (ULift.up 1, 0) := by
+  have e1 := cls_comp (phi2 c c') (phi2_cocycles c c') (phi2_lc c c') (AddMonoidHom.inl _ _) (ULift.up 1)
+  have e2 := cls_comp (phi2 c c) (phi2_cocycles c c) (phi2_lc c c) (AddMonoidHom.inl _ _) (ULift.up 1)
+  rw [cls1, ← AddMonoidHom.inl_apply, ← e2, ← e1]
+  exact cls_congr _ _ _ (phi2_inl c c').symm _ _ _
+
+lemma cls1_eq_right : cls1 c' = cls (phi2 c c') (phi2_cocycles c c') (phi2_lc c c') (0, ULift.up 1) := by
+  have e1 := cls_comp (phi2 c c') (phi2_cocycles c c') (phi2_lc c c') (AddMonoidHom.inr _ _) (ULift.up 1)
+  have e2 := cls_comp (phi2 c' c') (phi2_cocycles c' c') (phi2_lc c' c') (AddMonoidHom.inl _ _) (ULift.up 1)
+  rw [cls1, ← AddMonoidHom.inl_apply, ← e2, ← AddMonoidHom.inr_apply, ← e1]
+  exact cls_congr _ _ _ (phi2_inr c c').symm _ _ _
+
+/-- **The class map on single cocycles is well defined and injective on cohomology classes**: two continuous
+cocycles have the same class in OpenAI's `H¹(Spec k, A)` iff they differ by a coboundary. -/
+theorem cls1_eq_iff : cls1 c = cls1 c' ↔ ∃ m, ∀ σ, c.f σ - c'.f σ = m - rho A σ m := by
+  rw [cls1_eq_left c c', cls1_eq_right c c', ← sub_eq_zero, ← cls_sub, cls_eq_zero_iff]
+  refine exists_congr fun m => forall_congr' fun σ => ?_
+  have e : phi2 c c' ((ULift.up 1, 0) - (0, ULift.up 1)) σ = c.f σ - c'.f σ := by
+    simp [phi2, sub_eq_add_neg]
+  rw [e, eq_sub_iff_add_eq, add_comm]
+
+/-- In particular: a cocycle's class is zero iff it is a coboundary. -/
+theorem cls1_eq_zero_iff : cls1 c = 0 ↔ ∃ m, ∀ σ, c.f σ = m - rho A σ m := by
+  rw [cls1, cls_eq_zero_iff]
+  refine exists_congr fun m => forall_congr' fun σ => ?_
+  have e : phi2 c c (ULift.up 1, 0) σ = c.f σ := by simp [phi2]
+  rw [e, eq_sub_iff_add_eq, add_comm]
+
 end FFBSDGal
 
 #print axioms FFBSDGal.shortExact
 #print axioms FFBSDGal.cls_eq_zero_iff
 #print axioms FFBSDGal.cls_add
+#print axioms FFBSDGal.cls_comp
+#print axioms FFBSDGal.cls1_eq_iff
+#print axioms FFBSDGal.cls1_eq_zero_iff
