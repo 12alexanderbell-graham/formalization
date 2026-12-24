@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Finiteness of a relative normalization, affine by affine (general, Mathlib only)
+# Finiteness of a relative normalization, affine by affine (general tool, Mathlib only)
 
 Run 2026-12-24T1227Z, piece (ii-a) of the curve-model route (`../CURVE_ROUTE.md`). Mathlib's relative normalization
 (`Scheme.Hom.normalization`, `fromNormalization_app`, `normalizationObjIso`) has sections over `fromNormalization⁻¹ U`

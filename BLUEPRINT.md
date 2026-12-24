@@ -1106,3 +1106,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateClosure.lean`: `FFBSDTateClosure.j`, `onV`, `onV_apply`, `closureEquiv`, `closureEquiv_apply`, `j_onBar`, `map_onBar`, `closureEquiv_conj`.
 - `runs/2026-12-24T1027Z/O/ffbsd/assembly/LocalB.lean`: `FFBSDLocalB.locAlg`, the scalar-tower instance on the algebraic closure, `iotaK`, `Psi`, `gm_injective`, `Psi_rho`, `T`, `E`, `E_apply`, `E_contra`, `fixed_iff_contra`, `mem_inv_iff`, `localPoly_eq_rev`, `reader_localPoly`, `comp_inv`, `mul_cpow`, `euler_factor`.
 - Open: Euler product (`runs/2026-12-24T1027Z/O/ffbsd/ROUTE.md`).
+
+## O176 FunctionFieldBSD: the Euler product and the first pieces of the curve model (run 2026-12-24T1227Z)
+- `runs/2026-12-24T1227Z/O/ffbsd/euler/EulerB.lean`: `FFBSDEulerB.cast_ne_zero`, `lfun_eq_euler`, `ratEquiv`, `rank_eq`, `rank_order_B`, `reading_ffbsd_rank_B_of_conv`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/SepFinite.lean` (general tool, Mathlib only): `FFCurveFin.finite_of_sep`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/NormFin.lean` (general tool, Mathlib only): `FFCurveFin.isFinite_fromNormalization`, `finite_integralClosure`, `finite_integralClosure_of_subsingleton`.
+- `runs/2026-12-24T1227Z/O/ffbsd/curve/NormGen.lean` (general tool, Mathlib only): `FFCurveFin.genMap`, `gen_mem`, `preimage_eq_top`, `secIso`, `app_secIso`, `finite_ic`, `isFinite_genMap`, `affine_ic`, `isFinite_genMap_of_stalks`.
+- Open: curve model pieces (ii, ℙ¹ instance) to (vi) (`runs/2026-12-24T1227Z/O/ffbsd/CURVE_ROUTE.md`); reader B's convergence on `Re s > 3/2` (background) and universe.

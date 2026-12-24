@@ -3,7 +3,7 @@ import Closure.FFCurveNormFin
 
 /-!
 # The normalization of a normal integral scheme in a finite separable extension of its function field is finite
-(general, Mathlib only, any characteristic)
+(general tool, Mathlib only, any characteristic)
 
 Run 2026-12-24T1227Z, piece (ii-b) of the curve-model route (`../CURVE_ROUTE.md`). For an integral scheme `Y`, a field
 `K` and `φ : K(Y) → K`, `genMap φ : Spec K ⟶ Y` goes through the generic point. Then:

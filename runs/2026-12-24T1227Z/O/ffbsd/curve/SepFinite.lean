@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Finiteness of an integral extension inside a separable field extension (general, Mathlib only)
+# Finiteness of an integral extension inside a separable field extension (general tool, Mathlib only)
 
 Run 2026-12-24T1227Z, piece (i) of the curve-model route (`../CURVE_ROUTE.md`). OpenAI's
 `AlgebraicGeometry.Scheme.Hom.finite_fromNormalization` (`Geo/Scheme/Normalize.lean`) proves the normalization of a
