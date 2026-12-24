@@ -1,43 +1,37 @@
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:43:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.rho_apply`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:43:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.rho_apply`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:51:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.cocycle_one`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:51:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.cocycle_one`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:267:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.comp_cocycles`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:267:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.comp_cocycles`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:270:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.comp_lc`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:270:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.comp_lc`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:390:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.phi2_inl`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:390:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.phi2_inl`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/FFBSDGal/GalExt.lean:395:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.phi2_inr`:
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalExt.lean:395:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.phi2_inr`:
   [Algebra.IsAlgebraic k Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Algebra.IsAlgebraic k Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-'FFBSDGal.shortExact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.cls_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.cls_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.cls_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.cls1_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.cls1_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK FFBSDGal.GalExt (lean exit 0)
+OK Closure.FFBSDGalExt (lean exit 0)

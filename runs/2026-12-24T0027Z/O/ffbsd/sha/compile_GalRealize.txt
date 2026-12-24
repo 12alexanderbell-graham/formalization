@@ -1,4 +1,1 @@
-'FFBSDGal.fixes_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.krull_chart_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FFBSDGal.realize_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK FFBSDGal.GalRealize (lean exit 0)
+OK Closure.FFBSDGalRealize (lean exit 0)

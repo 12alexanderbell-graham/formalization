@@ -148,7 +148,3 @@ theorem realize_sep (h : ∀ x, IsLocallyConstant (fun σ => act σ x)) :
   ⟨realizeSh act h, .refl _, realizeSh_act act h⟩
 
 end FFBSDGal
-
-#print axioms FFBSDGal.fixes_of_sep
-#print axioms FFBSDGal.krull_chart_sep
-#print axioms FFBSDGal.realize_sep

@@ -1,4 +1,4 @@
-import FFBSDGal.GalRealize
+import Closure.FFBSDGalRealize
 import OAI.NumberTheory.Transcendence.Geo.Topos.AbLES
 
 /-!
@@ -426,10 +426,3 @@ theorem cls1_eq_zero_iff : cls1 c = 0 ↔ ∃ m, ∀ σ, c.f σ = m - rho A σ m
   rw [e, eq_sub_iff_add_eq, add_comm]
 
 end FFBSDGal
-
-#print axioms FFBSDGal.shortExact
-#print axioms FFBSDGal.cls_eq_zero_iff
-#print axioms FFBSDGal.cls_add
-#print axioms FFBSDGal.cls_comp
-#print axioms FFBSDGal.cls1_eq_iff
-#print axioms FFBSDGal.cls1_eq_zero_iff
