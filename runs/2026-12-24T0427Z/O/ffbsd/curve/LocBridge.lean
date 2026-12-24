@@ -177,12 +177,14 @@ theorem EY_rho (τ : Gal(Ω'/L)) (M : G.pt (sY k L Ω')) :
   rfl
 
 /-- **The local landing**: a reader coboundary in `A(O)` after `ptMap (J iota)` kills OpenAI's restricted class. -/
-theorem land (f : (SeparableClosure k ≃ₐ[k] SeparableClosure k) → ReaderFFBSDB.AP AB (SeparableClosure k))
+theorem land (φ : Sp L ⟶ Sp k) (hφ : φ = FFBSDArrow.f k L)
+    (f : (SeparableClosure k ≃ₐ[k] SeparableClosure k) → ReaderFFBSDB.AP AB (SeparableClosure k))
     (hf : FFBSDGal.IsCocycle' (fun g => ReaderFFBSDB.galAct AB g) f)
     (m' : ReaderFFBSDB.AP AB (Edge.pt L Ω').O)
     (hm : ∀ τ : Gal(Ω'/L), ReaderFFBSDB.ptMap AB (J (L := L) iota) (f (FFBSDGalPt.rB k Ω (FFBSDDec.dec iota τ))) =
       ReaderFFBSDB.ptMap AB ((FFBSDGalPt.rO L Ω' τ).toAlgHom.restrictScalars k) m' - m') :
-    (G.etPull (FFBSDArrow.f k L) (Category.comp_id _)).H 1 ((FFBSDStalk.bridge (Ω := Ω) G AB he hg).cls f hf) = 0 := by
+    (G.etPull φ (Category.comp_id _)).H 1 ((FFBSDStalk.bridge (Ω := Ω) G AB he hg).cls f hf) = 0 := by
+  subst hφ
   rw [← ofHom_uPull]
   refine FFBSDLocal.H1_cls1_eq_zero iota (uPull G) _ ⟨-(EY G AB he hg).symm m', fun τ => ?_⟩
   apply (EY G AB he hg).injective
