@@ -4,6 +4,7 @@ import Closure.FFBSDPtEquiv
 import Closure.FFBSDTateExists
 import Closure.FFBSDTateChange
 import Closure.FFBSDTateClosure
+import Closure.FFBSDLocalB
 #print axioms FFBSDComplSurj.exists_exp_lt
 #print axioms FFBSDComplSurj.cauchySeq_of_le
 #print axioms FFBSDComplSurj.exists_val_eq
@@ -78,3 +79,13 @@ import Closure.FFBSDTateClosure
 #print axioms FFBSDTateClosure.j_onBar
 #print axioms FFBSDTateClosure.map_onBar
 #print axioms FFBSDTateClosure.closureEquiv_conj
+#print axioms FFBSDLocalB.towerKΩ
+#print axioms FFBSDLocalB.Psi
+#print axioms FFBSDLocalB.gm_injective
+#print axioms FFBSDLocalB.Psi_rho
+#print axioms FFBSDLocalB.E
+#print axioms FFBSDLocalB.E_contra
+#print axioms FFBSDLocalB.fixed_iff_contra
+#print axioms FFBSDLocalB.mem_inv_iff
+#print axioms FFBSDLocalB.localPoly_eq_rev
+#print axioms FFBSDLocalB.reader_localPoly
