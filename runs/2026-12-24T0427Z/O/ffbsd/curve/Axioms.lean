@@ -1,4 +1,5 @@
 import Closure.FFBSDCurveBase
+import Closure.FFBSDLanding
 import Closure.FFBSDCurveLocal
 #print axioms FFBSDCurve.isProjective_of_isProper_of_isQuasiProjective
 #print axioms FFBSDCurve.geometricallyConnected_of_geometricallyIntegral
@@ -16,3 +17,6 @@ import Closure.FFBSDCurveLocal
 #print axioms FFBSDCurve.thetaB_injective
 #print axioms FFBSDCurve.psi
 #print axioms FFBSDCurve.psi_algebraMap
+#print axioms FFBSDLand.exists_conj
+#print axioms FFBSDLand.ptMap_comp
+#print axioms FFBSDLand.coboundary_of_locallyTrivial

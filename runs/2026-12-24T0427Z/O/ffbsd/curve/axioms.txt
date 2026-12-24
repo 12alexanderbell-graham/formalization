@@ -14,4 +14,7 @@
 'FFBSDCurve.thetaB_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDCurve.psi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDCurve.psi_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLand.exists_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLand.ptMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLand.coboundary_of_locallyTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDCurveAxioms (lean exit 0)
