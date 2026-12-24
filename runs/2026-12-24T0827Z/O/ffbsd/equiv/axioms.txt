@@ -14,4 +14,6 @@
 'FFBSDEquiv.mem_invSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDEquiv.map_dualInv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDEquiv.isLocalPoly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-OK Closure.FFBSDEquivAxioms (lean exit 0)
+'FFBSDLocalRev.eval_reverse_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocalRev.eval_det_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocalRev.isLocalPoly_iff_rev' depends on axioms: [propext, Classical.choice, Quot.sound]

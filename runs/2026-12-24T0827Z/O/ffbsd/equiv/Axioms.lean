@@ -1,4 +1,4 @@
-import Closure.FFBSDEquiv
+import Closure.FFBSDLocalRev
 #print axioms FFBSDKummerSemi.integral_inj
 #print axioms FFBSDKummerSemi.integral_semi
 #print axioms FFBSDKummerSemi.rational_inj
@@ -15,3 +15,6 @@ import Closure.FFBSDEquiv
 #print axioms FFBSDEquiv.mem_invSpace_iff
 #print axioms FFBSDEquiv.map_dualInv
 #print axioms FFBSDEquiv.isLocalPoly_iff
+#print axioms FFBSDLocalRev.eval_reverse_charpoly
+#print axioms FFBSDLocalRev.eval_det_iff
+#print axioms FFBSDLocalRev.isLocalPoly_iff_rev
