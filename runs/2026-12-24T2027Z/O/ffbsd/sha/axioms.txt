@@ -17,3 +17,4 @@
 'FFBSDShaT4.appR_eq' does not depend on any axioms
 'FFBSDShaT4.subR' does not depend on any axioms
 'FFBSDShaT4.subR_eq' does not depend on any axioms
+'FFBSDShaA.reading_ffbsd_sha_A' depends on axioms: [propext, Classical.choice, Quot.sound]
