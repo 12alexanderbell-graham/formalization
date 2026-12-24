@@ -1104,4 +1104,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateExists.lean`: `FFBSDTateExists.P`, `incl`, `incl_apply`, `incl_injective`, `range_incl`, `incl_spans`, `module_eq`, `incl_lattice`, `map_congr`, `rhoEnd`, `rho`, `rho_apply`, `incl_equivariant`, `tateData`, `tateData_rho`, `localPoly_eq_tateData`.
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateChange.lean`: `FFBSDTateChange.gm`, `gm_comp`, `gm_congr`, `tate_bijective`, `tate_intertwine`, `changeEquiv`, `changeEquiv_apply`, `changeEquiv_rho`.
 - `runs/2026-12-24T1027Z/O/ffbsd/tate/TateClosure.lean`: `FFBSDTateClosure.j`, `onV`, `onV_apply`, `closureEquiv`, `closureEquiv_apply`, `j_onBar`, `map_onBar`, `closureEquiv_conj`.
-- Open: composing the pieces into reader B's local factor at a place; Euler product (`runs/2026-12-24T1027Z/O/ffbsd/ROUTE.md`).
+- `runs/2026-12-24T1027Z/O/ffbsd/assembly/LocalB.lean`: `FFBSDLocalB.locAlg`, the scalar-tower instance on the algebraic closure, `iotaK`, `Psi`, `gm_injective`, `Psi_rho`, `T`, `E`, `E_apply`, `E_contra`, `fixed_iff_contra`, `mem_inv_iff`, `localPoly_eq_rev`, `reader_localPoly`.
+- Open: Euler product (`runs/2026-12-24T1027Z/O/ffbsd/ROUTE.md`).

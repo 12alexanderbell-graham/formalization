@@ -1,8 +1,8 @@
 # O176 FunctionFieldBSD: route after run 2026-12-24T1027Z
 
 Continues `runs/2026-12-24T0827Z/O/ffbsd/ROUTE.md` (its step 1, pieces (a)-(e)). All new Lean here (standard axioms,
-`axioms.txt`: 74 declarations; local compile at OpenAI's pin 25d68c071, Lean 4.34.1, Mathlib d13f23b, against the
-O-ffbsd-b build of 51554140501; CI coverage-only 51577217203 at 4a2b5ed0 with all ten modules).
+`axioms.txt`: 84 declarations; local compile at OpenAI's pin 25d68c071, Lean 4.34.1, Mathlib d13f23b, against the
+O-ffbsd-b build of 51554140501; CI coverage-only 51577217203 (ten modules) and 51579163320 at fd7aa935 (all eleven)).
 
 Done this run (`D : CurveData.{0}`, `x` a place, `v = FFBSDCurve.vOf D x`, `Ω = AlgebraicClosure v.K`):
 
@@ -34,21 +34,22 @@ Done this run (`D : CurveData.{0}`, `x` a place, `v = FFBSDCurve.vOf D x`, `Ω =
   `changeEquiv` along `bar K Kv ⊂ AlgebraicClosure Kv`), **`closureEquiv_conj`**: `map (A.map σ) (closureEquiv (map
   (conj σ) w)) = closureEquiv w` (from `FFBSDEquiv.cart_conj`).
 
+* **Assembly** (`assembly/LocalB.lean`): `Psi : V_ℓ G(Lx) ≃ Tate.V (FFBSDKappa.G G v.K).ratPt ℓ`, `Psi_rho`, `E_contra`,
+  `mem_inv_iff`, `localPoly_eq_rev`, **`FFBSDLocalB.reader_localPoly`**: from `IsLocalPoly G v.K v.q P` (OpenAI's
+  `v.loc` algebra), for every `ℓ` invertible in `K`, every `F` with `IsGeomFrob D x F` and EVERY reader-B `TateData`
+  `Tr` at `x`: `P ⊗ ℚ_ℓ = (Tr.localPoly (IsInertia D x) F)(X/q_v)`.
+
 Next, in order:
 
-1. **Assemble reader B's local factor** (all pieces exist): with `letI := v.loc.toAlgebra` (OpenAI's own
-   `Algebra K v.K`, as in its `BirchSwinnertonDyer.lean`) and Mathlib's derived `Algebra K Ω`, `iotaK :=
-   (FFBSDGalLink.iota x).restrictScalars D.K` (needs `IsScalarTower D.K (D.Kv x) Ω`: `psi_algebraMap`), and
-   `Ψ := (closureEquiv A a hℓ).symm ∘ changeEquiv A ℓ a hℓ iotaK : V_ℓ G(Lx) ≃ V_O`. For a pair `(g, σ)` with
-   `σ ∘ ι = ι ∘ g` (`FFBSDGalLink.up`/`down`): `map (conj σ) (Ψ (ρ g v)) = Ψ v` (`changeEquiv_rho` and
-   `closureEquiv_conj`, with `σ.restrictScalars K`). Then `E := Ψ.symm.dualMap`: `E (contra_B g χ) = contra_O σ (E χ)`
-   (reader B's `TateData.contra` against `FFBSDEquiv.contra`), `χ ∈ inv (IsInertia) ↔ E χ ∈ FFBSDEquiv.dualInv`
-   (both directions by `up`/`down` and `isInertia_iff`), and for `F` with `IsGeomFrob D x F` and its `σ` from `up F`
-   (`geomFrob v.q σ`): `(tateData …).localPoly (IsInertia D x) F` is the reversed charpoly of OpenAI's `contra σ` on
-   `dualInv` (`FFBSDTateData.charpoly_eq_of_intertwine` on `LinearEquiv.ofSubmodules E`), which
-   `FFBSDLocalRev.isLocalPoly_iff_rev` writes as `P(qX)`. With `FFBSDTateExists.localPoly_eq_tateData`: every
-   reader-B `TateData`. The `Γ` of `tateData` is reader B's `Gx D x` with `Gx.toAut`; the `L` is `Lx D x` with reader
-   B's `Algebra D.K (Lx D x)` (`IsSepClosed` from `SeparableClosure.isSepClosed`).
-2. **Euler product** (was step 2): places (`FFBSDCurve.places`), `Equiv.tprod_comp`, `atShift v.q (P v) s` against
-   reader B's `localPoly.eval (q_v^{-s})`.
-3. Unchanged: universe (STATE step 3), reader A's curve model, reader C's Ш (referee DEFECT).
+1. **Euler product**: reader B's `LFun D T F emb s = ∏' x, ((T x).localPoly (IsInertia D x) (F x)).map emb).eval (q_v^{-s}))⁻¹`
+   against OpenAI's `∏' v, (atShift v.q (P v) s)⁻¹` (`StatementComparison/LSeries.lean`, `continuation_iff`): reindex
+   by `FFBSDCurve.places` (`Equiv.tprod_comp`), and at each place use `reader_localPoly` with `emb : ℚ_ℓ →+* ℂ`
+   (`P.map emb ∘ (ℚ → ℚ_ℓ) = P.map (ℚ → ℂ)`) and OpenAI's `atShift` definition; reader B's `F x` must be a geometric
+   Frobenius (it is: `reading_ffbsd_rank` and `reading_ffbsd_leading` assume `∀ x, IsGeomFrob D x (F x)`). Per place,
+   with `P v` from OpenAI's `BSD.LocalPolynomials`: `reader_localPoly` gives `localPoly = (P ⊗ ℚ_ℓ)(q_v X)`; then
+   `(localPoly.map emb).eval (q_v^{-s}) = (P.map (algebraMap ℚ ℂ)).eval (q_v · q_v^{-s})` (every ring map out of `ℚ`
+   is the canonical one, `RingHom.ext_rat`-style, so `emb ∘ algebraMap ℚ ℚ_ℓ = algebraMap ℚ ℂ`) and
+   `q_v · q_v^{-s} = exp ((1 - s) log q_v)` for `q_v > 0` (`Complex.cpow_def`), which is OpenAI's `atShift v.q (P v) s`
+   (`BirchSwinnertonDyer.lean:22`). Reader B's `ℓ ≠ ringChar D.k` gives `(ℓ : D.K) ≠ 0` (OpenAI's `CharP B.K B.p`).
+   Then reader B's rank and leading claims from `FFBSDLRank.order_and_leading` and `FFBSDRankSplit`.
+2. Unchanged: universe (STATE step 3), reader A's curve model, reader C's Ш (referee DEFECT).
