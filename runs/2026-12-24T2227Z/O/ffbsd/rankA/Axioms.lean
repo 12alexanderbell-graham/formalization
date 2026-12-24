@@ -1,6 +1,6 @@
 import Closure.FFBSDRankSplitA
-import Closure.FFBSDTateQZ
 import Closure.FFBSDResidueModelA
+import Closure.FFBSDGalA
 #print axioms FFBSDRankSplitA.meromorphicOn_ratFn
 #print axioms FFBSDRankSplitA.rank_iff_A
 #print axioms FFBSDRankSplitA.card_ne_zero
@@ -23,3 +23,20 @@ import Closure.FFBSDResidueModelA
 #print axioms FFBSDResidueModelA.card_eq
 #print axioms FFBSDResidueModelA.inertia_iff_model
 #print axioms FFBSDResidueModelA.frob_iff_model
+#print axioms FFBSDH1A.tmLin
+#print axioms FFBSDH1A.dualEquiv
+#print axioms FFBSDH1A.dualEquiv_toRat
+#print axioms FFBSDH1A.ptsG
+#print axioms FFBSDH1A.globTate
+#print axioms FFBSDH1A.globTate_ev
+#print axioms FFBSDH1A.h1Glob
+#print axioms FFBSDH1A.h1Loc
+#print axioms FFBSDH1A.h1Loc_apply
+#print axioms FFBSDH1A.finiteDimensional_h1
+#print axioms FFBSDGalA.ptEquiv_symm_galAct
+#print axioms FFBSDGalA.ptsG_gal
+#print axioms FFBSDGalA.globTate_gal
+#print axioms FFBSDGalA.h1Glob_gal
+#print axioms FFBSDGalA.sigmaG_rel
+#print axioms FFBSDGalA.over_inv
+#print axioms FFBSDGalA.h1Loc_gal
