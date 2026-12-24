@@ -82,3 +82,9 @@ criterion: more pieces than the normalization, whose normality, map to ℙ¹ and
 (`NormFF.lean`: `normFFEquiv`, the function field is `K`); assembled (`Model.lean`: **`modelBase`**, `modelK`,
 `exists_modelBase`; `ModelConst.lean`: `modelK_const`, constants to constants). Open: (v) places (OpenAI's `B.V`
 against the readers' places along `modelK`) and (vi).
+
+**Status, run 2026-12-24T1627Z (appended):** (v) done: the places (`runs/2026-12-24T1627Z/O/ffbsd/places/`:
+`FFCurveFin.placeEquiv`, `modelPlaces`, about an hour, not two runs); reader A's curve (`FFBSDCurveA.nonempty_smoothCurve`);
+(vi) started: every `Base` is reader B's `CurveData` (`FFBSDCurveA.curveData`, `complA`) and reader A's global objects
+move along `modelK` (`trans/TransA.lean`); the rest of (vi) for reader A's Ш is sized in
+`runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`.

@@ -1128,3 +1128,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1427Z/O/ffbsd/curve/Model.lean` (general tool): `FFCurveFin.model_of_sepT`, `exists_model`, `modelBase`, `modelBase_X`, `exists_modelBase`, `modelK`.
 - `runs/2026-12-24T1427Z/O/ffbsd/curve/ModelConst.lean` (general tool): `FFCurveFin.germ_top_eq_alg`, `secIso_appLE`, `normFF_const`, `modelK_const`.
 - Open: places of `modelBase` against readers A and C (rest of piece (v)), transport (piece (vi)); reader B's background convergence and universe.
+
+## O176 FunctionFieldBSD: places of the curve model, reader A's curve, first transport (run 2026-12-24T1627Z)
+- `runs/2026-12-24T1627Z/O/ffbsd/places/ValEq.lean` (general tool, Mathlib only): `FFCurveFin.ne_zero_of_val_ne_zero`, `lt_one_of_le`, `eq_one_of_le`, `val_eq_of_le`.
+- `runs/2026-12-24T1627Z/O/ffbsd/places/Places.lean` (general tool): `FFCurveFin.fromSpecStalk_cancel`, `spec_cancel`, `vval`, `vval_surj`, `vval_le_one_iff`, `val_const_le_one`, `constR`, `eta_pi`, `sq`, `eta_eq`, `spec_alg_fromSpecStalk`, `eV`, `lmap`, `lmap_closed`, `lmap_fac`, `liftOf`, `liftOf_closed`, `vval_injective`, `existence`, `vval_surjective`, `placeEquiv`, `placeEquiv_apply`, `placesTransport`, `placesTransport_apply`.
+- `runs/2026-12-24T1627Z/O/ffbsd/places/ModelPlaces.lean` (general tool): `FFCurveFin.modelKB`, `modelPlaces`, `modelPlaces_vval`, `modelPlaces_le_one_iff`.
+- `runs/2026-12-24T1627Z/O/ffbsd/places/CurveA.lean`: `FFBSDCurveA.curveOf`, `nonempty_smoothCurve`, `placesA`.
+- `runs/2026-12-24T1627Z/O/ffbsd/places/CurveDataA.lean`: `FFBSDCurveA.curveData`, `curveData_K`, `placesB`, `vval_eq`, `placeA`, `placeAEquiv`, `placeAEquiv_apply`, `complA`, `complA_toKv`.
+- `runs/2026-12-24T1627Z/O/ffbsd/trans/TransA.lean` (general tool): `FFBSDTransA.sf`, `Fn`, `hF`, `avB`, `precompEquiv`, `hobj`, `ptsEquiv`, `ptsEquiv_apply`, `eqToHom_ptsMap`, `push_toMul`, `ptMap_avB_toMul`, `ptsEquiv_push`, `algKs`, `isSepClosure_Ks`, `ksEquiv`, `ksEquiv_alg`, `galL`, `galEquiv`, `galEquiv_apply`, `ptsMap_comp`, `push_comp`, `push_id`, `pushEquiv`, `phiS`, `phiS_comp`, `globalEquiv`, `globalEquiv_apply`, `push_congr`, `galPts_eq`, `galAct_eq`, `globalEquiv_gal`.
+- Open: reader A's Ш transport pieces t2-t5 (`runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`); readers A's and C's rank; reader B's background convergence and universe.
+

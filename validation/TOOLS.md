@@ -125,3 +125,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/P1Const.lean` | `genMap (phiT t ht)` lies over the constants (general tool) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/P1FF.lean` | The function field of `ℙ¹_k`, and a global function field as a finite separable extension of it (general tool) | FFCurveFin |
 | `runs/2026-12-24T1427Z/O/ffbsd/curve/SepT.lean` | A separating transcendental of a global function field (general tool, Mathlib only) | FFCurveFin |
+| `runs/2026-12-24T1627Z/O/ffbsd/places/ModelPlaces.lean` | The places of a global function field are the closed points of its model (general tool) | FFCurveFin |
+| `runs/2026-12-24T1627Z/O/ffbsd/places/Places.lean` | The closed points of an OpenAI `Base` are the places of its function field (general tool) | FFCurveFin |
+| `runs/2026-12-24T1627Z/O/ffbsd/places/ValEq.lean` | Two normalized discrete valuations with nested integers are equal (general tool, Mathlib only) | FFCurveFin |
+| `runs/2026-12-24T1627Z/O/ffbsd/trans/TransA.lean` | Reader A's abelian varieties and points move along a ring isomorphism of fields (row O176, general tool) | FFBSDTransA |

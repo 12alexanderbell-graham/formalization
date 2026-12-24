@@ -25,7 +25,10 @@ isomorphism on `Hom` monoids), `MorphismProperty.IsStableUnderBaseChange.respect
    agree). Took about 40 minutes.
 2. **(t2) local fields**, one run at most: for `x : D.Place` and the reader-A place `w := placesTransport` image,
    `w.Completion ≃+* (vval x).Completion` extending `e` (`WithVal.congr` is uniform because `w ∘ e = vval x`,
-   `FFCurveFin.modelPlaces_vval`; `Completion.mapRingHom` both ways), then `FFBSDCurveA.complA`; separable closures of
+   `FFCurveFin.modelPlaces_vval`; `Completion.mapRingHom` both ways; **Mathlib at the pin has uniform continuity of
+   `WithVal.congr` only for two equivalent valuations on ONE ring** (`IsEquiv.uniformContinuous_congr`), so prove
+   the two-ring case first: an additive map preserving the valuation is continuous at 0 by
+   `Valued.hasBasis_nhds_zero`, then `uniformContinuous_addMonoidHom_of_continuous`), then `FFBSDCurveA.complA`; separable closures of
    the completions by `isSepClosure_Ks`'s argument (`Kvs ≃ Lx D x`), and `Galv ≃* Gx D x`.
 3. **(t3) local points**: `PtsAdd A v.toKvs ≃+ AP (avB e A) (Lx D x)` with `ptsEquiv` (`φ := iso ∘ toKvs`), `galLoc`
    against `galAct (Gx.toAut h)` by `ptsEquiv_push`; a `LocalEmb` gives `σ x := locIso ∘ emb ∘ ksEquiv⁻¹` and
