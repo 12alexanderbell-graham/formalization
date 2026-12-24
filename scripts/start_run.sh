@@ -174,6 +174,9 @@ cat > .git/hooks/commit-msg <<'HOOK'
 [ "${CHECK_COMMIT_MSG_HOOK:-1}" = "0" ] && exit 0
 root="$(git rev-parse --show-toplevel)"
 if grep -qiE '\[\s*(skip ci|ci skip|no ci|skip actions|actions skip)\s*\]' "$1"; then kind=--skip; else kind=--final; fi
+# Run 2026-12-24T0027Z (annex LIV): a PROMPT working note inserted above '## Standing instructions' passed this hook
+# and failed CI's goal guard after the push (judge 51476394688); the guard takes 0.05 s, so run it on every commit.
+python3 "$root/scripts/goal_guard.py" >/dev/null || { python3 "$root/scripts/goal_guard.py"; exit 1; }
 exec python3 "$root/scripts/check_commit_msg.py" "$kind" "$1"
 HOOK
 chmod +x .git/hooks/commit-msg

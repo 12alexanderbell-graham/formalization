@@ -70,7 +70,14 @@ Mathlib's group cohomology but missed that OpenAI's own Galois description of sh
 the Ш link. Fix this run: PROMPT working note (search the outside library for its OWN cohomology API — `les`, `conn`,
 `sections`, `hom`, `realize` — before filing a comparison with Mathlib's as missing; a char-0 tool next to a separable
 site is ported by replacing its chart with the separable one). Experiment: the next run that files a comparison
-"to be built" lists the library's own API for it first. No script changed this run.
+"to be built" lists the library's own API for it first.
+
+Second fix (a defect of this run): the final commit 4d3083c8 put the new PROMPT working note above
+`## Standing instructions` (the insertion took the first `- **` line, the goal bullets); the commit hook passed and
+CI's goal guard failed after the push (judge 51476394688, job 159078005769: "PROMPT.md:7: a working note above
+'## Standing instructions'"). Root cause: the guard runs only on CI. Fix: `start_run.sh`'s commit-msg hook now runs
+`goal_guard.py` (0.05 s) before `check_commit_msg.py`; control: a note planted at line 7 makes the hook exit 1 with the
+guard's message. The note was moved into the notes list in the next commit.
 
 ## Next
 
