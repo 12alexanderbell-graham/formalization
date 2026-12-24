@@ -1,15 +1,14 @@
-import Mathlib
-#check @krullTopology_mem_nhds_one_iff
-#check @IntermediateField.fixingSubgroup_isOpen
-#check @continuous_of_continuousAt_one
-#check @AlgEquiv.restrictNormalHom_surjective
-#check @separableClosure.isGalois
-#check @IsSepClosed.algebraMap_surjective
-#check @separableClosure.isSepClosure
-#check @IntermediateField.finiteDimensional_map
-#check @IsSepClosure.of_isAlgClosure
-#check @AlgEquiv.restrictNormal_commutes
-#check @Algebra.isSeparable_tower_top_of_isSeparable
-#check @AlgHom.fieldRange
-#check @IsAlgClosure.normal
-#check @IsSepClosed.of_isAlgClosed
+import Closure.FFBSDGalExt
+import OAI.NumberTheory.Transcendence.MixedTate.AV.CoverageGroupObj
+import OAI.AlgebraicGeometry.FunctionFieldBSD.EtaleCohomology.AGp
+open OAI.NumberTheory.Transcendence CategoryTheory AlgebraicGeometry
+open OAI.NumberTheory.Transcendence.MumfordTate.H.AJ
+#check @AGp.etGerm
+#print AGp.etGerm
+#check @AGp.et
+#print AGp.Sec
+#check @AGp.Sec.atPt
+#print AGp.Sec.atPt
+#check @AGp.et_good_iff
+example (K : Type) [Field K] [IsLocallyNoetherian (Sp K)] (G : AGp (Sp K)) (x : (Sp K).GeomPt) : True := trivial
+#synth IsLocallyNoetherian (Sp ℚ)
