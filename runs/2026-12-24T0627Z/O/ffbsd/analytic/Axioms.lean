@@ -1,4 +1,5 @@
 import Closure.FFBSDLRank
+import Closure.FFBSDKappa
 #print axioms FFBSDHalf.eventuallyEq_of_eqOn_open
 #print axioms FFBSDHalf.order_eq_of_leading
 #print axioms FFBSDHalf.transfer
@@ -7,3 +8,6 @@ import Closure.FFBSDLRank
 #print axioms FFBSDLRank.lValue_eq_euler
 #print axioms FFBSDLRank.order_and_leading
 #print axioms FFBSDLRank.exists_continuation
+#print axioms FFBSDKappa.geom_eq
+#print axioms FFBSDKappa.finrank_eq
+#print axioms FFBSDKappa.kappa_bijective

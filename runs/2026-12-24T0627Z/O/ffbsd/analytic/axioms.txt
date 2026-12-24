@@ -6,4 +6,7 @@
 'FFBSDLRank.lValue_eq_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLRank.order_and_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLRank.exists_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDKappa.geom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDKappa.finrank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDKappa.kappa_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDLRankAx (lean exit 0)
