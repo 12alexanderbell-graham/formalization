@@ -1,8 +1,8 @@
 # O176 FunctionFieldBSD: route after run 2026-12-24T1027Z
 
 Continues `runs/2026-12-24T0827Z/O/ffbsd/ROUTE.md` (its step 1, pieces (a)-(e)). All new Lean here (standard axioms,
-`axioms.txt`: 84 declarations; local compile at OpenAI's pin 25d68c071, Lean 4.34.1, Mathlib d13f23b, against the
-O-ffbsd-b build of 51554140501; CI coverage-only 51577217203 (ten modules) and 51579163320 at fd7aa935 (all eleven)).
+`axioms.txt`: 87 declarations; local compile at OpenAI's pin 25d68c071, Lean 4.34.1, Mathlib d13f23b, against the
+O-ffbsd-b build of 51554140501; CI coverage-only 51577217203 (ten modules) and 51580318192 at a3a43049 (all eleven)).
 
 Done this run (`D : CurveData.{0}`, `x` a place, `v = FFBSDCurve.vOf D x`, `Ω = AlgebraicClosure v.K`):
 

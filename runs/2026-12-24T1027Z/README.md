@@ -28,7 +28,7 @@ B's points and `T_ℓ` are OpenAI's, Galois-equivariantly, over every `K`-algebr
 action of `σ`), composed in `FFBSDLocalB` (`Psi`, `E_contra`, `mem_inv_iff`, `localPoly_eq_rev`). 87 declarations, axioms
 `[propext, Classical.choice, Quot.sound]` (one: `[propext, Quot.sound]`), `O/ffbsd/axioms.txt`; compiled locally at
 OpenAI's pin (25d68c071, Lean 4.34.1, Mathlib d13f23b) against the O-ffbsd-b build of 51554140501; CI coverage-only
-51577217203 (ten modules, at 4a2b5ed0) and the final coverage-only run (all eleven, with `euler_factor`) dispatched; 51579163320 cancelled for it.
+51577217203 (ten modules, at 4a2b5ed0) and 51580318192 (all eleven, with `euler_factor`, at a3a43049) dispatched; 51579163320 cancelled for it.
 
 **Weakest unchecked step behind it:** the product itself: with every factor equal (`euler_factor`), reader B's `LFun`
 (a `tprod` over its places) against OpenAI's `∏'` over OpenAI's places still needs the reindexing by
@@ -107,5 +107,5 @@ Lean: elan installed by `start_run.sh` (Lean 4.35.0 for the repository); pin env
 ## Not done
 
 - The Euler product (route step 1): no reader's rank or leading claim is closed.
-- The coverage-only runs 51577217203 and 51579163320 had not finished at the end of this run.
+- The coverage-only runs 51577217203 and 51580318192 had not finished at the end of this run.
 - No message to Alexander: no verified finding against the release and nothing seriously wrong.
