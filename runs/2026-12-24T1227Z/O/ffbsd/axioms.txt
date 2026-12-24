@@ -1,0 +1,6 @@
+'FFBSDEulerB.cast_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDEulerB.lfun_eq_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDEulerB.ratEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDEulerB.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDEulerB.rank_order_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDEulerB.reading_ffbsd_rank_B_of_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
