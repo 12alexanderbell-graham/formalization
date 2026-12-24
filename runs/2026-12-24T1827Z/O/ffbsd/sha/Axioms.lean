@@ -1,0 +1,21 @@
+import Closure.FFBSDShaGen
+#print axioms FFBSDShaGen.continuous_galEquiv_symm
+#print axioms FFBSDShaGen.nonempty_localEmb
+#print axioms FFBSDShaGen.relB_equivalence
+#print axioms FFBSDShaGen.ptsEquiv_push_push
+#print axioms FFBSDShaGen.kvsE
+#print axioms FFBSDShaGen.galvE
+#print axioms FFBSDShaGen.galvE_apply
+#print axioms FFBSDShaGen.kvsE_alg
+#print axioms FFBSDShaGen.phiG
+#print axioms FFBSDShaGen.phiG_comp
+#print axioms FFBSDShaGen.localE
+#print axioms FFBSDShaGen.localE_apply
+#print axioms FFBSDShaGen.galLoc_eq
+#print axioms FFBSDShaGen.galAct_eq
+#print axioms FFBSDShaGen.localE_gal
+#print axioms FFBSDShaGen.sigmaG
+#print axioms FFBSDShaGen.sigmaG_ks
+#print axioms FFBSDShaGen.sigmaG_comp
+#print axioms FFBSDShaGen.locPush_eq
+#print axioms FFBSDShaGen.localE_locPush
