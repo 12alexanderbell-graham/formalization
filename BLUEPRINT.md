@@ -1117,3 +1117,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T1227Z/O/ffbsd/curve/NormSmooth.lean` (general tool): `FFCurveFin.norm_dim_le` (with the structure map `FFCurveFin` abbreviation for `fromNormalization ≫ B.π`), `normSmooth`, `normProper`, `genMap_apply`, `from_surjective`, `norm_dim`, `normDim1`, `normProjective`.
 - `runs/2026-12-24T1227Z/O/ffbsd/curve/BaseP1.lean` (general tool): `FFCurveFin.p1_dim_one`, `p1_geom`, `baseP1`.
 - Open: curve model, the separating-`t` map as a `genMap`, pieces (iv)-(vi) (`runs/2026-12-24T1227Z/O/ffbsd/CURVE_ROUTE.md`); reader B's convergence on `Re s > 3/2` (background) and universe.
+
+## O176 FunctionFieldBSD: the curve model as an OpenAI `Base` (run 2026-12-24T1427Z)
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/SepT.lean` (general tool, Mathlib only): `FFCurveFin.essFiniteType_ff`, `isTranscendenceBasis_X`, `exists_sepT`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/P1FF.lean` (general tool): `FFCurveFin.base_isIntegral`, `iA`, `U0`, `U0_affine`, `U0_nonempty`, `gammaEquiv`, `ffEquiv`, `ffT`, `phiT`, `phiT_finite_sep`, `exists_phi`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/P1Const.lean` (general tool): `FFCurveFin.appLE_of_eq`, `gammaIso`, `gammaIso_const`, `gammaEquiv_apply`, `gammaEquiv_const`, `germ_top_eq`, `phiT_const`, `top_nonempty`, `secIso_top_hom`, `genMap_phiT_π`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/ConstAlg.lean` (general tool, Mathlib only): `FFCurveFin.coeff_mem_of_const`, `irreducible_map_of_const`, `minpoly_eq_map`, `adjoin_linearDisjoint`, `exists_prim`, `algebraic_linearDisjoint`, `isDomain_tensor`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/GeomConn.lean` (general tool): `FFCurveFin.irreducible_of_pb`, `geomConn`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/NormFF.lean` (general tool, Mathlib only): `FFCurveFin.algU`, `secAlgEquiv`, `secNorm`, `isFractionRing_ic`, `normFFEquiv`, `normFFEquiv_algebraMap`, `secNorm_val`.
+- `runs/2026-12-24T1427Z/O/ffbsd/curve/Model.lean` (general tool): `FFCurveFin.model_of_sepT`, `exists_model`, `modelBase`, `modelBase_X`, `exists_modelBase`, `modelK`.
+- Open: places of `modelBase` against readers A and C (rest of piece (v)), transport (piece (vi)); reader B's background convergence and universe.

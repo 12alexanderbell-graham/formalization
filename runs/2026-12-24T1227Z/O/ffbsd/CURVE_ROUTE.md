@@ -75,3 +75,10 @@ basis, `FieldTheory/SeparablyGenerated.lean:312`), `IsIntegralClosure.finite` (s
 **Alternative route, not taken:** constructing the curve by gluing `Spec` of the integral closures of `k[t]` and
 `k[1/t]` (Mathlib's `FunctionField.ringOfIntegers`, `Scheme.GlueData`) and proving properness by the valuative
 criterion: more pieces than the normalization, whose normality, map to ℙ¹ and LLP OpenAI's library already provides.
+
+**Status, run 2026-12-24T1427Z (appended):** (a) done (`runs/2026-12-24T1427Z/O/ffbsd/curve/SepT.lean`, `P1FF.lean`,
+`P1Const.lean`: `FFCurveFin.exists_sepT`, `ffEquiv`, `phiT_finite_sep`, `genMap_phiT_π`); (iv) done
+(`ConstAlg.lean`, `GeomConn.lean`: `isDomain_tensor`, `geomConn`, about 25 minutes, not one to two runs); (v) half done
+(`NormFF.lean`: `normFFEquiv`, the function field is `K`); assembled (`Model.lean`: **`modelBase`**, `modelK`,
+`exists_modelBase`). Open: (v) places (OpenAI's `B.V` against the readers' places along `modelK`, and `modelK` as a
+`k`-algebra map) and (vi).
