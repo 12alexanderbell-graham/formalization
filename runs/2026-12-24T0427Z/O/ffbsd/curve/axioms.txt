@@ -17,4 +17,13 @@
 'FFBSDLand.exists_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLand.ptMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDLand.coboundary_of_locallyTrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.act_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.alphaA_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.gen_onO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.EY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.EY_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.EY_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLStalk.land' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDShaB.place_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDShaB.reading_ffbsd_sha_B' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDCurveAxioms (lean exit 0)

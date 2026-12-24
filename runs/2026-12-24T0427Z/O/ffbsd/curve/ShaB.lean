@@ -1,3 +1,4 @@
+import Readings.FFBSDB
 import Closure.FFBSDLocBridge
 import Closure.FFBSDLanding
 import Closure.FFBSDCurveLocal
@@ -31,30 +32,29 @@ attribute [local instance] FFBSDLoc.fieldO FFBSDLStalk.algKO
 
 variable {D : ReaderFFBSDB.CurveData.{0}}
 
-set_option maxHeartbeats 1600000 in
-/-- **The local landing at one place.** -/
+/-- **The local landing at one place**, for any field `L` over `K` receiving reader B's `K_x` over `K`. -/
 theorem place_zero (G : AGp (Sp D.K)) (AB : ReaderFFBSDB.AbelianVariety D.K) (he : G.over = AB.X)
     (hg : (he ▸ G.overGrp : GrpObj AB.X) = AB.grp)
     (σ : ∀ x : D.Place, ReaderFFBSDB.Ksep D →ₐ[D.K] ReaderFFBSDB.Lx D x) (x : D.Place)
     (f : ReaderFFBSDB.GK D → ReaderFFBSDB.AP AB (ReaderFFBSDB.Ksep D))
     (hf : FFBSDGal.IsCocycle' (fun g => ReaderFFBSDB.galAct AB g) f)
-    (hlt : ReaderFFBSDB.LocallyTrivial D AB σ x f) :
-    (G.etPull (Sp.map (FFBSDCurve.vOf D x).loc) (Category.comp_id _)).H 1
+    (hlt : ReaderFFBSDB.LocallyTrivial D AB σ x f)
+    (L : Type) [Field L] [Algebra D.K L] (ψL : D.Kv x →+* L)
+    (hψL : ∀ c : D.K, ψL (algebraMap D.K (D.Kv x) c) = algebraMap D.K L c)
+    (φ : Sp L ⟶ Sp D.K) (hφ : φ = FFBSDArrow.f D.K L) :
+    (G.etPull φ (Category.comp_id _)).H 1
       ((FFBSDStalk.bridge (Ω := AlgebraicClosure D.K) G AB he hg).cls f hf) = 0 := by
-  -- the local field and its algebraic closure
-  let L := (FFBSDCurve.vOf D x).K
-  letI : Algebra D.K L := (FFBSDCurve.vOf D x).loc.toAlgebra
   let Ω' := AlgebraicClosure L
   let y := Edge.pt L Ω'
   let O := y.O
   -- reader B's local field into `O`
-  letI : Algebra (D.Kv x) L := (FFBSDCurve.psi x).toAlgebra
-  letI : Algebra (D.Kv x) O := ((algebraMap L O).comp (FFBSDCurve.psi x)).toAlgebra
+  letI : Algebra (D.Kv x) L := ψL.toAlgebra
+  letI : Algebra (D.Kv x) O := ((algebraMap L O).comp ψL).toAlgebra
   haveI : IsScalarTower (D.Kv x) L O := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   haveI : IsSepClosed O := (FFBSDLoc.isSepClosure_O y).sep_closed
   haveI : IsScalarTower D.K (D.Kv x) O := IsScalarTower.of_algebraMap_eq (fun c => by
-    change algebraMap L O (algebraMap D.K L c) = algebraMap L O (FFBSDCurve.psi x (algebraMap D.K (D.Kv x) c))
-    rw [FFBSDCurve.psi_algebraMap]; rfl)
+    change algebraMap L O (algebraMap D.K L c) = algebraMap L O (ψL (algebraMap D.K (D.Kv x) c))
+    rw [hψL])
   let ψ0 : ReaderFFBSDB.Lx D x →ₐ[D.Kv x] O := FFBSDLand.lift (D.Kv x) O (ReaderFFBSDB.Lx D x)
   let ψ' : ReaderFFBSDB.Lx D x →ₐ[D.K] O := ψ0.restrictScalars D.K
   obtain ⟨m', hm'⟩ := FFBSDLand.coboundary_of_locallyTrivial D AB σ x f ψ' hlt
@@ -88,9 +88,7 @@ theorem place_zero (G : AGp (Sp D.K)) (AB : ReaderFFBSDB.AbelianVariety D.K) (he
     change y.val (ψ' (σ x (FFBSDGalPt.toKsep D.K Ω ((FFBSDGalPt.toKsep D.K Ω).symm z)))) = _
     rw [AlgEquiv.apply_symm_apply]
     rfl
-  refine FFBSDLStalk.land (k := D.K) (L := L) (Ω := Ω) (Ω' := Ω') iota G AB he hg
-    (Sp.map (FFBSDCurve.vOf D x).loc)
-    (congrArg Sp.map (RingHom.algebraMap_toAlgebra (FFBSDCurve.vOf D x).loc).symm) f hf m' (fun τ => ?_)
+  refine FFBSDLStalk.land (k := D.K) (L := L) (Ω := Ω) (Ω' := Ω') iota G AB he hg φ hφ f hf m' (fun τ => ?_)
   -- the restriction of OpenAI's local automorphism to reader B's `K_x^sep`
   obtain ⟨h, hh⟩ := FFBSDLand.exists_conj (Kx := D.Kv x) (F := L) (O' := O) (Lx := ReaderFFBSDB.Lx D x)
     (FFBSDGalPt.rO L Ω' τ)
@@ -119,8 +117,8 @@ theorem reading_ffbsd_sha_B :
     (FFBSDStalk.bridge G AB he hg) S ?_
   intro f hf hlt
   refine (Base.mem_shaKer (FFBSDCurve.base D) G _).mpr fun v => ?_
-  have h := place_zero G AB he hg σ (FFBSDCurve.places D v) f hf (hlt _)
-  rw [show FFBSDCurve.vOf D (FFBSDCurve.places D v) = v from rfl] at h
-  exact h
+  letI : Algebra D.K v.K := v.loc.toAlgebra
+  exact place_zero G AB he hg σ (FFBSDCurve.places D v) f hf (hlt _) v.K (FFBSDCurve.psi (FFBSDCurve.places D v))
+    (FFBSDCurve.psi_algebraMap _) (Sp.map v.loc) rfl
 
 end FFBSDShaB
