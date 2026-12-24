@@ -143,3 +143,40 @@ theorem kappaEquiv_act (a : A.AbVar) (hℓ : (ℓ : K) ≠ 0) (σ : LocalPoly.Ga
   kappa_semi A ℓ a hℓ σ χ
 
 end FFBSDEquiv
+
+namespace FFBSDEquiv
+
+variable {K Kv : Type} [Field K] [Field Kv] [Algebra K Kv] (A : AGp (Sp K))
+
+theorem bar_stable (σ : LocalPoly.Gal Kv) :
+    (Sp.pt (algebraMap K (LocalPoly.bar K Kv))).map (LocalPoly.onBar K σ).toRingEquiv.toRingHom =
+      Sp.pt (algebraMap K (LocalPoly.bar K Kv)) := by
+  rw [Sp.pt_map]
+  exact congrArg _ (RingHom.ext (LocalPoly.onBar K σ).commutes)
+
+/-- **What `conj σ` is on `A`'s points over `bar K Kv`**: OpenAI's point map `A.map` along `σ` carries the point of
+`conj σ y` to the point of `y`; so `conj σ` is the action of `σ⁻¹` on `A(bar K Kv)` (OpenAI's `onPoints` identifies the
+rational points of the base change with `A(bar K Kv)`), and `χ ↦ χ ∘ conj σ` is the contragredient `λ ↦ λ ∘ ρ(σ)⁻¹`
+of the point action `ρ(σ) = A.map σ`. -/
+theorem cart_conj (σ : LocalPoly.Gal Kv) (y : (FFBSDKappa.G A Kv).ratPt) :
+    FFPoly.onPoints (A.cart (u K Kv)) y =
+      A.map (LocalPoly.onBar K σ).toRingEquiv.toRingHom (bar_stable σ)
+        (FFPoly.onPoints (A.cart (u K Kv)) (conj A σ y)) := by
+  have h0 : (tw A σ).pt rfl y = (FFBSDKappa.G A Kv).ratMap _ (conj A σ y) := by
+    conv_lhs => rw [← liftRat_conj A σ y]
+    exact AGp.Cart.pt_liftRat _ rfl _
+  have h1 := congrArg AGp.pt.val h0
+  rw [AGp.Cart.pt_val, AGp.val_ratMap] at h1
+  have h2 : (tw A σ).alg.hom ≫ (A.cart (u K Kv)).alg.hom = (A.cart (u K Kv)).alg.hom :=
+    AGp.Cart.twist_alg_hom _ _ _
+  apply AGp.pt.ext
+  rw [AGp.val_map]
+  change (A.cart (u K Kv)).alg.hom.pt y.val = ((A.cart (u K Kv)).alg.hom.pt (conj A σ y).val).map _
+  have h3 : (A.cart (u K Kv)).alg.hom.pt y.val =
+      (A.cart (u K Kv)).alg.hom.pt ((tw A σ).alg.hom.pt y.val) := by
+    rw [← Scheme.pt.pt_comp, h2]
+  rw [h3, h1, Scheme.pt.pt_map]
+  congr 1
+  simp [sg]
+
+end FFBSDEquiv
