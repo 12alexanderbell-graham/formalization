@@ -4,6 +4,8 @@ import Closure.FFCurveModelPlaces
 import Closure.FFBSDCurveA
 import Closure.FFBSDCurveDataA
 import Closure.FFBSDTransA
+import Closure.FFCurveValMap
+import Closure.FFBSDLocalA
 #print axioms FFCurveFin.ne_zero_of_val_ne_zero
 #print axioms FFCurveFin.lt_one_of_le
 #print axioms FFCurveFin.eq_one_of_le
@@ -79,3 +81,27 @@ import Closure.FFBSDTransA
 #print axioms FFBSDTransA.galPts_eq
 #print axioms FFBSDTransA.galAct_eq
 #print axioms FFBSDTransA.globalEquiv_gal
+#print axioms FFCurveFin.uniformContinuous_map
+#print axioms FFCurveFin.completionEquiv
+#print axioms FFCurveFin.completionEquiv_coe
+#print axioms FFBSDLocalA.placeOfX
+#print axioms FFBSDLocalA.placeEquivK
+#print axioms FFBSDLocalA.placeEquivK_apply
+#print axioms FFBSDLocalA.placeOfX_val
+#print axioms FFBSDLocalA.complK
+#print axioms FFBSDLocalA.complK_toKv
+#print axioms FFBSDLocalA.kvsEquiv
+#print axioms FFBSDLocalA.galvEquiv
+#print axioms FFBSDLocalA.galvEquiv_apply
+#print axioms FFBSDLocalA.eD
+#print axioms FFBSDLocalA.phiL
+#print axioms FFBSDLocalA.kvsEquiv_alg
+#print axioms FFBSDLocalA.phiL_comp
+#print axioms FFBSDLocalA.localEquiv
+#print axioms FFBSDLocalA.localEquiv_apply
+#print axioms FFBSDLocalA.galLoc_eq
+#print axioms FFBSDLocalA.galActL_eq
+#print axioms FFBSDLocalA.localEquiv_gal
+#print axioms FFBSDLocalA.sigmaOf
+#print axioms FFBSDLocalA.sigmaOf_ks
+#print axioms FFBSDLocalA.locPush_eq
