@@ -107,3 +107,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T0627Z/O/ffbsd/analytic/Half.lean` | Order and leading term at `s = 1` do not depend on the half-plane (run 2026-12-24T0627Z) | FFBSDHalf |
 | `runs/2026-12-24T0827Z/O/ffbsd/equiv/KummerSemi.lean` | O176 FunctionFieldBSD: a Kummer map `Dual V_ℓ → H¹` natural for EVERY scheme map compatible with `[n]` and translations | FFBSDKummerSemi |
 | `runs/2026-12-24T0827Z/O/ffbsd/equiv/LocalRev.lean` | O176 FunctionFieldBSD: OpenAI's normalized local polynomial is reader B's `charpoly.reverse` at `T/q` | FFBSDLocalRev |
+| `runs/2026-12-24T1027Z/O/ffbsd/compl/ComplSurj.lean` | Mathlib's `v`-adic completion's integers ARE the algebraic adic completion (general tool, Mathlib only) | FFBSDComplSurj |
+| `runs/2026-12-24T1027Z/O/ffbsd/residue/Residue.lean` | Reader B's inertia and geometric Frobenius ARE OpenAI's | FFBSDResidue |
+| `runs/2026-12-24T1027Z/O/ffbsd/tate/TateUnique.lean` | A `ℚ_ℓ`-space spanned by an injective lattice image of a group is unique (general tool, Mathlib only) | FFBSDTateData, FFBSDTateUnique |
