@@ -1072,3 +1072,12 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `GalGen.lean` (general tool): `jOf`, `liftLoc_gen`, `gen_surj`, `gen_injective`. `GalDec.lean` (general tool, Mathlib only): `R`, `eR`, `toK`, `dec`, `dec_spec`, `dec_continuous`. `GalArrow.lean` (general tool): `pi`, `push_gen_comp`, `act_pull`, `piEquiv`, `hY`, `hY_equivariant`, `arrow`, `arrow_app`.
 - `GalLoc.lean` (general tool): `arrow_ext_y`, `alphaA`, `alphaA_equivariant`, `resC`, `alphaE`, `bArr`, `idC`, `cArr`, `hf`, `hg`, `H1_cls1`, `H1_cls1_eq_zero`.
 - Open (P4-i curve link, P4-ii local stalk bridge, P4-iii local coboundary): `runs/2026-12-24T0227Z/O/ffbsd/ROUTE.md`.
+
+## O176 FunctionFieldBSD: reader B's Ш closed at universe 0 (run 2026-12-24T0427Z)
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/CurveBase.lean` (general tool): `isProjective_of_isProper_of_isQuasiProjective`, `geometricallyConnected_of_geometricallyIntegral`, `str_isProjective`, `base`, `base_K`, `places`, `base_O`.
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/Compl.lean` (general tool, Mathlib only): `ofR`, `exists_approx`, `approx_unique`, `apx`, `lev`, `lev_compat`, `theta`, `theta_ofR`, `theta_injective`.
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/CurveLocal.lean`: `vOf`, `thetaA`, `castO`, `thetaB`, `thetaB_injective`, `psi`, `psi_algebraMap`.
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/Landing.lean` (general tool): `FFBSDLand.lift`, `exists_conj`, `specMap_comp`, `ptMap_comp`, `ptMap_congr`, `coboundary_of_locallyTrivial`.
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/LocStalk.lean`, `LocBridge.lean` (general tools): `FFBSDLStalk.act_val`, `jO`, `val_jO`, `uPull`, `ofHom_uPull`, `alphaA_val`, `gen_onO`, `algKO`, `jOk`, `J`, `val_J`, `sY`, `phiY`, `psiY`, `EY`, `EY_alpha`, `EY_rho`, `land`.
+- `runs/2026-12-24T0427Z/O/ffbsd/curve/ShaB.lean`: `FFBSDShaB.place_zero`, **`reading_ffbsd_sha_B`** (reader B's `reading_ffbsd_sha` at universe 0 from `TheoremA.functionBSD`).
+- Open: universe; readers A and C; rank and leading term (`runs/2026-12-24T0427Z/O/ffbsd/ROUTE.md`).

@@ -99,3 +99,8 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T0227Z/O/ffbsd/sha/GalRes.lean` | `Gal(Ω/K) ≃ Gal(L/K)` for any separable closure `L` embedded in an algebraic closure `Ω`, continuously | FFBSDGalRes |
 | `runs/2026-12-24T0227Z/O/ffbsd/sha/GalStalk.lean` | P3c: OpenAI's stalk at `pt K Ω` against reader B's `A(K^sep)`, and the bridge `FFBSDGal.Bridge` | FFBSDStalk |
 | `runs/2026-12-24T0227Z/O/ffbsd/sha/LocSep.lean` | OpenAI's strict localization at a geometric point of `Spec K` is a separable closure of `K` | FFBSDLoc |
+| `runs/2026-12-24T0427Z/O/ffbsd/curve/Compl.lean` | The topological completion of a Dedekind domain's fraction field at a height-one prime maps into the algebraic | FFBSDCompl |
+| `runs/2026-12-24T0427Z/O/ffbsd/curve/CurveBase.lean` | The curve link, part (a): reader B's `CurveData` is an OpenAI `Base` | FFBSDCurve |
+| `runs/2026-12-24T0427Z/O/ffbsd/curve/Landing.lean` | P4-iii, reader side: reader B's local triviality as a coboundary in any separably closed field over `K_x` | FFBSDLand |
+| `runs/2026-12-24T0427Z/O/ffbsd/curve/LocBridge.lean` | P4-ii: OpenAI's local stalk is reader B's `A(O_y)`, and the local landing in OpenAI's `H¹` | FFBSDLStalk |
+| `runs/2026-12-24T0427Z/O/ffbsd/curve/LocStalk.lean` | P4-ii: OpenAI's restriction of stalks along `Spec L → Spec k`, as a ring map of strict localizations | FFBSDLStalk |

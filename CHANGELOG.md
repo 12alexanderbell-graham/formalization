@@ -2178,3 +2178,9 @@
 - CI read by job ID: run 2227Z's coverage-only 51464585236 job 159038534473: `UNIVERSE-SPECIALIZED TateBSurface.closure_B_integral`/`_rational`, `COVERAGE 0/2` (expected failure of an incomplete line); 51478651845 still running.
 - Annex LIV: `scripts/external/ilean_decls.py` (every declaration of a build by name with module and line, from the `.ilean` files, 3 s on 3,612 modules); PROMPT working note; oldest note to PROMPT_NOTES.md; EXTERNAL_BLOCKERS line of the Ш link updated; TOOLS.md regenerated.
 - Correction: a commit removed this run's probe file; the next commit restored it.
+
+## Run 2026-12-24T0427Z
+- Lock holder from 04:35Z. Target O, O176 FunctionFieldBSD (`runs/2026-12-24T0427Z/O/ffbsd/`): P4-i curve link (`curve/CurveBase.lean` `base`; `curve/Compl.lean` `theta`; `curve/CurveLocal.lean` `psi`), P4-iii reader side (`curve/Landing.lean`), P4-ii OpenAI side (`curve/LocStalk.lean`, `curve/LocBridge.lean` `EY`, `land`), assembly `curve/ShaB.lean` **`FFBSDShaB.reading_ffbsd_sha_B`**: reader B's Ш claim from `TheoremA.functionBSD`, universe 0, standard axioms (28 declarations); local coverage UNIVERSE-SPECIALIZED.
+- Manifest line O-ffbsd-b extended with the eight modules; coverage-only 51518183349 dispatched at 172cfb83.
+- CI read by job ID: run 0027Z's coverage-only 51478651845 job 159085818280: `COVERAGE 0/3`, axioms 0 non-standard (expected failure of an incomplete line); judge 51479668365 success; 51499885691 and judge 51500536965 running.
+- Annex LIV: run 0227Z's `ilean_decls.py` experiment evaluated positive; PROMPT working note (a closure step about local objects: the field as a theorem parameter, not `let`-bound locals; the `whnf` timeout it removed); oldest note to PROMPT_NOTES.md; EXTERNAL_BLOCKERS line of the Ш link: FIXED for reader B at universe 0; TOOLS.md regenerated.
