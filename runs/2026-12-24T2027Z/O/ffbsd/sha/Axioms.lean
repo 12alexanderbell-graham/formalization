@@ -1,0 +1,20 @@
+import Closure.FFBSDShaT4
+#print axioms FFBSDShaT4.appR
+#print axioms FFBSDShaT4.appR_eq
+#print axioms FFBSDShaT4.subR
+#print axioms FFBSDShaT4.subR_eq
+#print axioms FFBSDShaT4.cocG
+#print axioms FFBSDShaT4.cocG_apply
+#print axioms FFBSDShaT4.isCocycle_cocG
+#print axioms FFBSDShaT4.cob_cocG
+#print axioms FFBSDShaT4.cob_of_cocG
+#print axioms FFBSDShaT4.sigE
+#print axioms FFBSDShaT4.sigE_apply
+#print axioms FFBSDShaT4.cocB
+#print axioms FFBSDShaT4.cocB_apply
+#print axioms FFBSDShaT4.isCocycle_cocB
+#print axioms FFBSDShaT4.locTriv_cocB
+#print axioms FFBSDShaT4.shaMap
+#print axioms FFBSDShaT4.eqvGen_rel
+#print axioms FFBSDShaT4.shaMap_injective
+#print axioms FFBSDShaT4.finite_sha_of
