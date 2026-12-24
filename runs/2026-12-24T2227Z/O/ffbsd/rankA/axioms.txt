@@ -37,3 +37,8 @@
 'FFBSDGalA.sigmaG_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGalA.over_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGalA.h1Loc_gal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDRestrictA.exists_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDInvA.fixed_iff' depends on axioms: [propext, Quot.sound]
+'FFBSDInvA.mem_inertiaInv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDInvA.mem_inv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDInvA.inertiaInv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

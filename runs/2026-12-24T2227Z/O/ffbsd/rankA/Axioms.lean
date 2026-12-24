@@ -1,6 +1,7 @@
 import Closure.FFBSDRankSplitA
 import Closure.FFBSDResidueModelA
 import Closure.FFBSDGalA
+import Closure.FFBSDInvA
 #print axioms FFBSDRankSplitA.meromorphicOn_ratFn
 #print axioms FFBSDRankSplitA.rank_iff_A
 #print axioms FFBSDRankSplitA.card_ne_zero
@@ -40,3 +41,8 @@ import Closure.FFBSDGalA
 #print axioms FFBSDGalA.sigmaG_rel
 #print axioms FFBSDGalA.over_inv
 #print axioms FFBSDGalA.h1Loc_gal
+#print axioms FFBSDRestrictA.exists_over
+#print axioms FFBSDInvA.fixed_iff
+#print axioms FFBSDInvA.mem_inertiaInv_iff
+#print axioms FFBSDInvA.mem_inv_iff
+#print axioms FFBSDInvA.inertiaInv_iff
