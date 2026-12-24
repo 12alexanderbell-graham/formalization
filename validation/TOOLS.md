@@ -104,3 +104,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T0427Z/O/ffbsd/curve/Landing.lean` | P4-iii, reader side: reader B's local triviality as a coboundary in any separably closed field over `K_x` | FFBSDLand |
 | `runs/2026-12-24T0427Z/O/ffbsd/curve/LocBridge.lean` | P4-ii: OpenAI's local stalk is reader B's `A(O_y)`, and the local landing in OpenAI's `H¹` | FFBSDLStalk |
 | `runs/2026-12-24T0427Z/O/ffbsd/curve/LocStalk.lean` | P4-ii: OpenAI's restriction of stalks along `Spec L → Spec k`, as a ring map of strict localizations | FFBSDLStalk |
+| `runs/2026-12-24T0627Z/O/ffbsd/analytic/Half.lean` | Order and leading term at `s = 1` do not depend on the half-plane (run 2026-12-24T0627Z) | FFBSDHalf |

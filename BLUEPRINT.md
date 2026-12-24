@@ -1081,3 +1081,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T0427Z/O/ffbsd/curve/LocStalk.lean`, `LocBridge.lean` (general tools): `FFBSDLStalk.act_val`, `jO`, `val_jO`, `uPull`, `ofHom_uPull`, `alphaA_val`, `gen_onO`, `algKO`, `jOk`, `J`, `val_J`, `sY`, `phiY`, `psiY`, `EY`, `EY_alpha`, `EY_rho`, `land`.
 - `runs/2026-12-24T0427Z/O/ffbsd/curve/ShaB.lean`: `FFBSDShaB.place_zero`, **`reading_ffbsd_sha_B`** (reader B's `reading_ffbsd_sha` at universe 0 from `TheoremA.functionBSD`).
 - Open: universe; readers A and C; rank and leading term (`runs/2026-12-24T0427Z/O/ffbsd/ROUTE.md`).
+
+## O176 FunctionFieldBSD: analytic link and Kummer comparison (run 2026-12-24T0627Z)
+- `runs/2026-12-24T0627Z/O/ffbsd/analytic/Half.lean` (general tool, Mathlib only): `FFBSDHalf.eventuallyEq_of_eqOn_open`, `order_eq_of_leading`, `halfPlane_open`, `halfPlane_nonempty`, `transfer`, `meromorphicOn_ratExp`.
+- `runs/2026-12-24T0627Z/O/ffbsd/analytic/LRank.lean`: `FFBSDLRank.euler`, `lValue_meromorphic`, `lValue_eq_euler`, `order_and_leading`, `exists_continuation`.
+- `runs/2026-12-24T0627Z/O/ffbsd/analytic/RankSplit.lean`: `FFBSDRankSplit.rank_iff`.
+- `runs/2026-12-24T0627Z/O/ffbsd/analytic/Kappa.lean`: `FFBSDKappa.G`, `geom_eq`, `nonzero`, `kappa`, `root_eq`, `finrank_eq`, `kappa_bijective`.
