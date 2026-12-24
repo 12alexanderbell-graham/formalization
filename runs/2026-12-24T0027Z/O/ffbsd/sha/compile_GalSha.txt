@@ -1,0 +1,11 @@
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalSha.lean:49:0: warning: automatically included section variable(s) unused in theorem `FFBSDGal.Bridge.e_symm_act`:
+  [Algebra.IsAlgebraic k Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra.IsAlgebraic k Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/claude-0/-home-claude-formalization/b92620b7-080c-527e-8c56-7e5b076b742b/scratchpad/pinS/Closure/FFBSDGalSha.lean:59:4: warning: Unused tactic linter: `change
+  b.e.symm (f (b.r (σ * τ))) = b.e.symm (f (b.r σ)) + rho A σ (b.e.symm (f (b.r τ)))` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+OK Closure.FFBSDGalSha (lean exit 0)

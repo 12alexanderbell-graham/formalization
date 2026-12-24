@@ -7,4 +7,17 @@
 'FFBSDGal.cls_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGal.cls1_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGal.cls1_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDGal.Bridge.cls_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDGal.finite_quot_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDGal.readerB_sha_finite_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FFBSDGal.readerB_sha_finite_of_bridge : ∀ {Ω : Type} [inst : Field Ω] [inst_1 : IsAlgClosed Ω]
+  (D : ReaderFFBSDB.CurveData) (AB : ReaderFFBSDB.AbelianVariety D.K)
+  (σ : (x : D.Place) → ReaderFFBSDB.Ksep D →ₐ[D.K] ReaderFFBSDB.Lx D x) [inst_2 : Algebra D.K Ω]
+  [inst_3 : Algebra.IsAlgebraic D.K Ω]
+  (A : OAI.NumberTheory.Transcendence.AbSh (OAI.NumberTheory.Transcendence.MumfordTate.H.AJ.Edge.site D.K))
+  (b : FFBSDGal.Bridge Ω A fun g => ReaderFFBSDB.galAct AB g) (S : AddSubgroup ↑(A.H 1)) [Finite ↥S],
+  (∀ (f : Gal(ReaderFFBSDB.Ksep D/D.K) → ReaderFFBSDB.AP AB (ReaderFFBSDB.Ksep D))
+      (hf : FFBSDGal.IsCocycle' (fun g => ReaderFFBSDB.galAct AB g) f),
+      (∀ (x : D.Place), ReaderFFBSDB.LocallyTrivial D AB σ x f) → b.cls f hf ∈ S) →
+    Finite (ReaderFFBSDB.Sha D AB σ)
 OK FFBSDAxioms (lean exit 0)
