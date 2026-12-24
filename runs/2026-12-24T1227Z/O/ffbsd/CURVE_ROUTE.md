@@ -37,7 +37,15 @@ basis, `FieldTheory/SeparablyGenerated.lean:312`), `IsIntegralClosure.finite` (s
 1. **(i) done this run**: `FFCurveFin.finite_of_sep` (`curve/SepFinite.lean`, Mathlib only): an integral `A`-algebra
    with an injective map into a finite separable extension of `Frac A` is module-finite (`A` noetherian, integrally
    closed). This is `finite_aux` without `CharZero`.
-2. **(ii)** finiteness of `fromNormalization` for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
+2. **(ii)** finiteness of `fromNormalization`. **(ii-a) done this run** (`curve/NormFin.lean`, Mathlib only):
+   `FFCurveFin.isFinite_fromNormalization` (finite as soon as, on every affine `U`, the integral closure of `Γ(Y, U)`
+   in `Γ(X, f⁻¹ U)` is a finite module; from Mathlib's `fromNormalization_app`, `normalizationObjIso`),
+   `finite_integralClosure` (separable case), `finite_integralClosure_of_subsingleton` (empty preimage). **(ii-b),
+   next:** for `f : Spec K ⟶ Y` through the generic point of an integral `Y` whose affine sections are noetherian and
+   integrally closed, identify `Γ(Spec K, f⁻¹ U)` (`= Γ(Spec K, ⊤)` for nonempty `U`) with `K` over `Γ(Y, U)` through
+   the function field (`Scheme.Hom.germ_stalkMap`, `functionField_isFractionRing_of_isAffineOpen`); for ℙ¹ the
+   integral closedness of every affine `Γ` from smoothness (OpenAI's `normal_stalk_of_smooth`, then
+   `IsIntegrallyClosed.of_localization_maximal`). The original plan for (ii): for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
    `IsFinite` on the two standard affine charts of ℙ¹ (`HasAffineProperty.of_openCover`), each `Γ = k[t]` or `k[1/t]`
    noetherian and integrally closed with fraction field `k(t)`, `K/k(t)` finite separable; sections of the
    normalization are integral over the chart ring and inject into `K` (rebuilt `injective_app`, `isField_sections`);

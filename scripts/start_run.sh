@@ -40,6 +40,12 @@ sed -n '/^## Exact next step/,/^## /p' STATE.md | sed '1d;/^## /d' | cut -c1-400
 lu="$(grep -m1 -o '^Last updated: [0-9-]*, run 20[0-9-]*T[0-9]*Z' STATE.md | grep -o '20[0-9-]*T[0-9]*Z' || true)"
 ns="$(sed -n '/^## Exact next step/,/^## /p' STATE.md | grep -m1 -io 'run 20[0-9-]*T[0-9]*Z' | grep -o '20[0-9-]*T[0-9]*Z' || true)"
 if [ -n "$lu" ] && [ "$ns" != "$lu" ]; then echo "WARNING: the exact-next-step section names run ${ns:-none}, the last update is run $lu: the section may be stale"; fi
+# Run 2026-12-24T1227Z (annex LIV): run 1027Z's step planned closing a reading claim (FunctionFieldBSD reader B's leading
+# term) that run 0827Z's referee had judged FALSE AS STATED; the verdict sat in a REFEREE.md nobody reopened. Print the
+# non-FAITHFUL referee verdicts of every family the next step names (`O/<family>/`), before any closure is planned.
+echo "== referee verdicts other than FAITHFUL, for the families the next step names (never plan a closure of these claims)"
+fams="$(sed -n '/^## Exact next step/,/^## /p' STATE.md | grep -o 'O/[a-z0-9]*/' | sed 's|O/||; s|/||' | sort -u | tr '\n' ' ' || true)"
+[ -n "$fams" ] && python3 scripts/external/referee_verdicts.py $fams || echo "(no O/<family>/ path in the next step)"
 
 echo "== LOCK (48.4)"
 if [ -f LOCK ]; then cat LOCK; else echo "no LOCK"; fi
