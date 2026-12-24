@@ -51,7 +51,10 @@ Pieces (hardest last):
   B's `LocallyTrivial`, with its embeddings `σ_v : K^sep → K_v^sep` and decomposition groups) has its class in
   `B.shaKer A`, i.e. `B.resH1 A v (b.cls f hf) = 0`: `ShortExact.conn_arrow` along `Sp K_v → Sp K` (`Base.resH1` is
   `(A.etPull _ _).H 1`) turns it into the class of the pulled-back extension on `EtSite (Sp K_v)`, then
-  `cls1_eq_zero_iff` at `K_v` with the bridge of `K_v`.
+  `cls1_eq_zero_iff` at `K_v` with the bridge of `K_v`. `conn_arrow` needs Arrows of the extension sequence over
+  `EtSite.map (Sp K_v → Sp K)`: look first at OpenAI's pullback of sheaves along a `Geom` (`Geom.isPull_pullCxArrow`,
+  `Arrow.pullSheets`, used in `MumfordTate/H/AJ/DirectImage.lean` and `Galois.lean`'s `eq_arrow_iff`, `compat_iff`),
+  whose stalks are the stalks at the image point, so the pulled-back sequence is short exact pointwise.
 - **(P5) DONE this run as a scaffold** (`GalSha.lean`: `finite_quot_of_bridge`, `readerB_sha_finite_of_bridge`):
   given P3 and P4, `Finite (ReaderFFBSDB.Sha D A σ)` from `Finite (B.Sha A)` (`TheoremA.bsd`); applying `TheoremA` to
   reader B's data also needs the curve link (LIBRARY piece 4: reader B's `CurveData` against OpenAI's `Base`).

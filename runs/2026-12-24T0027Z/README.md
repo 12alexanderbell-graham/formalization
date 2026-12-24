@@ -99,6 +99,10 @@ CI's goal guard failed after the push (judge 51476394688, job 159078005769: "PRO
 guard's message. The note was moved into the notes list in the next commit (6de38913; its judge 51476951396: goal
 guard success).
 
+Evaluation of earlier experiments (STATE step 6): (a) run 2227Z's `mathlib_concept.py` change: this run filed no
+"Mathlib lacks" claim; the tool's BEST line was read for the P3a sizing (`Etale IsSeparable`: `FormallyEtale.of_isSeparable`
+first; `IsSepClosure equiv`: no BEST line, the class itself found in the file list), no change needed.
+
 ## Next
 
 STATE step 1 (P3, P4 of `O/ffbsd/ROUTE.md`).
