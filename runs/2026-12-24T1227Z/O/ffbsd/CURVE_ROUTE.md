@@ -40,12 +40,15 @@ basis, `FieldTheory/SeparablyGenerated.lean:312`), `IsIntegralClosure.finite` (s
 2. **(ii)** finiteness of `fromNormalization`. **(ii-a) done this run** (`curve/NormFin.lean`, Mathlib only):
    `FFCurveFin.isFinite_fromNormalization` (finite as soon as, on every affine `U`, the integral closure of `Γ(Y, U)`
    in `Γ(X, f⁻¹ U)` is a finite module; from Mathlib's `fromNormalization_app`, `normalizationObjIso`),
-   `finite_integralClosure` (separable case), `finite_integralClosure_of_subsingleton` (empty preimage). **(ii-b),
-   next:** for `f : Spec K ⟶ Y` through the generic point of an integral `Y` whose affine sections are noetherian and
+   `finite_integralClosure` (separable case), `finite_integralClosure_of_subsingleton` (empty preimage). **(ii-b) done this run** (`curve/NormGen.lean`): **`FFCurveFin.isFinite_genMap`**: for
+   any integral `Y` whose nonempty affine sections are noetherian and integrally closed, `φ : K(Y) → K` finite
+   separable and `genMap φ : Spec K ⟶ Y` through the generic point, `(genMap φ).fromNormalization` is finite, any
+   characteristic (`app_secIso`: the sections over the preimage are `K`, compatibly with the germ). Done as planned:
+   for `f : Spec K ⟶ Y` through the generic point of an integral `Y` whose affine sections are noetherian and
    integrally closed, identify `Γ(Spec K, f⁻¹ U)` (`= Γ(Spec K, ⊤)` for nonempty `U`) with `K` over `Γ(Y, U)` through
    the function field (`Scheme.Hom.germ_stalkMap`, `functionField_isFractionRing_of_isAffineOpen`); for ℙ¹ the
    integral closedness of every affine `Γ` from smoothness (OpenAI's `normal_stalk_of_smooth`, then
-   `IsIntegrallyClosed.of_localization_maximal`). The original plan for (ii): for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
+   `IsIntegrallyClosed.of_localization_maximal`) is what remains to apply it to ℙ¹ (**next**). The original plan for (ii): for `f : Sp K ⟶ ℙ¹_k` given by a separating `t`: check
    `IsFinite` on the two standard affine charts of ℙ¹ (`HasAffineProperty.of_openCover`), each `Γ = k[t]` or `k[1/t]`
    noetherian and integrally closed with fraction field `k(t)`, `K/k(t)` finite separable; sections of the
    normalization are integral over the chart ring and inject into `K` (rebuilt `injective_app`, `isField_sections`);
