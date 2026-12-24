@@ -1,0 +1,6 @@
+'FFBSDHalf.eventuallyEq_of_eqOn_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.order_eq_of_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.meromorphicOn_ratExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.halfPlane_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.halfPlane_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

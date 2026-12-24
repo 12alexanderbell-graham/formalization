@@ -1,0 +1,9 @@
+'FFBSDHalf.eventuallyEq_of_eqOn_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.order_eq_of_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDHalf.meromorphicOn_ratExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLRank.lValue_meromorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLRank.lValue_eq_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLRank.order_and_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLRank.exists_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.FFBSDLRankAx (lean exit 0)
