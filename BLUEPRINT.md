@@ -1149,3 +1149,12 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-24T2027Z/O/ffbsd/sha/ShaT4.lean` (general tool): `FFBSDShaT4.appR`, `appR_eq`, `subR`, `subR_eq`, `cocG`, `cocG_apply`, `isCocycle_cocG`, `cob_cocG`, `cob_of_cocG`, `sigE`, `sigE_apply`, `cocB`, `cocB_apply`, `isCocycle_cocB`, `locTriv_cocB`, `shaMap`, `eqvGen_rel`, `shaMap_injective`, `finite_sha_of`.
 - `runs/2026-12-24T2027Z/O/ffbsd/sha/ShaA.lean`: `FFBSDShaA.reading_ffbsd_sha_A` (reader A's Ш claim, universe 0; UNIVERSE-SPECIALIZED).
 - Open: universe of readers A and B; readers A's and C's rank; reader A's leading; reader B's background convergence.
+
+## O176 FunctionFieldBSD: reader A's rank route, pieces (a1)-(a6) and the place-by-place half of (a7) (run 2026-12-24T2227Z)
+- `runs/2026-12-24T2227Z/O/ffbsd/rankA/RANK_A_ROUTE.md`: the route (written before Lean, sized from the build's declarations).
+- `RankSplitA.lean` (general tool, Mathlib only): `FFBSDRankSplitA.meromorphicOn_ratFn`, `rank_iff_A`, `card_ne_zero`.
+- `TateQZ.lean` (general tool): `FFBSDTateQZ.π`, `gen`, `gen_spans`, `zsmul_gen_dvd`, `smul_gen`, `exists_decomp`, `toTate`, `ofTate`, `equiv`, `equiv_smul`, `readerA_smul`, `tateEquivA`.
+- `ResidueA.lean` (general tool): `FFBSDResidueA.aeval_map`, `int_iff`, `max_iff`, `inertia_iff`, `frob_iff`; `ResidueModelA.lean`: `FFBSDResidueModelA.completionEquiv_le_one_iff`, `complK_le_one_iff`, `vsEquiv`, `card_eq`, `inertia_iff_model`, `frob_iff_model`.
+- `H1A.lean` (general tool): `FFBSDH1A.tmLin`, `dualEquiv`, `dualEquiv_toRat`, `ptsG`, `globTate`, `h1Glob`, `h1Loc`, `finiteDimensional_h1`; `GalA.lean`: `FFBSDGalA.ptEquiv_symm_galAct`, `ptsG_gal`, `globTate_gal`, `h1Glob_gal`, `sigmaG_rel`, `over_inv`, `h1Loc_gal`.
+- `RestrictA.lean` (general tool, Mathlib only): `FFBSDRestrictA.exists_over`; `InvA.lean`: `FFBSDInvA.fixed_iff`, `mem_inertiaInv_iff`, `mem_inv_iff`, `inertiaInv_iff`; `LocalPolyA.lean`: `FFBSDLocalPolyA.localPolyQl_eq`.
+- Open: (a7) global half (STATE next step 2); reader A's convergence part (background) and universe; readers A's leading, C's rank.

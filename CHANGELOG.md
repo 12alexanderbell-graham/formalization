@@ -2234,3 +2234,9 @@
 - Bisection of run 1827Z's `drafts/KsepK.lean` and of (t4): the kernel cost is reduction under projections against proof constants, spellings and instance paths (README, Work 1-2).
 - Manifest line O-ffbsd-b extended with `Closure.FFBSDShaT4`, `Closure.FFBSDShaA`; coverage-only 51668668738 cancelled for 51669449773 (642aff1c).
 - Annex LIV: PROMPT working note (kernel mechanism, six remedies); `scripts/external/term_diff.lean` prints differing proofs (`PROOFDIFF`); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
+
+## Run 2026-12-24T2227Z
+- Lock holder from 22:33Z. CI by job ID: coverage-only 51669449773 `COVERAGE 0/6` with readers A's and B's Ш UNIVERSE-SPECIALIZED, every module standard axioms, as expected; judge 51639518238 green (`work` included); judge 51657613412 `work` cancelled, rest green; judge 51670287438 `work` running.
+- Target O, O176 FunctionFieldBSD (`runs/2026-12-24T2227Z/O/ffbsd/rankA/`): `RANK_A_ROUTE.md`; `RankSplitA.lean`, `TateQZ.lean`, `ResidueA.lean`, `ResidueModelA.lean`, `H1A.lean`, `GalA.lean`, `RestrictA.lean`, `InvA.lean`, `LocalPolyA.lean` (**`FFBSDLocalPolyA.localPolyQl_eq`**: reader A's local factors are reader B's at every place); 45 declarations, standard axioms.
+- Manifest line O-ffbsd-b extended with the nine `rankA` modules; coverage-only 51686072885 (first eight) and a final dispatch at the records commit.
+- Annex LIV: PROMPT working note (Galois compatibilities over a variable abelian variety; `rw` under a `TateData` field type costs `whnf`, rewrite in `T`-free hypotheses); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registrations, TOOLS.md regenerated.

@@ -2,6 +2,7 @@ import Closure.FFBSDRankSplitA
 import Closure.FFBSDResidueModelA
 import Closure.FFBSDGalA
 import Closure.FFBSDInvA
+import Closure.FFBSDLocalPolyA
 #print axioms FFBSDRankSplitA.meromorphicOn_ratFn
 #print axioms FFBSDRankSplitA.rank_iff_A
 #print axioms FFBSDRankSplitA.card_ne_zero
@@ -46,3 +47,4 @@ import Closure.FFBSDInvA
 #print axioms FFBSDInvA.mem_inertiaInv_iff
 #print axioms FFBSDInvA.mem_inv_iff
 #print axioms FFBSDInvA.inertiaInv_iff
+#print axioms FFBSDLocalPolyA.localPolyQl_eq

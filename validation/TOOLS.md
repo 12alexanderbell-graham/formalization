@@ -132,3 +132,9 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T1627Z/O/ffbsd/trans/ValMap.lean` | A valuation-preserving ring map of valued rings is uniformly continuous (general tool, Mathlib only) | FFCurveFin |
 | `runs/2026-12-24T1827Z/O/ffbsd/sha/ShaGen.lean` | Reader A's local points and restrictions as reader B's, over ANY reader-B curve (row O176, general tool) | FFBSDShaGen |
 | `runs/2026-12-24T2027Z/O/ffbsd/sha/ShaT4.lean` | Reader A's Ш injects into reader B's Ш, over ANY reader-B curve; kernel-cheap `appR`, `subR` (row O176, piece (t4), general tool) | FFBSDShaT4 |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/H1A.lean` | Hom_Zl(M, Q_l) = Dual(Q_l ⊗ T) for M ≅ TateModule (dualEquiv); reader A's H1 as reader B's local H1 (row O176, general tool) | FFBSDH1A |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/RankSplitA.lean` | Reader A's rational-continuation rank conclusion = order part from some half-plane + convergence part, any L (row O176, general tool, Mathlib only) | FFBSDRankSplitA |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/ResidueA.lean` | Reader A's integrality, inertia and geometric Frobenius on K_v^sep are reader B's on L_x, over ANY reader-B curve (row O176, general tool) | FFBSDResidueA |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/ResidueModelA.lean` | A ring isomorphism of completions along a valuation-preserving isomorphism preserves valuation <= 1 (row O176, general tool) | FFBSDResidueModelA |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/RestrictA.lean` | Every local Galois element restricts to a global one along an embedding K^sep -> K_v^sep over K (row O176, general tool, Mathlib only) | FFBSDRestrictA |
+| `runs/2026-12-24T2227Z/O/ffbsd/rankA/TateQZ.lean` | Hom(Q_l/Z_l, M) is OpenAI's TateModule M l, Z_l-linearly, for any abelian group M; reader A's T_l A (row O176, general tool) | FFBSDTateQZ |
