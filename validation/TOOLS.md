@@ -92,3 +92,10 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T0027Z/O/ffbsd/sha/GalExt.lean` | Galois 1-cocycles to OpenAI's étale `H¹(Spec k, A)`: for continuous cocycles `φ : N →+ (Gal(Ω/k) → M)` on the stalk of any abelian sheaf `A`, the extension `0 → | FFBSDGal |
 | `runs/2026-12-24T0027Z/O/ffbsd/sha/GalRealize.lean` | Every discrete continuous `Gal(Ω/k)`-module is the stalk at `pt k Ω` of an abelian sheaf on OpenAI's `EtSite (Sp k)`, equivariantly, in ANY characteristic (`rea | FFBSDGal, `Edge.Gen`) |
 | `runs/2026-12-24T0027Z/O/ffbsd/sha/GalSha.lean` | Finiteness transfer from OpenAI's étale H¹ to a reader's Galois-cocycle quotient: given a `Bridge` (continuous `Gal(Ω/k) ≃* G'` and a stalk iso intertwining Ope | FFBSDGal |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalArrow.lean` | Arrows of sheaves along `Spec L → Spec k` from equivariant maps at the base points | FFBSDArrow |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalDec.lean` | The decomposition map `Gal(Ω'/L) → Gal(Ω/k)` along an embedding `ι : Ω → Ω'`, continuous | FFBSDDec |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalGen.lean` | Every self-generization of OpenAI's geometric point `pt K Ω` is a Galois element | FFBSDGen |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalLoc.lean` | Restriction of Galois classes along `Spec L → Spec k` in OpenAI's étale cohomology | FFBSDLocal |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalRes.lean` | `Gal(Ω/K) ≃ Gal(L/K)` for any separable closure `L` embedded in an algebraic closure `Ω`, continuously | FFBSDGalRes |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/GalStalk.lean` | P3c: OpenAI's stalk at `pt K Ω` against reader B's `A(K^sep)`, and the bridge `FFBSDGal.Bridge` | FFBSDStalk |
+| `runs/2026-12-24T0227Z/O/ffbsd/sha/LocSep.lean` | OpenAI's strict localization at a geometric point of `Spec K` is a separable closure of `K` | FFBSDLoc |

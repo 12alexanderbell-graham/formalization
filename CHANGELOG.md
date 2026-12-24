@@ -2171,3 +2171,10 @@
 - CI read by job ID: judge 51465660022 of run 2227Z's final commit: checked (strict), nanoda 4/4, leanchecker 4/4 success; coverage-only 51464585236 still running.
 - Annex LIV: PROMPT working note (an outside library's own cohomology API before "must be built"; porting a char-0 tool with separable charts); oldest note to PROMPT_NOTES.md; EXTERNAL_BLOCKERS line for the Ш link; TOOLS_EXTRA.txt entries.
 - Defect and fix: the final commit put the PROMPT note above `## Standing instructions` (CI goal guard failed, judge 51476394688); note moved; the commit-msg hook (`start_run.sh`) now runs `goal_guard.py`, control: a planted note makes it exit 1.
+
+## Run 2026-12-24T0227Z
+- Lock holder from 02:30Z. Target O, O176 FunctionFieldBSD, Ш link (`runs/2026-12-24T0227Z/O/ffbsd/`): P3 built (`sha/LocSep.lean` `isSepClosure_O`; `sha/GalRes.lean` `resEquiv`; `sha/GalPt.lean` `rB`; `sha/GalStalk.lean` `bridge`); P4 general part (`sha/GalGen.lean` `gen_surj`; `sha/GalDec.lean` `dec`; `sha/GalArrow.lean` `arrow`; `sha/GalLoc.lean` `H1_cls1`); route `ROUTE.md`; standard axioms (`sha/axioms.txt`), local compile at the pin against the O-tatediv-b build. No reading claim closed.
+- Manifest line O-ffbsd-b extended with the eight modules; coverage-only 51495582655 cancelled (superseded), 51499885691.
+- CI read by job ID: run 2227Z's coverage-only 51464585236 job 159038534473: `UNIVERSE-SPECIALIZED TateBSurface.closure_B_integral`/`_rational`, `COVERAGE 0/2` (expected failure of an incomplete line); 51478651845 still running.
+- Annex LIV: `scripts/external/ilean_decls.py` (every declaration of a build by name with module and line, from the `.ilean` files, 3 s on 3,612 modules); PROMPT working note; oldest note to PROMPT_NOTES.md; EXTERNAL_BLOCKERS line of the Ш link updated; TOOLS.md regenerated.
+- Correction: a commit removed this run's probe file; the next commit restored it.
