@@ -1,14 +1,14 @@
 import Closure.FFBSDTransA
 
 /-!
-# Reader A's Ш into reader B's Ш over ANY reader-B curve with matching places and completions (row O176, general tool)
+# Reader A's local points and restrictions as reader B's, over ANY reader-B curve (row O176, general tool)
 
-Run 2026-12-24T1827Z, pieces (t3) and (t4) of `runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`, stated for an arbitrary
+Run 2026-12-24T1827Z, piece (t3) and tools for (t4) of `runs/2026-12-24T1627Z/O/ffbsd/SHA_A_ROUTE.md`, stated for an arbitrary
 reader-B curve `D`, a ring isomorphism `e : D.K ≃+* K`, a reader-A place `w x` of `K` at each place `x` of `D`, and
 ring isomorphisms `c x : (w x).Kv ≃+* D.Kv x` compatible with `e` (`hc`). Run 1627Z's `FFBSDLocalA` built the same
 objects for the concrete model `curveData (modelBase t ht hconst)`; there the one remaining statement (t3) could not be
 checked: the elaborator accepts it, but the KERNEL's check of it exhausts 8 GB (with `debug.skipKernelTC` it compiles
-in seconds), because every type there carries the full model scheme. Over a variable `D` the same proofs check at once.
+in seconds). Here, over a variable `D`, it checks once reader B's `ptMap` is stated at `SeparableClosure D.K` (below).
 
 * **`localE_locPush`** (t3): reader A's restriction along a local embedding `e'` is reader B's `ptMap` along
   `sigmaG e'`, through `globalEquiv` and `localE`.
@@ -18,7 +18,8 @@ in seconds), because every type there carries the full model scheme. Over a vari
   reader B's `ptMap`): tools for (t4), whose remaining part is `drafts/ShaGenT4.lean`.
 
 `localE_locPush` is stated with reader B's `ptMap` at `SeparableClosure D.K` (`ReaderFFBSDB.Ksep D` unfolds to it):
-stated at `Ksep D`, the kernel's check of the same proof term ran out of memory (bisected in run 2026-12-24T1827Z).
+stated at `Ksep D`, the compile of the same proof term was killed for memory, over a variable `D` too (run
+2026-12-24T1827Z; the two types then differ only by these two spellings, `scripts/external/term_diff.lean`).
 -/
 
 namespace FFBSDShaGen

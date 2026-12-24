@@ -2221,3 +2221,9 @@
 - Manifest line O-ffbsd-b extended with reader A's reading and eight modules; coverage-only 51639278259 dispatched at 186e2687 (51628971837 and 51633387163 cancelled, each for the next).
 - Annex LIV: PROMPT working note (memory: exit 137 from definitional checks across monoidal-functor structures; ascribed rewrite lemmas, `sorry` bisection); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
 
+## Run 2026-12-24T1827Z
+- Lock holder from 18:32Z. CI by job ID: coverage-only 51639278259 `COVERAGE 0/6`, the eight modules of run 1627Z standard axioms, as expected; judge 51615366529 green; judge 51639518238 green except `work` (running).
+- Target O, O176 FunctionFieldBSD (`runs/2026-12-24T1827Z/O/ffbsd/sha/`): `ShaGen.lean` (**`FFBSDShaGen.localE_locPush`**, (t3) over any reader-B curve; `localE`, `localE_gal`, `sigmaG`; **`continuous_galEquiv_symm`**, **`nonempty_localEmb`**, **`relB_equivalence`**, **`ptsEquiv_push_push`**); 20 declarations, standard axioms. Drafts (`drafts/`): (t3) over the concrete model and (t4) elaborate, but the kernel runs out of memory (bisected with `debug.skipKernelTC`); (t5) statement.
+- Manifest line O-ffbsd-b extended with `Closure.FFBSDShaGen`; coverage-only 51656426557 dispatched at 5b158b6a.
+- Annex LIV: PROMPT working note (kernel cost: bisect exit 137 with `debug.skipKernelTC`; variable curve; one spelling per type); `scripts/external/term_diff.lean` (term-by-term type comparison tactic); oldest note to PROMPT_NOTES.md; TOOLS.md entry.
+
