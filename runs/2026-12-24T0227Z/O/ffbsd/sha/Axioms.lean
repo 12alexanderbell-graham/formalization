@@ -1,4 +1,5 @@
 import Closure.FFBSDLocSep
+import Closure.FFBSDGalStalk
 import Closure.FFBSDGalPt
 open FFBSDLoc
 #print axioms isField_O
@@ -15,3 +16,8 @@ open FFBSDLoc
 #print axioms FFBSDGalPt.rB_spec
 #print axioms FFBSDGalPt.rO_spec
 #print axioms FFBSDGalPt.rB_toKsep
+#print axioms FFBSDStalk.span_gen
+#print axioms FFBSDStalk.rho_val
+#print axioms FFBSDStalk.stalkEquiv
+#print axioms FFBSDStalk.stalkEquiv_act
+#print axioms FFBSDStalk.bridge

@@ -12,4 +12,9 @@
 'FFBSDGalPt.rB_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGalPt.rO_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDGalPt.rB_toKsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDStalk.span_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDStalk.rho_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDStalk.stalkEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDStalk.stalkEquiv_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDStalk.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDAx0227 (lean exit 0)

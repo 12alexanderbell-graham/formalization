@@ -70,4 +70,118 @@ lemma rho_val (σ : Gal(Ω/K)) (m : Stalk (K := K) (Ω := Ω) G) :
   change OverPoint.Lift.span ((Edge.gen σ).on t) ≫ b.hom = Sp.map (tau K Ω σ) ≫ (OverPoint.Lift.span t ≫ b.hom)
   rw [span_gen, Category.assoc]
 
+section Equiv
+
+variable {G}
+
+lemma symm_left (m : Stalk (K := K) (Ω := Ω) G) :
+    ((G.evalOver _).symm m).left = m.val.hom := by
+  have h := AGp.evalOver_val G ((G.evalOver _).symm m)
+  rw [Equiv.apply_symm_apply] at h
+  exact h.symm
+
+lemma symm_add (m m' : Stalk (K := K) (Ω := Ω) G) :
+    (G.evalOver _).symm (m + m') = (G.evalOver _).symm m * (G.evalOver _).symm m' := by
+  apply (G.evalOver _).injective
+  rw [AGp.evalOver_mul, Equiv.apply_symm_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+
+omit [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] in
+lemma comp_eqToHom_mul {Y X X' : Over (Sp K)} [gX : GrpObj X] [gX' : GrpObj X'] (he : X = X')
+    (hg : (he ▸ gX : GrpObj X') = gX') (f g : Y ⟶ X) :
+    (f * g) ≫ eqToHom he = (f ≫ eqToHom he) * (g ≫ eqToHom he) := by
+  subst he; subst hg; simp
+
+omit [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] in
+lemma sp_id (A : Type) [CommRing A] : Sp.map (RingHom.id A) = 𝟙 _ := by
+  simp [Sp.map]
+
+variable (K Ω) in
+/-- `Spec K^sep → Spec x.O` over `Spec K`. -/
+def phiO : ReaderFFBSDB.specOver K (SeparableClosure K) ⟶
+    Over.mk (Scheme.Hom.pt (𝟙 (Sp K)) (FFBSDGalPt.x K Ω).locPoint).hom :=
+  Over.homMk (Sp.map (FFBSDGalPt.toKsep K Ω).toAlgHom.toRingHom) (by
+    change Sp.map _ ≫ ((FFBSDGalPt.x K Ω).locMap ≫ 𝟙 _) = Sp.map (algebraMap K (SeparableClosure K))
+    rw [Category.comp_id, locMap_eq, ← Sp.map_comp]
+    congr 1
+    ext c
+    simp)
+
+variable (K Ω) in
+/-- `Spec x.O → Spec K^sep` over `Spec K`. -/
+def psiO : Over.mk (Scheme.Hom.pt (𝟙 (Sp K)) (FFBSDGalPt.x K Ω).locPoint).hom ⟶
+    ReaderFFBSDB.specOver K (SeparableClosure K) :=
+  Over.homMk (Sp.map (FFBSDGalPt.toKsep K Ω).symm.toAlgHom.toRingHom) (by
+    change Sp.map _ ≫ Sp.map (algebraMap K (SeparableClosure K)) = (FFBSDGalPt.x K Ω).locMap ≫ 𝟙 _
+    rw [Category.comp_id, locMap_eq, ← Sp.map_comp]
+    congr 1
+    ext c
+    exact (FFBSDGalPt.toKsep K Ω).symm.commutes c)
+
+omit [Algebra.IsAlgebraic K Ω] in
+lemma phi_psi : phiO K Ω ≫ psiO K Ω = 𝟙 _ := by
+  ext1
+  change Sp.map _ ≫ Sp.map _ = 𝟙 _
+  rw [← Sp.map_comp, ← sp_id]
+  congr 1
+  ext a
+  simp
+
+omit [Algebra.IsAlgebraic K Ω] in
+lemma psi_phi : psiO K Ω ≫ phiO K Ω = 𝟙 _ := by
+  ext1
+  change Sp.map _ ≫ Sp.map _ = 𝟙 _
+  rw [← Sp.map_comp, ← sp_id]
+  congr 1
+  ext a
+  exact (FFBSDGalPt.toKsep K Ω).symm_apply_apply a
+
+variable (G) (AB : ReaderFFBSDB.AbelianVariety K) (he : G.over = AB.X)
+  (hg : (he ▸ G.overGrp : GrpObj AB.X) = AB.grp)
+
+/-- **OpenAI's stalk at `pt K Ω` is reader B's `A(K^sep)`.** -/
+def stalkEquiv : Stalk (K := K) (Ω := Ω) G ≃+ ReaderFFBSDB.AP AB (SeparableClosure K) where
+  toFun m := Additive.ofMul (phiO K Ω ≫ ((G.evalOver _).symm m ≫ eqToHom he))
+  invFun P := G.evalOver _ (psiO K Ω ≫ (P.toMul ≫ eqToHom he.symm))
+  left_inv m := by
+    simp only [toMul_ofMul, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+    rw [← Category.assoc, psi_phi, Category.id_comp, Equiv.apply_symm_apply]
+  right_inv P := by
+    simp only [Equiv.symm_apply_apply, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
+    rw [← Category.assoc, phi_psi, Category.id_comp, ofMul_toMul]
+  map_add' m m' := by
+    rw [symm_add, comp_eqToHom_mul he hg, MonObj.comp_mul]
+    rfl
+
+/-- **The stalk identification intertwines OpenAI's Galois action with reader B's.** -/
+theorem stalkEquiv_act (σ : Gal(Ω/K)) (m : Stalk (K := K) (Ω := Ω) G) :
+    stalkEquiv G AB he hg (FFBSDGal.rho (G.et (𝟙 _)) σ m) =
+      ReaderFFBSDB.galAct AB (FFBSDGalPt.rB K Ω σ) (stalkEquiv G AB he hg m) := by
+  change Additive.ofMul (phiO K Ω ≫ ((G.evalOver _).symm (FFBSDGal.rho (G.et (𝟙 _)) σ m) ≫ eqToHom he)) =
+    Additive.ofMul (ReaderFFBSDB.specMap (FFBSDGalPt.rB K Ω σ).toAlgHom ≫
+      (phiO K Ω ≫ ((G.evalOver _).symm m ≫ eqToHom he)))
+  congr 1
+  simp only [← Category.assoc]
+  congr 1
+  ext1
+  change Sp.map _ ≫ ((G.evalOver _).symm (FFBSDGal.rho (G.et (𝟙 _)) σ m)).left =
+    (Sp.map (FFBSDGalPt.rB K Ω σ).toAlgHom.toRingHom ≫ Sp.map _) ≫ ((G.evalOver _).symm m).left
+  rw [symm_left, symm_left, rho_val]
+  have h : Sp.map (FFBSDGalPt.toKsep K Ω).toAlgHom.toRingHom ≫ Sp.map (tau K Ω σ) =
+      Sp.map (FFBSDGalPt.rB K Ω σ).toAlgHom.toRingHom ≫ Sp.map (FFBSDGalPt.toKsep K Ω).toAlgHom.toRingHom := by
+    rw [← Sp.map_comp, ← Sp.map_comp]
+    congr 1
+    ext a
+    exact congrArg Subtype.val (FFBSDGalPt.rB_toKsep K Ω σ a).symm
+  exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (AGp.pt.val m).hom) h)
+
+/-- **The named bridge of run 0027Z (piece P3), built** for OpenAI's `G.et (𝟙 _)` and reader B's `A(K^sep)`. -/
+def bridge : FFBSDGal.Bridge (k := K) Ω (G.et (𝟙 _))
+    (fun g : SeparableClosure K ≃ₐ[K] SeparableClosure K => ReaderFFBSDB.galAct AB g) where
+  r := FFBSDGalPt.rB K Ω
+  r_cont := FFBSDGalPt.rB_continuous K Ω
+  e := stalkEquiv G AB he hg
+  e_act := stalkEquiv_act G AB he hg
+
+end Equiv
+
 end FFBSDStalk
