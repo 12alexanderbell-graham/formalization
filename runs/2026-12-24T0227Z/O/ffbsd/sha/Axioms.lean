@@ -1,4 +1,5 @@
 import Closure.FFBSDLocSep
+import Closure.FFBSDGalLoc
 import Closure.FFBSDGalArrow
 import Closure.FFBSDGalGen
 import Closure.FFBSDGalStalk
@@ -34,3 +35,10 @@ open FFBSDLoc
 #print axioms FFBSDArrow.act_pull
 #print axioms FFBSDArrow.arrow
 #print axioms FFBSDArrow.arrow_app
+#print axioms FFBSDLocal.arrow_ext_y
+#print axioms FFBSDLocal.alphaA_equivariant
+#print axioms FFBSDLocal.resC
+#print axioms FFBSDLocal.hf
+#print axioms FFBSDLocal.hg
+#print axioms FFBSDLocal.H1_cls1
+#print axioms FFBSDLocal.H1_cls1_eq_zero

@@ -28,4 +28,11 @@
 'FFBSDArrow.act_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDArrow.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDArrow.arrow_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.arrow_ext_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.alphaA_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.resC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.hf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.hg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.H1_cls1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDLocal.H1_cls1_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Closure.FFBSDAx0227 (lean exit 0)
