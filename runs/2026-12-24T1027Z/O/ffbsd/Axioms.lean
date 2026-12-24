@@ -2,6 +2,7 @@ import Closure.FFBSDGalLink
 import Closure.FFBSDTateUnique
 import Closure.FFBSDPtEquiv
 import Closure.FFBSDTateExists
+import Closure.FFBSDTateChange
 #print axioms FFBSDComplSurj.exists_exp_lt
 #print axioms FFBSDComplSurj.cauchySeq_of_le
 #print axioms FFBSDComplSurj.exists_val_eq
@@ -66,3 +67,8 @@ import Closure.FFBSDTateExists
 #print axioms FFBSDTateExists.tateData
 #print axioms FFBSDTateExists.tateData_rho
 #print axioms FFBSDTateExists.localPoly_eq_tateData
+#print axioms FFBSDTateChange.gm_comp
+#print axioms FFBSDTateChange.tate_bijective
+#print axioms FFBSDTateChange.tate_intertwine
+#print axioms FFBSDTateChange.changeEquiv
+#print axioms FFBSDTateChange.changeEquiv_rho

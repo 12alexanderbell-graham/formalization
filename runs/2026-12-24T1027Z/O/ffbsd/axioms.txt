@@ -62,3 +62,8 @@
 'FFBSDTateExists.tateData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDTateExists.tateData_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFBSDTateExists.localPoly_eq_tateData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateChange.gm_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateChange.tate_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateChange.tate_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateChange.changeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBSDTateChange.changeEquiv_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
