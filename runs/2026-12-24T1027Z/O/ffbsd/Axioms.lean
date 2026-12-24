@@ -1,5 +1,6 @@
 import Closure.FFBSDGalLink
 import Closure.FFBSDTateUnique
+import Closure.FFBSDPtEquiv
 #print axioms FFBSDComplSurj.exists_exp_lt
 #print axioms FFBSDComplSurj.cauchySeq_of_le
 #print axioms FFBSDComplSurj.exists_val_eq
@@ -47,3 +48,10 @@ import Closure.FFBSDTateUnique
 #print axioms FFBSDTateData.mem_inv_iff
 #print axioms FFBSDTateData.charpoly_eq_of_intertwine
 #print axioms FFBSDTateData.localPoly_eq
+#print axioms FFBSDPtEquiv.ptEquiv
+#print axioms FFBSDPtEquiv.ptEquiv_map
+#print axioms FFBSDPtEquiv.sL_map
+#print axioms FFBSDPtEquiv.tmEquiv
+#print axioms FFBSDPtEquiv.tgEquiv
+#print axioms FFBSDPtEquiv.tateEquiv
+#print axioms FFBSDPtEquiv.tateEquiv_act
