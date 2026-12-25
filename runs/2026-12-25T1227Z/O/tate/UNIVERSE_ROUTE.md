@@ -1,0 +1,45 @@
+# Route: TateDivisorsSurface reader B from universe 0 to every universe (O176), revised
+
+Run 2026-12-25T1227Z. Continues `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md` (pieces (u1)-(u5); (u1), (u2),
+(u3a) done there). That file planned (u3) as a dense subsite `EtU Y₀ ⥤ Et (lift Y₀)` of lifted étale schemes. Sized
+from the library first (annex LIV note of run 2026-12-24T1427Z), that route needs `IsEquivalence` of the pushforward
+along a functor that is NOT an equivalence of categories (an étale scheme over `lift Y₀` need not be small: a
+disjoint union of a large family of copies), i.e. a one-hypercover density proof of our own. Mathlib at the pin has
+the small **affine** étale site (`AlgebraicGeometry/Sites/AffineEtale.lean`: `Scheme.AffineEtale`, `topology`,
+`IsOneHypercoverDense.{u} (AffineEtale.Spec S)`, `isEquivalence_of_isOneHypercoverDense` for coefficients with limits
+of size `u`), and on affine étale objects the lift IS an equivalence (a ring étale over a lifted scheme is small).
+So (u3) went through the affine sites:
+
+`Sheaf (JU Y₀) A ≌ Sheaf Y₀.smallEtale A ≌ Sheaf (AE Y₀) A ≌ Sheaf (AE (lift Y₀)) A ≌ Sheaf (lift Y₀).smallEtale A
+≌ Sheaf (JU (lift Y₀)) A`, `A = AddCommGrpCat.{max v w + 1}`.
+
+## Pieces of (u3) (all `O/tate/universe/`, general, Mathlib only; local compile at the pin)
+
+* **(u3b-i) DONE**, `EtaleULift.lean` (`Closure.UnivEtaleULift`): `etale_ulift_iff` (a ring map is étale iff its
+  `ULift` is), `liftOpen`, `appLE_lift` (by `rfl`), `isOpenImmersion_lift`, `isAffineOpen_liftOpen`,
+  **`etale_lift_iff`**: `Etale (schemeLift.map f) ↔ Etale f` for every morphism of schemes (reflection through
+  `Etale`'s definition on all affine opens, preservation through `HasRingHomProperty.iff_exists_appLE`).
+* **(u3b-ii) DONE**, `AffineEtaleULift.lean` (`Closure.UnivAffineEtaleULift`): `specIsoNat` (`schemeSpecIso` natural;
+  the statement of `FFUniv.SpecNat`'s lemma, re-proved because that module imports OpenAI's library), `liftAE`,
+  faithful, full, `mem_essImage_of_lft` (a quasi-compact scheme locally of finite type over a lifted scheme is a lift),
+  `small_left`, essentially surjective: **`equivAE : Y₀.AffineEtale ≌ (schemeLift.obj Y₀).AffineEtale`**.
+* **(u3b-iii) DONE**, `AffineEtaleSite.lean` (`Closure.UnivAffineEtaleSite`): `mem_topology_iff` (affine étale covers
+  are jointly surjective on prime spectra, any scheme), **`liftAE_isDenseSubsite`**, the inverse a dense subsite
+  (cocontinuity from cover preservation along the adjunction), **`sheafEquivAE`** for any coefficients.
+* **(u3c)** `EtaleSheafULift.lean` (`Closure.UnivEtaleSheaf`): `affineEquiv` (Mathlib's comparison for coefficients
+  with limits of size `u` only), `chain`, `liftSh = ul ⋙ chain.functor`, **`extEquivLift`**:
+  `Ext F G n ≃+ Ext (liftSh F) (liftSh G) n` for abelian sheaves on reader B's site of `Y₀`. Status: see the run
+  README (compile result).
+
+## Remaining
+
+* **(u4) reader B's objects along `liftSh`**: `liftSh (ZZ Y₀) ≅ ZZ (lift Y₀)` (constant sheaves: `ConstantSheaf.lean`,
+  and each equivalence of the chain commutes with `constantSheaf` up to iso since each is a `sheafCongr` or a
+  pushforward along a functor preserving the terminal object), `liftSh (Gm Y₀) ≅ Gm (lift Y₀)` (sections over an
+  affine étale `Spec R` are `Rˣ`, so the comparison is on the affine sites, where `liftAE` is `R ↦ ULift R` and
+  units of `ULift R` are `ULift` of units), `mu`, the Kummer sequence and its `extClass`
+  (`ExtTransport.extEquiv_comp_extClass`), then `pull`/`pullH` along `pullback.fst` and `conj σ` (naturality of the
+  chain in the scheme: base change commutes with the lift, `preservesLimit_cospan` for affine bases), `Xbar`, `Tl`,
+  `Pic`, `cl`, `clZ`, `clQ`, `gal`.
+* **(u5)** the lowering of `(k, X, f, K)` with FFUniv's tools (`lowerOver`, `smoothOfRelativeDimension_of_lift`), plus
+  `IsProjectiveOver` along the lift, then the assembly from `closure_B_integral`, `closure_B_rational`.

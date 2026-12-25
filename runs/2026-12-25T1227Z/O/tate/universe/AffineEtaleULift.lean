@@ -9,7 +9,11 @@ For `Y₀ : Scheme.{v}`, Mathlib's small affine étale site `Y₀.AffineEtale` (
 
 * `specIsoNat`: `schemeLift (Spec R) ≅ Spec (ULift R)` is natural in `R` (the statement of `FFUniv.SpecNat`'s
   `schemeSpecIso_naturality`, re-proved here because that module imports OpenAI's library);
-* `liftAE Y₀ : Y₀.AffineEtale ⥤ (schemeLift.obj Y₀).AffineEtale`, `R ↦ ULift R`, and **`fullyFaithfulLiftAE`**.
+* `liftAE Y₀ : Y₀.AffineEtale ⥤ (schemeLift.obj Y₀).AffineEtale`, `R ↦ ULift R`, faithful and full;
+* `mem_essImage_of_lft`: a quasi-compact scheme locally of finite type over a universe lift is a universe lift
+  (the pattern of `FFUniv.mem_essImage_of_finiteType`, over any lifted base), so the ring of every object of the
+  lift's affine étale site is small (`small_left`) and `liftAE` is essentially surjective;
+* **`equivAE Y₀ : Y₀.AffineEtale ≌ (schemeLift.obj Y₀).AffineEtale`**.
 -/
 
 universe w v

@@ -1219,3 +1219,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `SubUlift.lean`: `UnivSubUlift.shrinkP`, `shrinkPIso`, `shrinkS`, **`shrinkSIso`**, **`subobjectsFrom_ul`**, `preservesInjectiveObjects_ul`, **`extEquivUl`**, `extEquivUl_apply`.
 - `SiteLift.lean`: `UnivSiteLift.sheafLiftEquiv`, `isGrothendieckAbelianLift`, `liftAll`, **`extEquivLiftAll`**.
 - Open: (u3b) the dense subsite of lifted étale schemes, (u4) reader B's objects, (u5) lowering and assembly.
+
+## O176 TateDivisorsSurface reader B: universe route, piece (u3) (run 2026-12-25T1227Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md` (revised (u3): through the small affine étale sites).
+- `runs/2026-12-25T1227Z/O/tate/universe/EtaleULift.lean`: `UnivEtale.etale_comp`, `etale_ulift_iff`, `liftOpen`, `mem_liftOpen`, `appLE_lift`, `lift_base_apply`, `liftOpen_le`, `isOpenImmersion_lift`, `isAffineOpen_liftOpen`, `etale_hQ`, **`etale_lift_iff`**, `etale_lift`.
+- `AffineEtaleULift.lean`: `UnivAffineEtale.specComp_nat`, `specIsoNat`, `specIsoNat'`, `liftObj`, `liftObj_hom`, `liftAE`, `faithful_liftAE`, `full_liftAE`, **`mem_essImage_of_lft`**, `small_left`, `essSurj_liftAE`, `isEquivalence_liftAE`, **`equivAE`**.
+- `AffineEtaleSite.lean`: `UnivAffineEtale.mem_smallEtale'`, **`mem_topology_iff`**, `dn`, `dn_comap`, **`liftAE_isDenseSubsite`**, `equivAE_inverse_isDenseSubsite`, **`sheafEquivAE`**.
+- `EtaleSheafULift.lean`: `UnivEtaleSheaf.isEquivalence_affine`, `affineEquiv`, `hasLimits0`, `hasLimits1`, `hasSheafify0w`, `grothendieckJU`, `congrJU`, `chain`, `liftSh`, **`extEquivLift`**.
+- Open: (u4) reader B's objects along `liftSh`, (u5) lowering and assembly.
