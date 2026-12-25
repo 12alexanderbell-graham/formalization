@@ -1,0 +1,8 @@
+# Readings modules a manifest line imports only as TOOLS (run 2026-12-25T1027Z, annex LIV): another line's blind
+# reading that this line's closures import to compile. Their claims are counted on their own line, not here
+# (replay.sh passes them to `#closure_coverage … | <tools>`, which prints one COVTOOL line per tool).
+# check_manifest.py refuses an entry whose module is not a Readings module of this line, or that is not also a
+# Readings module of some line with a DIFFERENT challenge module (a line cannot mark its own reading as a tool).
+# line | Readings module | why
+O-shaav-univ | Readings.FFBSDA | the FFUniv universe chain (SAVUnivA's imports) is stated for reader A of FunctionFieldBSD; its claims are O-ffbsd-b's
+O-shaav-h1 | Readings.FFBSDA | the same modules as O-shaav-univ, folded back by run 2026-12-25T1027Z

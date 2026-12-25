@@ -950,6 +950,20 @@ for e in ${EXTRA:-}; do
   mod=${e%%=*}; rel=${mod//.//}.lean
   case "$mod" in Readings.*) READ_FILES="$READ_FILES $rel" ;; Closure.*) CLOS_FILES="$CLOS_FILES $rel" ;; esac
 done
+# Run 2026-12-25T1027Z (annex LIV): Readings modules a line imports only as TOOLS (another line's reading that its
+# closures need: O-shaav-univ imports Readings.FFBSDA through the FFUniv universe chain) are listed for that line in
+# validation/coverage_tools.txt; their claims are not this line's (`#closure_coverage … | <tools>`, COVTOOL lines),
+# and the text cross-check skips their files. check_manifest.py refuses a tool that is not another challenge's reading.
+COV_TOOLS="${COV_TOOLS:-}"
+if [ -z "$COV_TOOLS" ] && [ -n "${X_NAME:-}" ] && [ -f "$HERE/../../validation/coverage_tools.txt" ]; then
+  COV_TOOLS=$(awk -F' [|] ' -v n="$X_NAME" '$1 == n { print $2 }' "$HERE/../../validation/coverage_tools.txt" | tr '\n' ' ')
+fi
+if [ -n "$COV_TOOLS" ]; then
+  echo "coverage tools (validation/coverage_tools.txt, line ${X_NAME:-?}): $COV_TOOLS"
+  for t in $COV_TOOLS; do READ_FILES=$(echo " $READ_FILES " | sed "s# ${t//.//}.lean # #g"); done
+  READ_FILES=$(echo $READ_FILES)
+fi
+COV_ARGS="$CHAL ${THMS[*]}${COV_TOOLS:+ | $COV_TOOLS}"
 COV="COMPLETE"
 [ -n "$READ_FILES" ] || COV="NONE (no blind reading supplied)"
 for r in $READ_FILES; do
@@ -972,7 +986,7 @@ if [ -n "$READ_FILES" ]; then
   { echo "import $CHAL"
     for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*|Closure.*) echo "import ${e%%=*}" ;; esac; done
     echo "import CoverageCheck"
-    echo "#closure_coverage $CHAL ${THMS[*]}"; } > _coverage.lean
+    echo "#closure_coverage $COV_ARGS"; } > _coverage.lean
   # Run 2026-12-10T0028Z (annex LIV): O-diluted-abc (48431787979) ended this step with exit 1 and no message right
   # after the text count: under `set -euo pipefail` a `grep` that finds nothing fails its pipeline and kills the
   # script inside an `if` body, and `tail` of a missing log does the same. Every command here now tolerates an
@@ -998,7 +1012,7 @@ if [ -n "$READ_FILES" ]; then
           for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) echo "import ${e%%=*}" ;; esac; done
         else echo "import $grp"; fi
         echo "import CoverageCheck"
-        echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_$gi.lean"
+        echo "#closure_coverage $COV_ARGS"; } > "_coverage_$gi.lean"
       rc_g=0
       # shellcheck disable=SC2016
       lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
@@ -1013,7 +1027,7 @@ if [ -n "$READ_FILES" ]; then
         echo "coverage environment $grp: imports the outside library (clashes with $CHAL); checked without the challenge module"
         { for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*) echo "import ${e%%=*}" ;; esac; done
           echo "import $grp"; echo "import CoverageCheck"
-          echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_$gi.lean"
+          echo "#closure_coverage $COV_ARGS"; } > "_coverage_$gi.lean"
         rc_g=0
         # shellcheck disable=SC2016
         lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_$gi.lean" > "coverage_lean_$gi.log" 2>&1 || rc_g=$?
@@ -1029,7 +1043,7 @@ if [ -n "$READ_FILES" ]; then
         for e in ${EXTRA:-}; do case "${e%%=*}" in Readings.*)
           ri=$((ri + 1))
           { echo "import $CHAL"; echo "import ${e%%=*}"; echo "import CoverageCheck"
-            echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_R$ri.lean"
+            echo "#closure_coverage $COV_ARGS"; } > "_coverage_R$ri.lean"
           rc_r=0
           # shellcheck disable=SC2016
           lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_R$ri.lean" > "coverage_lean_R$ri.log" 2>&1 || rc_r=$?
@@ -1040,7 +1054,7 @@ if [ -n "$READ_FILES" ]; then
           if [ "$rc_r" != 0 ] && grep -q "environment already contains" "coverage_lean_R$ri.log"; then
             echo "coverage environment ${e%%=*}: imports the outside library (clashes with $CHAL); checked without the challenge module"
             { echo "import ${e%%=*}"; echo "import CoverageCheck"
-              echo "#closure_coverage $CHAL ${THMS[*]}"; } > "_coverage_R$ri.lean"
+              echo "#closure_coverage $COV_ARGS"; } > "_coverage_R$ri.lean"
             rc_r=0
             # shellcheck disable=SC2016
             lake env bash -c 'LEAN_PATH="$PWD/.lake/build/lib/lean:$LEAN_PATH" exec lean "$0"' "_coverage_R$ri.lean" > "coverage_lean_R$ri.log" 2>&1 || rc_r=$?

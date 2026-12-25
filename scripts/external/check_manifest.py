@@ -89,6 +89,41 @@ def main():
                                         f'{der[key]} and {e.split("=", 1)[0]}: an importer of both fails; use a named '
                                         f'instance')
                         der.setdefault(key, e.split('=', 1)[0])
+    # Run 2026-12-25T1027Z (annex LIV): validation/coverage_tools.txt marks Readings modules a line imports only as
+    # tools (their claims are not counted on that line). An entry is valid only if the module is a Readings extra of
+    # that line AND an unmarked Readings extra of some line with a DIFFERENT challenge module (where it is counted),
+    # so a line can never mark its own reading as a tool to raise its count.
+    tpath = os.path.join(root, 'validation', 'coverage_tools.txt')
+    if os.path.isfile(tpath):
+        rows, chal = {}, {}
+        for line in open(path, encoding='utf-8'):
+            if line.startswith('#') or not line.strip():
+                continue
+            f = [x.strip() for x in line.rstrip('\n').split('|')]
+            if len(f) < 7:
+                continue
+            chal[f[0]] = f[5]
+            rows[f[0]] = {e.split('=', 1)[0] for e in (f[7] if len(f) == 8 else '').split() if e.startswith('Readings.')}
+        marked = set()
+        for line in open(tpath, encoding='utf-8'):
+            t = [x.strip() for x in line.rstrip('\n').split(' | ')]
+            if not line.startswith('#') and len(t) >= 2:
+                marked.add((t[0], t[1]))
+        for k, line in enumerate(open(tpath, encoding='utf-8'), 1):
+            if line.startswith('#') or not line.strip():
+                continue
+            t = [x.strip() for x in line.rstrip('\n').split(' | ')]
+            if len(t) != 3 or not t[2]:
+                errs.append(f'coverage_tools.txt line {k}: want "line | Readings module | why"')
+                continue
+            ln, mod = t[0], t[1]
+            if ln not in rows:
+                errs.append(f'coverage_tools.txt line {k}: no manifest line {ln}')
+            elif mod not in rows[ln]:
+                errs.append(f'coverage_tools.txt line {k}: {mod} is not a Readings extra of {ln}')
+            elif not any(mod in r and chal[o] != chal[ln] and (o, mod) not in marked for o, r in rows.items()):
+                errs.append(f'coverage_tools.txt line {k}: {mod} is a reading of no line with another challenge than '
+                            f'{chal[ln]}: a line cannot mark its own reading as a tool')
     if errs:
         print('\n'.join(errs))
         print(f'check_manifest: {len(errs)} problem(s)')

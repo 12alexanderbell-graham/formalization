@@ -162,7 +162,7 @@ partial def conjuncts (e : Expr) : List Expr :=
 
 end CoverageCheck
 
-syntax (name := closureCoverage) "#closure_coverage" (ppSpace ident)* : command
+syntax (name := closureCoverage) "#closure_coverage" (ppSpace ident)* (" | " (ppSpace ident)*)? : command
 
 /- `#closure_coverage A B ...`: frozen statements a closure may assume are the theorems of every module named
 among the arguments and every theorem named among them (the replay passes its challenge module and its
@@ -170,8 +170,23 @@ verified target theorems only: a theorem of ANOTHER line's challenge is proved o
 closure assuming it is conditional here). With no arguments: the theorems of `ComparatorChallenges*` modules. -/
 open CoverageCheck in
 elab_rules : command
-  | `(#closure_coverage $xs*) => do
+  | `(#closure_coverage $xs* $[| $ts*]?) => do
   let env ← getEnv
+  -- Run 2026-12-25T1027Z (annex LIV): `#closure_coverage A B … | M₁ M₂` names Readings modules that the line imports
+  -- only as TOOLS (another line's reading that its closures need to compile: O-shaav-univ imports `Readings.FFBSDA`
+  -- through the FFUniv universe chain). Their claims belong to their own line and are not counted here; each tool is
+  -- reported (`COVTOOL`, with the number of claims left out; a tool not imported in this environment is reported as
+  -- such), a tool name that is not a `Readings*` module name is an error, and check_manifest.py refuses a tool that is not a Readings module of another challenge's line (so a line
+  -- cannot hide its own reading). Before this, O-shaav-univ's count was 1/4 for one ShaAV claim (control T1-T3).
+  let tools : Array Name := match ts with
+    | some t => t.map (·.getId)
+    | none => #[]
+  for t in tools do
+    unless startsWith t "Readings" do
+      throwError "#closure_coverage: tool {t} is not a Readings* module"
+    -- replay.sh's split environments (one per Closure or Readings module) need not import every tool
+    unless env.header.moduleNames.contains t do
+      logInfo m!"COVTOOL {t}: not imported in this environment"
   let mut claims : Array Name := #[]
   let mut frozen : Array Name := #[]
   let args : Array Name := xs.map (·.getId)
@@ -194,6 +209,14 @@ elab_rules : command
   let mods := env.header.moduleNames
   for i in [0:mods.size] do
     let m := mods[i]!
+    if tools.contains m then
+      let mut nTool : Nat := 0
+      for n in env.header.moduleData[i]!.constNames do
+        if let some (.thmInfo _) := env.find? n then
+          unless ((privateToUserName? n).getD n).isInternal do
+            if usesSorry env n then nTool := nTool + 1
+      logInfo m!"COVTOOL {m}: imported as a tool, {nTool} sorry'd claims of its own line not counted here"
+      continue
     let kind := if startsWith m "Readings" then 0 else if startsWith m "Closure" then 1
       else if args.contains m || (args.isEmpty && startsWith m "ComparatorChallenges") then 2 else 3
     if kind == 3 then
