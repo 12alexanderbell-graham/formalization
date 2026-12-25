@@ -150,3 +150,9 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SchemeULift.lean` | The universe lift of schemes (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SmallScheme.lean` | When a scheme is small (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SpecULift.lean` | The universe lift of `Spec R` is `Spec (ULift R)` (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/FiniteTypeULift.lean` | Local finite type reflects along the universe lift (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/GrpULift.lean` | Group objects over a lifted base come from group objects over the small base (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/PropULift.lean` | Properties reflected by the universe lift of schemes (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/PullbackULift.lean` | The universe lift of schemes preserves pullbacks over an affine base (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/SeparatedULift.lean` | Closed immersions, separatedness and properness reflect along the universe lift (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/SpecNat.lean` | The comparison `schemeLift (Spec R) ≅ Spec (ULift R)` is natural in `R` (general tool) | FFUniv |

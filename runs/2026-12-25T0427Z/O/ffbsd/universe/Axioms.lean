@@ -1,4 +1,4 @@
-import Closure.FFUnivGalLower
+import Closure.FFUnivPlaceLower
 #print axioms FFUniv.small_of_iso
 #print axioms FFUniv.small_sections_of_iso
 #print axioms FFUniv.small_schemeLift
@@ -56,3 +56,6 @@ import Closure.FFUnivGalLower
 #print axioms FFUniv.galEquivU_apply
 #print axioms FFUniv.ptsKs
 #print axioms FFUniv.ptsKs_galPts
+#print axioms FFUniv.placeEquivU
+#print axioms FFUniv.placeEquivU_apply
+#print axioms FFUniv.continuous_galEquivU_symm

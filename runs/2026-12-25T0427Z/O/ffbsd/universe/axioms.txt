@@ -55,3 +55,6 @@
 'FFUniv.galEquivU_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFUniv.ptsKs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFUniv.ptsKs_galPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.placeEquivU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.placeEquivU_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.continuous_galEquivU_symm' depends on axioms: [propext, Classical.choice, Quot.sound]

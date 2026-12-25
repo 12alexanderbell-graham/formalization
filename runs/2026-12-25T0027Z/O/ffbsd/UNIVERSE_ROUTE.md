@@ -2,6 +2,25 @@
 
 Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the library (PROMPT sizing note).
 
+**Status (end of run 2026-12-25T0427Z):** (v3) done for reader A, and (v4) started (`runs/2026-12-25T0427Z/O/ffbsd/universe/`,
+59 declarations, standard axioms). (v3): `PullbackULift.lean` (essential image = small schemes; `preservesLimit_cospan`: pullbacks
+over an affine base are preserved, by `createsLimitOfFullyFaithfulOfIso`), `GrpULift.lean` (`grpLower` by Mathlib's
+`GrpObj.ofRepresentableBy`, no product preservation needed; `ptsMulEquiv`), `PropULift.lean`, `FiniteTypeULift.lean`,
+`SeparatedULift.lean` (universally closed, integral, geometrically integral, locally of finite type, closed immersion, separated,
+proper: all reflect along the lift over an affine target), `AVLower.lean` (**`FFUniv.lowerAV e A`**, `overIso`, `ptsLower`).
+(v4) so far: `SpecNat.lean` (`schemeSpecIso_naturality`, `specLiftIso_naturality`; **`ptsEquivLower`**: reader A's points of
+`lowerAV e A` along `φ₀ : K₀ → L₀` are A's along `φ : K → L` for a compatible `L₀ ≃+* L`, as groups, natural in the algebra,
+`ptsEquivLower_ptsMap`), `GalLower.lean` (`ksEquivU`, `galEquivU`, `ptsKs`, `ptsKs_galPts`: Galois-equivariant), `PlaceLower.lean`
+(`placeEquivU`; (v4a) `continuous_galEquivU_symm`, Krull topologies). **Remaining for reader A's Ш at every universe:** (v4b) completions along `e`: `(placeEquivU e v).Kv ≃+* v.Kv` compatible
+with `toKv` (`UniformSpace.Completion.mapRingEquiv` with continuity of `WithVal` along `e`; sized from the library: at the pin
+`Valued.mem_nhds_zero`/`hasBasis_nhds_zero` are stated through `ValueGroup₀`/`restrict`, so follow Mathlib's own
+`Valuation.IsEquiv.uniformContinuous_equiv` (`exists_div_eq_of_unit`, `restrict_lt_iff`), about 30 lines; no cross-ring
+lemma exists), then `Kvs`, `Galv` by `ksEquivU`,
+`galEquivU` at the completions, `LocalEmb` and `Over` transported; (v4c) the cocycle map `Sha A → Sha (lowerAV e A)`
+(well defined and injective use only (v4a) and the global points; landing in locally trivial cocycles uses (v4b)), then
+`Finite (Sha A)` from `FFBSDShaA.reading_ffbsd_sha_A` at `(lower Fq K).K0` with `Lowered.hconst`. Reader B: the same with its
+`CurveData`.
+
 **Status (end of run 2026-12-25T0227Z):** (v2) done, both halves, general and Mathlib only
 (`runs/2026-12-25T0227Z/O/ffbsd/universe/`): option (a) through schemes (`FFUniv.liftFunctor`, fully faithful;
 `specIso : liftLRS (Spec R) ≅ Spec (ULift R)`; `schemeLift : Scheme.{v} ⥤ Scheme.{max v w}`, fully faithful;
