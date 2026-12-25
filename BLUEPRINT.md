@@ -1190,3 +1190,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `ShaLower.lean`: `mksEquiv`, `locEquiv`, `galPts_mksEquiv`, `locPush_locEquiv`, `galLoc_locEquiv`, `cocLower`, `locTriv_cocLower`, `shaLower`, `shaLower_injective`, `finite_sha_of_lower` ((v4c)).
 - `ShaAUniv.lean`: **`FFBSDShaAUniv.reading_ffbsd_sha_A_univ`** (reader A's Ш claim at every universe).
 - Open: reader B's Ш at every universe; the rank claims at every universe; the Tate and ShaAV readers.
+
+## O176 FunctionFieldBSD: reader B's half of the universe route (run 2026-12-25T0627Z)
+- `runs/2026-12-25T0627Z/O/ffbsd/universe/SmoothULift.lean`: `FFUniv.locally_ssrd_of_equiv`, `smoothOfRelativeDimension_of_lift` (general).
+- `CurveLower.lean`: `kLow`, `ekLow`, `exists_lowerC`, `lowC`, `lowStr`, `lowEC`, `ptC`, `ptHomeo`, `isClosed_ptC`, `stalkEquiv`, `lowerCurve`.
+- `CurveFFLower.lean`: `stalkIsoL_specializes` (general), `stalkEquiv_specializes`, `ptC_generic_inseparable`, `ffEquiv`, `ffEquiv_algebraMap`.
+- `CurveComplLower.lean`: `hos_eq_maximalIdeal`, `valuation_transport` (general), `hv_transport`, `placeEquivB`, `hv_val`, `withValB`, `kvB`, `kvB_alg`.
+- `ShaLowerB.lean`: `toA`, `toB`, `lowerAVB`, `mksB`, `galAct_mksB`, `lxB`, `lxB_alg`, `locB`, `gxB`, `galAct_locB`.
+- `ShaBLower.lean`: `sigmaLow`, `ptMap_locB`, `mksB_galAct`, `cocB`, `isCocycle_cocB`, `sigmaLow_over`, `locTriv_cocB`, `shaLowerB`, `shaLowerB_injective`, `finite_sha_of_lowerB`.
+- `ShaBUniv.lean`: **`FFBSDShaBUniv.reading_ffbsd_sha_B_univ`** (reader B's Ш claim at every universe).
+- Open: the rank claims at every universe (readers A and B); the leading claims; the Tate and ShaAV readers.

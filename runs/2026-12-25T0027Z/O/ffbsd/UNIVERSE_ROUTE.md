@@ -2,6 +2,8 @@
 
 Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the library (PROMPT sizing note).
 
+**Status (end of run 2026-12-25T0627Z):** reader B's Ш claim done at every universe (`runs/2026-12-25T0627Z/O/ffbsd/universe/`): `SmoothULift.lean` (`smoothOfRelativeDimension_of_lift`, general), `CurveLower.lean` (**`lowerCurve D`**: reader B's `CurveData` lowered by `lowerOver`/`mem_essImage_of_isProper`, every field reflected; `stalkEquiv`), `CurveFFLower.lean` (`stalkIsoL_specializes`, `ffEquiv`, `ffEquiv_algebraMap`), `CurveComplLower.lean` (`valuation_transport`, `hv_transport`, `placeEquivB`, `kvB`), `ShaLowerB.lean` (`toA`/`toB`: reader A's tools reused for reader B's abelian variety, `lowerAVB`, `locB`), `ShaBLower.lean` (`sigmaLow`, **`finite_sha_of_lowerB`**), `ShaBUniv.lean` (**`FFBSDShaBUniv.reading_ffbsd_sha_B_univ`**). Next: the rank claims (reader A along `lowerAV`, reader B along `lowerCurve`, `lowerAVB`, `kvB`, `gxB`), then the Tate and ShaAV readers.
+
 **Status (end of run 2026-12-25T0427Z, final):** reader A's Ш claim done at every universe:
 `runs/2026-12-25T0427Z/O/ffbsd/universe/ComplLower.lean` ((v4b): `continuous_of_valued_eq`, `kvEquivU`, `kvsEquivU`, `galvEquivU`,
 `localEmbU`, `localEmbU_over`), `ShaLower.lean` ((v4c): `shaLower_injective`, `finite_sha_of_lower`), `ShaAUniv.lean`

@@ -140,10 +140,14 @@ def defEqCapped (a b : Expr) : MetaM Bool := do
   -- `withNewMCtxDepth` drops them on exit: every postponed constraint must be solved here (red team of run
   -- 2026-12-10T0028Z, `runs/2026-12-10T0028Z/redteam/caseU`: a closure at `Sort (max 1 v)` "closed" a claim stated
   -- for every `Sort u` and false at u = 0; control R16).
-  let r ← try withReducible (do
+  -- Run 2026-12-25T0627Z (annex LIV): `try … catch` does not catch a heartbeat timeout (a runtime exception), so ONE
+  -- pathological candidate (a `whnf` timeout while comparing reader B's Ш claim of O176 with a closure theorem over
+  -- the lowered curve) aborted the whole `#closure_coverage` command and no later claim was counted. Each comparison
+  -- now gets its own heartbeat budget (`withCurrHeartbeats`) and a timeout counts as no match (never as a match).
+  let r ← tryCatchRuntimeEx (Core.withCurrHeartbeats (withReducible (do
       if ← isDefEq (unfoldAlias env a) (unfoldAlias env b) then processPostponed (mayPostpone := false)
-      else pure false)
-    catch _ => pure false
+      else pure false)))
+    (fun _ => pure false)
   unless r do s.restore
   return r
 

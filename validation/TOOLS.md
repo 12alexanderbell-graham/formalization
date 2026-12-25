@@ -157,3 +157,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/PullbackULift.lean` | The universe lift of schemes preserves pullbacks over an affine base (general tool) | FFUniv |
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/SeparatedULift.lean` | Closed immersions, separatedness and properness reflect along the universe lift (general tool) | FFUniv |
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/SpecNat.lean` | The comparison `schemeLift (Spec R) ≅ Spec (ULift R)` is natural in `R` (general tool) | FFUniv |
+| `runs/2026-12-25T0627Z/O/ffbsd/universe/CurveComplLower.lean` | Reader B's lowered curve: places, valuations and completions match (row O176) | FFUniv |
+| `runs/2026-12-25T0627Z/O/ffbsd/universe/CurveFFLower.lean` | Reader B's lowered curve: places, function field and stalks match (row O176) | FFUniv |
+| `runs/2026-12-25T0627Z/O/ffbsd/universe/SmoothULift.lean` | Smoothness of relative dimension `n` reflects along the universe lift (general tool) | FFUniv |

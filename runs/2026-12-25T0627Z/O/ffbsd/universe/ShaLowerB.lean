@@ -70,8 +70,11 @@ noncomputable abbrev lxB : ReaderFFBSDB.Lx (lowerCurve.{w, v} D) x₀ ≃+* Read
 theorem lxB_alg (a : (lowerCurve.{w, v} D).K) :
     lxB.{w, v} D x₀ (algebraMap (lowerCurve.{w, v} D).K (ReaderFFBSDB.Lx (lowerCurve.{w, v} D) x₀) a) =
       algebraMap D.K (ReaderFFBSDB.Lx D (placeEquivB.{w, v} D x₀)) (ffEquiv.{w, v} D a) := by
-  change ksEquivU.{w, v} (kvB.{w, v} D x₀) (algebraMap _ _ (algebraMap (lowerCurve.{w, v} D).K _ a)) =
-    algebraMap _ _ (algebraMap D.K _ (ffEquiv.{w, v} D a))
+  change ksEquivU.{w, v} (kvB.{w, v} D x₀) (algebraMap ((lowerCurve.{w, v} D).Kv x₀)
+      (ReaderFFBSDA.Ks ((lowerCurve.{w, v} D).Kv x₀))
+      (algebraMap (lowerCurve.{w, v} D).K ((lowerCurve.{w, v} D).Kv x₀) a)) =
+    algebraMap (D.Kv (placeEquivB.{w, v} D x₀)) (ReaderFFBSDA.Ks (D.Kv (placeEquivB.{w, v} D x₀)))
+      (algebraMap D.K (D.Kv (placeEquivB.{w, v} D x₀)) (ffEquiv.{w, v} D a))
   rw [ksEquivU_alg, kvB_alg]
 
 theorem lxB_comp : (algebraMap D.K (ReaderFFBSDB.Lx D (placeEquivB.{w, v} D x₀))).comp (ffEquiv.{w, v} D).toRingHom =
@@ -95,6 +98,8 @@ theorem galAct_locB (h : ReaderFFBSDB.Gx D (placeEquivB.{w, v} D x₀))
   apply Additive.toMul.injective
   exact (ptsEquivLower_ptsMap.{w, v} (ffEquiv.{w, v} D) (toA A) (lxB.{w, v} D x₀) _ _ (lxB_comp.{w, v} D x₀)
     (lxB.{w, v} D x₀) _ _ (lxB_comp.{w, v} D x₀) (gxB.{w, v} D x₀ h).toRingHom h.toRingHom
-    (RingHom.ext fun y => (galEquivU_apply.{w, v} (kvB.{w, v} D x₀) h y).symm) _ _ (Additive.toMul P)).symm
+    (RingHom.ext fun y => (galEquivU_apply.{w, v} (kvB.{w, v} D x₀) h y).symm)
+    (RingHom.ext fun a => (gxB.{w, v} D x₀ h).commutes (algebraMap (lowerCurve.{w, v} D).K _ a))
+    (RingHom.ext fun a => h.commutes (algebraMap D.K _ a)) (Additive.toMul P)).symm
 
 end FFUniv

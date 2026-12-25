@@ -1,0 +1,2 @@
+import Closure.FFBSDShaBUniv
+#print axioms FFBSDShaBUniv.reading_ffbsd_sha_B_univ
