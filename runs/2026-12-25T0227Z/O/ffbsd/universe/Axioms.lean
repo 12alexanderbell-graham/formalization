@@ -1,4 +1,4 @@
-import Closure.FFUnivSchemeULift
+import Closure.FFUnivSmallScheme
 #print axioms FFUniv.germ_stalkIso_hom
 #print axioms FFUniv.isLocalHom_uliftFunctor_map
 #print axioms FFUniv.isLocalHom_of_uliftFunctor_map
@@ -43,3 +43,38 @@ import Closure.FFUnivSchemeULift
 #print axioms FFUniv.schemeLiftCompForget
 #print axioms FFUniv.fullyFaithfulSchemeLift
 #print axioms FFUniv.schemeSpecIso
+#print axioms FFUniv.homeoOpens
+#print axioms FFUniv.mem_homeoOpens
+#print axioms FFUniv.mem_homeoOpens_inverse
+#print axioms FFUniv.mem_homeoOpens_apply
+#print axioms FFUniv.isSheaf_homeo
+#print axioms FFUniv.homeoNhds
+#print axioms FFUniv.homeoStalkIso
+#print axioms FFUniv.shrinkSpace
+#print axioms FFUniv.shrinkHomeo
+#print axioms FFUniv.shrinkPresheaf
+#print axioms FFUniv.shrinkCompUlift
+#print axioms FFUniv.isSheaf_shrinkPresheaf
+#print axioms FFUniv.shrinkStalkIso
+#print axioms FFUniv.isLocalRing_shrink_stalk
+#print axioms FFUniv.lowerLRS
+#print axioms FFUniv.liftLowerHomeo
+#print axioms FFUniv.liftLowerTop
+#print axioms FFUniv.liftLower_opens_eq
+#print axioms FFUniv.liftLowerOpensIso
+#print axioms FFUniv.liftLowerPresheaf
+#print axioms FFUniv.liftLowerIso
+#print axioms FFUniv.isOpenImmersion_of_liftHom
+#print axioms FFUniv.shrinkRingIso
+#print axioms FFUniv.iso_inv_hom_base_apply
+#print axioms FFUniv.lowerScheme
+#print axioms FFUniv.liftLowerSchemeIso
+#print axioms FFUniv.mem_essImage_schemeLift
+#print axioms FFUniv.small_of_isLocalization
+#print axioms FFUniv.small_primeSpectrum
+#print axioms FFUniv.small_sections_of_cover
+#print axioms FFUniv.small_sections_of_affineCover
+#print axioms FFUniv.small_of_affineCover
+#print axioms FFUniv.mem_essImage_of_affineCover
+#print axioms FFUniv.small_of_finiteType
+#print axioms FFUniv.mem_essImage_of_finiteType
