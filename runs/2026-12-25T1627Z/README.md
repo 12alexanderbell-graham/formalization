@@ -23,15 +23,17 @@ universe, for reader B's own `pull`:
   **`UnivBaseLift.preservesLimit_cospan'`** (the universe lift of schemes preserves every pullback; FFUniv's version
   needed an affine base) and `bcLift` (base change of étale schemes commutes with the lift);
   `UnivPushLift.isIso_pullSq` (the chain's pull square is an isomorphism, as an iterated mate);
-* `UnivPullHLift.pullH_lift` (if its compile finishes, see below): reader B's `pullH g φ` on cohomology, moved along the
-  lift, is the same construction on the lift up to the comparison `kappaL g` of the constant sheaves.
+* **`UnivPullHLift.pullH_lift`**: reader B's `pullH g φ` on cohomology, moved along the lift (`extEquivLift`, then
+  `liftZZ`), is the same construction on the lift (`pull (L.map g)` applied, then `θ ≫ liftSh φ`), precomposed with the
+  comparison `kappaL g` of the constant sheaves (the lift of reader B's `constMap g`).
 
 Axioms `[propext, Classical.choice, Quot.sound]` for all 57 declarations of the five general modules
-(`O/tate/universe/axioms.txt`) and for `pullLiftB`, `pullLiftB0` (`TestPull_out.txt`); local compile at OpenAI's pin
+(`O/tate/universe/axioms.txt`), the 6 of `UnivPullHLift` (`axiomsH.txt`) and `pullLiftB`, `pullLiftB0`
+(`TestPull_out.txt`); local compile at OpenAI's pin
 (toolchain v4.34.1, Mathlib d13f23b7).
 
-**Weakest unchecked step behind it:** the CI compile of this run's modules at the pin (coverage-only
-**51820433678** at b57ced71, line O-tatediv-b); and, for `pullH` itself, `kappaL g = constMap (L.map g)` (the
+**Weakest unchecked step behind it:** the CI compile of this run's six modules at the pin (coverage-only
+**51822864759** at d3fc956d, line O-tatediv-b); and, for `pullH` itself, `kappaL g = constMap (L.map g)` (the
 lift's comparison of constant sheaves is reader B's own), not proved yet.
 
 Row O176 stays **NOT DONE**. No new DONE is possible on it until STATE open question 1 is answered (excerpt check).
@@ -50,8 +52,10 @@ Mathlib-only chain FFUniv … UnivKummerLift (25 modules, about 20 minutes) and 
    160155758222, finished 17:07Z (exit 1 = coverage-only marker): `UnivGmLift` 23 and `UnivKummerLift` 5
    declarations checked, 0 non-standard, every other module of the line 0 non-standard; COMPARE OK; kernel skips 0;
    **`COVERAGE 0/2`** as expected (both claims UNIVERSE-SPECIALIZED CONDITIONAL on `SurfaceBridge`).
-2. Coverage-only **51820433678** (b57ced71, O-tatediv-b with this run's `UnivEtLift`, `UnivBaseLift`,
-   `UnivPushLift`, `UnivUlPull`, `UnivPullLift`): dispatched 17:15Z, running at the end of this run.
+2. Coverage-only 51820433678 (b57ced71, this run's first five modules): dispatched 17:15Z, cancelled 17:35Z before it
+   finished, for:
+3. Coverage-only **51822864759** (d3fc956d, O-tatediv-b with this run's `UnivEtLift`, `UnivBaseLift`,
+   `UnivPushLift`, `UnivUlPull`, `UnivPullLift`, `UnivPullHLift`): dispatched 17:36Z, running at the end of this run.
 
 ## Work: reader B's universe route, piece (u4), the pullback (`O/tate/universe/`)
 
@@ -74,7 +78,7 @@ an equivalence, so its pull square needed a proof that a mate is an isomorphism.
   `pullLiftB`, `pullLiftB0` apply `pullLiftIso` to reader B's `pull g`, `pull (L.map g)`, `adj`.
 * `PullHLift.lean` (`Closure.UnivPullHLift`, imports reader B): `pullExt_lift` (general: a pull map on `Ext` moves
   along exact functors commuting up to an isomorphism), `extEquivLift_apply`, `pullLiftB`, `hL`, `kappaL`,
-  `pullH_lift` (status: see the final records).
+  **`pullH_lift`** (local compile at the pin, 6 declarations standard axioms, `axiomsH.txt`).
 
 How the value-lift half works (`isIso_mate_sqU`): compose the square with the sheafification of the source site. The
 composite mate is, after a change of left adjoints (which does not change whether a mate is an isomorphism), the

@@ -1244,6 +1244,6 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `UlPull.lean` (Mathlib only): `UnivUlPull.isIso_mate_change₁`, `isIso_mate_change₂`, `isIso_mate_sqSh`, `isIso_mate_sqLan`, `isIso_vComp`, `vComp_app`, `sqU`, **`isIso_mate_sqU`**.
 - `PullLift.lean`: `UnivPullLift.isIso_hComp`, `sqUl`, `pushSqLift`, `pullBig`, `adjBig`, `pullSqLift`, `pullSqLift_eq`, **`isIso_pullSqLift`**, **`pullLiftIso`**.
 - `TestPull.lean`: reader B's `J`, `siteMap`, `push` by `rfl`; `pullLiftB`, `pullLiftB0`.
-- `PullHLift.lean`: `UnivPullHLift.pullExt_lift`, `extEquivLift_apply`, `pullLiftB`, `hL`, `kappaL`, `pullH_lift` (compile status: run record).
+- `PullHLift.lean`: `UnivPullHLift.pullExt_lift`, `extEquivLift_apply`, `pullLiftB`, `hL`, `kappaL`, **`pullH_lift`**.
 - Open: `kappaL g = constMap (L.map g)`; `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
 

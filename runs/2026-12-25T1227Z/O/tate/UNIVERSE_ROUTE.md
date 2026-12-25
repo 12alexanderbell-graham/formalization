@@ -79,7 +79,7 @@ adjoints `L_S ⊣ (siteMap g)_*`, `L_L ⊣ (siteMap (L.map g))_*`; applied to re
   an isomorphism (`UnivPushLift.isIso_pullSq`);
 * the value lift `ul`: `UnivUlPull.isIso_mate_sqU` (pullback commutes with `sheafCompose U`, general).
 
-Open in (u4): `pullH` along the lift: `UnivPullHLift.pullH_lift` (drafted this run, see the run record) reduces it to
+Open in (u4): `pullH` along the lift: `UnivPullHLift.pullH_lift` (compiled, standard axioms) reduces it to
 **`kappaL g = constMap (L.map g)`** (the lift of reader B's `constMap g`, through `liftZZ` and `pullLiftB`, is the
 lift's `constMap`). Sizing: both are maps `ℤ_{L Y₀} ⟶ pull (L.map g) ℤ_{L Z₀}`, determined by their adjoint
 `ℤ_{L Z₀} ⟶ push (pull ℤ)` (`unit_mateEquiv_symm` for `pullSqLift`, with the push square's components, which are
