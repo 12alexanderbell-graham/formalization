@@ -1158,3 +1158,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `H1A.lean` (general tool): `FFBSDH1A.tmLin`, `dualEquiv`, `dualEquiv_toRat`, `ptsG`, `globTate`, `h1Glob`, `h1Loc`, `finiteDimensional_h1`; `GalA.lean`: `FFBSDGalA.ptEquiv_symm_galAct`, `ptsG_gal`, `globTate_gal`, `h1Glob_gal`, `sigmaG_rel`, `over_inv`, `h1Loc_gal`.
 - `RestrictA.lean` (general tool, Mathlib only): `FFBSDRestrictA.exists_over`; `InvA.lean`: `FFBSDInvA.fixed_iff`, `mem_inertiaInv_iff`, `mem_inv_iff`, `inertiaInv_iff`; `LocalPolyA.lean`: `FFBSDLocalPolyA.localPolyQl_eq`.
 - Open: (a7) global half (STATE next step 2); reader A's convergence part (background) and universe; readers A's leading, C's rank.
+
+## O176 FunctionFieldBSD: reader A's rank route, (a7) global half (run 2026-12-25T0027Z)
+- `runs/2026-12-25T0027Z/O/ffbsd/rankA/RankA.lean`: `FFBSDRankA.localPolyZ_map`, `int_iff` (general); `localPolyQl_rat`, `hint_iff`, `factor_eq`, `lfun_eq_euler`, `rank_order_of_curve` (over ANY reader-B curve, general tool); `rank_eq`, `cast_ne_zero`; `rank_order_A`, `reading_ffbsd_rank_A_of_conv` (reader A's rank claim at universe 0 given `hint` and `hconv`).
+- `runs/2026-12-25T0027Z/O/ffbsd/referee/`: material and referee report on the integrality hypothesis (BACKGROUND; `localPolyZ` FAITHFUL).
+- `runs/2026-12-25T0027Z/O/ffbsd/UNIVERSE_ROUTE.md`: the universe link for readers A and B (and the Tate, ShaAV readers), sized from the library; not started.
+- Open: universe (all FunctionFieldBSD closures at `Type`); the background facts (convergence, integrality) unproved; readers A's leading, C's rank and Ш.

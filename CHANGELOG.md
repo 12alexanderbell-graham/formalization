@@ -2240,3 +2240,9 @@
 - Target O, O176 FunctionFieldBSD (`runs/2026-12-24T2227Z/O/ffbsd/rankA/`): `RANK_A_ROUTE.md`; `RankSplitA.lean`, `TateQZ.lean`, `ResidueA.lean`, `ResidueModelA.lean`, `H1A.lean`, `GalA.lean`, `RestrictA.lean`, `InvA.lean`, `LocalPolyA.lean` (**`FFBSDLocalPolyA.localPolyQl_eq`**: reader A's local factors are reader B's at every place); 45 declarations, standard axioms.
 - Manifest line O-ffbsd-b extended with the nine `rankA` modules; coverage-only 51686072885 (first eight) and a final dispatch at the records commit.
 - Annex LIV: PROMPT working note (Galois compatibilities over a variable abelian variety; `rw` under a `TateData` field type costs `whnf`, rewrite in `T`-free hypotheses); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registrations, TOOLS.md regenerated.
+
+## Run 2026-12-25T0027Z
+- Lock holder from 00:31Z. CI by job ID: coverage-only 51687262486 `COVERAGE 0/6`, the nine `rankA` modules of run 2227Z standard axioms, as expected; judge 51670287438 green (`work` included); judge 51687259331 running.
+- Target O, O176 FunctionFieldBSD (`runs/2026-12-25T0027Z/O/ffbsd/rankA/RankA.lean`): (a7) global half; **`FFBSDRankA.reading_ffbsd_rank_A_of_conv`** (reader A's rank claim at universe 0 from `TheoremA` given integrality and convergence), `lfun_eq_euler`, `rank_eq`, `rank_order_A`, `hint_iff`; 11 declarations, standard axioms. Referee on integrality (`runs/2026-12-25T0027Z/O/ffbsd/referee/`). `UNIVERSE_ROUTE.md`.
+- Manifest line O-ffbsd-b extended with `Closure.FFBSDRankA`; coverage-only 51698087939 dispatched at a7bf3cc0.
+- Annex LIV: PROMPT working note (assemble over a variable curve, places as an `Equiv`; Lean traps of this run); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registration, TOOLS.md regenerated.
