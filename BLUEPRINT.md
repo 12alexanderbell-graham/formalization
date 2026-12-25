@@ -1253,3 +1253,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `KappaLift.lean`: `UnivKappaLift.isTerminalOfIsIso`, `isTerminal_liftTop`, `topMap`, **`alphaInv`**, `sigC`, `sigU`, **`sig`**, `uZ`, `mateSig`, **`ell`**, **`homEquiv_ell_inv`**, `tauG`, `constMap_eq`, `isTerminal_liftSiteTop`, `sections_invSquare`, `sections_pushSqB`, `kappaE`, **`kappaE_eq`**, `kappaE'_eq`, `cancel_map`, `hE`, `pullH_eq`, `pullH_liftK`, `hE_map`, **`pullH_lift`**.
 - Open: `liftDelta` with `ell`; `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
 
+## O176 TateDivisorsSurface reader B: universe route, piece (u5), the surface hypotheses and `K` (run 2026-12-25T2027Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-25T2027Z".
+- `runs/2026-12-25T2027Z/O/tate/universe/ProjULift.lean` (Mathlib only): `UnivProjLift.irr_le`, `comap_comap`, `homeo`, `map_eq_of_id`, `localRingHom_comp_eq`, `comapStructureSheaf_comp_apply`, `comapStructureSheaf_comp_eq`, `secEquiv`, `topIso`, `secIsoApp`, `secIso`, `lrsIso`, **`projLiftIso`**.
+- `ProjProd.lean` (Mathlib only): `UnivProjProd.φ`, `g`, `str`, `h`, **`isClosedImmersion_h`** (any `Algebra Z R`, `R Z : Type u`).
+- `ProjectiveLower.lean` (Mathlib only): `UnivProjectiveLower.gmap`, `projZ`, `liftSpecZTerminal`, `liftProdIsLimit`, **`liftProd`**, **`projective_lower`**.
+- `SurfaceLower.lean` (Mathlib only): `UnivSurfaceLower.finiteType_zero`, **`lower_surface`**.
+- `TestSurface.lean` (`Closure.UnivReaderLower`, OpenAI's library and reader B's file): **`reader_lower`**.
+- `AlgClosureLower.lean` (Mathlib only): `UnivAlgClosureLower.acK`, `acK_alg`, `autLow`, `autUp`, **`autE`**.
+- `KummerEll.lean` ((u4)(a)): `UnivKummerEll.liftDelta_gen`, **`liftDelta_ell`**.
+- Open: `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; the assembly.

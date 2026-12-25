@@ -85,3 +85,8 @@ exit 0
 'UnivAlgClosureLower.acK_symm_alg' depends on axioms: [propext, Quot.sound, Classical.choice]
 module Closure.UnivAlgClosureLower: 8 declarations checked, 0 non-standard
 exit 0
+== Closure.UnivKummerEll
+'UnivKummerEll.liftDelta_ell' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivKummerEll.liftDelta_gen' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivKummerEll: 2 declarations checked, 0 non-standard
+exit 0

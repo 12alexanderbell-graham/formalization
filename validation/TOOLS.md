@@ -184,3 +184,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T1627Z/O/tate/universe/PushLift.lean` | Restriction along base change and the universe lift: the push and pull squares of the chain (general tool) | UnivPushLift |
 | `runs/2026-12-25T1627Z/O/tate/universe/UlPull.lean` | Pullback of sheaves commutes with change of coefficients (general tool) | UnivUlPull |
 | `runs/2026-12-25T1827Z/O/tate/universe/KappaGen.lean` | A comparison of constant sheaves moves along a pull square (general tool) | UnivKappa |
+| `runs/2026-12-25T2027Z/O/tate/universe/AlgClosureLower.lean` | Algebraic closures and their automorphism groups across universes (piece (u5), general tool) | UnivAlgClosureLower |
+| `runs/2026-12-25T2027Z/O/tate/universe/ProjProd.lean` | `Proj R[x] ⟶ Spec R ⨯ Proj Z[x]` is a closed immersion, for any ring map `Z → R`, in any universe (general tool) | UnivProjProd |
+| `runs/2026-12-25T2027Z/O/tate/universe/ProjULift.lean` | `Proj` along the universe lift (general tool) | UnivProjLift |
+| `runs/2026-12-25T2027Z/O/tate/universe/ProjectiveLower.lean` | OpenAI's projectivity shape for a lowered surface (piece (u5), general tool) | UnivProjectiveLower |
