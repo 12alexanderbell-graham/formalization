@@ -117,9 +117,36 @@ noncomputable def ptsEquivLower :
     ReaderFFBSDA.Pts (lowerAV.{w, v} e A) φ₀ ≃* ReaderFFBSDA.Pts A φ :=
   (ptsLower.{w, v} e A φ₀).trans (precompMulEquiv (ptsObjIso.{w, v} e eL φ₀ φ h).symm)
 
+/-- `overIso` with its source written as `(lowerAV e A).X` (one spelling for rewriting). -/
+noncomputable def overIsoAV : (overLift (baseIso.{w, v} e)).obj (lowerAV.{w, v} e A).X ≅ A.X := overIso.{w, v} e A
+
 theorem ptsEquivLower_apply (g : ReaderFFBSDA.Pts (lowerAV.{w, v} e A) φ₀) :
     ptsEquivLower.{w, v} e A eL φ₀ φ h g =
-      (ptsObjIso.{w, v} e eL φ₀ φ h).inv ≫ (overLift (baseIso.{w, v} e)).map g ≫ (overIso.{w, v} e A).hom := rfl
+      (ptsObjIso.{w, v} e eL φ₀ φ h).inv ≫ (overLift (baseIso.{w, v} e)).map g ≫ (overIsoAV.{w, v} e A).hom := rfl
+
+variable {L₀' : Type v} {L' : Type (max v w)} [CommRing L₀'] [CommRing L'] (eL' : L₀' ≃+* L')
+  (ψ₀ : K₀ →+* L₀') (ψ : K →+* L') (h' : ψ.comp e.toRingHom = eL'.toRingHom.comp ψ₀)
+  (σ₀ : L₀ →+* L₀') (σ : L →+* L') (hσ : σ.comp eL.toRingHom = eL'.toRingHom.comp σ₀)
+  (hh₀ : σ₀.comp φ₀ = ψ₀) (hh : σ.comp φ = ψ)
+
+include hσ in
+theorem ptsObjIso_ptsMap :
+    (ptsObjIso.{w, v} e eL' ψ₀ ψ h').inv ≫ (overLift (baseIso.{w, v} e)).map (ReaderFFBSDA.ptsMap φ₀ ψ₀ σ₀ hh₀) =
+      ReaderFFBSDA.ptsMap φ ψ σ hh ≫ (ptsObjIso.{w, v} e eL φ₀ φ h).inv := by
+  apply Over.OverMorphism.ext
+  change (specLiftIso.{w, v} eL').hom ≫ schemeLift.{w, v}.map (Spec.map (CommRingCat.ofHom σ₀)) =
+    Spec.map (CommRingCat.ofHom σ) ≫ (specLiftIso.{w, v} eL).hom
+  exact (specLiftIso_naturality.{w, v} eL eL' σ₀ σ hσ).symm
+
+include hσ in
+/-- **`ptsEquivLower` is natural in the algebra.** -/
+theorem ptsEquivLower_ptsMap (g : ReaderFFBSDA.Pts (lowerAV.{w, v} e A) φ₀) :
+    ptsEquivLower.{w, v} e A eL' ψ₀ ψ h' (ReaderFFBSDA.ptsMap φ₀ ψ₀ σ₀ hh₀ ≫ g) =
+      ReaderFFBSDA.ptsMap φ ψ σ hh ≫ ptsEquivLower.{w, v} e A eL φ₀ φ h g := by
+  rw [ptsEquivLower_apply, ptsEquivLower_apply, Functor.map_comp]
+  simp only [Category.assoc]
+  rw [← Category.assoc (ptsObjIso.{w, v} e eL' ψ₀ ψ h').inv,
+    ptsObjIso_ptsMap.{w, v} e eL φ₀ φ h eL' ψ₀ ψ h' σ₀ σ hσ hh₀ hh, Category.assoc]
 
 end Pts
 

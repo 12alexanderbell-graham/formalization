@@ -1,4 +1,4 @@
-import Closure.FFUnivAVLower
+import Closure.FFUnivGalLower
 #print axioms FFUniv.small_of_iso
 #print axioms FFUniv.small_sections_of_iso
 #print axioms FFUniv.small_schemeLift
@@ -37,3 +37,22 @@ import Closure.FFUnivAVLower
 #print axioms FFUniv.lowerAV
 #print axioms FFUniv.ptsLower
 #print axioms FFUniv.ptsLower_apply
+#print axioms FFUniv.specComp_naturality
+#print axioms FFUniv.schemeSpecIso_naturality
+#print axioms FFUniv.specLiftIso_naturality
+#print axioms FFUniv.ptsObjIso
+#print axioms FFUniv.precompMulEquiv
+#print axioms FFUniv.ptsEquivLower
+#print axioms FFUniv.overIsoAV
+#print axioms FFUniv.ptsEquivLower_apply
+#print axioms FFUniv.ptsObjIso_ptsMap
+#print axioms FFUniv.ptsEquivLower_ptsMap
+#print axioms FFUniv.algKsU
+#print axioms FFUniv.isSepClosure_KsU
+#print axioms FFUniv.ksEquivU
+#print axioms FFUniv.ksEquivU_alg
+#print axioms FFUniv.ksEquivU_comp
+#print axioms FFUniv.galEquivU
+#print axioms FFUniv.galEquivU_apply
+#print axioms FFUniv.ptsKs
+#print axioms FFUniv.ptsKs_galPts
