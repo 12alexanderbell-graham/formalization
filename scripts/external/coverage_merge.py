@@ -59,6 +59,28 @@ for path in sys.argv[1:]:
             if x not in claims: claims.append(x)
             if m.group(2) not in ('', '[]'):
                 notes.setdefault(x, []).append(m.group(2))
+# Run 2026-12-25T1227Z (annex LIV): `COVTOOL` lines (a Readings module imported only as a tool, whose claims are not
+# this line's: `#closure_coverage … | <tools>`) were dropped here, so the first merged run with a tool marker
+# (O-shaav-h1, 51771332336: 34 environments, COVERAGE 2/3) printed the right count but no line showing that the marker
+# took effect. Pass them through, one line per tool: in how many environments it was imported, the largest number of
+# its claims left out, or that no environment imported it.
+tool_in, tool_out, tool_n = {}, {}, {}
+for path in sys.argv[1:]:
+    for ln in open(path, encoding='utf-8', errors='replace').read().splitlines():
+        m = re.search(r"COVTOOL (\S+): imported as a tool, (\d+) sorry'd claims", ln)
+        if m:
+            tool_in[m.group(1)] = tool_in.get(m.group(1), 0) + 1
+            tool_n[m.group(1)] = max(tool_n.get(m.group(1), 0), int(m.group(2)))
+            continue
+        m = re.search(r'COVTOOL (\S+): not imported in this environment', ln)
+        if m:
+            tool_out[m.group(1)] = tool_out.get(m.group(1), 0) + 1
+for t in sorted(set(tool_in) | set(tool_out)):
+    if t in tool_in:
+        print(f"COVTOOL {t}: imported as a tool in {tool_in[t]} of {len(sys.argv) - 1} environments, "
+              f"up to {tool_n[t]} sorry'd claims of its own line not counted here")
+    else:
+        print(f'COVTOOL {t}: not imported in any of {len(sys.argv) - 1} environments')
 print(f'COVERAGE input: merged from {len(sys.argv) - 1} environments (closure modules that cannot be imported together)')
 for x in sorted(claims):
     if x in closed:
