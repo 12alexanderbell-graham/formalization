@@ -1,0 +1,11 @@
+import Closure.UnivExtInj
+import Closure.UnivSheafCompose
+#print axioms UnivExtInj.preservesInjectiveObjects_of_separator
+#print axioms UnivExtInj.mapExt_bijective_of_separator
+#print axioms UnivExtInj.extEquivOfSeparator
+#print axioms UnivSheafCompose.preservesColimit_comp_of
+#print axioms UnivSheafCompose.preservesColimitsOfShape_sheafCompose
+#print axioms UnivSheafCompose.preservesLimitsOfShape_sheafCompose
+#print axioms UnivSheafCompose.preservesFiniteColimits_sheafCompose
+#print axioms UnivSheafCompose.preservesFiniteLimits_sheafCompose
+#print axioms UnivExtInj.subobjectsFrom_id
