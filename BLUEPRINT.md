@@ -1200,3 +1200,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `ShaBLower.lean`: `sigmaLow`, `ptMap_locB`, `mksB_galAct`, `cocB`, `isCocycle_cocB`, `sigmaLow_over`, `locTriv_cocB`, `shaLowerB`, `shaLowerB_injective`, `finite_sha_of_lowerB`.
 - `ShaBUniv.lean`: **`FFBSDShaBUniv.reading_ffbsd_sha_B_univ`** (reader B's Ш claim at every universe).
 - Open: the rank claims at every universe (readers A and B); the leading claims; the Tate and ShaAV readers.
+
+## O176 FunctionFieldBSD: both rank claims at every universe (run 2026-12-25T0827Z)
+- `runs/2026-12-25T0827Z/O/ffbsd/universe/RankLowerA.lean`: `FFUniv.localPoly_congr` (general), `continuous_kvEquivU`, `kvEquivU_le_one`, `kvsEquivU_alg`, `aeval_kvsEquivU`, `int_iffU`, `max_iffU`, `vsEquivU`, `card_placeEquivU`, `inertia_iffU`, `frob_iffU`, `localEmbD`, `localEmbD_emb`, `localEmbD_over`, `lowerChoice`, `mem_inertia_lower`, `lowerFamily`, `lowerFamily_apply`, `ringChar_eq`, `tateHom`, `ptsKsAdd`, `ptsKsAdd_galPts`, `tateEquiv`, `tateEquiv_galTate`, `h1Equiv`, `h1Equiv_galH1`, `mem_inertiaInv_lower`, `localPolyQl_lower`, `localPolyZ_lower`, `lfun_lower`, `hint_lower`, `rankAK_lower`.
+- `RankAUniv.lean`: `FFBSDRankAUniv.rank_order_A_univ`, **`reading_ffbsd_rank_A_univ_of_conv`**.
+- `RankLowerB.lean`: `FFUniv.mapRingEquiv_le_one`, `isIntegralElem_congr`, `localPoly_congrB` (general); `qv_congr`, `intIsoV`, `intHom_intIsoV`, `inB_congr`, `inMax_congr`, `inertia_congr`, `frob_congr` (variable curves); `eV`, `rhoLow`, `rhoLow_apply`, `inclLow`, `inclLow_apply`, `range_inclLow`, `spans_low`, `lattice_low`, `inclLow_equivariant`, `lowerTateG`, `h1B`, `dual_lower`, `contra_lower`, `mem_inv_lower`, `localPoly_lowerTateG` (variable objects); `kvB_le_one`, `qv_lower`, `inertia_lower`, `frob_lower`, `tgB`, `tgB_act`, `lowerTate`, `localPoly_lowerTate`, `lfun_lowerB`, `rank_lowerB`.
+- `RankBUniv.lean`: **`FFBSDRankBUniv.reading_ffbsd_rank_B_univ_of_conv`**.
+- Open: the background facts (reader A's integrality, the convergence parts), the leading claims, the Tate and ShaAV readers at every universe.

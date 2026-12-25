@@ -160,3 +160,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0627Z/O/ffbsd/universe/CurveComplLower.lean` | Reader B's lowered curve: places, valuations and completions match (row O176) | FFUniv |
 | `runs/2026-12-25T0627Z/O/ffbsd/universe/CurveFFLower.lean` | Reader B's lowered curve: places, function field and stalks match (row O176) | FFUniv |
 | `runs/2026-12-25T0627Z/O/ffbsd/universe/SmoothULift.lean` | Smoothness of relative dimension `n` reflects along the universe lift (general tool) | FFUniv |
+| `runs/2026-12-25T0827Z/O/ffbsd/universe/RankLowerA.lean` | Reader A's L-function and rank across universes (row O176; the linear-algebra lemma is a general tool) | FFUniv |
+| `runs/2026-12-25T0827Z/O/ffbsd/universe/RankLowerB.lean` | Reader B's L-function and rank across universes (row O176; the first three lemmas are general tools) | FFUniv |
