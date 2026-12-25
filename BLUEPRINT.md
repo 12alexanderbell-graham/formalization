@@ -1228,3 +1228,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `EtaleSheafULift.lean`: `UnivEtaleSheaf.isEquivalence_affine`, `affineEquiv`, `hasLimits0`, `hasLimits1`, `hasSheafify0w`, `grothendieckJU`, `congrJU`, `chain`, `liftSh`, **`extEquivLift`**.
 - `ConstULift.lean` ((u4), first object): `UnivConstLift.pushConst`, `invConst`, `ZZ`, `ZZw`, `ulZZ`, `hasSheafifySmall`, `chainZZ`, **`liftZZ`**.
 - Open: (u4) reader B's `Gm`, `mu`, Kummer sequence and the rest along `liftSh`, (u5) lowering and assembly.
+
+## O176 TateDivisorsSurface reader B: universe route, piece (u4), objects and Kummer boundary (run 2026-12-25T1427Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-25T1427Z".
+- `runs/2026-12-25T1427Z/O/tate/universe/GmULift.lean`: `UnivGmLift.pushSh`, `invSh`, `shY`, `shL`, **`chainSh`**, `unitsF`, `unitsUliftEquiv`, `unitsUlift`, `uliftUlift`, `ringsAE`, `gammaAE`, `ringsLift`, `unitsPresheaf`, `Gm`, `ulGm`, `unitsAE`, `chainGm`, **`liftGm`**, `mu`, `additive_liftSh`, `preservesFiniteLimits_liftSh`, `preservesFiniteColimits_liftSh`, **`liftMu`**.
+- `KummerULift.lean`: `UnivKummerLift.kummer`, `liftMu_hom_ι`, **`liftKummer`**, **`extEquivLift_comp_extClass`**, **`liftDelta`**, `trans`, `liftMu_trans`, `extEquivLift_comp_mk₀`.
+- `TestGm.lean`: reader B's `unitsPresheaf`, `Gm`, `mu`, `kummer` by `rfl`; `gmB`, `muB`, `deltaB` at reader B's universe 0.
+- Open: (u4) the pullback (`pull`, `pullH`, `gmMap`, `muMap`, `constMap`), `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).

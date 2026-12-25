@@ -44,3 +44,23 @@ So (u3) went through the affine sites:
   `Pic`, `cl`, `clZ`, `clQ`, `gal`.
 * **(u5)** the lowering of `(k, X, f, K)` with FFUniv's tools (`lowerOver`, `smoothOfRelativeDimension_of_lift`), plus
   `IsProjectiveOver` along the lift, then the assembly from `closure_B_integral`, `closure_B_rational`.
+
+## Status after run 2026-12-25T1427Z
+
+(u4) continued (`runs/2026-12-25T1427Z/O/tate/universe/`, Mathlib only, local compile at the pin, standard axioms):
+**`UnivGmLift.liftGm`**, **`liftMu`** (through the general **`chainSh`**: the chain sends a sheafified presheaf to a
+sheafified presheaf, given the comparison on the lift's affine étale site, where the units presheaf is `R ↦ Rˣ` and
+`liftAE` is `R ↦ ULift R`), **`UnivKummerLift.liftKummer`**, `extEquivLift_comp_extClass`, `extEquivLift_comp_mk₀`,
+**`liftDelta`** (the Kummer boundary along the lift), `liftMu_trans` (the change of level). Reader B's `Gm`, `mu`,
+`kummer`, `unitsPresheaf` are ours by `rfl` (`TestGm.lean`).
+
+Open in (u4): the pullback. `liftSh ⋙ pull (schemeLift.map g) ≅ pull g ⋙ liftSh` for reader B's `pull` (left adjoint
+of the restriction `push g` along `siteMap g`, base change of étale schemes), with `gmMap`, `muMap` and `constMap`
+compatible, so that `pullH` (hence `picBar` along `pullback.fst` and `galLevel` along `conj σ`) moves along the lift.
+Sizing before writing (annex LIV note of run 2026-12-24T1427Z): `push` is a restriction, so its compatibility with each
+step of the chain is of the kind done this run (whiskering), but the affine steps need `siteMap g` on affine étale
+objects (base change of `Spec R` over an affine base is affine: `isAffine_of_isAffine_isAffine_isAffine`), and `ul`
+commutes with `pull` only through the mate of the `push` isomorphism (`ul` is not an equivalence: check that the mate
+is an isomorphism, e.g. both sides are sheafifications of left Kan extensions and `uliftFunctor` preserves
+colimits). Then `Xbar` (FFUniv's `PullbackULift` for the pullback along `Spec K → Spec k`), `Tl`, `Pic`, `cl`, `clZ`,
+`clQ`, `gal`, and (u5).

@@ -19,4 +19,7 @@
 'UnivKummerLift.liftKummer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnivKummerLift.extEquivLift_comp_extClass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnivKummerLift.liftDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivKummerLift.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivKummerLift.liftMu_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivKummerLift.extEquivLift_comp_mk₀' depends on axioms: [propext, Classical.choice, Quot.sound]
 OK Test.AxGm (lean exit 0)

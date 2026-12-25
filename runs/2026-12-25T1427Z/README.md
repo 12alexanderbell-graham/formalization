@@ -29,7 +29,7 @@ Axioms `[propext, Classical.choice, Quot.sound]` (one declaration without `Class
 Mathlib d13f23b7).
 
 **Weakest unchecked step behind it:** the CI compile of the two new modules at the pin (line O-tatediv-b,
-coverage-only **51804628114** at c7263a99); and the pullback part of (u4): `liftSh` is not yet shown to commute with
+coverage-only **51804628114** at c7263a99; run 1227Z's five modules confirmed by CI 51792655858 this run); and the pullback part of (u4): `liftSh` is not yet shown to commute with
 reader B's `pull g` (needed for `picBar` along `pullback.fst` and the Galois action `conj σ`).
 
 Row O176 stays **NOT DONE**. No new DONE is possible on it until STATE open question 1 is answered (excerpt check).
@@ -44,9 +44,13 @@ for `TestGm` (about 15 minutes, in parallel). 8 GB, 2 cores. CI working.
 
 ## CI read by run and job ID
 
-1. Coverage-only **51792655858** (fdef2d7d, O-tatediv-b), job 160117665618: still running at the end of this run
-   (started 13:31Z; the previous O-tatediv-b coverage run took 90 minutes). Not read. Next run reads it (or
-   51804628114, which carries the same modules plus this run's two).
+1. Coverage-only **51792655858** (fdef2d7d, O-tatediv-b), job 160117665618, finished 15:16Z (exit 1 = coverage-only
+   marker): run 1227Z's five modules compiled at the pin, 0 non-standard (`UnivEtaleULift` 12, `UnivAffineEtaleULift`
+   13, `UnivAffineEtaleSite` 9, `UnivEtaleSheaf` 10, `UnivConstLift` 8 declarations checked), every other module of
+   the line 0 non-standard; COMPARE OK; kernel skips 0; **`COVERAGE 0/2`** as expected (both claims
+   UNIVERSE-SPECIALIZED), merged from 48 environments.
+2. Coverage-only **51804628114** (c7263a99, O-tatediv-b with this run's two modules, before `trans`, `liftMu_trans`,
+   `extEquivLift_comp_mk₀`), job 160155758222: running at the end of this run.
 
 ## Work: reader B's universe route, piece (u4) (`O/tate/universe/`)
 

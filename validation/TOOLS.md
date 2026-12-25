@@ -176,3 +176,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T1227Z/O/tate/universe/ConstULift.lean` | Constant sheaves along `UnivEtaleSheaf.liftSh` (general tool) | UnivConstLift |
 | `runs/2026-12-25T1227Z/O/tate/universe/EtaleSheafULift.lean` | Étale `Ext` along the universe lift of the base scheme (general tool) | UnivEtaleSheaf |
 | `runs/2026-12-25T1227Z/O/tate/universe/EtaleULift.lean` | Étale morphisms along the universe lift of schemes (general tool) | UnivEtale |
+| `runs/2026-12-25T1427Z/O/tate/universe/GmULift.lean` | Reader B's `𝔾_m` along `UnivEtaleSheaf.liftSh` (general tool) | UnivGmLift |
+| `runs/2026-12-25T1427Z/O/tate/universe/KummerULift.lean` | Reader B's Kummer sequence and its boundary along `UnivEtaleSheaf.liftSh` (general tool) | UnivKummerLift |
