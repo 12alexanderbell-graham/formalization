@@ -142,3 +142,10 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/FieldLower.lean` | Every global function field is countable, hence lives in universe 0 up to isomorphism (general tool) | FFUniv |
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/RingULift.lean` | A universe lift functor for commutative rings, preserving limits and filtered colimits (general tool) | CommRingCat |
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/SpaceULift.lean` | The universe lift of a locally ringed space (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/HomeoSheaf.lean` | Sheaves and stalks along a homeomorphism between spaces of different universes (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/LowerScheme.lean` | Lowering a small scheme to a smaller universe (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/LowerULift.lean` | Lowering a small locally ringed space to a smaller universe (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/MapULift.lean` | The universe lift of locally ringed spaces on morphisms: a fully faithful functor (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/SchemeULift.lean` | The universe lift of schemes (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/SmallScheme.lean` | When a scheme is small (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/SpecULift.lean` | The universe lift of `Spec R` is `Spec (ULift R)` (general tool) | FFUniv |

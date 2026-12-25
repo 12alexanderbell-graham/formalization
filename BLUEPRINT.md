@@ -1165,3 +1165,13 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-25T0027Z/O/ffbsd/UNIVERSE_ROUTE.md`: the universe link for readers A and B (and the Tate, ShaAV readers), sized from the library; not started.
 - Open: universe (all FunctionFieldBSD closures at `Type`); the background facts (convergence, integrality) unproved; readers A's leading, C's rank and Ш.
 - `runs/2026-12-25T0027Z/O/ffbsd/universe/`: `RingULift.lean` (`CommRingCat.uliftFunctor`, `preservesLimitsOfShape_uliftFunctor`, `preservesColimitsOfShape_uliftFunctor`, `isSheaf_comp_uliftFunctor`), `SpaceULift.lean` (`FFUniv.opensEquiv`, `liftPresheaf`, `isSheaf_liftPresheaf`, `nhdsFunctor`, `stalkIso`, `isLocalRing_stalk`, `liftLRS`), `FieldLower.lean` (`FFUniv.countable_functionField`, `Lowered`, `lower`, `Lowered.hconst`): universe route (v1) and (v2) through locally ringed spaces.
+
+## O176 FunctionFieldBSD: universe route piece (v2), the lift of schemes and its essential image (run 2026-12-25T0227Z)
+- `runs/2026-12-25T0227Z/O/ffbsd/universe/MapULift.lean`: `FFUniv.liftHom`, `stalkMap_liftPHom`, `liftFunctor`, `fullyFaithfulLiftFunctor`.
+- `SpecULift.lean`: `specComp`, `specComp_base_apply`, `isLocalization_ulift`, `isIso_stalkMap_specComp`, `specIso`.
+- `SchemeULift.lean`: `isOpenImmersion_liftHom`, `liftScheme`, `schemeLift`, `fullyFaithfulSchemeLift`, `schemeSpecIso`.
+- `HomeoSheaf.lean`: `homeoOpens`, `isSheaf_homeo`, `homeoStalkIso` (along a homeomorphism across universes).
+- `LowerULift.lean`: `shrinkPresheaf`, `isSheaf_shrinkPresheaf`, `lowerLRS`, `liftLowerIso`.
+- `LowerScheme.lean`: `isOpenImmersion_of_liftHom`, `lowerScheme`, `liftLowerSchemeIso`, `mem_essImage_schemeLift`.
+- `SmallScheme.lean`: `small_of_affineCover`, `small_sections_of_affineCover`, `mem_essImage_of_affineCover`, `mem_essImage_of_finiteType`.
+- Open: (v3) group structure, properness, geometric integrality along the lowering; (v4) points and Ш; then the readers' claims at every universe.
