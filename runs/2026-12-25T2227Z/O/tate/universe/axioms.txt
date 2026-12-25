@@ -1,0 +1,68 @@
+== Closure.UnivSheafifyLift
+'UnivSheafifyLift.ext_lift' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.wr' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eIso' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.iota_eHom' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.ext_sheafify_dense' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eInv_eHom' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.MP' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.ext_compose' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eHom_eInv' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eInv.congr_simp' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eIso_fac' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.instIsIsoSheafNU' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.NQ' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.ext_iota' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.iota' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.iota_comp' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.cQ' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eHom.congr_simp' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.nU' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.tMap_fac' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.comp_hom_assoc' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eInv_fac' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.nU_fac' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.tMap' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eHom' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eInv' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.eHom_fac' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivSheafifyLift.betaP' depends on axioms: [Quot.sound, propext, Classical.choice]
+module Closure.UnivSheafifyLift: 28 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivGmEll
+'UnivGmEll.muOf_trans' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.isCoverDense_liftEtU' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.kummerOf' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.muOf' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.liftDelta_of' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.muOf_hom_ι' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.isLocallyFull_liftEtU' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.eGm' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.theta' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmEll.eGm_fac' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivGmEll: 10 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivGmMapLift
+'UnivGmMapLift.exch' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivGmMapLift.units_square' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.homEquiv_mate' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivGmMapLift.invSquare_sections' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.kernel_square' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivGmMapLift.muMap_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.tail_cancel' does not depend on any axioms
+'UnivGmMapLift.iota_natural' depends on axioms: [Quot.sound, propext, Classical.choice]
+'UnivGmMapLift.transpose_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.iota_pushSq' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.toSheafify_homEquiv_symm' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.iota_pushSq_hom' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.transpose_gmMap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivGmMapLift.gmMap_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivGmMapLift: 14 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivPicLift
+'UnivPicLift.pullH_gmMap_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivPicLift.pullH_muMap_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivPicLift.hGm' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivPicLift.hMu' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivPicLift: 4 declarations checked, 0 non-standard
+exit 0

@@ -75,6 +75,34 @@ theorem iota_natural {M M' : Sheaf J B} (f : M ⟶ M') :
 
 end Iota
 
+
+/-! ## General: a kernel square from the square of the ambient objects -/
+
+section KernelSquare
+
+universe u₁ v₁ u₂ v₂ u₃ v₃ u₄ v₄
+
+variable {CZ : Type u₁} {CY : Type u₂} {DZ : Type u₃} {DY : Type u₄} [Category.{v₁} CZ] [Category.{v₂} CY]
+  [Category.{v₃} DZ] [Category.{v₄} DY] {P : CZ ⥤ CY} {PL : DZ ⥤ DY} {LZ : CZ ⥤ DZ} {LY : CY ⥤ DY}
+
+/-- Over variables: if the ambient maps commute with the lift (`hG`), so do the maps of subobjects. -/
+theorem kernel_square (a : LZ ⋙ PL ⟶ P ⋙ LY) {M G : CZ} {M' G' : CY} {m γ : DZ} {m' γ' : DY}
+    {ιZ : M ⟶ G} {ιY : M' ⟶ G'} {ιLZ : m ⟶ γ} {ιLY : m' ⟶ γ'} (hm : Mono ιLY)
+    {mu : P.obj M ⟶ M'} {gm : P.obj G ⟶ G'} {muL : PL.obj m ⟶ m'} {gmL : PL.obj γ ⟶ γ'}
+    {eZ : LZ.obj G ⟶ γ} {eY : LY.obj G' ⟶ γ'} {muZ : LZ.obj M ⟶ m} {muY : LY.obj M' ⟶ m'}
+    (h1 : mu ≫ ιY = P.map ιZ ≫ gm) (h2 : muL ≫ ιLY = PL.map ιLZ ≫ gmL)
+    (h3 : muZ ≫ ιLZ = LZ.map ιZ ≫ eZ) (h4 : muY ≫ ιLY = LY.map ιY ≫ eY)
+    (hG : PL.map eZ ≫ gmL = a.app G ≫ LY.map gm ≫ eY) :
+    PL.map muZ ≫ muL = a.app M ≫ LY.map mu ≫ muY := by
+  refine (cancel_mono ιLY).1 ?_
+  have hn := a.naturality ιZ
+  simp only [Functor.comp_map] at hn
+  rw [Category.assoc, h2, ← Category.assoc, ← Functor.map_comp, h3, Functor.map_comp, Category.assoc, hG,
+    ← Category.assoc, hn, Category.assoc, Category.assoc, Category.assoc, h4, ← Category.assoc (LY.map mu),
+    ← Functor.map_comp, h1, Functor.map_comp, Category.assoc]
+
+end KernelSquare
+
 /-! ## Reader B's transpose of `gmMap`, at any universe -/
 
 section Transpose
@@ -164,6 +192,154 @@ theorem iota_pushSq (P : Sheaf (SheafHTransport.JU Y₀) AddCommGrpCat.{max v w 
   exact h.symm
 
 end Push
+
+
+/-! ## The units presheaves along base change and the lift -/
+
+section Units
+
+variable {Y₀ Z₀ : Scheme.{v}} (g : Y₀ ⟶ Z₀)
+
+/-- **Pulling a unit back along `V ×_{Z₀} Y₀ → V`, then lifting, is lifting, then pulling back along
+`L V ×_{L Z₀} L Y₀ → L V`** (read through `siteLift g`). -/
+theorem units_square :
+    Functor.whiskerRight (ReaderTateB.unitsMap g) AddCommGrpCat.uliftFunctor.{w + 1, v + 1} ≫
+      Functor.whiskerLeft (ReaderTateB.siteMap g).op (UnivGmEll.theta.{w, v} Y₀).hom ≫
+      Functor.whiskerRight (NatTrans.op (UnivBaseLift.siteLift.{w, v} g).hom)
+        (UnivGmLift.unitsPresheaf (schemeLift.{w, v}.obj Y₀)) =
+    (UnivGmEll.theta.{w, v} Z₀).hom ≫
+      Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀).op (ReaderTateB.unitsMap (schemeLift.{w, v}.map g)) := by
+  refine NatTrans.ext (funext fun V => ?_)
+  ext x
+  apply ULift.ext
+  apply Additive.toMul.injective
+  apply Units.ext
+  have h2 := PreservesPullback.iso_inv_fst schemeLift.{w, v} (ULiftHom.equiv.inverse.obj V.unop).hom g
+  have h3 := congrArg Scheme.Hom.appTop h2
+  rw [Scheme.Hom.comp_appTop] at h3
+  exact ConcreteCategory.congr_hom h3 (ULift.up.{w} (Additive.toMul x.down.down).val)
+
+end Units
+
+/-! ## `gmMap` along the lift -/
+
+section GmMap
+
+variable {Y₀ Z₀ : Scheme.{v}} (g : Y₀ ⟶ Z₀)
+
+/-- `iota` on a pushforward, then the chain's push square: restriction along `siteLift g` of `iota`. -/
+theorem iota_pushSq_hom (P : Sheaf (SheafHTransport.JU Y₀) AddCommGrpCat.{max v w + 1}) :
+    (UnivSheafifyLift.iota (UnivBaseLift.liftEtU.{w, v} Z₀) (UnivEtaleSheaf.chain.{w, v} Z₀)
+        (UnivPushLift.chainInvU.{w, v} Z₀) ((UnivPushLift.pushB (ReaderTateB.siteMap g)).obj P)).hom ≫
+      Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀).op
+        ((UnivPushLift.pushSq.{w, v} (ReaderTateB.siteMap g) (ReaderTateB.siteMap (schemeLift.{w, v}.map g))
+          (UnivBaseLift.siteLift.{w, v} g)).natTrans.app P).hom =
+    Functor.whiskerLeft (ReaderTateB.siteMap g).op
+        (UnivSheafifyLift.iota (UnivBaseLift.liftEtU.{w, v} Y₀) (UnivEtaleSheaf.chain.{w, v} Y₀)
+          (UnivPushLift.chainInvU.{w, v} Y₀) P).hom ≫
+      Functor.whiskerRight (NatTrans.op (UnivBaseLift.siteLift.{w, v} g).hom)
+        ((UnivEtaleSheaf.chain.{w, v} Y₀).functor.obj P).obj := by
+  have h := congrArg (fun k => k.hom) (iota_pushSq.{w, v} g P)
+  have h2 := invSquare_sections.{w, v} g ((UnivEtaleSheaf.chain.{w, v} Y₀).functor.obj P)
+  exact h.trans ((congrArg (fun k => Functor.whiskerLeft (ReaderTateB.siteMap g).op
+    ((UnivEtaleSheaf.chain.{w, v} Y₀).unit.app P).hom ≫ k) h2).trans (Category.assoc _ _ _).symm)
+
+/-- **The transpose of `gmMap` along the lift**: `eGm` then the transpose of `gmMap (L g)` is the lift of the
+transpose of `gmMap g`, then the push square, then `eGm`. -/
+theorem transpose_lift :
+    (UnivGmEll.eGm.{w, v} Z₀).hom ≫ (ReaderTateB.adj (schemeLift.{w, v}.map g)).homEquiv _ _
+        (ReaderTateB.gmMap (schemeLift.{w, v}.map g)) =
+    (UnivEtaleSheaf.liftSh.{w, v} Z₀).map ((ReaderTateB.adj g).homEquiv _ _ (ReaderTateB.gmMap g)) ≫
+      (UnivKappaLift.pushSqB.{w, v} g).natTrans.app (ReaderTateB.Gm Y₀) ≫
+      (ReaderTateB.push (schemeLift.{w, v}.map g)).map (UnivGmEll.eGm.{w, v} Y₀).hom := by
+  haveI := UnivSheafUlift.hasSheafifyBig.{0, v + 1} (SheafHTransport.JU Z₀)
+  haveI := UnivEtaleSheaf.hasSheafify0w.{w, v} Z₀
+  haveI := UnivSheafUlift.hasSheafifyBig.{0, max v w + 1} (SheafHTransport.JU (schemeLift.{w, v}.obj Z₀))
+  haveI := UnivSheafUlift.preservesSheafificationUlift.{w + 1, v + 1} (SheafHTransport.JU Z₀)
+  refine UnivSheafifyLift.ext_lift (UnivBaseLift.liftEtU.{w, v} Z₀) AddCommGrpCat.uliftFunctor.{w + 1, v + 1}
+    (UnivEtaleSheaf.chain.{w, v} Z₀) (UnivPushLift.chainInvU.{w, v} Z₀) (UnivGmLift.unitsPresheaf Z₀) _ _ ?_
+  have e1Z := UnivGmEll.eGm_fac.{w, v} Z₀
+  have e2L := transpose_gmMap (schemeLift.{w, v}.map g)
+  have L1 := ((reassoc_of% e1Z) (Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀).op
+      ((ReaderTateB.adj (schemeLift.{w, v}.map g)).homEquiv _ _ (ReaderTateB.gmMap (schemeLift.{w, v}.map g))).hom)).trans
+    (congrArg (fun k => (UnivGmEll.theta.{w, v} Z₀).hom ≫ Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀).op k) e2L)
+  refine L1.trans ?_
+  have hN := iota_natural (UnivBaseLift.liftEtU.{w, v} Z₀) (UnivEtaleSheaf.chain.{w, v} Z₀)
+    (UnivPushLift.chainInvU.{w, v} Z₀) ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Z₀)).map
+      ((ReaderTateB.adj g).homEquiv _ _ (ReaderTateB.gmMap g)))
+  have hN' := congrArg (fun k => k.hom) hN
+  simp only [ObjectProperty.FullSubcategory.comp_hom] at hN'
+  have hP := UnivKappaLift.pushSqB_app.{w, v} g (ReaderTateB.Gm Y₀)
+  have hS := iota_pushSq_hom.{w, v} g ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)).obj (ReaderTateB.Gm Y₀))
+  have hX := exch (NatTrans.op (UnivBaseLift.siteLift.{w, v} g).hom) (UnivGmEll.eGm.{w, v} Y₀).hom.hom
+  have e2 := transpose_gmMap g
+  have e1Y := UnivGmEll.eGm_fac.{w, v} Y₀
+  have hX2 := exch (NatTrans.op (UnivBaseLift.siteLift.{w, v} g).hom)
+    (toSheafify (ReaderTateB.J (schemeLift.{w, v}.obj Y₀)) (ReaderTateB.unitsPresheaf (schemeLift.{w, v}.obj Y₀)))
+  have us := units_square.{w, v} g
+  have hW := ((Functor.whiskerRight_comp (toSheafify (SheafHTransport.JU Z₀) (UnivGmLift.unitsPresheaf Z₀))
+      ((ReaderTateB.adj g).homEquiv _ _ (ReaderTateB.gmMap g)).hom AddCommGrpCat.uliftFunctor.{w + 1, v + 1}).symm.trans
+    (congrArg (fun k => Functor.whiskerRight k AddCommGrpCat.uliftFunctor.{w + 1, v + 1}) e2)).trans
+    (Functor.whiskerRight_comp _ _ AddCommGrpCat.uliftFunctor.{w + 1, v + 1})
+  rw [hP]
+  have R := (congrArg (fun k => UnivSheafifyLift.wr (SheafHTransport.JU Z₀) AddCommGrpCat.uliftFunctor.{w + 1, v + 1}
+      (UnivGmLift.unitsPresheaf Z₀) ≫ k) ((reassoc_of% hN') (Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀).op
+        ((UnivPushLift.pushSq.{w, v} (ReaderTateB.siteMap g) (ReaderTateB.siteMap (schemeLift.{w, v}.map g))
+          (UnivBaseLift.siteLift.{w, v} g)).natTrans.app
+            ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)).obj (ReaderTateB.Gm Y₀))).hom ≫
+        Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀ ⋙ UnivBaseLift.siteMapU (schemeLift.{w, v}.map g)).op
+          (UnivGmEll.eGm.{w, v} Y₀).hom.hom))).trans <|
+    (congrArg (fun k => UnivSheafifyLift.wr (SheafHTransport.JU Z₀) AddCommGrpCat.uliftFunctor.{w + 1, v + 1}
+      (UnivGmLift.unitsPresheaf Z₀) ≫ ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Z₀)).map
+          ((ReaderTateB.adj g).homEquiv _ _ (ReaderTateB.gmMap g))).hom ≫ k)
+      ((reassoc_of% hS) (Functor.whiskerLeft (UnivBaseLift.liftEtU.{w, v} Z₀ ⋙
+        UnivBaseLift.siteMapU (schemeLift.{w, v}.map g)).op (UnivGmEll.eGm.{w, v} Y₀).hom.hom))).trans <|
+    (congrArg (fun k => UnivSheafifyLift.wr (SheafHTransport.JU Z₀) AddCommGrpCat.uliftFunctor.{w + 1, v + 1}
+      (UnivGmLift.unitsPresheaf Z₀) ≫ ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Z₀)).map
+          ((ReaderTateB.adj g).homEquiv _ _ (ReaderTateB.gmMap g))).hom ≫
+        Functor.whiskerLeft (ReaderTateB.siteMap g).op
+          (UnivSheafifyLift.iota (UnivBaseLift.liftEtU.{w, v} Y₀) (UnivEtaleSheaf.chain.{w, v} Y₀)
+            (UnivPushLift.chainInvU.{w, v} Y₀)
+              ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)).obj (ReaderTateB.Gm Y₀))).hom ≫ k) hX).trans <|
+    ((reassoc_of% hW) _).trans <|
+    (congrArg (fun k => Functor.whiskerRight (ReaderTateB.unitsMap g) AddCommGrpCat.uliftFunctor.{w + 1, v + 1} ≫
+      Functor.whiskerLeft (ReaderTateB.siteMap g).op k ≫
+        Functor.whiskerRight (NatTrans.op (UnivBaseLift.siteLift.{w, v} g).hom)
+          (UnivGmLift.Gm (schemeLift.{w, v}.obj Y₀)).obj) e1Y).trans <|
+    (congrArg (fun k => Functor.whiskerRight (ReaderTateB.unitsMap g) AddCommGrpCat.uliftFunctor.{w + 1, v + 1} ≫
+      Functor.whiskerLeft (ReaderTateB.siteMap g).op (UnivGmEll.theta.{w, v} Y₀).hom ≫ k) hX2.symm).trans <|
+    (reassoc_of% us) _
+  exact R.symm
+
+/-- **Reader B's `gmMap` along the universe lift**: `(L g)^*` of `eGm`, then `gmMap (L g)`, is `pullLiftB`, then the
+lift of `gmMap g`, then `eGm`. -/
+theorem gmMap_lift :
+    (ReaderTateB.pull (schemeLift.{w, v}.map g)).map (UnivGmEll.eGm.{w, v} Z₀).hom ≫
+        ReaderTateB.gmMap (schemeLift.{w, v}.map g) =
+      (UnivPullHLift.pullLiftB.{w, v} g).hom.app (ReaderTateB.Gm Z₀) ≫
+        (UnivEtaleSheaf.liftSh.{w, v} Y₀).map (ReaderTateB.gmMap g) ≫ (UnivGmEll.eGm.{w, v} Y₀).hom := by
+  apply ((ReaderTateB.adj (schemeLift.{w, v}.map g)).homEquiv _ _).injective
+  refine (Adjunction.homEquiv_naturality_left _ _ _).trans ?_
+  refine Eq.trans ?_ ((congrArg ((ReaderTateB.adj (schemeLift.{w, v}.map g)).homEquiv _ _)
+    (Category.assoc _ _ _).symm).trans (Adjunction.homEquiv_naturality_right _ _ _)).symm
+  refine Eq.trans ?_ (congrArg (· ≫ (ReaderTateB.push (schemeLift.{w, v}.map g)).map (UnivGmEll.eGm.{w, v} Y₀).hom)
+    (homEquiv_mate (ReaderTateB.adj g) (ReaderTateB.adj (schemeLift.{w, v}.map g)) (UnivKappaLift.pushSqB.{w, v} g)
+      (ReaderTateB.gmMap g))).symm
+  exact (transpose_lift.{w, v} g).trans (Category.assoc _ _ _).symm
+
+/-- **Reader B's `muMap` along the universe lift**, with `UnivGmEll.muOf eGm`. -/
+theorem muMap_lift (N : ℕ) :
+    (ReaderTateB.pull (schemeLift.{w, v}.map g)).map (UnivGmEll.muOf.{w, v} Z₀ (UnivGmEll.eGm.{w, v} Z₀) N).hom ≫
+        ReaderTateB.muMap (schemeLift.{w, v}.map g) N =
+      (UnivPullHLift.pullLiftB.{w, v} g).hom.app (ReaderTateB.mu Z₀ N) ≫
+        (UnivEtaleSheaf.liftSh.{w, v} Y₀).map (ReaderTateB.muMap g N) ≫
+          (UnivGmEll.muOf.{w, v} Y₀ (UnivGmEll.eGm.{w, v} Y₀) N).hom := by
+  exact kernel_square (UnivPullHLift.pullLiftB.{w, v} g).hom
+    (inferInstance : Mono (kernel.ι (N • 𝟙 (UnivGmLift.Gm (schemeLift.{w, v}.obj Y₀))))) (ReaderTateB.muMap_ι g N)
+    (ReaderTateB.muMap_ι (schemeLift.{w, v}.map g) N) (UnivGmEll.muOf_hom_ι.{w, v} Z₀ (UnivGmEll.eGm.{w, v} Z₀) N)
+    (UnivGmEll.muOf_hom_ι.{w, v} Y₀ (UnivGmEll.eGm.{w, v} Y₀) N) (gmMap_lift.{w, v} g)
+
+end GmMap
 
 end
 
