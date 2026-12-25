@@ -39,7 +39,9 @@ from their committed sources first). 8 GB container, one compile at a time. CI w
 2. Coverage-only 51728535035 (26aab8d5), job 159912113194: `COVERAGE 0/6`, reader A's and B's Ш `UNIVERSE-SPECIALIZED`;
    as expected.
 3. Coverage-only 51735606470 (34c1f509, run 0427Z's final, expected `COVERAGE 1/6`) and 51732702479: still running at
-   08:40Z (started 05:57Z and 05:34Z). Judge 51735967812 (189f0eb9): running. Not read: next run.
+   09:05Z (started 05:57Z and 05:34Z). Judge 51735967812 (189f0eb9): running. Not read: next run.
+4. Dispatched this run: coverage-only **51747153065** at e322a2a0 (all seven modules, the repaired checker; expect
+   `COVERAGE 2/6`).
 
 ## Work (`O/ffbsd/universe/`)
 
