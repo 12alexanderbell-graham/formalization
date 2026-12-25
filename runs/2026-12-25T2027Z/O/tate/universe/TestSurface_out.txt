@@ -1,0 +1,2 @@
+'reader_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK TestSurface (lean exit 0)  [pin_compile.sh at OpenAI's pin 25d68c071 against the O-tatediv-b build of run 51822864759, run 2026-12-25T2027Z]
