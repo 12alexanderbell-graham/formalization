@@ -1,0 +1,6 @@
+'UnivPullHLift.pullExt_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivPullHLift.extEquivLift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivPullHLift.pullLiftB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivPullHLift.hL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivPullHLift.kappaL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivPullHLift.pullH_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

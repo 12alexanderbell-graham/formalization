@@ -112,7 +112,7 @@ theorem pullH_lift {G : ReaderTateB.Sh Z₀} {F : ReaderTateB.Sh Y₀} (φ : (Re
   simp only [hL, kappaL]
   rw [e1, extEquivLift_apply, key, extEquivLift_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
   simp only [Ext.mk₀_comp_mk₀_assoc, Ext.comp_assoc_of_third_deg_zero, Category.assoc]
-  simp only [← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.comp_id]
+  simp only [← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
   rfl
 
 end
