@@ -41,9 +41,11 @@ unpacked). No outside build fetched: every module of this run is Mathlib only. 8
    (`FFUnivRankLowerA` 32, `FFBSDRankAUniv` 2, `FFUnivRankLowerB` 35, `FFBSDRankBUniv` 1 declarations) and every other
    module standard axioms; kernel skips 0; COMPARE OK (244 challenge declarations, 0 differences). The job's exit 1
    is the coverage-only marker.
-2. Coverage-only **51764962565** (818e2669, O-shaav-univ): still running at the end of this run (its coverage step
-   uses the script of 818e2669, so it will print `COVERAGE 1/4`; with this run's tool marker the same modules count
-   1/1 on O-shaav-h1, below).
+2. Coverage-only **51764962565** (818e2669, O-shaav-univ), job 160028853030 (finished 11:47Z): **`COVERAGE 1/4`**, as
+   expected with the old script: `ReaderShaAVA.reading_shaav_finite` **closed by `SAVUnivA.readerA_claim_univ`** in CI's
+   own compile (so ShaAV reader A at every universe is confirmed by CI), the three `ReaderFFBSDA` claims NOT CLOSED
+   (the tool reading this run's marker leaves out); 27 modules, 292 axiom lists, 0 non-standard; COMPARE OK; kernel skips
+   0. Job exit 1 = coverage-only marker.
 3. Coverage-only **51771332336** (90bc2da3, O-shaav-h1 with O-shaav-univ's modules folded in and `Readings.FFBSDA`
    marked as a tool): list job 160049157517 success (check_manifest OK; coverage control main/tool/notool/absent/bad-tool
    all OK on CI); coverage job running at the end of this run.
