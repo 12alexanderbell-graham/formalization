@@ -1,4 +1,5 @@
 import Closure.FFBSDRankAUniv
+import Closure.FFBSDRankBUniv
 #print axioms FFUniv.localPoly_congr
 #print axioms FFUniv.continuous_kvEquivU
 #print axioms FFUniv.kvEquivU_le_one
@@ -31,5 +32,41 @@ import Closure.FFBSDRankAUniv
 #print axioms FFUniv.lfun_lower
 #print axioms FFUniv.hint_lower
 #print axioms FFUniv.rankAK_lower
+#print axioms FFUniv.mapRingEquiv_le_one
+#print axioms FFUniv.isIntegralElem_congr
+#print axioms FFUniv.localPoly_congrB
+#print axioms FFUniv.qv_congr
+#print axioms FFUniv.intIsoV
+#print axioms FFUniv.intHom_intIsoV
+#print axioms FFUniv.inB_congr
+#print axioms FFUniv.inMax_congr
+#print axioms FFUniv.inertia_congr
+#print axioms FFUniv.frob_congr
+#print axioms FFUniv.eV
+#print axioms FFUniv.rhoLow
+#print axioms FFUniv.rhoLow_apply
+#print axioms FFUniv.inclLow
+#print axioms FFUniv.inclLow_apply
+#print axioms FFUniv.range_inclLow
+#print axioms FFUniv.spans_low
+#print axioms FFUniv.lattice_low
+#print axioms FFUniv.inclLow_equivariant
+#print axioms FFUniv.lowerTateG
+#print axioms FFUniv.h1B
+#print axioms FFUniv.dual_lower
+#print axioms FFUniv.contra_lower
+#print axioms FFUniv.mem_inv_lower
+#print axioms FFUniv.localPoly_lowerTateG
+#print axioms FFUniv.kvB_le_one
+#print axioms FFUniv.qv_lower
+#print axioms FFUniv.inertia_lower
+#print axioms FFUniv.frob_lower
+#print axioms FFUniv.tgB
+#print axioms FFUniv.tgB_act
+#print axioms FFUniv.lowerTate
+#print axioms FFUniv.localPoly_lowerTate
+#print axioms FFUniv.lfun_lowerB
+#print axioms FFUniv.rank_lowerB
 #print axioms FFBSDRankAUniv.rank_order_A_univ
 #print axioms FFBSDRankAUniv.reading_ffbsd_rank_A_univ_of_conv
+#print axioms FFBSDRankBUniv.reading_ffbsd_rank_B_univ_of_conv
