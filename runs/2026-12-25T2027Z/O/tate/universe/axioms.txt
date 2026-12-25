@@ -1,0 +1,87 @@
+== Closure.UnivProjLift
+'UnivProjLift.comap_comap'' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.projLiftIso' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.irr_le' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.secIso' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.comap_comap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.secIsoApp' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.comapStructureSheaf_comp_apply' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.lrsIso' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.localRingHom_comp_eq' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.comapStructureSheaf_apply' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.map_eq_of_id' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.comapStructureSheaf_comp_eq' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.topIso' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.secEquiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjLift.homeo' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivProjLift: 15 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivProjProd
+'UnivProjProd.g' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.preimage_U' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.b' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.φ' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.appLE_bijective' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.X_mem_irrelevant' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.range_a' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.X_deg' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.generated' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.U' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.sn' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.irrelevant_map' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.h' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.irrelevant_le_span' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.isClosedImmersion_h' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.a_snd' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.isAffineHom_snd' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.surj_of_eq' depends on axioms: [propext, Quot.sound, Classical.choice]
+'GradedRingHom.mk.congr_simp' does not depend on any axioms
+'UnivProjProd.a' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.iSup_basicOpen' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.appLE_congr' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.ψ' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.range_b' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.surj_app' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.appLE_top' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.top_le' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.surj_j' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.str' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.adjoin_X' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.iSup_U' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.top_le_b' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjProd.a_fst' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivProjProd: 33 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivProjectiveLower
+'UnivProjectiveLower.liftProd_snd_assoc' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.liftProd_fst' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.gmapZ'' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.gmapZ' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.projZ' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.gmap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.liftProd_snd' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.projective_lower' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.gmapZ_h1' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.liftSpecZTerminal' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivProjectiveLower.liftProd_fst_assoc' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.liftProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.liftProdIsLimit' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivProjectiveLower.gmapZ_h2' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivProjectiveLower: 14 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivSurfaceLower
+'UnivSurfaceLower.finiteType_zero' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivSurfaceLower.lower_surface' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivSurfaceLower: 2 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivAlgClosureLower
+'UnivAlgClosureLower.autE_apply' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.autUp' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.acK_alg' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.autLow' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.acK.congr_simp' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.acK' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.autE' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivAlgClosureLower.acK_symm_alg' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivAlgClosureLower: 8 declarations checked, 0 non-standard
+exit 0

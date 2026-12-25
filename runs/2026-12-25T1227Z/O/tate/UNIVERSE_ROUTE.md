@@ -100,3 +100,23 @@ Open in (u4): run 1427Z's `liftDelta` restated with `ell` (a copy of its proof);
 transposes of `unitsMap`; same method as `kappaE_eq`: a unit-mate square on sections, on the affine étale site where
 `liftGm` is explicit); then `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`, and (u5).
 
+
+## Status after run 2026-12-25T2027Z
+
+(u5), the surface hypotheses and `K`, done (`runs/2026-12-25T2027Z/O/tate/universe/`, local compile at the pin, standard
+axioms): **`UnivReaderLower.reader_lower`** (module of O-tatediv-b, compiled against OpenAI's library and reader B's
+file): reader B's `k` finite, `SmoothOfRelativeDimension 2 f`, `IsProjectiveOver f` at universe `u` give `k₀ : Type`,
+`c : k₀ ≃+* k`, `X₀`, `f₀`, `eX : lift X₀ ≅ X` with `lift f₀ = eX.hom ≫ f ≫ specLiftIso c`, and OpenAI's `Smooth f₀`,
+`Projective f₀`, `krullDim X₀ ≤ 2`. Reader B's `IsProjectiveOver f₀` itself is NOT produced (it would need the square
+`projLiftIso ≫ lift PPstr₀ = PPstr ≫ specLiftIso c`, a global-sections computation through `Proj.toSpecZero`); the
+universe-0 closure does not need it (`TateBClose.closure_integral` takes it as an unused argument; the assembly should
+call `integral_of`/`rational_of` with `Comparator.tate_divisors_surface(_integral)` directly, as `closure_integral`
+does). `K`: `UnivAlgClosureLower.acK c K : k̄₀ ≃+* K` over `c`, `autE : Aut_k(K) ≃* Aut_{k₀}(k̄₀)`. General tools:
+`UnivProjLift.projLiftIso` (`Proj` along the universe lift), `UnivProjProd.isClosedImmersion_h` (any `Z → R`, any
+universe), `UnivProjectiveLower.liftProd`.
+
+Open: (u4) `liftDelta` with `ell` (written as `runs/2026-12-25T2027Z/O/tate/universe/KummerEll.lean`, the same proof
+for any morphism into the lifted `ℤ`; see the run record for whether it compiled), `gmMap`, `muMap`, then `Xbar`
+(along `eX`, `specLiftIso c`, `acK`; FFUniv's `PullbackULift`), `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal` (along `autE`);
+then the assembly: for reader B's claim at `(k, X, f, K)`, `reader_lower` and the universe-0 claim at
+`(k₀, X₀, f₀, k̄₀)`, transported by (u4).
