@@ -104,7 +104,7 @@ importing readers A, B, C, the closures and `SAVUnivA`): `ReaderShaAVA.reading_s
 `SAVUnivA.readerA_claim_univ`**, `ReaderShaAVB` closed by `ShaAVMainB.readerB_claim`, `ReaderShaAVC` not closed (the
 reader defect adjudicated by run 2026-12-23T0627Z, C' closed separately); the three `ReaderFFBSDA` claims also appear
 (NOT CLOSED) because the universe tools import `Readings.FFBSDA` (see Annex LIV). New manifest line **O-shaav-univ** (so
-O-shaav-h1's count is unchanged); coverage-only dispatched at the final commit.
+O-shaav-h1's count is unchanged); coverage-only **51764962565** at 818e2669.
 
 ## Measure
 
