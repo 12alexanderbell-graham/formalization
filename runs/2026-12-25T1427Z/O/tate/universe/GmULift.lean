@@ -170,9 +170,7 @@ def gammaAE (S : Scheme.{u}) :
 def ringsLift (Y₀ : Scheme.{v}) :
     (UnivAffineEtale.liftAE.{w, v} Y₀).op ⋙ ringsAE (schemeLift.{w, v}.obj Y₀) ≅
       ringsAE Y₀ ⋙ CommRingCat.uliftFunctor.{w, v} :=
-  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => by
-    rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp]
-    rfl)
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm)
 
 end Units
 
@@ -214,25 +212,25 @@ def unitsAE : (UnivAffineEtale.equivAE.{w, v} Y₀).inverse.op ⋙ (Scheme.Affin
       (ULiftHom.equiv.symm : SheafHTransport.EtU Y₀ ≌ Y₀.Etale).inverse.op ⋙
         (unitsPresheaf Y₀ ⋙ AddCommGrpCat.uliftFunctor.{w + 1, v + 1}) ≅
       ringsAE Y₀ ⋙ unitsF ⋙ AddCommGrpCat.uliftFunctor.{v + 1, v} ⋙ AddCommGrpCat.uliftFunctor.{w + 1, v + 1} :=
-    isoWhiskerRight (gammaAE Y₀)
+    Functor.isoWhiskerRight (gammaAE Y₀)
       (unitsF ⋙ AddCommGrpCat.uliftFunctor.{v + 1, v} ⋙ AddCommGrpCat.uliftFunctor.{w + 1, v + 1})
   let b : ringsAE Y₀ ⋙ unitsF ⋙ AddCommGrpCat.uliftFunctor.{v + 1, v} ⋙
         AddCommGrpCat.uliftFunctor.{w + 1, v + 1} ≅
       ringsAE Y₀ ⋙ CommRingCat.uliftFunctor.{w, v} ⋙ unitsF ⋙
         AddCommGrpCat.uliftFunctor.{max v w + 1, max v w} :=
-    isoWhiskerLeft (ringsAE Y₀ ⋙ unitsF) uliftUlift.{w, v} ≪≫
-      isoWhiskerLeft (ringsAE Y₀) (isoWhiskerRight unitsUlift.{w, v}.symm
+    Functor.isoWhiskerLeft (ringsAE Y₀ ⋙ unitsF) uliftUlift.{w, v} ≪≫
+      Functor.isoWhiskerLeft (ringsAE Y₀) (Functor.isoWhiskerRight unitsUlift.{w, v}.symm
         AddCommGrpCat.uliftFunctor.{max v w + 1, max v w})
   let c : G3.op ⋙ ringsAE Y₀ ⋙ CommRingCat.uliftFunctor.{w, v} ⋙ unitsF ⋙
         AddCommGrpCat.uliftFunctor.{max v w + 1, max v w} ≅ R :=
-    isoWhiskerLeft G3.op (isoWhiskerRight (ringsLift.{w, v} Y₀).symm
+    Functor.isoWhiskerLeft G3.op (Functor.isoWhiskerRight (ringsLift.{w, v} Y₀).symm
         (unitsF ⋙ AddCommGrpCat.uliftFunctor.{max v w + 1, max v w})) ≪≫
-      isoWhiskerRight (NatIso.op (UnivAffineEtale.equivAE.{w, v} Y₀).counitIso).symm R
+      Functor.isoWhiskerRight (NatIso.op (UnivAffineEtale.equivAE.{w, v} Y₀).counitIso).symm R
   let d : (Scheme.AffineEtale.Spec (schemeLift.{w, v}.obj Y₀)).op ⋙
       ((Scheme.Etale.forget _ ⋙ Over.forget _).op ⋙ Scheme.Γ ⋙ unitsF ⋙
         AddCommGrpCat.uliftFunctor.{max v w + 1, max v w}) ≅ R :=
-    isoWhiskerRight (gammaAE (schemeLift.{w, v}.obj Y₀)) (unitsF ⋙ AddCommGrpCat.uliftFunctor.{max v w + 1, max v w})
-  isoWhiskerLeft G3.op (a ≪≫ b) ≪≫ c ≪≫ d.symm
+    Functor.isoWhiskerRight (gammaAE (schemeLift.{w, v}.obj Y₀)) (unitsF ⋙ AddCommGrpCat.uliftFunctor.{max v w + 1, max v w})
+  Functor.isoWhiskerLeft G3.op (a ≪≫ b) ≪≫ c ≪≫ d.symm
 
 /-- The chain applied to the lifted `𝔾_m`. -/
 def chainGm : (UnivEtaleSheaf.chain.{w, v} Y₀).functor.obj
@@ -266,13 +264,19 @@ theorem preservesFiniteLimits_liftSh : PreservesFiniteLimits (UnivEtaleSheaf.lif
     (UnivEtaleSheaf.chain.{w, v} Y₀).functor)
   exact comp_preservesFiniteLimits _ _
 
+/-- `liftSh` preserves finite colimits. -/
+theorem preservesFiniteColimits_liftSh : PreservesFiniteColimits (UnivEtaleSheaf.liftSh.{w, v} Y₀) := by
+  change PreservesFiniteColimits (UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀) ⋙
+    (UnivEtaleSheaf.chain.{w, v} Y₀).functor)
+  exact comp_preservesFiniteColimits _ _
+
 /-- **`liftSh` sends reader B's `μ_N` of `Y₀` to reader B's `μ_N` of its universe lift.** -/
 def liftMu (N : ℕ) : (UnivEtaleSheaf.liftSh.{w, v} Y₀).obj (mu Y₀ N) ≅ mu (schemeLift.{w, v}.obj Y₀) N :=
   haveI := additive_liftSh.{w, v} Y₀
   haveI := preservesFiniteLimits_liftSh.{w, v} Y₀
   PreservesKernel.iso (UnivEtaleSheaf.liftSh.{w, v} Y₀) (N • 𝟙 (Gm Y₀)) ≪≫
     kernel.mapIso _ _ (liftGm.{w, v} Y₀) (liftGm.{w, v} Y₀) (by
-      rw [Functor.map_nsmul, Functor.map_id, Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp,
+      rw [Functor.map_nsmul, CategoryTheory.Functor.map_id, Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.id_comp,
         Category.comp_id])
 
 end Mu
