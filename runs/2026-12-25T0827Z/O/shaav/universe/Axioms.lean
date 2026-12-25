@@ -1,4 +1,5 @@
 import Closure.SAVUnivGen
+import Closure.SAVUnivInf
 #print axioms SAVUniv.toF
 #print axioms SAVUniv.toS
 #print axioms SAVUniv.lowerS
@@ -24,3 +25,12 @@ import Closure.SAVUnivGen
 #print axioms SAVUniv.acE_jLow
 #print axioms SAVUniv.galRes_jLow
 #print axioms SAVUniv.h1Low_res
+#print axioms SAVUniv.small_numberField
+#print axioms SAVUniv.instNumberFieldShrink
+#print axioms SAVUniv.infEquiv
+#print axioms SAVUniv.wabsE
+#print axioms SAVUniv.norm_wabsE
+#print axioms SAVUniv.continuous_wabsE
+#print axioms SAVUniv.continuous_wabsE_symm
+#print axioms SAVUniv.cE
+#print axioms SAVUniv.cE_alg

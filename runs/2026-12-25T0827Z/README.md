@@ -39,8 +39,10 @@ their committed sources first). 8 GB container, one compile at a time. CI workin
    `UNIVERSE-SPECIALIZED` (run 0627Z's modules were not yet in it); 28 axiom lists, 0 non-standard. The job's exit 1 is
    the coverage-only marker ("NOT a replay verdict"), not a failure of a module.
 2. Judge 51735967812 (189f0eb9): success. 51732702479: completed (failure = coverage-only marker, as its siblings).
-3. Coverage-only 51747153065 (e322a2a0, run 0627Z's final, expect `COVERAGE 2/6`): still running at 09:10Z (started
-   07:26Z). Not read: next run.
+3. Coverage-only 51747153065 (e322a2a0, run 0627Z's final), job 159971596378 (finished 09:07Z): **`COVERAGE 2/6`**, as
+   expected: both Ш claims closed (`FFBSDShaAUniv.reading_ffbsd_sha_A_univ`, `FFBSDShaBUniv.reading_ffbsd_sha_B_univ`),
+   rank and leading NOT CLOSED; every module 0 non-standard. So both blind readings of the Ш claim are now closed at their
+   stated universe by the independent CI compile too.
 4. Dispatched this run: 51757841190 (793329eb, reader A's modules only; cancelled once the second was dispatched) and
    **51760344996** (2de516fc, all four modules of this run; expect `COVERAGE 2/6`, every module standard axioms).
 
@@ -69,11 +71,25 @@ their committed sources first). 8 GB container, one compile at a time. CI workin
 70 declarations, standard axioms (`axioms.txt`), no `sorry`. Manifest line O-ffbsd-b extended with the four modules
 (`check_manifest.py` OK).
 
+## Work, second part: ShaAV reader A at every universe (`O/shaav/`)
+
+`UNIVERSE_ROUTE.md` (sized from the library first: (s1)-(s7)), then pieces (s1)-(s5), general, over VARIABLE fields,
+Mathlib and the FunctionFieldBSD universe tools only (`O/shaav/universe/`, 34 declarations, standard axioms, `axioms.txt`):
+5. **`SAVLowerGen.lean`** (`Closure.SAVUnivGen`): `toF`, `toS`, **`lowerS`** (ShaAV reader A's abelian variety lowered
+   through `FFUniv.lowerAV`), `acE` (`IsAlgClosure.equivOfEquiv`), `galAut`, `galAutInv`, `galE`, **`continuous_galE_symm`**
+   (through Mathlib's continuous `mapOfAlgebra`, across universes: the reader's own `galRes` is single-universe), `ptsE`,
+   `ptsE_map`, `ptsE_act`, `cocLow`, **`h1Low`**, `h1Low_zero`, **`h1Low_injective`**, `jLow`, `galRes_jLow`,
+   **`h1Low_res`**.
+6. **`SAVInf.lean`** (`Closure.SAVUnivInf`): `small_numberField`, `instNumberFieldShrink`, `infEquiv`, `wabsE`, **`cE`**,
+   **`cE_alg`** (completions at infinite places along the lowering).
+Remaining: (s6) finite places (no valuation lemma for `HeightOneSpectrum.equivOfRingEquiv` at the pin; route in the
+file) and (s7) the assembly and a manifest line. Not yet on a manifest line, so not yet compiled by CI.
+
 ## Measure
 
 FunctionFieldBSD reading claims derived from OpenAI's frozen theorem at their stated universe, modulo background facts
 only: 2/6 (the two Ш claims, outright) → 4/6 (plus both rank claims, modulo background); closed outright at statement
-level: 2/6 unchanged (CI count pending). Universe route: Ш (readers A, B) → Ш and rank (readers A, B). Time: about 35
+level: 2/6 unchanged (CI count pending). Universe route: Ш (readers A, B) → Ш and rank (readers A, B); ShaAV reader A's universe route 0/7 → 5/7 pieces. Time: about 35
 minutes for both rank transports (seven failed compiles in all, five of them in reader B's module: see Annex LIV).
 
 ## Annex LIV

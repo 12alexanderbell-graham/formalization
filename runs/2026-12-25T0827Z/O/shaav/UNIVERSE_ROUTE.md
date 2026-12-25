@@ -17,8 +17,13 @@ The reader states every universe, so the CI coverage count calls it `UNIVERSE-SP
 `eF : F₀ ≃+* F`, `h1Low_zero`, **`h1Low_injective`**, `jLow` (embeddings `k̄ → F̄` lowered), `galRes_jLow`,
 **`h1Low_res`** (`h1Low` commutes with the reader's `H1.res`). Not yet on a manifest line (see (s7)).
 
+**Status, later the same run:** (s4)-(s5) done (`runs/2026-12-25T0827Z/O/shaav/universe/SAVInf.lean`,
+`Closure.SAVUnivInf`): `small_numberField` (by `FFUniv.countable_of_finite ℚ k`), `instNumberFieldShrink`
+(`NumberField.of_ringEquiv k (Shrink k) …`: `K L` explicit), `infEquiv`, `wabsE` (`WithAbs.congr`; the norm is preserved by
+`rfl`), `cE` (`InfinitePlace.Completion.equiv` with `mapRingEquiv`), `cE_alg` (`mapRingHom_coe` after `ext`). Next: (s6).
+
 **Pieces.**
-- (s1)-(s3) done (above).
+- (s1)-(s5) done (above).
 - **(s4) the number field** (small): `k : Type u` with `[NumberField k]` is countable (finite over `ℚ`), so
   `k₀ := Shrink.{0} k`, `Shrink.ringEquiv`, `NumberField k₀` by Mathlib's `NumberField.of_ringEquiv` (as `FFUniv.lower`
   does for function fields). Search first: a `Countable` instance for number fields at the pin (else
