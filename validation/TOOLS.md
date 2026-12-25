@@ -165,3 +165,8 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0827Z/O/shaav/universe/SAVFin.lean` | ShaAV reader A across universes: finite places (row O176; the Dedekind-domain lemmas are a general tool) | SAVUniv |
 | `runs/2026-12-25T0827Z/O/shaav/universe/SAVInf.lean` | ShaAV reader A across universes: the number field and its infinite places (row O176; general tool) | SAVUniv |
 | `runs/2026-12-25T0827Z/O/shaav/universe/SAVLowerGen.lean` | ShaAV reader A across universes: algebraic closures, Galois groups, points, `H¹` and restriction (row O176; general tool) | SAVUniv |
+| `runs/2026-12-25T1027Z/O/tate/universe/ExtInj.lean` | Injectives and `Ext` along a fully faithful exact functor with a separator in its image (run 2026-12-25T1027Z) | UnivExtInj |
+| `runs/2026-12-25T1027Z/O/tate/universe/SepUlift.lean` | The separator of abelian sheaves in a larger universe comes from the smaller one (run 2026-12-25T1027Z) | UnivSepUlift |
+| `runs/2026-12-25T1027Z/O/tate/universe/SheafComposeExact.lean` | `sheafCompose J F` preserves the limits and colimits that `F` preserves (run 2026-12-25T1027Z) | UnivSheafCompose |
+| `runs/2026-12-25T1027Z/O/tate/universe/SheafUlift.lean` | Abelian sheaves on a small site, valued in a larger universe (run 2026-12-25T1027Z) | UnivSheafUlift |
+| `runs/2026-12-25T1027Z/O/tate/universe/SubUlift.lean` | Sheaves with small values come from the smaller universe; subobjects (run 2026-12-25T1027Z) | UnivSubUlift |

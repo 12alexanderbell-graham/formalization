@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Injectives and `Ext` along a fully faithful exact functor with a separator in its image (run 2026-12-25T1027Z)
 
-General, Mathlib only. Piece (u1) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md` (O176 TateDivisorsSurface,
+A general tool, Mathlib only. Piece (u1) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md` (O176 TateDivisorsSurface,
 reader B at every universe): reader B computes `Sheaf.H` in `Sheaf (J Y) AddCommGrpCat.{u+1}`, so its claims at
 universe `u` and at universe `0` are about `Ext` groups in two different categories. Mathlib at the pin has
 `Functor.mapExt_bijective_of_preservesInjectiveObjects` (a fully faithful exact functor that preserves injectives

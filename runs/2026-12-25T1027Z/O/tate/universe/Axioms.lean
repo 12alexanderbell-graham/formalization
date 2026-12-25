@@ -1,5 +1,9 @@
 import Closure.UnivExtInj
 import Closure.UnivSheafCompose
+import Closure.UnivSheafUlift
+import Closure.UnivSepUlift
+import Closure.UnivSubUlift
+#print axioms UnivExtInj.subobjectsFrom_id
 #print axioms UnivExtInj.preservesInjectiveObjects_of_separator
 #print axioms UnivExtInj.mapExt_bijective_of_separator
 #print axioms UnivExtInj.extEquivOfSeparator
@@ -8,4 +12,17 @@ import Closure.UnivSheafCompose
 #print axioms UnivSheafCompose.preservesLimitsOfShape_sheafCompose
 #print axioms UnivSheafCompose.preservesFiniteColimits_sheafCompose
 #print axioms UnivSheafCompose.preservesFiniteLimits_sheafCompose
-#print axioms UnivExtInj.subobjectsFrom_id
+#print axioms UnivSheafUlift.hasSheafifyBig
+#print axioms UnivSheafUlift.preservesSheafificationUlift
+#print axioms UnivSheafUlift.preservesFiniteLimits_ul
+#print axioms UnivSheafUlift.preservesFiniteColimits_ul
+#print axioms UnivSheafUlift.isGrothendieckAbelianBig
+#print axioms UnivSepUlift.freeYonedaUliftIso
+#print axioms UnivSepUlift.isSeparator_ul_int
+#print axioms UnivSepUlift.sheafFreeYonedaIso
+#print axioms UnivSepUlift.isSeparator_ul
+#print axioms UnivSubUlift.shrinkSIso
+#print axioms UnivSubUlift.subobjectsFrom_ul
+#print axioms UnivSubUlift.preservesInjectiveObjects_ul
+#print axioms UnivSubUlift.extEquivUl
+#print axioms UnivSubUlift.extEquivUl_apply

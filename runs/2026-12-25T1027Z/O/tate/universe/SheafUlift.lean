@@ -3,7 +3,7 @@ import Closure.UnivSheafCompose
 /-!
 # Abelian sheaves on a small site, valued in a larger universe (run 2026-12-25T1027Z)
 
-General, Mathlib only. Piece (u2b) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. For a small site
+A general tool, Mathlib only. Piece (u2b) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. For a small site
 `C : Type v` (`SmallCategory`) Mathlib's instances give sheafification of `AddCommGrpCat.{v}`-valued presheaves but
 NOT of `AddCommGrpCat.{max v w}`-valued ones (the plus construction needs the value category's hom universe to equal
 the site's), and instance search times out on `J.PreservesSheafification AddCommGrpCat.uliftFunctor` (probe:

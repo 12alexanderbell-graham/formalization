@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # `sheafCompose J F` preserves the limits and colimits that `F` preserves (run 2026-12-25T1027Z)
 
-General, Mathlib only. Piece (u2a) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. Mathlib at the pin proves
+A general tool, Mathlib only. Piece (u2a) of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. Mathlib at the pin proves
 `sheafCompose J F` fully faithful for fully faithful `F` (`Sites/Whiskering.lean`) and that `F` commutes with
 sheafification under `J.PreservesSheafification F` (`sheafComposeNatIso`), but not that `sheafCompose J F` preserves
 limits or colimits. Here:

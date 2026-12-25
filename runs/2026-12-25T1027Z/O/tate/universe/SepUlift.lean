@@ -3,7 +3,7 @@ import Closure.UnivSheafUlift
 /-!
 # The separator of abelian sheaves in a larger universe comes from the smaller one (run 2026-12-25T1027Z)
 
-General, Mathlib only. Piece (u2c), first half, of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. For a small site
+A general tool, Mathlib only. Piece (u2c), first half, of `runs/2026-12-25T1027Z/O/tate/UNIVERSE_ROUTE.md`. For a small site
 `C : Type v`:
 
 * `freeYonedaUliftIso`: `Presheaf.freeYoneda X (ULift ℤ) ≅ Presheaf.freeYoneda X ℤ ⋙ uliftFunctor` (componentwise
