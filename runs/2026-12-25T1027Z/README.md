@@ -12,14 +12,14 @@ route, the change of universe of sheaf cohomology, is now a Lean theorem.
 cohomology, as Mathlib defines it) on a small site is the same whether the sheaves take values in `AddCommGrpCat.{v}` or
 in `AddCommGrpCat.{max v w}`: **`UnivSubUlift.extEquivUl`** `: Ext X Y n ≃+ Ext ((ul J).obj X) ((ul J).obj Y) n`, the map
 being `Ext.mapExactFunctor (ul J)` (`extEquivUl_apply`), for every small site, every pair of sheaves and every `n`;
-axioms `[propext, Classical.choice, Quot.sound]`, Mathlib only (`O/tate/universe/axioms.txt`, 23 declarations). Mathlib
+axioms `[propext, Classical.choice, Quot.sound]`, Mathlib only (`O/tate/universe/axioms.txt`, 26 declarations). Mathlib
 at the pin has no such statement; reader B's file said "Sheaf cohomology is universe-independent mathematically; the
 file does not prove that comparison". It is the link between reader B's Tate claims at universe `u` and the closure at
 universe 0 (`O/tate/UNIVERSE_ROUTE.md`, pieces (u1)-(u2) of (u1)-(u5)). And: the statement-level coverage of a line
 counts only that line's readings (`#closure_coverage … | <tools>`, control cases T1-T4 green locally and in CI's list job).
 
 **Weakest unchecked step behind it:** the CI compile of the five new modules at OpenAI's pin (line O-tatediv-b,
-coverage-only dispatched at the end of this run, not yet read); the local compile was against Mathlib d13f23b only.
+coverage-only **51777998548** at 8ea47bef, not yet read); the local compile was against Mathlib d13f23b only.
 For the coverage fix: its first real use, O-shaav-h1 coverage-only **51771332336** (expect `COVERAGE 2/3` and one
 `COVTOOL Readings.FFBSDA` line), not yet finished.
 
@@ -88,12 +88,15 @@ and built this run (all `O/tate/universe/`, general, Mathlib only, standard axio
   **`isSeparator_ul`** (`(ul J).obj (∐_X freeYoneda J X (ULift ℤ))` separates the large category);
   `SubUlift.lean` (`Closure.UnivSubUlift`): `shrinkP`, `shrinkS`, `shrinkSIso` (a sheaf with `v`-small values is in the
   image of `ul J`), `subobjectsFrom_ul`, `preservesInjectiveObjects_ul`, **`extEquivUl`**.
+* (u3a) `SiteLift.lean` (`Closure.UnivSiteLift`): `sheafLiftEquiv` (the hom universe of the site lifted along
+  `ULiftHom.equiv`, `sheafCongr`), `isGrothendieckAbelianLift`, `liftAll`, **`extEquivLiftAll`** (`Ext` through both lifts:
+  the shape of reader B's site at universe `u`).
 
 Non-vacuity at reader B's own site: `O/tate/universe/TestB.lean` instantiates `extEquivUl` at `ReaderTateB.J Y` for
 `Y : Scheme.{0}` (reader B's `Sh Y` at universe 0 against the same sheaves lifted to `AddCommGrpCat.{u+1}`); result in
 the section Measure.
 
-Next pieces: (u3) the site (`sheafCongr` along `ULiftHom.{1} Y₀.Etale ≌ ULiftHom.{u+1} Y₀.Etale`, then the dense
+Next pieces: (u3b) the dense
 subsite of lifted étale schemes in `Et (lift Y₀)`), (u4) reader B's objects along (u2)-(u3), (u5) the lowering and the
 assembly.
 
@@ -101,7 +104,11 @@ assembly.
 
 Statement-level: O176 Tate reader B claims closed at their stated universe 0/2 (unchanged); pieces of the Tate universe
 route (u1)-(u5) checked 0 → 2 ((u1), (u2) complete: (u2a)-(u2c)). Coverage gate: a line's count includes another
-line's claims: possible → refused by the gate, with four control cases. TestB: see the last line of this section.
+line's claims: possible → refused by the gate, with four control cases. TestB (`O/tate/universe/TestB.lean`, compiled
+with reader B's reading built locally): `testB Y F G n : Ext.{1} F G n ≃+ Ext.{u+1} ((ul (J Y)).obj F) ((ul (J Y)).obj G) n`
+for reader B's own sheaves `F G : ReaderTateB.Sh Y` at universe 0 (so for `F = ZZ Y`, reader B's `Hn Y G n`), standard
+axioms. Usage trap found by it: stated with the universe metavariable free, instance search must solve
+`u + 1 =?= max 1 ?w` and is stuck; give the universes (`extEquivUl.{u + 1, 1}`), as `testB` does.
 
 ## Annex LIV
 

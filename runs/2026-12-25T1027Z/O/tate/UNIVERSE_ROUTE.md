@@ -57,6 +57,10 @@ reader B's topology `J Y₀`, `EtU Y₀ = ULiftHom.{u+1} Y₀.Etale`, `eU : Et Y
   `P₀ ⋙ uliftFunctor` (`Shrink` with the transported structure), a subsheaf of a small-valued sheaf is small-valued,
   and the sheaf condition reflects (`Presheaf.isSheaf_of_isSheaf_comp`). Then (u1) gives
   `Sheaf.H.{1} F n ≃+ Sheaf.H.{u+1} (F.obj F) n` on `Et Y₀`.
+* **(u3a) DONE this run**, `universe/SiteLift.lean` (`Closure.UnivSiteLift`, general): `sheafLiftEquiv`
+  (`Sheaf J AddCommGrpCat.{max v w} ≌ Sheaf (bigTop J) AddCommGrpCat.{max v w}`, `bigTop J` the topology induced on
+  `ULiftHom.{max v w} C`), `isGrothendieckAbelianLift`, `liftAll := ul J ⋙ sheafLiftEquiv.functor`, **`extEquivLiftAll`**:
+  `Ext X Y n ≃+ Ext (liftAll X) (liftAll Y) n` (value universe and hom universe of the site both lifted).
 * **(u3) the site.** `Sheaf (J Y₀) AddCommGrpCat.{u+1} ≌ Sheaf (JU) AddCommGrpCat.{u+1}` along `eU` (`sheafCongr`), then
   the dense subsite `EtU Y₀ ⥤ Et (lift Y₀)` (affine étale schemes over `lift Y₀` lie in the image of the lift;
   FFUniv's `schemeLift`, `mem_essImage`): `IsDenseSubsite` and `sheafEquiv`. `ExtTransport` moves `Ext` along both.
@@ -67,4 +71,4 @@ reader B's topology `J Y₀`, `EtU Y₀ = ULiftHom.{u+1} Y₀.Etale`, `eU : Et Y
   `IsProjectiveOver` along the lift (`PP k n` lifts to `PP (ULift k) n`), then the assembly: reader B's claims at
   every universe from `closure_B_integral`, `closure_B_rational`.
 
-(u1)-(u2a) are general and Mathlib only; (u2b)-(u2c) are general for any small site; (u3)-(u5) are reader B's.
+(u1)-(u3a) are general and Mathlib only (any small site); (u3b)-(u5) are reader B's.

@@ -3,6 +3,7 @@ import Closure.UnivSheafCompose
 import Closure.UnivSheafUlift
 import Closure.UnivSepUlift
 import Closure.UnivSubUlift
+import Closure.UnivSiteLift
 #print axioms UnivExtInj.subobjectsFrom_id
 #print axioms UnivExtInj.preservesInjectiveObjects_of_separator
 #print axioms UnivExtInj.mapExt_bijective_of_separator
@@ -26,3 +27,6 @@ import Closure.UnivSubUlift
 #print axioms UnivSubUlift.preservesInjectiveObjects_ul
 #print axioms UnivSubUlift.extEquivUl
 #print axioms UnivSubUlift.extEquivUl_apply
+#print axioms UnivSiteLift.sheafLiftEquiv
+#print axioms UnivSiteLift.isGrothendieckAbelianLift
+#print axioms UnivSiteLift.extEquivLiftAll

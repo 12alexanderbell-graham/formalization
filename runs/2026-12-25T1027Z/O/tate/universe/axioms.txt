@@ -21,3 +21,6 @@
 'UnivSubUlift.preservesInjectiveObjects_ul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnivSubUlift.extEquivUl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnivSubUlift.extEquivUl_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivSiteLift.sheafLiftEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivSiteLift.isGrothendieckAbelianLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivSiteLift.extEquivLiftAll' depends on axioms: [propext, Classical.choice, Quot.sound]

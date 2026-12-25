@@ -1217,4 +1217,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `SheafUlift.lean`: `UnivSheafUlift.hasLimitsBig`, `hasColimitsBig`, `preservesLimitsForgetBig`, `preservesFilteredColimitsForgetBig`, `bigTop`, **`hasSheafifyBig`**, **`preservesSheafificationUlift`**, `ul`, `preservesFiniteLimits_ul`, `preservesFiniteColimits_ul`, `smallTop`, `isGrothendieckAbelianBig`.
 - `SepUlift.lean`: `UnivSepUlift.UL`, `freeYonedaUliftIso`, `isSeparator_of_iso`, `intV`, `isSeparator_ul_int`, `sheafFreeYonedaIso`, `hasCoproductsSmall`, `hasCoproductsBig`, `sepSmall`, **`isSeparator_ul`**.
 - `SubUlift.lean`: `UnivSubUlift.shrinkP`, `shrinkPIso`, `shrinkS`, **`shrinkSIso`**, **`subobjectsFrom_ul`**, `preservesInjectiveObjects_ul`, **`extEquivUl`**, `extEquivUl_apply`.
-- Open: (u3) the site, (u4) reader B's objects, (u5) lowering and assembly.
+- `SiteLift.lean`: `UnivSiteLift.sheafLiftEquiv`, `isGrothendieckAbelianLift`, `liftAll`, **`extEquivLiftAll`**.
+- Open: (u3b) the dense subsite of lifted étale schemes, (u4) reader B's objects, (u5) lowering and assembly.
