@@ -64,3 +64,25 @@ commutes with `pull` only through the mate of the `push` isomorphism (`ul` is no
 is an isomorphism, e.g. both sides are sheafifications of left Kan extensions and `uliftFunctor` preserves
 colimits). Then `Xbar` (FFUniv's `PullbackULift` for the pullback along `Spec K → Spec k`), `Tl`, `Pic`, `cl`, `clZ`,
 `clQ`, `gal`, and (u5).
+
+## Status after run 2026-12-25T1627Z
+
+(u4) the pullback, done for `pull` (`runs/2026-12-25T1627Z/O/tate/universe/`, Mathlib only, local compile at the pin,
+57 declarations standard axioms): **`UnivPullLift.pullLiftIso`**: `liftSh Z₀ ⋙ L_L ≅ L_S ⋙ liftSh Y₀` for any left
+adjoints `L_S ⊣ (siteMap g)_*`, `L_L ⊣ (siteMap (L.map g))_*`; applied to reader B's `pull`, `adj` in `TestPull.lean`
+(`pullLiftB`, every universe and universe 0). How the two difficulties of the route were met:
+
+* base change on the affine étale sites: not needed. The chain's inverse is restriction along the lift on the small
+  étale site (`UnivEtLift.liftEt`, a dense subsite; `midInv`, `UnivPushLift.chainInvU`), so the push square is
+  whiskering by `UnivBaseLift.siteLift` (base change commutes with the lift: `bcLift`, from
+  `preservesLimit_cospan'`, the lift preserves every pullback); the chain's pull square is then an iterated mate of
+  an isomorphism (`UnivPushLift.isIso_pullSq`);
+* the value lift `ul`: `UnivUlPull.isIso_mate_sqU` (pullback commutes with `sheafCompose U`, general).
+
+Open in (u4): `pullH` along the lift: `UnivPullHLift.pullH_lift` (drafted this run, see the run record) reduces it to
+**`kappaL g = constMap (L.map g)`** (the lift of reader B's `constMap g`, through `liftZZ` and `pullLiftB`, is the
+lift's `constMap`). Sizing: both are maps `ℤ_{L Y₀} ⟶ pull (L.map g) ℤ_{L Z₀}`, determined by their adjoint
+`ℤ_{L Z₀} ⟶ push (pull ℤ)` (`unit_mateEquiv_symm` for `pullSqLift`, with the push square's components, which are
+identities on sections after `chainInvU`) or by the global section `1`; then `gmMap`, `muMap` along the lift (adjoint
+transposes of `unitsMap`, same tools), `Xbar` (FFUniv's `PullbackULift`), `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`, and
+(u5).

@@ -1235,3 +1235,15 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `KummerULift.lean`: `UnivKummerLift.kummer`, `liftMu_hom_ι`, **`liftKummer`**, **`extEquivLift_comp_extClass`**, **`liftDelta`**, `trans`, `liftMu_trans`, `extEquivLift_comp_mk₀`.
 - `TestGm.lean`: reader B's `unitsPresheaf`, `Gm`, `mu`, `kummer` by `rfl`; `gmB`, `muB`, `deltaB` at reader B's universe 0.
 - Open: (u4) the pullback (`pull`, `pullH`, `gmMap`, `muMap`, `constMap`), `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
+
+## O176 TateDivisorsSurface reader B: universe route, piece (u4), the pullback (run 2026-12-25T1627Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-25T1627Z".
+- `runs/2026-12-25T1627Z/O/tate/universe/EtLift.lean`: `UnivEtLift.liftEtObj`, **`liftEt`**, `specLift`, `liftEt_isCoverDense`, **`liftEt_isDenseSubsite`**, `midEquiv`, `resLift`, `resAE`, **`midInv`**.
+- `BaseLift.lean`: `UnivBaseLift.mem_essImage_of_isOpenImmersion`, `mem_essImage_of_cover`, `mem_essImage_pullback'`, **`preservesLimit_cospan'`**, `bcLift_nat`, **`bcLift`**, `liftEtU`, `siteMapU`, **`siteLift`**.
+- `PushLift.lean`: `UnivPushLift.cont_liftEtU`, **`chainInvU`**, `isIso_iterated`, `resSquare`, `invSquare`, `pushSq`, `pullSq`, **`isIso_pullSq`**, `pushSqUl`.
+- `UlPull.lean` (Mathlib only): `UnivUlPull.isIso_mate_change₁`, `isIso_mate_change₂`, `isIso_mate_sqSh`, `isIso_mate_sqLan`, `isIso_vComp`, `vComp_app`, `sqU`, **`isIso_mate_sqU`**.
+- `PullLift.lean`: `UnivPullLift.isIso_hComp`, `sqUl`, `pushSqLift`, `pullBig`, `adjBig`, `pullSqLift`, `pullSqLift_eq`, **`isIso_pullSqLift`**, **`pullLiftIso`**.
+- `TestPull.lean`: reader B's `J`, `siteMap`, `push` by `rfl`; `pullLiftB`, `pullLiftB0`.
+- `PullHLift.lean`: `UnivPullHLift.pullExt_lift`, `extEquivLift_apply`, `pullLiftB`, `hL`, `kappaL`, `pullH_lift` (compile status: run record).
+- Open: `kappaL g = constMap (L.map g)`; `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
+

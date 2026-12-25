@@ -178,3 +178,8 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T1227Z/O/tate/universe/EtaleULift.lean` | Étale morphisms along the universe lift of schemes (general tool) | UnivEtale |
 | `runs/2026-12-25T1427Z/O/tate/universe/GmULift.lean` | Reader B's `𝔾_m` along `UnivEtaleSheaf.liftSh` (general tool) | UnivGmLift |
 | `runs/2026-12-25T1427Z/O/tate/universe/KummerULift.lean` | Reader B's Kummer sequence and its boundary along `UnivEtaleSheaf.liftSh` (general tool) | UnivKummerLift |
+| `runs/2026-12-25T1627Z/O/tate/universe/BaseLift.lean` | Base change of étale schemes commutes with the universe lift (general tool) | UnivBaseLift |
+| `runs/2026-12-25T1627Z/O/tate/universe/EtLift.lean` | The universe lift on the small étale site, and the chain as a restriction (general tool) | UnivEtLift |
+| `runs/2026-12-25T1627Z/O/tate/universe/PullLift.lean` | Pullback of étale sheaves commutes with the universe lift (general tool) | UnivPullLift |
+| `runs/2026-12-25T1627Z/O/tate/universe/PushLift.lean` | Restriction along base change and the universe lift: the push and pull squares of the chain (general tool) | UnivPushLift |
+| `runs/2026-12-25T1627Z/O/tate/universe/UlPull.lean` | Pullback of sheaves commutes with change of coefficients (general tool) | UnivUlPull |
