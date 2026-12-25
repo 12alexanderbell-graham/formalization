@@ -68,6 +68,21 @@ theorem pullH_muMap_lift (N n : ℕ) (x : ReaderTateB.Hn Z₀ (ReaderTateB.mu Z�
   exact congrArg (Sheaf.H.map (UnivGmEll.muOf.{w, v} Y₀ (UnivGmEll.eGm.{w, v} Y₀) N).hom n)
     (UnivKappaLift.pullH_lift.{w, v} g (ReaderTateB.muMap g N) n x)
 
+/-- **The Kummer boundary along the universe lift, in `hGm`, `hMu`**: for `x ∈ H¹(Y₀, 𝔾_m)`, the lift of its Kummer
+boundary in `H²(Y₀, μ_N)` is the Kummer boundary of the lift of `x` (reader B's `delta`, at any `Y₀`). -/
+theorem extClass_lift (Y₀ : Scheme.{v}) (N : ℕ) (hS : (UnivKummerLift.kummer Y₀ N).ShortExact)
+    (hS' : (UnivKummerLift.kummer (schemeLift.{w, v}.obj Y₀) N).ShortExact)
+    (x : ReaderTateB.Hn Y₀ (ReaderTateB.Gm Y₀) 1) :
+    hMu.{w, v} Y₀ N 2 (x.comp hS.extClass rfl) = (hGm.{w, v} Y₀ 1 x).comp hS'.extClass rfl := by
+  have h := UnivGmEll.liftDelta_of.{w, v} Y₀ (UnivGmEll.eGm.{w, v} Y₀) N hS hS' (UnivKappaLift.ell.{w, v} Y₀).inv x
+  change ((Abelian.Ext.mk₀ (UnivKappaLift.ell.{w, v} Y₀).inv).comp
+      (UnivEtaleSheaf.extEquivLift.{w, v} Y₀ _ _ 2 (x.comp hS.extClass rfl)) (zero_add 2)).comp
+        (Abelian.Ext.mk₀ (UnivGmEll.muOf.{w, v} Y₀ (UnivGmEll.eGm.{w, v} Y₀) N).hom) (add_zero 2) =
+    (((Abelian.Ext.mk₀ (UnivKappaLift.ell.{w, v} Y₀).inv).comp (UnivEtaleSheaf.extEquivLift.{w, v} Y₀ _ _ 1 x)
+      (zero_add 1)).comp (Abelian.Ext.mk₀ (UnivGmEll.eGm.{w, v} Y₀).hom) (add_zero 1)).comp hS'.extClass rfl
+  rw [Abelian.Ext.comp_assoc_of_third_deg_zero, Abelian.Ext.comp_assoc_of_third_deg_zero]
+  exact h
+
 end
 
 end UnivPicLift
