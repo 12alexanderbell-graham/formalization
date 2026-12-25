@@ -1,4 +1,4 @@
-import Closure.FFUnivSmallScheme
+import Closure.FFUnivBaseULift
 #print axioms FFUniv.germ_stalkIso_hom
 #print axioms FFUniv.isLocalHom_uliftFunctor_map
 #print axioms FFUniv.isLocalHom_of_uliftFunctor_map
@@ -78,3 +78,6 @@ import Closure.FFUnivSmallScheme
 #print axioms FFUniv.mem_essImage_of_affineCover
 #print axioms FFUniv.small_of_finiteType
 #print axioms FFUniv.mem_essImage_of_finiteType
+#print axioms FFUniv.specLiftIso
+#print axioms FFUniv.mem_essImage_of_isProper
+#print axioms FFUniv.lowerOver

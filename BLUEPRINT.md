@@ -1174,4 +1174,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `LowerULift.lean`: `shrinkPresheaf`, `isSheaf_shrinkPresheaf`, `lowerLRS`, `liftLowerIso`.
 - `LowerScheme.lean`: `isOpenImmersion_of_liftHom`, `lowerScheme`, `liftLowerSchemeIso`, `mem_essImage_schemeLift`.
 - `SmallScheme.lean`: `small_of_affineCover`, `small_sections_of_affineCover`, `mem_essImage_of_affineCover`, `mem_essImage_of_finiteType`.
+- `BaseULift.lean`: `specLiftIso`, `mem_essImage_of_isProper`, `lowerOver` (first step of (v3)).
 - Open: (v3) group structure, properness, geometric integrality along the lowering; (v4) points and Ш; then the readers' claims at every universe.

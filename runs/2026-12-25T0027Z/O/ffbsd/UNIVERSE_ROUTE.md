@@ -7,7 +7,7 @@ Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the libr
 `specIso : liftLRS (Spec R) ≅ Spec (ULift R)`; `schemeLift : Scheme.{v} ⥤ Scheme.{max v w}`, fully faithful;
 `schemeSpecIso`) and the essential image by lowering, not gluing (`lowerLRS`, `liftLowerIso`, `lowerScheme`,
 `liftLowerSchemeIso`; `mem_essImage_of_finiteType`: a quasi-compact scheme locally of finite type over `Spec R`, `R`
-small, is a lift). 79 declarations, standard axioms. Next: (v3) and (v4) below, with the base: `Spec K ≅ schemeLift.obj
+small, is a lift); `BaseULift.lean` (`specLiftIso`, `mem_essImage_of_isProper`, `lowerOver`). 82 declarations, standard axioms. Next: (v3) and (v4) below, with the base: `Spec K ≅ schemeLift.obj
 (Spec K₀)` from `FFUniv.lower` and `schemeSpecIso`, the structure map of `A` lowered by full faithfulness, `GrpObj` moved
 along the fully faithful `schemeLift` (it preserves the finite products over the base that a group object uses: to be
 proved, the next least certain piece), `IsProper`/`GeometricallyIntegral` reflected along it.

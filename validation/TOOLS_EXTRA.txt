@@ -32,3 +32,4 @@ runs/2026-12-25T0227Z/O/ffbsd/universe/HomeoSheaf.lean | Sheaves and stalks alon
 runs/2026-12-25T0227Z/O/ffbsd/universe/LowerULift.lean | Lowering a small locally ringed space to a smaller universe: lowerLRS, liftLowerIso (general tool)
 runs/2026-12-25T0227Z/O/ffbsd/universe/LowerScheme.lean | Lowering a small scheme: lowerScheme, liftLowerSchemeIso; the universe lift reflects open immersions (general tool)
 runs/2026-12-25T0227Z/O/ffbsd/universe/SmallScheme.lean | Small points and sections of a scheme from a small affine cover with small rings; mem_essImage_of_finiteType: a quasi-compact scheme locally of finite type over a small Spec R is a universe lift (general tool)
+runs/2026-12-25T0227Z/O/ffbsd/universe/BaseULift.lean | Lowering a proper scheme over a small affine base with its structure map: specLiftIso, mem_essImage_of_isProper, lowerOver (general tool)

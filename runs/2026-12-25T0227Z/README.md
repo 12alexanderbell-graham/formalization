@@ -14,11 +14,11 @@ field such as a global function field) is, up to isomorphism, the universe lift 
 this lift is a fully faithful functor `Scheme.{v} ⥤ Scheme.{max v w}` sending `Spec R` to `Spec (ULift R)`:
 **`FFUniv.mem_essImage_of_finiteType`**, **`FFUniv.fullyFaithfulSchemeLift`**, **`FFUniv.schemeSpecIso`**. Mathlib
 at the pin has no universe lift or lowering of schemes, locally ringed spaces or commutative rings (searched by run
-0027Z). 79 declarations of this run, axioms `[propext, Classical.choice, Quot.sound]` or fewer
+0027Z). 82 declarations of this run, axioms `[propext, Classical.choice, Quot.sound]` or fewer
 (`O/ffbsd/universe/axioms.txt`), no `sorry`, compiled locally at OpenAI's pin (Lean 4.34.1, Mathlib d13f23b).
 
 **Weakest unchecked step behind it:** none inside these modules (all kernel-checked locally; CI coverage-only 51718350882
-at f9f1deee is the second compile). The FunctionFieldBSD row stays **NOT DONE**: the readers' claims are still proved at
+at f9f1deee, and the final coverage-only run named in `STATE.md` with `BaseULift`, are the second compile). The FunctionFieldBSD row stays **NOT DONE**: the readers' claims are still proved at
 `Type` only, because pieces (v3) (moving the group structure, properness, geometric integrality along the lowering) and
 (v4) (points and Ш, the rank) of `runs/2026-12-25T0027Z/O/ffbsd/UNIVERSE_ROUTE.md` are not done, and the two background
 facts of reader A's rank claim (convergence, integrality) are unproved. `COVERAGE 0/6` expected.
@@ -39,7 +39,7 @@ modules are Mathlib only, so no OpenAI build was needed. 8 GB container, one com
    declarations) 0 non-standard; no module with a non-standard axiom.
 3. Judge 51687259331 (eecc4ded): success. Judge 51702020991 (7518e3ee, run 0027Z's final): every job green but `work`,
    still running at 03:40Z.
-4. Coverage-only 51718350882 dispatched at f9f1deee with the seven new modules (final).
+4. Coverage-only 51718350882 dispatched at f9f1deee with the seven new modules; a final one with `BaseULift` too (id in `STATE.md`, step 1).
 
 ## Work (`O/ffbsd/universe/`, general tools, Mathlib only)
 
@@ -64,6 +64,9 @@ modules are Mathlib only, so no OpenAI build was needed. 8 GB container, one com
    (`small_of_affineCover`) and small sections over every open (`small_sections_of_affineCover`, through basic opens
    and the sheaf condition); **`mem_essImage_of_finiteType`** (quasi-compact, locally of finite type over `Spec R`,
    `R` small).
+8. **`BaseULift.lean`** (first step of (v3)): `specLiftIso` (`Spec R ≅ schemeLift.obj (Spec R₀)` along `R₀ ≃+* R`),
+   `mem_essImage_of_isProper` (proper over a small affine base), `lowerOver` (the structure map lowered by full
+   faithfulness).
 
 Each module compiled after one to nine attempts; about 70 minutes in all for a piece the route sized "1-2 runs; the
 least certain piece".

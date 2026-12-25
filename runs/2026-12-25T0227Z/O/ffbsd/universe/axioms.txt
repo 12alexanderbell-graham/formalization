@@ -77,4 +77,7 @@
 'FFUniv.mem_essImage_of_affineCover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFUniv.small_of_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FFUniv.mem_essImage_of_finiteType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.specLiftIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.mem_essImage_of_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFUniv.lowerOver' depends on axioms: [propext, Classical.choice, Quot.sound]
 exit 0

@@ -142,6 +142,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/FieldLower.lean` | Every global function field is countable, hence lives in universe 0 up to isomorphism (general tool) | FFUniv |
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/RingULift.lean` | A universe lift functor for commutative rings, preserving limits and filtered colimits (general tool) | CommRingCat |
 | `runs/2026-12-25T0027Z/O/ffbsd/universe/SpaceULift.lean` | The universe lift of a locally ringed space (general tool) | FFUniv |
+| `runs/2026-12-25T0227Z/O/ffbsd/universe/BaseULift.lean` | Lowering a proper scheme over a small affine base, with its structure map (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/HomeoSheaf.lean` | Sheaves and stalks along a homeomorphism between spaces of different universes (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/LowerScheme.lean` | Lowering a small scheme to a smaller universe (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/LowerULift.lean` | Lowering a small locally ringed space to a smaller universe (general tool) | FFUniv |
