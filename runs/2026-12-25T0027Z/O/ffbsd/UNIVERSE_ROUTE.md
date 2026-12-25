@@ -2,6 +2,13 @@
 
 Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the library (PROMPT sizing note).
 
+**Status (end of run 2026-12-25T0427Z, final):** reader A's Ш claim done at every universe:
+`runs/2026-12-25T0427Z/O/ffbsd/universe/ComplLower.lean` ((v4b): `continuous_of_valued_eq`, `kvEquivU`, `kvsEquivU`, `galvEquivU`,
+`localEmbU`, `localEmbU_over`), `ShaLower.lean` ((v4c): `shaLower_injective`, `finite_sha_of_lower`), `ShaAUniv.lean`
+(**`FFBSDShaAUniv.reading_ffbsd_sha_A_univ`**, compiled at the pin with the O-ffbsd-b build). Next: reader B's Ш (its
+`CurveData` places and completions), reader A's rank, the Tate and ShaAV readers, with the same tools. The paragraph below
+was written earlier in the run.
+
 **Status (end of run 2026-12-25T0427Z):** (v3) done for reader A, and (v4) started (`runs/2026-12-25T0427Z/O/ffbsd/universe/`,
 59 declarations, standard axioms). (v3): `PullbackULift.lean` (essential image = small schemes; `preservesLimit_cospan`: pullbacks
 over an affine base are preserved, by `createsLimitOfFullyFaithfulOfIso`), `GrpULift.lean` (`grpLower` by Mathlib's

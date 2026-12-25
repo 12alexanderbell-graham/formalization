@@ -1186,4 +1186,7 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `AVLower.lean`: `baseIso`, `exists_lower`, `lowX`, `lowF`, `lowE`, `overIso`, `lowerAV`, `ptsLower`.
 - `SpecNat.lean`: `specComp_naturality`, `schemeSpecIso_naturality`, `specLiftIso_naturality`, `ptsObjIso`, `precompMulEquiv`, `overIsoAV`, `ptsEquivLower`, `ptsObjIso_ptsMap`, `ptsEquivLower_ptsMap`.
 - `GalLower.lean`: `ksEquivU`, `galEquivU`, `ptsKs`, `ptsKs_galPts`. `PlaceLower.lean`: `placeEquivU`, `continuous_galEquivU_symm`.
-- Open: (v4b) completions, `Kvs`, `Galv`, `LocalEmb` along `e`; (v4c) the cocycle map and the readers' Ш claims at every universe; then the rank claims and the Tate and ShaAV readers.
+- `ComplLower.lean`: `continuous_of_valued_eq`, `withValEquivU`, `kvEquivU`, `kvEquivU_toKv`, `kvsEquivU`, `galvEquivU`, `localEmbU`, `localEmbU_over` ((v4b)).
+- `ShaLower.lean`: `mksEquiv`, `locEquiv`, `galPts_mksEquiv`, `locPush_locEquiv`, `galLoc_locEquiv`, `cocLower`, `locTriv_cocLower`, `shaLower`, `shaLower_injective`, `finite_sha_of_lower` ((v4c)).
+- `ShaAUniv.lean`: **`FFBSDShaAUniv.reading_ffbsd_sha_A_univ`** (reader A's Ш claim at every universe).
+- Open: reader B's Ш at every universe; the rank claims at every universe; the Tate and ShaAV readers.
