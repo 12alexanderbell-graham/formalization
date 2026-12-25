@@ -39,7 +39,7 @@ sparse checkout (toolchain, manifest, `OAI/AlgebraicGeometry/FunctionFieldBSD` s
    `UNIVERSE-SPECIALIZED`, as expected (the job's red status is the coverage count). 51686072885 (bf00e974, first
    eight modules): completed, superseded by 51687262486.
 2. Judge 51670287438 (33016869): every job green, `work` included. Judge 51687259331 (eecc4ded): running at 00:55Z.
-3. Coverage-only 51698087939 dispatched at a7bf3cc0 with `Closure.FFBSDRankA`.
+3. Coverage-only 51698087939 dispatched at a7bf3cc0 with `Closure.FFBSDRankA`; 51701956494 at 9dc94413 with it and the three `FFUniv` modules (final).
 
 ## Work
 

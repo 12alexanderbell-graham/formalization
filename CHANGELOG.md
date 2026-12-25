@@ -2244,6 +2244,6 @@
 ## Run 2026-12-25T0027Z
 - Lock holder from 00:31Z. CI by job ID: coverage-only 51687262486 `COVERAGE 0/6`, the nine `rankA` modules of run 2227Z standard axioms, as expected; judge 51670287438 green (`work` included); judge 51687259331 running.
 - Target O, O176 FunctionFieldBSD (`runs/2026-12-25T0027Z/O/ffbsd/rankA/RankA.lean`): (a7) global half; **`FFBSDRankA.reading_ffbsd_rank_A_of_conv`** (reader A's rank claim at universe 0 from `TheoremA` given integrality and convergence), `lfun_eq_euler`, `rank_eq`, `rank_order_A`, `hint_iff`; 11 declarations, standard axioms. Referee on integrality (`runs/2026-12-25T0027Z/O/ffbsd/referee/`). `UNIVERSE_ROUTE.md`.
-- Manifest line O-ffbsd-b extended with `Closure.FFBSDRankA`; coverage-only 51698087939 dispatched at a7bf3cc0.
+- Manifest line O-ffbsd-b extended with `Closure.FFBSDRankA`; coverage-only 51698087939 dispatched at a7bf3cc0, then 51701956494 at 9dc94413 (with the universe modules).
 - Annex LIV: PROMPT working note (assemble over a variable curve, places as an `Equiv`; Lean traps of this run); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registration, TOOLS.md regenerated.
 - Universe link started (`runs/2026-12-25T0027Z/O/ffbsd/universe/`): `CommRingCat.uliftFunctor`, `FFUniv.liftLRS`, `FFUniv.lower`; 23 declarations, standard axioms; manifest line O-ffbsd-b extended with the three modules.
