@@ -2254,3 +2254,9 @@
 - Manifest line O-ffbsd-b extended with the seven modules; coverage-only 51718350882 dispatched at f9f1deee; with `BaseULift`, 51719115125 at 5f30b2b3 (final).
 - Annex LIV: PROMPT working note (name the bridges across defeq-only types; patterns over variables then `exact`; `@` for missed instances); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registrations, TOOLS.md regenerated.
 
+
+## Run 2026-12-25T0427Z
+- Lock holder from 04:30Z. CI by job ID: coverage-only 51718350882 and 51719115125 `COVERAGE 0/6`, all eleven `FFUniv` modules of runs 0027Z-0227Z standard axioms, as expected; judge 51702020991 green; judge 51719184404 running (`work`).
+- Target O, O176 FunctionFieldBSD, universe route piece (v3) done and (v4) started (`runs/2026-12-25T0427Z/O/ffbsd/universe/`, nine modules, 60 declarations, standard axioms, Mathlib only): **`FFUniv.preservesLimit_cospan`**, the reflection lemmas (`isProper_of_lift`, `geometricallyIntegral_of_lift`, …), **`grpLower`**, **`lowerAV`**, **`ptsEquivLower`** (natural, Galois-equivariant: `ptsKs_galPts`), `galEquivU` with `continuous_galEquivU_symm`, `placeEquivU`. Route status line in `runs/2026-12-25T0027Z/O/ffbsd/UNIVERSE_ROUTE.md`.
+- Manifest line O-ffbsd-b extended with the nine modules; coverage-only 51731458167 at 712663a7 (final).
+- Annex LIV: PROMPT working note (one spelling per object in statements that will be rewritten; `congrArg`/`Eq.trans` across defeq-only object spellings); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.

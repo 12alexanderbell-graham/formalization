@@ -1176,3 +1176,14 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `SmallScheme.lean`: `small_of_affineCover`, `small_sections_of_affineCover`, `mem_essImage_of_affineCover`, `mem_essImage_of_finiteType`.
 - `BaseULift.lean`: `specLiftIso`, `mem_essImage_of_isProper`, `lowerOver` (first step of (v3)).
 - Open: (v3) group structure, properness, geometric integrality along the lowering; (v4) points and Ш; then the readers' claims at every universe.
+
+## O176 FunctionFieldBSD: universe route piece (v3), and (v4) points and Galois action (run 2026-12-25T0427Z)
+- `runs/2026-12-25T0427Z/O/ffbsd/universe/PullbackULift.lean`: `FFUniv.mem_essImage_iff_small`, `mem_essImage_of_openCover`, `small_top_pullback`, `mem_essImage_pullback`, `isAffine_schemeLift`, `preservesLimit_cospan`.
+- `GrpULift.lean`: `overLift`, `overLiftFF`, `lowerRepr`, `grpLower`, `ptsMulEquiv`.
+- `PropULift.lean`: `homeoLift`, `lift_base_eq`, `isClosedMap_of_lift`, `universallyClosed_of_lift`, `isIntegral_of_lift`, `geometricallyIntegral_of_lift`.
+- `FiniteTypeULift.lean`: `isOpenImmersion_schemeLift_map`, `locallyOfFiniteType_of_lift`.
+- `SeparatedULift.lean`: `isClosedImmersion_of_lift`, `isSeparated_of_lift`, `isProper_of_lift`.
+- `AVLower.lean`: `baseIso`, `exists_lower`, `lowX`, `lowF`, `lowE`, `overIso`, `lowerAV`, `ptsLower`.
+- `SpecNat.lean`: `specComp_naturality`, `schemeSpecIso_naturality`, `specLiftIso_naturality`, `ptsObjIso`, `precompMulEquiv`, `overIsoAV`, `ptsEquivLower`, `ptsObjIso_ptsMap`, `ptsEquivLower_ptsMap`.
+- `GalLower.lean`: `ksEquivU`, `galEquivU`, `ptsKs`, `ptsKs_galPts`. `PlaceLower.lean`: `placeEquivU`, `continuous_galEquivU_symm`.
+- Open: (v4b) completions, `Kvs`, `Galv`, `LocalEmb` along `e`; (v4c) the cocycle map and the readers' Ш claims at every universe; then the rank claims and the Tate and ShaAV readers.
