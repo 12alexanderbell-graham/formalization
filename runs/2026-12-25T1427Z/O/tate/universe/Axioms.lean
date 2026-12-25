@@ -21,3 +21,6 @@ import Closure.UnivKummerLift
 #print axioms UnivKummerLift.liftKummer
 #print axioms UnivKummerLift.extEquivLift_comp_extClass
 #print axioms UnivKummerLift.liftDelta
+#print axioms UnivKummerLift.trans
+#print axioms UnivKummerLift.liftMu_trans
+#print axioms UnivKummerLift.extEquivLift_comp_mk₀

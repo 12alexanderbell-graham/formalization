@@ -93,6 +93,64 @@ theorem liftDelta (N : ℕ) (hS : (kummer Y₀ N).ShortExact) (hS' : (kummer (sc
     ← Ext.comp_assoc_of_second_deg_zero]
   exact (Ext.comp_assoc _ _ _ (zero_add 1) rfl (by omega)).symm
 
+/-- Reader B's change of level `μ_{ℓ^{n+1}} → μ_{ℓ^n}` (`ReaderTateB.trans`, verbatim up to names). -/
+def trans (Y : Scheme.{u}) (ℓ n : ℕ) : mu Y (ℓ ^ (n + 1)) ⟶ mu Y (ℓ ^ n) :=
+  kernel.lift _ (ℓ • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm Y))) (by
+    have h : ℓ ^ (n + 1) • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm Y)) = 0 := by
+      have := kernel.condition (ℓ ^ (n + 1) • 𝟙 (Gm Y))
+      rwa [Preadditive.comp_nsmul, Category.comp_id] at this
+    rw [Preadditive.comp_nsmul, Category.comp_id]
+    exact (smul_smul _ _ _).trans ((congrArg (· • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm Y)))
+      (pow_succ ℓ n).symm).trans h))
+
+/-- **`liftMu` commutes with the change of level.** -/
+theorem liftMu_trans (ℓ n : ℕ) :
+    (UnivEtaleSheaf.liftSh.{w, v} Y₀).map (trans Y₀ ℓ n) ≫ (liftMu.{w, v} Y₀ (ℓ ^ n)).hom =
+      (liftMu.{w, v} Y₀ (ℓ ^ (n + 1))).hom ≫ trans (schemeLift.{w, v}.obj Y₀) ℓ n := by
+  have := additive_liftSh.{w, v} Y₀
+  refine (cancel_mono (kernel.ι (ℓ ^ n • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀))))).1 ?_
+  have h1 : trans Y₀ ℓ n ≫ kernel.ι (ℓ ^ n • 𝟙 (Gm Y₀)) = ℓ • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm Y₀)) :=
+    kernel.lift_ι _ _ _
+  have h2 : trans (schemeLift.{w, v}.obj Y₀) ℓ n ≫ kernel.ι (ℓ ^ n • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀))) =
+      ℓ • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀))) :=
+    kernel.lift_ι _ _ _
+  calc ((UnivEtaleSheaf.liftSh.{w, v} Y₀).map (trans Y₀ ℓ n) ≫ (liftMu.{w, v} Y₀ (ℓ ^ n)).hom) ≫
+        kernel.ι (ℓ ^ n • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀)))
+      = (UnivEtaleSheaf.liftSh.{w, v} Y₀).map (trans Y₀ ℓ n) ≫
+          ((UnivEtaleSheaf.liftSh.{w, v} Y₀).map (kernel.ι (ℓ ^ n • 𝟙 (Gm Y₀))) ≫ (liftGm.{w, v} Y₀).hom) := by
+        rw [Category.assoc, liftMu_hom_ι]
+    _ = (UnivEtaleSheaf.liftSh.{w, v} Y₀).map (trans Y₀ ℓ n ≫ kernel.ι (ℓ ^ n • 𝟙 (Gm Y₀))) ≫
+          (liftGm.{w, v} Y₀).hom := by rw [Functor.map_comp, Category.assoc]
+    _ = ℓ • ((UnivEtaleSheaf.liftSh.{w, v} Y₀).map (kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm Y₀))) ≫ (liftGm.{w, v} Y₀).hom) := by
+        rw [h1, Functor.map_nsmul, Preadditive.nsmul_comp]
+    _ = ℓ • ((liftMu.{w, v} Y₀ (ℓ ^ (n + 1))).hom ≫ kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀)))) := by
+        rw [liftMu_hom_ι]
+    _ = (liftMu.{w, v} Y₀ (ℓ ^ (n + 1))).hom ≫ (ℓ • kernel.ι (ℓ ^ (n + 1) • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀)))) :=
+        (Preadditive.comp_nsmul _ _ _).symm
+    _ = ((liftMu.{w, v} Y₀ (ℓ ^ (n + 1))).hom ≫ trans (schemeLift.{w, v}.obj Y₀) ℓ n) ≫
+          kernel.ι (ℓ ^ n • 𝟙 (Gm (schemeLift.{w, v}.obj Y₀))) := by
+        rw [Category.assoc, h2]
+
+/-- `extEquivLift` commutes with composition with a morphism of sheaves. -/
+theorem extEquivLift_comp_mk₀ (X : Sheaf (SheafHTransport.JU Y₀) AddCommGrpCat.{v + 1})
+    {F G : Sheaf (SheafHTransport.JU Y₀) AddCommGrpCat.{v + 1}} (f : F ⟶ G) (n : ℕ) (x : Ext.{v + 1} X F n) :
+    UnivEtaleSheaf.extEquivLift.{w, v} Y₀ X G n (x.comp (Ext.mk₀ f) (add_zero n)) =
+      (UnivEtaleSheaf.extEquivLift.{w, v} Y₀ X F n x).comp
+        (Ext.mk₀ ((UnivEtaleSheaf.liftSh.{w, v} Y₀).map f)) (add_zero n) := by
+  haveI := UnivEtaleSheaf.hasSheafify0w.{w, v} Y₀
+  haveI := UnivSheafUlift.isGrothendieckAbelianBig.{w + 1, v + 1} (SheafHTransport.JU Y₀)
+  simp only [UnivEtaleSheaf.extEquivLift, AddEquiv.trans_apply, UnivSubUlift.extEquivUl_apply]
+  rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
+  have e1 := ExtTransport.extEquiv_apply (UnivEtaleSheaf.chain.{w, v} Y₀) n
+    ((x.mapExactFunctor (UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀))).comp
+      (Ext.mk₀ ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)).map f)) (add_zero n))
+  have e2 := ExtTransport.extEquiv_apply (UnivEtaleSheaf.chain.{w, v} Y₀) n
+    (x.mapExactFunctor (UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)))
+  refine e1.trans ?_
+  rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
+  exact congrArg (fun z => z.comp (Ext.mk₀ ((UnivEtaleSheaf.chain.{w, v} Y₀).functor.map
+    ((UnivSheafUlift.ul.{w + 1} (SheafHTransport.JU Y₀)).map f))) (add_zero n)) e2.symm
+
 end
 
 end UnivKummerLift
