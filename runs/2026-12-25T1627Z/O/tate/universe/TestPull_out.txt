@@ -1,0 +1,2 @@
+'pullLiftB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pullLiftB0' depends on axioms: [propext, Classical.choice, Quot.sound]
