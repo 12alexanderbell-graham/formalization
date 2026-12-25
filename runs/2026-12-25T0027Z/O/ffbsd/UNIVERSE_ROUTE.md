@@ -1,6 +1,13 @@
 # Route: from universe 0 to every universe (readers A and B of FunctionFieldBSD; Tate, ShaAV readers)
 
-Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the library (PROMPT sizing note). Not started.
+Run 2026-12-25T0027Z. Written before any Lean of this route, sized from the library (PROMPT sizing note).
+
+**Status (end of run 2026-12-25T0027Z):** (v1) done for reader A (`universe/FieldLower.lean`: `FFUniv.lower`,
+`Lowered.hconst`); (v2) option (a) started and through locally ringed spaces (`universe/RingULift.lean`:
+`CommRingCat.uliftFunctor` preserving small limits and filtered colimits; `universe/SpaceULift.lean`: `FFUniv.liftLRS`,
+with `isSheaf_liftPresheaf` and `stalkIso`). Next in (v2): the lift on morphisms (a functor, fully faithful),
+`liftLRS (Spec R) ≅ Spec (ULift R)` and compatibility with restriction to opens (so the lift of a scheme is a scheme),
+then the essential image (finite type over `Spec K`). 23 declarations, standard axioms.
 
 **Why it matters.** Readers A's and B's Ш claims of FunctionFieldBSD (`FFBSDShaA.reading_ffbsd_sha_A`,
 `FFBSDShaB.reading_ffbsd_sha_B`) and reader A's rank claim (`FFBSDRankA.reading_ffbsd_rank_A_of_conv`, modulo two

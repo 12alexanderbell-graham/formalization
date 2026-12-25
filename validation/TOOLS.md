@@ -139,3 +139,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-24T2227Z/O/ffbsd/rankA/RestrictA.lean` | Every local Galois element restricts to a global one along an embedding K^sep -> K_v^sep over K (row O176, general tool, Mathlib only) | FFBSDRestrictA |
 | `runs/2026-12-24T2227Z/O/ffbsd/rankA/TateQZ.lean` | Hom(Q_l/Z_l, M) is OpenAI's TateModule M l, Z_l-linearly, for any abelian group M; reader A's T_l A (row O176, general tool) | FFBSDTateQZ |
 | `runs/2026-12-25T0027Z/O/ffbsd/rankA/RankA.lean` | Reader A's Euler factors and L-function are OpenAI's Euler product over ANY reader-B curve given integer local factors; ℚ_ℓ-image of a rational polynomial is in | FFBSDRankA |
+| `runs/2026-12-25T0027Z/O/ffbsd/universe/FieldLower.lean` | Every global function field is countable, hence lives in universe 0 up to isomorphism (general tool) | FFUniv |
+| `runs/2026-12-25T0027Z/O/ffbsd/universe/RingULift.lean` | A universe lift functor for commutative rings, preserving limits and filtered colimits (general tool) | CommRingCat |
+| `runs/2026-12-25T0027Z/O/ffbsd/universe/SpaceULift.lean` | The universe lift of a locally ringed space (general tool) | FFUniv |

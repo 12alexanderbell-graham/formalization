@@ -64,6 +64,14 @@ sparse checkout (toolchain, manifest, `OAI/AlgebraicGeometry/FunctionFieldBSD` s
 3. **Universe route** (`O/ffbsd/UNIVERSE_ROUTE.md`), sized from the library: Mathlib at the pin has `Shrink.ringEquiv`
    and `TopCat`/`CommAlgCat` universe lifts but no universe lift or lowering of `Scheme`, `LocallyRingedSpace` or
    `CommRingCat`; OpenAI's build has none. Pieces (v1)-(v4); (v2) (schemes) is the least certain.
+4. **First universe-link pieces, general and Mathlib only** (`O/ffbsd/universe/`; 23 declarations, standard axioms,
+   `universe/axioms.txt`): `RingULift.lean` (`CommRingCat.uliftFunctor`, fully faithful, preserving limits of small
+   shapes and filtered colimits, by reflection along `forget` with `AsSmall` for the colimits' existence;
+   `isSheaf_comp_uliftFunctor`); `SpaceULift.lean` (`FFUniv.opensEquiv` as a dense subsite, `liftPresheaf`,
+   **`isSheaf_liftPresheaf`**, **`stalkIso`** through `Functor.Final.colimitIso`, `isLocalRing_stalk`,
+   **`liftLRS`**: the universe lift of a locally ringed space); `FieldLower.lean` (**`countable_functionField`**,
+   **`lower`**: reader A's function-field package at `Type u` moved to `Type` with compatible ring isomorphisms,
+   `Lowered.hconst`). Each compiled at the first or second attempt; the route's status line says what is next.
 
 ## Annex LIV
 
