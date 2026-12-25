@@ -1,0 +1,4 @@
+'gmB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'muB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'deltaB' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Test.TestGm (lean exit 0)
