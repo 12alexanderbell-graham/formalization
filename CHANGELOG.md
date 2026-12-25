@@ -2313,3 +2313,10 @@
 - PROMPT working note (lower what the closure uses; universe-polymorphic pieces of `Proj`); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated. One earlier "universe `u`" in EXTERNAL_BLOCKERS line 145 rewritten without backticks (records hook on bare `u`).
 - Environment: pin environment by `pin_env.sh` from a two-file directory (4 minutes); FFUniv chain and the 34-module chain of O-tatediv-b up to `UnivKappaLift` compiled locally (about 40 minutes); O-tatediv-b build of run 51822864759 fetched for `TestSurface.lean`.
 
+## Run 2026-12-25T2227Z
+- Lock holder from 22:30Z (no lock at the start). CI by job ID: coverage-only 51845182014 (O-tatediv-b, 0d849d51): run 1827Z's `UnivKappaGen`, `UnivKappaLift` 0 non-standard at the pin, COMPARE OK, `COVERAGE 0/2` as expected; 51853441832 (run 2027Z's) still running at the end.
+- Target O, O176 TateDivisorsSurface reader B: universe route piece (u4), `gmMap` and `muMap` along the lift, 57 declarations standard axioms, local compile at the pin (`runs/2026-12-25T2227Z/O/tate/universe/`): `UnivSheafifyLift` (general, Mathlib only: `eIso`, a sheafified presheaf along a change of value universe and an equivalence onto a site with a dense subsite, sections visible), `UnivGmEll` (`eGm`, `muOf`, `kummerOf`, `liftDelta_of`, `muOf_trans`), `UnivGmMapLift` (`gmMap_lift`, `muMap_lift`, general `homEquiv_mate`, `kernel_square`), `UnivPicLift` (`pullH_gmMap_lift`, `pullH_muMap_lift`, `extClass_lift`). Row O176 NOT DONE.
+- Manifest line O-tatediv-b extended with the four modules; coverage-only **51864281862** dispatched (51863892459 cancelled to include `extClass_lift`; do not read).
+- PROMPT working note (rebuild an identification from the universal properties when its sections are not visible; `ULift.up` universe trap; `calc` across spellings); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
+- Environment: pin environment by `pin_env.sh` (2 minutes, cache in place); O-tatediv-b build of run 51848196051 fetched; `UnivKappaGen`, `UnivKappaLift` compiled locally (absent from that build).
+

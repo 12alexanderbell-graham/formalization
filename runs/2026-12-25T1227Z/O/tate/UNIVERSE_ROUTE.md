@@ -120,3 +120,20 @@ for any morphism into the lifted `ℤ`; see the run record for whether it compil
 (along `eX`, `specLiftIso c`, `acK`; FFUniv's `PullbackULift`), `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal` (along `autE`);
 then the assembly: for reader B's claim at `(k, X, f, K)`, `reader_lower` and the universe-0 claim at
 `(k₀, X₀, f₀, k̄₀)`, transported by (u4).
+
+## Status after run 2026-12-25T2227Z
+
+(u4) `gmMap`, `muMap`, done (`runs/2026-12-25T2227Z/O/tate/universe/`, local compile at the pin, 57 declarations
+standard axioms). `liftGm`'s sections are not visible (it goes through the affine étale site), so reader B's `𝔾_m` is
+identified across the lift by **`UnivGmEll.eGm`**, built by the general `UnivSheafifyLift.eIso` on the dense subsite
+`liftEtU` (sections: `eGm_fac`); `μ_N` by `UnivGmEll.muOf eGm`, the Kummer boundary by `liftDelta_of` (any identification
+of `𝔾_m`). Then **`UnivGmMapLift.gmMap_lift`**, **`muMap_lift`**, and on cohomology **`UnivPicLift.pullH_gmMap_lift`**,
+**`pullH_muMap_lift`**, **`extClass_lift`** (with `hGm`, `hMu`: `hE`, then `eGm` or `muOf eGm`). Use `eGm`, `muOf eGm`
+from now on, not `liftGm`, `liftMu`.
+
+Open: `Xbar` (the pullback `X ×_{Spec k} Spec K` along the lift: `L (Xbar f₀ K₀) ≅ Xbar (L f₀) (ULift K₀)`, FFUniv's
+`PullbackULift`, then along `reader_lower`'s `eX`, `specLiftIso c` and `UnivAlgClosureLower.acK`: this needs reader B's
+`pullH` along an ISOMORPHISM of schemes at one universe, not yet written), `Tl` (from `hMu`, `muOf_trans`), `cl` (from
+`pullH_gmMap_lift`, `extClass_lift`), `clZ`, `clQ`, `gal` (from `pullH_muMap_lift` at `conj σ`, and `autE`); then the
+assembly.
+

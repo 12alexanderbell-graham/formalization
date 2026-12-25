@@ -188,3 +188,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T2027Z/O/tate/universe/ProjProd.lean` | `Proj R[x] ⟶ Spec R ⨯ Proj Z[x]` is a closed immersion, for any ring map `Z → R`, in any universe (general tool) | UnivProjProd |
 | `runs/2026-12-25T2027Z/O/tate/universe/ProjULift.lean` | `Proj` along the universe lift (general tool) | UnivProjLift |
 | `runs/2026-12-25T2027Z/O/tate/universe/ProjectiveLower.lean` | OpenAI's projectivity shape for a lowered surface (piece (u5), general tool) | UnivProjectiveLower |
+| `runs/2026-12-25T2227Z/O/tate/universe/GmMapLift.lean` | Adjoint transposes through a mate (homEquiv_mate), maps of kernels along a lift from the ambient square (kernel_square), naturality of a dense-subsite section c | UnivGmMapLift |
+| `runs/2026-12-25T2227Z/O/tate/universe/SheafifyLift.lean` | Sheafified presheaves along "change of value universe, then an equivalence onto a site with a dense subsite" | UnivSheafifyLift |

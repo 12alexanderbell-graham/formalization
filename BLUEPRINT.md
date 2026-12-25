@@ -1263,3 +1263,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `AlgClosureLower.lean` (Mathlib only): `UnivAlgClosureLower.acK`, `acK_alg`, `autLow`, `autUp`, **`autE`**.
 - `KummerEll.lean` ((u4)(a)): `UnivKummerEll.liftDelta_gen`, **`liftDelta_ell`**.
 - Open: `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; the assembly.
+
+## O176 TateDivisorsSurface reader B: universe route, piece (u4), `gmMap` and `muMap` (run 2026-12-25T2227Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-25T2227Z".
+- `runs/2026-12-25T2227Z/O/tate/universe/SheafifyLift.lean` (Mathlib only): `UnivSheafifyLift.iota`, `iota_comp`, `ext_iota`, `MP`, `wr`, `nU`, `nU_fac`, `comp_hom_assoc`, `ext_compose`, `NQ`, `cQ`, `ext_lift`, `tMap`, `tMap_fac`, `eHom`, `iota_eHom`, `eHom_fac`, `ext_sheafify_dense`, `betaP`, `eInv`, `eInv_fac`, `eHom_eInv`, `eInv_eHom`, **`eIso`**, **`eIso_fac`**.
+- `GmEll.lean`: `UnivGmEll.isCoverDense_liftEtU`, `isLocallyFull_liftEtU`, `theta`, **`eGm`**, **`eGm_fac`**, `muOf`, `muOf_hom_ι`, `kummerOf`, `liftDelta_of`, `muOf_trans`.
+- `GmMapLift.lean`: `UnivGmMapLift.homEquiv_mate`, `iota_natural`, `kernel_square`, `toSheafify_homEquiv_symm`, `transpose_gmMap`, `exch`, `tail_cancel`, `invSquare_sections`, `iota_pushSq`, `units_square`, `iota_pushSq_hom`, `transpose_lift`, **`gmMap_lift`**, **`muMap_lift`**.
+- `PicLift.lean`: `UnivPicLift.hGm`, `hMu`, **`pullH_gmMap_lift`**, **`pullH_muMap_lift`**, **`extClass_lift`**.
+- Open: `Xbar`, `Tl`, `cl`, `clZ`, `clQ`, `gal` along the lift (and reader B's `pullH` along an isomorphism of schemes); the assembly.
