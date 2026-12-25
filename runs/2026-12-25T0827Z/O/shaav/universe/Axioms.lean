@@ -1,0 +1,26 @@
+import Closure.SAVUnivGen
+#print axioms SAVUniv.toF
+#print axioms SAVUniv.toS
+#print axioms SAVUniv.lowerS
+#print axioms SAVUniv.acE
+#print axioms SAVUniv.acE_alg
+#print axioms SAVUniv.galAut
+#print axioms SAVUniv.galAutInv
+#print axioms SAVUniv.galE
+#print axioms SAVUniv.galE_apply
+#print axioms SAVUniv.galE_symm_apply
+#print axioms SAVUniv.continuous_galE_symm
+#print axioms SAVUniv.acE_comp
+#print axioms SAVUniv.ptsE
+#print axioms SAVUniv.ptsE_map
+#print axioms SAVUniv.ptsE_act
+#print axioms SAVUniv.ptsE_symm_act
+#print axioms SAVUniv.cocLow
+#print axioms SAVUniv.h1Low
+#print axioms SAVUniv.h1Low_mk
+#print axioms SAVUniv.h1Low_zero
+#print axioms SAVUniv.h1Low_injective
+#print axioms SAVUniv.jLow
+#print axioms SAVUniv.acE_jLow
+#print axioms SAVUniv.galRes_jLow
+#print axioms SAVUniv.h1Low_res
