@@ -2251,6 +2251,6 @@
 ## Run 2026-12-25T0227Z
 - Lock holder from 02:33Z. CI by job ID: coverage-only 51698087939 and 51701956494 `COVERAGE 0/6`, `FFBSDRankA` and run 0027Z's three `FFUniv` modules standard axioms, as expected; judge 51687259331 green; judge 51702020991 running (`work`).
 - Target O, O176 FunctionFieldBSD, universe route piece (v2) done (`runs/2026-12-25T0227Z/O/ffbsd/universe/`, seven modules, and `BaseULift` starting (v3); 82 declarations, standard axioms, Mathlib only): **`FFUniv.schemeLift`** (fully faithful, `schemeSpecIso`), **`lowerScheme`**/`liftLowerSchemeIso`, **`mem_essImage_of_finiteType`**. Route status line in `runs/2026-12-25T0027Z/O/ffbsd/UNIVERSE_ROUTE.md`.
-- Manifest line O-ffbsd-b extended with the seven modules; coverage-only 51718350882 dispatched at f9f1deee.
+- Manifest line O-ffbsd-b extended with the seven modules; coverage-only 51718350882 dispatched at f9f1deee; with `BaseULift`, 51719115125 at 5f30b2b3 (final).
 - Annex LIV: PROMPT working note (name the bridges across defeq-only types; patterns over variables then `exact`; `@` for missed instances); oldest note to PROMPT_NOTES.md; TOOLS_EXTRA.txt registrations, TOOLS.md regenerated.
 
