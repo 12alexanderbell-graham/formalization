@@ -162,5 +162,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0627Z/O/ffbsd/universe/SmoothULift.lean` | Smoothness of relative dimension `n` reflects along the universe lift (general tool) | FFUniv |
 | `runs/2026-12-25T0827Z/O/ffbsd/universe/RankLowerA.lean` | Reader A's L-function and rank across universes (row O176; the linear-algebra lemma is a general tool) | FFUniv |
 | `runs/2026-12-25T0827Z/O/ffbsd/universe/RankLowerB.lean` | Reader B's L-function and rank across universes (row O176; the first three lemmas are general tools) | FFUniv |
+| `runs/2026-12-25T0827Z/O/shaav/universe/SAVFin.lean` | ShaAV reader A across universes: finite places (row O176; the Dedekind-domain lemmas are a general tool) | SAVUniv |
 | `runs/2026-12-25T0827Z/O/shaav/universe/SAVInf.lean` | ShaAV reader A across universes: the number field and its infinite places (row O176; general tool) | SAVUniv |
 | `runs/2026-12-25T0827Z/O/shaav/universe/SAVLowerGen.lean` | ShaAV reader A across universes: algebraic closures, Galois groups, points, `H¹` and restriction (row O176; general tool) | SAVUniv |

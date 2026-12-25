@@ -22,8 +22,17 @@ The reader states every universe, so the CI coverage count calls it `UNIVERSE-SP
 (`NumberField.of_ringEquiv k (Shrink k) …`: `K L` explicit), `infEquiv`, `wabsE` (`WithAbs.congr`; the norm is preserved by
 `rfl`), `cE` (`InfinitePlace.Completion.equiv` with `mapRingEquiv`), `cE_alg` (`mapRingHom_coe` after `ext`). Next: (s6).
 
+**Status, end of run 2026-12-25T0827Z: DONE locally.** (s6) `SAVFin.lean` (`idealE`, general `intValuation_transport`,
+`valuation_transport_dd`, `fE`, `fE_alg`), (s7) `SAVAssembly.lean` (`finEquiv`, `jinfLow`, `jfinLow`, `mem_sha_lower`,
+`sha_finite_of_lower`, **`reading_univ_of_claim0`**) and `SAVUnivA.lean` (**`SAVUnivA.readerA_claim_univ`**, from
+`ShaAVMainA.readerA_claim0`), 54 declarations, standard axioms; local coverage: reader A closed. Manifest line
+O-shaav-univ (separate, because the FFUniv tools import `Readings.FFBSDA`, whose claims the count includes: README Annex
+LIV of the run). Two Lean traps: a `rw` with `jinfLow_apply` (a `piCongrLeft` family at `infEquiv e v`) timed out in
+`isDefEq`, `congrArg (fun j => H1.res j x) (jinfLow_apply …)` passed at once; `def`s drop a hypothesis used only in
+their proofs even with `include` (give it as an explicit binder: `jLow … (hF' : …)`, `fE … (hK : …)`).
+
 **Pieces.**
-- (s1)-(s5) done (above).
+- (s1)-(s7) done (above).
 - **(s4) the number field** (small): `k : Type u` with `[NumberField k]` is countable (finite over `ℚ`), so
   `k₀ := Shrink.{0} k`, `Shrink.ringEquiv`, `NumberField k₀` by Mathlib's `NumberField.of_ringEquiv` (as `FFUniv.lower`
   does for function fields). Search first: a `Countable` instance for number fields at the pin (else

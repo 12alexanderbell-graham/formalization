@@ -8,6 +8,12 @@ produce, OpenAI's 2026-12-19 release, row O176, FunctionFieldBSD): both blind re
 to every universe, with general tools (a universe-free invariance lemma for local Euler factors, the transport of a
 reader-B `TateData` along any isomorphism of Tate groups and groups, integrality and Frobenius along completions).
 
+**Also, ShaAV:** blind reader A's ShaAV claim ("for every number field `k` in ANY universe, every abelian variety `A`
+over `k` and every choice of embeddings `k̄ → k̄_v`, `Ш(A/k)` is finite") now follows from OpenAI's frozen `SAV.main`
+with no bridge: **`SAVUnivA.readerA_claim_univ`**, standard axioms, compiled at the pin; until this run it was closed at
+`Type` only. With reader B (closed by run 2026-12-23T0627Z), two of three blind readings of OpenAI's ShaAV claim are
+closed at statement level (the third is a reader defect, adjudicated). CI: line O-shaav-univ, pending.
+
 **What a scientist can now trust without checking, that they could not before:** that the universe level is no longer
 a gap in either blind reading of OpenAI's FunctionFieldBSD rank claim (`ord_{s=1} L(A,s) = rank A(K)`): for every global
 function field or curve in ANY universe, each reader's rank statement follows from OpenAI's frozen `TheoremA` given only
@@ -82,17 +88,42 @@ Mathlib and the FunctionFieldBSD universe tools only (`O/shaav/universe/`, 34 de
    **`h1Low_res`**.
 6. **`SAVInf.lean`** (`Closure.SAVUnivInf`): `small_numberField`, `instNumberFieldShrink`, `infEquiv`, `wabsE`, **`cE`**,
    **`cE_alg`** (completions at infinite places along the lowering).
-Remaining: (s6) finite places (no valuation lemma for `HeightOneSpectrum.equivOfRingEquiv` at the pin; route in the
-file) and (s7) the assembly and a manifest line. Not yet on a manifest line, so not yet compiled by CI.
+7. **`SAVFin.lean`** (`Closure.SAVUnivFin`, (s6)): `idealE` (ideals along a ring isomorphism as a `MulEquiv`),
+   **`intValuation_transport`**, **`valuation_transport_dd`** (general: the `v`-adic valuation of a Dedekind domain along
+   a ring isomorphism at `HeightOneSpectrum.equivOfRingEquiv`, by `multiplicity_map_eq`; Mathlib has none at the pin),
+   `withValF`, **`fE`**, `fE_alg`.
+8. **`SAVAssembly.lean`** (`Closure.SAVUnivAssembly`, (s7)): `finEquiv`, `fEk`, `jinfLow`, `jfinLow` (`Equiv.piCongrLeft`),
+   **`mem_sha_lower`**, **`sha_finite_of_lower`**, **`reading_univ_of_claim0`** (reader A's claim at universe 0 implies it
+   at every universe; no OpenAI import).
+9. **`SAVUnivA.lean`** (`Closure.SAVUnivA`): **`readerA_claim_univ : type_of% @ReaderShaAVA.reading_shaav_finite.{u}`**
+   `:= reading_univ_of_claim0 ShaAVMainA.readerA_claim0`, compiled at the pin against the O-shaav-h1 build (artifact of
+   run 51296644307), axioms `[propext, Classical.choice, Quot.sound]`.
+
+54 declarations, standard axioms (`O/shaav/universe/axioms.txt`). **Local statement-level coverage at the pin** (probe
+importing readers A, B, C, the closures and `SAVUnivA`): `ReaderShaAVA.reading_shaav_finite` **closed by
+`SAVUnivA.readerA_claim_univ`**, `ReaderShaAVB` closed by `ShaAVMainB.readerB_claim`, `ReaderShaAVC` not closed (the
+reader defect adjudicated by run 2026-12-23T0627Z, C' closed separately); the three `ReaderFFBSDA` claims also appear
+(NOT CLOSED) because the universe tools import `Readings.FFBSDA` (see Annex LIV). New manifest line **O-shaav-univ** (so
+O-shaav-h1's count is unchanged); coverage-only dispatched at the final commit.
 
 ## Measure
 
 FunctionFieldBSD reading claims derived from OpenAI's frozen theorem at their stated universe, modulo background facts
 only: 2/6 (the two Ш claims, outright) → 4/6 (plus both rank claims, modulo background); closed outright at statement
-level: 2/6 unchanged (CI count pending). Universe route: Ш (readers A, B) → Ш and rank (readers A, B); ShaAV reader A's universe route 0/7 → 5/7 pieces. Time: about 35
+level: 2/6 unchanged (CI count pending). Universe route: Ш (readers A, B) → Ш and rank (readers A, B); ShaAV reader A: closed at its stated universe (local count: ShaAV readings closed at statement level 1/3 → 2/3, readers
+A and B; CI pending). Time: about 35
 minutes for both rank transports (seven failed compiles in all, five of them in reader B's module: see Annex LIV).
 
 ## Annex LIV
+
+- **Found, not fixed (next run):** the coverage count of a line counts every `Readings*` module in the environment
+  (`coverage_check.lean`: "a reading claim is a theorem of a module whose name starts with `Readings`"), so a closure that
+  imports another line's reading as a TOOL (the FFUniv universe tools import `Readings.FFBSDA` for reader A's
+  `AbelianVariety`) adds that reading's claims to the line's denominator (local probe: `COVERAGE 2/6` for three ShaAV
+  readings). This run used a separate line (O-shaav-univ, expected `1/4`). Root cause: the universe tools are stated for a
+  reader's structure. Fix at the root: restate `FFUniv.lowerAV` and its chain over a neutral structure in a `Closure`
+  module (a copy of the four fields), with `toF`-style conversions for each reader; or let `#closure_coverage` take
+  the line's own `Readings` modules as the claim set (replay.sh knows them). STATE step 3.
 
 - Experiment (a) of STATE step 7 (run 0627Z's note: instance-sensitive lemmas over a VARIABLE curve): **positive**, and
   the same failure appeared in a new place, now a working note: reader B's residue conditions (`inB_lower`, a `whnf`

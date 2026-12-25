@@ -1,5 +1,4 @@
-import Closure.SAVUnivGen
-import Closure.SAVUnivInf
+import Closure.SAVUnivA
 #print axioms SAVUniv.toF
 #print axioms SAVUniv.toS
 #print axioms SAVUniv.lowerS
@@ -34,3 +33,23 @@ import Closure.SAVUnivInf
 #print axioms SAVUniv.continuous_wabsE_symm
 #print axioms SAVUniv.cE
 #print axioms SAVUniv.cE_alg
+#print axioms SAVUniv.idealE
+#print axioms SAVUniv.intValuation_transport
+#print axioms SAVUniv.valuation_transport_dd
+#print axioms SAVUniv.withValF
+#print axioms SAVUniv.valued_withValF
+#print axioms SAVUniv.fE
+#print axioms SAVUniv.fE_alg
+#print axioms SAVUniv.finEquiv
+#print axioms SAVUniv.hK
+#print axioms SAVUniv.fEk
+#print axioms SAVUniv.fEk_alg
+#print axioms SAVUniv.jinfLow
+#print axioms SAVUniv.jfinLow
+#print axioms SAVUniv.jinfLow_apply
+#print axioms SAVUniv.jfinLow_apply
+#print axioms SAVUniv.hk
+#print axioms SAVUniv.mem_sha_lower
+#print axioms SAVUniv.sha_finite_of_lower
+#print axioms SAVUniv.reading_univ_of_claim0
+#print axioms SAVUnivA.readerA_claim_univ
