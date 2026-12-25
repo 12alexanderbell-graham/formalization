@@ -20,7 +20,7 @@ constant sheaf `ℤ` (`ReaderTateB.ZZ`, equal to `UnivConstLift.ZZ` by `rfl`) to
 (`O/tate/universe/axioms.txt`), Mathlib only, local compile at OpenAI's pin (toolchain v4.34.1, Mathlib d13f23b7).
 
 **Weakest unchecked step behind it:** the CI compile of the five new modules at the pin (line O-tatediv-b, coverage-only
-run dispatched at the end of this run, id in the CHANGELOG entry); and `liftSh` is not yet shown to send reader B's
+**51792655858** at fdef2d7d, dispatched at the end of this run); and `liftSh` is not yet shown to send reader B's
 own `Gm`, `mu` and the Kummer sequence to reader B's of the lift (piece (u4); `ZZ` done this run).
 
 Row O176 stays **NOT DONE**. No new DONE is possible on it until STATE open question 1 is answered (excerpt check).
