@@ -28,14 +28,15 @@ So (u3) went through the affine sites:
   (cocontinuity from cover preservation along the adjunction), **`sheafEquivAE`** for any coefficients.
 * **(u3c)** `EtaleSheafULift.lean` (`Closure.UnivEtaleSheaf`): `affineEquiv` (Mathlib's comparison for coefficients
   with limits of size `u` only), `chain`, `liftSh = ul ⋙ chain.functor`, **`extEquivLift`**:
-  `Ext F G n ≃+ Ext (liftSh F) (liftSh G) n` for abelian sheaves on reader B's site of `Y₀`. Status: see the run
-  README (compile result).
+  `Ext F G n ≃+ Ext (liftSh F) (liftSh G) n` for abelian sheaves on reader B's site of `Y₀`. **DONE** (local compile at the
+  pin, standard axioms; applies to reader B's own sheaves: `TestB.lean`).
 
 ## Remaining
 
-* **(u4) reader B's objects along `liftSh`**: `liftSh (ZZ Y₀) ≅ ZZ (lift Y₀)` (constant sheaves: `ConstantSheaf.lean`,
-  and each equivalence of the chain commutes with `constantSheaf` up to iso since each is a `sheafCongr` or a
-  pushforward along a functor preserving the terminal object), `liftSh (Gm Y₀) ≅ Gm (lift Y₀)` (sections over an
+* **(u4) reader B's objects along `liftSh`**: `liftSh (ZZ Y₀) ≅ ZZ (lift Y₀)` **DONE** (`ConstULift.lean`,
+  `UnivConstLift.liftZZ`: each step of `chain` is a pushforward along a dense subsite whose pushforward is an
+  equivalence, or its inverse, and these send constant sheaves to constant sheaves, `pushConst`/`invConst`; the value
+  lift by Mathlib's `constantCommuteCompose`), `liftSh (Gm Y₀) ≅ Gm (lift Y₀)` (sections over an
   affine étale `Spec R` are `Rˣ`, so the comparison is on the affine sites, where `liftAE` is `R ↦ ULift R` and
   units of `ULift R` are `ULift` of units), `mu`, the Kummer sequence and its `extClass`
   (`ExtTransport.extEquiv_comp_extClass`), then `pull`/`pullH` along `pullback.fst` and `conj σ` (naturality of the

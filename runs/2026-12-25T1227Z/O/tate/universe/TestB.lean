@@ -1,5 +1,5 @@
 import Readings.TateB
-import Closure.UnivEtaleSheaf
+import Closure.UnivConstLift
 universe u
 open CategoryTheory AlgebraicGeometry
 /-- Non-vacuity at reader B's own site (run 2026-12-25T1227Z): `extEquivLift` applies to reader B's sheaves at
@@ -17,3 +17,6 @@ example (Y₀ : Scheme.{0}) (N n : ℕ) (x : ReaderTateB.Hn Y₀ (ReaderTateB.mu
   let _y := testB.{u} Y₀ N n x
   trivial
 #print axioms testB
+/-- Reader B's `ZZ` is `UnivConstLift.ZZ`, by `rfl` (so `UnivConstLift.liftZZ` is about reader B's own sheaf). -/
+example (X : Scheme.{u}) : ReaderTateB.ZZ X = UnivConstLift.ZZ X := rfl
+#print axioms UnivConstLift.liftZZ

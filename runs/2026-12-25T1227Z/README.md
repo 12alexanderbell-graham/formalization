@@ -14,12 +14,14 @@ of abelian sheaves on reader B's site of `Y₀` (values `AddCommGrpCat.{v+1}`) a
 sheaves on reader B's site of `schemeLift.obj Y₀ : Scheme.{max v w}` (values `AddCommGrpCat.{max v w + 1}`: reader B's
 `Sh` at that universe). On the way: **`UnivEtale.etale_lift_iff`** (a morphism of schemes is étale iff its universe
 lift is) and **`UnivAffineEtale.equivAE`** (the small affine étale sites of `Y₀` and of its lift are equivalent, with
-their topologies: `sheafEquivAE`). Axioms `[propext, Classical.choice, Quot.sound]` for all 23 declarations
+their topologies: `sheafEquivAE`). And the first object of reader B along it: **`UnivConstLift.liftZZ`**: `liftSh` sends reader B's
+constant sheaf `ℤ` (`ReaderTateB.ZZ`, equal to `UnivConstLift.ZZ` by `rfl`) to the constant sheaf `ℤ` of the lift. Axioms
+`[propext, Classical.choice, Quot.sound]` for all 31 declarations
 (`O/tate/universe/axioms.txt`), Mathlib only, local compile at OpenAI's pin (toolchain v4.34.1, Mathlib d13f23b7).
 
-**Weakest unchecked step behind it:** the CI compile of the four new modules at the pin (line O-tatediv-b, coverage-only
+**Weakest unchecked step behind it:** the CI compile of the five new modules at the pin (line O-tatediv-b, coverage-only
 run dispatched at the end of this run, id in the CHANGELOG entry); and `liftSh` is not yet shown to send reader B's
-own sheaves (`ZZ`, `Gm`, `mu`) to reader B's sheaves of the lift, which is piece (u4).
+own `Gm`, `mu` and the Kummer sequence to reader B's of the lift (piece (u4); `ZZ` done this run).
 
 Row O176 stays **NOT DONE**. No new DONE is possible on it until STATE open question 1 is answered (excerpt check).
 
@@ -66,8 +68,13 @@ one-hypercover density proof of our own. Mathlib at the pin has the small **affi
 * `EtaleSheafULift.lean` (`Closure.UnivEtaleSheaf`): `affineEquiv` (Mathlib's comparison of the affine and the full
   small étale site, for coefficients with limits of size `u`; Mathlib's own `AffineEtale.sheafEquiv` needs the
   coefficients' hom universe to be `u`), `grothendieckJU`, `congrJU`, `chain`, `liftSh`, **`extEquivLift`**.
-* `TestB.lean` (not a module): `extEquivLift` at reader B's own universe-0 sheaves `ZZ Y₀`, `mu Y₀ N` (result in
-  the CHANGELOG entry).
+* `ConstULift.lean` (`Closure.UnivConstLift`), first piece of (u4): `pushConst` (restriction along a dense subsite whose
+  pushforward is an equivalence sends constant sheaves to constant sheaves: Mathlib's
+  `sheafEquivSheafificationCompatibility`), `invConst`, `ZZ`, `ZZw`, `ulZZ` (Mathlib's `constantCommuteCompose`),
+  `hasSheafifySmall`, `chainZZ`, **`liftZZ`**.
+* `TestB.lean` (not a module; output `TestB_out.txt`): `extEquivLift` applies to reader B's own universe-0 sheaves
+  `ReaderTateB.ZZ Y₀`, `ReaderTateB.mu Y₀ N`, landing in `Ext` of sheaves on reader B's site of the lift (`ReaderTateB.Sh`
+  at universe `u`, by `rfl`); `ReaderTateB.ZZ X = UnivConstLift.ZZ X` by `rfl`; standard axioms.
 
 Lean traps met: `UnivSheafUlift`'s instances are stated for values `AddCommGrpCat.{max v w}` and stop instance search
 ("stuck at solving universe constraint `max (u+1) ?w =?= u+1`") on goals at one universe, as soon as their module is

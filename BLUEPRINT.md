@@ -1226,4 +1226,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `AffineEtaleULift.lean`: `UnivAffineEtale.specComp_nat`, `specIsoNat`, `specIsoNat'`, `liftObj`, `liftObj_hom`, `liftAE`, `faithful_liftAE`, `full_liftAE`, **`mem_essImage_of_lft`**, `small_left`, `essSurj_liftAE`, `isEquivalence_liftAE`, **`equivAE`**.
 - `AffineEtaleSite.lean`: `UnivAffineEtale.mem_smallEtale'`, **`mem_topology_iff`**, `dn`, `dn_comap`, **`liftAE_isDenseSubsite`**, `equivAE_inverse_isDenseSubsite`, **`sheafEquivAE`**.
 - `EtaleSheafULift.lean`: `UnivEtaleSheaf.isEquivalence_affine`, `affineEquiv`, `hasLimits0`, `hasLimits1`, `hasSheafify0w`, `grothendieckJU`, `congrJU`, `chain`, `liftSh`, **`extEquivLift`**.
-- Open: (u4) reader B's objects along `liftSh`, (u5) lowering and assembly.
+- `ConstULift.lean` ((u4), first object): `UnivConstLift.pushConst`, `invConst`, `ZZ`, `ZZw`, `ulZZ`, `hasSheafifySmall`, `chainZZ`, **`liftZZ`**.
+- Open: (u4) reader B's `Gm`, `mu`, Kummer sequence and the rest along `liftSh`, (u5) lowering and assembly.

@@ -1,0 +1,8 @@
+testB.{u_1} : (Y₀ : Scheme.{0}) →
+  (N n : ℕ) →
+    AddEquiv.{1, u_1 + 1} (Abelian.Ext.{1, 1, 2} (ReaderTateB.ZZ.{0} Y₀) (ReaderTateB.mu.{0} Y₀ N) n)
+      (Abelian.Ext.{u_1 + 1, u_1 + 1, u_1 + 2}
+        (Functor.obj.{1, u_1 + 1, 2, u_1 + 2} (UnivEtaleSheaf.liftSh.{u_1, 0} Y₀) (ReaderTateB.ZZ.{0} Y₀))
+        (Functor.obj.{1, u_1 + 1, 2, u_1 + 2} (UnivEtaleSheaf.liftSh.{u_1, 0} Y₀) (ReaderTateB.mu.{0} Y₀ N)) n)
+'testB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivConstLift.liftZZ' depends on axioms: [propext, Classical.choice, Quot.sound]

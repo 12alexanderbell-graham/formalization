@@ -2,6 +2,7 @@ import Closure.UnivEtaleULift
 import Closure.UnivAffineEtaleULift
 import Closure.UnivAffineEtaleSite
 import Closure.UnivEtaleSheaf
+import Closure.UnivConstLift
 #print axioms UnivEtale.etale_comp
 #print axioms UnivEtale.etale_ulift_iff
 #print axioms UnivEtale.appLE_lift
@@ -25,3 +26,11 @@ import Closure.UnivEtaleSheaf
 #print axioms UnivEtaleSheaf.chain
 #print axioms UnivEtaleSheaf.liftSh
 #print axioms UnivEtaleSheaf.extEquivLift
+#print axioms UnivConstLift.pushConst
+#print axioms UnivConstLift.invConst
+#print axioms UnivConstLift.ZZ
+#print axioms UnivConstLift.ZZw
+#print axioms UnivConstLift.ulZZ
+#print axioms UnivConstLift.hasSheafifySmall
+#print axioms UnivConstLift.chainZZ
+#print axioms UnivConstLift.liftZZ

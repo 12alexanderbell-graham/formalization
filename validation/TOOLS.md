@@ -173,5 +173,6 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T1027Z/O/tate/universe/SubUlift.lean` | Sheaves with small values come from the smaller universe; subobjects (run 2026-12-25T1027Z) | UnivSubUlift |
 | `runs/2026-12-25T1227Z/O/tate/universe/AffineEtaleSite.lean` | The topologies of the two affine étale sites agree along `liftAE` (general tool) | UnivAffineEtale |
 | `runs/2026-12-25T1227Z/O/tate/universe/AffineEtaleULift.lean` | The small affine étale site along the universe lift (general tool) | UnivAffineEtale |
+| `runs/2026-12-25T1227Z/O/tate/universe/ConstULift.lean` | Constant sheaves along `UnivEtaleSheaf.liftSh` (general tool) | UnivConstLift |
 | `runs/2026-12-25T1227Z/O/tate/universe/EtaleSheafULift.lean` | Étale `Ext` along the universe lift of the base scheme (general tool) | UnivEtaleSheaf |
 | `runs/2026-12-25T1227Z/O/tate/universe/EtaleULift.lean` | Étale morphisms along the universe lift of schemes (general tool) | UnivEtale |
