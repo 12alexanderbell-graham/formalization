@@ -43,8 +43,8 @@ fetched from CI artifact (`fetch_build.sh`, 1 GB, about 2 minutes; each compile 
    `COVERAGE 0/6` (readers A's and B's Ш `UNIVERSE-SPECIALIZED`), as expected (the red status is the coverage count).
 2. Coverage-only 51719115125 (5f30b2b3), job 159881453309: all eleven `FFUniv` modules of runs 0027Z-0227Z
    (`BaseULift` included) 0 non-standard; `COVERAGE 0/6`, as expected.
-3. Judge 51702020991 (7518e3ee, run 0027Z's final): success. Judge 51719184404 (1cac7d03, run 0227Z's final): every job
-   green but `work`, still running at 05:25Z.
+3. Judge 51702020991 (7518e3ee, run 0027Z's final): success. Judge 51719184404 (1cac7d03, run 0227Z's final): success
+   (read 06:00Z).
 4. Coverage-only dispatched this run: 51728535035 (26aab8d5, six modules), 51730816685 (f4708ae9, eight),
    51731458167 (712663a7, nine), 51732702479 (817c877e, ten), 51735606470 (34c1f509, final: all twelve new modules,
    `FFBSDShaAUniv` included).
