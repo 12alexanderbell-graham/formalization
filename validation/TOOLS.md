@@ -150,6 +150,7 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SchemeULift.lean` | The universe lift of schemes (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SmallScheme.lean` | When a scheme is small (general tool) | FFUniv |
 | `runs/2026-12-25T0227Z/O/ffbsd/universe/SpecULift.lean` | The universe lift of `Spec R` is `Spec (ULift R)` (general tool) | FFUniv |
+| `runs/2026-12-25T0427Z/O/ffbsd/universe/ComplLower.lean` | Reader A's completions across universes (row O176; the continuity lemma is a general tool) | FFUniv |
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/FiniteTypeULift.lean` | Local finite type reflects along the universe lift (general tool) | FFUniv |
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/GrpULift.lean` | Group objects over a lifted base come from group objects over the small base (general tool) | FFUniv |
 | `runs/2026-12-25T0427Z/O/ffbsd/universe/PropULift.lean` | Properties reflected by the universe lift of schemes (general tool) | FFUniv |

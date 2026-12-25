@@ -1,4 +1,4 @@
-import Closure.FFUnivPlaceLower
+import Closure.FFUnivComplLower
 #print axioms FFUniv.small_of_iso
 #print axioms FFUniv.small_sections_of_iso
 #print axioms FFUniv.small_schemeLift
@@ -59,3 +59,15 @@ import Closure.FFUnivPlaceLower
 #print axioms FFUniv.placeEquivU
 #print axioms FFUniv.placeEquivU_apply
 #print axioms FFUniv.continuous_galEquivU_symm
+#print axioms FFUniv.continuous_of_valued_eq
+#print axioms FFUniv.withValEquivU
+#print axioms FFUniv.valued_withValEquivU
+#print axioms FFUniv.kvEquivU
+#print axioms FFUniv.kvEquivU_toKv
+#print axioms FFUniv.kvsEquivU
+#print axioms FFUniv.kvsEquivU_toKvs
+#print axioms FFUniv.galvEquivU
+#print axioms FFUniv.galvEquivU_apply
+#print axioms FFUniv.localEmbU
+#print axioms FFUniv.localEmbU_emb
+#print axioms FFUniv.localEmbU_over
