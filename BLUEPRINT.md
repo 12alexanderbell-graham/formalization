@@ -1247,3 +1247,9 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `PullHLift.lean`: `UnivPullHLift.pullExt_lift`, `extEquivLift_apply`, `pullLiftB`, `hL`, `kappaL`, **`pullH_lift`**.
 - Open: `kappaL g = constMap (L.map g)`; `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
 
+## O176 TateDivisorsSurface reader B: universe route, piece (u4), `constMap` and `pullH` (run 2026-12-25T1827Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-25T1827Z".
+- `runs/2026-12-25T1827Z/O/tate/universe/KappaGen.lean` (Mathlib only): `UnivKappa.cmap`, `homEquiv_cmap`, **`cmap_lift`**, `secSq`, **`mate_constantCommuteCompose_inv`**, `isIso_mate_secSq`, `mateEquiv_symm_vcomp`, `isIso_hComp'`, `mate_id_app`, **`sections_pushSq`**.
+- `KappaLift.lean`: `UnivKappaLift.isTerminalOfIsIso`, `isTerminal_liftTop`, `topMap`, **`alphaInv`**, `sigC`, `sigU`, **`sig`**, `uZ`, `mateSig`, **`ell`**, **`homEquiv_ell_inv`**, `tauG`, `constMap_eq`, `isTerminal_liftSiteTop`, `sections_invSquare`, `sections_pushSqB`, `kappaE`, **`kappaE_eq`**, `kappaE'_eq`, `cancel_map`, `hE`, `pullH_eq`, `pullH_liftK`, `hE_map`, **`pullH_lift`**.
+- Open: `liftDelta` with `ell`; `gmMap`, `muMap` along the lift; `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; (u5).
+

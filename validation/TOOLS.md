@@ -183,3 +183,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T1627Z/O/tate/universe/PullLift.lean` | Pullback of étale sheaves commutes with the universe lift (general tool) | UnivPullLift |
 | `runs/2026-12-25T1627Z/O/tate/universe/PushLift.lean` | Restriction along base change and the universe lift: the push and pull squares of the chain (general tool) | UnivPushLift |
 | `runs/2026-12-25T1627Z/O/tate/universe/UlPull.lean` | Pullback of sheaves commutes with change of coefficients (general tool) | UnivUlPull |
+| `runs/2026-12-25T1827Z/O/tate/universe/KappaGen.lean` | A comparison of constant sheaves moves along a pull square (general tool) | UnivKappa |

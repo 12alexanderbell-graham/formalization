@@ -2300,3 +2300,9 @@
 - PROMPT working note (mates: change the adjoints first, prove over variable categories); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
 - Environment: pin environment by `pin_env.sh` (3 minutes); the Mathlib-only chain FFUniv … UnivKummerLift (25 modules) and reader B's reading module compiled locally.
 
+## Run 2026-12-25T1827Z
+- Lock holder from 18:33Z. CI by job ID: coverage-only 51822864759 (O-tatediv-b, d3fc956d): run 1627Z's `UnivEtLift`, `UnivBaseLift`, `UnivPushLift`, `UnivUlPull`, `UnivPullLift`, `UnivPullHLift` 0 non-standard at the pin, COMPARE OK, `COVERAGE 0/2` as expected.
+- Target O, O176 TateDivisorsSurface reader B: universe route piece (u4), `constMap` and `pullH`, 41 declarations standard axioms, local compile at the pin (`runs/2026-12-25T1827Z/O/tate/universe/`): `UnivKappaGen` (general, Mathlib only: `cmap_lift`, `mate_constantCommuteCompose_inv`, `isIso_mate_secSq`, `mateEquiv_symm_vcomp`, `sections_pushSq`), `UnivKappaLift` (`alphaInv`, `sig`, `ell`, `homEquiv_ell_inv`, `tauG`, `constMap_eq`, `sections_invSquare`, `sections_pushSqB`, `kappaE_eq`, `pullH_lift`). Manifest O-tatediv-b with both; coverage-only 51845182014 dispatched.
+- PROMPT working note (a `≫ 𝟙` in a goal about concrete sheaves: four memory kills, cancel by a lemma over variables); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
+- Environment: pin environment by `pin_env.sh` (2 minutes) from openai/math's toolchain and manifest; the 33 modules of O-tatediv-b imported by this run's modules compiled locally (about 30 minutes).
+

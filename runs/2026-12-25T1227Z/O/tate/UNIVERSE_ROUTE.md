@@ -86,3 +86,17 @@ lift's `constMap`). Sizing: both are maps `ℤ_{L Y₀} ⟶ pull (L.map g) ℤ_{
 identities on sections after `chainInvU`) or by the global section `1`; then `gmMap`, `muMap` along the lift (adjoint
 transposes of `unitsMap`, same tools), `Xbar` (FFUniv's `PullbackULift`), `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`, and
 (u5).
+
+## Status after run 2026-12-25T1827Z
+
+(u4) `constMap` and `pullH`, done (`runs/2026-12-25T1827Z/O/tate/universe/`, local compile at the pin, 41 declarations
+standard axioms): **`UnivKappaLift.pullH_lift`**: `hE (pullH g φ n x) = pullH (L.map g) (pullLiftB.hom ≫ liftSh φ) n
+(hE x)`, with **`kappaE_eq`** (the lift of `constMap g` is `constMap (L.map g)`). The identification of the constant
+sheaf is now **`UnivKappaLift.ell`** (section `σ(1)` by construction), not run 1227Z's `liftZZ` (whose sections are not
+visible); `hE` is `extEquivLift` followed by `ell`. General tools: `UnivKappa.cmap_lift`,
+`mate_constantCommuteCompose_inv`, `sections_pushSq` (Mathlib only, `KappaGen.lean`).
+
+Open in (u4): run 1427Z's `liftDelta` restated with `ell` (a copy of its proof); `gmMap`, `muMap` along the lift (adjoint
+transposes of `unitsMap`; same method as `kappaE_eq`: a unit-mate square on sections, on the affine étale site where
+`liftGm` is explicit); then `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`, and (u5).
+
