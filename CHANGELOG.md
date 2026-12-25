@@ -2306,3 +2306,10 @@
 - PROMPT working note (a `≫ 𝟙` in a goal about concrete sheaves: four memory kills, cancel by a lemma over variables); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
 - Environment: pin environment by `pin_env.sh` (2 minutes) from openai/math's toolchain and manifest; the 33 modules of O-tatediv-b imported by this run's modules compiled locally (about 30 minutes).
 
+## Run 2026-12-25T2027Z
+- Auditor from 20:27Z under run 1827Z's live `LOCK` (heartbeat 20:15Z); lock holder from 20:51Z after run 1827Z released it. CI: coverage-only 51845182014 (run 1827Z's) still running at the end; this run's 51848196051 cancelled (do not read); **51853441832** (O-tatediv-b at 05e9e251, all of this run's modules) dispatched, expect `COVERAGE 0/2`, every module standard axioms.
+- Target O, O176 TateDivisorsSurface reader B: universe route piece (u5), the surface hypotheses and `K`, and (u4)(a), 75 declarations standard axioms, local compile at the pin (`runs/2026-12-25T2027Z/O/tate/universe/`): `UnivProjLift` (`projLiftIso`: `Proj` along the universe lift, general), `UnivProjProd` (`isClosedImmersion_h` for any ring map `Z → R`, any universe), `UnivProjectiveLower` (`liftProd`, `projective_lower`), `UnivSurfaceLower` (`lower_surface`), **`UnivReaderLower.reader_lower`** (reader B's hypotheses at every universe give a universe-0 lowering with OpenAI's `Smooth`, `Projective`, `krullDim ≤ 2`; against OpenAI's library), `UnivAlgClosureLower` (`acK`, `autE`), `UnivKummerEll` (`liftDelta_ell`).
+- Manifest line O-tatediv-b extended with these seven modules and FFUniv's `FiniteTypeULift`, `SeparatedULift`, `SmoothULift`.
+- PROMPT working note (lower what the closure uses; universe-polymorphic pieces of `Proj`); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated. One earlier "universe `u`" in EXTERNAL_BLOCKERS line 145 rewritten without backticks (records hook on bare `u`).
+- Environment: pin environment by `pin_env.sh` from a two-file directory (4 minutes); FFUniv chain and the 34-module chain of O-tatediv-b up to `UnivKappaLift` compiled locally (about 40 minutes); O-tatediv-b build of run 51822864759 fetched for `TestSurface.lean`.
+

@@ -29,11 +29,16 @@ at every universe, up to the lowering). With it, general tools that any outside 
 * **`UnivSurfaceLower.lower_surface`**; **`UnivAlgClosureLower.autE`** (`Aut_k(K) ≃* Aut_{k₀}(k̄₀)` along
   `c`, the `K`-part of the lowering).
 
-Axioms `[propext, Classical.choice, Quot.sound]` for every declaration (`O/tate/universe/axioms.txt`); local compile at
-OpenAI's pin (toolchain v4.34.1, Mathlib d13f23b7).
+And (u4)(a), STATE's step 2(a): **`UnivKummerEll.liftDelta_ell`**, run 1427Z's Kummer boundary along the lift with run
+1827Z's `ell` in front (`liftDelta_gen`: the same proof for any morphism into the lifted `ℤ`; compiled at the first
+attempt on the 34-module chain of O-tatediv-b built locally, about 35 minutes).
 
-**Weakest unchecked step behind it:** the CI compile of this run's modules at the pin (coverage-only **51848196051** at
-69d736b6, line O-tatediv-b; the last module, `UnivAlgClosureLower`, joined the line after that dispatch), and, for the
+Axioms `[propext, Classical.choice, Quot.sound]` for all 75 declarations (`O/tate/universe/axioms.txt`, by
+`module_axioms.lean`; `TestSurface_out.txt` for `reader_lower`); local compile at OpenAI's pin (toolchain v4.34.1,
+Mathlib d13f23b7).
+
+**Weakest unchecked step behind it:** the CI compile of this run's modules at the pin (coverage-only **51853441832** at
+05e9e251, line O-tatediv-b), and, for the
 Tate claims at every universe, the rest of (u4) (`gmMap`, `muMap` along the lift, then `Xbar`, `Tl`, `Pic`, `cl`,
 `clZ`, `clQ`, `gal`) and the final assembly.
 
@@ -50,10 +55,13 @@ build of run 51822864759 fetched with `fetch_build.sh` (1 GB, 90 s) for `TestSur
 ## CI read by run and job ID
 
 1. Coverage-only **51845182014** (0d849d51, run 1827Z's `UnivKappaGen`, `UnivKappaLift`): running at the end of this
-   run (see the final records line in `CHANGELOG.md` if read later in the run).
-2. Coverage-only **51848196051** (69d736b6, O-tatediv-b with this run's `UnivProjLift`, `UnivProjProd`,
-   `UnivProjectiveLower`, `UnivSurfaceLower`, `UnivReaderLower` and FFUniv's `FiniteTypeULift`, `SeparatedULift`,
-   `SmoothULift`): dispatched 21:05Z; expect every module standard axioms, **`COVERAGE 0/2`**.
+   run (dispatched 20:42Z; the previous one of this line took 2 h 45 min).
+2. Coverage-only 51848196051 (69d736b6, this run's first five modules): dispatched 21:05Z, **cancelled** 21:55Z so that
+   one run checks all of this run's modules; do not read.
+3. Coverage-only **51853441832** (05e9e251, O-tatediv-b with this run's `UnivProjLift`, `UnivProjProd`,
+   `UnivProjectiveLower`, `UnivSurfaceLower`, `UnivReaderLower`, `UnivAlgClosureLower`, `UnivKummerEll` and FFUniv's
+   `FiniteTypeULift`, `SeparatedULift`, `SmoothULift`): dispatched 21:54Z; expect every module standard axioms,
+   **`COVERAGE 0/2`**.
 
 ## Work: piece (u5) of reader B's universe route (`O/tate/universe/`)
 
@@ -79,14 +87,24 @@ and compare products through `liftProd`. Each module compiled within two to four
 5. `TestSurface.lean` (`Closure.UnivReaderLower`): `reader_lower` against reader B's and OpenAI's definitions
    (`TestSurface_out.txt`); reader B's `PP`, `PPstr` are ours by `rfl`.
 6. `AlgClosureLower.lean` (`Closure.UnivAlgClosureLower`): `acK`, `acK_alg`, `autE`, `autE_apply`.
+7. `KummerEll.lean` (`Closure.UnivKummerEll`): `liftDelta_gen`, `liftDelta_ell`.
+
+Record edit outside this run's text: line 145 of `validation/EXTERNAL_BLOCKERS.md` had one earlier "universe `u`";
+the records hook refuses a bare `u` in a changed line (it resolves to a `Checked` theorem), so it now reads
+"universe u" (no change of meaning).
 
 ## Measure
 
-Pieces of reader B's universe route done: (u1)-(u3), (u4) `ZZ`, `Gm`, `mu`, Kummer, `pull`, `pullH`, and now (u5)'s
-hypotheses and `K`. Open: (u4) `gmMap`, `muMap`, `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; the assembly.
+Pieces of reader B's universe route done: (u1)-(u3), (u4) `ZZ`, `Gm`, `mu`, Kummer (now with `ell`), `pull`, `pullH`,
+and now (u5)'s hypotheses and `K`. Open: (u4) `gmMap`, `muMap`, `Xbar`, `Tl`, `Pic`, `cl`, `clZ`, `clQ`, `gal`; the
+assembly.
 
 ## Annex LIV
 
-PROMPT working note: before lowering a hypothesis across universes, check which of its consequences the closure at
-universe 0 actually uses; a structure-map square that needs global sections of a definition is avoidable when the
-target shape (OpenAI's `prod.lift f₀ g₀`) carries the structure map as a free component.
+PROMPT working note (lower what the closure at the other universe uses, not the hypothesis: the `PPstr` square was
+avoidable because OpenAI's `prod.lift f₀ g₀` carries the structure map as a free component; Mathlib's
+universe-polymorphic pieces of `Proj` build the cross-universe comparison; the `rw`/`change` traps of
+`comapStructureSheaf` and their remedies); oldest note to `PROMPT_NOTES.md`; `TOOLS.md` regenerated (four new tools).
+Notes used: run 0827Z's (state transports over variables: positive, `comapStructureSheaf_comp_eq` and
+`localRingHom_comp_eq` compiled once stated over variable gradings), run 1227Z's (`attribute [-instance]` line:
+positive, `UnivKummerEll`), run 1427Z's sizing note (positive: sized the `PPstr` square before writing and avoided it).
