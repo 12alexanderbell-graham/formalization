@@ -1,5 +1,8 @@
 import Closure.FFBSDRankA
 #print axioms FFBSDRankA.localPolyZ_map
+#print axioms FFBSDRankA.int_iff
+#print axioms FFBSDRankA.localPolyQl_rat
+#print axioms FFBSDRankA.hint_iff
 #print axioms FFBSDRankA.factor_eq
 #print axioms FFBSDRankA.lfun_eq_euler
 #print axioms FFBSDRankA.rank_eq

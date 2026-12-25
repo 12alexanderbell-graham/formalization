@@ -12,6 +12,10 @@ Run 2026-12-25T0027Z, the last piece of `runs/2026-12-24T2227Z/O/ffbsd/rankA/RAN
 
 * `localPolyZ_map` (general): if reader A's `localPolyQl` is `Q ⊗ ℚ_ℓ` for a rational `Q` and SOME integer polynomial
   maps to it, then reader A's `localPolyZ` (a choice) maps to `Q` in `ℂ`.
+* `int_iff` (general): an image in `ℚ_ℓ[X]` of a rational polynomial comes from `ℤ[X]` iff the rational one does.
+* `localPolyQl_rat` and **`hint_iff`** (over ANY reader-B curve as below): reader A's `localPolyQl` at `w x` is OpenAI's
+  `P(q_x X)` over `ℚ_ℓ`, so reader A's integrality hypothesis says exactly that OpenAI's frozen `P(q_x X)` has integer
+  coefficients (a statement about OpenAI's objects alone, not about reader A's definitions).
 * `factor_eq` (over ANY reader-B curve with reader-A places `w`, completions `c` preserving the unit ball and
   `#k(w x) = q_x`): reader A's Euler factor at `w x` is OpenAI's `BSD.atShift q_x (P x) s`, for every local choice of
   reader A whose `localPolyQl` has integer coefficients (`FFBSDLocalPolyA.localPolyQl_eq`,
@@ -56,6 +60,19 @@ theorem localPolyZ_map {K : Type*} [Field K] (ℓ : ℕ) [Fact ℓ.Prime] (A : R
   rw [← h2, Polynomial.map_map,
     RingHom.ext_int ((algebraMap ℚ ℂ).comp (Int.castRingHom ℚ)) (Int.castRingHom ℂ)]
 
+/-- An image in `ℚ_ℓ[X]` of a rational polynomial `Q` comes from `ℤ[X]` iff `Q` does (general). -/
+theorem int_iff (ℓ : ℕ) [Fact ℓ.Prime] (Q : Polynomial ℚ) (L : Polynomial ℚ_[ℓ]) (hQ : L = Q.map (algebraMap ℚ ℚ_[ℓ])) :
+    (∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ_[ℓ]) = L) ↔ ∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ) = Q := by
+  have hm : ∀ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ_[ℓ]) = (Z.map (Int.castRingHom ℚ)).map (algebraMap ℚ ℚ_[ℓ]) :=
+    fun Z => by
+      rw [Polynomial.map_map, RingHom.ext_int ((algebraMap ℚ ℚ_[ℓ]).comp (Int.castRingHom ℚ)) (Int.castRingHom ℚ_[ℓ])]
+  subst hQ
+  constructor
+  · rintro ⟨Z, hZ⟩
+    exact ⟨Z, Polynomial.map_injective (algebraMap ℚ ℚ_[ℓ]) (algebraMap ℚ ℚ_[ℓ]).injective ((hm Z).symm.trans hZ)⟩
+  · rintro ⟨Z, hZ⟩
+    exact ⟨Z, (hm Z).trans (by rw [hZ])⟩
+
 section Curve
 
 variable {K : Type} [Field K] (D : CurveData.{0}) (e : D.K ≃+* K) (A : ReaderFFBSDA.AbelianVariety K)
@@ -68,13 +85,10 @@ variable {K : Type} [Field K] (D : CurveData.{0}) (e : D.K ≃+* K) (A : ReaderF
   (hq : ∀ x, (w x).card = D.qv x)
 
 include he hg hc hv hq in
-/-- **Reader A's Euler factor at `w x` is OpenAI's** `BSD.atShift q_x (P x) s`, for every local choice of reader A
-whose `localPolyQl` has integer coefficients. -/
-theorem factor_eq (a : G.AbVar) (hℓ : (ℓ : D.K) ≠ 0) (P : Polynomial ℚ) (x : D.Place)
-    (hP : IsLocalPoly G (vOf D x).K (vOf D x).q P) (cA : ReaderFFBSDA.LocalChoice (w x))
-    (hint : ∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ_[ℓ]) = ReaderFFBSDA.localPolyQl ℓ A cA) (s : ℂ) :
-    ((ReaderFFBSDA.localPolyZ ℓ A cA).map (Int.castRingHom ℂ)).eval (((w x).card : ℂ) ^ (-s)) =
-      BSD.atShift (vOf D x).q P s := by
+/-- **Reader A's `localPolyQl` at `w x` is OpenAI's `P(q_x X)`**, base-changed to `ℚ_ℓ`, for every local choice. -/
+theorem localPolyQl_rat (a : G.AbVar) (hℓ : (ℓ : D.K) ≠ 0) (P : Polynomial ℚ) (x : D.Place)
+    (hP : IsLocalPoly G (vOf D x).K (vOf D x).q P) (cA : ReaderFFBSDA.LocalChoice (w x)) :
+    ReaderFFBSDA.localPolyQl ℓ A cA = (P.comp (C ((vOf D x).q : ℚ) * X)).map (algebraMap ℚ ℚ_[ℓ]) := by
   obtain ⟨τF, hOver, hGF⟩ := cA.hfrob
   have hF : IsGeomFrob D x (FFBSDShaGen.galvE D w c x τF) :=
     (FFBSDResidueA.frob_iff D w c hv x (hq x) τF).mp hGF
@@ -85,10 +99,28 @@ theorem factor_eq (a : G.AbVar) (hℓ : (ℓ : D.K) ≠ 0) (P : Polynomial ℚ) 
   have hq0 : 0 < (vOf D x).q := Nat.card_pos
   have hq0' : ((vOf D x).q : ℚ_[ℓ]) ≠ 0 := by exact_mod_cast hq0.ne'
   have hL := FFBSDLocalB.comp_inv _ _ hq0' hR
-  have hQ : ReaderFFBSDA.localPolyQl ℓ A cA =
-      (P.comp (C ((vOf D x).q : ℚ) * X)).map (algebraMap ℚ ℚ_[ℓ]) := by
-    rw [hQl, hL, Polynomial.map_comp, Polynomial.map_mul, map_C, map_X, map_natCast (algebraMap ℚ ℚ_[ℓ])]
-  rw [localPolyZ_map ℓ A cA _ hQ hint, Polynomial.map_comp, eval_comp, Polynomial.map_mul, map_C, map_X, eval_mul,
+  rw [hQl, hL, Polynomial.map_comp, Polynomial.map_mul, map_C, map_X, map_natCast (algebraMap ℚ ℚ_[ℓ])]
+
+include he hg hc hv hq in
+/-- **Reader A's integrality hypothesis is a statement about OpenAI's frozen polynomials alone**: some integer
+polynomial maps to reader A's `localPolyQl` at `w x` iff OpenAI's `P(q_x X)` has integer coefficients. -/
+theorem hint_iff (a : G.AbVar) (hℓ : (ℓ : D.K) ≠ 0) (P : Polynomial ℚ) (x : D.Place)
+    (hP : IsLocalPoly G (vOf D x).K (vOf D x).q P) (cA : ReaderFFBSDA.LocalChoice (w x)) :
+    (∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ_[ℓ]) = ReaderFFBSDA.localPolyQl ℓ A cA) ↔
+      ∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ) = P.comp (C ((vOf D x).q : ℚ) * X) :=
+  int_iff ℓ _ _ (localPolyQl_rat D e A G he hg ℓ w c hc hv hq a hℓ P x hP cA)
+
+include he hg hc hv hq in
+/-- **Reader A's Euler factor at `w x` is OpenAI's** `BSD.atShift q_x (P x) s`, for every local choice of reader A
+whose `localPolyQl` has integer coefficients. -/
+theorem factor_eq (a : G.AbVar) (hℓ : (ℓ : D.K) ≠ 0) (P : Polynomial ℚ) (x : D.Place)
+    (hP : IsLocalPoly G (vOf D x).K (vOf D x).q P) (cA : ReaderFFBSDA.LocalChoice (w x))
+    (hint : ∃ Z : Polynomial ℤ, Z.map (Int.castRingHom ℚ_[ℓ]) = ReaderFFBSDA.localPolyQl ℓ A cA) (s : ℂ) :
+    ((ReaderFFBSDA.localPolyZ ℓ A cA).map (Int.castRingHom ℂ)).eval (((w x).card : ℂ) ^ (-s)) =
+      BSD.atShift (vOf D x).q P s := by
+  have hq0 : 0 < (vOf D x).q := Nat.card_pos
+  rw [localPolyZ_map ℓ A cA _ (localPolyQl_rat D e A G he hg ℓ w c hc hv hq a hℓ P x hP cA) hint,
+    Polynomial.map_comp, eval_comp, Polynomial.map_mul, map_C, map_X, eval_mul,
     eval_C, eval_X, map_natCast (algebraMap ℚ ℂ), hq x, show D.qv x = (vOf D x).q from rfl, FFBSDLocalB.mul_cpow _ hq0]
   rfl
 
