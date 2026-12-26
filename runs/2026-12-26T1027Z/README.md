@@ -12,7 +12,7 @@ a closure, with its main piece, **`Ext(ℤ[h_U]^sh, F) ≅ Sheaf.H (F.over U)`**
 cohomology (`Hⁿ(U, F) := Extⁿ(ℤ[h_U]^sh, F)` on the big étale site of `Spec k`) is, group for group, Mathlib's
 `Sheaf.H` of the restriction of `F` to the slice at `U` (**`TateAH.hhEquiv`**), and, for `U = (X, f)`, `Sheaf.H` on the
 big étale site of `X` (**`TateASlice.hhBig`**) and on Mathlib's SMALL étale site of `X` (**`TateASmall.hhSmall`**, through
-**`SmallBig.hSmallBig`**: big-site étale cohomology of `X` is small-site cohomology of the restriction, Stacks 0757). Behind it, general and Mathlib only:
+**`SmallBig.hSmallBig`**: big-site étale cohomology of `X` is small-site cohomology of the restriction, Stacks 0757), and so on reader B's own site: **`TateAB.hhB : HH k F n (Xo f) ≃+ ReaderTateB.Hn X (bSheaf f F) n`**. Behind it, general and Mathlib only:
 **extension by zero along a slice is exact** (`SliceShriek.preservesFiniteLimits_jShriek`; Stacks 03DJ) and
 **`Ext (ℤ[h_U]^sh) F n ≃+ Sheaf.H (F.over U) n`** (`SliceShriek.extZEquiv`), which is the open TODO of Mathlib's
 `Sites/SheafCohomology/Basic.lean`. Local compile at OpenAI's pin (Mathlib d13f23b7), axioms `propext,
@@ -83,15 +83,22 @@ Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0, a1, a2, a3.
    **`hSmallBig : Sheaf.H G n ≃+ Sheaf.H ((res X).obj G) n`**. Five compile loops.
 8. **`inst/TateASmall.lean`** (`Closure.TateASmall`): **`hhSmall : HH k F n (Xo f) ≃+ Sheaf.H (smallSheaf f F) n`**,
    on `X.smallEtaleTopology`. First compile.
+9. **`inst/TateAB.lean`** (`Closure.TateAB`, imports both readings): `chgUnivAdd` (Mathlib's `Ext.chgUniv` is additive,
+   through `Ext.homEquiv_chgUniv` and `Ext.add_hom`); **`hhB : HH k F n (Xo f) ≃+ ReaderTateB.Hn X (bSheaf f F) n`**
+   (reader B's universe-lifted site by `SheafHTransport.hEquivU`, the counit of `congrU`, `Ext.{u+2}` to `Ext.{u+1}`).
+   Four compile loops (a `HasExt.standard` instance at `u+2` is picked by `postIso` first: do the `u+2` steps, then
+   change universe).
 
 `extPreIso` duplicates `ExtTransport.preIso` (found after writing it); kept, both are small.
 
 ## Manifest and CI dispatched
 
 New line **O-tatediv-a** (`Readings.TateA`, `Closure.ExtTransport`, the three `Slice*` modules, `TateAH`, `TateASlice`, `SmallBig`,
-`TateASmall`; `TateAHyp` is left out until a closure module uses it, since it imports reader B's reading too); `check_manifest.py` OK;
+`TateASmall`, and with `Readings.TateB` the modules importing it, `TateAHyp`, `TateAB`; so reader B's two claims are
+listed on this line too, closed on O-tatediv-b, not here: expected `COVERAGE 0/4`); `check_manifest.py` OK;
 coverage-only 51939363697 dispatched at 6f1a7a57, cancelled when `SmallBig` and `TateASmall` were added; coverage-only
-**51940803800** dispatched at bc5c6bc6 (expect `COVERAGE 0/2`, every module standard axioms).
+51940803800 at bc5c6bc6, cancelled when `TateAHyp` and `TateAB` were added; coverage-only **51941492441** at fdc1cafa
+(expect `COVERAGE 0/4`, every module standard axioms).
 
 ## Measure
 
