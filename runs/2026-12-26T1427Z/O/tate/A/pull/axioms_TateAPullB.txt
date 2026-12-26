@@ -1,0 +1,4 @@
+'TateAPullB.hhB_pull_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAPullB.mu_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAPullB.phi_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAPullB.psi_pull' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'TateAAlpha.alpha_app' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAAlpha.homEquiv_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
