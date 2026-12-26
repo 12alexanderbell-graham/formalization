@@ -5,3 +5,4 @@
 'TateAHyp.isProjectiveOver_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateAHyp.smooth_of' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TateAHyp.cast_ne_zero_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateASmall.hhSmall' depends on axioms: [propext, Classical.choice, Quot.sound]

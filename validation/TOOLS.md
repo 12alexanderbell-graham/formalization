@@ -197,3 +197,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-26T1027Z/O/tate/A/slice/FreeUlift.lean` | `Ext` from `ℤ[h_U]^sh` is the cohomology of the slice (run 2026-12-26T1027Z) | SliceShriek |
 | `runs/2026-12-26T1027Z/O/tate/A/slice/Shriek.lean` | Extension by zero along a slice, and `Ext` from a representable (run 2026-12-26T1027Z) | SliceShriek |
 | `runs/2026-12-26T1027Z/O/tate/A/slice/ShriekFree.lean` | `Ext` from a free sheaf on a representable is cohomology of the slice (run 2026-12-26T1027Z) | SliceShriek |
+| `runs/2026-12-26T1027Z/O/tate/A/small/SmallBig.lean` | The small étale site in the big one: continuity and cocontinuity (run 2026-12-26T1027Z) | SmallBig |
