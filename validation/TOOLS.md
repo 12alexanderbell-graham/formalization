@@ -193,3 +193,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-26T0027Z/O/tate/universe/ClaimTransport.lean` | Transport of reader B's two Tate claims along isomorphisms of their algebraic data (run 2026-12-26T0027Z) | TateClaimTransport |
 | `runs/2026-12-26T0227Z/O/tate/universe/BId.lean` | UnivTateBId.pullExt_id: a pullback on Ext along an exact functor isomorphic to the identity, with the isomorphism as coefficient maps, is the identity (any abel | UnivTateBId |
 | `runs/2026-12-26T0227Z/O/tate/universe/TlEquiv.lean` | UnivTlLift.subEquiv: a linear equivalence restricted to submodules it maps onto each other, built over variables (instantiate it at concrete objects instead of  | UnivTlLift |
+| `runs/2026-12-26T0627Z/O/tate/universe/ClaimTransportPi.lean` | Transport of reader B's two Tate claims, stated at the SHAPE of reader B's `Tl` (run 2026-12-26T0627Z) | TateClaimTransportPi |
