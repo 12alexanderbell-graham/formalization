@@ -1,2 +1,2 @@
-Run 2026-12-26T1027Z (scheduled), lock taken 10:35Z; Heartbeat 11:00Z. CI 51928150276 / 51908475208 / 51918669235 / 51928445262 first, then TateDivisorsSurface reader A route (a0, a2 as a general lemma). Remove at end.
-Now: a2: Shriek.lean (eFun, eAdj, exactness) (11:00Z)
+Run 2026-12-26T1027Z (scheduled), lock taken 10:35Z; Heartbeat 11:15Z. CI 51928150276 / 51908475208 / 51918669235 / 51928445262 first, then TateDivisorsSurface reader A route (a0, a2 as a general lemma). Remove at end.
+Now: a3: big vs small etale site (11:15Z)
