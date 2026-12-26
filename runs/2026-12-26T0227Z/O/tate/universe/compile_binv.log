@@ -1,0 +1,20 @@
+/home/claude/ext/S/Closure/UnivTateBInv.lean:73:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/claude/ext/S/Closure/UnivTateBInv.lean:74:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'UnivTateBInv.pullH_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBInv.pullH_comp_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBInv (lean exit 0)
+start 03:04:10 end 03:05:06 peakKB 5396244
