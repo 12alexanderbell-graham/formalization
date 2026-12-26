@@ -1,0 +1,7 @@
+/home/claude/ext/S/Closure/UnivTateBTransport.lean:52:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+/home/claude/ext/S/Closure/UnivTateBTransport.lean:131:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'UnivTateBTransport.clZ_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.integral_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.clQ_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.rational_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBTransport (lean exit 0)

@@ -1,0 +1,87 @@
+/home/claude/ext/S/Closure/TestB.lean:39:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+/home/claude/ext/S/Closure/TestB.lean:105:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (LinearEquiv.baseChange ?R ?A ?M ?N ?e) (?a ⊗ₜ[?R] ?m)
+in the target expression
+  ↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+          (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+      ((ReaderTateB.clQ f₀ K₀ ℓ hℓ₀) (a ⊗ₜ[ℤ] x)) =
+    (ReaderTateB.clQ f K ℓ hℓ)
+      (↑(LinearEquiv.baseChange ℤ ℚ_[ℓ] (ReaderTateB.Pic X₀) (ReaderTateB.Pic X) Φ.toIntLinearEquiv) (a ⊗ₜ[ℤ] x))
+
+k₀ : Type
+inst✝⁶ : Field k₀
+X₀ : Scheme
+f₀ : X₀ ⟶ Spec ↧k₀
+K₀ : Type
+inst✝⁵ : Field K₀
+inst✝⁴ : Algebra k₀ K₀
+k : Type u
+inst✝³ : Field k
+X : Scheme
+f : X ⟶ Spec ↧k
+K : Type u
+inst✝² : Field K
+inst✝¹ : Algebra k K
+ℓ : ℕ
+inst✝ : Fact (Nat.Prime ℓ)
+hℓ₀ : ↑ℓ ≠ 0
+hℓ : ↑ℓ ≠ 0
+Φ : ReaderTateB.Pic X₀ ≃+ ReaderTateB.Pic X
+Ψ : ↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ) ≃ₗ[ℤ_[ℓ]] ↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)
+hcl : ∀ (x : ReaderTateB.Pic X₀), Ψ ((ReaderTateB.cl f₀ K₀ ℓ hℓ₀) x) = (ReaderTateB.cl f K ℓ hℓ) (Φ x)
+t : ℚ_[ℓ] ⊗[ℤ] ReaderTateB.Pic X₀
+a : ℚ_[ℓ]
+x : ReaderTateB.Pic X₀
+⊢ ↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+          (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+      ((ReaderTateB.clQ f₀ K₀ ℓ hℓ₀) (a ⊗ₜ[ℤ] x)) =
+    (ReaderTateB.clQ f K ℓ hℓ)
+      (↑(LinearEquiv.baseChange ℤ ℚ_[ℓ] (ReaderTateB.Pic X₀) (ReaderTateB.Pic X) Φ.toIntLinearEquiv) (a ⊗ₜ[ℤ] x))
+/home/claude/ext/S/Closure/TestB.lean:124:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (LinearEquiv.baseChange ?R ?A ?M ?N ?e) (?a ⊗ₜ[?R] ?m)
+in the target expression
+  ↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+          (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+      (a ⊗ₜ[ℤ_[ℓ]] (ReaderTateB.gal f₀ K₀ ℓ τ) x) =
+    (LinearMap.baseChange ℚ_[ℓ] (ReaderTateB.gal f K ℓ (β τ)))
+      (↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+            (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+        (a ⊗ₜ[ℤ_[ℓ]] x))
+
+k₀ : Type
+inst✝⁶ : Field k₀
+X₀ : Scheme
+f₀ : X₀ ⟶ Spec ↧k₀
+K₀ : Type
+inst✝⁵ : Field K₀
+inst✝⁴ : Algebra k₀ K₀
+k : Type u
+inst✝³ : Field k
+X : Scheme
+f : X ⟶ Spec ↧k
+K : Type u
+inst✝² : Field K
+inst✝¹ : Algebra k K
+ℓ : ℕ
+inst✝ : Fact (Nat.Prime ℓ)
+Ψ : ↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ) ≃ₗ[ℤ_[ℓ]] ↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)
+β : Gal(K₀/k₀) ≃ Gal(K/k)
+hg :
+  ∀ (τ : Gal(K₀/k₀)) (a : ↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ)),
+    Ψ ((ReaderTateB.gal f₀ K₀ ℓ τ) a) = (ReaderTateB.gal f K ℓ (β τ)) (Ψ a)
+τ : Gal(K₀/k₀)
+v : ℚ_[ℓ] ⊗[ℤ_[ℓ]] ↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ)
+a : ℚ_[ℓ]
+x : ↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ)
+⊢ ↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+          (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+      (a ⊗ₜ[ℤ_[ℓ]] (ReaderTateB.gal f₀ K₀ ℓ τ) x) =
+    (LinearMap.baseChange ℚ_[ℓ] (ReaderTateB.gal f K ℓ (β τ)))
+      (↑(LinearEquiv.baseChange ℤ_[ℓ] ℚ_[ℓ] (↥(ReaderTateB.Tl (ReaderTateB.Xbar f₀ K₀) ℓ))
+            (↥(ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ)) Ψ)
+        (a ⊗ₜ[ℤ_[ℓ]] x))
+'UnivTateBTransport.clZ_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.integral_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.clQ_comm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'UnivTateBTransport.rational_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FAILED Closure.TestB (lean exit 1)

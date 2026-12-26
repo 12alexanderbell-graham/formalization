@@ -1,0 +1,16 @@
+/home/claude/ext/S/Closure/TestC.lean:39:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+/home/claude/ext/S/Closure/TestC.lean:140:62: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/claude/ext/S/Closure/TestC.lean:135:89: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'UnivTateBTransport.clZ_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.integral_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.clQ_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBTransport.rational_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FAILED Closure.TestC (lean exit 1)

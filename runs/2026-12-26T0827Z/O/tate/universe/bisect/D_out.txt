@@ -1,0 +1,4 @@
+/home/claude/ext/S/Closure/TestD.lean:15:20: warning: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+'gal_comm_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'gal_comm_bc2' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.TestD (lean exit 0)
