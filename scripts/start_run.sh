@@ -29,6 +29,11 @@ if [ "$(git rev-parse main)" != "$(git rev-parse origin/main)" ]; then
   echo "local main $(git rev-parse --short main) -> origin/main $(git rev-parse --short origin/main) (every local commit is on an origin branch)"
   git checkout --quiet -B main origin/main
 fi
+# Run 2026-12-26T1027Z (annex LIV): bash reads a script while it runs, so when the checkout above replaces this file
+# (a stale local main holds an older start_run.sh), the rest of the run reads the NEW file at the OLD byte offset:
+# run 1027Z's start (stale main 6e4ba175 of 2026-12-24) skipped the "== Memory" section added on 2026-12-26, so the
+# session had no swap although the script on main adds it. Re-run the current file once after any checkout.
+if [ -z "${START_RUN_REEXEC:-}" ]; then export START_RUN_REEXEC=1; exec bash "$root/scripts/start_run.sh" "$@"; fi
 git log --oneline -1 | cut -c1-120
 
 # Run 2026-12-18T1227Z (annex LIV): STATE.md's "## Exact next step" section held a 2026-12-09 step for nine days while
