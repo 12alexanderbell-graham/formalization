@@ -2348,3 +2348,10 @@
 - Manifest line O-tatediv-b extended with `TateClaimTransportPi`, `UnivTateBTransport`; coverage-only **51918669235** dispatched (06b0a687).
 - PROMPT working note (shape-matched general lemmas; one theorem per concrete object, join objects by rewriting); oldest note to PROMPT_NOTES.md.
 - Environment: pin environment by `pin_env.sh`; O-tatediv-b build of run 51879552691 fetched.
+
+## Run 2026-12-26T0827Z
+- Lock holder from 08:28Z (no lock at the start). CI 51908475208 and 51918669235 still in their replay step at the end of the run (coverage-only builds of O-tatediv-b take more than three hours); not read.
+- Target O, O176 TateDivisorsSurface reader B (`runs/2026-12-26T0827Z/O/tate/universe/`), local compile at the pin, kernel included, standard axioms: `UnivTateBTransport` completed (`rational_transport`; `clQ_comm` by `AlgebraTensorModule.ext`; `gal_comm_bc` from the general `bc_comm`), `UnivTateBLift` (`integral_lift`, `rational_lift`), `UnivTateBClaims` (`closure_B_integral_univ`, `closure_B_rational_univ`, reader B's exact types at every universe). Local coverage `COVERAGE 2/2`.
+- Manifest line O-tatediv-b: `UnivTateBTransport` path to this run's file, `UnivTateBLift`, `UnivTateBClaims` added; coverage-only **51928150276** dispatched (02832e20).
+- Annex LIV: `scripts/start_run.sh` adds an 8 GB swap file when the session has none (run 0427Z's `UnivTateBAssembly` was killed twice here without it, compiled with it). PROMPT working note (tensor-product equations at reader-B objects by `ext` or a lemma over variables, never `induction`; the swap); oldest note to PROMPT_NOTES.md.
+- Environment: pin environment by `pin_env.sh`; O-tatediv-b build of run 51889934449 fetched; four modules missing from it compiled locally.
