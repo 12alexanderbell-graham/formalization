@@ -1,0 +1,5 @@
+'UnivTateBIsoH.pullHIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBIsoH.tlIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBIsoH.tlIso_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBIsoH (lean exit 0)
+start 03:16:06 end 03:21:52 peakKB 5424112
