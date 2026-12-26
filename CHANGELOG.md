@@ -2327,3 +2327,10 @@
 - Manifest line O-tatediv-b extended with `TateClaimTransport`, `UnivClLift` (and already `UnivTlLift`); coverage-only **51879552691** dispatched (46dc770f).
 - PROMPT working note (a memory kill can be the kernel: `skipKernelTC` test, then `sorry` bisection; re-prove an imported lemma's instance in the using module); oldest note to PROMPT_NOTES.md.
 - Environment: pin environment by `pin_env.sh` (Mathlib cache downloaded, 3 minutes); O-tatediv-b build of run 51845182014 fetched; run 2227Z's five modules compiled locally.
+
+## Run 2026-12-26T0227Z
+- Lock holder from 02:31Z (no lock at the start). CI by job ID: coverage-only 51864281862 (O-tatediv-b, 5448c1a5), job 160346498682: run 2227Z's four modules 0 non-standard at the pin, COMPARE OK, `COVERAGE 0/2` (UNIVERSE-SPECIALIZED), as expected; 51879552691 still running.
+- Target O, O176 TateDivisorsSurface reader B, universe route (`runs/2026-12-26T0227Z/O/tate/universe/`), local compile at the pin, standard axioms (`axioms.txt`): `UnivTlEquiv` (`tlEquiv`, `Tl` along the lift, by the general `subEquiv`; bisection B1 located run 0027Z's kernel kill in the inverse laws), `UnivTateBConst`, `UnivTateBFunctor`, `UnivTateBInv` (reader B's pullback functorial at every universe, `pullH_comp`, `pullH_comp_mu`), `UnivTateBId` (`pullH_id`, `pullH_id_mu`, general `pullExt_id`), `UnivTateBIsoH` (`pullHIso`, `tlIso` along an isomorphism of schemes), `UnivXbarLift` (`xbarIso`, `xbarIso_fst`, `xbarIso_conj`). Row O176 NOT DONE (assembly open).
+- Manifest line O-tatediv-b extended with the seven modules (a first append went to the line's comment and was moved to the line the same run); coverage-only **51889934449** dispatched at 573d53d1, and a second at the final commit (id below).
+- PROMPT working note (build a structure between concrete objects over variables and instantiate it; read the errors of the surviving bisection variant); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
+- Environment: pin environment by `pin_env.sh` (Mathlib cache downloaded); O-tatediv-b build of run 51864281862 fetched; `UnivTlLift` compiled locally.

@@ -160,3 +160,23 @@ Open, in order:
 3. The assembly: `Φ := (pullH along eX) ∘ hGm`, `Ψ := (pullH along the Xbar isomorphism) ∘ tlEquiv`, `β` from
    `UnivAlgClosureLower.autE`; the intertwinings from `clFam_lift`, `galFam_lift` and step 1; then `integral_iff`,
    `rational_iff` applied to `TateBClose.integral_of`/`rational_of` at universe 0.
+
+## Status after run 2026-12-26T0227Z
+
+Compiled at the pin, standard axioms (`runs/2026-12-26T0227Z/O/tate/universe/`):
+0. `Tl` along the lift: **`UnivTlLift.tlEquiv`** (`TlEquiv.lean`; built by `subEquiv` over variables: the kernel kill
+   of runs 2227Z/0027Z came from the inverse laws checked at the concrete objects).
+1. Reader B's pullback at EVERY universe: **`UnivTateBInv.pullH_comp`**, **`pullH_comp_mu`** (`BConst`, `BFunctor`,
+   `BInv`: ports of the universe-0 modules, no OpenAI import), **`UnivTateBId.pullH_id`**, **`pullH_id_mu`** (`BId`);
+   along an isomorphism `e : Y ≅ Z`: **`UnivTateBIsoH.pullHIso`**, `pullHIsoMu`, **`tlIso`** (`BIsoH`).
+2. `Xbar` along the lift and `reader_lower`'s identifications: **`UnivXbarLift.xbarIso`** (`Xbar f K ≅ L (Xbar f₀ k₀̄)`),
+   `xbarIso_fst`, **`xbarIso_conj`** (`conj σ` against `conj (autLow c K σ)`) (`XbarLift`).
+
+Open, in order (the assembly):
+a. `Pic` along the lift as an equivalence: `hGmEquiv` (as `UnivTlLift.hMuEquiv`, with `eGm` in place of `muOf eGm`).
+b. Reader B's Kummer boundary under pullback at every universe: port run 2026-12-23T1827Z's `TateBDeltaPull`
+   (`kummerMap`, `delta_pull`; reader B and `ExtSandwich` only).
+c. `Φ : Pic X ≃+ Pic X₀` (`pullHIso eX` then `hGmEquiv` backwards), `Ψ : Tl (Xbar f K) ≃ₗ Tl (Xbar f₀ k₀̄)`
+   (`tlIso xbarIso` then `tlEquiv` backwards), `β := autE c K`; `hcl` from `clFam_lift`, `delta_pull`, `pullH_comp`,
+   `xbarIso_fst`; `hg` from `galFam_lift`, `pullH_comp_mu`, `xbarIso_conj`; then `TateClaimTransport.integral_iff`,
+   `rational_iff` on `TateBClose.integral_of`/`rational_of` at universe 0 (OpenAI's theorems called directly).

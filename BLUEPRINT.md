@@ -1279,3 +1279,15 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `ClaimTransport.lean` (`Closure.TateClaimTransport`, Mathlib only): `TateClaimTransport.clZ`, `clQ`, `clZ_comm`, `clQ_comm`, `gal_comm_bc`, `image_fixed`, **`integral_iff`**, **`rational_iff`**.
 - `ClLift.lean` (`Closure.UnivClLift`): `UnivClLift.clFam`, `clFam_eq_cl`, **`clFam_lift`**, `galFam`, `galFam_eq_galPi`, **`galFam_lift`**.
 - Open: `tlEquiv`; reader B's `pullH` functorial at every universe (along an isomorphism of schemes); `Xbar` along the lift; the assembly through `integral_iff`, `rational_iff`.
+
+## O176 TateDivisorsSurface reader B: universe route, `Tl`, pullback laws, `X_K̄` (run 2026-12-26T0227Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-26T0227Z".
+- `runs/2026-12-26T0227Z/O/tate/universe/TlEquiv.lean` (`Closure.UnivTlEquiv`): `UnivTlLift.subEquiv` (general), `subEquiv_apply`, `subEquiv_symm_apply`, `mem_lift`, `mem_tl_symm`, **`tlEquiv`**, `tlEquiv_val`, `tlEquiv_apply`, `tlEquiv_symm_val`.
+- `BConst.lean` (`Closure.UnivTateBConst`): `UnivTateBConst.M`, `mZ`, `rB`, `rB_canonical`, `constMap_rB`, `inv_constMap` (every universe).
+- `BFunctor.lean` (`Closure.UnivTateBFunctor`): `toSheafify_homEquiv_symm`, `transpose_gmMap`, `transpose_app`, `eps`, `pushIso`, `adjC`, `theta`, `transpose_theta`, `transpose_adjC`, `pushIso_app`, `units_comp`, `gm_compat`.
+- `BInv.lean` (`Closure.UnivTateBInv`): `pullH_eq`, `chain`, `rB_compat`, `const_compat`, `pullH_comp_of`, **`pullH_comp`**, `mu_square`, `mu_compat`, **`pullH_comp_mu`**.
+- `BId.lean` (`Closure.UnivTateBId`): `pullExt_id` (general), `mu_square`, `fstIso`, `bcId`, `eSid`, `pushId`, `adjId`, `iota`, `transpose_iota`, `pushId_inv_app`, `units_id`, `gm_id`, `rB_id`, `const_id`, `mu_id`, **`pullH_id`**, **`pullH_id_mu`**.
+- `BIsoH.lean` (`Closure.UnivTateBIsoH`): `subEquiv`, `subEquiv_apply`, **`pullHIso`**, `pullHIso_apply`, `pullHIsoMu`, `h2Iso`, `piIso`, `mem_iso`, `mem_iso_symm`, **`tlIso`**, `tlIso_apply`.
+- `XbarLift.lean` (`Closure.UnivXbarLift`): `UnivSpecNat.specComp_naturality`, `schemeSpecIso_naturality`, `specLiftIso_naturality` (copied from run 0427Z), `ring_square`, `eq_snd`, `eq_fst`, `xbarMap`, `isIso_xbarMap`, **`xbarIso`**, `xbarIso_hom_iso`, `xbarIso_fst`, `xbarIso_snd`, `aut_square`, **`xbarIso_conj`**.
+- Bisection: `bisect/B1.lean`, `B1.result` (run 0027Z's A12 kill came from `left_inv`/`right_inv`).
+- Open: `hGmEquiv`; `delta_pull` at every universe; the assembly through `integral_iff`, `rational_iff`.
