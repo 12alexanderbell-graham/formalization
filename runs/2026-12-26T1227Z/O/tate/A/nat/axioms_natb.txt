@@ -1,0 +1,5 @@
+'TateANatB.hhB_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANatB.kummerIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANatB.muIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANatB.psi_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANatB.psi_kummer' depends on axioms: [propext, Classical.choice, Quot.sound]

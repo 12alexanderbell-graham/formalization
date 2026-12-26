@@ -1,0 +1,4 @@
+'TateANat.extZEquiv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANat.hEquiv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANat.hEquivU_symm_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateANat.hSmallBig_comp' depends on axioms: [propext, Classical.choice, Quot.sound]

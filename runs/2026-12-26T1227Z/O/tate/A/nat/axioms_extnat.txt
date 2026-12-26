@@ -1,0 +1,4 @@
+'ExtNat.chgUniv_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtNat.mapExactFunctor_chgUniv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtNat.chgUniv_mapExactFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtNat.comp_mk₀_inv_natIso' depends on axioms: [propext, Classical.choice, Quot.sound]

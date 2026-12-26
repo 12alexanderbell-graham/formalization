@@ -2362,3 +2362,11 @@
 - New manifest line O-tatediv-a (reader A); coverage-only 51939363697 (6f1a7a57) cancelled when `SmallBig`, `TateASmall` were added; coverage-only 51940803800 (bc5c6bc6) cancelled when `TateAHyp`, `TateAB` were added; coverage-only 51941492441 (fdc1cafa) cancelled when `TateAGm` was added; coverage-only **51942209167** dispatched (d84c3493).
 - Annex LIV: `scripts/start_run.sh` re-runs itself once after its checkout (bash read the replaced file at the old offset and skipped the swap section); PROMPT.md's start line checks out `origin/main` before starting it. PROMPT working note (Ext between sites by an explicit exact adjoint pair; `isoOfHomEquiv`; dense-subsite instance at `(Over.mk g).left`); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated (4 tools).
 - Environment: pin environment by `pin_env.sh`; O-tatediv-b build of run 51889934449 fetched (not needed: this run's modules are Mathlib only plus the readings); swap added by hand.
+
+## Run 2026-12-26T1227Z
+- Lock holder from 12:33Z (no lock at the start). CI by job ID: coverage-only 51928150276 (O-tatediv-b, 02832e20), job 160551005527: 87 modules 0 non-standard at the pin, COMPARE OK, **`COVERAGE 2/2`** (reader B's two claims closed by `UnivTateBClaims`), as expected; 51928445262 (two-kernel replay O-tatediv-b) and 51942209167 (coverage-only O-tatediv-a) still running at 13:45Z.
+- Target O, O176 TateDivisorsSurface reader A, piece a5 second half (`runs/2026-12-26T1227Z/O/tate/A/nat/`), local compile at the pin, standard axioms (`axioms_*.txt`): `ExtNat` (general, Mathlib only), `TateANat` (general), `TateANatB` (`hhB_comp`, `kummerIso`, `muIso_trans`, `TateANatB.phi`, `TateANatB.psi`, `psi_tr`, `psi_kummer`).
+- Manifest line O-tatediv-a extended by the three modules; coverage-only dispatched (id in the final records commit).
+- Annex LIV: `scripts/start_run.sh` piped `add_swap.sh` into `head -1`, whose early exit killed the script by SIGPIPE under `pipefail` right after the swap line (no Lean, cache or hook); now `sed -n 1p`. Run 1027Z's start experiment (a) evaluated positive, its note (c) positive. PROMPT working note (universe-ambiguous `HasExt` instances break `rw`; `(S := …)`; markers for elaboration cost); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
+- Environment: pin environment by `pin_env.sh`; 8 GB swap by `start_run.sh`.
+

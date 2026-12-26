@@ -198,3 +198,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-26T1027Z/O/tate/A/slice/Shriek.lean` | Extension by zero along a slice, and `Ext` from a representable (run 2026-12-26T1027Z) | SliceShriek |
 | `runs/2026-12-26T1027Z/O/tate/A/slice/ShriekFree.lean` | `Ext` from a free sheaf on a representable is cohomology of the slice (run 2026-12-26T1027Z) | SliceShriek |
 | `runs/2026-12-26T1027Z/O/tate/A/small/SmallBig.lean` | The small étale site in the big one: continuity and cocontinuity (run 2026-12-26T1027Z) | SmallBig |
+| `runs/2026-12-26T1227Z/O/tate/A/nat/ExtNat.lean` | `Ext` transports are natural for composition on the right (run 2026-12-26T1227Z) | ExtNat |
+| `runs/2026-12-26T1227Z/O/tate/A/nat/TateANat.lean` | The `Ext` transports of reader A's route are natural for every `Ext` class (run 2026-12-26T1227Z) | TateANat |
