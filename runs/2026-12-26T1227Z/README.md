@@ -18,7 +18,7 @@ is composition with `e.mapExactFunctor (bFun g)` on reader B's), so reader A's `
 **`kummerIso`**: the transported Kummer sequence is reader B's `kummer Y (ℓ ^ n)`). Local compile at OpenAI's pin
 (Mathlib d13f23b7), axioms `propext, Classical.choice, Quot.sound` (`O/tate/A/nat/axioms_*.txt`).
 
-**Weakest unchecked step behind it:** no CI compile of this run's three modules yet (coverage-only dispatched, below).
+**Weakest unchecked step behind it:** no CI compile of this run's three modules yet (coverage-only 51956247633, running).
 For the TateDivisorsSurface verdict: reader A's naturality in the SCHEME (a6: reader A's `pull` along `X_K → X` and
 `galAut σ` against reader B's `picBar` and `conj`), the transport a7, the two-kernel replay of reader B
 (51928445262, running) and the excerpt check (STATE open question 1). Row O176 stays **NOT DONE**.
@@ -68,7 +68,7 @@ as run 1027Z's experiment (c) proposed: one naturality statement for right compo
 ## Manifest and CI dispatched
 
 Line **O-tatediv-a** extended by `Closure.ExtNat`, `Closure.TateANat`, `Closure.TateANatB` (comment line above it);
-`check_manifest.py` OK; coverage-only dispatched at the records commit (id in CHANGELOG and STATE; expect
+`check_manifest.py` OK; coverage-only **51956247633** dispatched at 431508f6 (expect
 `COVERAGE 0/4`, every module standard axioms). 51942209167 (the line without these modules) left running.
 
 ## Measure
