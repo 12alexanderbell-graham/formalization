@@ -1,0 +1,4 @@
+'UnivTateBAssembly.integral_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBAssembly.rational_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBLift (lean exit 0)
+ALLDONE

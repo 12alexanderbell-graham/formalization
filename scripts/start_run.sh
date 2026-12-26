@@ -141,6 +141,17 @@ timeout 300 scripts/external/live_runs.sh || true
 echo "== lost leanchecker shards (re-run)"
 scripts/external/rerun_lost.sh 40 || true
 
+# Run 2026-12-26T0827Z (annex LIV): the session has 8 GB and NO swap, while CI jobs get add_swap.sh. Local compiles
+# of the O176 universe modules sit near the limit: run 0427Z compiled Closure.UnivTateBAssembly, run 0827Z had the
+# same file killed twice (exit 137, about 4.7 GB RSS sampled before the kill, in its first declaration); with 8 GB
+# of swap it ran. A memory kill is a signal runs bisect on (PROMPT notes), so a compile that now pages instead of
+# dying must be watched: `free -m` showing swap use past ~2 GB is the old exit 137.
+echo "== Memory"
+if [ -z "$(swapon --show 2>/dev/null)" ]; then
+  SWAP_GB=8 SWAP_KEEP_FREE_GB=20 bash "$(dirname "$0")/external/add_swap.sh" 2>&1 | head -1
+else
+  swapon --show
+fi
 echo "== Lean"
 if ! command -v lake >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/lake" ]; then
   tmp="$(mktemp -d)"
