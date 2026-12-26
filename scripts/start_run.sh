@@ -153,7 +153,10 @@ scripts/external/rerun_lost.sh 40 || true
 # dying must be watched: `free -m` showing swap use past ~2 GB is the old exit 137.
 echo "== Memory"
 if [ -z "$(swapon --show 2>/dev/null)" ]; then
-  SWAP_GB=8 SWAP_KEEP_FREE_GB=20 bash "$(dirname "$0")/external/add_swap.sh" 2>&1 | head -1
+  # Run 2026-12-26T1227Z (annex LIV): this line was `| head -1`; head closed the pipe after one line, add_swap.sh
+  # died of SIGPIPE writing `swapon --show`, and under `set -euo pipefail` the whole script stopped right after
+  # "swap file added" (no Lean install, no cache, no hook). `sed -n 1p` reads all of its input, so no SIGPIPE.
+  SWAP_GB=8 SWAP_KEEP_FREE_GB=20 bash "$(dirname "$0")/external/add_swap.sh" 2>&1 | sed -n 1p
 else
   swapon --show
 fi
