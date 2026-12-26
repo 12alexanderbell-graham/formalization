@@ -1272,3 +1272,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `PicLift.lean`: `UnivPicLift.hGm`, `hMu`, **`pullH_gmMap_lift`**, **`pullH_muMap_lift`**, **`extClass_lift`**.
 - `TlLift.lean`: `UnivTlLift.precompIso`, `postcompIso`, `hMuEquiv`, `hMuEquiv_apply`, **`hMu_trans`**, **`h2Equiv`**, `h2Equiv_apply`, `piEquiv`, **`mem_tl_iff`**; `TlEquiv_draft.lean` (NOT compiled): `tlEquiv`, `tlEquiv_apply`.
 - Open: `Xbar`, the `Tl` equivalence, `cl`, `clZ`, `clQ`, `gal` along the lift (and reader B's `pullH` along an isomorphism of schemes); the assembly.
+
+## O176 TateDivisorsSurface reader B: universe route, `cl`/`gal` levels, claims transport (run 2026-12-26T0027Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-26T0027Z".
+- `runs/2026-12-26T0027Z/O/tate/universe/TlEquiv_draft.lean` (NOT compiled: kernel memory; bisection variants in `bisect/`): `UnivTlLift.mem_tl_symm`, `mem_lift`, `tlEquiv`, `tlEquiv_val`, `tlEquiv_apply`.
+- `ClaimTransport.lean` (`Closure.TateClaimTransport`, Mathlib only): `TateClaimTransport.clZ`, `clQ`, `clZ_comm`, `clQ_comm`, `gal_comm_bc`, `image_fixed`, **`integral_iff`**, **`rational_iff`**.
+- `ClLift.lean` (`Closure.UnivClLift`): `UnivClLift.clFam`, `clFam_eq_cl`, **`clFam_lift`**, `galFam`, `galFam_eq_galPi`, **`galFam_lift`**.
+- Open: `tlEquiv`; reader B's `pullH` functorial at every universe (along an isomorphism of schemes); `Xbar` along the lift; the assembly through `integral_iff`, `rational_iff`.

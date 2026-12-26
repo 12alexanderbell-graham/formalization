@@ -1,0 +1,20 @@
+== Closure.TateClaimTransport
+'TateClaimTransport.rational_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'TateClaimTransport.image_fixed' depends on axioms: [Quot.sound, propext]
+'TateClaimTransport.clZ_comm' depends on axioms: [propext, Quot.sound]
+'TateClaimTransport.integral_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'TateClaimTransport.clQ_comm' depends on axioms: [propext, Quot.sound]
+'TateClaimTransport.clQ' depends on axioms: [Quot.sound, propext]
+'TateClaimTransport.clZ' depends on axioms: [Quot.sound, propext]
+'TateClaimTransport.gal_comm_bc' depends on axioms: [propext, Quot.sound]
+module Closure.TateClaimTransport: 8 declarations checked, 0 non-standard
+exit 0
+== Closure.UnivClLift
+'UnivClLift.galFam' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivClLift.clFam_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivClLift.clFam' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivClLift.galFam_lift' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivClLift.galFam_eq_galPi' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivClLift.clFam_eq_cl' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivClLift: 6 declarations checked, 0 non-standard
+exit 0

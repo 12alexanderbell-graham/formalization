@@ -139,3 +139,24 @@ Open: `Xbar` (the pullback `X ×_{Spec k} Spec K` along the lift: `L (Xbar f₀ 
 `pullH_gmMap_lift`, `extClass_lift`), `clZ`, `clQ`, `gal` (from `pullH_muMap_lift` at `conj σ`, and `autE`); then the
 assembly.
 
+
+## Status after run 2026-12-26T0027Z
+
+(u4)(a) `Tl`: `UnivTlLift.tlEquiv` NOT compiled (`runs/2026-12-26T0027Z/O/tate/universe/TlEquiv_draft.lean`):
+the memory kill is the kernel; the membership proof of `toFun` taken from `mem_tl_iff` is one cause (fixed by
+`mem_lift`), another field is a second (bisection variants in `bisect/`). (u4)(b) `cl`, `gal` along the lift for ANY morphism:
+**`UnivClLift.clFam_lift`**, **`galFam_lift`** (`ClLift.lean`; reader B's `cl` and `galPi` are `clFam` at
+`pullback.fst` and `galFam` at `conj σ`, by `rfl`). Last step of (u5), general: **`TateClaimTransport.integral_iff`**,
+**`rational_iff`** (`ClaimTransport.lean`, Mathlib only): both claims move along any `Φ : Pic ≃+ Pic'`,
+`Ψ : T ≃ₗ[R] T'`, `β : G ≃ G'` with `Ψ ∘ cl = cl' ∘ Φ` and `Ψ ∘ gal σ = gal' (β σ) ∘ Ψ`.
+
+Open, in order:
+0. `tlEquiv` (finish the bisection).
+1. reader B's `pullH` functorial at every universe (`pullH (a ≫ b) = pullH a ∘ pullH b` for `gmMap` and `muMap`, and
+   `pullH (𝟙 Y) = id`): run 2026-12-23T2027Z's `TateBFunctor`/`TateBConst`/`TateBInv.pullH_comp` are at universe 0 and
+   import OpenAI through `TateBGmPull`; port them with `UnivGmMapLift.transpose_gmMap`. Then `pullH` along an
+   isomorphism of schemes is an equivalence, compatible with `cl` and `gal`.
+2. `Xbar` along the lift and along `reader_lower`'s identifications (`eX`, `specLiftIso c`, `acK`).
+3. The assembly: `Φ := (pullH along eX) ∘ hGm`, `Ψ := (pullH along the Xbar isomorphism) ∘ tlEquiv`, `β` from
+   `UnivAlgClosureLower.autE`; the intertwinings from `clFam_lift`, `galFam_lift` and step 1; then `integral_iff`,
+   `rational_iff` applied to `TateBClose.integral_of`/`rational_of` at universe 0.
