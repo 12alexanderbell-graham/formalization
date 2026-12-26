@@ -36,7 +36,10 @@ although `start_run.sh` adds it: see Annex LIV 1; added by hand (`add_swap.sh`).
 
 - **51908475208** (d6e90033, coverage-only, job 160488244419): every module of the line 0 non-standard at the pin,
   coverage `0/2` (both claims UNIVERSE-SPECIALIZED; that commit did not yet have `UnivTateBClaims`), as expected.
-- **51928150276**, **51918669235**, **51928445262**: still in their replay step at 11:00Z; not read.
+- **51918669235** (06b0a687, coverage-only, job 160520685090), finished 11:25Z: `TateClaimTransportPi` (8 declarations) and
+  `UnivTateBTransport` (5) 0 non-standard at the pin, COMPARE OK, `COVERAGE 0/2` (that commit had no `UnivTateBClaims`),
+  as expected.
+- **51928150276**, **51928445262**: still in their replay step at 11:40Z; not read.
 
 ## Work (`O/tate/A/`)
 
