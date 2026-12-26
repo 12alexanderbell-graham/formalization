@@ -1,0 +1,5 @@
+'UnivTlLift.tlEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTlLift.tlEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTlLift.tlEquiv_symm_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTlEquiv (lean exit 0)
+start 02:51:54 end 02:58:05 peakKB 5517628

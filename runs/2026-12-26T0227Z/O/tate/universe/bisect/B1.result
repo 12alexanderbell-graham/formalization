@@ -1,0 +1,5 @@
+B1 (A11 + map_add', map_smul' as in run 0027Z's A12; left_inv, right_inv sorry): elaboration ERRORS in both linearity fields
+("rewrite failed: motive is not type correct" at `rw [Submodule.coe_add]` / `coe_smul`: the membership proof in `toFun`
+depends on the rewritten term), so they are elaborated as sorry; the kernel then PASSES (lean exit 1 from the errors,
+no kill), peak 5.5 GB, 02:42-02:49Z. A12 has the same two fields, so they were sorry there too: A12's kernel kill came
+from left_inv or right_inv (the only fields real in A12 and not in B1).
