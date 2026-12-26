@@ -1,2 +1,2 @@
-Run 2026-12-26T1227Z (scheduled), lock taken 12:33Z; Heartbeat 13:15Z. start_run.sh SIGPIPE fix; CI 51928150276 / 51928445262 / 51942209167 when finished; then TateDivisorsSurface reader A a5 second half (naturality of hhB, Kummer sequence). Remove at end.
-Now: start; CI read; reader A a5 (i) (13:15Z)
+Run 2026-12-26T1227Z (scheduled), lock taken 12:33Z; Heartbeat 13:30Z. start_run.sh SIGPIPE fix; CI 51928150276 / 51928445262 / 51942209167 when finished; then TateDivisorsSurface reader A a5 second half (naturality of hhB, Kummer sequence). Remove at end.
+Now: reader A a5 (i)-(ii): hhB naturality, Kummer iso (runs/2026-12-26T1227Z/O/tate/A/nat) (13:30Z)
