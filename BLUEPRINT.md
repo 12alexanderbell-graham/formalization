@@ -1327,4 +1327,4 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-26T1227Z/O/tate/A/nat/TateANat.lean` (`Closure.TateANat`, general): **`extZEquiv_comp`**, `extEquiv_comp`, **`hEquiv_comp`**, `hEquivU_comp`, **`hEquivU_symm_comp`**, **`hSmallBig_comp`**.
 - `runs/2026-12-26T1227Z/O/tate/A/nat/TateANatB.lean` (`Closure.TateANatB`, imports `Closure.TateAGm`): `class_eq`, `hhBig_comp`, `hhSmall_comp`, **`hhB_comp`**, `hhB_mk₀`, `hhB_extClass`, `muIso_hom_ι`, `bFun_kum`, **`kummerIso`**, **`muIso_trans`**, **`TateANatB.phi`**, **`TateANatB.psi`**, **`psi_tr`**, **`psi_kummer`**.
 - Depends on: run 2026-12-26T1027Z's `TateAB.hhB`, `TateAGm.gmIso`, `muIso`, `bFun` and the general `SliceShriek`, `SmallBig`, `ExtTransport`. Used by: a6 (naturality in the scheme) and a7 (transport to reader B's proved claims), next.
-
+- `runs/2026-12-26T1227Z/O/tate/A/gal/TateAGal.lean` (`Closure.TateAGal`, imports both readings): `xk_left`, `proj_left`, **`galAut_left`** (`(ReaderTateA.galAut f σ).left = ReaderTateB.conj f K σ`).

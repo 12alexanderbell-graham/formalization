@@ -65,10 +65,14 @@ as run 1027Z's experiment (c) proposed: one naturality statement for right compo
    implicit short complex `S` is only fixed by a later argument (`hhB_extClass g hA x`) fails to unify `S.X₃` with
    `Gm k`: pass `(S := …)`.
 
+4. **`gal/TateAGal.lean`** (`Closure.TateAGal`, imports both readings; after the records commit, under a re-taken
+   `LOCK`): `xk_left` (reader A's `X_K` is reader B's `Xbar f K`, `rfl`), `proj_left` (`rfl`), **`galAut_left`**
+   (`(galAut f σ).left = conj f K σ`): the scheme-level half of a6 (iii). Three compiles.
+
 ## Manifest and CI dispatched
 
 Line **O-tatediv-a** extended by `Closure.ExtNat`, `Closure.TateANat`, `Closure.TateANatB` (comment line above it);
-`check_manifest.py` OK; coverage-only **51956247633** dispatched at 431508f6 (expect
+`check_manifest.py` OK; coverage-only **51956247633** dispatched at 431508f6 (`TateAGal`, added after, is on the line but not in that run; expect
 `COVERAGE 0/4`, every module standard axioms). 51942209167 (the line without these modules) left running.
 
 ## Measure

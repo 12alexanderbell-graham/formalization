@@ -2369,4 +2369,4 @@
 - Manifest line O-tatediv-a extended by the three modules; coverage-only **51956247633** dispatched (431508f6).
 - Annex LIV: `scripts/start_run.sh` piped `add_swap.sh` into `head -1`, whose early exit killed the script by SIGPIPE under `pipefail` right after the swap line (no Lean, cache or hook); now `sed -n 1p`. Run 1027Z's start experiment (a) evaluated positive, its note (c) positive. PROMPT working note (universe-ambiguous `HasExt` instances break `rw`; `(S := …)`; markers for elaboration cost); oldest note to PROMPT_NOTES.md; TOOLS.md regenerated.
 - Environment: pin environment by `pin_env.sh`; 8 GB swap by `start_run.sh`.
-
+- After the records commit (LOCK re-taken 13:46Z): `runs/2026-12-26T1227Z/O/tate/A/gal/TateAGal.lean` (`xk_left`, `proj_left`, `galAut_left`: reader A's Galois action on `X_K` is reader B's `conj`), local compile at the pin, standard axioms; added to line O-tatediv-a (not in 51956247633).

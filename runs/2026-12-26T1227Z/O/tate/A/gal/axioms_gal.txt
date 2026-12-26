@@ -1,0 +1,1 @@
+'TateAGal.galAut_left' depends on axioms: [propext, Classical.choice, Quot.sound]
