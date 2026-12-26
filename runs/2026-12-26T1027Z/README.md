@@ -11,7 +11,7 @@ a closure, with its main piece, **`Ext(ℤ[h_U]^sh, F) ≅ Sheaf.H (F.over U)`**
 **What a scientist can now trust without checking, that they could not before:** that blind reader A's étale
 cohomology (`Hⁿ(U, F) := Extⁿ(ℤ[h_U]^sh, F)` on the big étale site of `Spec k`) is, group for group, Mathlib's
 `Sheaf.H` of the restriction of `F` to the slice at `U` (**`TateAH.hhEquiv`**), and, for `U = (X, f)`, `Sheaf.H` on the
-big étale site of `X` (**`TateASlice.hhBig`**, if its compile below says OK). Behind it, general and Mathlib only:
+big étale site of `X` (**`TateASlice.hhBig`**). Behind it, general and Mathlib only:
 **extension by zero along a slice is exact** (`SliceShriek.preservesFiniteLimits_jShriek`; Stacks 03DJ) and
 **`Ext (ℤ[h_U]^sh) F n ≃+ Sheaf.H (F.over U) n`** (`SliceShriek.extZEquiv`), which is the open TODO of Mathlib's
 `Sites/SheafCohomology/Basic.lean`. Local compile at OpenAI's pin (Mathlib d13f23b7), axioms `propext,
@@ -38,7 +38,7 @@ although `start_run.sh` adds it: see Annex LIV 1; added by hand (`add_swap.sh`).
 
 ## Work (`O/tate/A/`)
 
-Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0-a2 (a1 below if compiled).
+Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0, a1, a2.
 
 1. **`slice/Shriek.lean`** (`Closure.SliceShriek`, general, Mathlib only). For a site `(C, J)` and `U : C`:
    - `eFun U A`, the presheaf extension by zero along `Over.forget U`, written out: `(eFun P)(V) = ∐_{φ : V ⟶ U}
@@ -65,17 +65,24 @@ Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0-a2 (a1 below if compi
    First compile.
 5. **`inst/TateAHyp.lean`** (`Closure.TateAHyp`, piece a0): reader A's `IsSmoothProjectiveSurface f` gives reader B's
    `IsProjectiveOver f` and `SmoothOfRelativeDimension 2 f`; reader A's `ℓ ≠ ringChar k` gives reader B's
-   `(ℓ : k) ≠ 0` for prime `ℓ`. Compile status below.
+   `(ℓ : k) ≠ 0` for prime `ℓ`. Compiled (it imports both readings), standard axioms.
 6. **`inst/TateASlice.lean`** (`Closure.TateASlice`, piece a1 composed with a2): the slice of reader A's site at
    `(X, f)` is the big étale site of `X` (`Over.iteratedSliceEquiv`, a dense subsite in Mathlib), so `hhBig : HH k F n
-   (Xo f) ≃+ Sheaf.H (Φ (F.over (Xo f))) n` (`SheafHTransport.hEquiv`, run 2026-12-23T1227Z). Compile status below.
+   (Xo f) ≃+ Sheaf.H (Φ (F.over (Xo f))) n` (`SheafHTransport.hEquiv`, run 2026-12-23T1227Z). Second compile (the
+   dense-subsite instance is stated at `(Xo f).left`, not at `X`), standard axioms.
 
 `extPreIso` duplicates `ExtTransport.preIso` (found after writing it); kept, both are small.
 
+## Manifest and CI dispatched
+
+New line **O-tatediv-a** (`Readings.TateA`, `Closure.ExtTransport`, the three `Slice*` modules, `TateAH`, `TateASlice`;
+`TateAHyp` is left out until a closure module uses it, since it imports reader B's reading too); `check_manifest.py` OK;
+coverage-only **51939363697** dispatched at 6f1a7a57 (expect `COVERAGE 0/2`, every module standard axioms).
+
 ## Measure
 
-Pieces of reader A's route (A_ROUTE.md, a0-a8, a4/a7/a8 needing no new work): proved **0 → 3** (a2 in general and at
-reader A's objects; a0 and a1 if their compiles below are OK). General tools +6 (`eFun`/`eAdj`,
+Pieces of reader A's route (A_ROUTE.md, a0-a8; a4, a8 need no new work): proved **0 → 3** (a0, a1, a2; a2 in general
+and at reader A's objects). General tools +6 (`eFun`/`eAdj`,
 `preservesFiniteLimits_eFun`, `jShriek`/`jAdj` with exactness, `extShriekEquiv`, `isoOfHomEquiv`,
 `extFreeYonedaEquiv`/`extZEquiv`). Reading claims closed: unchanged (reader B 2/2 locally, reader A 0/2).
 
