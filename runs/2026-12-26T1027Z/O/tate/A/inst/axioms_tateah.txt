@@ -1,0 +1,3 @@
+'TateAH.hhEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceShriek.extZEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceShriek.zIso' depends on axioms: [propext, Classical.choice, Quot.sound]
