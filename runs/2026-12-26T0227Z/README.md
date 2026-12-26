@@ -45,7 +45,7 @@ locally (absent from that build, 7 minutes, 5.5 GB peak). 8 GB, 2 cores. CI work
    coverage-only not-closed exit.
 2. Coverage-only **51879552691** (46dc770f): still running at the end of this run.
 3. Coverage-only **51889934449** dispatched at 573d53d1 (with `UnivTlEquiv`, `UnivTateBConst`, `UnivTateBFunctor`,
-   `UnivTateBInv`, `UnivTateBId`, `UnivTateBIsoH`); a second at the final commit adds `UnivXbarLift` (id in CHANGELOG).
+   `UnivTateBInv`, `UnivTateBId`, `UnivTateBIsoH`); **51890965103** at 1f009301 adds `UnivXbarLift`.
    Expect every module standard axioms, `COVERAGE 0/2`.
 
 ## Work (`O/tate/universe/`)
