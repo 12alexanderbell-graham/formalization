@@ -78,7 +78,12 @@ minutes per compile). 8 GB, 2 cores. CI working.
    theorems, `Ψ`'s linearity and the hypotheses. **`Transport.lean` (`Closure.UnivTateBTransport`): `tmul`,
    `clZ_tmul`, `clZ_comm`, `integral_transport`**, local compile at the pin, kernel included, standard axioms
    (`axioms_transport.txt`; `X.lean` is the marker copy). `rational_transport` is not in it yet.
-5. Manifest line O-tatediv-b extended with `TateClaimTransportPi`, `UnivTateBTransport` (coverage-only dispatch below).
+5. **Rational half, drafted, NOT compiled** (`Transport_rational_draft.lean`, markers `bisect/Z.lean`, output
+   `bisect/rational_draft_out.txt`): `tmulQ` and its one-object instance `clQ_tmul` compile (`bisect/Y.lean`, with
+   `maxHeartbeats 800000`), and so do the `zero` and `tmul` cases of `clQ_comm` and `gal_comm_bc`; their `add` cases
+   time out in the ELABORATOR (200 000 heartbeats) with `map_add` and with `LinearMap.map_add`/`LinearEquiv.map_add`:
+   the additive structure of `ℚ_ℓ ⊗[ℤ_ℓ] Tl`. No memory kill.
+6. Manifest line O-tatediv-b extended with `TateClaimTransportPi`, `UnivTateBTransport` (coverage-only dispatch below).
 
 ## Measure
 

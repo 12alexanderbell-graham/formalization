@@ -1,1 +1,0 @@
-Run 2026-12-26T0627Z (scheduled), lock taken 06:33Z; Heartbeat 06:33Z. Tate reader B universe route: CI 51889934449 / 51890965103 / 51908475208 first, then the transport kernel kill (bisect/T3, T4 diff), Transport + Claims. Remove at end.
