@@ -1,0 +1,3 @@
+'UnivTateBClaims.closure_B_integral_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBClaims.closure_B_rational_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBClaims (lean exit 0)

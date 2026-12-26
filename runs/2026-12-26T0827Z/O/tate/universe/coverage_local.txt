@@ -1,0 +1,5 @@
+COVERAGE input: 2 reading claims, 630 closure theorems, 2 frozen/outside theorems
+COVERAGE closed     ReaderTateB.reading_tate_integral  by UnivTateBClaims.closure_B_integral_univ
+COVERAGE closed     ReaderTateB.reading_tate_rational  by UnivTateBClaims.closure_B_rational_univ
+COVERAGE 2/2 reading claims closed (statement level)
+(local #closure_coverage at the pin, run 2026-12-26T0827Z: imports Readings.TateB, Closure.UnivTateBClaims, CoverageCheck; arguments ComparatorChallenges.TateDivisorsSurface and the two target theorems)
