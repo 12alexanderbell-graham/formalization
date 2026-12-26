@@ -180,3 +180,18 @@ c. `Φ : Pic X ≃+ Pic X₀` (`pullHIso eX` then `hGmEquiv` backwards), `Ψ : T
    (`tlIso xbarIso` then `tlEquiv` backwards), `β := autE c K`; `hcl` from `clFam_lift`, `delta_pull`, `pullH_comp`,
    `xbarIso_fst`; `hg` from `galFam_lift`, `pullH_comp_mu`, `xbarIso_conj`; then `TateClaimTransport.integral_iff`,
    `rational_iff` on `TateBClose.integral_of`/`rational_of` at universe 0 (OpenAI's theorems called directly).
+
+## Status after run 2026-12-26T0427Z
+
+Compiled at the pin, standard axioms (`runs/2026-12-26T0427Z/O/tate/universe/`):
+b. Reader B's Kummer boundary under pullback at every universe: **`UnivTateBDeltaPull.delta_pull`** (`DeltaPull.lean`).
+a, c (all but the last line). `UnivTateBAssembly` (`Assembly.lean`): `hGmEquiv`; over variable schemes `tlLiftIso`
+   (`tlEquiv` then `tlIso e`), `tlLiftIso_apply`, `kummer_of_iso`, **`cl_square`**, **`gal_square`**; instantiated:
+   **`phi : Pic X₀ ≃+ Pic X`**, **`psi : Tl (X₀,k₀̄) ≃ₗ[ℤ_ℓ] Tl (X_K)`**, **`psi_cl`** (`psi ∘ cl₀ = cl ∘ phi`),
+   **`psi_gal`** (`psi ∘ gal₀ (autLow σ) = gal σ ∘ psi`).
+
+Open: the transport itself (`Transport_draft.lean`: `integral_transport`, `rational_transport` over variables,
+`integral_lift`, `rational_lift`; `Claims_draft.lean`: `closure_B_integral_univ`, `closure_B_rational_univ` with reader
+B's exact types, from OpenAI's frozen theorems through `reader_lower`). Its kernel check is killed for memory even over
+variables; `bisect/T3.lean` (reader B and `TateClaimTransport` only, one minute) isolates the cost to the identification
+of reader B's `clZ` with `TateClaimTransport.clZ (ReaderTateB.cl …)` (passes with `debug.skipKernelTC`).
