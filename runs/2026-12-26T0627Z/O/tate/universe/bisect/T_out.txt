@@ -1,0 +1,14 @@
+/home/claude/ext/S/Closure/T.lean:39:20: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/claude/ext/S/Closure/T.lean:41:97: error: unexpected token '#eval'; expected 'lemma'
+/home/claude/ext/S/Closure/T.lean:59:89: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'UnivTateBTransport.integral_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'UnivTateBTransport.rational_transport' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+FAILED Closure.T (lean exit 1)
