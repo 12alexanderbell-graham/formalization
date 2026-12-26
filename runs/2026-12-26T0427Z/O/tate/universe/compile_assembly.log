@@ -1,0 +1,36 @@
+=== Closure.UnivTateBAssembly 06:08:08
+/home/claude/ext/ps/Closure/UnivTateBAssembly.lean:63:0: warning: automatically included section variable(s) unused in theorem `UnivTateBAssembly.clFam_pull`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/ps/Closure/UnivTateBAssembly.lean:73:0: warning: automatically included section variable(s) unused in theorem `UnivTateBAssembly.clFam_comp`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/ps/Closure/UnivTateBAssembly.lean:131:0: warning: automatically included section variable(s) unused in theorem `UnivTateBAssembly.gal_square`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/ps/Closure/UnivTateBAssembly.lean:191:0: warning: automatically included section variable(s) unused in theorem `UnivTateBAssembly.hℓ₀`:
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/claude/ext/ps/Closure/UnivTateBAssembly.lean:194:0: warning: automatically included section variable(s) unused in theorem `UnivTateBAssembly.hℓK`:
+  [IsAlgClosure k K]
+  [Fact (Nat.Prime ℓ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsAlgClosure k K] [Fact (Nat.Prime ℓ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'UnivTateBAssembly.psi_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBAssembly.psi_gal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBAssembly (lean exit 0)
+ALLDONE

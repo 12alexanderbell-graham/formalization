@@ -1,0 +1,6 @@
+=== Closure.UnivTateBDeltaPull 04:45:40
+'UnivTateBDeltaPull.delta_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBDeltaPull (lean exit 0)
+=== Closure.UnivXbarLift 04:46:43
+'UnivXbarLift.xbarIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivXbarLift.xbarIso_fst' depends on axioms: [propext, Classical.choice, Quot.sound]

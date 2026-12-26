@@ -1,0 +1,6 @@
+# Local compile at OpenAI's pin (lean v4.34.1, Mathlib d13f23b7), run 2026-12-26T0427Z (pin_compile.sh against the O-tatediv-b build of run 51864281862 plus the ten missing modules compiled locally)
+'UnivTateBDeltaPull.delta_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBDeltaPull (lean exit 0)
+'UnivTateBAssembly.psi_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBAssembly.psi_gal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBAssembly (lean exit 0)

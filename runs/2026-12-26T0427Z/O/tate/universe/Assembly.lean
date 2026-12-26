@@ -1,0 +1,225 @@
+import Closure.UnivTlEquiv
+import Closure.UnivClLift
+import Closure.UnivTateBIsoH
+import Closure.UnivXbarLift
+import Closure.UnivTateBDeltaPull
+import Closure.TateClaimTransport
+
+/-!
+# O176 TateDivisorsSurface, reader B: the assembly of the universe route (run 2026-12-26T0427Z)
+
+Step (c) of `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md` ("Status after run 2026-12-26T0227Z"). Mathlib and
+reader B only (no OpenAI import). For the data that `UnivReaderLower.reader_lower` produces from reader B's surface
+hypotheses at universe `u` (`c : k₀ ≃+* k`, `f₀ : X₀ ⟶ Spec k₀` at universe 0, `eX : L X₀ ≅ X` with
+`L f₀ = eX.hom ≫ f ≫ (specLiftIso c).hom`), any algebraic closure `K` of `k` and `k₀̄ = AlgebraicClosure k₀`:
+
+* `hGmEquiv`: `UnivPicLift.hGm` as an additive equivalence (as `UnivTlLift.hMuEquiv`, with `eGm` for `muOf eGm`);
+* **`phi : Pic X₀ ≃+ Pic X`**: `hGmEquiv`, then reader B's `pullH` along `eX⁻¹` (`UnivTateBIsoH.pullHIso`);
+* **`psi : Tl (X₀,k₀̄) ≃ₗ[ℤ_ℓ] Tl (X_K)`**: `UnivTlLift.tlEquiv`, then `UnivTateBIsoH.tlIso` along `xbarIso`;
+* **`psi_cl`**: `psi ∘ cl₀ = cl ∘ phi` (the cycle classes; from `clFam_lift`, `delta_pull`, `pullH_comp`,
+  `xbarIso_fst`);
+* **`psi_gal`**: `psi ∘ gal₀ (autLow σ) = gal σ ∘ psi` (the Galois actions; from `pullH_muMap_lift`,
+  `pullH_comp_mu`, `xbarIso_conj`);
+* NOT in this module: the last step (`integral_lift`, `rational_lift`: the claims at universe 0 imply them at
+  universe `u` by `TateClaimTransport.integral_iff`, `rational_iff` with `β = autE⁻¹`) is in `Transport_draft.lean`:
+  its kernel check was killed for memory, even over variables (`bisect/T3.lean`: passes with `debug.skipKernelTC`);
+  the kernel's identification of reader B's `clZ` with `TateClaimTransport.clZ (ReaderTateB.cl …)` is the cause.
+-/
+
+universe w v u
+
+open CategoryTheory Limits AlgebraicGeometry Opposite FFUniv Abelian
+
+attribute [-instance] UnivSheafUlift.hasLimitsBig UnivSheafUlift.hasColimitsBig UnivSheafUlift.preservesLimitsForgetBig
+  UnivSheafUlift.preservesFilteredColimitsForgetBig UnivSheafUlift.hasSheafifyBig
+  UnivSheafUlift.isGrothendieckAbelianBig UnivSheafUlift.preservesSheafificationUlift
+
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace UnivTateBAssembly
+
+noncomputable section
+
+attribute [local instance] UnivGmLift.additive_liftSh UnivGmLift.preservesFiniteLimits_liftSh
+  UnivGmLift.preservesFiniteColimits_liftSh
+
+/-- `hGm` as an additive equivalence: `Hⁿ(X, 𝔾_m) ≃+ Hⁿ(L X, 𝔾_m)`. -/
+def hGmEquiv (X₀ : Scheme.{v}) (n : ℕ) : ReaderTateB.Hn X₀ (ReaderTateB.Gm X₀) n ≃+
+    ReaderTateB.Hn (schemeLift.{w, v}.obj X₀) (ReaderTateB.Gm (schemeLift.{w, v}.obj X₀)) n :=
+  ((UnivEtaleSheaf.extEquivLift.{w, v} X₀ _ _ n).trans
+    (UnivTlLift.precompIso (UnivKappaLift.ell.{w, v} X₀).symm n)).trans
+      (UnivTlLift.postcompIso (UnivGmEll.eGm.{w, v} X₀) n)
+
+theorem hGmEquiv_apply (X₀ : Scheme.{v}) (n : ℕ) (x : ReaderTateB.Hn X₀ (ReaderTateB.Gm X₀) n) :
+    hGmEquiv.{w, v} X₀ n x = UnivPicLift.hGm.{w, v} X₀ n x := rfl
+
+/-! ## Cycle classes along a morphism (general, any universe) -/
+
+section ClFam
+
+variable {Y Y' X' : Scheme.{u}} (ℓ : ℕ) [Fact ℓ.Prime]
+
+/-- Pulling the levels of reader B's cycle class back along `e` is the cycle class along `e ≫ g`. -/
+theorem clFam_pull (e : Y ⟶ Y') (g : Y' ⟶ X') (hS : ∀ n, (ReaderTateB.kummer Y' (ℓ ^ n)).ShortExact)
+    (hT : ∀ n, (ReaderTateB.kummer Y (ℓ ^ n)).ShortExact) (x : ReaderTateB.Pic X') (n : ℕ) :
+    ReaderTateB.pullH e (ReaderTateB.muMap e (ℓ ^ n)) 2 (UnivClLift.clFam ℓ g hS x n) =
+      UnivClLift.clFam ℓ (e ≫ g) hT x n := by
+  change ReaderTateB.pullH e (ReaderTateB.muMap e (ℓ ^ n)) (1 + 1)
+      ((ReaderTateB.pullH g (ReaderTateB.gmMap g) 1 x).comp (hS n).extClass rfl) =
+    (ReaderTateB.pullH (e ≫ g) (ReaderTateB.gmMap (e ≫ g)) 1 x).comp (hT n).extClass rfl
+  rw [UnivTateBDeltaPull.delta_pull e (ℓ ^ n) (hS n) (hT n) 1, UnivTateBInv.pullH_comp]
+
+/-- The cycle class along `a ≫ b` is the cycle class along `a` of the pullback along `b`. -/
+theorem clFam_comp (a : Y ⟶ Y') (b : Y' ⟶ X') (hT : ∀ n, (ReaderTateB.kummer Y (ℓ ^ n)).ShortExact)
+    (x : ReaderTateB.Pic X') (n : ℕ) :
+    UnivClLift.clFam ℓ (a ≫ b) hT x n =
+      UnivClLift.clFam ℓ a hT (ReaderTateB.pullH b (ReaderTateB.gmMap b) 1 x) n := by
+  change (ReaderTateB.pullH (a ≫ b) (ReaderTateB.gmMap (a ≫ b)) 1 x).comp (hT n).extClass rfl =
+    (ReaderTateB.pullH a (ReaderTateB.gmMap a) 1 (ReaderTateB.pullH b (ReaderTateB.gmMap b) 1 x)).comp
+      (hT n).extClass rfl
+  rw [UnivTateBInv.pullH_comp]
+
+end ClFam
+
+/-! ## Over variable schemes: the composite on `Tl`, Kummer exactness, the two squares
+
+Every statement about reader B's objects is proved here over VARIABLE schemes and only instantiated below: the same
+composite written directly at `Xbar f₀ k₀̄` and `xbarIso` (`(tlEquiv _ ℓ).trans (tlIso xbarIso ℓ)`) was killed for
+memory (8 GB) in the KERNEL (it elaborates and passes with `debug.skipKernelTC`; over variables and instantiated it
+passes at once: `bisect/T2.lean`). -/
+
+section Gen
+
+variable (ℓ : ℕ) [Fact ℓ.Prime] (Y₀ : Scheme.{0}) {Y : Scheme.{u}} (e : Y ≅ schemeLift.{u, 0}.obj Y₀)
+
+/-- `Tl Y₀ ≃ₗ[ℤ_ℓ] Tl Y` for `e : Y ≅ L Y₀`: `tlEquiv`, then `tlIso e`. -/
+def tlLiftIso : ReaderTateB.Tl Y₀ ℓ ≃ₗ[ℤ_[ℓ]] ReaderTateB.Tl Y ℓ :=
+  (UnivTlLift.tlEquiv.{u, 0} Y₀ ℓ).trans (UnivTateBIsoH.tlIso e ℓ)
+
+theorem tlLiftIso_apply (a : ReaderTateB.Tl Y₀ ℓ) (n : ℕ) :
+    (tlLiftIso ℓ Y₀ e a : ∀ n, ReaderTateB.H2 Y ℓ n) n =
+      ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 ((a : ∀ n, ReaderTateB.H2 Y₀ ℓ n) n)) :=
+  (UnivTateBIsoH.tlIso_apply e ℓ _ n).trans (congrArg _ (UnivTlLift.tlEquiv_apply.{u, 0} Y₀ ℓ a n))
+
+include e in
+/-- The Kummer sequences on `L Y₀` are exact when `Y ≅ L Y₀` lies over a field in which `N ≠ 0`. -/
+theorem kummer_of_iso (K : Type u) [Field K] (s : Y ⟶ Spec (.of K)) (N : ℕ) (hN : (N : K) ≠ 0) :
+    (ReaderTateB.kummer (schemeLift.{u, 0}.obj Y₀) N).ShortExact :=
+  ReaderTateB.kummer_shortExact _ K (e.inv ≫ s) N hN
+
+/-- **The cycle-class square over variables**: along `e : Y ≅ L Y₀` and `eX : L X₀ ≅ X` with
+`e ≫ L g₀ = g ≫ eX⁻¹`, the lifted and pulled-back levels of the cycle class along `g₀` are those along `g` of the
+lifted and pulled-back class. -/
+theorem cl_square {X₀ : Scheme.{0}} {X : Scheme.{u}} (eX : schemeLift.{u, 0}.obj X₀ ≅ X) (g₀ : Y₀ ⟶ X₀) (g : Y ⟶ X)
+    (hfst : e.hom ≫ schemeLift.{u, 0}.map g₀ = g ≫ eX.inv)
+    (hS₀ : ∀ n, (ReaderTateB.kummer Y₀ (ℓ ^ n)).ShortExact)
+    (hSL : ∀ n, (ReaderTateB.kummer (schemeLift.{u, 0}.obj Y₀) (ℓ ^ n)).ShortExact)
+    (hT : ∀ n, (ReaderTateB.kummer Y (ℓ ^ n)).ShortExact) (x : ReaderTateB.Pic X₀) (n : ℕ) :
+    ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 (UnivClLift.clFam ℓ g₀ hS₀ x n)) =
+      UnivClLift.clFam ℓ g hT
+        (ReaderTateB.pullH eX.inv (ReaderTateB.gmMap eX.inv) 1 (UnivPicLift.hGm.{u, 0} X₀ 1 x)) n := by
+  have h1 : UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 (UnivClLift.clFam ℓ g₀ hS₀ x n) =
+      UnivClLift.clFam ℓ (schemeLift.{u, 0}.map g₀) hSL (UnivPicLift.hGm.{u, 0} X₀ 1 x) n :=
+    congrFun (UnivClLift.clFam_lift.{u, 0} ℓ g₀ hS₀ hSL x) n
+  rw [h1, clFam_pull ℓ _ _ _ hT]
+  refine (congrArg (fun g' => UnivClLift.clFam ℓ g' hT (UnivPicLift.hGm.{u, 0} X₀ 1 x) n) hfst).trans ?_
+  exact clFam_comp ℓ g eX.inv hT _ n
+
+/-- **The Galois square over variables**: along `e : Y ≅ L Y₀` with `e ≫ L c₀ = c ≫ e`. -/
+theorem gal_square (c₀ : Y₀ ⟶ Y₀) (c : Y ⟶ Y) (hc : e.hom ≫ schemeLift.{u, 0}.map c₀ = c ≫ e.hom)
+    (a : ∀ n, ReaderTateB.H2 Y₀ ℓ n) (n : ℕ) :
+    ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 (UnivClLift.galFam ℓ c₀ a n)) =
+      UnivClLift.galFam ℓ c (fun n => ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 (a n))) n := by
+  change ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2 (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2
+      (ReaderTateB.pullH c₀ (ReaderTateB.muMap c₀ (ℓ ^ n)) 2 (a n))) =
+    ReaderTateB.pullH c (ReaderTateB.muMap c (ℓ ^ n)) 2 (ReaderTateB.pullH e.hom (ReaderTateB.muMap e.hom (ℓ ^ n)) 2
+      (UnivPicLift.hMu.{u, 0} Y₀ (ℓ ^ n) 2 (a n)))
+  rw [UnivPicLift.pullH_muMap_lift.{u, 0} c₀ (ℓ ^ n) 2 (a n), UnivTateBInv.pullH_comp_mu, hc,
+    ← UnivTateBInv.pullH_comp_mu]
+
+end Gen
+
+/-- Reader B's Galois action on `Tl`, as a family: `galPi` (by definition). -/
+theorem gal_val {k K : Type u} [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    (ℓ : ℕ) [Fact ℓ.Prime] (σ : K ≃ₐ[k] K) (a : ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ) :
+    (ReaderTateB.gal f K ℓ σ a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f K) ℓ n) =
+      ReaderTateB.galPi f K ℓ σ (a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f K) ℓ n) := rfl
+
+/-! ## The lowering data and the three identifications (instances of the above) -/
+
+variable {k₀ : Type} [Field k₀] {k : Type u} [Field k] (c : k₀ ≃+* k)
+  {X₀ : Scheme.{0}} (f₀ : X₀ ⟶ Spec (.of k₀)) {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+  (eX : schemeLift.{u, 0}.obj X₀ ≅ X)
+  (h : schemeLift.{u, 0}.map f₀ = eX.hom ≫ f ≫ (specLiftIso.{u, 0} c).hom)
+  (K : Type u) [Field K] [Algebra k K] [IsAlgClosure k K]
+  (ℓ : ℕ) [Fact ℓ.Prime]
+
+/-- **`Pic X₀ ≃+ Pic X`**: along the lift (`hGmEquiv`), then reader B's pullback along `eX⁻¹`. -/
+def phi : ReaderTateB.Pic X₀ ≃+ ReaderTateB.Pic X :=
+  (hGmEquiv.{u, 0} X₀ 1).trans (UnivTateBIsoH.pullHIso eX.symm 1)
+
+theorem phi_apply (x : ReaderTateB.Pic X₀) :
+    phi eX x = ReaderTateB.pullH eX.inv (ReaderTateB.gmMap eX.inv) 1 (UnivPicLift.hGm.{u, 0} X₀ 1 x) := rfl
+
+/-- **`Tl (X₀,k₀̄) ≃ₗ[ℤ_ℓ] Tl (X_K)`**: `tlLiftIso` at `xbarIso`. -/
+def psi : ReaderTateB.Tl (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ ≃ₗ[ℤ_[ℓ]] ReaderTateB.Tl (ReaderTateB.Xbar f K) ℓ :=
+  tlLiftIso ℓ (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (UnivXbarLift.xbarIso c f₀ f eX h K)
+
+theorem psi_apply (a : ReaderTateB.Tl (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ) (n : ℕ) :
+    (psi c f₀ f eX h K ℓ a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f K) ℓ n) n =
+      ReaderTateB.pullH (UnivXbarLift.xbarIso c f₀ f eX h K).hom
+        (ReaderTateB.muMap (UnivXbarLift.xbarIso c f₀ f eX h K).hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (ℓ ^ n) 2
+          ((a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ n) n)) :=
+  tlLiftIso_apply ℓ (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (UnivXbarLift.xbarIso c f₀ f eX h K) a n
+
+theorem psi_val (a : ReaderTateB.Tl (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ) :
+    (psi c f₀ f eX h K ℓ a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f K) ℓ n) = fun n =>
+      ReaderTateB.pullH (UnivXbarLift.xbarIso c f₀ f eX h K).hom
+        (ReaderTateB.muMap (UnivXbarLift.xbarIso c f₀ f eX h K).hom (ℓ ^ n)) 2
+        (UnivPicLift.hMu.{u, 0} (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (ℓ ^ n) 2
+          ((a : ∀ n, ReaderTateB.H2 (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ n) n)) :=
+  funext (psi_apply c f₀ f eX h K ℓ a)
+
+variable (hℓ : (ℓ : k) ≠ 0)
+
+include c hℓ in
+theorem hℓ₀ : (ℓ : k₀) ≠ 0 := fun h0 => hℓ (by rw [← map_natCast c, h0, map_zero])
+
+include hℓ in
+theorem hℓK (n : ℕ) : ((ℓ ^ n : ℕ) : K) ≠ 0 := by
+  rw [Nat.cast_pow]
+  refine pow_ne_zero _ ?_
+  rw [← map_natCast (algebraMap k K)]
+  exact (map_ne_zero _).2 hℓ
+
+/-- **`psi` intertwines the cycle classes**: `psi (cl₀ x) = cl (phi x)`. -/
+theorem psi_cl (x : ReaderTateB.Pic X₀) :
+    psi c f₀ f eX h K ℓ (ReaderTateB.cl f₀ (AlgebraicClosure k₀) ℓ (hℓ₀ c ℓ hℓ) x) =
+      ReaderTateB.cl f K ℓ hℓ (phi eX x) := by
+  apply Subtype.ext
+  funext n
+  rw [psi_apply, ← UnivClLift.clFam_eq_cl, ← UnivClLift.clFam_eq_cl, phi_apply]
+  exact cl_square ℓ (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (UnivXbarLift.xbarIso c f₀ f eX h K) eX _ _ (UnivXbarLift.xbarIso_fst c f₀ f eX h K) _
+    (fun n => kummer_of_iso (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (UnivXbarLift.xbarIso c f₀ f eX h K) K
+      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) _ (hℓK K ℓ hℓ n)) _ x n
+
+/-- **`psi` intertwines the Galois actions**: `psi (gal₀ (autLow σ) a) = gal σ (psi a)`. -/
+theorem psi_gal (σ : K ≃ₐ[k] K) (a : ReaderTateB.Tl (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) ℓ) :
+    psi c f₀ f eX h K ℓ (ReaderTateB.gal f₀ (AlgebraicClosure k₀) ℓ (UnivAlgClosureLower.autLow c K σ) a) =
+      ReaderTateB.gal f K ℓ σ (psi c f₀ f eX h K ℓ a) := by
+  apply Subtype.ext
+  funext n
+  rw [psi_apply, gal_val, gal_val, ← UnivClLift.galFam_eq_galPi, ← UnivClLift.galFam_eq_galPi, psi_val]
+  exact gal_square ℓ (ReaderTateB.Xbar f₀ (AlgebraicClosure k₀)) (UnivXbarLift.xbarIso c f₀ f eX h K) _ _ (UnivXbarLift.xbarIso_conj c f₀ f eX h K σ) _ n
+
+end
+
+end UnivTateBAssembly
+
+#print axioms UnivTateBAssembly.psi_cl
+#print axioms UnivTateBAssembly.psi_gal
