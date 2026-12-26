@@ -1291,3 +1291,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `XbarLift.lean` (`Closure.UnivXbarLift`): `UnivSpecNat.specComp_naturality`, `schemeSpecIso_naturality`, `specLiftIso_naturality` (copied from run 0427Z), `ring_square`, `eq_snd`, `eq_fst`, `xbarMap`, `isIso_xbarMap`, **`xbarIso`**, `xbarIso_hom_iso`, `xbarIso_fst`, `xbarIso_snd`, `aut_square`, **`xbarIso_conj`**.
 - Bisection: `bisect/B1.lean`, `B1.result` (run 0027Z's A12 kill came from `left_inv`/`right_inv`).
 - Open: `hGmEquiv`; `delta_pull` at every universe; the assembly through `integral_iff`, `rational_iff`.
+
+## O176 TateDivisorsSurface reader B: the assembly of the universe route (run 2026-12-26T0427Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`, section "Status after run 2026-12-26T0427Z".
+- `runs/2026-12-26T0427Z/O/tate/universe/DeltaPull.lean` (`Closure.UnivTateBDeltaPull`): `kummerMap`, **`delta_pull`** (every universe).
+- `Assembly.lean` (`Closure.UnivTateBAssembly`): `hGmEquiv`, `hGmEquiv_apply`, `clFam_pull`, `clFam_comp`, `tlLiftIso`, `tlLiftIso_apply`, `kummer_of_iso`, **`cl_square`**, **`gal_square`**, `gal_val`, **`phi`**, `phi_apply`, **`psi`**, `psi_apply`, `psi_val`, `hℓ₀`, `hℓK`, **`psi_cl`**, **`psi_gal`**.
+- Drafts, NOT compiled: `Transport_draft.lean` (`integral_transport`, `rational_transport`, `psi_gal'`, `integral_lift`, `rational_lift`), `Claims_draft.lean` (`closure_B_integral_univ`, `closure_B_rational_univ`).
+- Bisection: `bisect/V1.lean` (markers; `psi` killed), `T1.lean` (instance terms identical), `T2.lean` (over variables passes), `V2.lean`, `V3.lean` (markers; `integral_transport` killed), `T3.lean` (the identification of reader B's `clZ` with `TateClaimTransport.clZ`: passes with `skipKernelTC`, killed without), `T4.lean` (prints both, not run).
+- Open: the transport (STATE exact next step 2).
