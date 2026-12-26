@@ -1,0 +1,2 @@
+'TateAGm.gmIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGm.muIso' depends on axioms: [propext, Classical.choice, Quot.sound]
