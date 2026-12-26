@@ -191,3 +191,5 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-25T2227Z/O/tate/universe/GmMapLift.lean` | Adjoint transposes through a mate (homEquiv_mate), maps of kernels along a lift from the ambient square (kernel_square), naturality of a dense-subsite section c | UnivGmMapLift |
 | `runs/2026-12-25T2227Z/O/tate/universe/SheafifyLift.lean` | Sheafified presheaves along "change of value universe, then an equivalence onto a site with a dense subsite" | UnivSheafifyLift |
 | `runs/2026-12-26T0027Z/O/tate/universe/ClaimTransport.lean` | Transport of reader B's two Tate claims along isomorphisms of their algebraic data (run 2026-12-26T0027Z) | TateClaimTransport |
+| `runs/2026-12-26T0227Z/O/tate/universe/BId.lean` | UnivTateBId.pullExt_id: a pullback on Ext along an exact functor isomorphic to the identity, with the isomorphism as coefficient maps, is the identity (any abel | UnivTateBId |
+| `runs/2026-12-26T0227Z/O/tate/universe/TlEquiv.lean` | UnivTlLift.subEquiv: a linear equivalence restricted to submodules it maps onto each other, built over variables (instantiate it at concrete objects instead of  | UnivTlLift |
