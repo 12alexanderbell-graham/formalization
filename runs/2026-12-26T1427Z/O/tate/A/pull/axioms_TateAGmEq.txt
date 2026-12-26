@@ -1,0 +1,5 @@
+'TateAGmEq.units_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGmEq.whisker_gmIso_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGmEq.gmEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGmEq.phi_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGmEq.psi_pull' depends on axioms: [propext, Classical.choice, Quot.sound]

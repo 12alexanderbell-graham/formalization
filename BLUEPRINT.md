@@ -1329,10 +1329,11 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Depends on: run 2026-12-26T1027Z's `TateAB.hhB`, `TateAGm.gmIso`, `muIso`, `bFun` and the general `SliceShriek`, `SmallBig`, `ExtTransport`. Used by: a6 (naturality in the scheme) and a7 (transport to reader B's proved claims), next.
 - `runs/2026-12-26T1227Z/O/tate/A/gal/TateAGal.lean` (`Closure.TateAGal`, imports both readings): `xk_left`, `proj_left`, **`galAut_left`** (`(ReaderTateA.galAut f σ).left = ReaderTateB.conj f K σ`).
 
-## O176 TateDivisorsSurface reader A: piece a6, naturality in the scheme reduced to two equations (run 2026-12-26T1427Z)
+## O176 TateDivisorsSurface reader A: piece a6, naturality in the scheme reduced to one equation (run 2026-12-26T1427Z)
 - `runs/2026-12-26T1427Z/O/tate/A/pull/PullNat.lean` (`Closure.PullNat`, general tool, Mathlib only): `unitMap`, **`eq_unit`** (a transport natural for composition on the right is composition with its unit map), **`pull_nat`** (naturality in the object from one equation of unit maps).
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAPull.lean` (`Closure.TateAPull`, imports `Closure.TateANatB`): `unitB`, **`hhB_pull`** (reader A's `pull γ` is reader B's `pullH γ.left (α.app F)` under `hhB`, given `α` and the unit equation).
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAAlpha.lean` (`Closure.TateAAlpha`, imports `Closure.TateAGm`): `Φ`, `qApp`, **`q`** (`V ×_Y Y' ⟶ V`), `isContinuous_Φ`, **`beta`**, **`alpha`**, `alpha_app`, `homEquiv_alpha`.
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAPullB.lean` (`Closure.TateAPullB`, imports both): `UnitEq`, `GmEq`, **`hhB_pull_beta`**, **`mu_compat`**, **`phi_pull`**, **`psi_pull`**.
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAGmSec.lean` (`Closure.TateAGmSec`, imports `Closure.TateAAlpha`): `compat_inv`, **`toSheafify_gmIso_inv`**.
-- Open: `UnitEq` (reader A's transport in degree 0), the rest of `GmEq`, the instances at `proj f K` and `galAut f σ`, then a7.
+- `runs/2026-12-26T1427Z/O/tate/A/pull/TateAGmEq.lean` (`Closure.TateAGmEq`, imports `Closure.TateAPullB`, `Closure.TateAGmSec`): **`units_q`**, `whisker_gmIso_hom`, **`gmEq`** (`TateAPullB.GmEq` for every `γ`), **`phi_pull`**, **`psi_pull`** (given `UnitEq` only).
+- Open: `UnitEq` (reader A's transport in degree 0), the instances at `proj f K` and `galAut f σ`, then a7.

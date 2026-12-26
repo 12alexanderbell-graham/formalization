@@ -6,26 +6,26 @@ Scheduled. No `LOCK` or `EXTERNAL_LOCK` at the start (run 1227Z released `LOCK`)
 **THE RESULT:** the goal in full (PROMPT instruction 10): a working system that lets scientists trust AI-produced science
 without outside verification, demonstrated end to end. This run: parts 2 and 3 (the system on AI science it did not
 produce, OpenAI's release, row O176, TateDivisorsSurface): the second blind reading (reader A) moved from "its maps
-in the sheaf are reader B's" to "its pullback along any morphism of its site is reader B's `pullH`, given two
-equations of sheaf morphisms", the first of which is now half proved.
+in the sheaf are reader B's" to "its pullback along any morphism of its site is reader B's `pullH`, given ONE equation
+of sheaf morphisms" (`UnitEq`; the other one, `GmEq`, is proved).
 
 **What a scientist can now trust without checking, that they could not before:** that for blind reader A's
-pullback in cohomology along ANY morphism `γ : (Y', g') ⟶ (Y, g)` of its big étale site, for every sheaf, degree and
-class, reader A's `pull γ` IS reader B's `pullH γ.left` under the comparison of run 1227Z, as soon as two equations of
-morphisms of sheaves on reader B's site of `Y'` hold (`TateAPullB.UnitEq`, `TateAPullB.GmEq`): **`TateAPullB.phi_pull`**
-(on `Pic`, with reader B's `gmMap`: the map of `picBar`) and **`TateAPullB.psi_pull`** (on `H²(·, μ_{ℓⁿ})`, with reader
-B's `muMap`: the map of `galLevel`), with the comparison `TateAAlpha.alpha γ` built from the projections
-`V ×_Y Y' ⟶ V`. The reduction is a general fact, Mathlib only: **`PullNat.pull_nat`** (a transport of cohomology that
-is natural for composition on the right by every `Ext` class is composition with its unit map, `PullNat.eq_unit`; so
-its naturality in the object is ONE equation between unit maps). Local compile at OpenAI's pin (Mathlib d13f23b7),
-axioms `propext, Classical.choice, Quot.sound` (`O/tate/A/pull/axioms_*.txt`).
+pullback in cohomology along ANY morphism `γ : (Y', g') ⟶ (Y, g)` of its big étale site, reader A's `pull γ` IS reader
+B's `pullH γ.left` under the comparison of run 1227Z, on `Pic` with reader B's `gmMap` (the map of `picBar`,
+**`TateAGmEq.phi_pull`**) and on `H²(·, μ_{ℓⁿ})` with reader B's `muMap` (the map of `galLevel`,
+**`TateAGmEq.psi_pull`**), as soon as ONE equation between maps out of reader B's constant sheaf `ℤ_{Y'}` holds
+(`TateAPullB.UnitEq`). The comparison of transported sheaves is `TateAAlpha.alpha γ`, built from the projections
+`V ×_Y Y' ⟶ V`, and it is proved to be reader B's `gmMap` at `𝔾_m` for every `γ` (**`TateAGmEq.gmEq`**). The reduction
+is a general fact, Mathlib only: **`PullNat.pull_nat`** (a transport of cohomology that is natural for composition on
+the right by every `Ext` class is composition with its unit map, `PullNat.eq_unit`; so its naturality in the object is
+ONE equation between unit maps). Local compile at OpenAI's pin (Mathlib d13f23b7), axioms `propext, Classical.choice,
+Quot.sound` (`O/tate/A/pull/axioms_*.txt`).
 
-**Weakest unchecked step behind it:** the two equations themselves: `UnitEq` (the unit maps of reader A's transport
-in degree 0, i.e. `hhB` on `mk₀ 𝟙`, never computed) and `GmEq` (`alpha γ` at `𝔾_m` against reader B's `gmMap`;
-half done: `TateAGmSec.toSheafify_gmIso_inv` gives `gmIso⁻¹` on sections). No CI compile of this run's modules yet
-(coverage-only 51966490692, running). For the TateDivisorsSurface verdict: those two equations, the instances at
-`proj f K` and `galAut f σ`, the transport a7, the leanchecker shards of reader B's replay 51928445262 (running) and
-the excerpt check (STATE open question 1). Row O176 stays **NOT DONE**.
+**Weakest unchecked step behind it:** `UnitEq` (the unit maps of reader A's transport in degree 0, i.e. `hhB` on
+`mk₀ 𝟙`, never computed). No CI compile of this run's modules yet (coverage-only 51966490692 running; a second
+dispatched after the records commit). For the TateDivisorsSurface verdict: `UnitEq`, the instances at `proj f K` and
+`galAut f σ`, the transport a7, the leanchecker shards of reader B's replay 51928445262 (running) and the excerpt check
+(STATE open question 1). Row O176 stays **NOT DONE**.
 
 ## Environment
 
@@ -74,18 +74,26 @@ identity class (Yoneda for `Ext`), so the whole naturality square reduces to one
    GmPre)`), the first half of `GmEq`. Six compiles of about 25 s (a test file importing the built chain): `change` to
    the whole composite hit maximum recursion; `erw` with `reassoc_of%` and `← Functor.whiskerLeft_comp(_assoc)` step by
    step worked.
+6. **`TateAGmEq.lean`** (`Closure.TateAGmEq`, imports `Closure.TateAPullB`, `Closure.TateAGmSec`): **`units_q`** (reader
+   A's units presheaf along `q` is reader B's `unitsMap`, `rfl` after `ULift`/`Additive`/`Units` extensionality),
+   `whisker_gmIso_hom`, **`gmEq`** (`TateAPullB.GmEq` for every `γ`: through `pull h ⊣ push h`, the sheafification
+   adjunction, `toSheafify_gmIso_inv` at both ends and the naturality of `toSheafify`), **`phi_pull`**, **`psi_pull`**
+   (given `UnitEq` only). Five compiles of about 25 s: `erw` through `toSheafify`'s naturality timed out (`whnf`);
+   a `calc` whose steps are `congrArg` of the naturality square and `rw` with the component equations worked.
 
 ## Manifest and CI dispatched
 
 Line **O-tatediv-a** extended by `Closure.PullNat`, `Closure.TateAPull`, `Closure.TateAAlpha`, `Closure.TateAPullB`
 (comment line above it), coverage-only **51966490692** dispatched at 90faf3f6 (expect `COVERAGE 0/4`, every module
-standard axioms); then by `Closure.TateAGmSec` (second comment line; not in 51966490692). `check_manifest.py` OK.
+standard axioms); then by `Closure.TateAGmSec` and `Closure.TateAGmEq` (second and third comment lines; not in
+51966490692; a second coverage-only run dispatched after the records commit). `check_manifest.py` OK.
 
 ## Measure
 
-Pieces of reader A's route (A_ROUTE.md, a0-a8): a6 from "open" to "reduced to two equations, one half proved":
+Pieces of reader A's route (A_ROUTE.md, a0-a8): a6 from "open" to "reduced to one equation (`UnitEq`)":
 morphisms of reader A's site along which reader A's pullback is proved to be reader B's for all sheaves, degrees and
-classes, conditional on stated equations: 0 → all; unconditional: 0 → 0. General tools +1 (`PullNat`).
+classes, conditional on one stated equation (`GmEq` proved): 0 → all; unconditional: 0 → 0. General tools +1
+(`PullNat`).
 
 ## Annex LIV
 
