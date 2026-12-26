@@ -1,0 +1,4 @@
+'SliceShriek.extFreeYonedaEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceShriek.shriekConstIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceShriek.preservesFiniteLimits_eFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceShriek.extShriekEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
