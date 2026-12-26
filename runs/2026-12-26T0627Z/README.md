@@ -39,8 +39,9 @@ minutes per compile). 8 GB, 2 cores. CI working.
    `UnivTateBConst` 6, `UnivTateBFunctor` 12, `UnivTateBInv` 9, `UnivTateBId` 17, `UnivTateBIsoH` 11, `UnivXbarLift` 16,
    every module 0 non-standard at the pin (and every earlier module), **`COVERAGE 0/2`** (UNIVERSE-SPECIALIZED, 82
    environments merged), as expected; exit 1 is the coverage-only not-closed exit.
-2. **51889934449** (573d53d1) and **51908475208** (d6e90033, run 0427Z's `UnivTateBDeltaPull`, `UnivTateBAssembly`):
-   still running at the end of this run.
+2. **51889934449** (573d53d1), job 160428963343, read at the end of the run: no module with a non-standard axiom,
+   **`COVERAGE 0/2`**, as expected. **51908475208** (d6e90033, run 0427Z's `UnivTateBDeltaPull`, `UnivTateBAssembly`)
+   and this run's **51918669235** (06b0a687): still running at the end of this run.
 
 ## Work (`O/tate/universe/`, tests in `bisect/`, every test imports `Readings.TateB` and at most the new tool)
 
