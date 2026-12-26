@@ -1,2 +1,2 @@
-Run 2026-12-26T0027Z (scheduled), lock taken 00:30Z; Heartbeat 01:46Z. Tate reader B universe route (u4)(a): CI 51853441832 / 51864281862 first, then tlEquiv in its own module. Remove at end.
-Now: final tlEquiv compile (01:46Z)
+Run 2026-12-26T0027Z (scheduled), lock taken 00:30Z; Heartbeat 02:01Z. Tate reader B universe route (u4)(a): CI 51853441832 / 51864281862 first, then tlEquiv in its own module. Remove at end.
+Now: bisect A12 (full structure, no _val/_apply) (02:01Z)
