@@ -1,0 +1,16 @@
+/home/claude/ext/S/Closure/UnivTateBId.lean:79:10: warning: Variable name `V` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _V
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/claude/ext/S/Closure/UnivTateBId.lean:79:12: warning: Variable name `W` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _W
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'UnivTateBId.pullH_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivTateBId.pullH_id_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivTateBId (lean exit 0)
+start 03:11:07 end 03:11:35 peakKB 5390032
