@@ -18,7 +18,7 @@ count until now was `0/2`, UNIVERSE-SPECIALIZED). So OpenAI's statement is no we
 claim, including the universe generality reader B wrote.
 
 **Weakest unchecked step behind it:** CI's compile and coverage count of the three new modules (coverage-only
-**51928150276**, dispatched at 02832e20, expect `COVERAGE 2/2`), and the two-kernel replay of the line (not yet run).
+**51928150276**, dispatched at 02832e20, expect `COVERAGE 2/2`), and the two-kernel replay of the line (**51928445262**, dispatched, not finished).
 For the TateDivisorsSurface verdict: blind reader A (FAITHFUL WITH GAPS, not closed), reader C (FALSE AS STATED, a
 reader defect), and the excerpt check (STATE open question 1). Row O176 stays **NOT DONE**.
 
@@ -61,7 +61,10 @@ run. They check a subset of the modules of 51928150276.
    `bisect/AsmM.lean`: in its first declaration `hGmEquiv`, about 4.7 GB RSS sampled before the kill); with an 8 GB swap
    file it compiled (`compile_assembly_swap.log`, peak swap use about 0.3 GB).
 5. Manifest line O-tatediv-b: `UnivTateBTransport` path to this run's file; `UnivTateBLift`, `UnivTateBClaims` added;
-   `check_manifest.py` OK; coverage-only **51928150276** dispatched.
+   `check_manifest.py` OK; coverage-only **51928150276** dispatched, then the full two-kernel replay **51928445262**.
+6. **Reader A sized** (`O/tate/A_ROUTE.md`): close it from reader B's proved claims by transport along a big-site /
+   small-site comparison; the main piece (`Ext(ℤ[h_U]^sh, F) ≅ Ext(ℤ, F∣_U)`) has its Mathlib tool
+   (`Adjunction.extEquiv` for exact adjoint pairs). Nothing compiled for reader A.
 
 ## Measure
 
