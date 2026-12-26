@@ -1,0 +1,1 @@
+A12 (full structure: toFun, invFun, left_inv, right_inv, map_add' by coe_add, map_smul' by coe_smul; no _val/_apply theorems): KILLED, lean exit 137, peak 5.8 GB, 01:52-02:00Z. So the second cause is among left_inv, right_inv, map_add', map_smul'.

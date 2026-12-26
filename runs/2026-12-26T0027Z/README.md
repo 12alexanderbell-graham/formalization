@@ -47,6 +47,8 @@ minutes, 5.6 GB peak). 8 GB, 2 cores. CI working.
    UNIVERSE-SPECIALIZED), as expected; exit 1 is the coverage-only not-closed exit.
 2. Coverage-only **51864281862** (5448c1a5, run 2227Z's four modules), job 160346498682: still running at the end of
    this run.
+3. Coverage-only **51879552691** dispatched at 46dc770f (O-tatediv-b with `UnivTlLift`, `TateClaimTransport`,
+   `UnivClLift`): expect every module standard axioms, `COVERAGE 0/2`.
 
 ## Work (`O/tate/universe/`)
 
@@ -58,8 +60,9 @@ minutes, 5.6 GB peak). 8 GB, 2 cores. CI working.
    replaced by `sorry` it passes the kernel; with `(mem_tl_iff a.1).1 a.2` (the same statement, elaborated in
    `Closure.UnivTlLift`) it is killed; with the membership proved in this module (`mem_lift`: `show` to reader B's
    carrier, `hMu_trans`) it passes (A10). The full version with `mem_lift` was killed again (7.5 minutes, 5.8 GB peak
-   before the kill), so a second field also trips the kernel; A11 (`invFun` added to A10) was compiling at the end of
-   the run (result in `bisect/A11.result` if it finished before the final commit). Variant files: `bisect/`. The two printed statements agree up to `pp`'s elision of deep subterms, so the
+   before the kill), so a second field also trips the kernel. A11 (`invFun` by `mem_tl_symm` added to A10) passes; A12
+   (every field real, without `tlEquiv_val`/`tlEquiv_apply`) is killed: **the second cause is among `left_inv`,
+   `right_inv`, `map_add'`, `map_smul'`** (`bisect/A11.result`, `A12.result`). Variant files: `bisect/`. The two printed statements agree up to `pp`'s elision of deep subterms, so the
    difference is inside those (not located). Adding TlLift's local instances did not help.
    Variants: A (all fields `sorry`, membership by `mem_tl_iff`) killed; A0 (`mem_tl_symm` alone) OK; A1 (instance
    synthesis on `Tl`) OK; A2 (A with `skipKernelTC`) OK; A5 (explicit types printed: `Submodule.addCommMonoid`,

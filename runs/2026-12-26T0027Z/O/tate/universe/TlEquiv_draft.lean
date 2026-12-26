@@ -1,7 +1,7 @@
 -- DRAFT, NOT COMPILED (run 2026-12-26T0027Z): as module `Closure.UnivTlEquiv` this file was killed for memory
 -- (kernel). Bisection in `bisect/` (README of the run): `mem_tl_symm` alone, and `tlEquiv` with `toFun` by `mem_lift`
--- and every other field `sorry` (A10), pass the kernel; this full version does not. Next: A11 (`invFun` added),
--- then the remaining fields one at a time.
+-- and every other field `sorry` (A10), pass the kernel; A11 (`invFun` added) passes; A12 (every field real, no
+-- theorems after) is killed. Next: add `left_inv`, `right_inv`, `map_add'`, `map_smul'` to A11 one at a time.
 import Closure.UnivTlLift
 
 /-!
