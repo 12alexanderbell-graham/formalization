@@ -1,0 +1,6 @@
+'SmallBig.isContinuous_restrictedTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBig.etale_isContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBig.etale_isCocontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBig.hSmallBig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBig.extConstIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBig.lan_preservesFiniteLimits_of_flat'' depends on axioms: [propext, Classical.choice, Quot.sound]
