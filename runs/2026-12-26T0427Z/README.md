@@ -39,6 +39,8 @@ locally first, about 30 minutes. 8 GB, 2 cores. CI working.
    `UnivClLift` 6, 0 non-standard (and every earlier module), COMPARE OK, **`COVERAGE 0/2`** (UNIVERSE-SPECIALIZED,
    75 environments merged), as expected; exit 1 is the coverage-only not-closed exit.
 2. **51889934449**, **51890965103** (run 0227Z's modules): still running at the end of this run.
+3. Coverage-only **51908475208** dispatched at d6e90033 (adds `UnivTateBDeltaPull`, `UnivTateBAssembly`). Expect every
+   module standard axioms, `COVERAGE 0/2`.
 
 ## Work (`O/tate/universe/`)
 
@@ -81,3 +83,6 @@ line to a file after each declaration; a killed compile prints nothing); a compo
 objects is built over variable objects and instantiated; a definitional identification across modules (reader B's
 `clZ` against a general `clZ`) can be a kernel memory kill even over variables: test it alone in a module importing
 only the two definitions' modules. Oldest note to `PROMPT_NOTES.md`.
+
+`bisect/T4.lean` (run at the end, output `bisect/T4_out.txt`, not yet read): reader B's `clZ` body and the general
+`TateClaimTransport.clZ (ReaderTateB.cl …)` with `pp.explicit`, for the next run to diff (STATE exact next step 2(a)).

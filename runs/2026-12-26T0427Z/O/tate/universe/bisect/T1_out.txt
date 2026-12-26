@@ -1,0 +1,1819 @@
+@UnivTlLift.tlEquiv.{u, 0} Y₀ ℓ
+  inst✝ : @LinearEquiv.{0, 0, 1, u + 1} (@PadicInt ℓ inst✝) (@PadicInt ℓ inst✝)
+  (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@RingHom.id.{0} (@PadicInt ℓ inst✝)
+    (@Semiring.toNonAssocSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))))
+  (@RingHom.id.{0} (@PadicInt ℓ inst✝)
+    (@Semiring.toNonAssocSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))))
+  ⋯ ⋯ (↥(@ReaderTateB.Tl.{0} Y₀ ℓ inst✝))
+  (↥(@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+  (@Submodule.addCommMonoid.{0, 1} (@PadicInt ℓ inst✝) ((n : Nat) → ReaderTateB.H2.{0} Y₀ ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, 1} Nat (ReaderTateB.H2.{0} Y₀ ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid.{1} (ReaderTateB.H2.{0} Y₀ ℓ i)
+        (@Ext.instAddCommGroup.{1, 1, 2}
+          (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+            (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+          (@ObjectProperty.FullSubcategory.category.{1, 2}
+            (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+              (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+              AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+              (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+              AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+          (@sheafIsAbelian.{1, 2, 1, 1} (ReaderTateB.Et.{0} Y₀)
+            (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+            AddCommGrpCat.instCategory.{1} AddCommGrpCat.instAbelian.{1} (ReaderTateB.J.{0} Y₀) ⋯)
+          ⋯
+          (@Functor.obj.{1, 1, 2, 2} AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1}
+            (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+              (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@ObjectProperty.FullSubcategory.category.{1, 2}
+              (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+            (@constantSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} ⋯)
+            (@AddCommGrpCat.of.{1} (ULift.{1, 0} Int) (@ULift.addCommGroup.{0, 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{0} Y₀
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, 1, 0} Nat (ReaderTateB.H2.{0} Y₀ ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{1} (ReaderTateB.H2.{0} Y₀ ℓ i)
+          (@Ext.instAddCommGroup.{1, 1, 2}
+            (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+              (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@ObjectProperty.FullSubcategory.category.{1, 2}
+              (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+            (@sheafIsAbelian.{1, 2, 1, 1} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} AddCommGrpCat.instAbelian.{1} (ReaderTateB.J.{0} Y₀) ⋯)
+            ⋯
+            (@Functor.obj.{1, 1, 2, 2} AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1}
+              (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+                (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@ObjectProperty.FullSubcategory.category.{1, 2}
+                (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                  (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                    (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                  AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+                (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                  (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                    (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                  AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+                (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                  AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+              (@constantSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} ⋯)
+              (@AddCommGrpCat.of.{1} (ULift.{1, 0} Int) (@ULift.addCommGroup.{0, 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{0} Y₀
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{0} Y₀ ℓ inst✝))
+    (@ReaderTateB.Tl.{0} Y₀ ℓ inst✝))
+  (@Submodule.addCommMonoid.{0, u + 1} (@PadicInt ℓ inst✝)
+    ((n : Nat) →
+      ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1}
+        (ReaderTateB.H2.{u}
+          (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+            schemeLift.{u, 0} Y₀)
+          ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1}
+          (ReaderTateB.H2.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale)
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                  (ReaderTateB.J.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ inst✝))
+    (@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+  (@Submodule.module.{0, 1} (@PadicInt ℓ inst✝) ((n : Nat) → ReaderTateB.H2.{0} Y₀ ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, 1} Nat (ReaderTateB.H2.{0} Y₀ ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid.{1} (ReaderTateB.H2.{0} Y₀ ℓ i)
+        (@Ext.instAddCommGroup.{1, 1, 2}
+          (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+            (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+          (@ObjectProperty.FullSubcategory.category.{1, 2}
+            (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+              (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+              AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+              (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+              AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+          (@sheafIsAbelian.{1, 2, 1, 1} (ReaderTateB.Et.{0} Y₀)
+            (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+            AddCommGrpCat.instCategory.{1} AddCommGrpCat.instAbelian.{1} (ReaderTateB.J.{0} Y₀) ⋯)
+          ⋯
+          (@Functor.obj.{1, 1, 2, 2} AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1}
+            (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+              (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@ObjectProperty.FullSubcategory.category.{1, 2}
+              (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+            (@constantSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} ⋯)
+            (@AddCommGrpCat.of.{1} (ULift.{1, 0} Int) (@ULift.addCommGroup.{0, 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{0} Y₀
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, 1, 0} Nat (ReaderTateB.H2.{0} Y₀ ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{1} (ReaderTateB.H2.{0} Y₀ ℓ i)
+          (@Ext.instAddCommGroup.{1, 1, 2}
+            (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+              (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+            (@ObjectProperty.FullSubcategory.category.{1, 2}
+              (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+            (@sheafIsAbelian.{1, 2, 1, 1} (ReaderTateB.Et.{0} Y₀)
+              (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+              AddCommGrpCat.instCategory.{1} AddCommGrpCat.instAbelian.{1} (ReaderTateB.J.{0} Y₀) ⋯)
+            ⋯
+            (@Functor.obj.{1, 1, 2, 2} AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1}
+              (@Sheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀) (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale)
+                (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+              (@ObjectProperty.FullSubcategory.category.{1, 2}
+                (@CategoryTheory.Functor.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                  (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                    (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                  AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+                (@Functor.category.{1, 1, 1, 2} (Opposite.{2} (ReaderTateB.Et.{0} Y₀))
+                  (@Category.opposite.{1, 1} (ReaderTateB.Et.{0} Y₀)
+                    (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale))
+                  AddCommGrpCat.{1} AddCommGrpCat.instCategory.{1})
+                (@Presheaf.IsSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                  (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) AddCommGrpCat.{1}
+                  AddCommGrpCat.instCategory.{1} (ReaderTateB.J.{0} Y₀)))
+              (@constantSheaf.{1, 1, 1, 2} (ReaderTateB.Et.{0} Y₀)
+                (@ULiftHom.category.{0, 1, 1} Y₀.Etale Y₀.instCategoryEtale) (ReaderTateB.J.{0} Y₀) AddCommGrpCat.{1}
+                AddCommGrpCat.instCategory.{1} ⋯)
+              (@AddCommGrpCat.of.{1} (ULift.{1, 0} Int) (@ULift.addCommGroup.{0, 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{0} Y₀
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{0} Y₀ ℓ inst✝))
+    (@ReaderTateB.Tl.{0} Y₀ ℓ inst✝))
+  (@Submodule.module.{0, u + 1} (@PadicInt ℓ inst✝)
+    ((n : Nat) →
+      ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1}
+        (ReaderTateB.H2.{u}
+          (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+            schemeLift.{u, 0} Y₀)
+          ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1}
+          (ReaderTateB.H2.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale)
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                  (ReaderTateB.J.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ inst✝))
+    (@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+@UnivTateBIsoH.tlIso.{u} Y
+  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u} schemeLift.{u, 0}
+    Y₀)
+  e ℓ
+  inst✝ : @LinearEquiv.{0, 0, u + 1, u + 1} (@PadicInt ℓ inst✝) (@PadicInt ℓ inst✝)
+  (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@RingHom.id.{0} (@PadicInt ℓ inst✝)
+    (@Semiring.toNonAssocSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))))
+  (@RingHom.id.{0} (@PadicInt ℓ inst✝)
+    (@Semiring.toNonAssocSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))))
+  ⋯ ⋯
+  (↥(@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+  (↥(@ReaderTateB.Tl.{u} Y ℓ inst✝))
+  (@Submodule.addCommMonoid.{0, u + 1} (@PadicInt ℓ inst✝)
+    ((n : Nat) →
+      ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1}
+        (ReaderTateB.H2.{u}
+          (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+            schemeLift.{u, 0} Y₀)
+          ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1}
+          (ReaderTateB.H2.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale)
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                  (ReaderTateB.J.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ inst✝))
+    (@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+  (@Submodule.addCommMonoid.{0, u + 1} (@PadicInt ℓ inst✝) ((n : Nat) → ReaderTateB.H2.{u} Y ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat (ReaderTateB.H2.{u} Y ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1} (ReaderTateB.H2.{u} Y ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+            (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+              (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+              (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+              AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+            (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+            AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1} (ReaderTateB.J.{u} Y) ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u} Y
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat (ReaderTateB.H2.{u} Y ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1} (ReaderTateB.H2.{u} Y ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+              AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1} (ReaderTateB.J.{u} Y) ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                  (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                    (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                  (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                    (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                  AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u} Y
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u} Y ℓ inst✝))
+    (@ReaderTateB.Tl.{u} Y ℓ inst✝))
+  (@Submodule.module.{0, u + 1} (@PadicInt ℓ inst✝)
+    ((n : Nat) →
+      ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1}
+        (ReaderTateB.H2.{u}
+          (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+            schemeLift.{u, 0} Y₀)
+          ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+              (Opposite.{u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀)))
+              (@Category.opposite.{u + 1, u + 1}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+            (ReaderTateB.Et.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            (@ULiftHom.category.{u, u + 1, u + 1}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).Etale
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀).instCategoryEtale)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+            (ReaderTateB.J.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀))
+            ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat
+      (ReaderTateB.H2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ)
+      (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1}
+          (ReaderTateB.H2.{u}
+            (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+              schemeLift.{u, 0} Y₀)
+            ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                (Opposite.{u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀)))
+                (@Category.opposite.{u + 1, u + 1}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1}
+              (ReaderTateB.Et.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              (@ULiftHom.category.{u, u + 1, u + 1}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).Etale
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀).instCategoryEtale)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1}
+              (ReaderTateB.J.{u}
+                (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                  schemeLift.{u, 0} Y₀))
+              ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2}
+                  (Opposite.{u + 2}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀)))
+                  (@Category.opposite.{u + 1, u + 1}
+                    (ReaderTateB.Et.{u}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                        Scheme.instCategory.{u} schemeLift.{u, 0} Y₀))
+                    (@ULiftHom.category.{u, u + 1, u + 1}
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).Etale
+                      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u}
+                          Scheme.instCategory.{u} schemeLift.{u, 0} Y₀).instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2}
+                  (ReaderTateB.Et.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))
+                  (@ULiftHom.category.{u, u + 1, u + 1}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).Etale
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                        schemeLift.{u, 0} Y₀).instCategoryEtale)
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+                  (ReaderTateB.J.{u}
+                    (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀))))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2}
+                (ReaderTateB.Et.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                (@ULiftHom.category.{u, u + 1, u + 1}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).Etale
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                      schemeLift.{u, 0} Y₀).instCategoryEtale)
+                (ReaderTateB.J.{u}
+                  (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                    schemeLift.{u, 0} Y₀))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u}
+              (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+                schemeLift.{u, 0} Y₀)
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u}
+        (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+          schemeLift.{u, 0} Y₀)
+        ℓ inst✝))
+    (@ReaderTateB.Tl.{u}
+      (@Functor.obj.{0, u, 1, u + 1} Scheme.{0} Scheme.instCategory.{0} Scheme.{u} Scheme.instCategory.{u}
+        schemeLift.{u, 0} Y₀)
+      ℓ inst✝))
+  (@Submodule.module.{0, u + 1} (@PadicInt ℓ inst✝) ((n : Nat) → ReaderTateB.H2.{u} Y ℓ n)
+    (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid.{0, u + 1} Nat (ReaderTateB.H2.{u} Y ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid.{u + 1} (ReaderTateB.H2.{u} Y ℓ i)
+        (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+          (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+            (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+            AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+          (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+            (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+              (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+              (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+              AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+          (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+            (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+            AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1} (ReaderTateB.J.{u} Y) ⋯)
+          ⋯
+          (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+            (@constantSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+            (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+              (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+          (ReaderTateB.mu.{u} Y
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module.{0, u + 1, 0} Nat (ReaderTateB.H2.{u} Y ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring.{0} (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring.{0} (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid.{u + 1} (ReaderTateB.H2.{u} Y ℓ i)
+          (@Ext.instAddCommGroup.{u + 1, u + 1, u + 2}
+            (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+              AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+            (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+              (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+            (@sheafIsAbelian.{u + 1, u + 2, u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+              (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+              AddCommGrpCat.instCategory.{u + 1} AddCommGrpCat.instAbelian.{u + 1} (ReaderTateB.J.{u} Y) ⋯)
+            ⋯
+            (@Functor.obj.{u + 1, u + 1, u + 2, u + 2} AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1}
+              (@Sheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+              (@ObjectProperty.FullSubcategory.category.{u + 1, u + 2}
+                (@CategoryTheory.Functor.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                  (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                    (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Functor.category.{u + 1, u + 1, u + 1, u + 2} (Opposite.{u + 2} (ReaderTateB.Et.{u} Y))
+                  (@Category.opposite.{u + 1, u + 1} (ReaderTateB.Et.{u} Y)
+                    (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale))
+                  AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1})
+                (@Presheaf.IsSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                  (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) AddCommGrpCat.{u + 1}
+                  AddCommGrpCat.instCategory.{u + 1} (ReaderTateB.J.{u} Y)))
+              (@constantSheaf.{u + 1, u + 1, u + 1, u + 2} (ReaderTateB.Et.{u} Y)
+                (@ULiftHom.category.{u, u + 1, u + 1} Y.Etale Y.instCategoryEtale) (ReaderTateB.J.{u} Y)
+                AddCommGrpCat.{u + 1} AddCommGrpCat.instCategory.{u + 1} ⋯)
+              (@AddCommGrpCat.of.{u + 1} (ULift.{u + 1, 0} Int)
+                (@ULift.addCommGroup.{0, u + 1} Int Int.instAddCommGroup)))
+            (ReaderTateB.mu.{u} Y
+              (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2.{u} Y ℓ inst✝))
+    (@ReaderTateB.Tl.{u} Y ℓ inst✝))
+OK Closure.T1 (lean exit 0)

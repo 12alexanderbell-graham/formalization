@@ -1,0 +1,1959 @@
+def ReaderTateB.clZ.{u} : {k : Type u} →
+  [inst : Field k] →
+    {X : Scheme} →
+      (f :
+          @Quiver.Hom Scheme (@ReflQuiver.toQuiver Scheme (@catToReflQuiver Scheme Scheme.instCategory)) X
+            (Spec (@CommRingCat.of k (@Field.toCommRing k inst)))) →
+        (K : Type u) →
+          [inst_1 : Field K] →
+            [inst_2 :
+                @Algebra k K (@Semifield.toCommSemiring k (@Field.toSemifield k inst))
+                  (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst_1)))] →
+              (ℓ : Nat) →
+                [inst_3 : Fact (Nat.Prime ℓ)] →
+                  @Ne k
+                      (@Nat.cast k
+                        (@AddMonoidWithOne.toNatCast k
+                          (@AddGroupWithOne.toAddMonoidWithOne k
+                            (@Ring.toAddGroupWithOne k (@DivisionRing.toRing k (@Field.toDivisionRing k inst)))))
+                        ℓ)
+                      (@OfNat.ofNat k (nat_lit 0)
+                        (@Zero.toOfNat0 k
+                          (@MulZeroClass.toZero k
+                            (@instMulZeroClassOfSemiring k
+                              (@CommSemiring.toSemiring k
+                                (@Semifield.toCommSemiring k (@Field.toSemifield k inst))))))) →
+                    @LinearMap (@PadicInt ℓ inst_3) (@PadicInt ℓ inst_3)
+                      (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                        (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                      (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                        (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                      (@RingHom.id (@PadicInt ℓ inst_3)
+                        (@Semiring.toNonAssocSemiring (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))))
+                      (@TensorProduct Int Int.instCommSemiring (@PadicInt ℓ inst_3) (ReaderTateB.Pic X)
+                        (@Semiring.toAddCommMonoid (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        (@AddCommGroup.toIntModule (@PadicInt ℓ inst_3)
+                          (@Ring.toAddCommGroup (@PadicInt ℓ inst_3)
+                            (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+                      (@TensorProduct.addCommMonoid Int Int.instCommSemiring (@PadicInt ℓ inst_3) (ReaderTateB.Pic X)
+                        (@Semiring.toAddCommMonoid (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        (@AddCommGroup.toIntModule (@PadicInt ℓ inst_3)
+                          (@Ring.toAddCommGroup (@PadicInt ℓ inst_3)
+                            (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                      (@Submodule.addCommMonoid (@PadicInt ℓ inst_3)
+                        ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+                        (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                          (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                        (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ)
+                          fun i =>
+                          @AddCommGroup.toAddCommMonoid
+                            (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+                            (@Abelian.Ext.instAddCommGroup
+                              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor
+                                  (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category
+                                  (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                              (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                              ⋯
+                              (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory)
+                                (@ObjectProperty.FullSubcategory.category
+                                  (@CategoryTheory.Functor
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Functor.category
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    AddCommGrpCat AddCommGrpCat.instCategory
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory ⋯)
+                                (@AddCommGrpCat.of (ULift.{u + 1, 0} Int)
+                                  (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                              (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                                (@HPow.hPow Nat Nat Nat
+                                  (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ)
+                          (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                          (fun i =>
+                            @AddCommGroup.toAddCommMonoid
+                              (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+                              (@Abelian.Ext.instAddCommGroup
+                                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory)
+                                (@ObjectProperty.FullSubcategory.category
+                                  (@CategoryTheory.Functor
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Functor.category
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    AddCommGrpCat AddCommGrpCat.instCategory
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                                ⋯
+                                (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                                  (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                    AddCommGrpCat.instCategory)
+                                  (@ObjectProperty.FullSubcategory.category
+                                    (@CategoryTheory.Functor
+                                      (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                      (@Category.opposite
+                                        (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                      AddCommGrpCat AddCommGrpCat.instCategory)
+                                    (@Functor.category
+                                      (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                      (@Category.opposite
+                                        (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                      AddCommGrpCat AddCommGrpCat.instCategory)
+                                    (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                      AddCommGrpCat AddCommGrpCat.instCategory
+                                      (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                  (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                    AddCommGrpCat.instCategory ⋯)
+                                  (@AddCommGrpCat.of (ULift.{u + 1, 0} Int)
+                                    (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                                (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                                  (@HPow.hPow Nat Nat Nat
+                                    (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+                        (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+                      (@TensorProduct.leftModule Int (@PadicInt ℓ inst_3) Int.instCommSemiring
+                        (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                          (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                        (@PadicInt ℓ inst_3) (ReaderTateB.Pic X)
+                        (@Semiring.toAddCommMonoid (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        (@Semiring.toModule (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toIntModule (@PadicInt ℓ inst_3)
+                          (@Ring.toAddCommGroup (@PadicInt ℓ inst_3)
+                            (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))))
+                        (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+                          (@Abelian.Ext.instAddCommGroup
+                            (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                            (@ObjectProperty.FullSubcategory.category
+                              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Functor.category (Opposite (ReaderTateB.Et X))
+                                (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                            (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+                            ⋯
+                            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                              (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category (Opposite (ReaderTateB.Et X))
+                                  (@Category.opposite (ReaderTateB.Et X)
+                                    (@ULiftHom.category X.Etale X.instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J X)))
+                              (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)
+                                (ReaderTateB.J X) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+                              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                            (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                        ⋯)
+                      (@Submodule.module (@PadicInt ℓ inst_3)
+                        ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+                        (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                          (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                        (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ)
+                          fun i =>
+                          @AddCommGroup.toAddCommMonoid
+                            (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+                            (@Abelian.Ext.instAddCommGroup
+                              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                AddCommGrpCat.instCategory)
+                              (@ObjectProperty.FullSubcategory.category
+                                (@CategoryTheory.Functor
+                                  (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Functor.category
+                                  (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                  AddCommGrpCat AddCommGrpCat.instCategory)
+                                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                              (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                              ⋯
+                              (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory)
+                                (@ObjectProperty.FullSubcategory.category
+                                  (@CategoryTheory.Functor
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Functor.category
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    AddCommGrpCat AddCommGrpCat.instCategory
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory ⋯)
+                                (@AddCommGrpCat.of (ULift.{u + 1, 0} Int)
+                                  (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                              (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                                (@HPow.hPow Nat Nat Nat
+                                  (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+                              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                        (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ)
+                          (@PadicInt ℓ inst_3)
+                          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+                            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+                          (fun i =>
+                            @AddCommGroup.toAddCommMonoid
+                              (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+                              (@Abelian.Ext.instAddCommGroup
+                                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                  AddCommGrpCat.instCategory)
+                                (@ObjectProperty.FullSubcategory.category
+                                  (@CategoryTheory.Functor
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Functor.category
+                                    (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                    AddCommGrpCat AddCommGrpCat.instCategory)
+                                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    AddCommGrpCat AddCommGrpCat.instCategory
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                  AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                                ⋯
+                                (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                                  (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                    AddCommGrpCat.instCategory)
+                                  (@ObjectProperty.FullSubcategory.category
+                                    (@CategoryTheory.Functor
+                                      (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                      (@Category.opposite
+                                        (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                      AddCommGrpCat AddCommGrpCat.instCategory)
+                                    (@Functor.category
+                                      (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                                      (@Category.opposite
+                                        (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                                      AddCommGrpCat AddCommGrpCat.instCategory)
+                                    (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                      AddCommGrpCat AddCommGrpCat.instCategory
+                                      (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                                  (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                                    AddCommGrpCat.instCategory ⋯)
+                                  (@AddCommGrpCat.of (ULift.{u + 1, 0} Int)
+                                    (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                                (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                                  (@HPow.hPow Nat Nat Nat
+                                    (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+                                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                          (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+                        (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3)) :=
+fun {k} [inst : Field k] {X} f K [inst_1 : Field K]
+    [inst_2 :
+      @Algebra k K (@Semifield.toCommSemiring k (@Field.toSemifield k inst))
+        (@CommSemiring.toSemiring K (@Semifield.toCommSemiring K (@Field.toSemifield K inst_1)))]
+    ℓ [inst_3 : Fact (Nat.Prime ℓ)] hℓ =>
+  @LinearMap.liftBaseChange Int (ReaderTateB.Pic X)
+    (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3)) (@PadicInt ℓ inst_3)
+    Int.instCommSemiring (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))
+    (@Ring.toIntAlgebra (@PadicInt ℓ inst_3) (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+    (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@Submodule.addCommMonoid (@PadicInt ℓ inst_3)
+      ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+      (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) fun i =>
+        @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+          (@Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory
+                ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) (@PadicInt ℓ inst_3)
+        (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+          (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+        (fun i =>
+          @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+            (@Abelian.Ext.instAddCommGroup
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+              ⋯
+              (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory)
+                (@ObjectProperty.FullSubcategory.category
+                  (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    AddCommGrpCat AddCommGrpCat.instCategory
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory ⋯)
+                (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+              (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+      (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+    (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@AddCommGroup.toIntModule (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+      (@Submodule.addCommGroup (@PadicInt ℓ inst_3)
+        ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+        (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))
+        (@Pi.addCommGroup Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) fun i =>
+          @Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory
+                ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) (@PadicInt ℓ inst_3)
+          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+          (fun i =>
+            @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+              (@Abelian.Ext.instAddCommGroup
+                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory)
+                (@ObjectProperty.FullSubcategory.category
+                  (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    AddCommGrpCat AddCommGrpCat.instCategory
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                ⋯
+                (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                  (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                    AddCommGrpCat.instCategory)
+                  (@ObjectProperty.FullSubcategory.category
+                    (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                      (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                      AddCommGrpCat AddCommGrpCat.instCategory)
+                    (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                      (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                      AddCommGrpCat AddCommGrpCat.instCategory)
+                    (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                      AddCommGrpCat AddCommGrpCat.instCategory
+                      (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                  (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                    AddCommGrpCat.instCategory ⋯)
+                  (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                  (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ
+                    i))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+        (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3)))
+    (@Submodule.module (@PadicInt ℓ inst_3)
+      ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+      (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) fun i =>
+        @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+          (@Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory
+                ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) (@PadicInt ℓ inst_3)
+        (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+          (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+        (fun i =>
+          @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+            (@Abelian.Ext.instAddCommGroup
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+              ⋯
+              (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory)
+                (@ObjectProperty.FullSubcategory.category
+                  (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    AddCommGrpCat AddCommGrpCat.instCategory
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory ⋯)
+                (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+              (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+      (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+    ⋯
+    (@AddMonoidHom.toIntLinearMap (ReaderTateB.Pic X)
+      (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@Submodule.addCommGroup (@PadicInt ℓ inst_3)
+        ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ n)
+        (@CommRing.toRing (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3))
+        (@Pi.addCommGroup Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) fun i =>
+          @Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                  (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat AddCommGrpCat.instCategory
+                ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ) (@PadicInt ℓ inst_3)
+          (@CommSemiring.toSemiring (@PadicInt ℓ inst_3)
+            (@CommRing.toCommSemiring (@PadicInt ℓ inst_3) (@PadicInt.instCommRing ℓ inst_3)))
+          (fun i =>
+            @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ i)
+              (@Abelian.Ext.instAddCommGroup
+                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                  AddCommGrpCat.instCategory)
+                (@ObjectProperty.FullSubcategory.category
+                  (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    AddCommGrpCat AddCommGrpCat.instCategory
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                    (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) ⋯)
+                ⋯
+                (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                  (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                    AddCommGrpCat.instCategory)
+                  (@ObjectProperty.FullSubcategory.category
+                    (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                      (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                      AddCommGrpCat AddCommGrpCat.instCategory)
+                    (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)))
+                      (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                        (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                          (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale))
+                      AddCommGrpCat AddCommGrpCat.instCategory)
+                    (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                        (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                      AddCommGrpCat AddCommGrpCat.instCategory
+                      (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))))
+                  (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst X f K inst_1 inst_2))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).Etale
+                      (@ReaderTateB.Xbar k inst X f K inst_1 inst_2).instCategoryEtale)
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)) AddCommGrpCat
+                    AddCommGrpCat.instCategory ⋯)
+                  (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+                (ReaderTateB.mu (@ReaderTateB.Xbar k inst X f K inst_1 inst_2)
+                  (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ
+                    i))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+        (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst X f K inst_1 inst_2) ℓ inst_3))
+      (@ReaderTateB.cl k inst X f K inst_1 inst_2 ℓ inst_3 hℓ))
+@TateClaimTransport.clZ (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝) (ReaderTateB.Pic X)
+  (@Abelian.Ext.instAddCommGroup
+    (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+      AddCommGrpCat.instCategory)
+    (@ObjectProperty.FullSubcategory.category
+      (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+        (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+        AddCommGrpCat.instCategory)
+      (@Functor.category (Opposite (ReaderTateB.Et X))
+        (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+        AddCommGrpCat.instCategory)
+      (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+        AddCommGrpCat.instCategory (ReaderTateB.J X)))
+    (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+      AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+    ⋯
+    (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+      (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+        AddCommGrpCat.instCategory)
+      (@ObjectProperty.FullSubcategory.category
+        (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+          (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@Functor.category (Opposite (ReaderTateB.Et X))
+          (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory (ReaderTateB.J X)))
+      (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+        AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+      (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+    (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+  (@Submodule.addCommGroup (@PadicInt ℓ inst✝)
+    ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ n)
+    (@CommRing.toRing (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))
+    (@Pi.addCommGroup Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) fun i =>
+      @Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+          (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+            (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+          (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+            (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+            AddCommGrpCat AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+            (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+            AddCommGrpCat AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            AddCommGrpCat AddCommGrpCat.instCategory (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+        (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+          (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+            (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+          AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+          (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+          (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+    (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+          (@Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+    (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+  (@Submodule.module (@PadicInt ℓ inst✝)
+    ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ n)
+    (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+        (@Abelian.Ext.instAddCommGroup
+          (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+          (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+          ⋯
+          (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory
+              ⋯)
+            (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+          (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+            (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+          (@Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+    (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+  (@ReaderTateB.cl k inst✝³ X f K inst✝² inst✝¹ ℓ inst✝
+    hℓ) : @LinearMap (@PadicInt ℓ inst✝) (@PadicInt ℓ inst✝)
+  (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+    (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+  (@RingHom.id (@PadicInt ℓ inst✝)
+    (@Semiring.toNonAssocSemiring (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))))
+  (@TensorProduct Int Int.instCommSemiring (@PadicInt ℓ inst✝) (ReaderTateB.Pic X)
+    (@Semiring.toAddCommMonoid (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@AddCommGroup.toIntModule (@PadicInt ℓ inst✝)
+      (@Ring.toAddCommGroup (@PadicInt ℓ inst✝)
+        (@CommRing.toRing (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+  (@TensorProduct.addCommMonoid Int Int.instCommSemiring (@PadicInt ℓ inst✝) (ReaderTateB.Pic X)
+    (@Semiring.toAddCommMonoid (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@AddCommGroup.toIntModule (@PadicInt ℓ inst✝)
+      (@Ring.toAddCommGroup (@PadicInt ℓ inst✝)
+        (@CommRing.toRing (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+  (@AddCommGroup.toAddCommMonoid (↥(@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+    (@Submodule.addCommGroup (@PadicInt ℓ inst✝)
+      ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ n)
+      (@CommRing.toRing (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))
+      (@Pi.addCommGroup Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) fun i =>
+        @Abelian.Ext.instAddCommGroup
+          (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+          (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+          ⋯
+          (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory
+              ⋯)
+            (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+          (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+            (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) (@PadicInt ℓ inst✝)
+        (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+          (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+        (fun i =>
+          @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+            (@Abelian.Ext.instAddCommGroup
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+              (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+              ⋯
+              (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+                (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                  AddCommGrpCat.instCategory)
+                (@ObjectProperty.FullSubcategory.category
+                  (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                        (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                    (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                      (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                        (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                    AddCommGrpCat AddCommGrpCat.instCategory)
+                  (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                    AddCommGrpCat AddCommGrpCat.instCategory
+                    (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+                (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                  AddCommGrpCat.instCategory ⋯)
+                (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+              (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+      (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝)))
+  (@TensorProduct.leftModule Int (@PadicInt ℓ inst✝) Int.instCommSemiring
+    (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@PadicInt ℓ inst✝) (ReaderTateB.Pic X)
+    (@Semiring.toAddCommMonoid (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toAddCommMonoid (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (@Semiring.toModule (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toIntModule (@PadicInt ℓ inst✝)
+      (@Ring.toAddCommGroup (@PadicInt ℓ inst✝)
+        (@CommRing.toRing (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝))))
+    (@AddCommGroup.toIntModule (ReaderTateB.Pic X)
+      (@Abelian.Ext.instAddCommGroup
+        (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+          AddCommGrpCat.instCategory)
+        (@ObjectProperty.FullSubcategory.category
+          (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Functor.category (Opposite (ReaderTateB.Et X))
+            (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+            AddCommGrpCat.instCategory (ReaderTateB.J X)))
+        (@sheafIsAbelian (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+          AddCommGrpCat.instCategory AddCommGrpCat.instAbelian (ReaderTateB.J X) ⋯)
+        ⋯
+        (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+          (@Sheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X) AddCommGrpCat
+            AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et X))
+              (@Category.opposite (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale)) AddCommGrpCat
+              AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) AddCommGrpCat
+              AddCommGrpCat.instCategory (ReaderTateB.J X)))
+          (@constantSheaf (ReaderTateB.Et X) (@ULiftHom.category X.Etale X.instCategoryEtale) (ReaderTateB.J X)
+            AddCommGrpCat AddCommGrpCat.instCategory ⋯)
+          (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+        (ReaderTateB.Gm X) (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    ⋯)
+  (@Submodule.module (@PadicInt ℓ inst✝)
+    ((n : Nat) → ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ n)
+    (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+      (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+    (@Pi.addCommMonoid Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) fun i =>
+      @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+        (@Abelian.Ext.instAddCommGroup
+          (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+          (@ObjectProperty.FullSubcategory.category
+            (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+              (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+              AddCommGrpCat AddCommGrpCat.instCategory)
+            (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+          (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+            (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+              (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+            AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+            (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+          ⋯
+          (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory
+              ⋯)
+            (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+          (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+            (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+    (@Pi.module Nat (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ) (@PadicInt ℓ inst✝)
+      (@CommSemiring.toSemiring (@PadicInt ℓ inst✝)
+        (@CommRing.toCommSemiring (@PadicInt ℓ inst✝) (@PadicInt.instCommRing ℓ inst✝)))
+      (fun i =>
+        @AddCommGroup.toAddCommMonoid (ReaderTateB.H2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ i)
+          (@Abelian.Ext.instAddCommGroup
+            (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat AddCommGrpCat.instCategory)
+            (@ObjectProperty.FullSubcategory.category
+              (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                AddCommGrpCat AddCommGrpCat.instCategory)
+              (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                AddCommGrpCat AddCommGrpCat.instCategory
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+            (@sheafIsAbelian (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+              (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+              AddCommGrpCat AddCommGrpCat.instCategory AddCommGrpCat.instAbelian
+              (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) ⋯)
+            ⋯
+            (@Functor.obj AddCommGrpCat AddCommGrpCat.instCategory
+              (@Sheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory)
+              (@ObjectProperty.FullSubcategory.category
+                (@CategoryTheory.Functor (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Functor.category (Opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)))
+                  (@Category.opposite (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                    (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                      (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale))
+                  AddCommGrpCat AddCommGrpCat.instCategory)
+                (@Presheaf.IsSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                  (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                    (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                  AddCommGrpCat AddCommGrpCat.instCategory
+                  (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))))
+              (@constantSheaf (ReaderTateB.Et (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹))
+                (@ULiftHom.category (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).Etale
+                  (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹).instCategoryEtale)
+                (ReaderTateB.J (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)) AddCommGrpCat
+                AddCommGrpCat.instCategory ⋯)
+              (@AddCommGrpCat.of (ULift.{u + 1, 0} Int) (@ULift.addCommGroup Int Int.instAddCommGroup)))
+            (ReaderTateB.mu (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹)
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) ℓ i))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@ReaderTateB.instModulePadicIntH2 (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+    (@ReaderTateB.Tl (@ReaderTateB.Xbar k inst✝³ X f K inst✝² inst✝¹) ℓ inst✝))
+OK Closure.T4 (lean exit 0)
