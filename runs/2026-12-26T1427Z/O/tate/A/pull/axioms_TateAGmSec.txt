@@ -1,0 +1,2 @@
+'TateAGmSec.compat_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TateAGmSec.toSheafify_gmIso_inv' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,7 +2,7 @@ import Mathlib
 
 /-!
 # Naturality of a transport of cohomology in the object, reduced to one equation of unit maps
-(run 2026-12-26T1427Z; general, Mathlib only)
+(run 2026-12-26T1427Z; general tool, Mathlib only)
 
 Setting: an `Ext` transport `H : Ext X F n → Ext Z (B F) n` that is natural for composition on the right by every
 `Ext` class (`H (x.comp e) = (H x).comp (e.mapExactFunctor B)`, for an exact functor `B`) is determined by ONE

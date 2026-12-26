@@ -200,3 +200,4 @@ Every Lean file under `runs/` whose module docstring says "general tool". **Befo
 | `runs/2026-12-26T1027Z/O/tate/A/small/SmallBig.lean` | The small étale site in the big one: continuity and cocontinuity (run 2026-12-26T1027Z) | SmallBig |
 | `runs/2026-12-26T1227Z/O/tate/A/nat/ExtNat.lean` | `Ext` transports are natural for composition on the right (run 2026-12-26T1227Z) | ExtNat |
 | `runs/2026-12-26T1227Z/O/tate/A/nat/TateANat.lean` | The `Ext` transports of reader A's route are natural for every `Ext` class (run 2026-12-26T1227Z) | TateANat |
+| `runs/2026-12-26T1427Z/O/tate/A/pull/PullNat.lean` | Naturality of a transport of cohomology in the object, reduced to one equation of unit maps | PullNat |
