@@ -22,8 +22,8 @@ ONE equation between unit maps). Local compile at OpenAI's pin (Mathlib d13f23b7
 Quot.sound` (`O/tate/A/pull/axioms_*.txt`).
 
 **Weakest unchecked step behind it:** `UnitEq` (the unit maps of reader A's transport in degree 0, i.e. `hhB` on
-`mk₀ 𝟙`, never computed). No CI compile of this run's modules yet (coverage-only 51966490692 and 51968616646
-running). For the TateDivisorsSurface verdict: `UnitEq`, the instances at `proj f K` and
+`mk₀ 𝟙`, never computed). No CI compile of this run's modules yet (coverage-only 51966490692, 51968616646 and
+51969073781 running; the last holds every module of the line). For the TateDivisorsSurface verdict: `UnitEq`, the instances at `proj f K` and
 `galAut f σ`, the transport a7, the leanchecker shards of reader B's replay 51928445262 (running) and the excerpt check
 (STATE open question 1). Row O176 stays **NOT DONE**.
 
@@ -90,8 +90,8 @@ identity class (Yoneda for `Ext`), so the whole naturality square reduces to one
 Line **O-tatediv-a** extended by `Closure.PullNat`, `Closure.TateAPull`, `Closure.TateAAlpha`, `Closure.TateAPullB`
 (comment line above it), coverage-only **51966490692** dispatched at 90faf3f6 (expect `COVERAGE 0/4`, every module
 standard axioms); then by `Closure.TateAGmSec` and `Closure.TateAGmEq` (second and third comment lines; not in
-51966490692): coverage-only **51968616646** dispatched at 03443eb0; then by `Closure.TateAGalB` (fourth comment line, in
-no dispatched run yet) (expect `COVERAGE 0/4`, every module standard axioms). `check_manifest.py` OK.
+51966490692): coverage-only **51968616646** dispatched at 03443eb0; then by `Closure.TateAGalB` (fourth comment line): coverage-only
+**51969073781** dispatched at fe03bcbb, the whole line (expect `COVERAGE 0/4`, every module standard axioms) (expect `COVERAGE 0/4`, every module standard axioms). `check_manifest.py` OK.
 
 ## Measure
 
