@@ -22,8 +22,8 @@ ONE equation between unit maps). Local compile at OpenAI's pin (Mathlib d13f23b7
 Quot.sound` (`O/tate/A/pull/axioms_*.txt`).
 
 **Weakest unchecked step behind it:** `UnitEq` (the unit maps of reader A's transport in degree 0, i.e. `hhB` on
-`mk₀ 𝟙`, never computed). No CI compile of this run's modules yet (coverage-only 51966490692 running; a second
-dispatched after the records commit). For the TateDivisorsSurface verdict: `UnitEq`, the instances at `proj f K` and
+`mk₀ 𝟙`, never computed). No CI compile of this run's modules yet (coverage-only 51966490692 and 51968616646
+running). For the TateDivisorsSurface verdict: `UnitEq`, the instances at `proj f K` and
 `galAut f σ`, the transport a7, the leanchecker shards of reader B's replay 51928445262 (running) and the excerpt check
 (STATE open question 1). Row O176 stays **NOT DONE**.
 
@@ -80,13 +80,18 @@ identity class (Yoneda for `Ext`), so the whole naturality square reduces to one
    adjunction, `toSheafify_gmIso_inv` at both ends and the naturality of `toSheafify`), **`phi_pull`**, **`psi_pull`**
    (given `UnitEq` only). Five compiles of about 25 s: `erw` through `toSheafify`'s naturality timed out (`whnf`);
    a `calc` whose steps are `congrArg` of the naturality square and `rw` with the component equations worked.
+7. **`TateAGalB.lean`** (`Closure.TateAGalB`, imports `Closure.TateAGmEq`, `Closure.TateAGal`; after the second
+   dispatch): **`psi_galLvl`** (reader A's `galLvl` is reader B's `galLevel` under `psi`, by `TateAGal.galAut_left`) and
+   **`psi_cycleLvl`** (reader A's `cycleLvl` is reader B's `pullH` along the projection of reader B's Kummer class of
+   `phi x`, by `TateANatB.psi_kummer`), each given `UnitEq` at that morphism. First compile.
 
 ## Manifest and CI dispatched
 
 Line **O-tatediv-a** extended by `Closure.PullNat`, `Closure.TateAPull`, `Closure.TateAAlpha`, `Closure.TateAPullB`
 (comment line above it), coverage-only **51966490692** dispatched at 90faf3f6 (expect `COVERAGE 0/4`, every module
 standard axioms); then by `Closure.TateAGmSec` and `Closure.TateAGmEq` (second and third comment lines; not in
-51966490692; a second coverage-only run dispatched after the records commit). `check_manifest.py` OK.
+51966490692): coverage-only **51968616646** dispatched at 03443eb0; then by `Closure.TateAGalB` (fourth comment line, in
+no dispatched run yet) (expect `COVERAGE 0/4`, every module standard axioms). `check_manifest.py` OK.
 
 ## Measure
 

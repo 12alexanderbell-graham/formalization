@@ -1336,4 +1336,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAPullB.lean` (`Closure.TateAPullB`, imports both): `UnitEq`, `GmEq`, **`hhB_pull_beta`**, **`mu_compat`**, **`phi_pull`**, **`psi_pull`**.
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAGmSec.lean` (`Closure.TateAGmSec`, imports `Closure.TateAAlpha`): `compat_inv`, **`toSheafify_gmIso_inv`**.
 - `runs/2026-12-26T1427Z/O/tate/A/pull/TateAGmEq.lean` (`Closure.TateAGmEq`, imports `Closure.TateAPullB`, `Closure.TateAGmSec`): **`units_q`**, `whisker_gmIso_hom`, **`gmEq`** (`TateAPullB.GmEq` for every `γ`), **`phi_pull`**, **`psi_pull`** (given `UnitEq` only).
-- Open: `UnitEq` (reader A's transport in degree 0), the instances at `proj f K` and `galAut f σ`, then a7.
+- `runs/2026-12-26T1427Z/O/tate/A/pull/TateAGalB.lean` (`Closure.TateAGalB`, imports `Closure.TateAGmEq`, `Closure.TateAGal`): **`psi_galLvl`**, **`psi_cycleLvl`** (given `UnitEq`).
+- Open: `UnitEq` (reader A's transport in degree 0), reader B's `delta_pull` at the projection, the instances' use at `proj f K` and `galAut f σ`, then a7.
