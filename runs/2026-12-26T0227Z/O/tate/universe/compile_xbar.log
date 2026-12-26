@@ -1,0 +1,5 @@
+'UnivXbarLift.xbarIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivXbarLift.xbarIso_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnivXbarLift.xbarIso_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Closure.UnivXbarLift (lean exit 0)
+start 03:28:38 end 03:29:08 peakKB 5219772
