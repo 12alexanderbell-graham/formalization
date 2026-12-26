@@ -11,14 +11,15 @@ a closure, with its main piece, **`Ext(ℤ[h_U]^sh, F) ≅ Sheaf.H (F.over U)`**
 **What a scientist can now trust without checking, that they could not before:** that blind reader A's étale
 cohomology (`Hⁿ(U, F) := Extⁿ(ℤ[h_U]^sh, F)` on the big étale site of `Spec k`) is, group for group, Mathlib's
 `Sheaf.H` of the restriction of `F` to the slice at `U` (**`TateAH.hhEquiv`**), and, for `U = (X, f)`, `Sheaf.H` on the
-big étale site of `X` (**`TateASlice.hhBig`**). Behind it, general and Mathlib only:
+big étale site of `X` (**`TateASlice.hhBig`**) and on Mathlib's SMALL étale site of `X` (**`TateASmall.hhSmall`**, through
+**`SmallBig.hSmallBig`**: big-site étale cohomology of `X` is small-site cohomology of the restriction, Stacks 0757). Behind it, general and Mathlib only:
 **extension by zero along a slice is exact** (`SliceShriek.preservesFiniteLimits_jShriek`; Stacks 03DJ) and
 **`Ext (ℤ[h_U]^sh) F n ≃+ Sheaf.H (F.over U) n`** (`SliceShriek.extZEquiv`), which is the open TODO of Mathlib's
 `Sites/SheafCohomology/Basic.lean`. Local compile at OpenAI's pin (Mathlib d13f23b7), axioms `propext,
 Classical.choice, Quot.sound` (`O/tate/A/slice/axioms_slice.txt`, `O/tate/A/inst/axioms_tateah.txt`).
 
 **Weakest unchecked step behind it:** no CI compile of the new modules yet (manifest line O-tatediv-a, below). For the
-TateDivisorsSurface verdict: reader A's closure (pieces a3-a7 of `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`), the CI
+TateDivisorsSurface verdict: reader A's closure (pieces a5-a7 of `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`), the CI
 count and two-kernel replay of reader B (51928150276, 51928445262, running), and the excerpt check (STATE open
 question 1). Row O176 stays **NOT DONE**.
 
@@ -38,7 +39,7 @@ although `start_run.sh` adds it: see Annex LIV 1; added by hand (`add_swap.sh`).
 
 ## Work (`O/tate/A/`)
 
-Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0, a1, a2.
+Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0, a1, a2, a3.
 
 1. **`slice/Shriek.lean`** (`Closure.SliceShriek`, general, Mathlib only). For a site `(C, J)` and `U : C`:
    - `eFun U A`, the presheaf extension by zero along `Over.forget U`, written out: `(eFun P)(V) = ∐_{φ : V ⟶ U}
@@ -71,18 +72,32 @@ Route `runs/2026-12-26T0827Z/O/tate/A_ROUTE.md`, pieces a0, a1, a2.
    (Xo f) ≃+ Sheaf.H (Φ (F.over (Xo f))) n` (`SheafHTransport.hEquiv`, run 2026-12-23T1227Z). Second compile (the
    dense-subsite instance is stated at `(Xo f).left`, not at `X`), standard axioms.
 
+7. **`small/SmallBig.lean`** (`Closure.SmallBig`, piece a3, general apart from the étale instantiation; imports
+   `Closure.SliceShriekFree`): a fully faithful, locally cover dense, finite-limit-preserving functor is continuous for
+   the restricted topology (`isContinuous_restrictedTopology`); at the étale sites `Scheme.Etale.forget X` is continuous
+   and cocontinuous for `X.smallEtaleTopology` and `etaleTopology.over X`; Mathlib's `lanEvaluationIsoColim` and
+   `lan_preservesFiniteLimits_of_flat` for categories of ANY size (`lanEvaluationIsoColim'`, Mathlib's proof verbatim;
+   `lan_preservesFiniteLimits_of_flat'`, filtered colimits exact by `AB5OfSize_shrink`), so the left adjoint `ext X` of
+   the restriction `res X` preserves finite limits (Mathlib's `sheafPullbackConstruction.preservesFiniteLimits`, which
+   needs no flatness once `lan` is exact), the restriction has both adjoints, `extConstIso` (constant to constant), and
+   **`hSmallBig : Sheaf.H G n ≃+ Sheaf.H ((res X).obj G) n`**. Five compile loops.
+8. **`inst/TateASmall.lean`** (`Closure.TateASmall`): **`hhSmall : HH k F n (Xo f) ≃+ Sheaf.H (smallSheaf f F) n`**,
+   on `X.smallEtaleTopology`. First compile.
+
 `extPreIso` duplicates `ExtTransport.preIso` (found after writing it); kept, both are small.
 
 ## Manifest and CI dispatched
 
-New line **O-tatediv-a** (`Readings.TateA`, `Closure.ExtTransport`, the three `Slice*` modules, `TateAH`, `TateASlice`;
-`TateAHyp` is left out until a closure module uses it, since it imports reader B's reading too); `check_manifest.py` OK;
-coverage-only **51939363697** dispatched at 6f1a7a57 (expect `COVERAGE 0/2`, every module standard axioms).
+New line **O-tatediv-a** (`Readings.TateA`, `Closure.ExtTransport`, the three `Slice*` modules, `TateAH`, `TateASlice`, `SmallBig`,
+`TateASmall`; `TateAHyp` is left out until a closure module uses it, since it imports reader B's reading too); `check_manifest.py` OK;
+coverage-only 51939363697 dispatched at 6f1a7a57, cancelled when `SmallBig` and `TateASmall` were added; coverage-only
+**51940803800** dispatched at bc5c6bc6 (expect `COVERAGE 0/2`, every module standard axioms).
 
 ## Measure
 
-Pieces of reader A's route (A_ROUTE.md, a0-a8; a4, a8 need no new work): proved **0 → 3** (a0, a1, a2; a2 in general
-and at reader A's objects). General tools +6 (`eFun`/`eAdj`,
+Pieces of reader A's route (A_ROUTE.md, a0-a8; a4, a8 need no new work): proved **0 → 4** (a0, a1, a2, a3; a2 and a3
+in general and at reader A's objects). General tools +9 (`isContinuous_restrictedTopology`, `lanEvaluationIsoColim'`,
+`lan_preservesFiniteLimits_of_flat'`, `eFun`/`eAdj`,
 `preservesFiniteLimits_eFun`, `jShriek`/`jAdj` with exactness, `extShriekEquiv`, `isoOfHomEquiv`,
 `extFreeYonedaEquiv`/`extZEquiv`). Reading claims closed: unchanged (reader B 2/2 locally, reader A 0/2).
 
