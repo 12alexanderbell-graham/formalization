@@ -1299,3 +1299,10 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - Drafts, NOT compiled: `Transport_draft.lean` (`integral_transport`, `rational_transport`, `psi_gal'`, `integral_lift`, `rational_lift`), `Claims_draft.lean` (`closure_B_integral_univ`, `closure_B_rational_univ`).
 - Bisection: `bisect/V1.lean` (markers; `psi` killed), `T1.lean` (instance terms identical), `T2.lean` (over variables passes), `V2.lean`, `V3.lean` (markers; `integral_transport` killed), `T3.lean` (the identification of reader B's `clZ` with `TateClaimTransport.clZ`: passes with `skipKernelTC`, killed without), `T4.lean` (prints both; output `T4_out.txt`, not yet read).
 - Open: the transport (STATE exact next step 2).
+
+## O176 TateDivisorsSurface reader B: the transport of the claims (run 2026-12-26T0627Z)
+- Route: `runs/2026-12-25T1227Z/O/tate/UNIVERSE_ROUTE.md`; last step = transport of both claims along `(Φ, Ψ, β)` (run 0427Z's `UnivTateBAssembly.phi`, `UnivTateBAssembly.psi`, `psi_cl`, `psi_gal`).
+- `runs/2026-12-26T0627Z/O/tate/universe/ClaimTransportPi.lean` (`Closure.TateClaimTransportPi`, Mathlib only): `clZ`, `clQ`, `clZ_comm`, `clQ_comm`, `gal_comm_bc`, `image_fixed`, **`integral_iff`**, **`rational_iff`** at the shape of reader B's `Tl` (submodule of `∀ n, E n`).
+- `Transport.lean` (`Closure.UnivTateBTransport`): `tmul` (general, one object), `clZ_tmul` (reader B, one object), **`clZ_comm`** (two objects, by rewriting), **`integral_transport`**.
+- Bisection: `bisect/A.lean` (reader-B-terms tmul: kernel kill), `B.lean` (shape-matched `clZ` = reader B's by `rfl`), `E`, `F`, `H` (instances one at a time), `G` (one object: passes), `J`, `C3`, `P`, `Q` (two objects: kernel kill), `K` (skipKernelTC: passes), `L`, `M3`, `R`, `U` (pieces at two objects: pass), `T` (rewrite then exact: elaborator timeout), `W` (one-object instantiation: passes), `X` (markers copy of `Transport.lean`), `V` (instantiated type printed), `Y` (`clQ_tmul`, end of run).
+- Open: `rational_transport`; `integral_lift`, `rational_lift`; `closure_B_integral_univ`, `closure_B_rational_univ` (STATE exact next steps 2, 3).

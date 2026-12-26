@@ -2341,3 +2341,10 @@
 - Manifest line O-tatediv-b extended with `UnivTateBDeltaPull`, `UnivTateBAssembly`; coverage-only **51908475208** dispatched (d6e90033).
 - PROMPT working note (progress markers locate a killed declaration in one compile; markers are written after a failed declaration too; build composites over variables; a cross-module identification can be a kernel kill even over variables; a theorem takes only the variables its statement mentions); oldest note to PROMPT_NOTES.md.
 - Environment: pin environment by `pin_env.sh` (toolchain and manifest from a blobless clone of openai/math); O-tatediv-b build of run 51864281862 fetched; ten modules missing from it compiled locally.
+
+## Run 2026-12-26T0627Z
+- Lock holder from 06:33Z (no lock at the start). CI by job ID: coverage-only 51890965103 (O-tatediv-b, 1f009301), job 160432272921: run 0227Z's seven modules 0 non-standard at the pin, `COVERAGE 0/2` (UNIVERSE-SPECIALIZED, 82 environments), as expected; 51889934449 and 51908475208 still running.
+- Target O, O176 TateDivisorsSurface reader B, universe route (`runs/2026-12-26T0627Z/O/tate/universe/`), local compile at the pin, kernel included, standard axioms: `TateClaimTransportPi` (general transport at the shape of reader B's `Tl`), `UnivTateBTransport` (`tmul`, `clZ_tmul`, `clZ_comm`, `integral_transport`). Run 0427Z's kernel memory kill taken apart in `bisect/` (cause 1: abstract instance spelling; cause 2: one term identifying general and concrete forms at two different objects). Not done: rational transport, `integral_lift`, the claims at every universe.
+- Manifest line O-tatediv-b extended with `TateClaimTransportPi`, `UnivTateBTransport`; coverage-only **51918669235** dispatched (06b0a687).
+- PROMPT working note (shape-matched general lemmas; one theorem per concrete object, join objects by rewriting); oldest note to PROMPT_NOTES.md.
+- Environment: pin environment by `pin_env.sh`; O-tatediv-b build of run 51879552691 fetched.
