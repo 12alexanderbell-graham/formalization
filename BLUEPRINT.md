@@ -1270,4 +1270,5 @@ Target 1: cosmographic (low-redshift) expansions. Nodes with statuses (annex XXX
 - `GmEll.lean`: `UnivGmEll.isCoverDense_liftEtU`, `isLocallyFull_liftEtU`, `theta`, **`eGm`**, **`eGm_fac`**, `muOf`, `muOf_hom_ι`, `kummerOf`, `liftDelta_of`, `muOf_trans`.
 - `GmMapLift.lean`: `UnivGmMapLift.homEquiv_mate`, `iota_natural`, `kernel_square`, `toSheafify_homEquiv_symm`, `transpose_gmMap`, `exch`, `tail_cancel`, `invSquare_sections`, `iota_pushSq`, `units_square`, `iota_pushSq_hom`, `transpose_lift`, **`gmMap_lift`**, **`muMap_lift`**.
 - `PicLift.lean`: `UnivPicLift.hGm`, `hMu`, **`pullH_gmMap_lift`**, **`pullH_muMap_lift`**, **`extClass_lift`**.
-- Open: `Xbar`, `Tl`, `cl`, `clZ`, `clQ`, `gal` along the lift (and reader B's `pullH` along an isomorphism of schemes); the assembly.
+- `TlLift.lean`: `UnivTlLift.precompIso`, `postcompIso`, `hMuEquiv`, `hMuEquiv_apply`, **`hMu_trans`**, **`h2Equiv`**, `h2Equiv_apply`, `piEquiv`, **`mem_tl_iff`**; `TlEquiv_draft.lean` (NOT compiled): `tlEquiv`, `tlEquiv_apply`.
+- Open: `Xbar`, the `Tl` equivalence, `cl`, `clZ`, `clQ`, `gal` along the lift (and reader B's `pullH` along an isomorphism of schemes); the assembly.

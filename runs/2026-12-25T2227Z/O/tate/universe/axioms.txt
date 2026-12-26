@@ -67,3 +67,15 @@ exit 0
 'UnivPicLift.hMu' depends on axioms: [propext, Quot.sound, Classical.choice]
 module Closure.UnivPicLift: 5 declarations checked, 0 non-standard
 exit 0
+== Closure.UnivTlLift
+'UnivTlLift.hMu_trans' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.mem_tl_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.postcompIso' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivTlLift.hMuEquiv_apply' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.hMuEquiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.piEquiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.precompIso' depends on axioms: [Classical.choice, propext, Quot.sound]
+'UnivTlLift.h2Equiv' depends on axioms: [propext, Quot.sound, Classical.choice]
+'UnivTlLift.h2Equiv_apply' depends on axioms: [propext, Quot.sound, Classical.choice]
+module Closure.UnivTlLift: 9 declarations checked, 0 non-standard
+exit 0

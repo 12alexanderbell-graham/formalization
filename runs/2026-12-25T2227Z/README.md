@@ -30,13 +30,14 @@ counterpart in Mathlib at the pin:
   of `gmMap g`, then `eGm` (and the same for `μ_N`), with general `homEquiv_mate` (the adjoint transpose through a
   mate), `kernel_square`, and the chain's push square on sections over lifted étale schemes (`iota_pushSq_hom`).
 
-Axioms `[propext, Classical.choice, Quot.sound]` for all 57 declarations (`O/tate/universe/axioms.txt`, by
+Axioms `[propext, Classical.choice, Quot.sound]` for all 66 declarations of the five compiled modules (`O/tate/universe/axioms.txt`, by
 `scripts/external/module_axioms.lean`; `UnivGmMapLift.tail_cancel` uses no axiom); local compile at OpenAI's pin
 (toolchain v4.34.1, Mathlib d13f23b7).
 
 **Weakest unchecked step behind it:** the CI compile of this run's four modules at the pin (coverage-only
 **51864281862** at 5448c1a5, line O-tatediv-b), and, for the Tate claims at every universe, the rest of (u4): `Xbar`
-(the pullback along `Spec K → Spec k` and the scheme isomorphism `lift X₀ ≅ X` of `reader_lower`), `Tl`, `cl`, `clZ`,
+(the pullback along `Spec K → Spec k` and the scheme isomorphism `lift X₀ ≅ X` of `reader_lower`), the `Tl`
+equivalence (drafted in `TlEquiv_draft.lean`, not compiled: memory), `cl`, `clZ`,
 `clQ`, `gal`, and the final assembly.
 
 Row O176 stays **NOT DONE**. No new DONE is possible on it until STATE open question 1 is answered (excerpt check).
@@ -60,7 +61,8 @@ locally, about 5 minutes). 8 GB, 2 cores. CI working.
 3. Coverage-only 51863892459 (8df26d92): dispatched 23:24Z and **cancelled** 23:28Z so that one run checks all four of
    this run's modules (`extClass_lift` was added after it); do not read.
 4. Coverage-only **51864281862** (5448c1a5, O-tatediv-b with `UnivSheafifyLift`, `UnivGmEll`, `UnivGmMapLift`,
-   `UnivPicLift`): dispatched 23:28Z; expect every module standard axioms, **`COVERAGE 0/2`**.
+   `UnivPicLift`): dispatched 23:28Z; expect every module standard axioms, **`COVERAGE 0/2`**. `UnivTlLift` (compiled after
+   this dispatch) is on the manifest line but not in this run: the next dispatch checks it.
 
 ## Work: (u4) `gmMap`, `muMap` along the lift (`O/tate/universe/`)
 
@@ -83,6 +85,12 @@ affine), so the identification was rebuilt with its sections as its definition, 
    **`muMap_lift`**.
 4. `PicLift.lean` (`Closure.UnivPicLift`): `hGm`, `hMu`, **`pullH_gmMap_lift`**, **`pullH_muMap_lift`**,
    **`extClass_lift`**; each compiled at the first or second attempt.
+5. `TlLift.lean` (`Closure.UnivTlLift`, STATE's next step 2(a), started after the records): general `precompIso`,
+   `postcompIso`; `hMuEquiv`, **`hMu_trans`** (`hMu` commutes with reader B's change of level), **`h2Equiv`**
+   (`H²(Y₀, μ_{ℓⁿ}) ≃ₗ[ℤ_ℓ] H²(L Y₀, μ_{ℓⁿ})`), **`mem_tl_iff`**. The equivalence `Tl Y₀ ℓ ≃ₗ[ℤ_ℓ] Tl (L Y₀) ℓ`
+   (`tlEquiv`, `tlEquiv_apply`) is written (`TlEquiv_draft.lean`) but NOT compiled: in the same module it was killed for
+   memory twice (exit 137 at about 6 GB of 8; the module without it peaks at about 5.9 GB); bisected to those two
+   declarations.
 
 ## Measure
 

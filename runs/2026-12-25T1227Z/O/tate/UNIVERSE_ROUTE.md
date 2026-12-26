@@ -131,6 +131,8 @@ of `𝔾_m`). Then **`UnivGmMapLift.gmMap_lift`**, **`muMap_lift`**, and on coho
 **`pullH_muMap_lift`**, **`extClass_lift`** (with `hGm`, `hMu`: `hE`, then `eGm` or `muOf eGm`). Use `eGm`, `muOf eGm`
 from now on, not `liftGm`, `liftMu`.
 
+`Tl`, started after the records: `UnivTlLift.h2Equiv`, `hMu_trans`, `mem_tl_iff` compiled; the equivalence `tlEquiv` drafted (`runs/2026-12-25T2227Z/O/tate/universe/TlEquiv_draft.lean`), not compiled (memory).
+
 Open: `Xbar` (the pullback `X ×_{Spec k} Spec K` along the lift: `L (Xbar f₀ K₀) ≅ Xbar (L f₀) (ULift K₀)`, FFUniv's
 `PullbackULift`, then along `reader_lower`'s `eX`, `specLiftIso c` and `UnivAlgClosureLower.acK`: this needs reader B's
 `pullH` along an ISOMORPHISM of schemes at one universe, not yet written), `Tl` (from `hMu`, `muOf_trans`), `cl` (from
