@@ -1,2 +1,2 @@
-Run 2026-12-26T1427Z (scheduled), lock taken 14:31Z; Heartbeat 15:18Z. CI reads (51956247633, 51942209167, 51928445262), then reader A a6 (naturality in the scheme). Remove at end (before 16:20Z).
-Now: reader A a6: naturality of reader A's pull against reader B's pullH (15:18Z)
+Run 2026-12-26T1427Z (scheduled), lock taken 14:31Z; Heartbeat 15:33Z. CI reads (51956247633, 51942209167, 51928445262), then reader A a6 (naturality in the scheme). Remove at end (before 16:20Z).
+Now: reader A a6: naturality of reader A's pull against reader B's pullH (15:33Z)
